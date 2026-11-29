@@ -1136,7 +1136,7 @@ p,li{text-wrap:pretty}
 .land-nums-big b{font-size:42px;letter-spacing:-.03em}
 .land-nums-big b.g{color:var(--ok)}
 .tlogin{min-height:40px;padding:0 16px;font-size:14px}
-.ef{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.ef{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 .ef-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .ef-head .t-back{align-self:flex-start}
 .ef-head h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
@@ -1156,6 +1156,11 @@ p,li{text-wrap:pretty}
 :root[data-theme="dark"] .land-what li::before{color:#f6c9cd}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .land-what li::before{color:#f6c9cd}}
 @media (max-width:900px){.land-what{grid-template-columns:1fr}.land-what article{padding:22px 20px}}
+.ef-grid .fsec{scroll-margin-top:84px}
+.ef-grid>*{min-width:0}
+@media (max-width:900px){.ef-grid{grid-template-columns:minmax(0,1fr)}}
+.ef-grid .fr-toc{top:84px;max-height:calc(100vh - 100px)}
+.ef-end{max-width:860px;width:100%;margin-left:auto;margin-right:auto}
 @media (max-width:980px){.land-chain{grid-template-columns:1fr;gap:20px}.land-chain li::after{display:none}.land-points{grid-template-columns:1fr;gap:18px;text-align:center}.land-free{flex-direction:column;text-align:center;gap:18px;padding:36px 24px}.land-free ul{justify-content:center}.land-free p{text-wrap:balance}}
 @media (max-width:560px){.land-free-big{font-size:72px}.land-free h2{font-size:28px}.land-free ul{flex-direction:column;align-items:center}}
 .demo-qs{gap:20px}
@@ -1740,8 +1745,8 @@ function landView(card){
 function demoFicheBody(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={},X={byPath:{},found:{}},A=DEMO.onlyA;
   function hasA(s){return s.rang==="A"||s.type==="retenir"||(s.blocs||[]).some(function(b){return b.type==="h3"&&b.rang==="A"})}
   var secs=(f.sections||[]).filter(function(s){return s.blocs&&s.blocs.length&&s.type!=="sources"&&s.type!=="complement"&&(!A||hasA(s))});
-  var body=h("div",{class:"fread ef-body"});
-  secs.forEach(function(s){var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:"")},h("header",{},h("h2",{},s.titre||"Introduction"),s.rang?rangTag(s.rang):null));var skip=false;var mixed=A&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
+  var body=h("div",{class:"fread ef-body"});DEMO.secs=secs;
+  secs.forEach(function(s){var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:""),id:"ef-"+s.id},h("header",{},h("h2",{},s.titre||"Introduction"),s.rang?rangTag(s.rang):null));var skip=false;var mixed=A&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
     s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});body.append(sec)});
   return body}
 /* Lecture d'une fiche sans compte (#fiche-essai). */
@@ -1751,7 +1756,10 @@ function essaiFicheView(){demoLoad();if(DEMO.state!=="ok")return DEMO.state==="e
   return h("div",{class:"ef"},
     h("div",{class:"ef-head"},h("a",{class:"t-back",href:"#today"},"‹ Accueil"),h("div",{class:"t-eyebrow"},"Fiche sans compte · Item "+DEMO.item),h("h1",{},DEMO.titre),
       h("div",{class:"chips",role:"group","aria-label":"Affichage"},chip(false,"Toute la fiche"),chip(true,"Rang A seulement"))),
-    demoFicheBody(),
+    (function(){var body=demoFicheBody();
+      var toc=h("nav",{class:"fr-toc","aria-label":"Sommaire de la fiche"},h("div",{class:"fr-toc-t"},"Sommaire"),DEMO.secs.map(function(s){
+        return h("a",{href:"#fiche-essai",onclick:function(ev){ev.preventDefault();var el=document.getElementById("ef-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},h("span",{},s.titre||"Introduction"),s.rang?h("small",{},s.rang):null)}));
+      return h("div",{class:"fr-grid ef-grid"},toc,body)})(),
     h("div",{class:"ef-end"},h("b",{},"Et maintenant, teste-toi."),h("p",{},"Avec ton compte, chaque item a sa fiche et ses questions, qui reviennent au bon moment."),cta()))}
 /* Essai sans compte : un échantillon de chaque format de question, dans l'écran d'épreuve de Thalamus. Rien n'est enregistré. */
 var ESSAI={qids:["161-0019","161-0009","161-0018","161-0013","essai-qzp","269-0024","147-0010","147-0011","147-0012"],state:"",serie:null,files:{},img:"",
