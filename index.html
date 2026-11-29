@@ -673,17 +673,17 @@ ol.plain{margin:0;padding-left:20px;line-height:1.7}
 .fsec b{color:var(--ink)}
 .fsec .qfigs{margin:14px 0 6px}
 .ftable{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:var(--r-sm)}
-/* Algorithmes des fiches (bloc « algo ») : arbre de décision dessiné en HTML/CSS */
+/* Algorithmes des fiches (bloc « algo ») : arbre de décision en HTML/CSS ; une version en cartes pour le téléphone */
 .falgo{margin:10px 0 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px 12px 14px}
-.falgo>figcaption{font-weight:700;text-align:center;margin:0 0 12px;font-size:15.5px}
+.falgo>figcaption{font-weight:700;text-align:center;margin:0 0 14px;font-size:15.5px}
 .fa-scroll{overflow-x:auto;padding-bottom:4px}
 .fa-tree,.fa-tree ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center}
 .fa-tree{min-width:max-content;margin:0 auto}
-.fa-tree ul{position:relative;padding-top:18px}
-.fa-tree ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--line-strong)}
-.fa-tree li{position:relative;flex:1 0 auto;min-width:150px;padding:18px 6px 0;display:flex;flex-direction:column;align-items:center}
+.fa-tree ul{position:relative;padding-top:20px}
+.fa-tree ul::before{content:"";position:absolute;top:0;left:50%;height:20px;border-left:2px solid var(--line-strong)}
+.fa-tree li{position:relative;flex:1 0 auto;min-width:150px;padding:20px 6px 0;display:flex;flex-direction:column;align-items:center}
 .fa-tree>li{padding-top:0}
-.fa-tree ul>li::before,.fa-tree ul>li::after{content:"";position:absolute;top:0;width:50%;height:18px;border-top:2px solid var(--line-strong)}
+.fa-tree ul>li::before,.fa-tree ul>li::after{content:"";position:absolute;top:0;width:50%;height:20px;border-top:2px solid var(--line-strong)}
 .fa-tree ul>li::before{right:50%}
 .fa-tree ul>li::after{left:50%;border-left:2px solid var(--line-strong)}
 .fa-tree ul>li:first-child::before,.fa-tree ul>li:last-child::after{border-top:0}
@@ -691,28 +691,48 @@ ol.plain{margin:0;padding-left:20px;line-height:1.7}
 .fa-tree ul>li:first-child::after{border-radius:8px 0 0 0}
 .fa-tree ul>li:only-child{padding-top:0}
 .fa-tree ul>li:only-child::before,.fa-tree ul>li:only-child::after{display:none}
-.fa-n{width:max-content;min-width:130px;max-width:230px;box-sizing:border-box;border:1.5px solid var(--line-strong);background:var(--surface-2);color:var(--ink);border-radius:var(--r-sm);padding:8px 10px;font-size:14px;line-height:1.45;text-align:center}
-.fa-si{display:block;width:max-content;max-width:100%;margin:-2px auto 6px;padding:1px 9px;border-radius:999px;background:var(--sky);color:var(--sky-ink);font-size:12.5px;font-weight:700;line-height:1.5}
-.fa-n.s-depart{background:var(--bar);border-color:var(--bar);color:var(--bar-ink);max-width:320px}.fa-n b{color:inherit}
-.fa-n.s-question{background:var(--surface);border:2px solid var(--accent)}
-.fa-n.s-simple{background:var(--ok-soft);border-color:var(--ok-bar)}
-.fa-n.s-risque{background:var(--mid-soft);border-color:var(--st-mid)}
-.fa-n.s-grave{background:var(--bad-soft);border-color:var(--bad-bar)}
-.fa-n.s-info{background:var(--surface);border-style:dashed}
-.fa-tree .fa-stack{list-style:none;margin:0;padding:18px 0 0;width:max-content;min-width:100%;max-width:250px;position:relative;display:flex;flex-direction:column;gap:8px}
-.fa-tree .fa-stack::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--line-strong)}
-.fa-tree .fa-stack>li{min-width:0;padding:0}.fa-tree .fa-stack .fa-n{width:100%;max-width:none}
+.fa-tree .fa-stack{flex-direction:column;align-items:stretch;gap:10px;width:max-content;min-width:100%;max-width:260px}
+.fa-tree .fa-stack>li{min-width:0;padding:0}
 .fa-tree .fa-stack>li::before,.fa-tree .fa-stack>li::after{display:none}
+.fa-tree .fa-stack .fa-n{width:100%;max-width:none}
+/* L'étiquette de branche (la réponse ou le critère) est posée sur le trait, hors de la case */
+.fa-si{position:relative;z-index:1;display:block;width:max-content;max-width:230px;margin:0 auto 4px;padding:0 6px;background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:700;line-height:1.35;text-align:center}
+.fa-tree .fa-stack .fa-si{margin:0 0 3px;padding:0;text-align:left;max-width:none}
+/* Une couleur par type de case, rappelée par la légende */
+.fa-n{width:max-content;min-width:130px;max-width:230px;box-sizing:border-box;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:8px 10px;font-size:14px;line-height:1.45;text-align:center}
+.fa-n b{color:inherit}
+.fa-n.s-depart{background:var(--bar);border-color:var(--bar);color:var(--bar-ink);max-width:320px;font-weight:600}
+.fa-n.s-question{background:var(--surface);border:2px solid var(--bar);border-radius:999px;padding:8px 16px}
+.fa-n.s-diagnostic{background:var(--sky);border-color:var(--sky-2);color:var(--sky-ink)}
+.fa-n.s-action{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink)}
+.fa-n.s-urgence{background:var(--bad-soft);border:2px solid var(--bad);color:var(--ink)}
+.fa-n.s-info{background:var(--surface);border-style:dashed;color:var(--ink-2)}
+.fa-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.fa-leg span{display:inline-flex;align-items:center;gap:6px}
+.fa-leg i{display:inline-block;width:18px;height:12px;border-radius:4px;box-sizing:border-box}
+.fa-leg i.fa-n{min-width:0;max-width:none;padding:0}.fa-leg i.s-question{border-radius:999px}
 .falgo .fa-pied{margin:12px 4px 0;font-size:13.5px;color:var(--ink-2);text-align:center}
-:root[data-theme="dark"] .fa-n.s-simple,:root[data-theme="dark"] .fa-n.s-risque,:root[data-theme="dark"] .fa-n.s-grave{color:var(--ink);background:var(--surface-2)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fa-n.s-simple,:root:not([data-theme="light"]) .fa-n.s-risque,:root:not([data-theme="light"]) .fa-n.s-grave{color:var(--ink);background:var(--surface-2)}}
+:root[data-theme="dark"] .fa-n.s-diagnostic{background:#22324f;color:var(--ink);border-color:#3a5482}
+:root[data-theme="dark"] .fa-n.s-action{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+:root[data-theme="dark"] .fa-n.s-urgence{background:#3d1f22;border-color:var(--late)}
+:root[data-theme="dark"] .fa-n.s-question{border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fa-n.s-diagnostic{background:#22324f;color:var(--ink);border-color:#3a5482}
+  :root:not([data-theme="light"]) .fa-n.s-action{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+  :root:not([data-theme="light"]) .fa-n.s-urgence{background:#3d1f22;border-color:var(--late)}
+  :root:not([data-theme="light"]) .fa-n.s-question{border-color:var(--accent)}}
+/* Téléphone : une carte par branche, lue de haut en bas */
+.fa-m{display:none}
+.fa-m .fa-n{width:100%;max-width:none;min-width:0;font-size:14.5px}
+.fa-m .fa-n.s-question{border-radius:var(--r-sm)}
+.fa-arrow{display:block;text-align:center;color:var(--ink-3);font-size:18px;line-height:1;margin:5px 0}
+.fa-card{border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:10px;margin-top:10px;background:var(--surface)}
+.fa-card>.fa-head{font-weight:700;font-size:14px;margin:0 0 8px;color:var(--ink)}
+.fa-opts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.fa-opt>.fa-si{margin:0 0 4px;padding:0;text-align:left;max-width:none;background:none}
+.fa-opt>.fa-si::before{content:"→ "}
+.fa-opt .fa-opts{margin-left:6px;padding-left:10px;border-left:2px solid var(--line-strong)}
+@media (max-width:640px){.falgo{padding:14px 10px 12px}.fa-scroll{display:none}.fa-m{display:block}}
 @media print{.fa-scroll{overflow:visible}.falgo{break-inside:avoid}}
-@media (max-width:640px){.falgo{padding:14px 10px 12px}.fa-tree{min-width:0}
-  .fa-tree,.fa-tree ul,.fa-tree .fa-stack{display:flex;flex-direction:column;align-items:stretch;width:auto;max-width:none;min-width:0}
-  .fa-tree ul,.fa-tree .fa-stack{padding:8px 0 0 12px;margin-left:10px;border-left:2px solid var(--line-strong);gap:8px}
-  .fa-tree ul::before,.fa-tree .fa-stack::before,.fa-tree ul>li::before,.fa-tree ul>li::after{display:none}
-  .fa-tree li,.fa-tree ul>li:only-child{min-width:0;padding:0;align-items:stretch}
-  .fa-n,.fa-n.s-depart{width:auto;min-width:0;max-width:none;text-align:left}.fa-si{margin:0 0 4px}}
 .ftable table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
 .ftable th,.ftable td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 .ftable thead th{background:var(--bar);color:var(--bar-ink);border-top:0;font-size:13px;white-space:nowrap}
@@ -2507,16 +2527,28 @@ function ficheBloc(b,it,used,path,X){
   if(b.type==="img"){var ic=iconosOf(it).filter(function(x){return x.id===b.ref})[0];if(!ic)return null;used[ic.id]=1;return figures([icoView(it,ic)],true)}
   return null}
 
-/* Algorithme (bloc « algo ») : {titre, racine:{t, si?, style?, enfants?[]}, pied?}. Styles : depart, question, simple, risque, grave, info.
-   Deux enfants terminaux ou plus s'empilent sous leur parent (ou « empile »:true) pour garder l'arbre étroit. */
-function ficheAlgo(b){var ST={depart:1,question:1,simple:1,risque:1,grave:1,info:1};
-  function box(n){return h("div",{class:"fa-n"+(ST[n.style]?" s-"+n.style:"")},n.si?h("span",{class:"fa-si"},n.si):null,rich(n.t||""))}
-  function node(n,d){var k=(n.enfants||[]).filter(function(x){return x&&x.t});var li=h("li",{},box(n));if(!k.length||d>8)return li;
-    var leaves=k.every(function(x){return !(x.enfants||[]).length});
+/* Algorithme (bloc « algo ») : {titre, racine:{t, si?, style?, enfants?[]}, pied?}.
+   Styles : depart, question, diagnostic, action, urgence, info (légende ci-dessous). Des enfants tous terminaux s'empilent sous leur parent.
+   Deux rendus : l'arbre (ordinateur) et des cartes par branche (téléphone), basculés en CSS. */
+var ALGO_LEG=[["depart","Point de départ"],["question","Question à se poser"],["diagnostic","Diagnostic"],["action","Conduite à tenir"],["urgence","Urgence"],["info","À savoir"]];
+function ficheAlgo(b){var ST={};ALGO_LEG.forEach(function(x){ST[x[0]]=1});var used={};
+  function kids(n){return (n.enfants||[]).filter(function(x){return x&&x.t})}
+  function box(n){if(ST[n.style])used[n.style]=1;return h("div",{class:"fa-n"+(ST[n.style]?" s-"+n.style:"")},rich(n.t||""))}
+  function si(n){return n.si?h("span",{class:"fa-si"},n.si):null}
+  function node(n,d){var k=kids(n);var li=h("li",{},si(n),box(n));if(!k.length||d>8)return li;
+    var leaves=k.every(function(x){return !kids(x).length});
     li.append(h("ul",{class:(n.empile||(leaves&&k.length>=2&&n.empile!==false))?"fa-stack":null},k.map(function(x){return node(x,d+1)})));return li}
-  if(!b.racine||!b.racine.t)return null;
-  return h("figure",{class:"falgo"},b.titre?h("figcaption",{},b.titre):null,h("div",{class:"fa-scroll"},h("ul",{class:"fa-tree","aria-label":b.titre||"Algorithme"},node(b.racine,0))),
-    b.pied?h("p",{class:"fa-pied"},rich(b.pied)):null)}
+  function arrow(){return h("span",{class:"fa-arrow","aria-hidden":"true"},"↓")}
+  function flow(n,d){var out=[box(n)];var k=kids(n);if(!k.length||d>8)return out;
+    if(k.length===1){out.push(arrow());if(k[0].si)out.push(h("span",{class:"fa-si",style:"margin:0 0 4px;text-align:center;max-width:none"},k[0].si));return out.concat(flow(k[0],d+1))}
+    out.push(h("div",{class:"fa-opts"},k.map(function(x){return h("div",{class:"fa-opt"},si(x),flow(x,d+1))})));return out}
+  if(!b.racine||!b.racine.t)return null;var r=b.racine,rk=kids(r);
+  var tree=h("div",{class:"fa-scroll"},h("ul",{class:"fa-tree","aria-label":b.titre||"Algorithme"},node(r,0)));
+  var mob=h("div",{class:"fa-m"},rk.length>1?[box(r),arrow()].concat(rk.map(function(x){return h("div",{class:"fa-card"},x.si?h("div",{class:"fa-head"},x.si):null,flow(x,1))})):flow(r,0));
+  var leg=ALGO_LEG.filter(function(x){return used[x[0]]});
+  return h("figure",{class:"falgo"},b.titre?h("figcaption",{},b.titre):null,tree,mob,
+    b.pied?h("p",{class:"fa-pied"},rich(b.pied)):null,
+    leg.length>1?h("div",{class:"fa-leg"},leg.map(function(x){return h("span",{},h("i",{class:"fa-n s-"+x[0]}),x[1])})):null)}
 
 /* Retrouve chaque surlignage dans la fiche/* Retrouve chaque surlignage dans la fiche : même endroit, sinon même texte ailleurs dans le bloc, sinon ailleurs dans la section. */
 function secLeaves(s){var out=[];(s.blocs||[]).forEach(function(b,bi){var p=s.id+"/"+bi;

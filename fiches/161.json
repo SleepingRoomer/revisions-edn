@@ -133,64 +133,84 @@
       "style": "depart",
       "enfants": [
        {
-        "si": "Homme",
         "t": "**Infection urinaire masculine** : toujours **à risque de complication**",
-        "style": "risque",
+        "si": "Homme",
+        "style": "diagnostic",
         "enfants": [
          {
-          "si": "Fièvre",
           "t": "**Prostatite aiguë**",
-          "style": "risque"
+          "si": "Fièvre",
+          "style": "diagnostic"
          },
          {
-          "si": "Pas de fièvre",
           "t": "**« Cystite like »** : diagnostic prudent (SBAU souvent préexistants)",
-          "style": "risque"
+          "si": "Pas de fièvre",
+          "style": "diagnostic"
          }
         ]
        },
        {
+        "t": "**Cystite** : brûlures mictionnelles, pollakiurie",
         "si": "Femme, sans fièvre",
-        "t": "**Cystite** : brûlures mictionnelles, pollakiurie, urgenturies",
-        "style": "question",
+        "style": "diagnostic",
         "enfants": [
          {
-          "si": "Aucun facteur de risque",
-          "t": "**Cystite simple**",
-          "style": "simple"
-         },
-         {
-          "si": "Au moins un facteur de risque",
-          "t": "**Cystite à risque de complication**",
-          "style": "risque"
+          "t": "Facteur de risque de complication ?",
+          "style": "question",
+          "enfants": [
+           {
+            "t": "**Cystite simple**",
+            "si": "Non",
+            "style": "diagnostic"
+           },
+           {
+            "t": "**Cystite à risque de complication**",
+            "si": "Oui",
+            "style": "diagnostic"
+           }
+          ]
          }
         ]
        },
        {
+        "t": "**Pyélonéphrite aiguë** : douleur lombaire fébrile",
         "si": "Femme, fièvre",
-        "t": "**Pyélonéphrite aiguë** : douleur lombaire unilatérale fébrile",
-        "style": "question",
+        "style": "diagnostic",
         "enfants": [
          {
-          "si": "Sepsis, choc ou obstacle à drainer",
-          "t": "**PNA grave**",
-          "style": "grave"
-         },
-         {
-          "si": "Facteur de risque de complication",
-          "t": "**PNA à risque de complication**",
-          "style": "risque"
-         },
-         {
-          "si": "Ni l'un ni l'autre",
-          "t": "**PNA simple**",
-          "style": "simple"
+          "t": "Sepsis, choc ou obstacle ?",
+          "style": "question",
+          "enfants": [
+           {
+            "t": "**PNA grave**",
+            "si": "Oui",
+            "style": "urgence"
+           },
+           {
+            "t": "Facteur de risque de complication ?",
+            "si": "Non",
+            "style": "question",
+            "enfants": [
+             {
+              "t": "**PNA simple**",
+              "si": "Non",
+              "style": "diagnostic"
+             },
+             {
+              "t": "**PNA à risque de complication**",
+              "si": "Oui",
+              "style": "diagnostic"
+             }
+            ]
+           }
+          ],
+          "empile": true
          }
         ]
        }
       ]
      },
-     "pied": "Facteurs de risque de complication : anomalie de l'arbre urinaire, homme, grossesse, sujet de plus de 75 ans ou fragile de plus de 65 ans, DFG < 30 mL/min, immunosuppression sévère. Sepsis (qSOFA ≥ 2), choc septique ou drainage nécessaire : IU **grave**, quel que soit le terrain."
+     "pied": "Facteurs de risque de complication : anomalie de l'arbre urinaire, homme, grossesse, plus de 75 ans ou fragile de plus de 65 ans, DFG < 30 mL/min, immunosuppression sévère. Sepsis (qSOFA ≥ 2), choc ou drainage nécessaire : IU **grave**, quel que soit le terrain."
     }
    ],
    "rang": "A",
@@ -750,12 +770,13 @@
       "style": "depart",
       "enfants": [
        {
-        "si": "Simple",
         "t": "**Ambulatoire** ; pas d'imagerie au 1er épisode",
-        "style": "simple",
+        "si": "PNA simple",
+        "style": "action",
         "enfants": [
          {
           "t": "**Fluoroquinolone 7 jours** (sauf fluoroquinolone dans les 3 mois)",
+          "style": "action",
           "enfants": [
            {
             "t": "Fièvre ou douleur à **48-72 h** : **uro-TDM** et hospitalisation",
@@ -766,15 +787,16 @@
         ]
        },
        {
-        "si": "À risque de complication",
-        "t": "**Urée, créatininémie, CRP** ; **uro-TDM dans les 24 h** ; hospitalisation",
-        "style": "risque",
+        "t": "**Hospitalisation** ; **urée, créatininémie, CRP** ; **uro-TDM dans les 24 h**",
+        "si": "PNA à risque de complication",
+        "style": "action",
         "enfants": [
          {
           "t": "**C3G parentérale**, ou **ciprofloxacine / lévofloxacine** (sauf fluoroquinolone dans les 3 mois)",
+          "style": "action",
           "enfants": [
            {
-            "t": "Relais oral à spectre étroit dès que possible ; **10 jours** au total",
+            "t": "Relais oral dès que possible ; **10 jours** au total",
             "style": "info"
            }
           ]
@@ -782,16 +804,17 @@
         ]
        },
        {
-        "si": "Grave",
-        "t": "**NFS, CRP, hémocultures** ; **uro-TDM en urgence** ; réanimation",
-        "style": "grave",
+        "t": "**Réanimation** ; **hémocultures**, NFS, CRP ; **uro-TDM en urgence**",
+        "si": "PNA grave",
+        "style": "urgence",
         "enfants": [
          {
           "t": "**Sans délai** : **C3G IV + amikacine** ; facteur de risque de BLSE : **carbapénème + amikacine**",
+          "style": "urgence",
           "enfants": [
            {
             "t": "Obstacle : **drainage en urgence**, sans retarder les antibiotiques",
-            "style": "info"
+            "style": "urgence"
            }
           ]
          }
