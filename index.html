@@ -1090,6 +1090,29 @@ p,li{text-wrap:pretty}
 .demo-end{align-items:center;text-align:center;padding:40px 26px}
 .demo-end p{margin:0;max-width:32em;color:var(--ink-2);line-height:1.55;text-wrap:balance}
 .demo-score{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.land-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--ok-soft);color:var(--ok);font-size:14.5px;font-weight:600}
+.land-badge b{padding:3px 10px;border-radius:99px;background:var(--ok);color:#fff;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.land-chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.land-chain li{position:relative;display:flex;flex-direction:column;gap:12px}
+.land-chain li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:62%;font-size:20px;color:var(--sky-2);font-weight:700}
+.land-chain-h{display:flex;align-items:center;gap:10px;font-size:16px}
+.land-chain-h .land-j{margin:0}
+.land-chain-c{flex:1;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--surface);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.land-chain-c p{margin:0;font-size:15.5px;line-height:1.5}
+.land-chain-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.land-chain-tags code{font:700 13px var(--font);padding:2px 8px;border-radius:6px;background:var(--sky);color:var(--sky-ink)}
+.land-points{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:8px}
+.land-points b{font-size:17px}
+.land-points p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.land-free{display:flex;align-items:center;gap:48px;padding:44px 56px;border-radius:28px;background:var(--ok-soft)}
+.land-free-big{flex:none;font-size:96px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--ok)}
+.land-free-t{display:flex;flex-direction:column;gap:12px}
+.land-free h2{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.025em}
+.land-free p{margin:0;font-size:16.5px;line-height:1.55;color:var(--ink-2);max-width:40em}
+.land-free ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;font-size:15px}
+.land-free li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
+@media (max-width:980px){.land-badge{align-self:center}.land-chain{grid-template-columns:1fr;gap:20px}.land-chain li::after{display:none}.land-points{grid-template-columns:1fr;gap:18px;text-align:center}.land-free{flex-direction:column;text-align:center;gap:18px;padding:36px 24px}.land-free ul{justify-content:center}.land-free p{text-wrap:balance}}
+@media (max-width:560px){.land-free-big{font-size:72px}.land-free h2{font-size:28px}.land-free ul{flex-direction:column;align-items:center}}
 @media (max-width:980px){.land-hero{grid-template-columns:1fr;gap:32px}.land-intro{text-align:center;align-items:center}.land-go{justify-content:center}.land-card{max-width:460px;width:100%;margin:0 auto}.land-steps{grid-template-columns:repeat(2,1fr)}.land-steps li::after{display:none}}
 @media (max-width:560px){.land{gap:64px;padding-top:6px}.land-intro h1{font-size:38px}.land-lead{font-size:17px}.land-nums{grid-template-columns:repeat(2,1fr);text-align:left}.land-head h2,.land-end h2{font-size:30px}.land-steps{grid-template-columns:1fr}.demo-box{padding:18px 16px}.demo-fiche{max-height:460px}.land-end{padding:40px 20px;border-radius:22px}}
 </style>
@@ -1611,12 +1634,28 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
   return h("div",{class:"land"},
     h("section",{class:"land-hero"},
       h("div",{class:"land-intro"},
-        h("div",{class:"t-eyebrow"},"Un projet Sleeping Room"),
+        h("div",{class:"land-badge"},h("b",{},"Gratuit"),h("span",{},"pour tous les étudiants")),
         h("h1",{},"Révise les EDN, item par item."),
-        h("p",{class:"land-lead"},"Une fiche et des questions pour chacun des 367 items. Thalamus te fait revenir dessus au bon moment, jusqu'au jour des épreuves."),
+        h("p",{class:"land-lead"},"Une fiche et des questions pour chacun des 367 items, construites sur les objectifs officiels du programme. Thalamus te fait revenir dessus au bon moment, jusqu'au jour des épreuves."),
         h("div",{class:"land-go"},h("button",{class:"t-btn",type:"button",onclick:function(){landGo("essai")}},"Essayer sans compte"),h("a",{class:"t-btn ghost",href:"#guide"},"Lire le guide")),
-        h("ul",{class:"land-nums"},h("li",{},h("b",{},"367"),"items du programme"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),nf?h("li",{},h("b",{},String(nf)),"fiches en ligne"):null,h("li",{},h("b",{},"0 €"),"pour tous les étudiants"))),
+        h("ul",{class:"land-nums"},h("li",{},h("b",{},"367"),"items du programme"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),nf?h("li",{},h("b",{},String(nf)),"fiches en ligne"):null,h("li",{},h("b",{},"2 717"),"objectifs de rang A"))),
       h("div",{class:"land-card"},card)),
+    h("section",{class:"land-sec"},
+      h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Le programme officiel"),h("h2",{},"Chaque question vise un objectif du programme."),h("p",{},"Le programme des EDN fixe pour chaque item des objectifs de connaissance. Thalamus part de ces objectifs pour écrire les fiches, puis les questions.")),
+      h("ol",{class:"land-chain"},
+        h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"1"),h("b",{},"L'objectif officiel")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("code",{},"OIC-161-10"),rangTag("A")),h("p",{},"Connaître le traitement des cystites aiguës simples, dont le suivi et la prévention des récidives."))),
+        h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"2"),h("b",{},"La section de la fiche")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("span",{class:"small muted"},"Item 161 · Traitement de la cystite aiguë simple")),h("p",{},"En premier choix, fosfomycine-trométamol en dose unique, puis pivmécillinam. Jamais de fluoroquinolone."))),
+        h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"3"),h("b",{},"La question")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("span",{class:"tag"},"QRU"),rangTag("A")),h("p",{},"Une femme de 27 ans présente une cystite aiguë simple. Quel traitement prescris-tu en première intention ?"),
+          h("button",{class:"linkb",type:"button",onclick:function(){var k=DEMO.qids.indexOf("161-0019");DEMO.tab="qcm";DEMO.i=k<0?0:k;demoPaint();landGo("essai")}},"Répondre à cette question")))),
+      h("div",{class:"land-points"},
+        h("div",{},h("b",{},"4 872 objectifs, 367 items"),h("p",{},"Tous ceux de l'arrêté du 24 juillet 2023. Les 2 717 objectifs de rang A, attendus de tous les étudiants, passent en premier.")),
+        h("div",{},h("b",{},"Les ressources de référence"),h("p",{},"Les fiches sont rédigées d'après les référentiels des collèges d'enseignants et les ressources nationales du programme. Les sources de chaque fiche sont indiquées.")),
+        h("div",{},h("b",{},"Ton suivi, objectif par objectif"),h("p",{},"Comme chaque question vise un objectif, tu vois ce que tu maîtrises et ce qu'il te reste à revoir. Une erreur se signale en un clic.")))),
+    h("section",{class:"land-free"},
+      h("div",{class:"land-free-big"},"0 €"),
+      h("div",{class:"land-free-t"},h("h2",{},"Gratuit, pour tous les étudiants."),
+        h("p",{},"Thalamus est un projet de Sleeping Room, une initiative à but non lucratif pensée par des étudiants, pour des étudiants. Tu as accès à tout, dès la création de ton compte."),
+        h("ul",{},h("li",{},"Toutes les fiches et toutes les questions"),h("li",{},"Aucun abonnement, aucune publicité"),h("li",{},"Aucune carte bancaire demandée")))),
     h("section",{class:"land-sec"},
       h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"La méthode"),h("h2",{},"Apprendre en se testant."),h("p",{},"Tu retiens mieux en répondant à des questions qu'en relisant. Thalamus organise ces questions dans le temps, item par item.")),
       h("ol",{class:"land-steps"},
@@ -1635,9 +1674,9 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
         space(ILL_REV,"Un suivi de tes erreurs","Tes erreurs reviennent dans les séries suivantes. Tu vois où tu en es pour chaque objectif, et ta révision du jour est prête chaque matin."))),
     h("section",{class:"land-end"},
       h("h2",{},"Prêt à commencer ?"),
-      h("p",{},"Une adresse mail suffit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils."),
+      h("p",{},"Une adresse mail suffit, c'est gratuit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils."),
       h("button",{class:"t-btn light",type:"button",onclick:landSignup},"Créer mon compte"),
-      h("p",{class:"land-small"},"Thalamus est gratuit. C'est un projet de Sleeping Room, une initiative à but non lucratif.")))}
+      h("p",{class:"land-small"},"Un projet Sleeping Room.")))}
 function demoPaint(){var el=DEMO.el;if(!el)return;el.replaceChildren();
   var tab=function(k,t){return h("button",{type:"button",role:"tab","aria-selected":String(DEMO.tab===k),onclick:function(){DEMO.tab=k;demoPaint()}},t)};
   el.append(h("div",{class:"auth-tabs demo-tabs",role:"tablist","aria-label":"Essai"},tab("fiche","La fiche"),tab("qcm",DEMO.qids.length+" questions")));
