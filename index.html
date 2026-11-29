@@ -1046,8 +1046,8 @@ p,li{text-wrap:pretty}
 .land-head p{margin:0;font-size:17px;line-height:1.55;color:var(--ink-2);text-wrap:balance}
 .land-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:st}
 .land-steps li{position:relative;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--surface);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
-.land-steps li:not(:last-child)::after{content:"";position:absolute;top:38px;right:-13px;width:10px;height:2px;background:var(--sky-2)}
-.land-j{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--sky);color:var(--sky-ink);margin-bottom:6px}
+.land-steps li:not(:last-child)::after{content:"";position:absolute;top:38px;right:-13px;width:10px;height:2px;background:var(--salmon)}
+.land-j{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--salmon-soft);color:var(--salmon-text);margin-bottom:6px}
 .land-steps b{font-size:18px}
 .land-steps p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .land-spaces .t-space-b{align-items:center;text-align:center}
@@ -1093,7 +1093,7 @@ p,li{text-wrap:pretty}
 .demo-score{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
 .land-chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .land-chain li{position:relative;display:flex;flex-direction:column;gap:12px}
-.land-chain li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:62%;font-size:20px;color:var(--sky-2);font-weight:700}
+.land-chain li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:62%;font-size:20px;color:var(--salmon);font-weight:700}
 .land-chain-h{display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px}
 .land-chain-h .land-j{margin:0}
 .land-chain-c{flex:1;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--surface);display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
@@ -1110,6 +1110,8 @@ p,li{text-wrap:pretty}
 .land-free p{margin:0;font-size:16.5px;line-height:1.55;color:var(--ink-2);max-width:40em;text-wrap:balance}
 .land-free ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-weight:600;font-size:15px}
 .land-free li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
+:root[data-theme="dark"] .land-j{color:#f6c9cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .land-j{color:#f6c9cd}}
 @media (max-width:980px){.land-chain{grid-template-columns:1fr;gap:20px}.land-chain li::after{display:none}.land-points{grid-template-columns:1fr;gap:18px;text-align:center}.land-free{flex-direction:column;text-align:center;gap:18px;padding:36px 24px}.land-free ul{justify-content:center}.land-free p{text-wrap:balance}}
 @media (max-width:560px){.land-free-big{font-size:72px}.land-free h2{font-size:28px}.land-free ul{flex-direction:column;align-items:center}}
 .demo-qs{gap:20px}
@@ -1639,10 +1641,16 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
     h("section",{class:"land-hero"},
       h("div",{class:"t-eyebrow"},"Un projet Sleeping Room"),
       h("h1",{},"Prépare tes EDN autrement."),
-      h("p",{class:"land-lead"},"Une fiche et des questions pour chacun des 367 items, construites sur les objectifs officiels du programme. Tu apprends en te testant, et Thalamus te fait revenir sur chaque item au bon moment, jusqu'au jour des épreuves."),
+      h("p",{class:"land-lead"},"Une fiche et des questions pour chaque item, qui reviennent au bon moment."),
       h("div",{class:"land-card"},card),
       h("p",{class:"land-try"},"Tu veux d'abord voir ? ",h("button",{class:"linkb",type:"button",onclick:function(){landGo("essai")}},"Essaie sans compte"),", ou ",h("a",{href:"#guide"},"lis le guide"),"."),
       h("ul",{class:"land-nums"},h("li",{},h("b",{},"367"),"items du programme"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),nf?h("li",{},h("b",{},String(nf)),"fiches en ligne"):null,h("li",{},h("b",{},"2 717"),"objectifs de rang A"))),
+    h("section",{class:"land-sec"},
+      h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Thalamus"),h("h2",{},"Tout le programme, au même endroit.")),
+      h("div",{class:"t-spaces land-spaces"},
+        space(ILL_APP,"Des fiches","Une fiche par item, rattachée aux objectifs officiels de l'arrêté de 2023. Tu peux n'afficher que le rang A."),
+        space(ILL_ENT,"Un entraînement au format des EDN","QRU, QRM, QRP, QROC, zones à pointer, dossiers progressifs et KFP. Chaque série est notée comme aux épreuves, avec la note validante de rang A."),
+        space(ILL_REV,"Un suivi de tes erreurs","Tes erreurs reviennent dans les séries suivantes. Tu vois où tu en es pour chaque objectif, et ta révision du jour est prête chaque matin."))),
     h("section",{class:"land-sec"},
       h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Le programme officiel"),h("h2",{},"Chaque question vise un objectif du programme."),h("p",{},"Le programme des EDN fixe pour chaque item des objectifs de connaissance. Thalamus part de ces objectifs pour écrire les fiches, puis les questions.")),
       h("ol",{class:"land-chain"},
@@ -1669,12 +1677,6 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
     h("section",{class:"land-sec",id:"essai"},
       h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Sans compte"),h("h2",{},"Essaie Thalamus."),h("p",{},"Lis la fiche de l'item "+DEMO.item+", puis réponds à des questions de chaque format, comme aux épreuves. Rien n'est enregistré.")),
       DEMO.el),
-    h("section",{class:"land-sec"},
-      h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Avec ton compte"),h("h2",{},"Tout le programme, au même endroit.")),
-      h("div",{class:"t-spaces land-spaces"},
-        space(ILL_APP,"Des fiches","Une fiche par item, rattachée aux objectifs officiels de l'arrêté de 2023. Tu peux n'afficher que le rang A."),
-        space(ILL_ENT,"Un entraînement au format des EDN","QRU, QRM, QRP, QROC, zones à pointer, dossiers progressifs et KFP. Chaque série est notée comme aux épreuves, avec la note validante de rang A."),
-        space(ILL_REV,"Un suivi de tes erreurs","Tes erreurs reviennent dans les séries suivantes. Tu vois où tu en es pour chaque objectif, et ta révision du jour est prête chaque matin."))),
     h("section",{class:"land-end"},
       h("h2",{},"Prêt à commencer ?"),
       h("p",{},"Une adresse mail suffit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils."),
