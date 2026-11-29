@@ -989,13 +989,13 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .xappr-k{background:var(--salmon);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:3px}
 .xappr-obj{margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--bar);background:var(--surface-2);border-radius:0 3px 3px 0;font-size:14px}
 .xappr-obj>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:3px 0}
-.xcours-w{max-width:960px}
+.xcours-box{max-width:1100px}
 .xcours,.xappr-rev .xcours{font-family:var(--font)}
 .xcours .fsec{margin-bottom:6px;padding:22px 26px 14px;border:1px solid var(--line);border-radius:14px}
 .xcours .fsec>header{margin-bottom:14px}
 .xcours .fsec h2{font-size:calc(21px*var(--tz,1))}
 .xcours .fsec p,.xcours .fsec ul.fl,.xcours .fsec ol.fl{max-width:none}
-.xappr-rev .xcours{max-width:960px}
+.xappr-rev .xcours{max-width:1100px}
 @media(max-width:640px){.xcours .fsec{padding:14px 14px 8px;border:0;border-radius:0;margin:0 -16px}}.xappr-rev{margin:14px 0 4px}.xappr-rev .fsec{margin-top:10px}
 .t-appr p{margin:6px 0 0}
 .t-todo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:20px 24px;border-radius:18px;background:var(--sky);color:var(--ink);margin:0 0 28px}
@@ -4134,7 +4134,7 @@ function apprSecBody(ex,k){var A=ex.appr,e=A.etapes[k];var f=apprFiche(A.item).f
   return h("div",{class:"fread xcours"},sec)}
 function apprObjs(ex,k){var s=gs("__seance"),lib={};s.questions.forEach(function(q){if(q.objectif)lib[q.objectif.code]=q.objectif});
   return h("div",{class:"xappr-obj"},ex.appr.etapes[k].codes.map(function(c){var o=lib[c]||{code:c};return h("div",{},rangTag(o.rang),h("span",{},o.libelle||c),h("code",{class:"small muted"},c))}))}
-function apprCours(ex,k){var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h("div",{});
+function apprCours(ex,k){var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h("div",{class:"xcours-box"});
   box.append(h("div",{class:"xbarq"},(S.seanceTitre||"Apprentissage")+" — étape "+(k+1)+" sur "+n));
   var hd=(h("div",{class:"xappr-h"},h("span",{class:"xappr-k"},"Cours"),h("span",{},"Lis ce bloc, puis réponds à "+plural(e.qids.length,"question")+" dessus. Le cours ne s'affiche plus pendant les questions.")));
   var w=h("div",{class:"xcours-w"});box.append(w);w.append(hd,apprObjs(ex,k),apprSecBody(ex,k));
