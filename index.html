@@ -1145,6 +1145,17 @@ p,li{text-wrap:pretty}
 .ef-end p{margin:0 0 6px;color:var(--ink-2);text-wrap:balance}
 @media (max-width:900px){.land-prevs{grid-template-columns:1fr;gap:20px;margin-top:-150px;padding:0 4px}.land-band{padding-bottom:170px}.land-prev-l{display:none}}
 @media (max-width:560px){.land-band{margin-top:-14px;padding:44px 18px 220px}.land-band h1{font-size:40px}.land-nums-big{grid-template-columns:1fr 1fr;gap:22px 8px}.land-nums-big b{font-size:34px}.ef-head h1{font-size:30px}}
+.land-what{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1180px;width:100%;margin:0 auto}
+.land-what article{border:1px solid var(--line);border-radius:24px;padding:28px 30px;background:var(--surface);display:flex;flex-direction:column;gap:14px}
+.land-what-h{display:flex;align-items:center;justify-content:center;gap:12px}
+.land-what h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.land-what ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15.5px;line-height:1.45}
+.land-what li{display:flex;gap:10px}
+.land-what li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--salmon-soft);color:var(--salmon-text);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.land-what p{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+:root[data-theme="dark"] .land-what li::before{color:#f6c9cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .land-what li::before{color:#f6c9cd}}
+@media (max-width:900px){.land-what{grid-template-columns:1fr}.land-what article{padding:22px 20px}}
 @media (max-width:980px){.land-chain{grid-template-columns:1fr;gap:20px}.land-chain li::after{display:none}.land-points{grid-template-columns:1fr;gap:18px;text-align:center}.land-free{flex-direction:column;text-align:center;gap:18px;padding:36px 24px}.land-free ul{justify-content:center}.land-free p{text-wrap:balance}}
 @media (max-width:560px){.land-free-big{font-size:72px}.land-free h2{font-size:28px}.land-free ul{flex-direction:column;align-items:center}}
 .demo-qs{gap:20px}
@@ -1683,6 +1694,13 @@ function landView(card){
       h("a",{class:"land-prev",href:"#fiche-essai"},h("div",{class:"land-prev-l"},h("b",{},"Une fiche"),h("span",{},"Item 161 · Infections urinaires")),h("div",{class:"land-prev-f"},h("img",{src:"accueil/apercu-fiche.webp",alt:"Aperçu d'une fiche de Thalamus",loading:"eager"}),h("span",{class:"t-btn"},"Lire la fiche ›"))),
       h("a",{class:"land-prev",href:"#essai/1"},h("div",{class:"land-prev-l"},h("b",{},"Une question corrigée"),h("span",{},"QRM · correction immédiate")),h("div",{class:"land-prev-f"},h("img",{src:"accueil/apercu-qcm.webp",alt:"Aperçu de l'écran d'épreuve de Thalamus",loading:"eager"}),h("span",{class:"t-btn"},"Essayer les 9 questions ›")))),
     h("ul",{class:"land-nums land-nums-big"},h("li",{},h("b",{class:"g"},"0 €"),"gratuit"),h("li",{},h("b",{},"367"),"items"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),h("li",{},h("b",{},"9"),"formats de question à essayer")),
+    h("div",{class:"land-what"},
+      h("article",{},h("div",{class:"land-what-h"},h("span",{class:"t-picto"},icon("fiches",22)),h("h2",{},"Dans une fiche")),
+        h("ul",{},h("li",{},"Les objectifs officiels de l'item, rang A et rang B signalés"),h("li",{},"Définitions, diagnostic, examens et traitement, en listes et en tableaux"),h("li",{},"Les pièges classiques et un encadré « À retenir »"),h("li",{},"Le raisonnement de l'item, pour relier les notions entre elles")),
+        h("p",{},h("b",{},"Sources. "),"Les référentiels des collèges d'enseignants (le Pilly pour les maladies infectieuses, par exemple), les recommandations officielles et les ressources nationales du programme. Elles sont listées en fin de fiche.")),
+      h("article",{},h("div",{class:"land-what-h"},h("span",{class:"t-picto"},icon("qcm",22)),h("h2",{},"Dans les questions")),
+        h("ul",{},h("li",{},"Tous les formats des EDN : QRU, QRM, QRP, QROC, TCS, zones à pointer, dossiers progressifs et KFP"),h("li",{},"Chaque question vise un objectif officiel, de rang A ou B"),h("li",{},"Une explication pour chaque proposition, puis le contexte et le raisonnement"),h("li",{},"La notation des épreuves, avec la note validante de rang A")),
+        h("p",{},h("b",{},"Sources. "),"Les mêmes que les fiches. Chaque question passe un vérificateur automatique avant d'entrer dans la banque, et tu peux signaler une erreur en un clic."))),
     h("section",{class:"land-join",id:"compte"},
       h("div",{class:"land-head"},h("h2",{},"Crée ton compte."),h("p",{},"Une adresse mail suffit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils.")),
       h("div",{class:"land-card"},card)),
