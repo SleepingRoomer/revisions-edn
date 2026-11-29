@@ -673,6 +673,28 @@ ol.plain{margin:0;padding-left:20px;line-height:1.7}
 .fsec b{color:var(--ink)}
 .fsec .qfigs{margin:14px 0 6px}
 .ftable{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:var(--r-sm)}
+/* Raisonnement de l'item : les questions à se poser en parcours numéroté ; les pièges en cartes à retourner */
+.fparc{list-style:none;margin:8px 0 16px;padding:0}
+.fparc>li{position:relative;display:flex;gap:12px;padding:0 0 14px}
+.fparc>li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:2px;border-left:2px solid var(--sky-2)}
+.fparc-n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--bar);color:var(--bar-ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.fparc-t{flex:1;padding-top:5px;line-height:1.55}
+.fparc-t>b:first-child{display:block;font-size:15.5px;margin-bottom:2px;color:var(--ink)}
+.fpg-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
+@media (max-width:640px){.fpg-bar>.grow{flex-basis:100%}}
+.fpieges{margin:0 0 14px;padding-left:20px}.fpieges li{margin:0 0 6px}
+.fpieges .fpg-n,.fpieges .fpg-hint{display:none}
+.fpieges.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fpieges.cards>li{margin:0;display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line-strong);border-top:4px solid var(--bad);border-radius:var(--r-sm);background:var(--surface);padding:10px 12px;cursor:pointer;line-height:1.5;font-size:14.5px}
+.fpieges.cards>li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fpieges.cards .fpg-n{display:block;font-size:12px;font-weight:700;color:var(--bad);text-transform:uppercase;letter-spacing:.04em}
+.fpieges.cards .fpg-hint{display:block;margin-top:auto;font-size:12px;color:var(--ink-3)}
+.fpieges.cards>li:not(.vu) .fpg-t b{color:transparent;background:var(--line);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fpieges.cards>li:not(.vu) .fpg-t b *{visibility:hidden}
+.fpieges.cards>li.vu{border-top-color:var(--ok-bar);background:var(--surface-2);cursor:default}
+.fpieges.cards>li.vu .fpg-hint{visibility:hidden}
+.fpieges.cards>li.vu .fpg-t b{color:var(--ink);background:color-mix(in srgb,var(--ok-soft) 70%,transparent);border-radius:3px}
+@media print{.fpieges.cards>li .fpg-t b{color:inherit!important;background:none!important}.fpg-bar{display:none}}
 /* Algorithmes des fiches (bloc « algo ») : arbre de décision en HTML/CSS ; une version en cartes pour le téléphone */
 .falgo{margin:10px 0 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px 12px 14px}
 .falgo>figcaption{font-weight:700;text-align:center;margin:0 0 14px;font-size:15.5px}
@@ -1802,7 +1824,7 @@ function demoFicheBody(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={}
   var secs=(f.sections||[]).filter(function(s){return s.blocs&&s.blocs.length&&s.type!=="sources"&&s.type!=="complement"&&(!A||hasA(s))});
   var body=h("div",{class:"fread ef-body"});
   secs.forEach(function(s){var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:"")},h("header",{},h("h2",{},s.titre||"Introduction"),s.rang?rangTag(s.rang):null));var skip=false;var mixed=A&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-    s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});body.append(sec)});
+    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});body.append(sec)});
   return body}
 /* Lecture d'une fiche sans compte (#fiche-essai). */
 function essaiFicheView(){demoLoad();if(DEMO.state!=="ok")return DEMO.state==="err"?h("div",{class:"auth"},h("h1",{},"La fiche n'a pas pu être chargée."),h("p",{class:"auth-lead"},"Vérifie ta connexion internet."),h("a",{class:"t-btn",href:"#today"},"Retour à l'accueil")):loadingCard();
@@ -2514,7 +2536,23 @@ function leaf(tag,attrs,t,path,auto,X){var b=boldRanges(t,auto);var mine=[];
   if(X)(X.byPath[path]||[]).forEach(function(a){if(a.e>b.plain.length)return;X.found[a.id]=1;mine.push(a)});
   mine.sort(function(x,y){return x.s-y.s});var keep=[];var last=0;mine.forEach(function(a){if(a.s>=last){keep.push(a);last=a.e}});
   attrs=attrs||{};if(X)attrs["data-p"]=path;return h(tag,attrs,leafNodes(b,keep))}
-function ficheList(b,path,X){function li(x,p){return h("li",{},leaf("span",{},x.t,p,true,X),x.sub&&x.sub.length?h("ul",{},x.sub.map(function(y,j){return li(y,p+"."+j)})):null)}
+/* Listes particulières de la section « Raisonnement de l'item » : repérées d'après le sous-titre qui les précède (marque non enregistrée). */
+function markBlocs(blocs){var last=null;(blocs||[]).forEach(function(b){if(b.type==="h3"){last=b;return}
+  if(b.type!=="ul"||!last)return;var v=last.style==="piege"||/^pi[èe]ges?\b/i.test(last.t||"")?"pieges":/questions? à se poser/i.test(last.t||"")?"parcours":null;
+  if(v)Object.defineProperty(b,"$v",{value:v,enumerable:false,configurable:true,writable:true});last=null})}
+function ficheParcours(b,path,X){return h("ol",{class:"fparc"},(b.items||[]).map(function(x,i){return h("li",{},h("span",{class:"fparc-n","aria-hidden":"true"},String(i+1)),leaf("div",{class:"fparc-t"},x.t,path+"/"+i,false,X))}))}
+function fichePieges(b,path,X){var cards=LS.get("edn-pieges-cartes",true)!==false;
+  var list=h("ol",{class:"fpieges"+(cards?" cards":"")},(b.items||[]).map(function(x,i){var hasB=/\*\*[^*]+\*\*/.test(x.t||"");
+    var li=h("li",{class:hasB?null:"vu",tabindex:cards&&hasB?"0":null,role:cards&&hasB?"button":null,"aria-label":cards&&hasB?"Piège "+(i+1)+" : toucher pour révéler":null},
+      h("span",{class:"fpg-n"},"Piège "+(i+1)),leaf("div",{class:"fpg-t"},x.t,path+"/"+i,false,X),cards&&hasB?h("span",{class:"fpg-hint"},"Toucher pour révéler"):null);
+    if(cards&&hasB){var flip=function(ev){if(ev&&ev.target&&ev.target.closest&&ev.target.closest("mark"))return;li.classList.toggle("vu")};li.addEventListener("click",flip);li.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();flip()}})}
+    return li}));
+  var bar=h("div",{class:"fpg-bar"},cards?h("span",{class:"small muted grow"},"Le mot-clé de chaque piège est caché : retrouve-le, puis touche la carte."):h("span",{class:"grow"}),
+    cards?h("button",{class:"btn sm ghost",onclick:function(){var all=[].slice.call(list.children);var hide=all.every(function(li){return li.classList.contains("vu")});all.forEach(function(li){li.classList.toggle("vu",!hide)})}},"Tout révéler / masquer"):null,
+    h("button",{class:"btn sm ghost",onclick:function(){LS.set("edn-pieges-cartes",!cards);render()}},cards?"Voir en liste":"Voir en cartes"));
+  return h("div",{class:"fpg"},bar,list)}
+function ficheList(b,path,X){if(b.$v==="parcours")return ficheParcours(b,path,X);if(b.$v==="pieges")return fichePieges(b,path,X);
+function li(x,p){return h("li",{},leaf("span",{},x.t,p,true,X),x.sub&&x.sub.length?h("ul",{},x.sub.map(function(y,j){return li(y,p+"."+j)})):null)}
   return h(b.type==="ol"?"ol":"ul",{class:"fl"},(b.items||[]).map(function(x,i){return li(x,path+"/"+i)}))}
 function ficheBloc(b,it,used,path,X){
   if(b.type==="p")return leaf("p",{},b.t,path,false,X);
@@ -2694,7 +2732,7 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
         can&&!E?h("span",{class:"fsec-act"},h("button",{class:"linkb",onclick:function(ev){annPop({id:annNewId(),p:s.id,note:"",date:new Date().toISOString()},ev.currentTarget,true)}},"Ajouter une note"),
           h("button",{class:"linkb",onclick:function(){startEdit(id,s)}},"Modifier")):null));
     var skipB=false;var mixed=onlyA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-    s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;add(sec,ficheBloc(b,it,used,s.id+"/"+bi,X))});
+    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;add(sec,ficheBloc(b,it,used,s.id+"/"+bi,X))});
     var rest=ics.filter(function(ic){return !used[ic.id]});if(rest.length){rest.forEach(function(ic){used[ic.id]=1});add(sec,figures(rest.map(function(ic){return icoView(it,ic)}),true))}
     anns.filter(function(a){return a.s==null&&a.p===s.id}).forEach(function(a){X.found[a.id]=1;
       sec.append(h("div",{class:"fnote mine","data-note":a.id},h("div",{class:"row",style:"gap:8px;align-items:flex-start"},h("div",{class:"grow"},h("b",{},"Ma note"),h("p",{},a.note||"")),
