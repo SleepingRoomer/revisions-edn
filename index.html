@@ -1090,8 +1090,6 @@ p,li{text-wrap:pretty}
 .demo-end{align-items:center;text-align:center;padding:40px 26px}
 .demo-end p{margin:0;max-width:32em;color:var(--ink-2);line-height:1.55;text-wrap:balance}
 .demo-score{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
-.land-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--ok-soft);color:var(--ok);font-size:14.5px;font-weight:600}
-.land-badge b{padding:3px 10px;border-radius:99px;background:var(--ok);color:#fff;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
 .land-chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .land-chain li{position:relative;display:flex;flex-direction:column;gap:12px}
 .land-chain li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:62%;font-size:20px;color:var(--sky-2);font-weight:700}
@@ -1111,8 +1109,13 @@ p,li{text-wrap:pretty}
 .land-free p{margin:0;font-size:16.5px;line-height:1.55;color:var(--ink-2);max-width:40em}
 .land-free ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;font-size:15px}
 .land-free li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
-@media (max-width:980px){.land-badge{align-self:center}.land-chain{grid-template-columns:1fr;gap:20px}.land-chain li::after{display:none}.land-points{grid-template-columns:1fr;gap:18px;text-align:center}.land-free{flex-direction:column;text-align:center;gap:18px;padding:36px 24px}.land-free ul{justify-content:center}.land-free p{text-wrap:balance}}
+@media (max-width:980px){.land-chain{grid-template-columns:1fr;gap:20px}.land-chain li::after{display:none}.land-points{grid-template-columns:1fr;gap:18px;text-align:center}.land-free{flex-direction:column;text-align:center;gap:18px;padding:36px 24px}.land-free ul{justify-content:center}.land-free p{text-wrap:balance}}
 @media (max-width:560px){.land-free-big{font-size:72px}.land-free h2{font-size:28px}.land-free ul{flex-direction:column;align-items:center}}
+.demo-qs{gap:20px}
+.demo-qs-lead{margin:0;font-size:16px;line-height:1.55;text-align:center;color:var(--ink-2);text-wrap:balance}
+.demo-fmts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.demo-fmts li{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:var(--surface-2);font-size:14px;color:var(--ink-2)}
+.demo-fmts b{font-size:17px;color:var(--ink)}
 @media (max-width:980px){.land-hero{grid-template-columns:1fr;gap:32px}.land-intro{text-align:center;align-items:center}.land-go{justify-content:center}.land-card{max-width:460px;width:100%;margin:0 auto}.land-steps{grid-template-columns:repeat(2,1fr)}.land-steps li::after{display:none}}
 @media (max-width:560px){.land{gap:64px;padding-top:6px}.land-intro h1{font-size:38px}.land-lead{font-size:17px}.land-nums{grid-template-columns:repeat(2,1fr);text-align:left}.land-head h2,.land-end h2{font-size:30px}.land-steps{grid-template-columns:1fr}.demo-box{padding:18px 16px}.demo-fiche{max-height:460px}.land-end{padding:40px 20px;border-radius:22px}}
 </style>
@@ -1562,10 +1565,11 @@ function renderShellAncien(){var r=route();var cur={correction:tool("suivi")?"su
 function initials(){var n=(S.name||(SB.profil&&SB.profil.pseudo)||"").trim();if(!n)return "?";var p=n.split(/\s+/);return (p[0][0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase()}
 function nameLines(){var n=(S.name||"").trim();if(!n)return h("div",{},"Candidat");var p=n.split(/\s+/);return h("div",{},p[0],p.length>1?h("br"):null,p.slice(1).join(" "))}
 
-function render(){var r=route();var exam=r.tab==="epreuve"||r.tab==="correction";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null}if(FA.tb||FA.pop)faClose();
+function render(){var r=route();var exam=r.tab==="epreuve"||r.tab==="correction"||r.tab==="essai";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null}if(FA.tb||FA.pop)faClose();
   if(!exam&&S.exam&&(!S.exam.finished||S.exam.savedAll()))S.exam=null;
   if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();var app=document.getElementById("app");var view;
-  if(r.tab==="guide")view=guideView();
+  if(r.tab==="essai")view=essaiRoute(r.arg);
+  else if(r.tab==="guide")view=guideView();
   else if(!sbSes()||sbNeedProfil())view=authView();
   else if(S.dbState==="loading")view=h("div",{class:"empty"},GH.cfg?"Chargement de tes données depuis GitHub…":"Chargement…");
   else if(S.dbState==="off")view=offView();
@@ -1618,11 +1622,10 @@ function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();var c
   if(s)return h("div",{class:"auth"},h("h1",{},"Bienvenue sur Thalamus."),card);
   return landView(card)}
 /* ---------- Accueil sans compte : présentation de Thalamus et essai sur un item (29/11) ---------- */
-var DEMO={item:"161",titre:"Infections urinaires de l'enfant et de l'adulte",qids:["161-0002","161-0009","161-0019","161-0025","161-0035"],state:"",fiche:null,qs:[],tab:"fiche",onlyA:false,i:0,sel:{},done:{},el:null};
+var DEMO={item:"161",titre:"Infections urinaires de l'enfant et de l'adulte",state:"",fiche:null,tab:"fiche",onlyA:false,el:null};
 function demoLoad(){if(DEMO.state==="loading"||DEMO.state==="ok")return;DEMO.state="loading";
   function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
-  Promise.all([get(FL.base+DEMO.item+".json"),get(BQ.base+DEMO.item+".json")]).then(function(x){DEMO.fiche=demoClean(x[0]);var by={};(x[1].questions||[]).forEach(function(q){by[q.id]=q});
-    DEMO.qs=DEMO.qids.map(function(id){return by[id]}).filter(Boolean);DEMO.state="ok";demoPaint()},function(){DEMO.state="err";demoPaint()})}
+  get(FL.base+DEMO.item+".json").then(function(f){DEMO.fiche=demoClean(f);DEMO.state="ok";demoPaint()},function(){DEMO.state="err";demoPaint()})}
 /* Sur la page publique, la fiche d'essai ne cite pas ses sources de travail entre parenthèses. */
 function demoClean(o){if(typeof o==="string")return o.replace(/\s*\((?:figure de |selon )?LiSA\)/g,"").replace(/\(LiSA, /g,"(").replace(/ ?; LiSA résume :/g," :").replace(/^Sources : .*LiSA.*$/,"");if(Array.isArray(o))return o.map(demoClean);if(o&&typeof o==="object"){var r={};Object.keys(o).forEach(function(k){r[k]=demoClean(o[k])});return r}return o}
 function landGo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
@@ -1634,9 +1637,9 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
   return h("div",{class:"land"},
     h("section",{class:"land-hero"},
       h("div",{class:"land-intro"},
-        h("div",{class:"land-badge"},h("b",{},"Gratuit"),h("span",{},"pour tous les étudiants")),
-        h("h1",{},"Révise les EDN, item par item."),
-        h("p",{class:"land-lead"},"Une fiche et des questions pour chacun des 367 items, construites sur les objectifs officiels du programme. Thalamus te fait revenir dessus au bon moment, jusqu'au jour des épreuves."),
+        h("div",{class:"t-eyebrow"},"Un projet Sleeping Room"),
+        h("h1",{},"Prépare tes EDN autrement."),
+        h("p",{class:"land-lead"},"Une fiche et des questions pour chacun des 367 items, construites sur les objectifs officiels du programme. Tu apprends en te testant, et Thalamus te fait revenir sur chaque item au bon moment, jusqu'au jour des épreuves."),
         h("div",{class:"land-go"},h("button",{class:"t-btn",type:"button",onclick:function(){landGo("essai")}},"Essayer sans compte"),h("a",{class:"t-btn ghost",href:"#guide"},"Lire le guide")),
         h("ul",{class:"land-nums"},h("li",{},h("b",{},"367"),"items du programme"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),nf?h("li",{},h("b",{},String(nf)),"fiches en ligne"):null,h("li",{},h("b",{},"2 717"),"objectifs de rang A"))),
       h("div",{class:"land-card"},card)),
@@ -1646,7 +1649,7 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
         h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"1"),h("b",{},"L'objectif officiel")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("code",{},"OIC-161-10"),rangTag("A")),h("p",{},"Connaître le traitement des cystites aiguës simples, dont le suivi et la prévention des récidives."))),
         h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"2"),h("b",{},"La section de la fiche")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("span",{class:"small muted"},"Item 161 · Traitement de la cystite aiguë simple")),h("p",{},"En premier choix, fosfomycine-trométamol en dose unique, puis pivmécillinam. Jamais de fluoroquinolone."))),
         h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"3"),h("b",{},"La question")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("span",{class:"tag"},"QRU"),rangTag("A")),h("p",{},"Une femme de 27 ans présente une cystite aiguë simple. Quel traitement prescris-tu en première intention ?"),
-          h("button",{class:"linkb",type:"button",onclick:function(){var k=DEMO.qids.indexOf("161-0019");DEMO.tab="qcm";DEMO.i=k<0?0:k;demoPaint();landGo("essai")}},"Répondre à cette question")))),
+          h("button",{class:"linkb",type:"button",onclick:function(){S.exam=null;go("#essai/"+Math.max(0,ESSAI.qids.indexOf("161-0019")))}},"Répondre à cette question")))),
       h("div",{class:"land-points"},
         h("div",{},h("b",{},"4 872 objectifs, 367 items"),h("p",{},"Tous ceux de l'arrêté du 24 juillet 2023. Les 2 717 objectifs de rang A, attendus de tous les étudiants, passent en premier.")),
         h("div",{},h("b",{},"Les ressources de référence"),h("p",{},"Les fiches sont rédigées d'après les référentiels des collèges d'enseignants et les ressources nationales du programme. Les sources de chaque fiche sont indiquées.")),
@@ -1664,7 +1667,7 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
         step("J30","Fais le point","Une série qui reprend tous les objectifs, sans relire avant."),
         step("Ensuite","Garde le rythme","Les séries s'espacent quand tu réussis et reviennent vite quand tu bloques."))),
     h("section",{class:"land-sec",id:"essai"},
-      h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Sans compte"),h("h2",{},"Essaie avec l'item "+DEMO.item+"."),h("p",{},DEMO.titre+" : lis la fiche, puis réponds à "+DEMO.qids.length+" questions. Rien n'est enregistré.")),
+      h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Sans compte"),h("h2",{},"Essaie Thalamus."),h("p",{},"Lis la fiche de l'item "+DEMO.item+", puis réponds à des questions de chaque format, comme aux épreuves. Rien n'est enregistré.")),
       DEMO.el),
     h("section",{class:"land-sec"},
       h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Avec ton compte"),h("h2",{},"Tout le programme, au même endroit.")),
@@ -1674,12 +1677,13 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
         space(ILL_REV,"Un suivi de tes erreurs","Tes erreurs reviennent dans les séries suivantes. Tu vois où tu en es pour chaque objectif, et ta révision du jour est prête chaque matin."))),
     h("section",{class:"land-end"},
       h("h2",{},"Prêt à commencer ?"),
-      h("p",{},"Une adresse mail suffit, c'est gratuit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils."),
+      h("p",{},"Une adresse mail suffit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils."),
       h("button",{class:"t-btn light",type:"button",onclick:landSignup},"Créer mon compte"),
       h("p",{class:"land-small"},"Un projet Sleeping Room.")))}
 function demoPaint(){var el=DEMO.el;if(!el)return;el.replaceChildren();
   var tab=function(k,t){return h("button",{type:"button",role:"tab","aria-selected":String(DEMO.tab===k),onclick:function(){DEMO.tab=k;demoPaint()}},t)};
-  el.append(h("div",{class:"auth-tabs demo-tabs",role:"tablist","aria-label":"Essai"},tab("fiche","La fiche"),tab("qcm",DEMO.qids.length+" questions")));
+  el.append(h("div",{class:"auth-tabs demo-tabs",role:"tablist","aria-label":"Essai"},tab("fiche","La fiche"),tab("qcm","Les questions")));
+  if(DEMO.tab==="qcm"){el.append(demoQcm());return}
   if(DEMO.state!=="ok"){el.append(h("div",{class:"demo-box"},h("p",{class:"auth-note"},DEMO.state==="err"?"L'essai n'a pas pu être chargé. Vérifie ta connexion internet.":"Chargement…")));return}
   el.append(DEMO.tab==="fiche"?demoFiche():demoQcm())}
 function demoFiche(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={},X={byPath:{},found:{}},A=DEMO.onlyA;
@@ -1692,27 +1696,47 @@ function demoFiche(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={},X={
   return h("div",{class:"demo-box"},
     h("div",{class:"demo-bar"},h("div",{class:"grow"},h("b",{},"Item "+DEMO.item),h("span",{class:"muted"}," · "+DEMO.titre)),h("div",{class:"chips",role:"group","aria-label":"Affichage"},chip(false,"Toute la fiche"),chip(true,"Rang A seulement"))),
     body,
-    h("div",{class:"demo-foot"},h("span",{},"Fais défiler la fiche, puis teste-toi."),h("button",{class:"t-btn",type:"button",onclick:function(){DEMO.tab="qcm";demoPaint();landGo("essai")}},"Passer aux questions")))}
-function demoQcm(){var qs=DEMO.qs,n=qs.length;if(!n)return h("div",{class:"demo-box"},h("p",{class:"auth-note"},"Les questions ne sont pas disponibles pour le moment."));
-  if(DEMO.i>=n){var pts=0;qs.forEach(function(q){pts+=scoreQ(q,DEMO.sel[q.id]||"").pts});
-    return h("div",{class:"demo-box demo-end"},h("div",{class:"t-eyebrow"},"Résultat"),h("div",{class:"demo-score"},fmtPts(pts)+" / "+n),h("p",{},"Soit "+sur20(pts,n)+". Avec ton compte, ces questions reviennent à J1, J7 et J30, et tes erreurs sont gardées pour la suite."),
-      h("div",{class:"land-go"},h("button",{class:"t-btn",type:"button",onclick:landSignup},"Créer mon compte"),h("button",{class:"t-btn ghost",type:"button",onclick:function(){DEMO.i=0;DEMO.sel={};DEMO.done={};demoPaint();landGo("essai")}},"Recommencer")))}
-  var q=qs[DEMO.i],t=qtype(q),done=!!DEMO.done[q.id],ch=DEMO.sel[q.id]||"",o=q.objectif||{};
-  var props=h("div",{class:"demo-props"},(q.propositions||[]).map(function(p){var on=ch.indexOf(p.l)>=0,ok=isTrue(p);
-    var cls="demo-prop"+(on?" on":"")+(done?(ok?" ok":" ko"):"");
-    return h("button",{type:"button",class:cls,"aria-pressed":String(on),disabled:done||null,onclick:function(){var c=DEMO.sel[q.id]||"";if(t==="QRU")c=on?"":p.l;else c=on?c.replace(p.l,""):(c+p.l).split("").sort().join("");DEMO.sel[q.id]=c;demoPaint()}},
-      h("span",{class:"demo-l"},p.l),h("span",{class:"grow"},h("span",{},p.t),done&&p.exp?h("small",{},p.exp):null),done?h("span",{class:"demo-v"},ok?"Vrai":"Faux"):null)}));
-  var res=null;if(done){var sc=scoreQ(q,ch);var sub=!ch?"Non répondue":sc.motif?sc.motif:t==="QRM"&&sc.disc!=null?(sc.disc===0?"Aucune discordance":plural(sc.disc,"discordance")):"";
-    res=h("div",{class:"demo-res "+(sc.pts>=1?"ok":sc.pts>0?"mid":"bad")},h("b",{},fmtPts(sc.pts)+(sc.pts>1?" points":" point")),sub?h("span",{}," · "+sub):null,h("span",{}," · réponse attendue : "+fmtCorrect(q,sc)));}
-  return h("div",{class:"demo-box"},
-    h("div",{class:"demo-bar"},h("div",{class:"grow"},h("b",{},"Question "+(DEMO.i+1)+" sur "+n),h("span",{class:"muted"}," · "+(t==="QRU"?"QRU, une seule réponse":"QRM, plusieurs réponses possibles"))),o.rang?rangTag(o.rang):null),
-    h("div",{class:"demo-prog"},qs.map(function(x,k){return h("i",{class:k<DEMO.i||(k===DEMO.i&&done)?"on":""})})),
-    h("p",{class:"demo-q"},q.enonce),props,res,
-    done&&q.contexte?h("div",{class:"demo-ctx"},h("b",{},"Le point de cours"),h("p",{},q.contexte)):null,
-    done&&q.raisonnement?h("div",{class:"demo-ctx"},h("b",{},"Le raisonnement"),h("p",{},q.raisonnement)):null,
-    h("div",{class:"demo-foot"},o.libelle?h("span",{},"Objectif : "+o.libelle):h("span",{}),
-      done?h("button",{class:"t-btn",type:"button",onclick:function(){DEMO.i++;demoPaint();landGo("essai")}},DEMO.i+1<n?"Question suivante":"Voir mon résultat")
-        :h("button",{class:"t-btn",type:"button",disabled:!ch||null,onclick:function(){DEMO.done[q.id]=1;demoPaint()}},"Valider")))}
+    h("div",{class:"demo-foot"},h("span",{},"Fais défiler la fiche, puis teste-toi."),h("button",{class:"t-btn",type:"button",onclick:function(){DEMO.tab="qcm";demoPaint();landGo("essai")}},"Voir les questions")))}
+/* Essai sans compte : un échantillon de chaque format de question, dans l'écran d'épreuve de Thalamus. Rien n'est enregistré. */
+var ESSAI={qids:["161-0019","161-0009","161-0018","161-0013","essai-qzp","269-0024","147-0010","147-0011","147-0012"],state:"",serie:null,files:{},img:"",
+  formats:[["QRU","Une seule réponse"],["QRM","Plusieurs réponses possibles"],["QRP","Le nombre de réponses est donné"],["QROC","Une réponse courte à écrire"],["QZP","Une zone à pointer sur une image"],["TCS","Un test de concordance de script"],["KFP","Un cas clinique à éléments clés"]]};
+function essaiQzp(){return {id:"essai-qzp",type:"QZP",dossier:null,propositions:[],
+  enonce:"Une femme de 27 ans, sans antécédent, consulte pour des brûlures mictionnelles et une pollakiurie apparues la veille. Elle n'a ni fièvre ni douleur lombaire. Sur ce schéma de l'appareil urinaire, pointe l'organe atteint.",
+  images:[{url:ESSAI.img,titre:"Schéma de l'appareil urinaire, vue de face",legende:"Reins, uretères, vessie et urètre. Schéma dessiné pour Thalamus."}],
+  qzp:{cibles:[{zone:"Z1",nom:"vessie",x:.3875,y:.7,w:.225,h:.2}]},
+  contexte:"Brûlures mictionnelles et pollakiurie, sans fièvre ni douleur lombaire : c'est le tableau d'une cystite, infection de la vessie (infection urinaire basse). La pyélonéphrite atteint le rein et donne de la fièvre et une douleur lombaire.",
+  raisonnement:"L'absence de fièvre et de douleur lombaire écarte l'atteinte du rein : l'infection reste localisée à la vessie.",
+  objectif:{code:"OIC-161-08",rang:"A",libelle:"Connaître les critères diagnostiques des cystites aiguës (simples, à risque de complication)"}}}
+function essaiLoad(){if(ESSAI.state==="loading"||ESSAI.state==="ok")return;ESSAI.state="loading";
+  function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r})}
+  var items=[];ESSAI.qids.forEach(function(id){var it=id.split("-")[0];if(/^\d+$/.test(it)&&items.indexOf(it)<0)items.push(it)});
+  var img=get("accueil/schema-appareil-urinaire.png").then(function(r){return r.blob()}).then(function(b){return new Promise(function(ok,ko){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=ko;fr.readAsDataURL(b)})});
+  Promise.all([img].concat(items.map(function(it){return get(BQ.base+it+".json").then(function(r){return r.json()}).then(function(d){ESSAI.files[it]=d})}))).then(function(x){ESSAI.img=x[0];
+    var by={};Object.keys(ESSAI.files).forEach(function(it){(ESSAI.files[it].questions||[]).forEach(function(q){by[q.id]=q})});by["essai-qzp"]=essaiQzp();
+    var blocs=[],seen={};var qs=ESSAI.qids.map(function(id){return by[id]}).filter(Boolean).map(function(q,i){var o=JSON.parse(JSON.stringify(q));o.n=i+1;o._qid=null;o._eid=q.id;o._item=q.id==="essai-qzp"?"161":q.id.split("-")[0];o.bloc=q.dossier||null;
+      if(o.bloc&&!seen[o.bloc]){seen[o.bloc]=1;var d=((ESSAI.files[o._item]||{}).dossiers||[]).filter(function(y){return y.id===o.bloc})[0];if(d)blocs.push({id:d.id,type:d.type,enonce:d.enonce,images:d.images});else o.bloc=null}return o});
+    ESSAI.serie={item:"essai",serie:"Essai",virtual:true,essai:true,blocs:blocs,questions:qs};ESSAI.state="ok";render()},function(){ESSAI.state="err";render()})}
+function essaiTitre(Q){var f=ESSAI.files[Q._item];var t=f&&f.titre?String(f.titre):Q._item==="161"?"Infections urinaires de l'enfant et de l'adulte":"";
+  return "Essai sans compte — Item "+Q._item+(t?" · "+(t.length>70?t.slice(0,68)+"…":t):"")}
+function essaiRoute(arg){if(ESSAI.state!=="ok"){essaiLoad();return ESSAI.state==="err"?h("div",{class:"auth"},h("h1",{},"L'essai n'a pas pu être chargé."),h("p",{class:"auth-lead"},"Vérifie ta connexion internet."),h("a",{class:"t-btn",href:"#today"},"Retour à l'accueil")):loadingCard()}
+  if(!S.exam||!S.exam.essai){var i=Math.max(0,Math.min(ESSAI.serie.questions.length-1,parseInt(arg,10)||0));
+    S.exam=decorate({sids:["__essai"],mode:"entrainement",b:0,i:i,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:false,melange:true,essai:true})}
+  return examView(S.exam)}
+function essaiResults(ex){var s=ESSAI.serie,pts=0,mx=s.questions.length;var rows=s.questions.map(function(q){var a=getAns(ex,"__essai",q.n),sc=scoreA(q,a);pts+=sc.pts;var bl=blocOf(s,q);
+    return h("tr",{},h("td",{},String(q.n)),h("td",{},h("b",{},bl&&bl.type==="KFP"?"KFP · "+QT_SHORT[qtype(q)]:QT_SHORT[qtype(q)]||qtype(q))),h("td",{},"Item "+q._item),h("td",{},h("span",{class:"tag "+(sc.pts===1?"ok":sc.pts>0?"mid":"bad")},fmtPts(sc.pts)+" pt")))});
+  var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'essai"));
+  box.append(h("div",{class:"row wrapok",style:"gap:24px;margin:22px 0"},h("div",{},h("div",{class:"score-big"},fmtPts(pts),h("span",{style:"font-size:22px;color:var(--ink-3)"}," / "+mx)),h("div",{class:"small muted",style:"margin-top:4px"},sur20(pts,mx)+" · "+mmss(ex.elapsed))),
+    h("div",{class:"grow small"},"Cet essai n'est pas enregistré. Avec ton compte, chaque question revient au bon moment, et tes erreurs sont gardées pour la suite.")));
+  box.append(h("div",{class:"card tablewrap"},h("table",{class:"grid"},h("thead",{},h("tr",{},h("th",{},"Question"),h("th",{},"Format"),h("th",{},"Item"),h("th",{},"Points"))),h("tbody",{},rows))));
+  box.append(h("div",{class:"xactions"},h("button",{class:"btn ghost left",onclick:function(){S.exam=null;go("#essai")}},"Recommencer"),
+    h("button",{class:"btn navy",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction"),
+    h("button",{class:"xvalid",onclick:function(){S.exam=null;go("#today");setTimeout(landSignup,80)}},"Créer mon compte")));
+  return box}
+function demoQcm(){essaiLoad();var n=ESSAI.qids.length;
+  return h("div",{class:"demo-box demo-qs"},
+    h("p",{class:"demo-qs-lead"},n+" questions tirées de la banque, une de chaque format, dans l'écran d'épreuve de Thalamus. La correction s'affiche après chaque réponse."),
+    h("ul",{class:"demo-fmts"},ESSAI.formats.map(function(f){return h("li",{},h("b",{},f[0]),h("span",{},f[1]))})),
+    h("div",{class:"demo-foot"},h("span",{},"Environ 10 minutes. Rien n'est enregistré."),h("a",{class:"t-btn",href:"#essai"},"Lancer l'essai")))}
 function ownerNote(){return S.owner?null:h("div",{class:"notice",style:"margin-bottom:14px"},"Cette plateforme est personnelle : son contenu n'est visible que par son propriétaire.")}
 function waiting(){return !S.got.items||!S.got.series}
 function loadingCard(){return h("div",{class:"card empty",style:"margin-top:16px"},"Chargement…")}
@@ -1854,7 +1878,7 @@ function serieButton(s){var l=latestOf(s.id);var ready=hasQ(s);var fd={day:"nume
   return h("button",{class:"btn sm "+(due?"salmon":"navy"),onclick:function(){launch([s.id])}},s.serie+" · "+(l?fmtPts(l.points)+"/"+l.max:due?"à faire":fdate(s.date,fd)))}
 
 /* ---------- Exam engine ---------- */
-function gs(sid){return sid==="__carnet"?S.carnetSerie:sid==="__seance"?S.seanceSerie:S.series[sid]}
+function gs(sid){return sid==="__essai"?ESSAI.serie:sid==="__carnet"?S.carnetSerie:sid==="__seance"?S.seanceSerie:S.series[sid]}
 function examKey(sids){return "edn-exam:"+sids.join(",")}
 function newExam(sids){var saved=LS.get(examKey(sids));
   var ex=saved&&!saved.finished?saved:{sids:sids,mode:S.mode,b:0,i:0,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:false,melange:true};
@@ -1866,7 +1890,7 @@ function setAns(ex,sid,n,a){(ex.answers[sid]=ex.answers[sid]||{})[n]=a;persistEx
 function totalQ(ex){return ex.sids.reduce(function(t,sid){return t+((gs(sid)||{}).questions||[]).length},0)}
 function doneIn(ex,sid){var s=gs(sid);return s?s.questions.filter(function(q){return getAns(ex,sid,q.n).done}).length:0}
 function doneQ(ex){return ex.sids.reduce(function(t,sid){return t+doneIn(ex,sid)},0)}
-function persistExam(ex){if(ex.finished||ex.past||ex.carnet)return;LS.set(examKey(ex.sids),{sids:ex.sids,mode:ex.mode,b:ex.b,i:ex.i,answers:ex.answers,elapsed:ex.elapsed,paused:ex.paused,finished:false,started:ex.started,hideTime:ex.hideTime,melange:!!ex.melange})}
+function persistExam(ex){if(ex.finished||ex.past||ex.carnet||ex.essai)return;LS.set(examKey(ex.sids),{sids:ex.sids,mode:ex.mode,b:ex.b,i:ex.i,answers:ex.answers,elapsed:ex.elapsed,paused:ex.paused,finished:false,started:ex.started,hideTime:ex.hideTime,melange:!!ex.melange})}
 function moveTo(ex,b,i){var ms=exSerie(ex,b);if(ms&&!blocGate(ex,ex.sids[b],ms,i)){toast("Dossier progressif : valide la question précédente avant de passer à la suivante.");render();return}ex.b=b;ex.i=i;persistExam(ex);S.navOpen=false;render();window.scrollTo(0,0)}
 function step(ex,dir){var s=exSerie(ex);var i=ex.i+dir,b=ex.b;
   if(i>=s.questions.length){if(b<ex.sids.length-1){b++;i=0}else return}
@@ -1881,7 +1905,7 @@ function buildRecord(ex,sid){var s=gs(sid);var rep=s.questions.map(function(x){v
   var now=new Date().toISOString();
   return {id:sid+"_"+now.replace(/[^0-9]/g,"").slice(0,14),data:{serie_id:sid,item:s.item,serie:s.serie,date:now,debut:ex.started,mode:ex.mode,duree_s:Math.round(ex.elapsed),
     epreuve:ex.sids.join(","),points:Math.round(rep.reduce(function(t,r){return t+r.pts},0)*10)/10,max:rep.length,reponses:rep,melange:ex.melange?true:undefined}}}
-function finishExam(ex){ex.finished=true;ex.paused=false;S.confirm=false;LS.del(examKey(ex.sids));
+function finishExam(ex){ex.finished=true;ex.paused=false;S.confirm=false;if(ex.essai){render();window.scrollTo(0,0);return}LS.del(examKey(ex.sids));
   if(ex.seance){bqFinish(ex);return}
   if(ex.carnet){ex.cres=gs("__carnet").questions.map(function(q){var a=getAns(ex,"__carnet",q.n);return {q:q,sc:scoreA(q,a)}});saveCarnetReviews(ex);render();window.scrollTo(0,0);return}
   ex.records=ex.sids.map(function(sid){return buildRecord(ex,sid)});ex.saved=ex.records.map(function(){return "pending"});saveRecords(ex);render();window.scrollTo(0,0)}
@@ -1922,7 +1946,7 @@ function examHeader(ex){var tot=totalQ(ex),done=ex.finished?tot:doneQ(ex),p=tot?
     h("div",{class:"xprog"},h("div",{class:"pill"},h("i",{style:"width:"+p+"%"}),h("span",{},ex.finished?(ex.review?"Correction":"Terminé"):[h("span",{class:"lbl"},"Progression :\u00a0"),p+" %"]))));
   if(ex.finished){var pts=0,mx=0;ex.sids.forEach(function(sid){var s=gs(sid);s.questions.forEach(function(q){pts+=scoreA(q,getAns(ex,sid,q.n)).pts;mx++})});
     head.append(h("div",{class:"xtime"},h("div",{},h("span",{class:"r lbl"},"Score :"),h("b",{style:"font-weight:700"},fmtPts(pts)+" / "+mx)),h("div",{},h("span",{class:"lbl"},"Durée :"),h("b",{},mmss(ex.elapsed)))));
-    head.append(h("button",{class:"xend",onclick:function(){if(ex.past)go(ex.seance?"#entrainement":"#suivi");else if(ex.review){ex.review=false;render()}else go("#today")}},ex.past?"Quitter la correction":ex.review?"Retour aux résultats":"Quitter l'épreuve"))}
+    head.append(h("button",{class:"xend",onclick:function(){if(ex.past)go(ex.seance?"#entrainement":"#suivi");else if(ex.review){ex.review=false;render()}else if(ex.essai){S.exam=null;go("#today");setTimeout(function(){landGo("essai")},80)}else go("#today")}},ex.past?"Quitter la correction":ex.review?"Retour aux résultats":"Quitter l'épreuve"))}
   else{var budget=tot*secPerQ();
     head.append(h("div",{class:"xtime"+(ex.elapsed>budget?" over":"")},ex.hideTime?h("div",{class:"muted"},"Durée masquée"):[
       h("div",{},h("span",{class:"r lbl"},"Durée écoulée :"),h("b",{id:"xel"},mmss(ex.elapsed))),h("div",{},h("span",{class:"lbl"},"Durée totale :"),h("b",{},mmss(budget)))]),
@@ -1935,7 +1959,7 @@ function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation da
     ex.finished?null:h("button",{class:"eye","aria-pressed":String(!!ex.hideTime),"aria-label":"Masquer la durée",title:"Masquer la durée",onclick:function(){ex.hideTime=!ex.hideTime;persistExam(ex);render()}},svg(ICON_EYE))));
   ex.sids.forEach(function(sid,bi){var s=gs(sid);var it=S.items[s.item]||{};var n=s.questions.length,d=doneIn(ex,sid);
     var cls="blk"+(ex.finished?" done":d===0?"":d<n?" started":" done");
-    nav.append(h("button",{class:cls,onclick:function(){moveTo(ex,bi,bi===ex.b?ex.i:0)}},h("span",{},s.item==="carnet"?"Mes erreurs":s.seance?(S.seanceTitre||"Séance"):"QI "+(bi+1)+" · Item "+(it.num||s.item)+" "+s.serie),h("span",{class:"q"},"Questions "+(ex.finished?n:d)+"/"+n)));
+    nav.append(h("button",{class:cls,onclick:function(){moveTo(ex,bi,bi===ex.b?ex.i:0)}},h("span",{},s.essai?"Essai sans compte":s.item==="carnet"?"Mes erreurs":s.seance?(S.seanceTitre||"Séance"):"QI "+(bi+1)+" · Item "+(it.num||s.item)+" "+s.serie),h("span",{class:"q"},"Questions "+(ex.finished?n:d)+"/"+n)));
     if(bi===ex.b)nav.append(h("div",{class:"sqs"},s.questions.map(function(q,qi){var a=getAns(ex,sid,q.n);var c="sq"+(qi===ex.i?" cur":"");
       if(ex.finished||(ex.mode==="entrainement"&&a.done)){var sc=scoreA(q,a);c+=sc.pts===1?" p1":sc.pts>0?" p5":" p0"}else if(a.done)c+=" ans";
       if(q.bloc)c+=" inbloc";var gate=blocGate(ex,sid,s,qi);
@@ -1943,7 +1967,7 @@ function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation da
   if(!window.matchMedia("(hover:none)").matches)nav.append(h("div",{class:"xkeys"},h("b",{},"Clavier"),h("div",{},h("kbd",{},"A"),"–",h("kbd",{},"E")," cocher une réponse"),h("div",{},h("kbd",{},"Entrée")," valider ou passer à la suite"),h("div",{},h("kbd",{},"←")," ",h("kbd",{},"→")," question précédente ou suivante")));
   return nav}
 /* Raccourcis clavier pendant l'épreuve et la correction */
-document.addEventListener("keydown",function(ev){if(LB.on)return;var r=route();if((r.tab!=="epreuve"&&r.tab!=="correction")||!S.exam||S.confirm)return;var ex=S.exam;
+document.addEventListener("keydown",function(ev){if(LB.on)return;var r=route();if((r.tab!=="epreuve"&&r.tab!=="correction"&&r.tab!=="essai")||!S.exam||S.confirm)return;var ex=S.exam;
   if(ev.ctrlKey||ev.metaKey||ev.altKey)return;var tg=ev.target;if(tg&&(tg.tagName==="INPUT"&&tg.type==="text"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"))return;
   if(ex.finished&&!ex.review)return;if(ex.paused)return;
   var k=ev.key;
@@ -1976,7 +2000,7 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
   var showCorr=ex.review||(ex.mode==="entrainement"&&a.done);var bl=blocOf(s,Q);
   var frozen=!showCorr&&a.done&&!!bl&&(bl.type==="DP"||bl.type==="KFP")&&ex.mode==="epreuve";
   var locked=showCorr||frozen;var box=h("div",{});var vb=null;var imgItem=s.item==="carnet"?(S.carnet[Q._cid]||{}).item:s.seance?Q._item:s.item;
-  box.append(h("div",{class:"xbarq"},s.item==="carnet"?"Mes erreurs — "+(Q._origin||""):s.seance?bqTitre(ex,Q,showCorr):"QI "+(ex.b+1)+" — Item "+(it.num||s.item)+" · "+(it.titre||"")+" · "+s.serie));
+  box.append(h("div",{class:"xbarq"},s.essai?essaiTitre(Q):s.item==="carnet"?"Mes erreurs — "+(Q._origin||""):s.seance?bqTitre(ex,Q,showCorr):"QI "+(ex.b+1)+" — Item "+(it.num||s.item)+" · "+(it.titre||"")+" · "+s.serie));
   if(bl){var mem=s.questions.filter(function(x){return x.bloc===bl.id});
     box.append(h("div",{class:"xbloc"},h("div",{class:"xbloc-h"},blocLabel(bl)+" · question "+(mem.indexOf(Q)+1)+" sur "+mem.length),bl.enonce?h("p",{},bl.enonce):null,figures(qImgs(bl,imgItem),showCorr)))}
   var pt=isPoint(Q);var right=hasProps(Q)?(Q.propositions.length+" propositions de réponse"):t==="TCS"?"Échelle à 5 ancrages":pt?"Zone à pointer":"Réponse courte";
@@ -2037,7 +2061,7 @@ function confirmModal(ex){var left=totalQ(ex)-doneQ(ex);
     h("div",{class:"mh"},"Terminer l'épreuve"),
     h("div",{class:"mb"},left?h("span",{},h("b",{},left+" question"+(left>1?"s":"")+" non validée"+(left>1?"s":""))," : elle"+(left>1?"s":"")+" sera"+(left>1?"ont":"")+" comptée"+(left>1?"s":"")+" sans réponse (0 point). Terminer quand même ?"):"Toutes les questions sont validées. Terminer et voir la correction ?"),
     h("div",{class:"mf"},h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},"Annuler"),h("button",{class:"btn salmon",onclick:function(){finishExam(ex)}},"Terminer l'épreuve"))))}
-function resultsPanel(ex){if(ex.carnet)return carnetResultsPanel(ex);if(ex.seance)return bqResultsPanel(ex);var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'épreuve"));
+function resultsPanel(ex){if(ex.essai)return essaiResults(ex);if(ex.carnet)return carnetResultsPanel(ex);if(ex.seance)return bqResultsPanel(ex);var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'épreuve"));
   var pts=0,mx=0;ex.records.forEach(function(r){pts+=r.data.points;mx+=r.data.max});
   var allOk=ex.saved.every(function(x){return x==="ok"}),anyErr=ex.saved.some(function(x){return x==="err"});
   box.append(h("div",{class:"row wrapok",style:"gap:24px;margin:22px 0"},h("div",{},h("div",{class:"score-big"},fmtPts(pts),h("span",{style:"font-size:22px;color:var(--ink-3)"}," / "+mx)),h("div",{class:"small muted",style:"margin-top:4px"},pct(mx?pts/mx:0)+" des points · "+mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN"))),
@@ -2051,7 +2075,7 @@ function resultsPanel(ex){if(ex.carnet)return carnetResultsPanel(ex);if(ex.seanc
     h("button",{class:"btn sm salmon",onclick:function(){addMany(wrong)}},"Garder les "+wrong.length+" dans Mes erreurs")));
   box.append(h("div",{class:"xactions"},h("a",{class:"btn navy left",href:"#today"},"Retour à l'accueil"),h("button",{class:"xvalid",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction")));
   return box}
-setInterval(function(){var ex=S.exam;var r=route();if(!ex||ex.finished||ex.paused||r.tab!=="epreuve")return;ex.elapsed+=1;
+setInterval(function(){var ex=S.exam;var r=route();if(!ex||ex.finished||ex.paused||(r.tab!=="epreuve"&&r.tab!=="essai"))return;ex.elapsed+=1;
   var el=document.getElementById("xel");if(el)el.textContent=mmss(ex.elapsed);
   var tb=el&&el.closest(".xtime");if(tb)tb.classList.toggle("over",ex.elapsed>totalQ(ex)*secPerQ());
   if(ex.elapsed%5===0)persistExam(ex)},1000);
@@ -2701,7 +2725,7 @@ function noteControls(id,e,extra){var busy=S.carnetBusy[id];var val=S.noteDraft[
     h("button",{class:"btn sm",disabled:busy,onclick:function(){setStatut(id,e.statut==="maitrisee"?"a_revoir":"maitrisee")}},e.statut==="maitrisee"?"Remettre à revoir":isItem?"Marquer maîtrisé":"Marquer maîtrisée"),
     h("button",{class:"btn sm ghost",disabled:busy,onclick:function(){removeCarnet(id)}},"Retirer du carnet"),
     S.noteSaved[id]?h("span",{class:"small",style:"color:var(--ok)"},"Note enregistrée"):dirty?h("span",{class:"small muted"},"Note non enregistrée"):null)]}
-function carnetBox(sid,Q,a){if(!S.db||!tool("carnet"))return null;var id=Q._cid||(Q._qid?carnetId("banque",Q._qid):carnetId(sid,Q.n));var e=S.carnet[id];
+function carnetBox(sid,Q,a){if(!S.db||!tool("carnet")||sid==="__essai")return null;var id=Q._cid||(Q._qid?carnetId("banque",Q._qid):carnetId(sid,Q.n));var e=S.carnet[id];
   if(!e)return h("div",{class:"cbox"},h("div",{class:"grow"},h("b",{},"Mes erreurs"),h("div",{class:"small muted"},"Garde cette question pour la revoir plus tard, avec ta propre note. Pour ne garder qu'une proposition, utilise « Garder la proposition » au-dessus.")),
     h("button",{class:"btn sm salmon",disabled:S.carnetBusy[id],onclick:function(){addCarnet(sid,Q,a)}},"Garder dans Mes erreurs"));
   return h("div",{class:"cbox in"},h("div",{class:"row wrapok",style:"width:100%"},h("b",{class:"grow"},"Dans ton carnet d'erreurs"),statutTag(e)),noteControls(id,e))}
@@ -2716,7 +2740,7 @@ function carnetCountText(c){var p=[];if(c.question)p.push(plural(c.question,"que
 /* propositions isolées */
 function propId(sid,n,l){return sid+"__q"+n+"__"+l}
 function originOf(sid,Q){if(Q._cid&&S.carnet[Q._cid]){var e=S.carnet[Q._cid];return {sid:e.serie_id,item:e.item,serie:e.serie,n:e.n}}if(Q._qid)return {sid:"banque",item:Q._item,serie:"Banque",n:Q._qid};var s=gs(sid)||{};return {sid:sid,item:s.item,serie:s.serie,n:Q.n}}
-function propKeep(sid,Q,p,choix,answered){if(!S.db||!tool("carnet"))return null;var o=originOf(sid,Q);if(!o.sid||o.sid==="__carnet")return null;var id=propId(o.sid,o.n,p.l);var e=S.carnet[id];
+function propKeep(sid,Q,p,choix,answered){if(!S.db||!tool("carnet")||sid==="__essai")return null;var o=originOf(sid,Q);if(!o.sid||o.sid==="__carnet")return null;var id=propId(o.sid,o.n,p.l);var e=S.carnet[id];
   return h("button",{type:"button",class:"pkeep"+(e?" in":""),disabled:!!S.carnetBusy[id],"aria-pressed":String(!!e),title:e?"Retirer cette proposition du carnet":"Garder seulement cette proposition dans le carnet",
     onclick:function(ev){ev.preventDefault();ev.stopPropagation();if(e)removeCarnet(id);else addProp(o,Q,p,choix,answered)}},e?"Proposition gardée":"Garder la proposition")}
 function addProp(o,Q,p,choix,answered){var id=propId(o.sid,o.n,p.l);var sel=(choix||"").indexOf(p.l)>=0;
@@ -3707,7 +3731,7 @@ function renderFootAncien(){var f=document.getElementById("foot");if(!f)return;f
 
 /* ---------- Branchement des données ---------- */
 function failSub(name){return function(){S.got[name]=true;render()}}
-function rerender(){var r=route();if(r.tab==="epreuve"&&S.exam&&!S.exam.finished)return;render()}
+function rerender(){var r=route();if((r.tab==="epreuve"||r.tab==="essai")&&S.exam&&!S.exam.finished)return;render()}
 function wire(db){
   db.collection("items").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.items=m;S.got.items=true;rerender()},failSub("items"));
   db.collection("series").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.series=m;S.got.series=true;rerender()},failSub("series"));
