@@ -124,6 +124,73 @@
        "t": "Favorisées par les malformations, notamment le **reflux vésico-urétéral**."
       }
      ]
+    },
+    {
+     "type": "algo",
+     "titre": "Classer une infection urinaire de l'adulte",
+     "racine": {
+      "t": "Symptômes urinaires **aigus** chez l'adulte",
+      "style": "depart",
+      "enfants": [
+       {
+        "si": "Homme",
+        "t": "**Infection urinaire masculine** : toujours **à risque de complication**",
+        "style": "risque",
+        "enfants": [
+         {
+          "si": "Fièvre",
+          "t": "**Prostatite aiguë**",
+          "style": "risque"
+         },
+         {
+          "si": "Pas de fièvre",
+          "t": "**« Cystite like »** : diagnostic prudent (SBAU souvent préexistants)",
+          "style": "risque"
+         }
+        ]
+       },
+       {
+        "si": "Femme, sans fièvre",
+        "t": "**Cystite** : brûlures mictionnelles, pollakiurie, urgenturies",
+        "style": "question",
+        "enfants": [
+         {
+          "si": "Aucun facteur de risque",
+          "t": "**Cystite simple**",
+          "style": "simple"
+         },
+         {
+          "si": "Au moins un facteur de risque",
+          "t": "**Cystite à risque de complication**",
+          "style": "risque"
+         }
+        ]
+       },
+       {
+        "si": "Femme, fièvre",
+        "t": "**Pyélonéphrite aiguë** : douleur lombaire unilatérale fébrile",
+        "style": "question",
+        "enfants": [
+         {
+          "si": "Sepsis, choc ou obstacle à drainer",
+          "t": "**PNA grave**",
+          "style": "grave"
+         },
+         {
+          "si": "Facteur de risque de complication",
+          "t": "**PNA à risque de complication**",
+          "style": "risque"
+         },
+         {
+          "si": "Ni l'un ni l'autre",
+          "t": "**PNA simple**",
+          "style": "simple"
+         }
+        ]
+       }
+      ]
+     },
+     "pied": "Facteurs de risque de complication : anomalie de l'arbre urinaire, homme, grossesse, sujet de plus de 75 ans ou fragile de plus de 65 ans, DFG < 30 mL/min, immunosuppression sévère. Sepsis (qSOFA ≥ 2), choc septique ou drainage nécessaire : IU **grave**, quel que soit le terrain."
     }
    ],
    "rang": "A",
@@ -674,6 +741,65 @@
     {
      "type": "p",
      "t": "La **pyélonéphrite aiguë obstructive** est **par définition grave** ; on l'appelle aussi **colique néphrétique fébrile** (si douleur)."
+    },
+    {
+     "type": "algo",
+     "titre": "Pyélonéphrite aiguë : examens et traitement selon la forme",
+     "racine": {
+      "t": "**Pyélonéphrite aiguë** : **ECBU avec antibiogramme**",
+      "style": "depart",
+      "enfants": [
+       {
+        "si": "Simple",
+        "t": "**Ambulatoire** ; pas d'imagerie au 1er épisode",
+        "style": "simple",
+        "enfants": [
+         {
+          "t": "**Fluoroquinolone 7 jours** (sauf fluoroquinolone dans les 3 mois)",
+          "enfants": [
+           {
+            "t": "Fièvre ou douleur à **48-72 h** : **uro-TDM** et hospitalisation",
+            "style": "info"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "si": "À risque de complication",
+        "t": "**Urée, créatininémie, CRP** ; **uro-TDM dans les 24 h** ; hospitalisation",
+        "style": "risque",
+        "enfants": [
+         {
+          "t": "**C3G parentérale**, ou **ciprofloxacine / lévofloxacine** (sauf fluoroquinolone dans les 3 mois)",
+          "enfants": [
+           {
+            "t": "Relais oral à spectre étroit dès que possible ; **10 jours** au total",
+            "style": "info"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "si": "Grave",
+        "t": "**NFS, CRP, hémocultures** ; **uro-TDM en urgence** ; réanimation",
+        "style": "grave",
+        "enfants": [
+         {
+          "t": "**Sans délai** : **C3G IV + amikacine** ; facteur de risque de BLSE : **carbapénème + amikacine**",
+          "enfants": [
+           {
+            "t": "Obstacle : **drainage en urgence**, sans retarder les antibiotiques",
+            "style": "info"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "pied": "Allergie aux pénicillines dans une PNA grave : **aztréonam + amikacine**. **Amikacine** préférée à la gentamicine dans les IU."
     }
    ],
    "rang": "A",

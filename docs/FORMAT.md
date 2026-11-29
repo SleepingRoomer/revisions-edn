@@ -57,13 +57,16 @@ Quand ce document existe, « Ouvrir la fiche » affiche la fiche sur le site (pa
        {"type": "ul", "items": [{"t": "Libellé : contenu", "sub": [{"t": "sous-point"}]}]},
        {"type": "table", "head": ["Calibre", "Vaisseaux"], "rows": [["Gros", "Aorte…"]]},
        {"type": "img", "ref": "I1"},
-       {"type": "note", "titre": "À ne pas rater", "t": "…"}
+       {"type": "note", "titre": "À ne pas rater", "t": "…"},
+       {"type": "algo", "titre": "Classer une infection urinaire", "pied": "…",
+        "racine": {"t": "Départ", "style": "depart", "enfants": [{"si": "Branche", "t": "…", "style": "simple"}]}}
      ]}
   ]
 }
 ```
 
 - `objectifs` d'une section : la section affiche l'état de ces objectifs (acquis, fragile, à revoir), le nombre d'erreurs aux QCM et, à la fin, les iconographies de la fiche rattachées à ces objectifs (sauf celles déjà placées par un bloc `img`).
+- Bloc `algo` : arbre de décision dessiné par le site (HTML et CSS, couleurs du thème, clair et sombre). Chaque nœud a un texte `t` (gras possible), une étiquette `si` pour la branche qui y mène, un `style` (`depart`, `question`, `simple`, `risque`, `grave`, `info`) et des `enfants`. Des enfants tous terminaux s'empilent sous leur parent ; sous 640 px, l'arbre devient une liste indentée. Ce sont nos propres algorithmes, écrits d'après le contenu de la fiche : jamais une figure d'un collège redessinée. Dans l'éditeur de section, l'algorithme apparaît comme une ligne `[algorithme 1]`.
 - `type` d'une section (facultatif) : `retenir`, `raisonnement`, `sources`, `complement`, pour la mise en forme.
 - Dans une liste, le libellé avant « : » est mis en gras automatiquement.
 - Le dépôt de données fournit `outils/convertir_fiche.py`, qui produit ce fichier à partir de l'export HTML d'un Google Doc sans en changer le texte.
