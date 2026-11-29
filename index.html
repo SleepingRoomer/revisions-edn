@@ -1674,9 +1674,8 @@ function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();var c
 var DEMO={item:"161",titre:"Infections urinaires de l'enfant et de l'adulte",state:"",fiche:null,tab:"qcm",onlyA:false,el:null};
 function demoLoad(){if(DEMO.state==="loading"||DEMO.state==="ok")return;DEMO.state="loading";
   function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
-  get(FL.base+DEMO.item+".json").then(function(f){DEMO.fiche=demoClean(f);DEMO.state="ok";if(route().tab==="fiche-essai")render()},function(){DEMO.state="err";if(route().tab==="fiche-essai")render()})}
+  get(FL.base+DEMO.item+".json").then(function(f){DEMO.fiche=f;DEMO.state="ok";if(route().tab==="fiche-essai")render()},function(){DEMO.state="err";if(route().tab==="fiche-essai")render()})}
 /* Sur la page publique, la fiche d'essai ne cite pas ses sources de travail entre parenthèses. */
-function demoClean(o){if(typeof o==="string")return o.replace(/\s*\((?:figure de |selon )?LiSA\)/g,"").replace(/\(LiSA, /g,"(").replace(/ ?; LiSA résume :/g," :").replace(/^Sources : .*LiSA.*$/,"");if(Array.isArray(o))return o.map(demoClean);if(o&&typeof o==="object"){var r={};Object.keys(o).forEach(function(k){r[k]=demoClean(o[k])});return r}return o}
 function landLogin(){SB.form.mode="login";SB.form.err="";render();setTimeout(function(){var c=document.querySelector(".land .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
 function landGo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function landSignup(){SB.form.mode="signup";SB.form.err="";render();setTimeout(function(){var c=document.querySelector(".land .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
