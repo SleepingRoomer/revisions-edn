@@ -1116,6 +1116,35 @@ p,li{text-wrap:pretty}
 .land-join{display:flex;flex-direction:column;align-items:center;gap:22px;scroll-margin-top:84px}
 .land-join .land-card{margin-top:0}
 .land-join .land-nums{margin-top:12px}
+.land-band{margin:-48px calc(50% - 50vw) 0;padding:64px 24px 190px;background:#213a73;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.land-band .t-eyebrow{color:#a9b6cc}
+.land-band h1{margin:0;font-size:64px;line-height:1.04;font-weight:700;color:#fff}
+.land-band .land-lead{color:#dbe8f8}
+.land-band .land-go{margin-top:8px}
+.land-band .land-try{color:#a9c2e6;font-size:14px}
+.t-btn.line{background:transparent;color:#fff;border:1px solid #6d88c4}
+.land-prevs{max-width:1180px;width:100%;margin:-205px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:28px;position:relative}
+.land-prev{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit}
+.land-prev-l{display:flex;align-items:baseline;justify-content:center;gap:10px;color:#fff;font-size:15px}
+.land-prev-l span{color:#a9c2e6;font-size:14px}
+.land-prev-f{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 40px 80px -36px rgba(22,33,58,.55);transition:transform .2s,box-shadow .2s}
+.land-prev-f img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top left}
+.land-prev-f::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.92))}
+.land-prev-f .t-btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;box-shadow:0 10px 24px -10px rgba(22,33,58,.5)}
+.land-prev:hover .land-prev-f{transform:translateY(-4px);box-shadow:0 48px 90px -36px rgba(22,33,58,.6)}
+.land-nums-big{border-top:0;margin:8px auto 0;padding:0;max-width:980px}
+.land-nums-big b{font-size:42px;letter-spacing:-.03em}
+.land-nums-big b.g{color:var(--ok)}
+.tlogin{min-height:40px;padding:0 16px;font-size:14px}
+.ef{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.ef-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.ef-head .t-back{align-self:flex-start}
+.ef-head h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.ef-end{margin-top:12px;padding:40px 24px;border-radius:28px;background:var(--salmon-soft);display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.ef-end b{font-size:26px;letter-spacing:-.02em}
+.ef-end p{margin:0 0 6px;color:var(--ink-2);text-wrap:balance}
+@media (max-width:900px){.land-prevs{grid-template-columns:1fr;gap:20px;margin-top:-150px;padding:0 4px}.land-band{padding-bottom:170px}.land-prev-l{display:none}}
+@media (max-width:560px){.land-band{margin-top:-14px;padding:44px 18px 220px}.land-band h1{font-size:40px}.land-nums-big{grid-template-columns:1fr 1fr;gap:22px 8px}.land-nums-big b{font-size:34px}.ef-head h1{font-size:30px}}
 @media (max-width:980px){.land-chain{grid-template-columns:1fr;gap:20px}.land-chain li::after{display:none}.land-points{grid-template-columns:1fr;gap:18px;text-align:center}.land-free{flex-direction:column;text-align:center;gap:18px;padding:36px 24px}.land-free ul{justify-content:center}.land-free p{text-wrap:balance}}
 @media (max-width:560px){.land-free-big{font-size:72px}.land-free h2{font-size:28px}.land-free ul{flex-direction:column;align-items:center}}
 .demo-qs{gap:20px}
@@ -1577,6 +1606,7 @@ function render(){var r=route();var exam=r.tab==="epreuve"||r.tab==="correction"
   if(!exam&&S.exam&&(!S.exam.finished||S.exam.savedAll()))S.exam=null;
   if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();var app=document.getElementById("app");var view;
   if(r.tab==="essai")view=essaiRoute(r.arg);
+  else if(r.tab==="fiche-essai")view=essaiFicheView();
   else if(r.tab==="guide")view=guideView();
   else if(!sbSes()||sbNeedProfil())view=authView();
   else if(S.dbState==="loading")view=h("div",{class:"empty"},GH.cfg?"Chargement de tes données depuis GitHub…":"Chargement…");
@@ -1633,27 +1663,29 @@ function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();var c
 var DEMO={item:"161",titre:"Infections urinaires de l'enfant et de l'adulte",state:"",fiche:null,tab:"qcm",onlyA:false,el:null};
 function demoLoad(){if(DEMO.state==="loading"||DEMO.state==="ok")return;DEMO.state="loading";
   function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
-  get(FL.base+DEMO.item+".json").then(function(f){DEMO.fiche=demoClean(f);DEMO.state="ok";demoPaint()},function(){DEMO.state="err";demoPaint()})}
+  get(FL.base+DEMO.item+".json").then(function(f){DEMO.fiche=demoClean(f);DEMO.state="ok";if(route().tab==="fiche-essai")render()},function(){DEMO.state="err";if(route().tab==="fiche-essai")render()})}
 /* Sur la page publique, la fiche d'essai ne cite pas ses sources de travail entre parenthèses. */
 function demoClean(o){if(typeof o==="string")return o.replace(/\s*\((?:figure de |selon )?LiSA\)/g,"").replace(/\(LiSA, /g,"(").replace(/ ?; LiSA résume :/g," :").replace(/^Sources : .*LiSA.*$/,"");if(Array.isArray(o))return o.map(demoClean);if(o&&typeof o==="object"){var r={};Object.keys(o).forEach(function(k){r[k]=demoClean(o[k])});return r}return o}
 function landLogin(){SB.form.mode="login";SB.form.err="";render();setTimeout(function(){var c=document.querySelector(".land .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
 function landGo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function landSignup(){SB.form.mode="signup";SB.form.err="";render();setTimeout(function(){var c=document.querySelector(".land .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
-function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
+function landView(card){
   var step=function(j,t,p){return h("li",{},h("span",{class:"land-j"},j),h("b",{},t),h("p",{},p))};
   var space=function(ill,t,p){return h("article",{class:"t-space"},svg(ill),h("div",{class:"t-space-b"},h("h3",{},t),h("p",{},p)))};
-  DEMO.el=h("div",{class:"demo"});demoPaint();
   return h("div",{class:"land"},
-    h("section",{class:"land-hero",id:"essai"},
+    h("section",{class:"land-band",id:"essai"},
       h("div",{class:"t-eyebrow"},"Un projet Sleeping Room"),
       h("h1",{},"Prépare tes EDN autrement."),
       h("p",{class:"land-lead"},"Une fiche et des questions pour chaque item, qui reviennent au bon moment."),
-      h("p",{class:"land-try"},"Essaie tout de suite, sans compte. Déjà inscrit\u00a0? ",h("button",{class:"linkb",type:"button",onclick:landLogin},"Me connecter")),
-      DEMO.el),
+      h("div",{class:"land-go"},h("a",{class:"t-btn light",href:"#essai"},"Essayer les questions"),h("a",{class:"t-btn line",href:"#fiche-essai"},"Lire une fiche")),
+      h("p",{class:"land-try"},"Sans compte, rien n'est enregistré.")),
+    h("div",{class:"land-prevs"},
+      h("a",{class:"land-prev",href:"#fiche-essai"},h("div",{class:"land-prev-l"},h("b",{},"Une fiche"),h("span",{},"Item 161 · Infections urinaires")),h("div",{class:"land-prev-f"},h("img",{src:"accueil/apercu-fiche.webp",alt:"Aperçu d'une fiche de Thalamus",loading:"eager"}),h("span",{class:"t-btn"},"Lire la fiche ›"))),
+      h("a",{class:"land-prev",href:"#essai/1"},h("div",{class:"land-prev-l"},h("b",{},"Une question corrigée"),h("span",{},"QRM · correction immédiate")),h("div",{class:"land-prev-f"},h("img",{src:"accueil/apercu-qcm.webp",alt:"Aperçu de l'écran d'épreuve de Thalamus",loading:"eager"}),h("span",{class:"t-btn"},"Essayer les 9 questions ›")))),
+    h("ul",{class:"land-nums land-nums-big"},h("li",{},h("b",{class:"g"},"0 €"),"gratuit"),h("li",{},h("b",{},"367"),"items"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),h("li",{},h("b",{},"9"),"formats de question à essayer")),
     h("section",{class:"land-join",id:"compte"},
       h("div",{class:"land-head"},h("h2",{},"Crée ton compte."),h("p",{},"Une adresse mail suffit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils.")),
-      h("div",{class:"land-card"},card),
-      h("ul",{class:"land-nums"},h("li",{},h("b",{},"367"),"items du programme"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),nf?h("li",{},h("b",{},String(nf)),"fiches en ligne"):null,h("li",{},h("b",{},"2 717"),"objectifs de rang A"))),
+      h("div",{class:"land-card"},card)),
     h("section",{class:"land-sec"},
       h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Thalamus"),h("h2",{},"Tout le programme, au même endroit.")),
       h("div",{class:"t-spaces land-spaces"},
@@ -1688,23 +1720,22 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
       h("p",{},"Crée ton compte en une minute, et ta révision du jour t'attend chaque matin."),
       h("button",{class:"t-btn light",type:"button",onclick:landSignup},"Créer mon compte"),
       h("p",{class:"land-small"},"Un projet Sleeping Room.")))}
-function demoPaint(){var el=DEMO.el;if(!el)return;el.replaceChildren();
-  var tab=function(k,t){return h("button",{type:"button",role:"tab","aria-selected":String(DEMO.tab===k),onclick:function(){DEMO.tab=k;demoPaint()}},t)};
-  el.append(h("div",{class:"auth-tabs demo-tabs",role:"tablist","aria-label":"Essai"},tab("qcm","Les questions"),tab("fiche","Une fiche")));
-  if(DEMO.tab==="qcm"){el.append(demoQcm());return}
-  if(DEMO.state!=="ok"){el.append(h("div",{class:"demo-box"},h("p",{class:"auth-note"},DEMO.state==="err"?"L'essai n'a pas pu être chargé. Vérifie ta connexion internet.":"Chargement…")));return}
-  el.append(DEMO.tab==="fiche"?demoFiche():demoQcm())}
-function demoFiche(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={},X={byPath:{},found:{}},A=DEMO.onlyA;
+function demoFicheBody(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={},X={byPath:{},found:{}},A=DEMO.onlyA;
   function hasA(s){return s.rang==="A"||s.type==="retenir"||(s.blocs||[]).some(function(b){return b.type==="h3"&&b.rang==="A"})}
   var secs=(f.sections||[]).filter(function(s){return s.blocs&&s.blocs.length&&s.type!=="sources"&&s.type!=="complement"&&(!A||hasA(s))});
-  var body=h("div",{class:"demo-fiche fread"});
+  var body=h("div",{class:"fread ef-body"});
   secs.forEach(function(s){var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:"")},h("header",{},h("h2",{},s.titre||"Introduction"),s.rang?rangTag(s.rang):null));var skip=false;var mixed=A&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
     s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});body.append(sec)});
-  var chip=function(v,t){return h("button",{class:"chip","aria-pressed":String(A===v),onclick:function(){DEMO.onlyA=v;demoPaint()}},t)};
-  return h("div",{class:"demo-box"},
-    h("div",{class:"demo-bar"},h("div",{class:"grow"},h("b",{},"Item "+DEMO.item),h("span",{class:"muted"}," · "+DEMO.titre)),h("div",{class:"chips",role:"group","aria-label":"Affichage"},chip(false,"Toute la fiche"),chip(true,"Rang A seulement"))),
-    body,
-    h("div",{class:"demo-foot"},h("button",{class:"t-btn",type:"button",onclick:function(){DEMO.tab="qcm";demoPaint();landGo("essai")}},"Passer aux questions"),h("span",{},"Fiche de l'item 161, Infections urinaires. Fais-la défiler.")))}
+  return body}
+/* Lecture d'une fiche sans compte (#fiche-essai). */
+function essaiFicheView(){demoLoad();if(DEMO.state!=="ok")return DEMO.state==="err"?h("div",{class:"auth"},h("h1",{},"La fiche n'a pas pu être chargée."),h("p",{class:"auth-lead"},"Vérifie ta connexion internet."),h("a",{class:"t-btn",href:"#today"},"Retour à l'accueil")):loadingCard();
+  var chip=function(v,t){return h("button",{class:"chip","aria-pressed":String(DEMO.onlyA===v),onclick:function(){DEMO.onlyA=v;render()}},t)};
+  var cta=function(){return h("div",{class:"land-go"},h("a",{class:"t-btn",href:"#essai"},"Essayer les questions"),h("button",{class:"t-btn ghost",type:"button",onclick:function(){go("#today");setTimeout(landSignup,80)}},"Créer mon compte"))};
+  return h("div",{class:"ef"},
+    h("div",{class:"ef-head"},h("a",{class:"t-back",href:"#today"},"‹ Accueil"),h("div",{class:"t-eyebrow"},"Fiche sans compte · Item "+DEMO.item),h("h1",{},DEMO.titre),
+      h("div",{class:"chips",role:"group","aria-label":"Affichage"},chip(false,"Toute la fiche"),chip(true,"Rang A seulement"))),
+    demoFicheBody(),
+    h("div",{class:"ef-end"},h("b",{},"Et maintenant, teste-toi."),h("p",{},"Avec ton compte, chaque item a sa fiche et ses questions, qui reviennent au bon moment."),cta()))}
 /* Essai sans compte : un échantillon de chaque format de question, dans l'écran d'épreuve de Thalamus. Rien n'est enregistré. */
 var ESSAI={qids:["161-0019","161-0009","161-0018","161-0013","essai-qzp","269-0024","147-0010","147-0011","147-0012"],state:"",serie:null,files:{},img:"",
   formats:[["QRU","Une seule réponse"],["QRM","Plusieurs réponses possibles"],["QRP","Le nombre de réponses est donné"],["QROC","Une réponse courte à écrire"],["QZP","Une zone à pointer sur une image"],["TCS","Un test de concordance de script"],["KFP","Un cas clinique à éléments clés"]]};
@@ -1740,11 +1771,6 @@ function essaiResults(ex){var s=ESSAI.serie,pts=0,mx=s.questions.length;var rows
     h("button",{class:"btn navy",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction"),
     h("button",{class:"xvalid",onclick:function(){S.exam=null;go("#today");setTimeout(landSignup,80)}},"Créer mon compte")));
   return box}
-function demoQcm(){essaiLoad();var n=ESSAI.qids.length;
-  return h("div",{class:"demo-box demo-qs"},
-    h("p",{class:"demo-qs-lead"},n+" questions de la banque, une de chaque format, dans l'écran d'épreuve de Thalamus. La correction s'affiche après chaque réponse."),
-    h("div",{class:"demo-foot"},h("a",{class:"t-btn",href:"#essai"},"Lancer l'essai"),h("span",{},"Environ 10 minutes. Rien n'est enregistré.")),
-    h("ul",{class:"demo-fmts"},ESSAI.formats.map(function(f){return h("li",{},h("b",{},f[0]),h("span",{},f[1]))})))}
 function ownerNote(){return S.owner?null:h("div",{class:"notice",style:"margin-bottom:14px"},"Cette plateforme est personnelle : son contenu n'est visible que par son propriétaire.")}
 function waiting(){return !S.got.items||!S.got.series}
 function loadingCard(){return h("div",{class:"card empty",style:"margin-top:16px"},"Chargement…")}
@@ -4078,7 +4104,7 @@ function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
   if(!off){var nd=dueIds().length;TNAV.forEach(function(t){nav.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]?"page":null},t[1]));
     bn.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]&&!S.sheet?"page":null},h("span",{class:"bi"},icon(t[2],22),t[0]==="today"&&nd?h("i",{class:"dot"}):null),h("span",{},t[1])))})}
-  var who=document.getElementById("who");who.replaceChildren();if(!off)who.append(h("button",{class:"tav",type:"button","aria-label":"Mon compte et réglages","aria-expanded":String(!!S.sheet),onclick:function(){S.sheet=!S.sheet;renderShell()}},initials()==="?"?svg('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>'):initials()));
+  var who=document.getElementById("who");who.replaceChildren();if(off&&!sbSes())who.append(h("button",{class:"t-btn ghost tlogin",type:"button",onclick:function(){if(route().tab!=="today"){go("#today");setTimeout(landLogin,80)}else landLogin()}},"Me connecter"));if(!off)who.append(h("button",{class:"tav",type:"button","aria-label":"Mon compte et réglages","aria-expanded":String(!!S.sheet),onclick:function(){S.sheet=!S.sheet;renderShell()}},initials()==="?"?svg('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>'):initials()));
   var sh=document.getElementById("sheet");sh.replaceChildren();
   if(S.sheet&&!off){var close=function(){S.sheet=false;renderShell()};sh.append(h("div",{class:"tmenu-bg",onclick:close}),h("div",{class:"tmenu",role:"dialog","aria-label":"Compte et réglages"},
     h("div",{class:"tmenu-h"},h("span",{class:"tav"},initials()==="?"?"":initials()),h("div",{},h("div",{style:"font-weight:700"},S.name||(SB.profil&&SB.profil.pseudo)||"Mon espace"),sbSes()?h("div",{class:"small muted"},sbSes().email||""):null)),
