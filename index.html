@@ -1112,6 +1112,10 @@ p,li{text-wrap:pretty}
 .land-free li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
 :root[data-theme="dark"] .land-j{color:#f6c9cd}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .land-j{color:#f6c9cd}}
+.land-hero .demo{margin-top:14px;text-align:left}
+.land-join{display:flex;flex-direction:column;align-items:center;gap:22px;scroll-margin-top:84px}
+.land-join .land-card{margin-top:0}
+.land-join .land-nums{margin-top:12px}
 @media (max-width:980px){.land-chain{grid-template-columns:1fr;gap:20px}.land-chain li::after{display:none}.land-points{grid-template-columns:1fr;gap:18px;text-align:center}.land-free{flex-direction:column;text-align:center;gap:18px;padding:36px 24px}.land-free ul{justify-content:center}.land-free p{text-wrap:balance}}
 @media (max-width:560px){.land-free-big{font-size:72px}.land-free h2{font-size:28px}.land-free ul{flex-direction:column;align-items:center}}
 .demo-qs{gap:20px}
@@ -1120,6 +1124,7 @@ p,li{text-wrap:pretty}
 .demo-fmts li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:14px 16px;border-radius:14px;background:var(--surface-2);font-size:14px;color:var(--ink-2)}
 .demo-fmts b{font-size:17px;color:var(--ink)}
 @media (max-width:980px){.land-steps{grid-template-columns:repeat(2,1fr)}.land-steps li::after{display:none}}
+@media (max-width:560px){.demo-fmts{grid-template-columns:1fr 1fr;gap:8px}.demo-fmts li{padding:10px 8px;font-size:12.5px}.demo-fmts b{font-size:15px}}
 @media (max-width:560px){.land{gap:64px;padding-top:6px}.land-hero h1{font-size:40px}.land-lead{font-size:17px}.land-nums{grid-template-columns:repeat(2,1fr);gap:20px 12px}.land-head h2,.land-end h2{font-size:30px}.land-steps{grid-template-columns:1fr}.demo-box{padding:18px 16px}.demo-fiche{max-height:460px}.land-end{padding:40px 20px;border-radius:22px}}
 </style>
 </head>
@@ -1625,12 +1630,13 @@ function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();var c
   if(s)return h("div",{class:"auth"},h("h1",{},"Bienvenue sur Thalamus."),card);
   return landView(card)}
 /* ---------- Accueil sans compte : présentation de Thalamus et essai sur un item (29/11) ---------- */
-var DEMO={item:"161",titre:"Infections urinaires de l'enfant et de l'adulte",state:"",fiche:null,tab:"fiche",onlyA:false,el:null};
+var DEMO={item:"161",titre:"Infections urinaires de l'enfant et de l'adulte",state:"",fiche:null,tab:"qcm",onlyA:false,el:null};
 function demoLoad(){if(DEMO.state==="loading"||DEMO.state==="ok")return;DEMO.state="loading";
   function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
   get(FL.base+DEMO.item+".json").then(function(f){DEMO.fiche=demoClean(f);DEMO.state="ok";demoPaint()},function(){DEMO.state="err";demoPaint()})}
 /* Sur la page publique, la fiche d'essai ne cite pas ses sources de travail entre parenthèses. */
 function demoClean(o){if(typeof o==="string")return o.replace(/\s*\((?:figure de |selon )?LiSA\)/g,"").replace(/\(LiSA, /g,"(").replace(/ ?; LiSA résume :/g," :").replace(/^Sources : .*LiSA.*$/,"");if(Array.isArray(o))return o.map(demoClean);if(o&&typeof o==="object"){var r={};Object.keys(o).forEach(function(k){r[k]=demoClean(o[k])});return r}return o}
+function landLogin(){SB.form.mode="login";SB.form.err="";render();setTimeout(function(){var c=document.querySelector(".land .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
 function landGo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function landSignup(){SB.form.mode="signup";SB.form.err="";render();setTimeout(function(){var c=document.querySelector(".land .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
 function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
@@ -1638,12 +1644,15 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
   var space=function(ill,t,p){return h("article",{class:"t-space"},svg(ill),h("div",{class:"t-space-b"},h("h3",{},t),h("p",{},p)))};
   DEMO.el=h("div",{class:"demo"});demoPaint();
   return h("div",{class:"land"},
-    h("section",{class:"land-hero"},
+    h("section",{class:"land-hero",id:"essai"},
       h("div",{class:"t-eyebrow"},"Un projet Sleeping Room"),
       h("h1",{},"Prépare tes EDN autrement."),
       h("p",{class:"land-lead"},"Une fiche et des questions pour chaque item, qui reviennent au bon moment."),
+      h("p",{class:"land-try"},"Essaie tout de suite, sans compte. Déjà inscrit\u00a0? ",h("button",{class:"linkb",type:"button",onclick:landLogin},"Me connecter")),
+      DEMO.el),
+    h("section",{class:"land-join",id:"compte"},
+      h("div",{class:"land-head"},h("h2",{},"Crée ton compte."),h("p",{},"Une adresse mail suffit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils.")),
       h("div",{class:"land-card"},card),
-      h("p",{class:"land-try"},"Tu veux d'abord voir ? ",h("button",{class:"linkb",type:"button",onclick:function(){landGo("essai")}},"Essaie sans compte"),", ou ",h("a",{href:"#guide"},"lis le guide"),"."),
       h("ul",{class:"land-nums"},h("li",{},h("b",{},"367"),"items du programme"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),nf?h("li",{},h("b",{},String(nf)),"fiches en ligne"):null,h("li",{},h("b",{},"2 717"),"objectifs de rang A"))),
     h("section",{class:"land-sec"},
       h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Thalamus"),h("h2",{},"Tout le programme, au même endroit.")),
@@ -1674,17 +1683,14 @@ function landView(card){demoLoad();var nf=FL.index?FL.index.fiches.length:0;
         step("J1 · J7","Teste-toi","Une relecture rapide, puis une série de QCM sur la fiche."),
         step("J30","Fais le point","Une série qui reprend tous les objectifs, sans relire avant."),
         step("Ensuite","Garde le rythme","Les séries s'espacent quand tu réussis et reviennent vite quand tu bloques."))),
-    h("section",{class:"land-sec",id:"essai"},
-      h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Sans compte"),h("h2",{},"Essaie Thalamus."),h("p",{},"Lis la fiche de l'item "+DEMO.item+", puis réponds à des questions de chaque format, comme aux épreuves. Rien n'est enregistré.")),
-      DEMO.el),
     h("section",{class:"land-end"},
       h("h2",{},"Prêt à commencer ?"),
-      h("p",{},"Une adresse mail suffit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils."),
+      h("p",{},"Crée ton compte en une minute, et ta révision du jour t'attend chaque matin."),
       h("button",{class:"t-btn light",type:"button",onclick:landSignup},"Créer mon compte"),
       h("p",{class:"land-small"},"Un projet Sleeping Room.")))}
 function demoPaint(){var el=DEMO.el;if(!el)return;el.replaceChildren();
   var tab=function(k,t){return h("button",{type:"button",role:"tab","aria-selected":String(DEMO.tab===k),onclick:function(){DEMO.tab=k;demoPaint()}},t)};
-  el.append(h("div",{class:"auth-tabs demo-tabs",role:"tablist","aria-label":"Essai"},tab("fiche","La fiche"),tab("qcm","Les questions")));
+  el.append(h("div",{class:"auth-tabs demo-tabs",role:"tablist","aria-label":"Essai"},tab("qcm","Les questions"),tab("fiche","Une fiche")));
   if(DEMO.tab==="qcm"){el.append(demoQcm());return}
   if(DEMO.state!=="ok"){el.append(h("div",{class:"demo-box"},h("p",{class:"auth-note"},DEMO.state==="err"?"L'essai n'a pas pu être chargé. Vérifie ta connexion internet.":"Chargement…")));return}
   el.append(DEMO.tab==="fiche"?demoFiche():demoQcm())}
@@ -1698,7 +1704,7 @@ function demoFiche(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={},X={
   return h("div",{class:"demo-box"},
     h("div",{class:"demo-bar"},h("div",{class:"grow"},h("b",{},"Item "+DEMO.item),h("span",{class:"muted"}," · "+DEMO.titre)),h("div",{class:"chips",role:"group","aria-label":"Affichage"},chip(false,"Toute la fiche"),chip(true,"Rang A seulement"))),
     body,
-    h("div",{class:"demo-foot"},h("span",{},"Fais défiler la fiche, puis teste-toi."),h("button",{class:"t-btn",type:"button",onclick:function(){DEMO.tab="qcm";demoPaint();landGo("essai")}},"Voir les questions")))}
+    h("div",{class:"demo-foot"},h("button",{class:"t-btn",type:"button",onclick:function(){DEMO.tab="qcm";demoPaint();landGo("essai")}},"Passer aux questions"),h("span",{},"Fiche de l'item 161, Infections urinaires. Fais-la défiler.")))}
 /* Essai sans compte : un échantillon de chaque format de question, dans l'écran d'épreuve de Thalamus. Rien n'est enregistré. */
 var ESSAI={qids:["161-0019","161-0009","161-0018","161-0013","essai-qzp","269-0024","147-0010","147-0011","147-0012"],state:"",serie:null,files:{},img:"",
   formats:[["QRU","Une seule réponse"],["QRM","Plusieurs réponses possibles"],["QRP","Le nombre de réponses est donné"],["QROC","Une réponse courte à écrire"],["QZP","Une zone à pointer sur une image"],["TCS","Un test de concordance de script"],["KFP","Un cas clinique à éléments clés"]]};
@@ -1736,9 +1742,9 @@ function essaiResults(ex){var s=ESSAI.serie,pts=0,mx=s.questions.length;var rows
   return box}
 function demoQcm(){essaiLoad();var n=ESSAI.qids.length;
   return h("div",{class:"demo-box demo-qs"},
-    h("p",{class:"demo-qs-lead"},n+" questions tirées de la banque, une de chaque format, dans l'écran d'épreuve de Thalamus. La correction s'affiche après chaque réponse."),
-    h("ul",{class:"demo-fmts"},ESSAI.formats.map(function(f){return h("li",{},h("b",{},f[0]),h("span",{},f[1]))})),
-    h("div",{class:"demo-foot"},h("span",{},"Environ 10 minutes. Rien n'est enregistré."),h("a",{class:"t-btn",href:"#essai"},"Lancer l'essai")))}
+    h("p",{class:"demo-qs-lead"},n+" questions de la banque, une de chaque format, dans l'écran d'épreuve de Thalamus. La correction s'affiche après chaque réponse."),
+    h("div",{class:"demo-foot"},h("a",{class:"t-btn",href:"#essai"},"Lancer l'essai"),h("span",{},"Environ 10 minutes. Rien n'est enregistré.")),
+    h("ul",{class:"demo-fmts"},ESSAI.formats.map(function(f){return h("li",{},h("b",{},f[0]),h("span",{},f[1]))})))}
 function ownerNote(){return S.owner?null:h("div",{class:"notice",style:"margin-bottom:14px"},"Cette plateforme est personnelle : son contenu n'est visible que par son propriétaire.")}
 function waiting(){return !S.got.items||!S.got.series}
 function loadingCard(){return h("div",{class:"card empty",style:"margin-top:16px"},"Chargement…")}
@@ -1948,7 +1954,7 @@ function examHeader(ex){var tot=totalQ(ex),done=ex.finished?tot:doneQ(ex),p=tot?
     h("div",{class:"xprog"},h("div",{class:"pill"},h("i",{style:"width:"+p+"%"}),h("span",{},ex.finished?(ex.review?"Correction":"Terminé"):[h("span",{class:"lbl"},"Progression :\u00a0"),p+" %"]))));
   if(ex.finished){var pts=0,mx=0;ex.sids.forEach(function(sid){var s=gs(sid);s.questions.forEach(function(q){pts+=scoreA(q,getAns(ex,sid,q.n)).pts;mx++})});
     head.append(h("div",{class:"xtime"},h("div",{},h("span",{class:"r lbl"},"Score :"),h("b",{style:"font-weight:700"},fmtPts(pts)+" / "+mx)),h("div",{},h("span",{class:"lbl"},"Durée :"),h("b",{},mmss(ex.elapsed)))));
-    head.append(h("button",{class:"xend",onclick:function(){if(ex.past)go(ex.seance?"#entrainement":"#suivi");else if(ex.review){ex.review=false;render()}else if(ex.essai){S.exam=null;go("#today");setTimeout(function(){landGo("essai")},80)}else go("#today")}},ex.past?"Quitter la correction":ex.review?"Retour aux résultats":"Quitter l'épreuve"))}
+    head.append(h("button",{class:"xend",onclick:function(){if(ex.past)go(ex.seance?"#entrainement":"#suivi");else if(ex.review){ex.review=false;render()}else if(ex.essai){S.exam=null;go("#today");setTimeout(function(){window.scrollTo(0,0)},80)}else go("#today")}},ex.past?"Quitter la correction":ex.review?"Retour aux résultats":"Quitter l'épreuve"))}
   else{var budget=tot*secPerQ();
     head.append(h("div",{class:"xtime"+(ex.elapsed>budget?" over":"")},ex.hideTime?h("div",{class:"muted"},"Durée masquée"):[
       h("div",{},h("span",{class:"r lbl"},"Durée écoulée :"),h("b",{id:"xel"},mmss(ex.elapsed))),h("div",{},h("span",{class:"lbl"},"Durée totale :"),h("b",{},mmss(budget)))]),
