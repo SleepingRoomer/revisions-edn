@@ -673,6 +673,101 @@ ol.plain{margin:0;padding-left:20px;line-height:1.7}
 .fsec b{color:var(--ink)}
 .fsec .qfigs{margin:14px 0 6px}
 .ftable{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:var(--r-sm)}
+/* Raisonnement de l'item : les questions à se poser en parcours numéroté ; les pièges en cartes à retourner */
+.fparc{list-style:none;margin:8px 0 16px;padding:0}
+.fparc>li{position:relative;display:flex;gap:12px;padding:0 0 14px}
+.fparc>li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:2px;border-left:2px solid var(--sky-2)}
+.fparc-n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--bar);color:var(--bar-ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.fparc-t{flex:1;padding-top:5px;line-height:1.55}
+.fparc-t>b:first-child{display:block;font-size:15.5px;margin-bottom:2px;color:var(--ink)}
+.fpg{margin:6px 0 16px}
+.fpg-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.fpieges{margin:0 0 6px;padding-left:20px}.fpieges li{margin:0 0 6px}
+.fpg-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r)}
+.fpg-track::-webkit-scrollbar{display:none}
+.fpg-track:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fpg-card{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:200px;padding:22px 24px;border:1.5px solid var(--line-strong);border-top:5px solid var(--bad);border-radius:var(--r);background:var(--surface);text-align:center;font-size:16px;line-height:1.55}
+.fpg-card+.fpg-card{margin-left:12px}
+.fpg-n{font-size:12.5px;font-weight:700;color:var(--bad);text-transform:uppercase;letter-spacing:.04em}
+.fpg-card .fpg-t{max-width:560px}
+.fpg-card:not(.vu) .fpg-t b{color:transparent;background:var(--line);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fpg-card:not(.vu) .fpg-t b *{visibility:hidden}
+.fpg-card.vu .fpg-t b{background:var(--ok-soft);color:var(--ink);border-radius:3px;padding:0 2px}
+.fpg-card.vu{border-top-color:var(--ok-bar)}
+.fpg-card.vu>.fpg-btns{display:none}
+.fpg-btns{display:flex;gap:10px;justify-content:center}
+.fpg-card.vf .fpg-a{margin:0;font-weight:600;max-width:560px}
+.fpg-card.vf .fpg-back{display:none;max-width:560px}
+.fpg-card.vf.vu .fpg-back{display:block}
+.fpg-card.vf.vu.ok{border-top-color:var(--ok-bar)}.fpg-card.vf.vu.ko{border-top-color:var(--bad)}
+.fpg-verdict{font-weight:700;margin:0 0 6px}.fpg-card.ok .fpg-verdict{color:var(--ok)}.fpg-card.ko .fpg-verdict{color:var(--bad)}
+.fpg-card.vf.vu .fpg-back .fpg-t b{background:none}
+.fpg-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.fpg-arr{min-width:44px;font-size:20px;line-height:1}
+.fpg-arr:disabled{opacity:.35;cursor:default}
+.fpg-count{font-weight:700;font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+@media (max-width:640px){.fpg-card{padding:18px 16px;font-size:15.5px;min-height:220px}}
+@media print{.fpg-card .fpg-t b{color:inherit!important;background:none!important}.fpg-nav,.fpg-bar{display:none}.fpg-track{display:block}.fpg-card{margin:0 0 8px!important}}
+/* Algorithmes des fiches (bloc « algo ») : arbre de décision en HTML/CSS ; une version en cartes pour le téléphone */
+.falgo{margin:10px 0 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px 12px 14px}
+.falgo>figcaption{font-weight:700;text-align:center;margin:0 0 14px;font-size:15.5px}
+.fa-scroll{overflow-x:auto;padding-bottom:4px}
+.fa-tree,.fa-tree ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center}
+.fa-tree{min-width:max-content;margin:0 auto}
+.fa-tree ul{position:relative;padding-top:20px}
+.fa-tree ul::before{content:"";position:absolute;top:0;left:50%;height:20px;border-left:2px solid var(--line-strong)}
+.fa-tree li{position:relative;flex:1 0 auto;min-width:150px;padding:20px 6px 0;display:flex;flex-direction:column;align-items:center}
+.fa-tree>li{padding-top:0}
+.fa-tree ul>li::before,.fa-tree ul>li::after{content:"";position:absolute;top:0;width:50%;height:20px;border-top:2px solid var(--line-strong)}
+.fa-tree ul>li::before{right:50%}
+.fa-tree ul>li::after{left:50%;border-left:2px solid var(--line-strong)}
+.fa-tree ul>li:first-child::before,.fa-tree ul>li:last-child::after{border-top:0}
+.fa-tree ul>li:last-child::before{border-right:2px solid var(--line-strong);border-radius:0 8px 0 0;right:calc(50% - 2px)}
+.fa-tree ul>li:first-child::after{border-radius:8px 0 0 0}
+.fa-tree ul>li:only-child{padding-top:0}
+.fa-tree ul>li:only-child::before,.fa-tree ul>li:only-child::after{display:none}
+.fa-tree .fa-stack{flex-direction:column;align-items:stretch;gap:10px;width:max-content;min-width:100%;max-width:260px}
+.fa-tree .fa-stack>li{min-width:0;padding:0}
+.fa-tree .fa-stack>li::before,.fa-tree .fa-stack>li::after{display:none}
+.fa-tree .fa-stack .fa-n{width:100%;max-width:none}
+/* L'étiquette de branche (la réponse ou le critère) est posée sur le trait, hors de la case */
+.fa-si{position:relative;z-index:1;display:block;width:max-content;max-width:230px;margin:0 auto 4px;padding:0 6px;background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:700;line-height:1.35;text-align:center}
+.fa-tree .fa-stack .fa-si{margin:0 0 3px;padding:0;text-align:left;max-width:none}
+/* Une couleur par type de case, rappelée par la légende */
+.fa-n{width:max-content;min-width:130px;max-width:230px;box-sizing:border-box;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:8px 10px;font-size:14px;line-height:1.45;text-align:center}
+.fa-n b{color:inherit}
+.fa-n.s-depart{background:var(--bar);border-color:var(--bar);color:var(--bar-ink);max-width:320px;font-weight:600}
+.fa-n.s-question{background:var(--surface);border:2px solid var(--bar);border-radius:999px;padding:8px 16px}
+.fa-n.s-diagnostic{background:var(--sky);border-color:var(--sky-2);color:var(--sky-ink)}
+.fa-n.s-action{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink)}
+.fa-n.s-urgence{background:var(--bad-soft);border:2px solid var(--bad);color:var(--ink)}
+.fa-n.s-info{background:var(--surface);border-style:dashed;color:var(--ink-2)}
+.fa-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.fa-leg span{display:inline-flex;align-items:center;gap:6px}
+.fa-leg i{display:inline-block;width:18px;height:12px;border-radius:4px;box-sizing:border-box}
+.fa-leg i.fa-n{min-width:0;max-width:none;padding:0}.fa-leg i.s-question{border-radius:999px}
+.falgo .fa-pied{margin:12px 4px 0;font-size:13.5px;color:var(--ink-2);text-align:center}
+:root[data-theme="dark"] .fa-n.s-diagnostic{background:#22324f;color:var(--ink);border-color:#3a5482}
+:root[data-theme="dark"] .fa-n.s-action{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+:root[data-theme="dark"] .fa-n.s-urgence{background:#3d1f22;border-color:var(--late)}
+:root[data-theme="dark"] .fa-n.s-question{border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fa-n.s-diagnostic{background:#22324f;color:var(--ink);border-color:#3a5482}
+  :root:not([data-theme="light"]) .fa-n.s-action{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+  :root:not([data-theme="light"]) .fa-n.s-urgence{background:#3d1f22;border-color:var(--late)}
+  :root:not([data-theme="light"]) .fa-n.s-question{border-color:var(--accent)}}
+/* Téléphone : une carte par branche, lue de haut en bas */
+.fa-m{display:none}
+.fa-m .fa-n{width:100%;max-width:none;min-width:0;font-size:14.5px}
+.fa-m .fa-n.s-question{border-radius:var(--r-sm)}
+.fa-arrow{display:block;text-align:center;color:var(--ink-3);font-size:18px;line-height:1;margin:5px 0}
+.fa-card{border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:10px;margin-top:10px;background:var(--surface)}
+.fa-card>.fa-head{font-weight:700;font-size:14px;margin:0 0 8px;color:var(--ink)}
+.fa-opts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.fa-opt>.fa-si{margin:0 0 4px;padding:0;text-align:left;max-width:none;background:none}
+.fa-opt>.fa-si::before{content:"→ "}
+.fa-opt .fa-opts{margin-left:6px;padding-left:10px;border-left:2px solid var(--line-strong)}
+@media (max-width:640px){.falgo{padding:14px 10px 12px}.fa-scroll{display:none}.fa-m{display:block}}
+@media print{.fa-scroll{overflow:visible}.falgo{break-inside:avoid}}
 .ftable table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
 .ftable th,.ftable td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 .ftable thead th{background:var(--bar);color:var(--bar-ink);border-top:0;font-size:13px;white-space:nowrap}
@@ -1747,7 +1842,7 @@ function demoFicheBody(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={}
   var secs=(f.sections||[]).filter(function(s){return s.blocs&&s.blocs.length&&s.type!=="sources"&&s.type!=="complement"&&(!A||hasA(s))});
   var body=h("div",{class:"fread ef-body"});DEMO.secs=secs;
   secs.forEach(function(s){var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:""),id:"ef-"+s.id},h("header",{},h("h2",{},s.titre||"Introduction"),s.rang?rangTag(s.rang):null));var skip=false;var mixed=A&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-    s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});body.append(sec)});
+    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});body.append(sec)});
   return body}
 /* Lecture d'une fiche sans compte (#fiche-essai). */
 function essaiFicheView(){demoLoad();if(DEMO.state!=="ok")return DEMO.state==="err"?h("div",{class:"auth"},h("h1",{},"La fiche n'a pas pu être chargée."),h("p",{class:"auth-lead"},"Vérifie ta connexion internet."),h("a",{class:"t-btn",href:"#today"},"Retour à l'accueil")):loadingCard();
@@ -2462,7 +2557,40 @@ function leaf(tag,attrs,t,path,auto,X){var b=boldRanges(t,auto);var mine=[];
   if(X)(X.byPath[path]||[]).forEach(function(a){if(a.e>b.plain.length)return;X.found[a.id]=1;mine.push(a)});
   mine.sort(function(x,y){return x.s-y.s});var keep=[];var last=0;mine.forEach(function(a){if(a.s>=last){keep.push(a);last=a.e}});
   attrs=attrs||{};if(X)attrs["data-p"]=path;return h(tag,attrs,leafNodes(b,keep))}
-function ficheList(b,path,X){function li(x,p){return h("li",{},leaf("span",{},x.t,p,true,X),x.sub&&x.sub.length?h("ul",{},x.sub.map(function(y,j){return li(y,p+"."+j)})):null)}
+/* Listes particulières de la section « Raisonnement de l'item » : repérées d'après le sous-titre qui les précède (marque non enregistrée). */
+function markBlocs(blocs){var last=null;(blocs||[]).forEach(function(b){if(b.type==="h3"){last=b;return}
+  if(b.type!=="ul"||!last)return;var v=last.style==="piege"||/^pi[èe]ges?\b/i.test(last.t||"")?"pieges":/questions? à se poser/i.test(last.t||"")?"parcours":null;
+  if(v)Object.defineProperty(b,"$v",{value:v,enumerable:false,configurable:true,writable:true});last=null})}
+function ficheParcours(b,path,X){return h("ol",{class:"fparc"},(b.items||[]).map(function(x,i){return h("li",{},h("span",{class:"fparc-n","aria-hidden":"true"},String(i+1)),leaf("div",{class:"fparc-t"},x.t,path+"/"+i,false,X))}))}
+/* Pièges : une carte à la fois, qu'on fait défiler (glisser, flèches, clavier). Deux formats par carte :
+   - « Vrai ou faux » si l'élément a vf:{a: affirmation, v: true|false, c?: correction} ; la correction par défaut est le texte du piège ;
+   - sinon « mot caché » : les passages en gras sont masqués jusqu'au toucher. */
+function fichePieges(b,path,X){var cards=LS.get("edn-pieges-cartes",true)!==false;var items=b.items||[];
+  var toggle=h("button",{class:"btn sm ghost",onclick:function(){LS.set("edn-pieges-cartes",!cards);render()}},cards?"Voir en liste":"Voir en cartes");
+  if(!cards)return h("div",{class:"fpg"},h("div",{class:"fpg-bar"},h("span",{class:"grow"}),toggle),
+    h("ol",{class:"fpieges"},items.map(function(x,i){return h("li",{},leaf("div",{class:"fpg-t"},x.t,path+"/"+i,false,X))})));
+  var res={};var cur=0;
+  var count=h("span",{class:"fpg-count"});var score=h("span",{class:"fpg-score small muted"});
+  function upd(){count.textContent=(cur+1)+" / "+items.length;var k=Object.keys(res);var ok=k.filter(function(x){return res[x]}).length;
+    score.textContent=k.length?ok+" juste"+(ok>1?"s":"")+" sur "+k.length:"";prev.disabled=cur===0;next.disabled=cur===items.length-1}
+  function card(x,i){var vf=x.vf&&x.vf.a?x.vf:null;var c=h("div",{class:"fpg-card"+(vf?" vf":""),role:"group","aria-roledescription":"carte","aria-label":"Piège "+(i+1)+" sur "+items.length});
+    var head=h("div",{class:"fpg-n"},vf?"Vrai ou faux ?":"Piège "+(i+1)+" · retrouve le mot caché");
+    if(vf){var corr=leaf("div",{class:"fpg-t"},x.vf.c||x.t,path+"/"+i+(x.vf.c?"/vf":""),false,x.vf.c?null:X);
+      var verdict=h("div",{class:"fpg-verdict"});var back=h("div",{class:"fpg-back"},verdict,corr);
+      var ans=function(rep){var good=rep===!!vf.v;res[i]=good;c.classList.add("vu",good?"ok":"ko");verdict.textContent=(good?"Bien vu. ":"Non. ")+"C'est "+(vf.v?"vrai":"faux")+".";upd()};
+      c.append(head,h("p",{class:"fpg-a"},rich(vf.a)),h("div",{class:"fpg-btns"},h("button",{class:"btn sm navy",onclick:function(){ans(true)}},"Vrai"),h("button",{class:"btn sm navy",onclick:function(){ans(false)}},"Faux")),back);return c}
+    var hasB=/\*\*[^*]+\*\*/.test(x.t||"");if(!hasB)c.classList.add("vu");
+    c.append(head,leaf("div",{class:"fpg-t"},x.t,path+"/"+i,false,X),hasB?h("div",{class:"fpg-btns"},h("button",{class:"btn sm navy",onclick:function(){c.classList.add("vu")}},"Révéler")):null);return c}
+  var track=h("div",{class:"fpg-track",tabindex:"0","aria-label":"Pièges classiques, une carte à la fois"},items.map(card));
+  function go(i){cur=Math.max(0,Math.min(items.length-1,i));track.scrollTo({left:track.clientWidth*cur,behavior:"smooth"});upd()}
+  var prev=h("button",{class:"btn sm ghost fpg-arr","aria-label":"Piège précédent",onclick:function(){go(cur-1)}},"‹");
+  var next=h("button",{class:"btn sm ghost fpg-arr","aria-label":"Piège suivant",onclick:function(){go(cur+1)}},"›");
+  var t=null;track.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));if(i!==cur){cur=i;upd()}},80)});
+  track.addEventListener("keydown",function(ev){if(ev.key==="ArrowRight"){ev.preventDefault();go(cur+1)}if(ev.key==="ArrowLeft"){ev.preventDefault();go(cur-1)}});
+  upd();
+  return h("div",{class:"fpg"},track,h("div",{class:"fpg-nav"},prev,count,next),h("div",{class:"fpg-bar"},score,h("span",{class:"grow"}),toggle))}
+function ficheList(b,path,X){if(b.$v==="parcours")return ficheParcours(b,path,X);if(b.$v==="pieges")return fichePieges(b,path,X);
+function li(x,p){return h("li",{},leaf("span",{},x.t,p,true,X),x.sub&&x.sub.length?h("ul",{},x.sub.map(function(y,j){return li(y,p+"."+j)})):null)}
   return h(b.type==="ol"?"ol":"ul",{class:"fl"},(b.items||[]).map(function(x,i){return li(x,path+"/"+i)}))}
 function ficheBloc(b,it,used,path,X){
   if(b.type==="p")return leaf("p",{},b.t,path,false,X);
@@ -2471,10 +2599,34 @@ function ficheBloc(b,it,used,path,X){
   if(b.type==="table")return h("div",{class:"ftable"},h("table",{},h("thead",{},h("tr",{},(b.head||[]).map(function(c,i){return leaf("th",{},c,path+"/h"+i,false,X)}))),
     h("tbody",{},(b.rows||[]).map(function(r,ri){return h("tr",{},r.map(function(c,i){return leaf(i===0?"th":"td",i===0?{scope:"row"}:{},c,path+"/r"+ri+"c"+i,false,X)}))}))));
   if(b.type==="note")return h("div",{class:"fnote "+(b.style||"")},b.titre?h("b",{},b.titre):null,leaf("p",{},b.t,path,false,X));
+  if(b.type==="algo")return ficheAlgo(b);
   if(b.type==="img"){var ic=iconosOf(it).filter(function(x){return x.id===b.ref})[0];if(!ic)return null;used[ic.id]=1;return figures([icoView(it,ic)],true)}
   return null}
 
-/* Retrouve chaque surlignage dans la fiche : même endroit, sinon même texte ailleurs dans le bloc, sinon ailleurs dans la section. */
+/* Algorithme (bloc « algo ») : {titre, racine:{t, si?, style?, enfants?[]}, pied?}.
+   Styles : depart, question, diagnostic, action, urgence, info (légende ci-dessous). Des enfants tous terminaux s'empilent sous leur parent.
+   Deux rendus : l'arbre (ordinateur) et des cartes par branche (téléphone), basculés en CSS. */
+var ALGO_LEG=[["depart","Point de départ"],["question","Question à se poser"],["diagnostic","Diagnostic"],["action","Conduite à tenir"],["urgence","Urgence"],["info","À savoir"]];
+function ficheAlgo(b){var ST={};ALGO_LEG.forEach(function(x){ST[x[0]]=1});var used={};
+  function kids(n){return (n.enfants||[]).filter(function(x){return x&&x.t})}
+  function box(n){if(ST[n.style])used[n.style]=1;return h("div",{class:"fa-n"+(ST[n.style]?" s-"+n.style:"")},rich(n.t||""))}
+  function si(n){return n.si?h("span",{class:"fa-si"},n.si):null}
+  function node(n,d){var k=kids(n);var li=h("li",{},si(n),box(n));if(!k.length||d>8)return li;
+    var leaves=k.every(function(x){return !kids(x).length});
+    li.append(h("ul",{class:(n.empile||(leaves&&k.length>=2&&n.empile!==false))?"fa-stack":null},k.map(function(x){return node(x,d+1)})));return li}
+  function arrow(){return h("span",{class:"fa-arrow","aria-hidden":"true"},"↓")}
+  function flow(n,d){var out=[box(n)];var k=kids(n);if(!k.length||d>8)return out;
+    if(k.length===1){out.push(arrow());if(k[0].si)out.push(h("span",{class:"fa-si",style:"margin:0 0 4px;text-align:center;max-width:none"},k[0].si));return out.concat(flow(k[0],d+1))}
+    out.push(h("div",{class:"fa-opts"},k.map(function(x){return h("div",{class:"fa-opt"},si(x),flow(x,d+1))})));return out}
+  if(!b.racine||!b.racine.t)return null;var r=b.racine,rk=kids(r);
+  var tree=h("div",{class:"fa-scroll"},h("ul",{class:"fa-tree","aria-label":b.titre||"Algorithme"},node(r,0)));
+  var mob=h("div",{class:"fa-m"},rk.length>1?[box(r),arrow()].concat(rk.map(function(x){return h("div",{class:"fa-card"},x.si?h("div",{class:"fa-head"},x.si):null,flow(x,1))})):flow(r,0));
+  var leg=ALGO_LEG.filter(function(x){return used[x[0]]});
+  return h("figure",{class:"falgo"},b.titre?h("figcaption",{},b.titre):null,tree,mob,
+    b.pied?h("p",{class:"fa-pied"},rich(b.pied)):null,
+    leg.length>1?h("div",{class:"fa-leg"},leg.map(function(x){return h("span",{},h("i",{class:"fa-n s-"+x[0]}),x[1])})):null)}
+
+/* Retrouve chaque surlignage dans la fiche/* Retrouve chaque surlignage dans la fiche : même endroit, sinon même texte ailleurs dans le bloc, sinon ailleurs dans la section. */
 function secLeaves(s){var out=[];(s.blocs||[]).forEach(function(b,bi){var p=s.id+"/"+bi;
     if(b.type==="p"||b.type==="h3"||b.type==="note")out.push([p,b.t,false]);
     else if(b.type==="ul"||b.type==="ol")(b.items||[]).forEach(function(x,i){out.push([p+"/"+i,x.t,true]);(x.sub||[]).forEach(function(y,j){out.push([p+"/"+i+"."+j,y.t,true])})});
@@ -2535,17 +2687,19 @@ document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||route().t
   var tg=ev.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"))return;if(S.ficheFull){S.ficheFull=false;LS.set("edn-fiche-full",false);render()}});
 
 /* --- Modifier une section : texte simple, une ligne par élément --- */
-function secToText(blocs){var L=[];(blocs||[]).forEach(function(b){
+function secToText(blocs){var L=[],na=0;(blocs||[]).forEach(function(b){
     if(b.type==="p")L.push(b.t,"");
     else if(b.type==="h3")L.push("### "+b.t+(b.rang?" (rang "+b.rang+")":""),"");
     else if(b.type==="ul"||b.type==="ol"){(b.items||[]).forEach(function(x,i){L.push((b.type==="ol"?(i+1)+". ":"- ")+x.t);(x.sub||[]).forEach(function(y){L.push("  - "+y.t)})});L.push("")}
     else if(b.type==="table"){L.push("| "+(b.head||[]).join(" | ")+" |");(b.rows||[]).forEach(function(r){L.push("| "+r.join(" | ")+" |")});L.push("")}
     else if(b.type==="img")L.push("[image "+b.ref+"]","");
+    else if(b.type==="algo"){L.push("[algorithme "+(++na)+"]","")}
     else if(b.type==="note")L.push("> "+(b.titre?b.titre+" : ":"")+b.t,"")});
   while(L.length&&!L[L.length-1])L.pop();return L.join("\n")}
-function textToBlocs(txt){var out=[],cur=null;String(txt||"").replace(/\r/g,"").split("\n").forEach(function(raw){var l=raw.replace(/\s+$/,"");var t=l.trim();
+function textToBlocs(txt,orig){var out=[],cur=null;var algos=(orig||[]).filter(function(b){return b.type==="algo"});String(txt||"").replace(/\r/g,"").split("\n").forEach(function(raw){var l=raw.replace(/\s+$/,"");var t=l.trim();
     if(!t){cur=null;return}var m;
     if((m=/^#{2,4}\s+(.*)$/.exec(t))){var hb={type:"h3",t:m[1]};var rm=/\s*\(rang ([AB])\)\s*$/i.exec(hb.t);if(rm){hb.t=hb.t.slice(0,rm.index);hb.rang=rm[1].toUpperCase()}out.push(hb);cur=null;return}
+    if((m=/^\[algorithme\s+(\d+)\]$/i.exec(t))){var ab=algos[+m[1]-1];if(ab)out.push(ab);cur=null;return}
     if((m=/^\[image\s+(I\d+)\]$/i.exec(t))){out.push({type:"img",ref:m[1].toUpperCase()});cur=null;return}
     if(/^\|.*\|$/.test(t)){var cells=t.slice(1,-1).split("|").map(function(c){return c.trim()});if(cells.every(function(c){return /^:?-{2,}:?$/.test(c)}))return;
       if(cur&&cur.type==="table")cur.rows.push(cells);else{cur={type:"table",head:cells,rows:[]};out.push(cur)}return}
@@ -2563,12 +2717,12 @@ function secEditor(id,it,s,E){var ti=h("input",{class:"cin",type:"text",maxlengt
   var objs=it.objectifs||[];
   return h("section",{class:"fsec editing",id:"fs-"+s.id},h("div",{class:"row wrapok",style:"gap:8px;margin-bottom:10px"},ti,rs),ta,
     h("details",{class:"cdet"},h("summary",{},"Comment écrire"),h("div",{class:"small muted",style:"margin-top:6px;line-height:1.7"},
-      "Une ligne vide sépare les paragraphes. ",h("code",{},"- élément")," pour une liste (deux espaces devant pour un sous-point), ",h("code",{},"1. élément")," pour une liste numérotée, ",h("code",{},"### Sous-titre"),", ",h("code",{},"**gras**"),", ",h("code",{},"| A | B |")," pour une ligne de tableau (la première ligne est l'en-tête), ",h("code",{},"[image I1]")," pour placer une iconographie de la fiche, ",h("code",{},"> texte")," pour un encadré.")),
+      "Une ligne vide sépare les paragraphes. ",h("code",{},"- élément")," pour une liste (deux espaces devant pour un sous-point), ",h("code",{},"1. élément")," pour une liste numérotée, ",h("code",{},"### Sous-titre"),", ",h("code",{},"**gras**"),", ",h("code",{},"| A | B |")," pour une ligne de tableau (la première ligne est l'en-tête), ",h("code",{},"[image I1]")," pour placer une iconographie de la fiche, ",h("code",{},"> texte")," pour un encadré. Une ligne ",h("code",{},"[algorithme 1]")," garde l'algorithme de la section à cet endroit ; l'effacer le retire.")),
     objs.length?h("details",{class:"cdet"},h("summary",{},"Objectifs liés à cette section ("+E.objectifs.length+")"),h("div",{class:"fobj"},objs.map(function(o){
       return h("label",{},h("input",{type:"checkbox",checked:E.objectifs.indexOf(o.code)>=0,onchange:function(e){var k=E.objectifs.indexOf(o.code);if(e.target.checked&&k<0)E.objectifs.push(o.code);if(!e.target.checked&&k>=0)E.objectifs.splice(k,1)}})," ",rangTag(o.rang)," ",o.libelle)}))):null,
     E.err?h("div",{class:"err",role:"alert",style:"color:var(--bad);font-weight:700;margin-top:8px"},E.err):null,
     h("div",{class:"row wrapok",style:"gap:8px;margin-top:12px"},
-      h("button",{class:"btn sm navy",onclick:function(){var blocs=textToBlocs(E.text);if(!blocs.length&&!E.titre.trim()){E.err="Écris un titre ou du texte.";render();return}
+      h("button",{class:"btn sm navy",onclick:function(){var blocs=textToBlocs(E.text,s.blocs);if(!blocs.length&&!E.titre.trim()){E.err="Écris un titre ou du texte.";render();return}
         ficheWrite(id,function(f){var t=f.sections.filter(function(x){return x.id===s.id})[0];if(!t){t={id:s.id,blocs:[]};f.sections.push(t)}
           t.titre=E.titre.trim();if(E.rang)t.rang=E.rang;else delete t.rang;t.objectifs=E.objectifs.slice();t.blocs=blocs})}},"Enregistrer"),
       h("button",{class:"btn sm ghost",onclick:function(){S.ficheEd=null;render()}},"Annuler"),h("span",{class:"grow"}),
@@ -2616,7 +2770,7 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
         can&&!E?h("span",{class:"fsec-act"},h("button",{class:"linkb",onclick:function(ev){annPop({id:annNewId(),p:s.id,note:"",date:new Date().toISOString()},ev.currentTarget,true)}},"Ajouter une note"),
           h("button",{class:"linkb",onclick:function(){startEdit(id,s)}},"Modifier")):null));
     var skipB=false;var mixed=onlyA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-    s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;add(sec,ficheBloc(b,it,used,s.id+"/"+bi,X))});
+    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;add(sec,ficheBloc(b,it,used,s.id+"/"+bi,X))});
     var rest=ics.filter(function(ic){return !used[ic.id]});if(rest.length){rest.forEach(function(ic){used[ic.id]=1});add(sec,figures(rest.map(function(ic){return icoView(it,ic)}),true))}
     anns.filter(function(a){return a.s==null&&a.p===s.id}).forEach(function(a){X.found[a.id]=1;
       sec.append(h("div",{class:"fnote mine","data-note":a.id},h("div",{class:"row",style:"gap:8px;align-items:flex-start"},h("div",{class:"grow"},h("b",{},"Ma note"),h("p",{},a.note||"")),
