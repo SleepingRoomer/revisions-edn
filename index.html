@@ -1298,6 +1298,23 @@ p,li{text-wrap:pretty}
 @media (max-width:980px){.land-steps{grid-template-columns:repeat(2,1fr)}.land-steps li::after{display:none}}
 @media (max-width:560px){.demo-fmts{grid-template-columns:1fr 1fr;gap:8px}.demo-fmts li{padding:10px 8px;font-size:12.5px}.demo-fmts b{font-size:15px}}
 @media (max-width:560px){.land{gap:64px;padding-top:6px}.land-hero h1{font-size:40px}.land-lead{font-size:17px}.land-nums{grid-template-columns:repeat(2,1fr);gap:20px 12px}.land-head h2,.land-end h2{font-size:30px}.land-steps{grid-template-columns:1fr}.demo-box{padding:18px 16px}.demo-fiche{max-height:460px}.land-end{padding:40px 20px;border-radius:22px}}
+/* Logo du jour */
+.ldj{position:relative;display:flex;align-items:center;gap:10px;margin-right:auto}
+.tbar .ldj .brand{margin-right:0}
+.ldj-btn{position:relative;display:inline-flex;align-items:center;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;flex:none}
+.ldj-btn svg{display:block}
+.ldj-btn:focus-visible{outline:2px solid #5f7fc0;outline-offset:3px}
+.ldj-pt{position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#ec9ba1;border:2px solid var(--bg)}
+.ldj-carte{position:absolute;top:calc(100% + 12px);left:0;z-index:60;width:340px;max-width:calc(100vw - 32px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(22,33,58,.16);padding:16px 18px;text-align:left;font-size:14px;line-height:1.5}
+.ldj-carte[hidden]{display:none}
+.ldj-tag{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.ldj-ti{margin:0 0 8px;font-size:16px;font-weight:700}
+.ldj-tx{margin:0 0 10px}
+.ldj-it{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+.ldj-go{display:block;width:100%;padding:10px 12px;border:0;border-radius:10px;background:#213a73;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ldj-go:hover{background:#1b3060}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ldj-btn:not(.ldj-var) ellipse:first-child{fill:#8db4ec}}
+:root[data-theme="dark"] .ldj-btn:not(.ldj-var) ellipse:first-child{fill:#8db4ec}
 </style>
 </head>
 <body>
@@ -4453,7 +4470,124 @@ function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:
 function renderFoot(){var f=document.getElementById("foot");if(!f)return;f.replaceChildren();var m=dataMode();
   add(f,[h("a",{href:"#guide"},"Guide"),h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room")])}
 
+
+/* ---------- Logo du jour (29/11) : un hommage par jour à un événement de santé, relié à un item.
+   Calendrier et sources : tableau « Logo du jour » du projet. Un clic sur le logo ouvre la carte « Ce jour-là » ;
+   le bouton lance 5 questions de la banque sur l'item (mode apprentissage), ou ouvre la fiche si la banque n'a rien. ---------- */
+var LDJ_M='#213A73',LDJ_A='#A9B6CC',LDJ_E='#16213A';
+function ldjNoyaux(c1,c2){return '<ellipse cx="23" cy="32" rx="12.5" ry="20" transform="rotate(-14 23 32)" fill="'+(c1||LDJ_M)+'"/><ellipse cx="41" cy="32" rx="12.5" ry="20" transform="rotate(14 41 32)" fill="'+(c2||LDJ_A)+'"/>'}
+  var LDJ_V = {
+    // 29/11 · Charcot : quelques petites plaques claires sur les noyaux
+    plaques: function () {
+      return ldjNoyaux() +
+        '<circle cx="20" cy="24" r="2.6" fill="#DBE8F8"/>' +
+        '<circle cx="26" cy="38" r="2" fill="#DBE8F8"/>' +
+        '<circle cx="44" cy="27" r="2.3" fill="' + LDJ_M + '" opacity=".55"/>' +
+        '<circle cx="39" cy="41" r="1.8" fill="' + LDJ_M + '" opacity=".55"/>';
+    },
+    // 1/12 · sida : le noyau argent devient un ruban rouge
+    ruban: function () {
+      return '<ellipse cx="23" cy="32" rx="12.5" ry="20" transform="rotate(-14 23 32)" fill="' + LDJ_M + '"/>' +
+        '<path d="M41 14c-6 0-8 7-5 13l-8 22h6l6-15 6 15h6l-8-22c3-6 1-13-5-13zm0 6c2 0 2 4 0 8-2-4-2-8 0-8z" fill="#C8102E"/>';
+    },
+    // 23/12 · greffe de rein entre jumeaux : deux reins
+    reins: function () {
+      // Un rein (hile tourné vers le centre), puis son jumeau en miroir.
+      var rein = 'M23 12c-9 0-15 9-15 20s6 20 15 20c4 0 7-3 6-7-1-3-4-5-4-13s3-10 4-13c1-4-2-7-6-7z';
+      return '<path d="' + rein + '" fill="' + LDJ_M + '"/>' +
+             '<path d="' + rein + '" fill="' + LDJ_A + '" transform="translate(64 0) scale(-1 1)"/>';
+    },
+    // 22/12 · première radiographie : les noyaux en négatif
+    negatif: function () {
+      return '<rect width="64" height="64" rx="12" fill="' + LDJ_E + '"/>' + ldjNoyaux('#F1F4F9', LDJ_A);
+    }
+  };
+  var LDJ_J = {
+    '11-29': { titre: 'Naissance de Jean-Martin Charcot (1825)', item: 104, logo: 'plaques',
+      texte: "Jean-Martin Charcot naît à Paris le 29 novembre 1825. À la Salpêtrière, il décrit la sclérose en plaques avec Alfred Vulpian, puis la sclérose latérale amyotrophique, qu'on appelle aussi maladie de Charcot." },
+    '11-30': { titre: 'Naissance de Johann Lukas Schönlein (1793)', item: 193,
+      texte: "Le médecin allemand Johann Lukas Schönlein naît le 30 novembre 1793. Il a décrit en 1837 le purpura qui porte son nom avec celui d'Henoch : une vascularite fréquente chez l'enfant." },
+    '12-01': { titre: 'Journée mondiale de lutte contre le sida', item: 169, logo: 'ruban',
+      texte: "Depuis 1988, le 1er décembre est la Journée mondiale de lutte contre le sida. Elle rappelle l'importance du dépistage, de la prévention et de l'accès aux traitements." },
+    '12-02': { titre: 'Premier cœur artificiel permanent (1982)', item: 234,
+      texte: "Le 2 décembre 1982, à Salt Lake City, l'équipe de William DeVries implante le cœur artificiel Jarvik-7 chez Barney Clark, 61 ans, atteint d'une cardiomyopathie au stade terminal. Il vit 112 jours avec ce cœur." },
+    '12-03': { titre: 'Première greffe de cœur (1967)', item: 201,
+      texte: "Le 3 décembre 1967, au Cap, Christiaan Barnard réalise la première greffe de cœur d'un humain à un autre. Louis Washkansky survit 18 jours, et l'autopsie ne montre pas de rejet. C'est aussi la Journée internationale des personnes handicapées." },
+    '12-04': { titre: 'Mort de Luigi Galvani (1798)', item: 231,
+      texte: "Luigi Galvani meurt le 4 décembre 1798. Il avait montré que les tissus des animaux produisent un courant électrique. C'est le point de départ de l'électrophysiologie, et donc de l'ECG." },
+    '12-05': { titre: 'Naissance de Charles Miller Fisher (1913)', item: 97,
+      texte: "Le neurologue canadien Charles Miller Fisher naît le 5 décembre 1913. En 1956, il décrit le syndrome de Miller Fisher, une forme du syndrome de Guillain-Barré." },
+    '12-06': { titre: 'Première appendicectomie connue (1735)', item: 356,
+      texte: "Le 6 décembre 1735, à Londres, Claudius Amyand retire un appendice perforé trouvé dans une hernie inguinale. C'est la première appendicectomie connue." },
+    '12-07': { titre: "Naissance d'Ingrid Gamstorp (1924)", item: 267,
+      texte: "La neuropédiatre suédoise Ingrid Gamstorp naît le 7 décembre 1924 à Lund. En 1956, elle décrit la paralysie périodique hyperkaliémique : des accès de faiblesse musculaire avec un potassium élevé." },
+    '12-08': { titre: 'Ambroise Paré reçu docteur en chirurgie (1554)', item: 334,
+      texte: "Le 8 décembre 1554, à la demande du roi Henri II, la Faculté de Paris accorde à Ambroise Paré le titre de docteur en chirurgie. On le considère comme le père de la chirurgie moderne." },
+    '12-09': { titre: 'Éradication de la variole certifiée (1979)', item: 146,
+      texte: "Le 9 décembre 1979, à Genève, une commission mondiale certifie que la variole a disparu. C'est la première maladie éradiquée grâce à la vaccination. L'Assemblée mondiale de la santé l'entérine en 1980." },
+    '12-10': { titre: 'Prix Nobel pour la pénicilline (1945)', item: 177,
+      texte: "Le 10 décembre 1945, à Stockholm, le prix Nobel de médecine est remis à Alexander Fleming, Ernst Chain et Howard Florey pour la découverte de la pénicilline et de son effet curatif dans les infections." },
+    '12-11': { titre: 'Naissance de Robert Koch (1843)', item: 159,
+      texte: "Robert Koch naît le 11 décembre 1843 à Clausthal, en Allemagne. Il découvre en 1882 le bacille de la tuberculose et reçoit le prix Nobel de médecine en 1905." },
+    '12-12': { titre: 'Journée de la couverture sanitaire universelle', item: 19,
+      texte: "Proclamée par l'ONU en 2017, la Journée de la couverture sanitaire universelle rappelle un but simple : que chacun puisse accéder aux soins dont il a besoin sans difficulté financière." },
+    '12-13': { titre: 'Première défibrillation réussie publiée (1947)', item: 331,
+      texte: "Le chirurgien Claude Beck publie dans le JAMA le premier cas de défibrillation réussie chez l'humain : un garçon de 14 ans en fibrillation ventriculaire pendant une opération, sauvé par un choc électrique appliqué sur le cœur." },
+    '12-14': { titre: 'Découverte du botulisme (1895)', item: 179,
+      texte: "Le 14 décembre 1895, à Ellezelles, en Belgique, 34 musiciens mangent du jambon fumé après des funérailles. Plusieurs tombent malades. En étudiant le jambon, Émile van Ermengem découvre le bacille du botulisme." },
+    '12-15': { titre: 'Mort de Friedrich Trendelenburg (1924)', item: 227,
+      texte: "Le chirurgien allemand Friedrich Trendelenburg meurt le 15 décembre 1924. Son nom reste attaché à la position tête en bas et à un test des varices, décrit en 1891." },
+    '12-16': { titre: 'Mort de Priscilla White (1989)', item: 255,
+      texte: "La médecin américaine Priscilla White meurt le 16 décembre 1989. Pionnière du diabète pendant la grossesse, elle propose en 1949 une classification qui aide à évaluer les risques pour la mère et l'enfant." },
+    '12-17': { titre: 'Naissance de Jan Evangelista Purkyně (1787)', item: 236,
+      texte: "Le physiologiste tchèque Jan Evangelista Purkyně naît le 17 décembre 1787. Il décrit en 1839 les fibres de Purkinje, qui conduisent l'influx électrique dans les ventricules." },
+    '12-18': { titre: 'Naissance de Gladys Dick (1881)', item: 164,
+      texte: "La médecin américaine Gladys Dick naît le 18 décembre 1881. Elle met au point en 1924 le test de Dick, lié à la scarlatine." },
+    '12-19': { titre: "Mort d'Alois Alzheimer (1915)", item: 108,
+      texte: "Alois Alzheimer meurt le 19 décembre 1915 à Breslau, à 51 ans. En 1906, il avait présenté le cas d'Auguste D., première description de la maladie qui porte son nom." },
+    '12-20': { titre: 'Loi Huriet-Sérusclat (1988)', item: 20,
+      texte: "La loi du 20 décembre 1988 encadre pour la première fois en France la recherche biomédicale sur les personnes, avec des comités chargés de les protéger." },
+    '12-21': { titre: 'Mort de James Parkinson (1824)', item: 106,
+      texte: "Le chirurgien anglais James Parkinson meurt le 21 décembre 1824. En 1817, il avait décrit la « paralysie agitante », qui porte aujourd'hui son nom." },
+    '12-22': { titre: "Première radiographie d'une main (1895)", item: 180, logo: 'negatif',
+      texte: "Le 22 décembre 1895, à Würzburg, Wilhelm Röntgen radiographie la main de sa femme, Anna Bertha. La pose dure une vingtaine de minutes. C'est la première image du corps prise aux rayons X." },
+    '12-23': { titre: 'Première greffe de rein réussie (1954)', item: 264, logo: 'reins',
+      texte: "Le 23 décembre 1954, à Boston, Joseph Murray greffe à Richard Herrick un rein de son jumeau, Ronald. C'est la première greffe d'organe réussie sur le long terme. Murray reçoit le prix Nobel en 1990." },
+    '12-24': { titre: 'Mort de Vladimir Bekhterev (1927)', item: 197,
+      texte: "Le neurologue russe Vladimir Bekhterev meurt le 24 décembre 1927. Son nom reste attaché à la spondylarthrite ankylosante. Il a aussi étudié le rôle de l'hippocampe dans la mémoire." },
+    '12-25': { titre: "Mort d'Alfred Fournier (1914)", item: 162,
+      texte: "Le dermatologue français Alfred Fournier meurt le 25 décembre 1914. Spécialiste de la syphilis, il a aussi décrit la gangrène qui porte son nom (1883)." },
+    '12-26': { titre: 'Annonce de la découverte du radium (1898)', item: 294,
+      texte: "Le 26 décembre 1898, Pierre et Marie Curie annoncent à l'Académie des sciences la découverte du radium. Ses rayonnements serviront bientôt à soigner des cancers : c'est l'un des débuts de la radiothérapie." },
+    '12-27': { titre: 'Naissance de Louis Pasteur (1822)', item: 173,
+      texte: "Louis Pasteur naît le 27 décembre 1822. En 1885, son vaccin contre la rage, une maladie transmise par l'animal, sauve le jeune Joseph Meister. Depuis 2020, le 27 décembre est aussi la Journée internationale de préparation aux épidémies." },
+    '12-28': { titre: 'Loi Neuwirth (1967)', item: 36,
+      texte: "Le 28 décembre 1967 est promulguée la loi Neuwirth, qui autorise la contraception en France, pilule comprise. Elle abroge l'interdiction de 1920. Le remboursement par la Sécurité sociale arrive en 1974." },
+    '12-29': { titre: 'Mort de William Osler (1919)', item: 152,
+      texte: "Le médecin canadien William Osler meurt le 29 décembre 1919. Il a donné son nom aux nodules d'Osler, recherchés devant une endocardite. Il a défendu l'apprentissage au lit du malade." },
+    '12-30': { titre: 'Mort de James Paget (1899)', item: 312,
+      texte: "Le chirurgien anglais James Paget meurt le 30 décembre 1899. Il a décrit la maladie de Paget du mamelon (1874) et la maladie de Paget des os (1877)." },
+    '12-31': { titre: "Naissance d'Herman Boerhaave (1668)", item: 230,
+      texte: "Le médecin néerlandais Herman Boerhaave naît le 31 décembre 1668. Il décrit en 1724 la rupture de l'œsophage qui porte son nom, une cause rare mais grave de douleur thoracique." }
+  };
+function ldjKey(){var m="",d="";new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){if(x.type==="month")m=x.value;if(x.type==="day")d=x.value});return m+"-"+d}
+function ldjMount(){var e=LDJ_J[ldjKey()];if(!e)return;var a=document.querySelector(".tbar .brand");if(!a)return;var old=a.querySelector("svg");if(!old)return;
+  var dessin=e.logo&&LDJ_V[e.logo]?LDJ_V[e.logo]():ldjNoyaux();
+  var btn=h("button",{type:"button",class:"ldj-btn"+(e.logo?" ldj-var":""),"aria-expanded":"false","aria-controls":"ldj-carte",title:"Ce jour-là : "+e.titre,"aria-label":"Ce jour-là : "+e.titre},svg('<svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">'+dessin+'</svg>'),h("span",{class:"ldj-pt"}));
+  var carte=h("div",{class:"ldj-carte",id:"ldj-carte",role:"dialog","aria-label":"Ce jour-là",hidden:true});
+  var wrap=h("div",{class:"ldj"});a.parentNode.insertBefore(wrap,a);old.remove();wrap.append(btn,a,carte);
+  function fermer(){carte.hidden=true;btn.setAttribute("aria-expanded","false")}
+  function ouvrir(){var id=String(e.item),on=S.dbState==="on"&&sbSes();if(on)bqInit();
+    var act=null;if(on){act=h("button",{type:"button",class:"ldj-go",onclick:function(){fermer();if(BQ.index&&BQ.index.items[id])tLaunch({items:[id],taille:5,mode:"apprentissage",titre:"Ce jour-là · Item "+id});else go("#fiche/"+id)}},BQ.state==="on"&&!(BQ.index&&BQ.index.items[id])?"Lire la fiche de l'item":"5 questions sur cet item")}
+    carte.replaceChildren(h("p",{class:"ldj-tag"},"Ce jour-là"),h("p",{class:"ldj-ti"},e.titre),h("p",{class:"ldj-tx"},e.texte),h("p",{class:"ldj-it"},"Item "+id+" · "+tTitre(id)));if(act)carte.append(act);
+    carte.hidden=false;btn.setAttribute("aria-expanded","true")}
+  btn.addEventListener("click",function(ev){ev.stopPropagation();if(carte.hidden)ouvrir();else fermer()});
+  document.addEventListener("click",function(ev){if(!wrap.contains(ev.target))fermer()});
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!carte.hidden){fermer();btn.focus()}});
+  window.addEventListener("hashchange",fermer)}
+
 function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
+ldjMount();
 boot();
 })();
 </script>
