@@ -48,6 +48,7 @@ Une question de banque est une question de série au format 2 (voir `FORMAT.md` 
 - `prio` : relecture prioritaire. `dose_seuil` (une dose ou un seuil figure dans les propositions ou la réponse attendue), `urgence`. Liste vide sinon. Posé automatiquement, modifiable à la main.
 - `cree` : date de rédaction.
 - `origine` : série et numéro d'où vient la question (questions versées depuis des séries personnelles). Sert à rattacher d'anciens résultats.
+- `usage` (facultatif) : réserve de la question. `apprentissage` (questions isolées, 3 par objectif, pour le mode apprentissage) ou `entrainement` (séries au format des EDN, dossiers compris). Les deux réserves ne se chevauchent pas : les modes d'entraînement (révision du jour, lacunes, dernière ligne droite) écartent la réserve d'apprentissage, le mode apprentissage à partir de la fiche écarte la réserve d'entraînement, et la séance « Apprentissage » prend tout en commençant par sa réserve. Une question sans `usage` sert partout.
 - `retiree` (facultatif) : `true` pour une question retirée. Elle reste dans le fichier, n'est plus proposée, et son identifiant n'est pas réattribué.
 - `historique` (facultatif) : `[{"v": 2, "date": "2026-12-01", "motif": "dose_seuil", "note": "Seuil corrigé d'après…", "signalements": [12]}]`.
 
@@ -85,7 +86,7 @@ Le site combine le champ `confiance` du fichier et les compteurs publics de la b
 ```json
 {"banque": 1, "maj": "2026-11-13", "total": {"q": 823, "dossiers": 104},
  "items": {"193": {"titre": "…", "maj": "2026-11-13", "q": 42, "dossiers": 4, "hors_objectifs": 6,
-   "prioritaires": 3, "confiance": {"non_relue": 42}, "octets": 114352,
+   "prioritaires": 3, "confiance": {"non_relue": 42}, "usage": {"apprentissage": 30, "entrainement": 12}, "octets": 114352,
    "objectifs": {"OIC-193-01": {"rang": "A", "q": 3}}}}}
 ```
 
