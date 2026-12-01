@@ -1552,10 +1552,13 @@ function bqPlan(cands,items,taille,seed){var out=[];cands.slice(0,taille*3).forE
 function bqRand(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
 /* Compose la séance à partir des fichiers chargés : des dossiers (tirés en entier, placés à la fin : un par séance, deux à partir de 30 questions), puis une question par objectif,
    en préférant une question jamais vue, sinon la plus anciennement vue. Si la liste est courte, complète avec d'autres dossiers puis des questions jamais vues. */
-function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={},doss=[],hors=[],byId={},keep=opt.keep||null,dmode=opt.dossiers||"auto";
-  Object.keys(files).forEach(function(it){var f=files[it];(f.questions||[]).forEach(function(q){if(q.retiree)return;byId[q.id]=q;if(q.dossier||(keep&&!keep(q)))return;
+/* Réserves (champ usage des questions, 01/12) : « apprentissage » (3 questions par objectif, mode apprentissage) et « entrainement » (séries au format EDN).
+   Une question sans usage sert partout. Les modes d'entraînement écartent la réserve d'apprentissage ; le mode apprentissage prend tout, sa réserve d'abord. */
+function bqUsage(mode){return mode==="apprentissage"?{exclure:null,prefere:"apprentissage"}:{exclure:"apprentissage",prefere:null}}
+function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={},doss=[],hors=[],byId={},keep=opt.keep||null,dmode=opt.dossiers||"auto",U=bqUsage(opt.mode);
+  Object.keys(files).forEach(function(it){var f=files[it];(f.questions||[]).forEach(function(q){if(q.retiree)return;byId[q.id]=q;if(q.dossier||(keep&&!keep(q))||(U.exclure&&q.usage===U.exclure))return;
       if(q.objectif)(byObj[q.objectif.code]=byObj[q.objectif.code]||[]).push(q);else hors.push(q)});
-    (f.dossiers||[]).forEach(function(d){if(dmode==="aucun"||(dmode!=="auto"&&d.type!==dmode))return;var qs=(d.questions||[]).map(function(id){return byId[id]}).filter(Boolean);if(qs.length&&qs.length===d.questions.length)doss.push({d:d,qs:qs})})});
+    (f.dossiers||[]).forEach(function(d){if(dmode==="aucun"||(dmode!=="auto"&&d.type!==dmode))return;var qs=(d.questions||[]).map(function(id){return byId[id]}).filter(Boolean);if(U.exclure&&qs.some(function(q){return q.usage===U.exclure}))return;if(qs.length&&qs.length===d.questions.length)doss.push({d:d,qs:qs})})});
   var cls={};cands.forEach(function(c){cls[c.code]=c.cls==="ok"?"autre":c.cls});var covered={},counts={rate:0,du:0,nouveau:0,autre:0};
   var dsel=[],dq=[],singles=[];
   function dscore(x){var s0=bqSeen(mem,x.qs[0].id);if(s0&&jour-s0[0]<7)return 0;var sc=0;
@@ -1565,7 +1568,9 @@ function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={
       if(!best)break;dsel.push(best.x);best.x.qs.forEach(function(q){dq.push(q);var c=q.objectif&&q.objectif.code;if(c&&!covered[c]){covered[c]=1;counts[cls[c]||"autre"]++}else counts.autre++})}}
   var prog=opt.ordre==="difficulte";
   if(dmode!=="auto")addDossiers(99,taille);else if(taille>=10&&!prog)addDossiers(taille>=30?2:1,Math.floor(taille/2));
-  function choose(qs){var un=qs.filter(function(q){return !bqSeen(mem,q.id)});if(un.length)return prog?un.slice().sort(function(a,b){return bqHard(a)-bqHard(b)})[0]:un[0];
+  function choose(qs){var un=qs.filter(function(q){return !bqSeen(mem,q.id)});
+    if(U.prefere){var pr=un.filter(function(q){return q.usage===U.prefere});if(pr.length)un=pr}
+    if(un.length)return prog?un.slice().sort(function(a,b){return bqHard(a)-bqHard(b)})[0]:un[0];
     return qs.slice().sort(function(a,b){return bqSeen(mem,a.id)[0]-bqSeen(mem,b.id)[0]})[0]}
   cands.forEach(function(c){if(singles.length+dq.length>=taille||covered[c.code]||!byObj[c.code])return;
     if(prog&&c.cls==="ok"&&!byObj[c.code].some(function(q){return !bqSeen(mem,q.id)}))return;covered[c.code]=1;singles.push(choose(byObj[c.code]));counts[cls[c.code]]++});
@@ -4203,8 +4208,8 @@ function tStepLaunch(id){var pl=tPlan(id);if(!pl||!pl.next)return;tLaunch({items
 var APPR_Q_OBJ=2,APPR_Q_SEC=4;
 function apprFiche(id){var fid=ficheOf(id)||String(id);return {fid:fid,f:S.fiches[fid]||FL.files[fid]||null}}
 function apprPlan(id,f,onlyA){id=String(id);var bank=BQ.files[id],ix=tBank(id);if(!bank||!f)return {etapes:[],sans:0};
-  var by={};(bank.questions||[]).forEach(function(q){if(q.dossier||!q.objectif||!q.objectif.code)return;(by[q.objectif.code]=by[q.objectif.code]||[]).push(q)});
-  function rk(q){var s=bqSeen(S.mem,q.id);return !s?0:(s[2]!=null&&s[2]<80?1:2)}
+  var by={};(bank.questions||[]).forEach(function(q){if(q.retiree||q.dossier||!q.objectif||!q.objectif.code||q.usage==="entrainement")return;(by[q.objectif.code]=by[q.objectif.code]||[]).push(q)});
+  function rk(q){var s=bqSeen(S.mem,q.id);return (!s?0:(s[2]!=null&&s[2]<80?1:2))*2+(q.usage==="apprentissage"?0:1)}
   var used={},etapes=[],sans=0;
   (f.sections||[]).forEach(function(s){if(s.type||!s.blocs||!s.blocs.length)return;
     var codes=(s.objectifs||[]).filter(function(c){if(used[c]||bqItemOf(c)!==id)return false;var o=ix&&ix.objectifs&&ix.objectifs[c];var r=o?o.rang:s.rang;return !onlyA||r==="A"});
