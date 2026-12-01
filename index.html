@@ -360,7 +360,7 @@ body.in-exam .wrap{max-width:none;padding:0}
 .exam.side-left .xcollapse{right:auto;left:276px;border-radius:0 26px 26px 0}
 .exam.nav-hidden .xcollapse{right:0}
 .exam.side-left.nav-hidden .xcollapse{left:0}
-.xpaused{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:4;font-size:18px}
+.xpaused{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:min(160px,18vh);gap:16px;z-index:4;font-size:18px}
 .modal-bg{position:fixed;inset:0;background:rgba(10,16,28,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .modal{background:var(--surface);max-width:440px;width:100%;border-radius:3px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .modal .mh{background:var(--bar);color:var(--bar-ink);padding:14px 18px;font-weight:700}
@@ -372,7 +372,9 @@ body.in-exam .wrap{max-width:none;padding:0}
 .rvp{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:5px 0}
 .rvs{border-top:1px dashed var(--line);padding:10px 0 0;margin-top:10px;font-size:14px}
 .rv details>summary{cursor:pointer;font-weight:700;color:var(--accent);margin-top:10px}
-.modal .mf{display:flex;justify-content:flex-end;gap:10px;padding:0 18px 18px}
+.modal .mf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:0 18px 18px}.modal .mf .mf-left{margin-right:auto;color:var(--bad)}
+.modal .btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.exam .xabandon{margin-top:14px;color:var(--bad);font-size:14px}
 .score-big{font-size:46px;font-weight:700;line-height:1;color:var(--accent)}
 @media (max-width:820px){
   .xbrand span,.xuser{display:none}
@@ -2179,7 +2181,7 @@ function examView(ex){var cls="exam"+(S.side==="left"?" side-left":"")+(S.navHid
   var main=h("section",{class:"xmain"});
   if(ex.finished&&!ex.review)main.append(resultsPanel(ex));else main.append(questionPanel(ex));
   if(ex.paused&&!ex.finished)main.append(h("div",{class:"xpaused"},h("div",{},"Épreuve en pause"),h("div",{class:"small muted"},"Le chronomètre est arrêté."),
-    h("button",{class:"xvalid",onclick:function(){ex.paused=false;persistExam(ex);render()}},"Reprendre")));
+    h("button",{class:"xvalid",onclick:function(){ex.paused=false;persistExam(ex);render()}},"Reprendre"),ex.essai?null:h("button",{class:"linkb xabandon",onclick:function(){S.confirm="abandon";render()}},"Abandonner l'épreuve")));
   var collapsed=window.matchMedia("(max-width:820px)").matches?!S.navOpen:S.navHidden;
   var pointLeft=S.side==="right"?collapsed:!collapsed;
   var col=h("button",{class:"xcollapse","aria-label":collapsed?"Afficher la navigation":"Masquer la navigation",onclick:function(){
@@ -2305,11 +2307,21 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
     vb=h("button",{class:"xvalid",disabled:!can||a.done,onclick:function(){var cur=getAns(ex,sid,Q.n).choix||"";if(!cur.trim())return;setAns(ex,sid,Q.n,{choix:cur,done:true});
       if(ex.mode==="entrainement"){render();return}var nx=nextUndone(ex);if(nx)moveTo(ex,nx[0],nx[1]);else{S.confirm=true;render()}}},"Valider la réponse");act.append(vb)}
   box.append(act);return box}
-function confirmModal(ex){var left=totalQ(ex)-doneQ(ex);
+/* Abandon d'une épreuve en cours (29/11) : rien n'est enregistré, la séance est oubliée. */
+function abandonExam(ex){LS.del(examKey(ex.sids));var back="#today";
+  if(ex.seance){var pl=LS.get("edn-seance");if(pl&&pl.appr)back="#fiche/"+encodeURIComponent(pl.appr.item);else back="#entrainement";LS.del("edn-seance");S.seanceSerie=null}
+  else if(ex.carnet)back="#carnet";else if(ex.essai)back="#today";
+  S.confirm=false;S.exam=null;go(back);toast("Épreuve abandonnée : rien n'a été enregistré.")}
+function abandonModal(ex){var n=doneQ(ex);
+  return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget){S.confirm=false;render()}}},h("div",{class:"modal",role:"dialog","aria-modal":"true"},
+    h("div",{class:"mh"},"Abandonner l'épreuve"),
+    h("div",{class:"mb"},n?h("span",{},"Tu as validé ",h("b",{},plural(n,"réponse")),". Elles ne seront pas enregistrées : ni note, ni suivi, ni erreurs gardées. Abandonner quand même ?"):"Aucune réponse n'est encore validée. L'épreuve sera fermée sans rien enregistrer."),
+    h("div",{class:"mf"},h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},"Continuer l'épreuve"),h("button",{class:"btn danger",onclick:function(){abandonExam(ex)}},"Abandonner"))))}
+function confirmModal(ex){if(S.confirm==="abandon")return abandonModal(ex);var left=totalQ(ex)-doneQ(ex);
   return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget){S.confirm=false;render()}}},h("div",{class:"modal",role:"dialog","aria-modal":"true"},
     h("div",{class:"mh"},"Terminer l'épreuve"),
     h("div",{class:"mb"},left?h("span",{},h("b",{},left+" question"+(left>1?"s":"")+" non validée"+(left>1?"s":""))," : elle"+(left>1?"s":"")+" sera"+(left>1?"ont":"")+" comptée"+(left>1?"s":"")+" sans réponse (0 point). Terminer quand même ?"):"Toutes les questions sont validées. Terminer et voir la correction ?"),
-    h("div",{class:"mf"},h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},"Annuler"),h("button",{class:"btn salmon",onclick:function(){finishExam(ex)}},"Terminer l'épreuve"))))}
+    h("div",{class:"mf"},ex.essai?null:h("button",{class:"btn ghost mf-left",onclick:function(){S.confirm="abandon";render()}},"Abandonner"),h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},"Continuer"),h("button",{class:"btn salmon",onclick:function(){finishExam(ex)}},"Terminer l'épreuve"))))}
 function resultsPanel(ex){if(ex.essai)return essaiResults(ex);if(ex.carnet)return carnetResultsPanel(ex);if(ex.seance)return bqResultsPanel(ex);var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'épreuve"));
   var pts=0,mx=0;ex.records.forEach(function(r){pts+=r.data.points;mx+=r.data.max});
   var allOk=ex.saved.every(function(x){return x==="ok"}),anyErr=ex.saved.some(function(x){return x==="err"});
