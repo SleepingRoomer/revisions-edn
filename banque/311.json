@@ -11,7 +11,22 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "311-D01",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation une patiente de 62 ans, sans antécédent notable. Une échographie réalisée pour des douleurs abdominales vagues a découvert une masse solide corticale de 5 cm du rein droit. Elle n'a ni hématurie, ni douleur lombaire, ni altération de l'état général. Son débit de filtration glomérulaire est normal et un scanner abdomino-pelvien est programmé.",
+   "questions": [
+    "311-0016",
+    "311-0017",
+    "311-0018"
+   ],
+   "origine": {
+    "serie": "311-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "311-0001",
@@ -760,6 +775,306 @@
    "origine": {
     "serie": "311-V1",
     "n": 12
+   }
+  },
+  {
+   "id": "311-0013",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Parmi les tumeurs suivantes, quelles sont les 2 tumeurs bénignes du rein ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "oncocytome",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Tumeur bénigne, avec une cicatrice centrale stellaire à l'imagerie."
+    },
+    {
+     "l": "B",
+     "t": "angiomyolipome",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Tumeur bénigne contenant de la graisse, avec un risque hémorragique."
+    },
+    {
+     "l": "C",
+     "t": "carcinome chromophobe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un carcinome malin, de meilleur pronostic que les autres types."
+    },
+    {
+     "l": "D",
+     "t": "carcinome papillaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une tumeur maligne représentant environ 15 % des carcinomes rénaux."
+    },
+    {
+     "l": "E",
+     "t": "carcinome de Bellini",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Carcinome des tubes collecteurs, malin et de mauvais pronostic."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-311-03",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des tumeurs"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les tumeurs bénignes solides du rein comprennent l'oncocytome (cicatrice centrale stellaire) et l'angiomyolipome (contient de la graisse, risque hémorragique). Les carcinomes à cellules claires, papillaires, chromophobes et les formes rares comme le carcinome de Bellini sont malins.",
+   "raisonnement": "Les noms de tumeurs peuvent être trompeurs : le carcinome chromophobe est de meilleur pronostic mais reste malin. Seules deux entités de la liste ont une nature bénigne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "311-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "311-0014",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les manifestations suivantes, lesquelles constituent un syndrome paranéoplasique associé au cancer du rein ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "polyglobulie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tumeur sécrète de l'érythropoïétine, ce qui entraîne une polyglobulie."
+    },
+    {
+     "l": "B",
+     "t": "thrombus de la veine cave inférieure",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une extension locale liée au tropisme veineux de la tumeur, pas d'un syndrome paranéoplasique."
+    },
+    {
+     "l": "C",
+     "t": "hypercalcémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La sécrétion de PTHrp par la tumeur peut provoquer une hypercalcémie, même sans métastase osseuse."
+    },
+    {
+     "l": "D",
+     "t": "hémoptysie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe de métastase pulmonaire, non un phénomène lié à une sécrétion tumorale."
+    },
+    {
+     "l": "E",
+     "t": "cholestase sans métastase hépatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le syndrome de Stauffer, réversible après néphrectomie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-311-04",
+    "rang": "A",
+    "libelle": "Connaître les présentations cliniques des tumeurs du rein"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les syndromes paranéoplasiques concernent environ 30 % des formes symptomatiques du cancer du rein. On y trouve anémie, polyglobulie (EPO), hypercalcémie (PTHrp), fièvre, syndrome inflammatoire, syndrome de Stauffer et HTA (rénine).",
+   "raisonnement": "Un syndrome paranéoplasique est une conséquence à distance d'une sécrétion tumorale, sans envahissement de l'organe concerné. Il faut distinguer ce mécanisme des signes d'extension locale (thrombus) ou métastatique (hémoptysie).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "311-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "311-0015",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 52 ans, adressée après un scanner abdominal réalisé pour une suspicion de lithiase urinaire. Il découvre une tumeur bien limitée de 3 cm du rein droit, dont une partie est de densité graisseuse avant injection. Elle est asymptomatique et son bilan rénal est normal. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "angiomyolipome",
+     "un angiomyolipome",
+     "angiomyolipome rénal"
+    ],
+    "acceptables": [
+     "tumeur bénigne du rein",
+     "tumeur rénale bénigne"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-311-05",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens complémentaires nécessaires en cas suspicion clinique de tumeur du rein"
+   },
+   "hors_objectifs": null,
+   "contexte": "La présence de graisse au sein d'une tumeur rénale au scanner caractérise l'angiomyolipome, tumeur bénigne plus fréquente chez la femme. Elle expose à un risque hémorragique (syndrome de Wünderlich). Des angiomyolipomes multiples font évoquer la sclérose tubéreuse de Bourneville.",
+   "raisonnement": "Devant une masse rénale solide, chercher la graisse sans injection : sa présence oriente vers l'angiomyolipome et dispense de biopsie lorsque l'aspect est typique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "311-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "311-0016",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "311-D01",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un carcinome papillaire",
+    "information": "La tumeur est plus homogène et peu vasculaire au scanner",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     1,
+     4,
+     10,
+     5
+    ]
+   },
+   "objectif": {
+    "code": "OIC-311-05",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens complémentaires nécessaires en cas suspicion clinique de tumeur du rein"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les carcinomes à cellules rénales papillaires (15 %) et chromophobes (5 %) sont plus homogènes et peu vasculaires au scanner, au contraire du carcinome à cellules claires, hypervasculaire.",
+   "raisonnement": "Un aspect peu vasculaire oriente vers le papillaire ou le chromophobe, sans être spécifique du papillaire seul. L'hypothèse devient un peu plus probable, d'où un effet modéré (+1) plutôt que fort.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "311-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "311-0017",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "311-D01",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander une scintigraphie osseuse",
+    "information": "Il n'y a aucune douleur osseuse et les phosphatases alcalines sont normales",
+    "echelle": "examen",
+    "panel": [
+     6,
+     10,
+     4,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-311-05",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens complémentaires nécessaires en cas suspicion clinique de tumeur du rein"
+   },
+   "hors_objectifs": null,
+   "contexte": "La scintigraphie osseuse n'est pas systématique : elle est demandée sur point d'appel (douleurs osseuses, hypercalcémie, phosphatases alcalines élevées).",
+   "raisonnement": "La patiente était déjà asymptomatique : l'absence de douleur osseuse et de PAL élevées confirme que l'examen n'est pas indiqué, sans changer beaucoup une position déjà négative. L'effet est faible (-1).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "311-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "311-0018",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "311-D01",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "réaliser une biopsie percutanée de la masse",
+    "information": "Un trouble de la coagulation avec risque hémorragique majeur est découvert",
+    "echelle": "examen",
+    "panel": [
+     12,
+     7,
+     1,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-311-05",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens complémentaires nécessaires en cas suspicion clinique de tumeur du rein"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un trouble de la coagulation, congénital ou acquis, avec risque hémorragique majeur, est une situation où la biopsie n'est pas recommandée. L'hémorragie est la principale complication grave du geste.",
+   "raisonnement": "Le risque hémorragique majeur contre-indique la biopsie : l'utilité du geste diminue nettement (-2). Le scanner reste l'examen de référence pour décider.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "311-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

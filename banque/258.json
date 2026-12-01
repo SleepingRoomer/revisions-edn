@@ -1558,6 +1558,425 @@
     "serie": "258-V1",
     "n": 24
    }
+  },
+  {
+   "id": "258-0025",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine générale une femme de 48 ans, asymptomatique, venue pour un bilan de santé. Elle mesure 1,65 m et pèse 90 kg. Sa pression artérielle est à 120/75 mmHg, elle prend une contraception orale et sa mère est suivie pour une maladie rénale. Quels sont les 2 éléments qui justifient de doser la créatininémie ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge de 48 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le facteur d'âge concerne les sujets de plus de 60 ans."
+    },
+    {
+     "l": "B",
+     "t": "IMC à 33 kg/m²",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. 90 / 1,65² ≈ 33 kg/m², soit une obésité (IMC supérieur à 30)."
+    },
+    {
+     "l": "C",
+     "t": "contraception orale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La contraception orale ne fait pas partie des situations de dosage recommandées."
+    },
+    {
+     "l": "D",
+     "t": "pression artérielle à 120/75 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une HTA, traitée ou non, qui justifie le dosage ; cette tension est normale."
+    },
+    {
+     "l": "E",
+     "t": "mère suivie pour une maladie rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un antécédent familial de maladie rénale justifie le dosage."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-258-04",
+    "rang": "A",
+    "libelle": "Citer les circonstances au cours desquelles il convient de doser la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le dosage de la créatininémie est recommandé chez les sujets à risque de maladie rénale : obésité (IMC > 30 kg/m²), âge supérieur à 60 ans, HTA, diabète, antécédents familiaux de maladie rénale, entre autres.",
+   "raisonnement": "Calculer l'IMC, puis repérer l'antécédent familial. Ne pas s'arrêter à des détails de la vignette (contraception, tension normale) sans portée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0026",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin aux urgences. Un homme de 25 ans, sans antécédent rénal, est retrouvé au sol après une soirée, immobilisé environ 12 heures. Sa créatininémie est à 520 µmol/L et la calcémie est basse. L'échographie montre des reins de taille normale. Quelle est la cause la plus probable de cette insuffisance rénale aiguë ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rhabdomyolyse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rhabdomyolyse est une cause d'IRA avec hypocalcémie ; le contexte d'immobilisation et les reins normaux concordent."
+    },
+    {
+     "l": "B",
+     "t": "myélome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le myélome est une cause d'insuffisance rénale chronique sans hypocalcémie."
+    },
+    {
+     "l": "C",
+     "t": "sarcoïdose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sarcoïdose fait partie des causes d'IRC sans hypocalcémie."
+    },
+    {
+     "l": "D",
+     "t": "syndrome hémolytique et urémique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une cause d'IRA avec anémie, sans signe d'hémolyse ni de diarrhée ici."
+    },
+    {
+     "l": "E",
+     "t": "hydronéphrose bilatérale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'échographie ne montre aucune dilatation et le contexte est celui d'une immobilisation prolongée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-06",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hypocalcémie oriente en général vers une IRC (carence en calcitriol), mais des exceptions existent : une IRA peut s'accompagner d'hypocalcémie en cas de rhabdomyolyse ou de syndrome de lyse tumorale, et une IRC peut être sans hypocalcémie (myélome, sarcoïdose).",
+   "raisonnement": "Ne pas conclure à une IRC devant une hypocalcémie : replacer dans le contexte (reins normaux, immobilisation prolongée). Le piège est de ne pas connaître les exceptions.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0027",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 74 ans pour une altération de l'état général. Il décrit depuis plusieurs mois une dysurie importante avec des mictions par regorgement. Il a pris un anti-inflammatoire non stéroïdien pendant 3 jours. La créatininémie est à 380 µmol/L. Quel mécanisme est le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "insuffisance rénale obstructive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dysurie importante et mictions par regorgement sont des arguments cliniques d'obstacle."
+    },
+    {
+     "l": "B",
+     "t": "insuffisance rénale fonctionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les AINS peuvent donner une insuffisance rénale fonctionnelle, mais la prise brève ne doit pas masquer les signes d'obstacle."
+    },
+    {
+     "l": "C",
+     "t": "nécrose tubulaire aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les AINS donnent des insuffisances rénales fonctionnelles, pas des nécroses tubulaires."
+    },
+    {
+     "l": "D",
+     "t": "néphropathie glomérulaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun signe glomérulaire (HTA, œdèmes, hématurie, protéinurie) n'est décrit."
+    },
+    {
+     "l": "E",
+     "t": "atteinte réno-vasculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Rien n'évoque une sténose de l'artère rénale (HTA résistante, OAP flash)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-07",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature obstructive d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dysurie importante et mictions par regorgement évoquent un obstacle sous-vésical, le plus souvent un adénome de prostate ou une maladie du col vésical. Les AINS agissent sur l'hémodynamique rénale et donnent des insuffisances rénales fonctionnelles.",
+   "raisonnement": "Hiérarchiser les indices : les signes mictionnels pèsent plus qu'une prise d'AINS brève. Le piège est de s'arrêter au médicament, détail réel mais non discriminant.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0028",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous examinez en consultation un homme de 70 ans en insuffisance rénale, avec une dysurie. Le toucher rectal retrouve une prostate augmentée de volume et régulière, et la percussion sus-pubienne un globe vésical. Par rapport à la vessie, quelle est la localisation de l'obstacle ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "sous-vésical",
+     "obstacle sous-vésical",
+     "sous vésical",
+     "sous la vessie"
+    ],
+    "acceptables": [
+     "prostatique",
+     "bas appareil urinaire",
+     "obstacle prostatique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-07",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature obstructive d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les touchers pelviens recherchent surtout un obstacle sous-vésical, dont les causes citées sont l'adénome de prostate et la maladie du col vésical. Les obstacles sus-vésicaux sont d'autres origines (fibrose rétro-péritonéale, lithiase bilatérale…).",
+   "raisonnement": "Une pathologie prostatique ou du col vésical siège en aval de la vessie : l'obstacle est donc sous-vésical.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0029",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 66 ans, avec des douleurs lombaires bilatérales et une diurèse diminuée. La créatininémie est à 600 µmol/L. L'échographie rénale montre une dilatation bilatérale des cavités pyélo-calicielles. Quel examen demandez-vous pour rechercher l'obstacle ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TDM abdomino-pelvienne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Après l'échographie, l'imagerie par TDM complète la recherche de l'obstacle."
+    },
+    {
+     "l": "B",
+     "t": "biopsie rénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La biopsie rénale relève d'une atteinte parenchymateuse et d'un avis néphrologique, pas de la recherche d'un obstacle."
+    },
+    {
+     "l": "C",
+     "t": "électrophorèse des protéines sanguines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen du bilan d'une atteinte parenchymateuse."
+    },
+    {
+     "l": "D",
+     "t": "protéinurie des 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du bilan d'une atteinte parenchymateuse."
+    },
+    {
+     "l": "E",
+     "t": "cytologie urinaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle explore une hématurie ou une leucocyturie dans une atteinte parenchymateuse, pas un obstacle."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine obstructive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une insuffisance rénale présumée obstructive, l'échographie rénale recherche une dilatation des cavités ; l'imagerie, notamment la TDM, complète ensuite la recherche de l'obstacle.",
+   "raisonnement": "Le bilan parenchymateux ne répond pas à la question de l'obstacle : il faut localiser et caractériser l'obstacle par l'imagerie. Le piège est un bon examen au mauvais moment.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0030",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 82 ans, qui a une diarrhée depuis 3 jours et un pli cutané persistant. Sa pression artérielle couchée est à 120/70 mmHg, et sa créatininémie à 190 µmol/L contre 70 µmol/L habituellement. Quel signe clinique recherchez-vous, avant le stade d'hypotension, pour confirmer l'hypovolémie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "hypotension orthostatique",
+     "chute de la pression artérielle debout",
+     "baisse de la pression artérielle à l'orthostatisme"
+    ],
+    "acceptables": [
+     "pression artérielle debout",
+     "mesure de la tension debout",
+     "tension debout"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-09",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature fonctionnelle d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une insuffisance rénale fonctionnelle traduit une hypovolémie vraie ou efficace. En cas d'hypovolémie vraie, on observe une hypotension, mais avant ce stade il faut rechercher une hypotension orthostatique.",
+   "raisonnement": "Une tension couchée normale n'élimine pas l'hypovolémie : il faut mesurer la pression debout. Le piège est de conclure à une volémie normale sur la seule tension de repos.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0031",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 62 ans atteint d'une cirrhose en décompensation œdémato-ascitique, avec des œdèmes des membres inférieurs et une prise de poids de 6 kg. Sa pression artérielle est à 100/60 mmHg. Sa créatininémie est passée de 80 à 190 µmol/L en 10 jours et la bandelette urinaire est normale. Quel mécanisme est le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hypovolémie vraie par déshydratation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prise de poids et les œdèmes montrent que le volume total n'est pas bas."
+    },
+    {
+     "l": "B",
+     "t": "hypovolémie efficace",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la cirrhose décompensée, la pression de perfusion rénale est basse sans hypovolémie vraie : c'est une insuffisance rénale fonctionnelle."
+    },
+    {
+     "l": "C",
+     "t": "nécrose tubulaire aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Rien n'évoque un choc ou une cause toxique, et la cirrhose décompensée est un contexte d'hypovolémie efficace."
+    },
+    {
+     "l": "D",
+     "t": "obstacle sous-vésical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun signe d'obstacle (dysurie, globe) n'est décrit."
+    },
+    {
+     "l": "E",
+     "t": "néphropathie glomérulaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La bandelette urinaire normale ne montre ni protéinurie ni hématurie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-09",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature fonctionnelle d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insuffisance rénale fonctionnelle est fréquente. L'hypovolémie efficace concerne les états œdémateux (syndrome néphrotique, insuffisance hépatocellulaire, dénutrition), la cirrhose décompensée, l'insuffisance cardiaque et les chocs à la phase initiale.",
+   "raisonnement": "Des œdèmes et une prise de poids n'excluent pas l'hypovolémie : le volume efficace est bas, pas la volémie totale. Le piège est de réserver l'IR fonctionnelle aux déshydratations.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
   }
  ]
 }

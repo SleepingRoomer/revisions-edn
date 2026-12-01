@@ -11,7 +11,22 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "293-D01",
+   "type": "TCS",
+   "enonce": "Vous êtes chirurgien ORL. Vous prenez en charge un homme de 34 ans adressé pour une adénopathie cervicale de 3 cm, ferme et mobile, apparue il y a six semaines, avec une fièvre intermittente. Une biopsie-exérèse ganglionnaire est programmée au bloc opératoire, sous anesthésie générale. Une hypothèse de lymphome est évoquée. Vous préparez le prélèvement du ganglion.",
+   "questions": [
+    "293-0017",
+    "293-0018",
+    "293-0019"
+   ],
+   "origine": {
+    "serie": "293-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "293-0001",
@@ -894,6 +909,243 @@
    "origine": {
     "serie": "293-V1",
     "n": 14
+   }
+  },
+  {
+   "id": "293-0015",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle est la durée maximale, en minutes, dans laquelle le résultat d'un examen extemporané est rendu ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "30",
+     "30 minutes",
+     "trente minutes",
+     "moins de 30 minutes",
+     "trente"
+    ],
+    "acceptables": [
+     "une demi-heure",
+     "demi-heure",
+     "30 min"
+    ],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-293-06",
+    "rang": "B",
+    "libelle": "Connaître la définition et les principales indications de l'examen extemporané"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'examen extemporané est un examen dont le résultat est rendu en moins de 30 minutes, car il doit modifier un geste en cours d'intervention. Il repose sur une coupe de tissu congelé et reste non définitif.",
+   "raisonnement": "Il s'agit de retenir la valeur du délai qui définit l'examen extemporané. Ce délai très court explique ses limites : technique non exhaustive, confirmation obligatoire sur tissu fixé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "293-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "293-0016",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes pathologiste. Vous recevez la biopsie d'un carcinome mammaire invasif chez une femme de 57 ans, fixée au formol tamponné à 10 % puis incluse en paraffine. L'oncologue demande la recherche des récepteurs aux œstrogènes. Quelle technique complémentaire réalisez-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "immunohistochimie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les récepteurs aux œstrogènes sont des protéines, recherchées avec un anticorps spécifique sur coupe de tissu fixé."
+    },
+    {
+     "l": "B",
+     "t": "hybridation in situ fluorescente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette technique cible des séquences d'acides nucléiques (par exemple l'amplification de HER2), pas une protéine."
+    },
+    {
+     "l": "C",
+     "t": "séquençage par NGS",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une analyse moléculaire sur extraits d'acides nucléiques, indiquée quand les techniques morphologiques ne suffisent pas."
+    },
+    {
+     "l": "D",
+     "t": "immunofluorescence directe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle exige du tissu frais congelé et sert aux dépôts d'immunoglobulines dans la peau ou le rein ; le prélèvement est ici fixé."
+    },
+    {
+     "l": "E",
+     "t": "examen extemporané",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'extemporané ne s'utilise qu'au cours d'une intervention et ne permet aucune technique complémentaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-293-04",
+    "rang": "B",
+    "libelle": "Connaître les principes de base de réalisation et d'interprétation des techniques morphologiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'immunohistochimie (tissu) et l'immunocytochimie (cytologie) recherchent des protéines avec un anticorps et un système de révélation ; elles ajoutent environ un jour au délai. L'hybridation in situ cible des acides nucléiques et ajoute un à deux jours.",
+   "raisonnement": "Identifier la cible : protéine donc immunohistochimie, séquence d'acide nucléique donc hybridation in situ. Le piège est de choisir une technique moléculaire plus sophistiquée alors qu'une technique morphologique suffit.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "293-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "293-0017",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "293-D01",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "adresser le ganglion à l'état frais",
+    "information": "Le laboratoire d'anatomie et cytologie pathologiques se situe à 5 minutes du bloc opératoire.",
+    "echelle": "traitement",
+    "panel": [
+     0,
+     1,
+     12,
+     5,
+     2
+    ]
+   },
+   "objectif": {
+    "code": "OIC-293-07",
+    "rang": "B",
+    "libelle": "Connaître les tumeurs devant impérativement être adressées à l'état frais au laboratoire d'Anatomie et Cytologie Pathologiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un lymphome suspect fait partie des tumeurs à adresser à l'état frais pour congélation à visée sanitaire. Le fait que le laboratoire soit proche facilite la logistique mais ne modifie pas l'indication.",
+   "raisonnement": "L'indication de l'envoi frais est déjà portée par la suspicion de lymphome. La proximité du laboratoire n'ajoute pas d'argument décisif : l'effet est nul ou très faible.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "293-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "293-0018",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "293-D01",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander un examen extemporané",
+    "information": "Aucun geste opératoire complémentaire n'est prévu après l'exérèse du ganglion.",
+    "echelle": "examen",
+    "panel": [
+     13,
+     5,
+     2,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-293-06",
+    "rang": "B",
+    "libelle": "Connaître la définition et les principales indications de l'examen extemporané"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'examen extemporané n'est justifié que si son résultat modifie immédiatement l'acte en cours.",
+   "raisonnement": "Si aucun geste complémentaire n'est prévu après l'exérèse, le résultat n'a aucune incidence sur l'acte ; l'examen devient très peu utile et ferait perdre du matériel et du temps opératoire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "293-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "293-0019",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "293-D01",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un lymphome",
+    "information": "L'analyse moléculaire du ganglion met en évidence une clonalité B.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     2,
+     8,
+     10
+    ]
+   },
+   "objectif": {
+    "code": "OIC-293-05",
+    "rang": "B",
+    "libelle": "Connaître les techniques de biologie moléculaire sur les prélèvements tissulaires/cellulaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "La recherche de clonalité B ou T est un test moléculaire à visée diagnostique dans les lymphomes.",
+   "raisonnement": "La mise en évidence d'une clonalité B renforce nettement l'hypothèse de lymphome. L'effet est positif et marqué, sans être absolu puisque le diagnostic repose sur l'ensemble du compte rendu.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-01",
+   "origine": {
+    "serie": "293-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
