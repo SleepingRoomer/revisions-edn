@@ -1317,6 +1317,18 @@ p,li{text-wrap:pretty}
 .ldj-go:hover{background:#1b3060}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ldj-btn:not(.ldj-var) ellipse:first-child{fill:#8db4ec}}
 :root[data-theme="dark"] .ldj-btn:not(.ldj-var) ellipse:first-child{fill:#8db4ec}
+
+/* Sommaire des fiches : tout le sommaire reste visible à côté de la fiche, sous la barre du haut (29/11) */
+@media (min-width:901px){
+.fr-toc{top:84px;max-height:calc(100vh - 100px);font-size:13.5px;gap:0;overscroll-behavior:contain}
+.fr-toc a{padding:5px 8px;line-height:1.25;align-items:center}
+.fr-toc a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-toc a small{flex:none}
+.fread .fsec{scroll-margin-top:84px}
+body.fiche-full .fr-toc{top:18px;max-height:calc(100vh - 36px)}
+}
+@media (min-width:1200px){.fr-grid:not(.notoc){grid-template-columns:270px minmax(0,1fr)}}
+@media (min-width:901px) and (max-height:820px){.fr-toc{font-size:12.5px}.fr-toc a{padding:3px 8px}.fr-toc-t{margin-bottom:2px}}
 </style>
 </head>
 <body>
@@ -1949,7 +1961,7 @@ function essaiFicheView(){demoLoad();if(DEMO.state!=="ok")return DEMO.state==="e
       h("div",{class:"chips",role:"group","aria-label":"Affichage"},chip(false,"Toute la fiche"),chip(true,"Rang A seulement"))),
     (function(){var body=demoFicheBody();
       var toc=h("nav",{class:"fr-toc","aria-label":"Sommaire de la fiche"},h("div",{class:"fr-toc-t"},"Sommaire"),DEMO.secs.map(function(s){
-        return h("a",{href:"#fiche-essai",onclick:function(ev){ev.preventDefault();var el=document.getElementById("ef-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},h("span",{},s.titre||"Introduction"),s.rang?h("small",{},s.rang):null)}));
+        return h("a",{href:"#fiche-essai",title:s.titre||"Introduction",onclick:function(ev){ev.preventDefault();var el=document.getElementById("ef-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},h("span",{},s.titre||"Introduction"),s.rang?h("small",{},s.rang):null)}));
       return h("div",{class:"fr-grid ef-grid"},toc,body)})(),
     h("div",{class:"ef-end"},h("b",{},"Et maintenant, teste-toi."),h("p",{},"Avec ton compte, chaque item a sa fiche et ses questions, qui reviennent au bon moment."),cta()))}
 /* Essai sans compte : un échantillon de chaque format de question, dans l'écran d'épreuve de Thalamus. Rien n'est enregistré. */
@@ -2865,7 +2877,7 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
   var shown=secs.filter(function(s){return !onlyA||hasA(s)||s.type==="retenir"||(E&&E.sec===s.id)});
   function secStatus(s){var worst=null;(s.objectifs||[]).forEach(function(c){var x=status(st[c]);var rk={bad:0,mid:1,none:2,ok:3}[x.k];if(worst==null||rk<worst.rk)worst={rk:rk,x:x}});return worst?worst.x:null}
   var toc=h("nav",{class:"fr-toc","aria-label":"Sommaire de la fiche"},h("div",{class:"fr-toc-t"},"Sommaire"),shown.map(function(s){var x=secStatus(s);
-    return h("a",{href:"#fiche/"+encodeURIComponent(num),onclick:function(ev){ev.preventDefault();var el=document.getElementById("fs-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},
+    return h("a",{href:"#fiche/"+encodeURIComponent(num),title:s.titre||"Introduction",onclick:function(ev){ev.preventDefault();var el=document.getElementById("fs-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},
       h("i",{class:"dot "+(x?x.k:"none"),title:x?x.t:""}),h("span",{},s.titre||"Introduction"),s.rang?h("small",{},s.rang):null)}));
   var body=h("div",{class:"fr-body"});
   shown.forEach(function(s){if(E&&E.sec===s.id){body.append(secEditor(id,it,s,E));return}
