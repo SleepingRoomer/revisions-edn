@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "21",
  "titre": "Mesure de l'état de santé de la population",
- "maj": "2026-11-16",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -12,7 +12,67 @@
    "url": "https://livret.uness.fr/lisa/2026/Mesure_de_l%27%C3%A9tat_de_sant%C3%A9_de_la_population"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "21-D01",
+   "type": "DP",
+   "enonce": "Vous êtes médecin de santé publique dans une agence régionale de santé. Un élu de la ville de Valmont (12 000 habitants) s'inquiète d'une mortalité qu'il juge excessive. Le taux brut de mortalité de la ville est de 12/1 000 en 2020, contre 9,9/1 000 pour la France entière. La population de Valmont compte une proportion importante de personnes âgées. Il vous demande si les habitants de Valmont meurent davantage qu'ailleurs.",
+   "questions": [
+    "21-0040",
+    "21-0041",
+    "21-0042",
+    "21-0043",
+    "21-0044"
+   ],
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "21-D02",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale Mme L., 58 ans, paraplégique depuis un accident de la voie publique survenu il y a 6 ans. Elle vit seule dans un appartement situé au 3e étage d'un immeuble sans ascenseur. Elle ne peut plus monter ni descendre les escaliers et n'a pas quitté son logement depuis plusieurs mois. Elle se dit découragée et se plaint de ne plus pouvoir participer à la vie de son quartier.",
+   "questions": [
+    "21-0045",
+    "21-0046",
+    "21-0047",
+    "21-0048"
+   ],
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "21-D03",
+   "type": "KFP",
+   "enonce": "Vous participez à un groupe de travail réuni par le ministère de la Santé pour proposer de nouvelles priorités de santé publique. Les experts cliniciens plaident pour la maladie d'Alzheimer, problème grave et sous-financé au regard des dommages. Des associations de patients jugent que ce problème est mal perçu par le public et que les mesures proposées seraient peu acceptées. Le groupe souhaite remettre rapidement sa liste de priorités.",
+   "questions": [
+    "21-0049",
+    "21-0050",
+    "21-0051"
+   ],
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "21-D04",
+   "type": "TCS",
+   "enonce": "Vous êtes médecin de santé publique dans une agence régionale de santé. Vous comparez la mortalité de la ville A (taux brut de mortalité 14/1 000) et celle de la ville B (9/1 000), deux villes voisines de 40 000 habitants chacune. Un élu de la ville B affirme que les habitants de A sont en moins bonne santé. Vous disposez des effectifs par classe d'âge des deux villes.",
+   "questions": [
+    "21-0052",
+    "21-0053",
+    "21-0054"
+   ],
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "21-0001",
@@ -894,6 +954,2456 @@
    "origine": {
     "serie": "21-V1",
     "n": 14
+   }
+  },
+  {
+   "id": "21-0015",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Parmi les trois propriétés exigées d'un indicateur de santé, laquelle désigne sa capacité à rendre compte des variations de l'état de santé dans le temps ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "sensibilité au changement",
+     "la sensibilité au changement"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-021-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des indicateurs de santé et des indicateurs démographiques, de l'espérance de vie, de l'espérance de santé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un indicateur de santé est une variable quantitative mesurable décrivant un aspect de l'état de santé d'une population. Il doit être valide (il mesure ce qu'il est censé mesurer), sensible au changement (il rend compte des variations dans le temps) et fiable (reproductible, ce qui permet les comparaisons interrégionales et internationales).",
+   "raisonnement": "Il faut associer chaque propriété à sa définition : la dimension temporelle (variations) renvoie à la sensibilité au changement, pas à la validité ni à la fiabilité.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0016",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous rédigez pour une ARS une note sur le vieillissement de la population. En France, l'espérance de vie à la naissance des femmes est passée de 85,3 ans en 2020 à 85,6 ans en 2024. Vous souhaitez savoir si les années gagnées sont vécues en bonne ou en mauvaise santé. Quel type d'indicateur utilisez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "espérance de vie à l'âge x",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'espérance de vie à l'âge x donne le nombre moyen d'années restant à vivre à cet âge, sans préciser l'état de santé dans lequel elles sont vécues."
+    },
+    {
+     "l": "B",
+     "t": "taux brut de mortalité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux brut de mortalité rapporte les décès à la population moyenne ; il ne renseigne pas sur la qualité des années vécues."
+    },
+    {
+     "l": "C",
+     "t": "espérance de santé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les espérances de santé sont le nombre d'années à vivre dans un état de santé déterminé ; suivies dans le temps, elles disent si les années gagnées sont vécues en bonne ou en mauvaise santé."
+    },
+    {
+     "l": "D",
+     "t": "mortalité proportionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mortalité proportionnelle est la part d'une cause dans l'ensemble des décès, exprimée en pourcentage ; elle n'évalue pas l'état de santé aux âges élevés."
+    },
+    {
+     "l": "E",
+     "t": "années potentielles de vie perdues",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les APVP mesurent les années non vécues avant un seuil d'âge par décès prématuré ; elles ne qualifient pas l'état de santé des années vécues."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des indicateurs de santé et des indicateurs démographiques, de l'espérance de vie, de l'espérance de santé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avec l'allongement de la vie, se pose la question de l'état de santé aux âges élevés. Les espérances de santé sont une déclinaison qualitative de l'espérance de vie : nombre d'années à vivre dans un état de santé déterminé, compte tenu des conditions du moment (sans incapacité, sans maladie chronique, en bonne santé perçue…).",
+   "raisonnement": "La question porte sur la qualité des années gagnées : seul un indicateur qualitatif de type espérance de santé répond, les indicateurs de mortalité ou de durée de vie seule étant quantitatifs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0017",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un quotidien annonce que l'espérance de vie à la naissance des hommes en France est de 80,0 ans en 2024. Vous commentez cette donnée auprès d'étudiants. Parmi les propositions suivantes, lesquelles décrivent correctement cette valeur ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "durée de vie moyenne d'une génération réelle née en 2024",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les hommes nés en 2024 n'ont pas encore vécu leur vie : l'espérance de vie ne porte pas sur une génération réelle."
+    },
+    {
+     "l": "B",
+     "t": "durée de vie moyenne d'une génération fictive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'espérance de vie à la naissance est la durée de vie moyenne d'une génération fictive."
+    },
+    {
+     "l": "C",
+     "t": "âge moyen des décès survenus en 2024",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas l'âge moyen des décès de l'année : c'est la durée de vie moyenne d'une génération fictive soumise aux conditions de mortalité de l'année."
+    },
+    {
+     "l": "D",
+     "t": "calculée avec les conditions de mortalité de 2024",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La génération fictive est soumise aux conditions de mortalité de l'année considérée."
+    },
+    {
+     "l": "E",
+     "t": "calculée séparément chez les hommes et les femmes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'espérance de vie est calculée séparément selon le sexe ; l'écart traduit une différence de longévité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des indicateurs de santé et des indicateurs démographiques, de l'espérance de vie, de l'espérance de santé"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'espérance de vie à la naissance (âge 0) est la durée de vie moyenne d'une génération fictive soumise aux conditions de mortalité de l'année considérée. Elle est calculée séparément pour les hommes et les femmes (2024 en France : 85,6 ans pour les femmes, 80,0 ans pour les hommes).",
+   "raisonnement": "Le piège classique est de la lire comme la durée de vie d'une génération réelle : il s'agit d'une génération fictive soumise à la mortalité d'une seule année.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0018",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Selon la définition consensuelle du HCSP, la mortalité prématurée correspond aux décès survenus avant quel âge ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "65 ans",
+     "65",
+     "avant 65 ans",
+     "soixante-cinq ans"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-021-02",
+    "rang": "A",
+    "libelle": "Connaître les notions de base sur les indicateurs épidémiologiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "La mortalité prématurée est calculée en rapportant les décès avant 65 ans à la population de moins de 65 ans (pour 1 000). Le seuil de 65 ans est la définition du HCSP, consensuelle et comparable. Elle est environ 2 fois plus élevée chez les hommes.",
+   "raisonnement": "Il s'agit de retenir le seuil d'âge propre à chaque indicateur : 65 ans pour la prématurée, 1 an pour l'infantile, 28 jours pour la néonatale, 7 jours pour la périnatale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0019",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Dans une région, 10 000 naissances vivantes ont été enregistrées en 2019, ainsi que 30 mort-nés. Parmi les enfants nés vivants, 27 sont décédés pendant les 28 premiers jours de vie et 11 entre le 28e jour et un an. Quel est le taux de mortalité infantile ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "1,1 pour 1 000 naissances vivantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette valeur correspond à la mortalité post-néonatale (11 décès du 28e jour à un an)."
+    },
+    {
+     "l": "B",
+     "t": "2,7 pour 1 000 naissances vivantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette valeur correspond à la mortalité néonatale (27 décès pendant les 28 premiers jours)."
+    },
+    {
+     "l": "C",
+     "t": "38 pour 1 000 naissances vivantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 38 décès pour 10 000 naissances vivantes donnent 3,8 pour 1 000 et non 38 pour 1 000 : erreur d'unité."
+    },
+    {
+     "l": "D",
+     "t": "3,8 pour 1 000 naissances vivantes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La mortalité infantile (décès avant 1 an) est la somme de la néonatale et de la post-néonatale : (27 + 11) / 10 000 = 3,8 pour 1 000 naissances vivantes."
+    },
+    {
+     "l": "E",
+     "t": "0,38 pour 1 000 naissances vivantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le résultat est 10 fois trop faible : 38 / 10 000 correspond à 3,8 pour 1 000."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-02",
+    "rang": "A",
+    "libelle": "Connaître les notions de base sur les indicateurs épidémiologiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Mortalité infantile = décès avant 1 an / naissances vivantes. Elle est égale à la mortalité néonatale (28 premiers jours) plus la mortalité post-néonatale (28e jour à 1 an), soit en France en 2019 : 2,74 + 1,05 = 3,79 pour 1 000. Le dénominateur est constitué des naissances vivantes.",
+   "raisonnement": "Additionner les deux composantes (infantile = néonatale + post-néonatale) puis rapporter aux naissances vivantes ; les mort-nés ne figurent ni au numérateur ni au dénominateur de la mortalité infantile.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0020",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous analysez les données d'une ville de 200 000 habitants. En 2023, 400 personnes ont présenté une maladie X, dont 20 sont décédées de cette maladie. Quelle est la létalité de la maladie X ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "0,01 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 20 / 200 000 est le taux brut de mortalité par cause, rapporté à la population générale, et non la létalité."
+    },
+    {
+     "l": "B",
+     "t": "0,2 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 400 / 200 000 rapporte les malades à la population générale : ce n'est pas un indicateur de gravité."
+    },
+    {
+     "l": "C",
+     "t": "20 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Valeur non issue du calcul : la létalité rapporte les 20 décès aux 400 malades."
+    },
+    {
+     "l": "D",
+     "t": "0,5 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Valeur non issue du calcul : le dénominateur de la létalité est le nombre de malades, soit 400."
+    },
+    {
+     "l": "E",
+     "t": "5 %",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Létalité = décès dus à la cause / sujets atteints de cette cause = 20 / 400 = 5 %."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-02",
+    "rang": "A",
+    "libelle": "Connaître les notions de base sur les indicateurs épidémiologiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "La létalité par cause rapporte les décès dus à la cause aux sujets atteints de cette cause : son dénominateur est constitué des malades, pas de la population. Elle mesure la gravité d'une maladie, alors que le taux brut par cause rapporté à la population moyenne mesure le risque de décès dans la population.",
+   "raisonnement": "Repérer le dénominateur : ici, les malades (400). L'effectif de la ville est un détail non discriminant qui sert de piège.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0021",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel est le but de la standardisation des taux de mortalité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mesurer la gravité d'une maladie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La gravité d'une maladie est mesurée par la létalité, dont le dénominateur est constitué des malades."
+    },
+    {
+     "l": "B",
+     "t": "estimer la mortalité évitable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mortalité évitable estime les marges d'amélioration par la prévention ou les soins ; elle n'a pas de lien avec la standardisation."
+    },
+    {
+     "l": "C",
+     "t": "comparer des populations de structure d'âge différente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La standardisation permet de comparer dans le temps ou l'espace des populations dont la structure d'âge (ou de sexe) diffère, ce que les taux bruts ne permettent pas."
+    },
+    {
+     "l": "D",
+     "t": "corriger l'effet de la taille des populations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle corrige la structure d'âge (ou de sexe) ; la taille intervient seulement dans le choix de la méthode, indirecte pour les petites populations."
+    },
+    {
+     "l": "E",
+     "t": "calculer les années potentielles de vie perdues",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les APVP sont un autre indicateur de mortalité, calculé à partir d'un seuil d'âge."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le taux brut de mortalité est très sensible à la structure d'âge : bas dans une population jeune, élevé dans une population âgée. La standardisation (directe ou indirecte) permet de comparer des populations dont la structure d'âge ou de sexe diffère.",
+   "raisonnement": "Le mot-clé est la structure d'âge : la standardisation neutralise l'effet de l'âge pour comparer les populations.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0022",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous travaillez dans un observatoire régional de santé. Vous devez comparer la mortalité d'une petite communauté de communes à celle de la France entière. Vous disposez des effectifs par classe d'âge de la communauté et du nombre total de décès observés, mais pas des décès par classe d'âge. Quelle méthode de standardisation utilisez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "standardisation indirecte",
+     "méthode indirecte",
+     "indirecte",
+     "méthode de la mortalité type"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "La standardisation indirecte (méthode de la mortalité type) applique les taux spécifiques de la population de référence, grande, à la structure d'âge de la population étudiée, petite, pour obtenir les décès attendus. Elle nécessite les effectifs par âge et le total des décès observés de la population étudiée. Son résultat est le SMR (observés / attendus).",
+   "raisonnement": "Petite population étudiée et absence de décès par âge dans cette population orientent vers la méthode indirecte ; la méthode directe exigerait les décès par âge de la population étudiée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0023",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous comparez la mortalité de deux départements A et B. Les taux bruts de mortalité sont de 23,4 ‰ pour A et de 16 ‰ pour B. Après standardisation sur la somme des deux populations, les taux standardisés sont de 18 ‰ pour A et de 22,6 ‰ pour B, et les SMR de 92,57 % pour A et de 113,23 % pour B. Parmi les interprétations suivantes, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "population de A plus âgée que celle de B",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le taux brut de A est le plus élevé alors que son taux standardisé est le plus faible : cela s'explique par une population plus âgée."
+    },
+    {
+     "l": "B",
+     "t": "mortalité plus élevée dans B à structure d'âge égale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À structure d'âge égale, on meurt davantage en B (taux standardisé de 22,6 ‰ contre 18 ‰)."
+    },
+    {
+     "l": "C",
+     "t": "mortalité plus élevée dans A à structure d'âge égale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux brut plus élevé de A reflète sa structure d'âge ; une fois standardisé, le taux de A est inférieur à celui de B."
+    },
+    {
+     "l": "D",
+     "t": "surmortalité de A par rapport à la référence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un SMR de 92,57 % est inférieur à 100 % : il traduit une sous-mortalité de A par rapport à la référence."
+    },
+    {
+     "l": "E",
+     "t": "sous-mortalité de B par rapport à la référence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un SMR de 113,23 % est supérieur à 100 % : il traduit une surmortalité de B."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les taux standardisés et le SMR permettent de comparer des populations de structure d'âge différente. Un SMR < 1 (100 %) indique une sous-mortalité, un SMR > 1 une surmortalité. Un taux brut plus élevé ne signifie pas une mortalité plus élevée à âge égal.",
+   "raisonnement": "Ne pas conclure à partir des taux bruts : le classement s'inverse après standardisation. Les deux méthodes (taux standardisé et SMR) concluent ici dans le même sens.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0024",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Une priorité de santé publique résulte de la combinaison de trois logiques et d'un travail associant la société civile. Quel acteur la valide au final ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "décideur politique",
+     "le décideur politique",
+     "les décideurs politiques"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-021-04",
+    "rang": "A",
+    "libelle": "Connaître les priorités de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une priorité de santé publique est une pathologie ou un comportement sur lesquels agir pour réduire l'impact populationnel. Elle n'est pas fixée unilatéralement par les autorités sanitaires, les experts ou les patients : c'est le décideur politique qui la valide au final.",
+   "raisonnement": "Les experts, les patients et les agences contribuent mais ne tranchent pas seuls ; la validation finale appartient au décideur politique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0025",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous êtes nommé représentant des usagers à la Conférence nationale de santé (CNS), créée par les ordonnances Juppé de 1996, et vous préparez le programme de travail de l'année. Parmi les propositions suivantes, lesquelles font partie des missions de la CNS ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "avis sur les plans et programmes de santé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La CNS rend des avis, notamment sur le projet de loi relatif aux priorités de la politique de santé, les axes de la politique nationale de santé et les plans et programmes."
+    },
+    {
+     "l": "B",
+     "t": "évaluation de l'atteinte des objectifs des plans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'évaluation des actions (atteinte des objectifs, réajustement) est le plus souvent confiée au HCSP ; la CNS est un organisme consultatif."
+    },
+    {
+     "l": "C",
+     "t": "organisation de débats publics",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'organisation de débats publics est une des trois missions de la CNS."
+    },
+    {
+     "l": "D",
+     "t": "allocation des financements aux programmes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CNS n'attribue pas de financements : ses trois missions sont l'avis, les débats publics et le rapport annuel."
+    },
+    {
+     "l": "E",
+     "t": "rapport annuel sur le respect des droits des usagers",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le rapport annuel sur le respect des droits des usagers fait partie de ses missions."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-04",
+    "rang": "A",
+    "libelle": "Connaître les priorités de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La Conférence nationale de santé est un organisme consultatif auprès du ministère de la Santé (ordonnances Juppé, 1996). Elle a 3 missions : avis, organisation de débats publics, rapport annuel sur le respect des droits des usagers. Ce dispositif de consultation et d'évaluation est un pilier de la démocratie sanitaire.",
+   "raisonnement": "Distinguer les acteurs : la CNS consulte et organise le débat, le HCSP évalue le plus souvent, le décideur politique valide.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0026",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous êtes conseiller au sein d'une agence sanitaire. Un plan consacré à une priorité de santé publique pertinente, adoptée officiellement, a été interrompu après deux ans en l'absence d'institution porteuse. Quels sont les 3 rôles que cette institution devait assurer pour que la priorité soit menée à son terme ? (3 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mobilisation des professionnels",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'institution porteuse (ministère de la Santé, agence sanitaire…) assure la mobilisation des professionnels."
+    },
+    {
+     "l": "B",
+     "t": "évaluation de l'atteinte des objectifs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'évaluation des actions est le plus souvent confiée au HCSP ; elle ne fait pas partie des rôles de l'institution porteuse."
+    },
+    {
+     "l": "C",
+     "t": "maintien des financements",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'institution porteuse assure le maintien des financements."
+    },
+    {
+     "l": "D",
+     "t": "organisation de débats publics",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'organisation de débats publics est une mission de la Conférence nationale de santé, pas de l'institution porteuse d'une priorité."
+    },
+    {
+     "l": "E",
+     "t": "gestion des moyens",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'institution porteuse assure la gestion des moyens."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-021-04",
+    "rang": "A",
+    "libelle": "Connaître les priorités de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour qu'une priorité aboutisse, il faut une validation par le décideur politique, le soutien d'une institution qui assure le maintien des financements, la gestion des moyens et la mobilisation des professionnels, un cadre réglementaire (mise en œuvre, financement durable, suivi) et une définition précise du problème. Sans institution porteuse, une priorité même pertinente n'est pas menée à son terme.",
+   "raisonnement": "Ne pas confondre les rôles : le portage opérationnel et financier revient à l'institution, l'évaluation au HCSP, le débat public à la CNS.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0027",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Quels sont les 2 critères de la logique médicale et scientifique mobilisés pour définir un problème comme une priorité de santé publique ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "fréquence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La fréquence (incidence élevée) est un critère de la logique médicale et scientifique."
+    },
+    {
+     "l": "B",
+     "t": "faisabilité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La faisabilité (coût…) relève de la logique économique."
+    },
+    {
+     "l": "C",
+     "t": "impact socio-économique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'impact socio-économique relève de la logique économique."
+    },
+    {
+     "l": "D",
+     "t": "gravité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La gravité (morbidité et/ou mortalité importantes) est un critère de la logique médicale et scientifique."
+    },
+    {
+     "l": "E",
+     "t": "acceptabilité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'acceptabilité relève de la logique sociale."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-021-05",
+    "rang": "B",
+    "libelle": "Connaître les différents critères qui sont mobilisés pour définir un problème comme une priorité de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une priorité de santé publique résulte de la combinaison de trois logiques : médicale et scientifique (gravité, fréquence), économique (impact socio-économique, faisabilité) et sociale (perception du problème, acceptabilité).",
+   "raisonnement": "Classer chaque critère dans sa logique : seuls la gravité et la fréquence sont d'ordre médical et scientifique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0028",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Lors d'une réunion de l'ARS sur l'opportunité de faire du dépistage d'un cancer une priorité régionale, un médecin de santé publique argumente que le programme coûterait peu et pourrait être mis en œuvre avec les moyens existants des centres de santé. Quel critère de choix d'une priorité invoque-t-il ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "impact socio-économique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'impact socio-économique concerne le retentissement du problème sur la société ; l'argument porte ici sur le coût de l'action et sa réalisation."
+    },
+    {
+     "l": "B",
+     "t": "gravité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La gravité concerne la morbidité et la mortalité du problème, non le coût de l'action."
+    },
+    {
+     "l": "C",
+     "t": "acceptabilité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'acceptabilité est un critère de la logique sociale, relatif à l'adhésion à l'action."
+    },
+    {
+     "l": "D",
+     "t": "perception du problème",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La perception du problème est un critère de la logique sociale, non du coût ou de la réalisation de l'action."
+    },
+    {
+     "l": "E",
+     "t": "faisabilité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La faisabilité (coût…) est un critère de la logique économique : une action peu coûteuse et réalisable avec les moyens existants est faisable."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-05",
+    "rang": "B",
+    "libelle": "Connaître les différents critères qui sont mobilisés pour définir un problème comme une priorité de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La logique économique d'une priorité de santé publique repose sur deux critères : l'impact socio-économique du problème et la faisabilité de l'action (coût…).",
+   "raisonnement": "L'argument porte sur le coût et la mise en œuvre de l'action, pas sur le problème lui-même : c'est la faisabilité, et non l'impact socio-économique, qui est invoquée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0029",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous animez un atelier de définition des priorités de santé publique avec des représentants de la société civile. Parmi les éléments suivants, lesquels relèvent de la logique sociale ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "perception du problème par la population",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La perception du problème est un critère de la logique sociale."
+    },
+    {
+     "l": "B",
+     "t": "coût de mise en œuvre de l'action",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le coût relève de la faisabilité, critère de la logique économique."
+    },
+    {
+     "l": "C",
+     "t": "gravité du problème",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La gravité relève de la logique médicale et scientifique."
+    },
+    {
+     "l": "D",
+     "t": "acceptabilité de l'action",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'acceptabilité est un critère de la logique sociale."
+    },
+    {
+     "l": "E",
+     "t": "impact socio-économique du problème",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'impact socio-économique relève de la logique économique malgré son nom."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-05",
+    "rang": "B",
+    "libelle": "Connaître les différents critères qui sont mobilisés pour définir un problème comme une priorité de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La logique sociale d'une priorité de santé publique comprend deux critères : la perception du problème et l'acceptabilité. Les logiques médicale (gravité, fréquence) et économique (impact socio-économique, faisabilité) sont distinctes.",
+   "raisonnement": "Le piège est le mot « socio-économique », qui relève de la logique économique ; seuls la perception et l'acceptabilité appartiennent à la logique sociale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0030",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle caractéristique est propre à la Classification internationale du fonctionnement, du handicap et de la santé (CIF, OMS 2001), par rapport à la CIH ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "modèle causal linéaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le modèle causal linéaire (déficience, incapacité, désavantage social) est celui de la CIH."
+    },
+    {
+     "l": "B",
+     "t": "terminologie péjorative",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La terminologie péjorative caractérise la CIH ; celle de la CIF est neutre."
+    },
+    {
+     "l": "C",
+     "t": "absence de facteurs contextuels",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence d'environnement caractérise la CIH ; la CIF intègre des facteurs contextuels personnels et environnementaux."
+    },
+    {
+     "l": "D",
+     "t": "modèle interactif intégrant l'environnement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la CIF, le handicap résulte de l'interaction entre un problème de santé et des facteurs contextuels, personnels et environnementaux, qui peuvent créer ou réduire la situation de handicap."
+    },
+    {
+     "l": "E",
+     "t": "handicap limité à l'atteinte de l'organe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CIF décrit trois niveaux : organe, individu et société ; l'approche purement biomédicale ne rend pas compte de la diversité des conséquences."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-06",
+    "rang": "A",
+    "libelle": "Connaître les définitions relatives au handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "La CIH (OMS, années 1970, Philip Wood) est un modèle causal linéaire déficience → incapacité → désavantage social, à terminologie péjorative, sans environnement. La CIF (OMS, 2001) est un modèle interactif, à terminologie neutre, où les facteurs environnementaux peuvent créer ou réduire le handicap.",
+   "raisonnement": "Repérer les trois ruptures de la CIF avec la CIH : modèle interactif, terminologie neutre, prise en compte de l'environnement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0031",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous suivez en consultation un homme de 72 ans atteint de coxarthrose évoluée. Il ne peut plus monter les escaliers. Il vit dans un logement au 3e étage sans ascenseur et ne sort plus de chez lui. Quels sont les 2 termes de la CIF qui décrivent ces deux conséquences (difficulté à monter les escaliers et confinement) ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "désavantage social",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le désavantage social est un terme de l'ancienne CIH, remplacé par la restriction de participation dans la CIF."
+    },
+    {
+     "l": "B",
+     "t": "limitation d'activité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ne plus pouvoir monter les escaliers est une limitation d'activité, niveau de l'individu."
+    },
+    {
+     "l": "C",
+     "t": "déficience",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La déficience correspond à l'atteinte de l'organe (fonctions et structures corporelles), non aux conséquences décrites."
+    },
+    {
+     "l": "D",
+     "t": "incapacité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'incapacité est un terme de l'ancienne CIH, remplacé par la limitation d'activité dans la CIF."
+    },
+    {
+     "l": "E",
+     "t": "restriction de participation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le confinement dans un logement en étage sans ascenseur est une restriction de participation, niveau de la société."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-021-06",
+    "rang": "A",
+    "libelle": "Connaître les définitions relatives au handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "La CIF décrit trois niveaux : organe (déficience), individu (limitation d'activité), société (restriction de participation, c'est-à-dire accomplissement des rôles sociaux). Une coxarthrose, une paraplégie ou une embolie pulmonaire entraînent la même limitation (monter les escaliers) et la même restriction (confinement dans un logement en étage sans ascenseur).",
+   "raisonnement": "Associer chaque conséquence à son niveau (individu, société) et éliminer les termes de l'ancienne CIH, incapacité et désavantage social.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0032",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une patiente de 40 ans devenue paraplégique après un accident de la voie publique, et vous l'informez de ses droits. Parmi les propositions suivantes concernant la loi du 11 février 2005, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "première définition légale du handicap",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La loi du 11 février 2005 donne la première définition légale du handicap en France."
+    },
+    {
+     "l": "B",
+     "t": "droit réservé aux handicaps d'origine congénitale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le droit à compensation s'applique quels que soient l'origine et la nature de la déficience, l'âge ou le mode de vie."
+    },
+    {
+     "l": "C",
+     "t": "droit individuel tenant compte du projet de vie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le droit à compensation est individuel et tient compte du projet de vie de la personne."
+    },
+    {
+     "l": "D",
+     "t": "prestation de compensation limitée aux aides humaines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PCH est versée en espèces (par exemple le paiement d'aides humaines) ou en nature (aides techniques, aménagement du logement…)."
+    },
+    {
+     "l": "E",
+     "t": "droit à la compensation des conséquences du handicap",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le droit à la compensation des conséquences du handicap est le second apport de la loi."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-06",
+    "rang": "A",
+    "libelle": "Connaître les définitions relatives au handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "La loi n° 2005-102 du 11 février 2005 pour l'égalité des droits et des chances, la participation et la citoyenneté des personnes handicapées donne la première définition légale du handicap (limitation d'activité ou restriction de participation, due à une altération substantielle, durable ou définitive d'une fonction…). Elle instaure un droit individuel à la compensation et crée la PCH, en espèces ou en nature.",
+   "raisonnement": "Le droit à compensation est universel quant à l'origine du handicap et individualisé par le projet de vie ; la PCH ne se limite pas à une forme d'aide.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0033",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "En France, quelle est en 2021 l'espérance de vie sans incapacité à la naissance des hommes ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "65,6 ans",
+     "65,6"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-021-07",
+    "rang": "B",
+    "libelle": "Connaître l'espérance de vie sans handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "En France, l'espérance de vie sans incapacité à la naissance était en 2021 de 67,0 ans pour les femmes et de 65,6 ans pour les hommes (2019 : 64,6 ans et 63,7 ans). À 65 ans en 2022, elle est de 11,8 ans pour les femmes et de 10,2 ans pour les hommes.",
+   "raisonnement": "Il faut retenir les ordres de grandeur de l'EVSI à la naissance et ne pas les confondre avec l'espérance de vie (80,0 ans pour les hommes en 2024) ni avec l'EVSI à 65 ans.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0034",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une patiente de 65 ans en consultation de prévention. Elle vous demande combien d'années en moyenne elle peut espérer vivre sans incapacité dans les gestes de la vie quotidienne. D'après les données françaises de 2022, quelle valeur lui donnez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "10,2 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 10,2 ans est l'espérance de vie sans incapacité à 65 ans des hommes, non des femmes."
+    },
+    {
+     "l": "B",
+     "t": "67,0 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 67,0 ans est l'espérance de vie sans incapacité à la naissance des femmes en 2021, non à 65 ans."
+    },
+    {
+     "l": "C",
+     "t": "19,7 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 19,7 ans est l'espérance de vie à 65 ans des hommes en 2024, non l'espérance de vie sans incapacité."
+    },
+    {
+     "l": "D",
+     "t": "11,8 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'espérance de vie sans incapacité à 65 ans des femmes est de 11,8 ans en 2022."
+    },
+    {
+     "l": "E",
+     "t": "23,4 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 23,4 ans est l'espérance de vie à 65 ans des femmes en 2024, sans prise en compte de l'incapacité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-07",
+    "rang": "B",
+    "libelle": "Connaître l'espérance de vie sans handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'EVSI à 65 ans renseigne sur le vieillissement : en 2022, 11,8 ans pour les femmes et 10,2 ans pour les hommes. L'espérance de vie à 65 ans (2024) est de 23,4 ans pour les femmes et de 19,7 ans pour les hommes : la différence correspond aux années vécues en incapacité.",
+   "raisonnement": "Trois variables à vérifier : l'indicateur (avec ou sans incapacité), l'âge (naissance ou 65 ans) et le sexe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0035",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous lisez dans un rapport que l'espérance de vie sans incapacité à la naissance des femmes est passée de 64,6 ans en 2019 à 67,0 ans en 2021. Vous commentez cet indicateur. Parmi les propositions suivantes, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "espérance de vie diminuée des années vécues en incapacité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'EVSI est égale à l'espérance de vie moins les années vécues en incapacité."
+    },
+    {
+     "l": "B",
+     "t": "incapacité mesurée par un examen clinique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'incapacité retenue est l'incapacité déclarée dans les gestes de la vie quotidienne."
+    },
+    {
+     "l": "C",
+     "t": "incapacité déclarée dans les gestes de la vie quotidienne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'incapacité de l'EVSI est déclarée dans les gestes de la vie quotidienne."
+    },
+    {
+     "l": "D",
+     "t": "indicateur réservé aux sujets de 65 ans et plus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'EVSI se calcule à la naissance comme à 65 ans ; seule la valeur à 65 ans renseigne plus spécifiquement sur le vieillissement."
+    },
+    {
+     "l": "E",
+     "t": "incapacités de l'enfance et de la vie active incluses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À la naissance, l'EVSI intègre aussi les incapacités de l'enfance et de la vie active."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-07",
+    "rang": "B",
+    "libelle": "Connaître l'espérance de vie sans handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'EVSI (espérance de vie sans handicap, parfois dite en bonne santé) est le nombre d'années sans incapacité qu'il resterait à vivre en moyenne aux individus d'un groupe dans les conditions de mortalité d'une période donnée, soit l'espérance de vie moins les années vécues en incapacité. L'incapacité est déclarée dans les gestes de la vie quotidienne.",
+   "raisonnement": "Distinguer l'EVSI à la naissance, qui couvre toute la vie, de l'EVSI à 65 ans, qui renseigne sur le vieillissement ; l'incapacité est déclarée et non mesurée cliniquement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes interne en santé publique dans une agence régionale de santé. Dans une région de 2 millions d'habitants, 400 personnes sont atteintes d'une maladie rare au cours de l'année et 20 en décèdent. Vous souhaitez mesurer la gravité de cette maladie. Quel indicateur calculez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "taux de létalité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La létalité rapporte les décès dus à la maladie aux sujets atteints (ici 20/400) et mesure la gravité de la maladie."
+    },
+    {
+     "l": "B",
+     "t": "taux brut de mortalité par cause",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce taux rapporte les décès dus à la cause à la population moyenne, et non aux malades : il mesure le risque de décès dans la population, pas la gravité."
+    },
+    {
+     "l": "C",
+     "t": "mortalité proportionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un pourcentage : décès dus à la cause rapportés au total des décès. Elle ne renseigne pas sur le risque de décès."
+    },
+    {
+     "l": "D",
+     "t": "taux de mortalité prématurée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il rapporte les décès avant 65 ans à la population de moins de 65 ans, sans lien avec une maladie donnée."
+    },
+    {
+     "l": "E",
+     "t": "taux spécifique de mortalité par âge",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un taux spécifique rapporte les décès d'un sous-groupe à la population de ce sous-groupe ; il met en évidence des différences entre sous-groupes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-02",
+    "rang": "A",
+    "libelle": "Connaître les notions de base sur les indicateurs épidémiologiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un indicateur ne vaut que par sa construction : le dénominateur change sa signification. Le taux de létalité par cause a pour dénominateur les sujets atteints de la cause, et mesure la gravité d'une maladie.",
+   "raisonnement": "Repérer le dénominateur : ici ce sont les malades (400), pas la population de la région. Le piège est de confondre létalité (malades) et mortalité par cause (population).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0037",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous travaillez dans un observatoire régional de santé et vous présentez à des élus l'intérêt des indicateurs de santé. Parmi les objectifs des indicateurs de santé, lesquels citez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "décrire et surveiller l'état de santé de la population",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Décrire, quantifier et surveiller l'état de santé d'une population est le premier objectif d'un indicateur de santé."
+    },
+    {
+     "l": "B",
+     "t": "comparer l'état de santé dans le temps ou l'espace",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les indicateurs permettent des comparaisons dans le temps et entre régions ou pays, à condition d'être fiables."
+    },
+    {
+     "l": "C",
+     "t": "évaluer les effets des politiques de santé publique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'évaluation des effets des politiques et actions de santé publique est le troisième objectif."
+    },
+    {
+     "l": "D",
+     "t": "établir le diagnostic d'un patient",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un indicateur décrit l'état de santé d'une population ; il ne sert pas au diagnostic individuel."
+    },
+    {
+     "l": "E",
+     "t": "résumer à lui seul une situation sanitaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un indicateur isolé ne résume jamais une situation sanitaire : il faut en utiliser plusieurs et les interpréter conjointement."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des indicateurs de santé et des indicateurs démographiques, de l'espérance de vie, de l'espérance de santé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un indicateur de santé est une variable quantitative mesurable décrivant un aspect de l'état de santé d'une population. Ses trois objectifs sont décrire, comparer et évaluer.",
+   "raisonnement": "Trois objectifs : décrire, comparer, évaluer. Les distracteurs déplacent l'indicateur vers le niveau individuel ou lui prêtent un pouvoir de synthèse qu'il n'a pas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0038",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle est l'espérance de vie à la naissance des hommes en France en 2024 ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "80,0 ans",
+     "80 ans",
+     "80.0 ans"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-021-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des indicateurs de santé et des indicateurs démographiques, de l'espérance de vie, de l'espérance de santé"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'espérance de vie à la naissance est la durée de vie moyenne d'une génération fictive soumise aux conditions de mortalité de l'année considérée. Elle est calculée séparément pour les hommes et les femmes.",
+   "raisonnement": "Donnée à connaître : 80,0 ans pour les hommes et 85,6 ans pour les femmes en 2024. L'écart traduit une différence de longévité entre les sexes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0039",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous êtes médecin dans un service de médecine interne et vous remplissez le certificat de décès d'un patient de 82 ans décédé d'un cancer bronchopulmonaire. Quelles sont les 2 caractéristiques de la partie inférieure (médicale) du certificat de décès ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "anonyme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La partie inférieure est anonyme, contrairement à la partie supérieure qui est nominative."
+    },
+    {
+     "l": "B",
+     "t": "transmise au CépiDc-Inserm",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est adressée au CépiDc-Inserm, qui code les causes de décès (CIM-10) et publie les statistiques annuelles."
+    },
+    {
+     "l": "C",
+     "t": "nominative",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la partie supérieure (état civil) qui est nominative."
+    },
+    {
+     "l": "D",
+     "t": "transmise à l'Insee",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'Insee reçoit la partie supérieure, qui ne comporte pas la cause du décès."
+    },
+    {
+     "l": "E",
+     "t": "sans mention de la cause du décès",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La partie inférieure contient les causes du décès ; c'est la partie supérieure qui ne les mentionne pas."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-021-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des indicateurs de santé et des indicateurs démographiques, de l'espérance de vie, de l'espérance de santé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le certificat de décès fait de la mortalité une donnée fiable, exhaustive et permanente en France. La partie supérieure (état civil) est nominative, sans la cause, et va à l'Insee ; la partie inférieure (médicale) est anonyme et va au CépiDc-Inserm.",
+   "raisonnement": "Associer chaque partie à son contenu et à son destinataire : état civil, nominatif, Insee d'un côté ; causes, anonyme, CépiDc-Inserm de l'autre. Les distracteurs inversent les deux parties.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0040",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "21-D01",
+   "enonce": "Vous comparez les deux taux bruts de mortalité (12/1 000 pour Valmont et 9,9/1 000 pour la France). Pourquoi cette comparaison ne permet-elle pas de conclure ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sensibilité du taux brut à la structure d'âge",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le taux brut est très sensible à la structure d'âge : élevé dans une population âgée, bas dans une population jeune. Il ne permet pas de comparer deux populations, d'où la standardisation."
+    },
+    {
+     "l": "B",
+     "t": "calcul du taux brut sur les seuls décès prématurés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux brut compte tous les décès de l'année, quel que soit l'âge."
+    },
+    {
+     "l": "C",
+     "t": "mesure de prévalence par le taux brut",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux de mortalité est une mesure d'incidence : il traduit la vitesse de survenue des décès."
+    },
+    {
+     "l": "D",
+     "t": "dénominateur constitué des naissances vivantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les naissances vivantes sont le dénominateur des indicateurs infantiles ; le taux brut est rapporté à la population moyenne."
+    },
+    {
+     "l": "E",
+     "t": "expression du taux brut en pourcentage",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux brut s'exprime pour 1 000 habitants par an ; le pourcentage caractérise la mortalité proportionnelle."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-02",
+    "rang": "A",
+    "libelle": "Connaître les notions de base sur les indicateurs épidémiologiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le taux brut de mortalité (décès de l'année / population moyenne × 1 000) est dominé par la structure d'âge. Une population âgée meurt davantage sans être en moins bonne santé à âge égal.",
+   "raisonnement": "La vignette signale une population âgée : le taux brut mélange l'effet du risque et l'effet de l'âge. Il faut standardiser avant toute conclusion.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0041",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "21-D01",
+   "enonce": "Vous décidez de standardiser. Vous disposez des effectifs par classe d'âge de Valmont et du nombre total de décès observés en 2020, mais pas de la répartition des décès par âge. La population de référence est la France entière, dont vous connaissez les effectifs et les décès par âge. Quelle méthode de standardisation utilisez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "standardisation indirecte",
+     "méthode indirecte",
+     "méthode de la mortalité type",
+     "standardisation indirecte (méthode de la mortalité type)"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "La standardisation directe applique les taux spécifiques de la population étudiée à la structure d'âge d'une référence. La standardisation indirecte applique les taux spécifiques de la référence à la structure d'âge de la population étudiée et donne un SMR.",
+   "raisonnement": "Petite population étudiée, décès par âge inconnus dans cette population et référence imposée (la France) : c'est la méthode indirecte. La méthode directe exigerait les décès par âge à Valmont.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0042",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "21-D01",
+   "enonce": "La standardisation indirecte est retenue. Quelles sont les données nécessaires pour calculer le SMR de Valmont ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "effectifs par âge de Valmont",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils sont appliqués aux taux spécifiques de la référence pour obtenir les décès attendus."
+    },
+    {
+     "l": "B",
+     "t": "total des décès observés à Valmont",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le SMR est le rapport des décès observés aux décès attendus."
+    },
+    {
+     "l": "C",
+     "t": "effectifs et décès par âge de la France",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la méthode indirecte, la référence doit fournir ses effectifs et ses décès par âge pour en tirer les taux spécifiques."
+    },
+    {
+     "l": "D",
+     "t": "décès par classe d'âge à Valmont",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils ne sont pas nécessaires en méthode indirecte : seul le total des décès observés est requis. C'est la méthode directe qui les exige."
+    },
+    {
+     "l": "E",
+     "t": "effectifs par âge de la France sans leurs décès",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans les décès par âge de la référence, on ne peut pas calculer les taux spécifiques à appliquer à Valmont."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Standardisation indirecte : population étudiée = effectifs par âge + total des décès observés ; référence = effectifs et décès par âge. Le SMR est égal aux décès observés divisés par les décès attendus.",
+   "raisonnement": "Reconstituer le calcul : taux spécifiques de la référence × effectifs de Valmont = décès attendus, comparés au total observé. Le piège est d'exiger les décès par âge de la petite population.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0043",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "21-D01",
+   "enonce": "Vous obtenez 156 décès observés à Valmont pour 120 décès attendus d'après les taux spécifiques de la France. Le SMR est donc de 156/120 = 1,3, soit 130 %. Comment interprétez-vous ce résultat ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "surmortalité de 30 % par rapport à la France",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un SMR de 130 % traduit une surmortalité de 30 %, la structure d'âge étant prise en compte par la standardisation."
+    },
+    {
+     "l": "B",
+     "t": "surmortalité de 130 % par rapport à la France",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un SMR de 150 % correspond à une surmortalité de 50 % ; il faut retrancher les 100 % de la référence."
+    },
+    {
+     "l": "C",
+     "t": "mortalité identique à celle de la France",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une mortalité identique correspond à un SMR égal à 1 (100 %)."
+    },
+    {
+     "l": "D",
+     "t": "sous-mortalité de 30 % par rapport à la France",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un SMR inférieur à 1 indique une sous-mortalité ; ici il est supérieur à 1."
+    },
+    {
+     "l": "E",
+     "t": "différence liée à la seule structure d'âge",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le SMR est calculé à structure d'âge égale : un SMR supérieur à 1 traduit une mortalité réellement plus forte, non expliquée par l'âge."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "SMR = décès observés / décès attendus. Égal à 1 (100 %) : mortalité identique à la référence ; inférieur à 1 : sous-mortalité ; supérieur à 1 : surmortalité (150 % = surmortalité de 50 %).",
+   "raisonnement": "Lire le SMR comme un écart à 100 %. Le piège classique est de dire surmortalité de 130 %. La standardisation a déjà neutralisé l'âge.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0044",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "21-D01",
+   "enonce": "Vous présentez ces résultats au conseil municipal. Un conseiller vous demande pourquoi vous n'avez pas utilisé une standardisation directe. Quelles sont les 2 caractéristiques de la standardisation indirecte que vous lui indiquez ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "adaptée aux petites populations étudiées",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La méthode indirecte convient à une petite population étudiée comparée à une grande référence."
+    },
+    {
+     "l": "B",
+     "t": "référence imposée par la population englobante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La référence est imposée : c'est la population qui contient les populations étudiées (ici la France)."
+    },
+    {
+     "l": "C",
+     "t": "référence choisie librement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le choix libre de la référence caractérise la standardisation directe."
+    },
+    {
+     "l": "D",
+     "t": "résultat exprimé en taux standardisé de mortalité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux standardisé de mortalité est le résultat de la méthode directe ; la méthode indirecte donne un SMR."
+    },
+    {
+     "l": "E",
+     "t": "validité si la différence des taux spécifiques est constante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la condition de la méthode directe ; en méthode indirecte, c'est le rapport des taux spécifiques à la référence qui doit être constant."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Directe : méthode de la population type, TSM, référence libre, différence des taux spécifiques constante. Indirecte : méthode de la mortalité type, SMR, référence imposée, rapport des taux spécifiques constant, petite population étudiée.",
+   "raisonnement": "Classer chaque propriété dans la bonne méthode. Trois distracteurs sont des propriétés réelles de la méthode directe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0045",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "21-D02",
+   "enonce": "Vous analysez la situation de Mme L. avec la classification internationale du fonctionnement, du handicap et de la santé (CIF) de l'OMS. Comment nommez-vous, selon la CIF, l'impossibilité de monter et de descendre les escaliers ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "limitation d'activité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au niveau de l'individu, le handicap se traduit par une limitation d'activité (ici monter les escaliers)."
+    },
+    {
+     "l": "B",
+     "t": "déficience",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La déficience se situe au niveau de l'organe (fonctions et structures corporelles), non à celui de l'activité."
+    },
+    {
+     "l": "C",
+     "t": "restriction de participation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La restriction de participation se situe au niveau de la société (rôles sociaux) : ici, le confinement dans le logement."
+    },
+    {
+     "l": "D",
+     "t": "incapacité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'incapacité est un terme de l'ancienne CIH, remplacé dans la CIF par limitation d'activité."
+    },
+    {
+     "l": "E",
+     "t": "désavantage social",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le désavantage social est un terme de l'ancienne CIH, remplacé par restriction de participation."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-06",
+    "rang": "A",
+    "libelle": "Connaître les définitions relatives au handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "La CIF (OMS, 2001) décrit trois niveaux : organe (déficience), individu (limitation d'activité) et société (restriction de participation). Elle a remplacé la CIH, dont les termes sont déficience, incapacité et désavantage social.",
+   "raisonnement": "Monter les escaliers est une activité de l'individu : limitation d'activité. Le piège est de répondre avec le vocabulaire de la CIH.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0046",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "21-D02",
+   "enonce": "Mme L. vous demande pourquoi sa situation est qualifiée de handicap alors que sa paraplégie est stabilisée depuis plusieurs années. Vous lui expliquez sa situation selon la CIF. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "confinement au logement : restriction de participation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le confinement dans un logement en étage sans ascenseur est une restriction de participation, au niveau de la société."
+    },
+    {
+     "l": "B",
+     "t": "absence d'ascenseur : facteur environnemental",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les facteurs environnementaux peuvent créer ou réduire la situation de handicap."
+    },
+    {
+     "l": "C",
+     "t": "interaction entre problème de santé et facteurs contextuels",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la CIF, le handicap résulte de l'interaction entre un problème de santé et des facteurs contextuels, personnels et environnementaux."
+    },
+    {
+     "l": "D",
+     "t": "environnement sans effet sur la situation de handicap",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'environnement est au cœur du modèle CIF ; il est absent de la CIH."
+    },
+    {
+     "l": "E",
+     "t": "modèle causal linéaire de la déficience au désavantage social",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le modèle de l'ancienne CIH ; la CIF est un modèle interactif."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-06",
+    "rang": "A",
+    "libelle": "Connaître les définitions relatives au handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "CIH : modèle causal linéaire (déficience, incapacité, désavantage social), terminologie péjorative, environnement absent. CIF : modèle interactif, terminologie neutre, facteurs personnels et environnementaux.",
+   "raisonnement": "Le même problème de santé peut entraîner une restriction différente selon l'environnement. Les distracteurs reprennent les caractéristiques de la CIH.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0047",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "21-D02",
+   "enonce": "Mme L. vous interroge sur ses droits. Vous lui présentez la loi du 11 février 2005 pour l'égalité des droits et des chances, la participation et la citoyenneté des personnes handicapées. Quels sont les 4 éléments que vous retenez ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "définition du handicap limitée aux altérations physiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La définition légale couvre les fonctions physiques, sensorielles, mentales, cognitives ou psychiques, le polyhandicap et les troubles de santé invalidants."
+    },
+    {
+     "l": "B",
+     "t": "première définition légale du handicap en France",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La loi de 2005 donne la première définition légale du handicap en France."
+    },
+    {
+     "l": "C",
+     "t": "droit à compensation réservé aux déficiences congénitales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le droit à compensation s'applique quels que soient l'origine et la nature de la déficience."
+    },
+    {
+     "l": "D",
+     "t": "droit à compensation quels que soient l'origine et la nature de la déficience",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le deuxième apport de la loi : la compensation ne dépend ni de l'origine ni de la nature de la déficience, ni de l'âge ou du mode de vie."
+    },
+    {
+     "l": "E",
+     "t": "droit collectif indépendant du projet de vie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le droit est individuel et tient compte du projet de vie de la personne."
+    },
+    {
+     "l": "F",
+     "t": "PCH versée en espèces seulement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prestation de compensation du handicap est versée en espèces ou en nature."
+    },
+    {
+     "l": "G",
+     "t": "droit individuel tenant compte du projet de vie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le droit à compensation est individuel et prend en compte le projet de vie de la personne."
+    },
+    {
+     "l": "H",
+     "t": "modèle causal déficience, incapacité, désavantage social",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le modèle de l'ancienne CIH (OMS, années 1970), non la définition de la loi de 2005."
+    },
+    {
+     "l": "I",
+     "t": "droit à compensation réservé aux moins de 60 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La compensation est due quels que soient l'âge ou le mode de vie."
+    },
+    {
+     "l": "J",
+     "t": "PCH versée en espèces ou en nature",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Créée par la loi, la PCH est versée en espèces (aides humaines) ou en nature (aides techniques, aménagement du logement)."
+    },
+    {
+     "l": "K",
+     "t": "création de l'INCa",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'INCa a été créé à la suite de la priorité présidentielle donnée au cancer au début des années 2000, sans lien avec cette loi."
+    },
+    {
+     "l": "L",
+     "t": "reconnaissance du handicap pour toute altération transitoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La définition légale suppose une altération substantielle, durable ou définitive."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-021-06",
+    "rang": "A",
+    "libelle": "Connaître les définitions relatives au handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "La loi du 11 février 2005 donne la première définition légale du handicap (limitation d'activité ou restriction de participation subie dans son environnement) et crée un droit à compensation, individuel, tenant compte du projet de vie, concrétisé par la PCH.",
+   "raisonnement": "Retenir deux apports : la définition légale et le droit à compensation, avec ses trois caractéristiques (indépendant de l'origine, individuel, PCH en espèces ou en nature). Les distracteurs restreignent le droit ou importent le vocabulaire de la CIH.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0048",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "21-D02",
+   "enonce": "Plusieurs semaines plus tard, le conseil départemental vous invite à présenter les données sur le coût du handicap en France. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dépenses publiques d'environ 2 % du PIB",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le coût est estimé à 57,4 Md€ en 2022, soit environ 1,8 % du PIB (ordre de grandeur à retenir : 2 %)."
+    },
+    {
+     "l": "B",
+     "t": "Sécurité sociale comme premier financeur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La Sécurité sociale finance 54 % des dépenses, devant l'État (32 %) et les départements (13 %)."
+    },
+    {
+     "l": "C",
+     "t": "estimation limitée aux dépenses publiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Seules les dépenses publiques sont estimées ; les coûts indirects ne le sont pas."
+    },
+    {
+     "l": "D",
+     "t": "départements comme premier financeur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les départements financent 13 % des dépenses, loin derrière la Sécurité sociale (54 %) et l'État (32 %)."
+    },
+    {
+     "l": "E",
+     "t": "perte de productivité incluse dans l'estimation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La perte de productivité et de qualité de vie relève des coûts indirects, qui ne sont pas estimés."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-06",
+    "rang": "A",
+    "libelle": "Connaître les définitions relatives au handicap"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le coût du handicap comprend des coûts directs (dépenses publiques, surcoûts pour les familles) et indirects (perte de productivité et de qualité de vie). Seules les dépenses publiques sont estimées : 57,4 Md€ en 2022, soit environ 1,8 % du PIB.",
+   "raisonnement": "Distinguer coûts directs et indirects, puis connaître la répartition des financeurs. Un distracteur inverse l'ordre des financeurs, l'autre inclut des coûts indirects.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0049",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "21-D03",
+   "enonce": "À l'issue des travaux du groupe, qui valide au final une priorité de santé publique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "décideur politique",
+     "le décideur politique"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-021-04",
+    "rang": "A",
+    "libelle": "Connaître les priorités de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une priorité de santé publique n'est fixée unilatéralement ni par les autorités sanitaires, ni par les experts, ni par les patients. Elle résulte de la combinaison de trois logiques et d'un travail associant la société civile.",
+   "raisonnement": "La validation finale revient au décideur politique, pas aux experts ni aux associations. C'est la décision clé pour que le groupe ne s'arroge pas un pouvoir qu'il n'a pas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0050",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "21-D03",
+   "enonce": "Le groupe décide de proposer la maladie d'Alzheimer comme priorité. Quels sont les 4 éléments nécessaires pour que cette priorité aboutisse ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "décision des seuls experts",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une priorité n'est pas fixée unilatéralement par les experts."
+    },
+    {
+     "l": "B",
+     "t": "validation par le décideur politique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le décideur politique valide au final la priorité."
+    },
+    {
+     "l": "C",
+     "t": "avis des seuls patients",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les patients ne fixent pas seuls la priorité ; elle combine trois logiques et associe la société civile."
+    },
+    {
+     "l": "D",
+     "t": "soutien d'une institution porteuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une institution (ministère, agence sanitaire) assure le maintien des financements, la gestion des moyens et la mobilisation des professionnels."
+    },
+    {
+     "l": "E",
+     "t": "financement ponctuel sans suivi",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il faut un cadre réglementaire garantissant un financement durable et un suivi."
+    },
+    {
+     "l": "F",
+     "t": "cadre réglementaire avec financement durable",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cadre réglementaire assure la mise en œuvre, le financement durable et le suivi."
+    },
+    {
+     "l": "G",
+     "t": "choix d'un indicateur de mortalité unique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un indicateur isolé ne résume pas une situation sanitaire ; ce n'est pas une condition d'aboutissement."
+    },
+    {
+     "l": "H",
+     "t": "définition précise du problème",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le problème doit être défini précisément sur les plans scientifique, économique et social."
+    },
+    {
+     "l": "I",
+     "t": "approbation de la seule Conférence nationale de santé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La Conférence nationale de santé est un organisme consultatif : elle donne des avis, mais ne valide pas les priorités."
+    },
+    {
+     "l": "J",
+     "t": "calcul d'un taux standardisé de mortalité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce calcul sert à comparer des populations, il n'est pas une condition d'aboutissement d'une priorité."
+    },
+    {
+     "l": "K",
+     "t": "décision des seules autorités sanitaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les autorités sanitaires ne fixent pas seules la priorité."
+    },
+    {
+     "l": "L",
+     "t": "exclusion de la société civile de la démarche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le travail associe la société civile, pour obtenir l'adhésion de tous (démocratie sanitaire)."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-021-04",
+    "rang": "A",
+    "libelle": "Connaître les priorités de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour qu'une priorité aboutisse, il faut une validation par le décideur politique, le soutien d'une institution qui finance et mobilise, un cadre réglementaire (financement durable, suivi) et une définition précise du problème. Sans soutien institutionnel, une priorité n'est jamais menée à son terme.",
+   "raisonnement": "Distinguer les critères de choix d'une priorité (gravité, fréquence, faisabilité, acceptabilité…) des conditions de sa réalisation. Ici, ce sont les conditions de mise en œuvre qui sont demandées.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0051",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "21-D03",
+   "enonce": "Les associations de patients estiment que le problème est mal perçu par le public et que les mesures proposées seraient peu acceptées. À quelle logique de définition d'une priorité de santé publique correspondent ces arguments ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "logique sociale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La logique sociale repose sur la perception du problème et son acceptabilité."
+    },
+    {
+     "l": "B",
+     "t": "logique médicale et scientifique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle repose sur la gravité (morbidité et mortalité) et la fréquence (incidence) du problème."
+    },
+    {
+     "l": "C",
+     "t": "logique économique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle repose sur l'impact socio-économique et la faisabilité (coût)."
+    },
+    {
+     "l": "D",
+     "t": "logique épidémiologique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas une des trois logiques de la définition d'une priorité."
+    },
+    {
+     "l": "E",
+     "t": "logique réglementaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cadre réglementaire est une condition de mise en œuvre, non une logique de définition d'une priorité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-021-05",
+    "rang": "B",
+    "libelle": "Connaître les différents critères qui sont mobilisés pour définir un problème comme une priorité de santé publique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les trois logiques d'une priorité de santé publique : médicale et scientifique (gravité, fréquence), économique (impact socio-économique, faisabilité) et sociale (perception, acceptabilité).",
+   "raisonnement": "Associer chaque argument à son critère : perception et acceptabilité relèvent de la logique sociale. Le piège est de rattacher la gravité du problème, mise en avant par les experts, à une autre logique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0052",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "21-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "la différence de taux bruts est due à la seule structure d'âge",
+    "information": "les taux standardisés de mortalité des deux villes ne diffèrent pas significativement",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     1,
+     4,
+     15
+    ]
+   },
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Si les taux standardisés de mortalité de deux populations ne diffèrent pas significativement alors que leurs taux bruts diffèrent, la différence des taux bruts est due à la seule structure d'âge.",
+   "raisonnement": "Cette information confirme fortement l'hypothèse : à structure d'âge égale, la mortalité est comparable. L'hypothèse devient beaucoup plus probable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0053",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "21-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "la mortalité de la ville A est plus élevée que celle de la ville B à structure d'âge égale",
+    "information": "la proportion de personnes de plus de 75 ans est plus élevée dans la ville A que dans la ville B",
+    "echelle": "diagnostic",
+    "panel": [
+     2,
+     11,
+     5,
+     2,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une population plus âgée a un taux brut de mortalité plus élevé sans être en moins bonne santé à âge égal.",
+   "raisonnement": "La structure d'âge de A explique en partie son taux brut plus élevé, ce qui rend l'hypothèse d'une mortalité plus forte à âge égal moins probable. L'effet reste modéré, car les taux spécifiques ne sont pas connus et seule la standardisation permettrait de trancher.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "21-0054",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "21-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "calculer un taux standardisé de mortalité par standardisation directe",
+    "information": "les décès par classe d'âge sont connus dans les deux villes",
+    "echelle": "examen",
+    "panel": [
+     0,
+     0,
+     2,
+     6,
+     12
+    ]
+   },
+   "objectif": {
+    "code": "OIC-021-03",
+    "rang": "B",
+    "libelle": "Connaître la définition de la Standardisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "La standardisation directe nécessite les effectifs et les décès par âge de la population étudiée, avec une référence choisie librement (par exemple la somme des populations comparées).",
+   "raisonnement": "Les décès par classe d'âge étant connus dans les deux villes, la standardisation directe devient réalisable avec une référence libre : le calcul du taux standardisé est nettement plus utile.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "21-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

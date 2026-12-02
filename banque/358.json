@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "358",
  "titre": "Pancréatite aiguë",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,51 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "358-D01",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences un homme de 58 ans, sans antécédent, ne prenant aucun médicament et ne consommant pas d'alcool. Il consulte pour des douleurs épigastriques transfixiantes évoluant depuis trois jours, avec des nausées. Il est apyrétique, la pression artérielle est à 135/80 mmHg, la fréquence cardiaque à 88/min. L'abdomen est souple, sans défense. L'ECG est normal.",
+   "questions": [
+    "358-0081",
+    "358-0082",
+    "358-0083",
+    "358-0084"
+   ],
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "358-D02",
+   "type": "KFP",
+   "enonce": "Vous êtes de garde aux urgences. Une femme de 71 ans consulte pour une douleur épigastrique transfixiante depuis 12 heures, avec vomissements. Elle est fébrile à 39,2 °C, avec des frissons et un ictère. La lipasémie est à 14 fois la normale, les ALAT à 12 fois la normale ; la bilirubine, les PAL et les GGT sont élevées. La pression artérielle est à 125/70 mmHg, la SpO2 à 97 %, la conscience normale, la diurèse conservée. Le diagnostic de pancréatite aiguë biliaire avec angiocholite associée est retenu.",
+   "questions": [
+    "358-0085",
+    "358-0086",
+    "358-0087"
+   ],
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "358-D03",
+   "type": "TCS",
+   "enonce": "Vous prenez en charge dans un service de gastro-entérologie un homme de 50 ans, éthylique chronique, hospitalisé depuis 24 heures pour une pancréatite aiguë, diagnostiquée sur une douleur épigastrique transfixiante et une lipasémie élevée au-delà de 3 N. Il est apyrétique, la pression artérielle est à 130/80 mmHg, la fréquence cardiaque à 98/min, la SpO2 à 97 % en air ambiant et la diurèse est conservée.",
+   "questions": [
+    "358-0088",
+    "358-0089",
+    "358-0090"
+   ],
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "358-0001",
@@ -1788,6 +1832,3732 @@
    "origine": {
     "serie": "358-V1",
     "n": 28
+   }
+  },
+  {
+   "id": "358-0029",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle proportion des pancréatites aiguës correspond à la forme bénigne œdémateuse, à évolution simple (en pourcentage) ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "80 %",
+     "80",
+     "80 pour cent",
+     "environ 80 %",
+     "80 pour 100"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-358-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "La pancréatite aiguë est une inflammation aiguë du pancréas associant œdème interstitiel et cytostéatonécrose. On distingue une forme bénigne œdémateuse (80 %) à évolution simple et une forme sévère nécrosante (20 %).",
+   "raisonnement": "Il s'agit d'une donnée de définition à connaître : la grande majorité des PA sont bénignes. Le piège est d'inverser les deux fréquences.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0030",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Une femme de 48 ans est hospitalisée en gastro-entérologie pour une pancréatite aiguë (douleur épigastrique intense, lipasémie à 12 N). Elle vous demande d'expliquer le mécanisme de sa maladie. Quel est le mécanisme physiopathologique de la pancréatite aiguë ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "autodigestion du pancréas par ses enzymes protéolytiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La PA résulte d'une autodigestion du pancréas, par activation intrapancréatique du trypsinogène en trypsine."
+    },
+    {
+     "l": "B",
+     "t": "infection bactérienne primitive du parenchyme pancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infection n'est pas le mécanisme initial ; elle complique secondairement la nécrose (infection de nécrose)."
+    },
+    {
+     "l": "C",
+     "t": "ischémie pancréatique par thrombose artérielle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ischémie est une cause rare de PA (bas débit), pas le mécanisme général de la maladie."
+    },
+    {
+     "l": "D",
+     "t": "fibrose progressive des canaux pancréatiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibrose caractérise la pancréatite chronique, pas la PA."
+    },
+    {
+     "l": "E",
+     "t": "réaction auto-immune dirigée contre les canaux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PA auto-immune est une cause rare et le plus souvent non grave, pas le mécanisme commun."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le mécanisme de la PA est une autodigestion du pancréas par ses enzymes protéolytiques. Elle fait suite à une agression du parenchyme et/ou à un obstacle à l'excrétion du suc pancréatique, avec activation intrapancréatique du trypsinogène en trypsine.",
+   "raisonnement": "Distinguer le mécanisme commun (autodigestion enzymatique) des causes particulières ou des complications (infection, ischémie, auto-immunité).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0031",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels caractérisent la forme sévère nécrosante de la pancréatite aiguë ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "une ou plusieurs défaillances d'organes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un critère de la forme sévère nécrosante."
+    },
+    {
+     "l": "B",
+     "t": "une complication locale (nécrose, abcès, pseudokyste)",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La forme sévère associe défaillance d'organe et/ou complication locale."
+    },
+    {
+     "l": "C",
+     "t": "un œdème interstitiel isolé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'œdème interstitiel isolé correspond à la forme bénigne œdémateuse."
+    },
+    {
+     "l": "D",
+     "t": "une lipasémie supérieure à 30 N",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux de lipasémie n'est pas corrélé à la gravité."
+    },
+    {
+     "l": "E",
+     "t": "une évolution spontanément simple",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'évolution simple caractérise la forme bénigne ; la forme sévère expose à l'infection de nécrose et à l'hémorragie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "La forme sévère nécrosante représente 20 % des PA. Elle associe une ou plusieurs défaillances d'organes et/ou une complication locale (nécrose, abcès, pseudokyste), avec un risque d'infection de nécrose et d'hémorragie.",
+   "raisonnement": "La gravité se définit par les défaillances d'organes et les complications locales, non par le taux de lipase. Éliminer les caractères de la forme bénigne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0032",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous accueillez aux urgences un patient présentant une pancréatite aiguë. Parmi les éléments suivants, lesquels recherchez-vous dès l'admission pour évaluer la gravité immédiate ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "signes de choc",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'état de choc est une défaillance d'organe à rechercher dès l'admission."
+    },
+    {
+     "l": "B",
+     "t": "syndrome de réponse inflammatoire systémique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le SRIS fait partie des éléments de gravité à rechercher à l'admission."
+    },
+    {
+     "l": "C",
+     "t": "obésité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'obésité est un facteur de risque indépendant de gravité (terrain)."
+    },
+    {
+     "l": "D",
+     "t": "taux de lipasémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux de lipase n'est pas corrélé à la gravité et n'a aucune valeur pronostique."
+    },
+    {
+     "l": "E",
+     "t": "lithiase vésiculaire à l'échographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'échographie a un objectif étiologique uniquement, pas de gravité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-02",
+    "rang": "A",
+    "libelle": "Savoir identifier les situations de gravité immédiate de la pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "À l'admission, on recherche signes de choc, hypoxie, oligurie/anurie, SRIS, défaillances d'organes et terrain (antécédents à risque de décompensation, obésité = facteur de risque indépendant de gravité).",
+   "raisonnement": "Séparer ce qui évalue la gravité (clinique, terrain) de ce qui n'a pas de valeur pronostique (taux de lipase) ou qui est étiologique (échographie).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0033",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge aux urgences un homme de 58 ans, insuffisant cardiaque chronique, pour une pancréatite aiguë confirmée. Température 38,6 °C, fréquence cardiaque 112/min, fréquence respiratoire 22/min, pression artérielle 120/70 mmHg, SpO2 98 % en air ambiant, diurèse conservée, conscience normale. Quelle est l'orientation la plus adaptée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "unité de soins intensifs",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il existe des critères de gravité (SRIS, terrain fragile) sans défaillance d'organe : soins intensifs avec surveillance continue."
+    },
+    {
+     "l": "B",
+     "t": "service de réanimation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La réanimation est réservée aux patients présentant une ou plusieurs défaillances d'organes, absentes ici."
+    },
+    {
+     "l": "C",
+     "t": "hospitalisation conventionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hospitalisation conventionnelle est réservée aux patients sans aucun critère de gravité."
+    },
+    {
+     "l": "D",
+     "t": "hospitalisation conventionnelle avec surveillance quotidienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La surveillance quotidienne correspond à la PA non sévère ; ici il y a des critères de gravité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-02",
+    "rang": "A",
+    "libelle": "Savoir identifier les situations de gravité immédiate de la pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Critères de gravité sans défaillance d'organe : unité de soins intensifs (surveillance continue). Une ou plusieurs défaillances d'organes : réanimation. Aucun critère de gravité : hospitalisation conventionnelle.",
+   "raisonnement": "Chercher d'abord une défaillance d'organe (absente), puis des critères de gravité (SRIS, terrain de décompensation chronique) : l'orientation est alors les soins intensifs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0034",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une femme de 66 ans pour une pancréatite aiguë. Elle est fébrile à 39 °C, tachycarde à 118/min, vomit, et reste consciente. Sa SpO2 est à 86 % en air ambiant, avec un épanchement pleural, et la diurèse est de 100 mL sur 24 heures. Quelles sont les 2 défaillances d'organes ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "détresse respiratoire aiguë",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypoxémie avec épanchement pleural traduit une détresse respiratoire aiguë (SDRA)."
+    },
+    {
+     "l": "B",
+     "t": "insuffisance rénale aiguë",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'oligoanurie traduit une insuffisance rénale aiguë, fonctionnelle ou organique."
+    },
+    {
+     "l": "C",
+     "t": "fièvre à 39 °C",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fièvre fait partie du SRIS, qui n'est pas une défaillance d'organe."
+    },
+    {
+     "l": "D",
+     "t": "tachycardie à 118/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tachycardie est un signe de SRIS, pas une défaillance d'organe."
+    },
+    {
+     "l": "E",
+     "t": "vomissements",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les vomissements traduisent l'iléus réflexe, ils ne sont pas une défaillance d'organe."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-02",
+    "rang": "A",
+    "libelle": "Savoir identifier les situations de gravité immédiate de la pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les défaillances d'organes de la PA sont : état de choc, troubles de la conscience, insuffisance rénale aiguë (oligoanurie), détresse respiratoire aiguë ou SDRA (hypoxémie, épanchement pleural), CIVD. Le SRIS est distinct de ces défaillances.",
+   "raisonnement": "Ne pas confondre SRIS (fièvre, tachycardie) et défaillance d'organe : seule celle-ci impose la réanimation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0035",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle association d'éléments suffit au diagnostic positif de pancréatite aiguë ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "douleur évocatrice et lipasémie > 3 N",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cette association suffit au diagnostic positif, sans imagerie."
+    },
+    {
+     "l": "B",
+     "t": "douleur évocatrice et échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'échographie a un objectif étiologique uniquement."
+    },
+    {
+     "l": "C",
+     "t": "douleur évocatrice et scanner abdomino-pelvien injecté",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner n'est pas nécessaire au diagnostic si douleur typique et lipase > 3 N ; il évalue la gravité."
+    },
+    {
+     "l": "D",
+     "t": "lipasémie > 3 N et CRP > 150 mg/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CRP à 48 h est un critère de gravité, pas de diagnostic."
+    },
+    {
+     "l": "E",
+     "t": "douleur évocatrice et lipasémie > 10 N",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil diagnostique est de 3 N, non 10 N."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-03",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic de pancréatite aiguë : sémiologie de la douleur pancréatique et biologie (lipase)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Diagnostic = douleur abdominale évocatrice + lipasémie > 3 N. Cette association suffit : aucune imagerie n'est nécessaire au diagnostic positif.",
+   "raisonnement": "Identifier le seuil exact (3 N) et l'absence de recours à l'imagerie pour le diagnostic positif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0036",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 47 ans consulte aux urgences pour une douleur abdominale très intense apparue en quelques heures, avec vomissements et météorisme. Vous suspectez une pancréatite aiguë. Quels sont les 2 caractères de la douleur en faveur d'une douleur pancréatique ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "siège épigastrique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La douleur pancréatique est épigastrique."
+    },
+    {
+     "l": "B",
+     "t": "irradiation dorsale transfixiante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'irradiation dans le dos, en transfixiant, est typique."
+    },
+    {
+     "l": "C",
+     "t": "installation progressive sur plusieurs jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'installation est rapide, maximale en quelques heures."
+    },
+    {
+     "l": "D",
+     "t": "irradiation vers l'épaule droite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'irradiation typique est dorsale et transfixiante."
+    },
+    {
+     "l": "E",
+     "t": "douleur diffuse à tout l'abdomen",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle déborde rarement de l'épigastre vers les hypochondres."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-03",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic de pancréatite aiguë : sémiologie de la douleur pancréatique et biologie (lipase)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La douleur pancréatique (> 90 % des cas) est épigastrique, d'installation rapide, très intense, avec irradiation dorsale transfixiante, inhibition de l'inspiration et position antalgique en chien de fusil.",
+   "raisonnement": "Reconnaître la sémiologie : siège épigastrique, début rapide, irradiation dorsale. Écarter les douleurs d'installation progressive ou diffuse.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0037",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 44 ans pour une pancréatite aiguë typique. Le bilan montre une lipasémie à 40 N. Que traduit ce taux de lipasémie ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aucune valeur pronostique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le taux de lipase n'est pas corrélé à la gravité et n'a aucune valeur pronostique."
+    },
+    {
+     "l": "B",
+     "t": "pancréatite sévère",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux de lipase n'est pas corrélé à la gravité."
+    },
+    {
+     "l": "C",
+     "t": "nécrose pancréatique étendue",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La nécrose se juge au scanner vers 72 h, non sur le taux de lipase."
+    },
+    {
+     "l": "D",
+     "t": "risque élevé d'infection de nécrose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux de lipase n'a pas de valeur pronostique."
+    },
+    {
+     "l": "E",
+     "t": "mortalité supérieure à 10 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun pronostic ne se déduit du taux de lipase."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-03",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic de pancréatite aiguë : sémiologie de la douleur pancréatique et biologie (lipase)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La lipasémie > 3 N fait le diagnostic. Son élévation est précoce, maximale à 24-48 h. Son taux n'est pas corrélé à la gravité et n'a aucune valeur pronostique.",
+   "raisonnement": "Piège classique : une lipase très élevée n'indique pas une PA plus grave. La gravité s'évalue par la clinique, la CRP à 48 h et le scanner à 72 h.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0038",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel diagnostic cardiologique faut-il systématiquement évoquer devant une douleur épigastrique aiguë ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "infarctus du myocarde inférieur",
+     "infarctus inférieur",
+     "infarctus du myocarde de siège inférieur"
+    ],
+    "acceptables": [
+     "infarctus du myocarde"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-04",
+    "rang": "A",
+    "libelle": "Connaître le diagnostic différentiel des douleurs abdominales"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une douleur épigastrique aiguë, on élimine notamment un infarctus du myocarde inférieur, un ulcère gastroduodénal perforé ou non, une cholécystite aiguë, un infarctus mésentérique, une péritonite et une rupture d'anévrisme de l'aorte abdominale.",
+   "raisonnement": "Le territoire inférieur du myocarde peut se manifester par une douleur épigastrique : c'est le diagnostic cardiaque à ne pas manquer.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un homme de 66 ans consulte aux urgences pour une douleur épigastrique évoluant depuis 4 jours, d'intensité modérée, sans irradiation dorsale, avec vomissements. L'ECG est normal, la lipasémie est à 2 N, la créatinine est normale. Quel examen d'imagerie proposez-vous pour confirmer le diagnostic de pancréatite aiguë et rechercher un diagnostic différentiel ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner abdomino-pelvien injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il confirme la PA chez un patient vu après le pic de lipase ou à la présentation atypique, et identifie un diagnostic différentiel."
+    },
+    {
+     "l": "B",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'échographie a un objectif étiologique uniquement."
+    },
+    {
+     "l": "C",
+     "t": "IRM pancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IRM n'est pas l'examen de confirmation ici ; elle sert surtout à l'enquête d'une PA idiopathique."
+    },
+    {
+     "l": "D",
+     "t": "écho-endoscopie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'écho-endoscopie intervient dans l'enquête étiologique des PA idiopathiques."
+    },
+    {
+     "l": "E",
+     "t": "aucune imagerie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Après 48 h la lipase peut repasser sous 3 N ; en présentation atypique, le scanner confirme la PA et recherche un diagnostic différentiel."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-04",
+    "rang": "A",
+    "libelle": "Connaître le diagnostic différentiel des douleurs abdominales"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner abdomino-pelvien injecté peut identifier un diagnostic différentiel en cas de présentation atypique. Il confirme aussi la PA si le patient est vu après le pic de lipase (qui peut repasser sous 3 N après 48 h).",
+   "raisonnement": "Une lipasémie < 3 N tardive n'élimine pas la PA. Le scanner est l'examen des présentations atypiques ou tardives.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0040",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un homme de 58 ans, diabétique et tabagique, consulte aux urgences pour une douleur épigastrique brutale depuis 4 heures, avec vomissements et sueurs. La lipasémie est à 5 N. Quel examen complémentaire réalisez-vous en urgence pour éliminer un diagnostic différentiel cardiaque ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "électrocardiogramme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ECG est systématique devant une douleur épigastrique aiguë pour éliminer un infarctus du myocarde inférieur."
+    },
+    {
+     "l": "B",
+     "t": "scanner abdomino-pelvien injecté",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner évalue la gravité et recherche des diagnostics différentiels digestifs ; il n'élimine pas un infarctus inférieur."
+    },
+    {
+     "l": "C",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle a un objectif étiologique (lithiase vésiculaire) uniquement."
+    },
+    {
+     "l": "D",
+     "t": "IRM pancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Examen non pertinent pour un diagnostic cardiaque."
+    },
+    {
+     "l": "E",
+     "t": "écho-endoscopie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle sert à l'enquête étiologique d'une PA idiopathique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-04",
+    "rang": "A",
+    "libelle": "Connaître le diagnostic différentiel des douleurs abdominales"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'infarctus du myocarde inférieur doit être systématiquement évoqué devant une douleur épigastrique aiguë : on réalise un ECG, même si la lipasémie est élevée.",
+   "raisonnement": "Une lipase > 3 N ne dispense pas d'éliminer un infarctus du myocarde inférieur, qui se recherche par l'ECG.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0041",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel mécanisme, d'origine digestive, est à l'origine de l'infection d'une nécrose pancréatique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "translocation bactérienne",
+     "translocation bactérienne d'origine digestive",
+     "translocation bactérienne digestive"
+    ],
+    "acceptables": [
+     "translocation"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-05",
+    "rang": "B",
+    "libelle": "Savoir identifier une complication infectieuse secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'infection de nécrose est une complication grave associée à une surmortalité. Elle survient 2 à 4 semaines après le début de l'hospitalisation (rare avant J10-15), par translocation bactérienne d'origine digestive.",
+   "raisonnement": "Mécanisme à connaître : les bactéries du tube digestif gagnent la nécrose.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0042",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un homme de 55 ans est hospitalisé en réanimation depuis 18 jours pour une pancréatite aiguë sévère. Il redevient fébrile à 39 °C, avec tachycardie et nouvelle défaillance hémodynamique. Vous suspectez une infection de nécrose. Quels autres éléments sont en faveur de ce diagnostic ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "majoration du syndrome inflammatoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'apparition ou la majoration de la CRP est un signe biologique d'infection de nécrose."
+    },
+    {
+     "l": "B",
+     "t": "bulles d'air dans les coulées de nécrose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un signe scanographique (inconstant) d'infection."
+    },
+    {
+     "l": "C",
+     "t": "réascension de la lipasémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lipase n'a pas de valeur pronostique ni de rôle dans le diagnostic d'infection de nécrose."
+    },
+    {
+     "l": "D",
+     "t": "pic précoce de transaminases",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il évoque une migration lithiasique biliaire, pas une infection de nécrose."
+    },
+    {
+     "l": "E",
+     "t": "dilatation de la voie biliaire principale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe échographique étiologique, sans lien avec l'infection de nécrose."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-05",
+    "rang": "B",
+    "libelle": "Savoir identifier une complication infectieuse secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Signes d'infection de nécrose : fièvre, apparition ou majoration d'un SRIS (nouvelles défaillances), majoration du syndrome inflammatoire (CRP), bulles d'air dans les coulées de nécrose au scanner (inconstant). Délai habituel : 2 à 4 semaines.",
+   "raisonnement": "Le contexte (J18, fièvre, SRIS) oriente vers l'infection de nécrose. Retenir les signes biologique (CRP) et scanographique (bulles d'air).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0043",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Une femme de 60 ans est hospitalisée en réanimation, ventilée, avec un cathéter veineux central, pour une pancréatite aiguë sévère. Elle devient fébrile. Avant de conclure à une infection de nécrose, quels prélèvements réalisez-vous pour rechercher une autre infection ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "examen cytobactériologique des urines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'infection urinaire est un diagnostic différentiel de l'infection de nécrose."
+    },
+    {
+     "l": "B",
+     "t": "écouvillon de cathéter",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'infection de cathéter est un diagnostic différentiel."
+    },
+    {
+     "l": "C",
+     "t": "prélèvement pulmonaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La pneumopathie est un diagnostic différentiel de l'infection de nécrose."
+    },
+    {
+     "l": "D",
+     "t": "ponction lombaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie des prélèvements multisites recommandés dans ce contexte."
+    },
+    {
+     "l": "E",
+     "t": "biopsie hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie des prélèvements multisites recommandés dans ce contexte."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-05",
+    "rang": "B",
+    "libelle": "Savoir identifier une complication infectieuse secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les diagnostics différentiels de l'infection de nécrose sont les autres infections : bactériémie, infection de cathéter, pneumopathie, infection urinaire. On fait des prélèvements multisites dès la phase initiale (ECBU, écouvillon de cathéter, prélèvement pulmonaire).",
+   "raisonnement": "Une fièvre en réanimation n'est pas forcément une infection de nécrose : les autres sources (urinaire, cathéter, pulmonaire) sont à documenter.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0044",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Dans une pancréatite aiguë d'origine biliaire, le pic précoce de transaminases est souvent supérieur à combien de fois la normale ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "10 N",
+     "10",
+     "10 fois la normale",
+     "dix fois la normale",
+     "supérieure à 10 N",
+     "> 10 N"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-358-06",
+    "rang": "B",
+    "libelle": "Connaître les éléments biologiques permettant de suspecter une origine biliaire devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les anomalies biologiques d'une PA biliaire traduisent une migration lithiasique dans la voie biliaire principale et sont transitoires. On retrouve un pic précoce de transaminases (ASAT, ALAT), parfois très élevé (souvent > 10 N), souvent associé à des marqueurs de cholestase (PAL, GGT, bilirubine).",
+   "raisonnement": "Retenir l'ordre de grandeur du pic de transaminases dans la PA biliaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0045",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous prenez en charge une femme de 66 ans pour une pancréatite aiguë. Parmi les éléments biologiques suivants, lesquels, en plus du pic précoce de transaminases, sont en faveur d'une origine biliaire ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "élévation des phosphatases alcalines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les PAL sont un marqueur de cholestase souvent associé à la PA biliaire."
+    },
+    {
+     "l": "B",
+     "t": "élévation de la bilirubine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La bilirubine est un marqueur de cholestase souvent associé à la PA biliaire."
+    },
+    {
+     "l": "C",
+     "t": "macrocytose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La macrocytose est une anomalie préexistante de l'éthylisme chronique, évoquant une PA alcoolique."
+    },
+    {
+     "l": "D",
+     "t": "triglycéridémie à 12 mmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait évoquer une origine par hypertriglycéridémie (> 10 mmol/L)."
+    },
+    {
+     "l": "E",
+     "t": "calcémie à 3,2 mmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait évoquer une origine par hypercalcémie (> 3 mmol/L)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-06",
+    "rang": "B",
+    "libelle": "Connaître les éléments biologiques permettant de suspecter une origine biliaire devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pic précoce de transaminases, souvent associé à une élévation des marqueurs de cholestase (PAL, GGT, bilirubine) : anomalies transitoires en faveur d'une migration lithiasique. La macrocytose et les GGT préexistantes orientent vers l'alcool ; triglycérides et calcémie sont à doser d'emblée.",
+   "raisonnement": "Distinguer les anomalies biologiques orientant vers la voie biliaire de celles qui orientent vers une autre cause (alcool, métabolique).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0046",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un homme de 69 ans est hospitalisé pour une pancréatite aiguë. À J1, le bilan montre ASAT 620 U/L, ALAT 810 U/L (normales < 40 U/L) et bilirubine à 45 µmol/L. À J4, les transaminases sont normales. Que traduisent ces anomalies transitoires ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "migration lithiasique dans la voie biliaire principale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le pic précoce et transitoire de transaminases traduit une migration lithiasique."
+    },
+    {
+     "l": "B",
+     "t": "éthylisme chronique avec hépatopathie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'éthylisme donne des anomalies préexistantes (macrocytose, GGT élevées), non un pic transitoire."
+    },
+    {
+     "l": "C",
+     "t": "compression tumorale du canal de Wirsung",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une cause tumorale se révèle par des signes d'obstacle ou une dilatation canalaire, non par un pic de transaminases."
+    },
+    {
+     "l": "D",
+     "t": "toxicité hépatique médicamenteuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'imputabilité médicamenteuse est difficile ; un pic précoce transitoire évoque une migration lithiasique."
+    },
+    {
+     "l": "E",
+     "t": "poussée inaugurale de pancréatite chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est liée à l'alcool, avec anomalies préexistantes, non transitoires."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-06",
+    "rang": "B",
+    "libelle": "Connaître les éléments biologiques permettant de suspecter une origine biliaire devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les anomalies biologiques de la PA biliaire sont transitoires et traduisent une migration lithiasique dans la VBP. Celles de la PA alcoolique sont préexistantes.",
+   "raisonnement": "Le caractère transitoire (normalisation en quelques jours) est l'élément discriminant en faveur de la voie biliaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0047",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les propositions suivantes concernant l'échographie abdominale au cours d'une pancréatite aiguë, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "à visée étiologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'objectif de l'échographie est uniquement étiologique (lithiase vésiculaire, dilatation de la VBP)."
+    },
+    {
+     "l": "B",
+     "t": "à réaliser en urgence, avant la 48e heure",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est faite en urgence, avant 48 h, avant le sludge vésiculaire induit par le jeûne."
+    },
+    {
+     "l": "C",
+     "t": "à visée pronostique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'évaluation de la gravité relève du scanner à 72 h."
+    },
+    {
+     "l": "D",
+     "t": "inutile si un scanner est réalisé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est systématique ; le scanner ne la remplace pas car il est moins performant pour la lithiase."
+    },
+    {
+     "l": "E",
+     "t": "à réaliser à 72 h",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le moment du scanner, non de l'échographie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-07",
+    "rang": "A",
+    "libelle": "Connaître les indications et les objectifs des examens d'imagerie devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'échographie abdominale est systématique, urgente (< 48 h), à visée étiologique uniquement. Le scanner abdomino-pelvien injecté est réalisé vers 72 h pour la gravité. Les deux examens sont complémentaires.",
+   "raisonnement": "Attribuer à chaque examen son objectif et son moment : échographie = étiologie précoce ; scanner = gravité à 72 h.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0048",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous interprétez le scanner abdomino-pelvien injecté réalisé à 72 h chez un homme de 54 ans hospitalisé pour une pancréatite aiguë, afin d'en évaluer la gravité. Quels sont les 2 éléments recherchés à ce titre ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "nécrose pancréatique ou péripancréatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle se manifeste par un défaut de rehaussement au temps précoce."
+    },
+    {
+     "l": "B",
+     "t": "collections de nécrose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les collections de nécrose font partie de l'évaluation de gravité au scanner."
+    },
+    {
+     "l": "C",
+     "t": "lithiase vésiculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle se recherche à l'échographie, plus performante, à visée étiologique."
+    },
+    {
+     "l": "D",
+     "t": "dilatation de la voie biliaire principale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe échographique étiologique."
+    },
+    {
+     "l": "E",
+     "t": "sludge vésiculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est induit par le jeûne et relève de l'échographie précoce, pas de la gravité."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-07",
+    "rang": "A",
+    "libelle": "Connaître les indications et les objectifs des examens d'imagerie devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner abdomino-pelvien injecté (≈ 72 h) évalue la gravité : nécrose pancréatique ou péripancréatique (défaut de rehaussement), collections de nécrose, complications (ascite, épanchement pleural, fistule, hémorragie, perforation d'organe creux).",
+   "raisonnement": "Opposer les anomalies de gravité (scanner) aux anomalies étiologiques (échographie).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0049",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous voyez aux urgences à la 12e heure un homme de 49 ans pour une pancréatite aiguë typique (lipasémie à 25 N), sans doute diagnostique, hémodynamiquement stable. Votre interne souhaite un scanner pour évaluer la gravité. À quel moment le programmez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dès l'admission",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Trop précoce, le scanner sous-estime la gravité (la nécrose n'est pas constituée)."
+    },
+    {
+     "l": "B",
+     "t": "à 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Trop tôt : la gravité serait sous-estimée."
+    },
+    {
+     "l": "C",
+     "t": "à 48 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 48 h est le moment du SRIS persistant et de la CRP, non du scanner."
+    },
+    {
+     "l": "D",
+     "t": "à 72 heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le scanner se fait vers 72 h après le début de la douleur, après dosage de la créatinine."
+    },
+    {
+     "l": "E",
+     "t": "à 7 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Trop tardif pour l'évaluation initiale de la gravité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-07",
+    "rang": "A",
+    "libelle": "Connaître les indications et les objectifs des examens d'imagerie devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner abdomino-pelvien injecté est réalisé vers 72 h après le début de la douleur, après dosage de la créatinine. Trop tôt, il sous-estime la gravité. Le score CTSI se calcule à 72 h.",
+   "raisonnement": "Piège de chronologie : l'échographie est précoce (< 48 h), le scanner tardif (72 h).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0050",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est le seuil de CRP, dosée à 48 heures, défini comme critère de gravité d'une pancréatite aiguë (en mg/L) ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "150 mg/L",
+     "150",
+     "> 150 mg/L",
+     "supérieure à 150 mg/L",
+     "150 milligrammes par litre"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-358-08",
+    "rang": "B",
+    "libelle": "Connaître les éléments de gravité d'une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Critères de gravité : défaillance(s) d'organes à tout moment, SRIS persistant > 48 h, CRP > 150 mg/L à 48 h (J2), score CTSI ≥ 4 au scanner de 72 h.",
+   "raisonnement": "Retenir le seuil et le moment : 150 mg/L à 48 h, non à l'admission.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0051",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous interprétez le scanner de 72 h d'un patient de 60 ans hospitalisé pour une pancréatite aiguë. Il montre deux collections péripancréatiques et une nécrose pancréatique de 40 %. Quel est le score CTSI (sur 10) ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "6",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce total sous-estime l'atteinte : deux collections valent 4 points et une nécrose de 30 à 50 % vaut 4 points."
+    },
+    {
+     "l": "B",
+     "t": "7",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce total correspond à une seule collection (3 points) avec 4 points de nécrose ; ici il y en a deux (4 points)."
+    },
+    {
+     "l": "C",
+     "t": "8",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Deux collections ou plus = 4 points ; nécrose de 30 à 50 % = 4 points ; total 8, soit une forme grave."
+    },
+    {
+     "l": "D",
+     "t": "9",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune combinaison d'aspects de ce cas ne donne 9."
+    },
+    {
+     "l": "E",
+     "t": "10",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 10 correspond à ≥ 2 collections avec nécrose > 50 % (4 + 6)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-08",
+    "rang": "B",
+    "libelle": "Connaître les éléments de gravité d'une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Score CTSI à 72 h : inflammation pancréatique (0 à 4 points : normal 0, élargissement 1, infiltration graisse 2, une collection 3, ≥ 2 collections ou bulles de gaz 4) + nécrose (absente 0, < 30 % 2, 30 à 50 % 4, > 50 % 6). Total sur 10 ; ≥ 4 = pancréatite sévère.",
+   "raisonnement": "Additionner la composante inflammatoire et la composante nécrose en choisissant, pour chacune, la ligne qui correspond à l'aspect décrit.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0052",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 50 ans est hospitalisé pour une pancréatite aiguë avec SRIS depuis l'admission. À la 72e heure, une confusion apparaît. La lipasémie est à 18 N, il vomit, le météorisme persiste. Quels sont les 2 éléments de gravité ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome de réponse inflammatoire systémique persistant au-delà de 48 heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le SRIS persistant > 48 h est le meilleur facteur prédictif de défaillance multiviscérale et de décès."
+    },
+    {
+     "l": "B",
+     "t": "défaillance d'organe secondaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La confusion est une défaillance d'organe (troubles de la conscience), critère de gravité à tout moment, d'emblée ou secondaire."
+    },
+    {
+     "l": "C",
+     "t": "lipasémie à 18 N",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux de lipase n'est pas corrélé à la gravité."
+    },
+    {
+     "l": "D",
+     "t": "vomissements",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils traduisent l'iléus réflexe, non un critère de gravité."
+    },
+    {
+     "l": "E",
+     "t": "météorisme persistant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Signe fréquent de PA, sans valeur de gravité."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-08",
+    "rang": "B",
+    "libelle": "Connaître les éléments de gravité d'une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Critères de gravité cliniques : défaillance(s) d'organes à tout moment (d'emblée ou secondaires) et SRIS persistant > 48 h, meilleur facteur prédictif de défaillance multiviscérale et de décès. Le taux de lipase n'a aucune valeur pronostique.",
+   "raisonnement": "Repérer les critères cliniques (SRIS > 48 h, défaillance, même secondaire) et écarter les signes non spécifiques ou sans valeur pronostique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0053",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous relisez le scanner abdominal injecté d'un patient hospitalisé pour une pancréatite aiguë grave. Quel signe, visible au temps précoce après injection, traduit la nécrose pancréatique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "défaut de rehaussement",
+     "défaut de rehaussement du pancréas",
+     "défaut de rehaussement pancréatique"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-09",
+    "rang": "B",
+    "libelle": "Tomodensitométrie d'une pancréatite aiguë nécrosante"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner abdomino-pelvien injecté recherche la nécrose pancréatique ou péripancréatique, qui se manifeste par un défaut de rehaussement au temps précoce, et les collections de nécrose.",
+   "raisonnement": "La nécrose est une zone qui ne prend pas le contraste : on parle de défaut de rehaussement, pas de rehaussement exagéré.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0054",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous relisez le scanner abdomino-pelvien injecté d'une femme de 71 ans hospitalisée pour une pancréatite aiguë grave d'origine biliaire, avec insuffisance rénale aiguë. L'examen a été réalisé après dosage de la créatinine. Parmi les éléments suivants, lesquels sont attendus sur ce scanner ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "nécrose pancréatique de 25 à 50 %",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans une pancréatite grave, la nécrose se traduit par un défaut de rehaussement du parenchyme."
+    },
+    {
+     "l": "B",
+     "t": "collections de nécrose péripancréatiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les collections de nécrose sont recherchées au scanner dans les formes graves."
+    },
+    {
+     "l": "C",
+     "t": "extension des collections vers le hile hépatique et le mésentère",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les collections de nécrose peuvent s'étendre vers les fascias périrénaux, le hile hépatique et en avant dans le mésentère."
+    },
+    {
+     "l": "D",
+     "t": "rehaussement homogène de tout le parenchyme pancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un rehaussement homogène exclut la nécrose, qui se manifeste par un défaut de rehaussement."
+    },
+    {
+     "l": "E",
+     "t": "bulles d'air dans les coulées de nécrose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les bulles d'air traduisent une infection de nécrose, rare avant J10–15 et inconstante."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-09",
+    "rang": "B",
+    "libelle": "Tomodensitométrie d'une pancréatite aiguë nécrosante"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner abdomino-pelvien injecté évalue la gravité. Il recherche une nécrose pancréatique ou péripancréatique (défaut de rehaussement) et des collections de nécrose, ainsi que des complications (ascite, épanchement pleural, hémorragie, perforation).",
+   "raisonnement": "Il faut décrire une PA grave nécrosante : défaut de rehaussement et collections. Les bulles d'air signent l'infection, complication secondaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0055",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 55 ans pour une douleur épigastrique transfixiante évoluant depuis 10 heures, avec une lipasémie à 8 N. Il est stable, sans défaillance d'organe. À quel moment après le début de la douleur réalisez-vous le scanner abdomino-pelvien injecté pour évaluer la gravité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "immédiatement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Trop précoce, le scanner sous-estime la gravité car la nécrose n'est pas encore constituée ; de plus, aucune imagerie n'est nécessaire au diagnostic positif."
+    },
+    {
+     "l": "B",
+     "t": "à 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. À ce délai, la nécrose n'est pas constituée et la gravité est sous-estimée."
+    },
+    {
+     "l": "C",
+     "t": "à 48 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 48 heures est le moment d'évaluation du SRIS persistant et de la CRP, pas celui du scanner."
+    },
+    {
+     "l": "D",
+     "t": "à 72 heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le scanner d'évaluation de la gravité (score CTSI) se réalise environ 72 heures après le début de la douleur, après dosage de la créatinine."
+    },
+    {
+     "l": "E",
+     "t": "à 7 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner de gravité n'est pas différé jusque-là ; il se fait vers 72 heures."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-09",
+    "rang": "B",
+    "libelle": "Tomodensitométrie d'une pancréatite aiguë nécrosante"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner abdomino-pelvien injecté sert à évaluer la gravité et se réalise environ 72 heures après le début de la douleur. Trop tôt, il sous-estime la gravité. Il se fait après dosage de la créatinine.",
+   "raisonnement": "Piège classique : confondre le moment du scanner (72 h) avec celui de l'échographie (< 48 h) ou de la CRP (48 h).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0056",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Quelles sont les 2 principales causes de pancréatite aiguë ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "consommation excessive d'alcool",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'alcool représente environ 40 % des PA."
+    },
+    {
+     "l": "B",
+     "t": "lithiase biliaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La lithiase biliaire représente environ 40 % des PA."
+    },
+    {
+     "l": "C",
+     "t": "hypertriglycéridémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cause à rechercher d'emblée, mais bien moins fréquente."
+    },
+    {
+     "l": "D",
+     "t": "tumeur du pancréas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cause à évoquer après 50 ans si ni alcool ni lithiase, mais peu fréquente."
+    },
+    {
+     "l": "E",
+     "t": "cause médicamenteuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les médicaments sont nombreux mais la PA médicamenteuse est peu fréquente et le plus souvent non grave."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-10",
+    "rang": "A",
+    "libelle": "Savoir identifier les deux principales causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Deux causes dominent : l'alcool (≈ 40 %) et la lithiase biliaire (≈ 40 %). Les autres causes sont nettement moins fréquentes ; 15 % restent idiopathiques.",
+   "raisonnement": "Sélectionner les deux causes à 40 % chacune ; les autres sont des causes réelles mais minoritaires.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 28,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0057",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une femme de 63 ans, tabagique, pour une douleur épigastrique transfixiante avec une lipasémie à 12 N. Elle a perdu 20 kg en 6 mois après une chirurgie bariatrique. Quels éléments de ce dossier orientent vers une origine biliaire ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sexe féminin",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La PA biliaire touche surtout la femme."
+    },
+    {
+     "l": "B",
+     "t": "âge supérieur à 50 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La PA biliaire survient surtout après 50 ans (la PA alcoolique entre 40 et 50 ans)."
+    },
+    {
+     "l": "C",
+     "t": "perte de poids rapide après chirurgie bariatrique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les variations pondérales après chirurgie bariatrique favorisent la lithiase biliaire."
+    },
+    {
+     "l": "D",
+     "t": "tabagisme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tabac est un co-facteur de survenue et de sévérité de la PA alcoolique."
+    },
+    {
+     "l": "E",
+     "t": "irradiation dorsale de la douleur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'irradiation dorsale transfixiante est typique de toute douleur pancréatique et n'oriente pas vers la cause."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-10",
+    "rang": "A",
+    "libelle": "Savoir identifier les deux principales causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PA biliaire survient chez la femme de plus de 50 ans, avec surpoids ou variations pondérales (chirurgie bariatrique), grossesse, multiparité. La PA alcoolique concerne l'homme de 40–50 ans avec éthylisme chronique ; le tabac est un co-facteur.",
+   "raisonnement": "Trier les éléments de terrain spécifiques de la cause biliaire et écarter les signes communs à toute PA ou propres à l'alcool.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 29,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0058",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 46 ans, éthylique chronique à 120 g d'éthanol par jour, pour une douleur épigastrique transfixiante avec une lipasémie à 9 N. Quels éléments biologiques sont en faveur d'une origine alcoolique ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "macrocytose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La macrocytose est une anomalie préexistante de l'éthylisme chronique."
+    },
+    {
+     "l": "B",
+     "t": "élévation des GGT préexistante à la pancréatite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la PA alcoolique, les GGT élevées sont préexistantes."
+    },
+    {
+     "l": "C",
+     "t": "pic précoce des transaminases",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pic précoce et transitoire des transaminases oriente vers une migration lithiasique biliaire."
+    },
+    {
+     "l": "D",
+     "t": "élévation transitoire de la bilirubine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une cholestase transitoire (PAL, GGT, bilirubine) est un argument biliaire."
+    },
+    {
+     "l": "E",
+     "t": "hypercalcémie supérieure à 3 mmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une autre cause de PA, sans lien avec l'alcool."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-10",
+    "rang": "A",
+    "libelle": "Savoir identifier les deux principales causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "PA alcoolique : anomalies biologiques préexistantes (macrocytose, GGT élevées). PA biliaire : anomalies transitoires (pic précoce des transaminases, ± cholestase). Plus de 90 % des PA alcooliques sont la poussée inaugurale d'une pancréatite chronique.",
+   "raisonnement": "Opposer préexistant (alcool) et transitoire (biliaire).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 30,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0059",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 63 ans pour une pancréatite aiguë typique. Il ne consomme pas d'alcool et l'échographie ne montre pas de lithiase vésiculaire. Quelle cause évoquez-vous en premier à cet âge ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "tumeur",
+     "tumeur du pancréas",
+     "cause tumorale",
+     "tumorale",
+     "adénocarcinome",
+     "adénocarcinome du pancréas"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-11",
+    "rang": "B",
+    "libelle": "Connaître les autres causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après 50 ans, sans alcool ni lithiase, la première cause à évoquer est tumorale : compression du canal de Wirsung, surtout par un adénocarcinome (aussi TIPMP).",
+   "raisonnement": "L'âge de plus de 50 ans associé à l'absence des deux causes principales fait penser à une tumeur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 31,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0060",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 45 ans, à jeun depuis son admission, pour une pancréatite aiguë typique sans cause évidente. Quels sont les 2 dosages à réaliser d'emblée à la recherche d'une cause ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "triglycéridémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À doser d'emblée car elle baisse rapidement au jeûne."
+    },
+    {
+     "l": "B",
+     "t": "calcémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypercalcémie (> 3 mmol/L) est une cause de PA, à doser d'emblée."
+    },
+    {
+     "l": "C",
+     "t": "IgG4",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles évoquent une PA auto-immune, cause rare, sans urgence à les doser d'emblée."
+    },
+    {
+     "l": "D",
+     "t": "sérologie des oreillons",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les causes infectieuses sont rares et ne se dosent pas d'emblée."
+    },
+    {
+     "l": "E",
+     "t": "sérologie CMV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cause infectieuse rare, sans dosage d'emblée."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-11",
+    "rang": "B",
+    "libelle": "Connaître les autres causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Deux causes se dosent d'emblée : hypertriglycéridémie (> 10 mmol/L) et hypercalcémie (> 3 mmol/L). Les triglycérides baissent rapidement au jeûne.",
+   "raisonnement": "Choisir les dosages dont le résultat disparaît ou change vite et qui concernent des causes à traiter.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 32,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0061",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 44 ans pour une pancréatite aiguë (lipasémie à 10 N). Il boit de l'alcool occasionnellement et ne prend aucun médicament. L'échographie ne montre pas de lithiase vésiculaire. Les dosages d'admission donnent : triglycérides 12 mmol/L, calcémie 2,6 mmol/L. Quelle cause retenez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hypertriglycéridémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une triglycéridémie > 10 mmol/L (9 g/L) est une cause de PA."
+    },
+    {
+     "l": "B",
+     "t": "hypercalcémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil est > 3 mmol/L ; une calcémie à 2,6 mmol/L ne l'atteint pas."
+    },
+    {
+     "l": "C",
+     "t": "alcool",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PA alcoolique suppose un éthylisme chronique, souvent > 10 ans et > 100 g/j, ce qui n'est pas le cas."
+    },
+    {
+     "l": "D",
+     "t": "lithiase biliaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'échographie ne montre pas de lithiase vésiculaire."
+    },
+    {
+     "l": "E",
+     "t": "tumeur du pancréas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cause à évoquer après 50 ans, si ni alcool ni lithiase, ce qui n'est pas le cas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-11",
+    "rang": "B",
+    "libelle": "Connaître les autres causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Hypertriglycéridémie > 10 mmol/L (9 g/L) et hypercalcémie > 3 mmol/L sont des causes de PA, à doser d'emblée. La tumeur est la première cause à évoquer après 50 ans si ni alcool ni lithiase.",
+   "raisonnement": "Comparer les valeurs aux seuils : seule la triglycéridémie dépasse son seuil.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 33,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0062",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les mesures suivantes, lesquelles font partie de la prise en charge symptomatique d'une pancréatite aiguë sévère ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "nutrition artificielle entérale précoce",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La nutrition artificielle précoce, entérale de préférence, réduit la mortalité."
+    },
+    {
+     "l": "B",
+     "t": "remplissage par cristalloïdes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le remplissage par cristalloïdes (Ringer lactate) est adapté et guidé par la clinique."
+    },
+    {
+     "l": "C",
+     "t": "analgésie par morphiniques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les morphiniques sont utilisés dans la forme sévère."
+    },
+    {
+     "l": "D",
+     "t": "antibioprophylaxie de la nécrose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'antibioprophylaxie de l'infection de nécrose."
+    },
+    {
+     "l": "E",
+     "t": "remplissage par colloïdes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le remplissage se fait par cristalloïdes (Ringer lactate)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-12",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge symptomatique : nutrition des pancréatites, analgésie multimodale, principes de réanimation hydroélectrolytique, indication de transfert en réanimation ou surveillance continue"
+   },
+   "hors_objectifs": null,
+   "contexte": "PA sévère : soins intensifs ou réanimation, remplissage par cristalloïdes (Ringer lactate), morphiniques, nutrition artificielle précoce (entérale de préférence), suppléances d'organes, surveillance pluriquotidienne, pas d'antibioprophylaxie.",
+   "raisonnement": "Distinguer les mesures validées des fausses bonnes idées (antibioprophylaxie, colloïdes).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 34,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0063",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge à J1 une femme de 48 ans hospitalisée pour une pancréatite aiguë non sévère. La douleur est évaluée à 7/10 sur l'EVA, sans vomissement incoercible. Quelle est la conduite concernant l'alimentation ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "jeûne tant que la douleur est importante, puis réalimentation orale précoce",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Jeûne tant que la douleur est importante, puis réalimentation orale précoce (48–72 h) dès la disparition des douleurs et vomissements."
+    },
+    {
+     "l": "B",
+     "t": "nutrition entérale par sonde d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La nutrition entérale précoce concerne la PA sévère."
+    },
+    {
+     "l": "C",
+     "t": "jeûne jusqu'à la normalisation de la lipasémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La réalimentation dépend de la disparition des douleurs et vomissements, pas de la lipasémie."
+    },
+    {
+     "l": "D",
+     "t": "réalimentation orale immédiate malgré la douleur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient reste à jeun tant que la douleur est importante."
+    },
+    {
+     "l": "E",
+     "t": "nutrition parentérale jusqu'à la cholécystectomie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la forme non sévère, la réalimentation orale est précoce."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-12",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge symptomatique : nutrition des pancréatites, analgésie multimodale, principes de réanimation hydroélectrolytique, indication de transfert en réanimation ou surveillance continue"
+   },
+   "hors_objectifs": null,
+   "contexte": "PA non sévère : hospitalisation conventionnelle, à jeun tant que la douleur est importante, réalimentation orale précoce (48–72 h) dès la disparition des douleurs et vomissements. Sonde nasogastrique seulement si vomissements incoercibles.",
+   "raisonnement": "Le jeûne est court et guidé par les symptômes ; la nutrition artificielle est réservée à la forme sévère.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 35,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0064",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 58 ans, obèse, hospitalisé depuis 48 heures pour une pancréatite aiguë. Il a toujours un SRIS et la CRP est à 180 mg/L. La pression artérielle est à 120/70 mmHg, la saturation à 97 % en air ambiant, la diurèse conservée et il est vigilant. Quelle orientation proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hospitalisation conventionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les critères de gravité (obésité, SRIS persistant, CRP > 150 mg/L) imposent une surveillance continue."
+    },
+    {
+     "l": "B",
+     "t": "unité de soins intensifs",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des critères de gravité sans défaillance d'organe justifient les soins intensifs avec surveillance continue."
+    },
+    {
+     "l": "C",
+     "t": "réanimation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La réanimation est réservée aux cas avec une ou plusieurs défaillances d'organes, absentes ici."
+    },
+    {
+     "l": "D",
+     "t": "bloc opératoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a aucune indication chirurgicale à ce stade."
+    },
+    {
+     "l": "E",
+     "t": "retour à domicile",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les critères de gravité imposent une hospitalisation avec surveillance continue."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-12",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge symptomatique : nutrition des pancréatites, analgésie multimodale, principes de réanimation hydroélectrolytique, indication de transfert en réanimation ou surveillance continue"
+   },
+   "hors_objectifs": null,
+   "contexte": "Critères de gravité sans défaillance d'organe : unité de soins intensifs (surveillance continue). Une ou plusieurs défaillances d'organes : réanimation. Aucun critère : hospitalisation conventionnelle. Risque d'aggravation : comorbidités, CRP > 150, SRIS persistant.",
+   "raisonnement": "Rechercher d'abord une défaillance d'organe (choc, hypoxie, oligurie, confusion) : absente ici, donc soins intensifs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 36,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0065",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Dans la pancréatite aiguë biliaire, quelle proportion des calculs cholédociens s'évacue spontanément ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "80 %",
+     "80 pour cent",
+     "80"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-358-13",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge étiologique : connaître les principes de prise en charge d'une pancréatite biliaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la PA biliaire, l'imagerie biliaire en urgence recherche une lithiase enclavée dans l'ampoule de Vater. 80 % des calculs cholédociens s'évacuent spontanément.",
+   "raisonnement": "Réponse chiffrée à connaître ; elle explique pourquoi la CPRE en urgence est réservée à l'angiocholite.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 37,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0066",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 66 ans pour une pancréatite aiguë biliaire (lithiase vésiculaire à l'échographie, ASAT à 14 N). Il présente une fièvre à 39,5 °C avec frissons et un ictère. Il est hémodynamiquement stable. Quelles mesures décidez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hémocultures puis antibiothérapie probabiliste",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas d'angiocholite associée, l'antibiothérapie probabiliste est débutée après les hémocultures."
+    },
+    {
+     "l": "B",
+     "t": "CPRE avec sphinctérotomie dans les 24 heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'angiocholite associée impose la CPRE avec sphinctérotomie en urgence (< 24 h)."
+    },
+    {
+     "l": "C",
+     "t": "CPRE différée de 3 à 6 semaines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CPRE n'est différée que sans angiocholite ; 3 à 6 semaines est le délai de la cholécystectomie d'une PA sévère."
+    },
+    {
+     "l": "D",
+     "t": "antibioprophylaxie de l'infection de nécrose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'antibioprophylaxie de la nécrose ; l'antibiothérapie vise l'angiocholite."
+    },
+    {
+     "l": "E",
+     "t": "ponction-drainage de la loge pancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le drainage concerne une suspicion d'infection de coulée de nécrose, pas l'angiocholite lithiasique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-13",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge étiologique : connaître les principes de prise en charge d'une pancréatite biliaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "PA biliaire avec angiocholite : CPRE avec sphinctérotomie en urgence (< 24 h), antibiothérapie probabiliste après hémocultures. Sans angiocholite, CPRE à distance (ou si obstacle persistant). La cholécystectomie est ensuite réalisée.",
+   "raisonnement": "Fièvre, frissons et ictère = angiocholite : l'urgence endoscopique et l'antibiothérapie s'imposent.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 38,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0067",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez en soins intensifs une femme de 55 ans hospitalisée pour une pancréatite aiguë biliaire sévère, avec nécrose pancréatique et CRP à 200 mg/L. L'échographie a montré une lithiase vésiculaire. Quand prévoyez-vous la cholécystectomie ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dans la même hospitalisation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le délai de la PA non sévère ; dans la forme sévère elle est différée."
+    },
+    {
+     "l": "B",
+     "t": "différée de 3 à 6 semaines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la PA sévère, la cholécystectomie est différée, souvent de 3 à 6 semaines, selon l'état clinique."
+    },
+    {
+     "l": "C",
+     "t": "différée de 6 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le délai habituel dans la forme sévère est de 3 à 6 semaines."
+    },
+    {
+     "l": "D",
+     "t": "uniquement en cas de récidive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cholécystectomie est systématique pour prévenir une récidive de gravité imprévisible."
+    },
+    {
+     "l": "E",
+     "t": "aucune cholécystectomie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lithiase doit être traitée après une PA biliaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-13",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge étiologique : connaître les principes de prise en charge d'une pancréatite biliaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après une PA biliaire, la cholécystectomie est indiquée pour prévenir une récidive de gravité imprévisible. Elle est faite avant la reprise alimentaire le plus souvent : même hospitalisation si PA non sévère, différée (souvent 3 à 6 semaines) si PA sévère.",
+   "raisonnement": "Le délai dépend de la sévérité : même hospitalisation si non sévère, différée si sévère.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 39,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0068",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un patient hospitalisé depuis 8 jours pour une pancréatite aiguë nécrosante. Le scanner montre une coulée de nécrose péripancréatique, sans bulle d'air. Il est apyrétique, la CRP baisse et il n'y a aucun signe de compression biliaire ou digestive. Quelle est la conduite à la phase initiale ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "pas de drainage",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une coulée non infectée ne se draine pas à la phase initiale, sauf compression biliaire ou digestive symptomatique."
+    },
+    {
+     "l": "B",
+     "t": "ponction-drainage percutanée radioguidée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le ponction-drainage concerne une suspicion d'infection de la coulée."
+    },
+    {
+     "l": "C",
+     "t": "drainage endoscopique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Pas de drainage d'une coulée non infectée à la phase initiale."
+    },
+    {
+     "l": "D",
+     "t": "nécrosectomie chirurgicale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La nécrosectomie chirurgicale est un dernier recours en cas d'échec."
+    },
+    {
+     "l": "E",
+     "t": "antibiothérapie probabiliste à large spectre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'antibioprophylaxie ; l'antibiothérapie probabiliste est réservée au sepsis sévère ou au choc septique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-14",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge des complications : connaître les principes de prise en charge d'une coulée de nécrose"
+   },
+   "hors_objectifs": null,
+   "contexte": "Coulée non infectée : pas de drainage à la phase initiale (sauf compression biliaire ou digestive symptomatique). Suspicion d'infection : ponction-drainage. Nécrosectomie chirurgicale en dernier recours.",
+   "raisonnement": "Sans signe d'infection ni compression, l'abstention de drainage est la règle.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 40,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0069",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un homme de 52 ans, hospitalisé depuis 3 semaines pour une pancréatite aiguë nécrosante sévère, présente brutalement une hématémèse, des douleurs abdominales et une hypotension. Le scanner injecté montre un pseudo-anévrisme au contact de la coulée de nécrose, rompu dans le tube digestif. Quel traitement réalisez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "embolisation"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-14",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge des complications : connaître les principes de prise en charge d'une coulée de nécrose"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le pseudo-anévrisme (faux anévrisme) résulte de l'érosion vasculaire au contact de la coulée. Il expose à une rupture dans un organe creux ou le péritoine (hémorragie aiguë). Son traitement est l'embolisation.",
+   "raisonnement": "Hémorragie aiguë sur pseudo-anévrisme : traitement vasculaire par embolisation, pas par drainage ni chirurgie de nécrose.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 41,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0070",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous êtes appelé en soins intensifs pour un homme de 60 ans, hospitalisé depuis 18 jours pour une pancréatite aiguë nécrosante sévère. Il présente une fièvre à 39,5 °C, une hypotension persistant malgré le remplissage (choc septique) et une majoration de la CRP. Le scanner montre des bulles d'air dans une coulée de nécrose. Quelles mesures décidez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ponction-drainage de la coulée de nécrose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La suspicion d'infection impose une ponction-drainage (percutanée radioguidée ou endoscopique) pour documentation et traitement."
+    },
+    {
+     "l": "B",
+     "t": "antibiothérapie probabiliste à large spectre avant les résultats",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas de choc septique, l'antibiothérapie probabiliste à large spectre précède les résultats bactériologiques."
+    },
+    {
+     "l": "C",
+     "t": "hémocultures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'antibiothérapie est ensuite adaptée à la ponction et aux hémocultures."
+    },
+    {
+     "l": "D",
+     "t": "nécrosectomie chirurgicale d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La nécrosectomie chirurgicale n'est qu'un dernier recours en cas d'échec."
+    },
+    {
+     "l": "E",
+     "t": "abstention thérapeutique avec surveillance simple",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infection de nécrose avec choc septique impose un traitement immédiat."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-14",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge des complications : connaître les principes de prise en charge d'une coulée de nécrose"
+   },
+   "hors_objectifs": null,
+   "contexte": "Infection de nécrose : ponction-drainage, antibiothérapie adaptée à la ponction et aux hémocultures, probabiliste à large spectre avant les résultats si sepsis sévère ou choc septique. Nécrosectomie chirurgicale en dernier recours.",
+   "raisonnement": "Drainer et traiter, sans geste chirurgical d'emblée ni abstention.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 42,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0071",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle est la mortalité approximative, en pourcentage, d'une pancréatite aiguë sévère ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "10 %",
+     "10 pour cent",
+     "10"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-358-15",
+    "rang": "B",
+    "libelle": "Connaître le pronostic des pancréatites bégnines et sévères, évolution et mortalité"
+   },
+   "hors_objectifs": null,
+   "contexte": "Mortalité globale de la PA : < 5 %. PA bénigne : < 1 %. PA sévère : ≈ 10 %, davantage en cas de nécrose infectée.",
+   "raisonnement": "Retenir l'échelle : moins de 1 % (bénigne), moins de 5 % (globale), environ 10 % (sévère).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 43,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0072",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous revoyez en consultation un homme de 50 ans, 4 mois après une pancréatite aiguë nécrosante sévère. Quelles sont les 2 séquelles à long terme à dépister, plus fréquentes après une forme sévère ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "insuffisance pancréatique exocrine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'insuffisance pancréatique exocrine est une séquelle à long terme, plus fréquente après une PA sévère."
+    },
+    {
+     "l": "B",
+     "t": "diabète",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'insuffisance pancréatique endocrine (diabète) est plus fréquente après une PA sévère."
+    },
+    {
+     "l": "C",
+     "t": "cirrhose hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie des séquelles de la PA."
+    },
+    {
+     "l": "D",
+     "t": "insuffisance rénale chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'insuffisance rénale aiguë est une défaillance précoce, pas une séquelle tardive."
+    },
+    {
+     "l": "E",
+     "t": "cancer du pancréas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas une séquelle de la PA ; les séquelles sont l'insuffisance exocrine et endocrine."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-15",
+    "rang": "B",
+    "libelle": "Connaître le pronostic des pancréatites bégnines et sévères, évolution et mortalité"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pronostic à long terme : insuffisance pancréatique exocrine et endocrine (diabète), plus fréquentes après une PA sévère.",
+   "raisonnement": "Les séquelles sont fonctionnelles et pancréatiques : digestion (exocrine) et glycémie (endocrine).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 44,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0073",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous informez la famille d'un patient hospitalisé depuis 5 jours pour une pancréatite aiguë sévère, stabilisé après une détresse respiratoire initiale. Vous évoquez le risque évolutif entre la 2e et la 4e semaine. Quel événement détermine le pronostic retardé ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "surinfection de nécrose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le pronostic retardé dépend de la surinfection de nécrose, surtout entre la 2e et la 4e semaine."
+    },
+    {
+     "l": "B",
+     "t": "détresse respiratoire aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une complication immédiate, du pronostic initial."
+    },
+    {
+     "l": "C",
+     "t": "choc",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une complication immédiate, du pronostic initial."
+    },
+    {
+     "l": "D",
+     "t": "diabète",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une séquelle à long terme, non un événement de la 2e à la 4e semaine."
+    },
+    {
+     "l": "E",
+     "t": "insuffisance pancréatique exocrine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une séquelle à long terme."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-15",
+    "rang": "B",
+    "libelle": "Connaître le pronostic des pancréatites bégnines et sévères, évolution et mortalité"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pronostic initial : complications immédiates (choc, détresse respiratoire, défaillance multiviscérale). Pronostic retardé : surinfection de nécrose, surtout entre la 2e et la 4e semaine. À long terme : insuffisance pancréatique exocrine et endocrine.",
+   "raisonnement": "Situer chaque événement dans le temps : précoce (défaillances), retardé (infection de nécrose), tardif (séquelles).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 45,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0074",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Comment nomme-t-on la collection de liquide pancréatique formée par une fistule pancréatique après une pancréatite aiguë ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "pseudokyste",
+     "pseudokyste pancréatique",
+     "pseudo-kyste"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-16",
+    "rang": "B",
+    "libelle": "Connaître les deux principales complications tardives d'une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le pseudokyste pancréatique est une collection de liquide pancréatique par une fistule pancréatique. Il régresse spontanément dans moins de 50 % des cas.",
+   "raisonnement": "Collection de liquide pancréatique par fistule : pseudokyste, à distinguer de la collection nécrotique organisée issue de la nécrose.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 46,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0075",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous revoyez en consultation une femme de 50 ans, 6 semaines après une pancréatite aiguë alcoolique nécrosante. Elle a des douleurs épigastriques progressives. Le scanner montre une collection de 7 cm de la loge pancréatique, compatible avec une complication tardive. Quelles complications de cette collection sont à craindre ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rupture de la collection",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rupture est une complication de la collection."
+    },
+    {
+     "l": "B",
+     "t": "hémorragie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hémorragie est une complication de la collection."
+    },
+    {
+     "l": "C",
+     "t": "compression des voies biliaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La compression des voies biliaires, du duodénum ou des vaisseaux est une complication."
+    },
+    {
+     "l": "D",
+     "t": "lithiase de la voie biliaire principale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas une complication de la collection."
+    },
+    {
+     "l": "E",
+     "t": "infarctus mésentérique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas une complication de la collection ; c'est un diagnostic différentiel de la PA."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-16",
+    "rang": "B",
+    "libelle": "Connaître les deux principales complications tardives d'une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pseudokyste et collection nécrotique organisée sont symptomatiques (douleurs) ou non. Complications : rupture, hémorragie, compression (voies biliaires, duodénum, vaisseaux). Régression spontanée du pseudokyste dans moins de 50 % des cas.",
+   "raisonnement": "Retenir la triade rupture, hémorragie, compression.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 47,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0076",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 57 ans hospitalisé il y a 5 semaines pour une pancréatite aiguë nécrosante avec 40 % de nécrose. Le scanner montre une collection de la loge pancréatique, classée collection nécrotique organisée. Quel est son mécanisme ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "organisation et liquéfaction des foyers de nécrose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La collection nécrotique organisée résulte de l'organisation et de la liquéfaction des foyers de nécrose."
+    },
+    {
+     "l": "B",
+     "t": "fistule pancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le mécanisme du pseudokyste, collection de liquide pancréatique."
+    },
+    {
+     "l": "C",
+     "t": "érosion vasculaire au contact de la coulée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le mécanisme du pseudo-anévrisme."
+    },
+    {
+     "l": "D",
+     "t": "translocation bactérienne d'origine digestive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le mécanisme de l'infection de nécrose."
+    },
+    {
+     "l": "E",
+     "t": "obstacle sur le canal de Wirsung",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un mécanisme de PA tumorale, non de collection tardive."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-16",
+    "rang": "B",
+    "libelle": "Connaître les deux principales complications tardives d'une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pseudokyste : collection de liquide pancréatique par fistule pancréatique. Collection nécrotique organisée : organisation et liquéfaction des foyers de nécrose. Signes, diagnostic (échographie ou, plus souvent, scanner) et évolution sont comparables.",
+   "raisonnement": "Après une PA nécrosante, la collection tardive vient de la nécrose liquéfiée, non d'une fistule.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-apprentissage",
+    "n": 48,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0077",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel est le mécanisme physiopathologique de la pancréatite aiguë ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "autodigestion du pancréas par activation intrapancréatique du trypsinogène en trypsine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La pancréatite aiguë est une autodigestion du pancréas par ses enzymes, avec activation intrapancréatique du trypsinogène en trypsine après agression du parenchyme et/ou obstacle à l'excrétion du suc pancréatique."
+    },
+    {
+     "l": "B",
+     "t": "ischémie primitive du parenchyme pancréatique par thrombose artérielle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ischémie est une cause rare (réanimation, chirurgie, bas débit), pas le mécanisme commun à toutes les pancréatites aiguës, qui est l'autodigestion."
+    },
+    {
+     "l": "C",
+     "t": "infection bactérienne primitive du pancréas par translocation d'origine digestive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La translocation bactérienne explique l'infection secondaire de la nécrose, complication survenant à la 2e–4e semaine, et non le mécanisme initial."
+    },
+    {
+     "l": "D",
+     "t": "destruction du parenchyme par une réaction auto-immune dirigée contre les canaux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La pancréatite auto-immune est une cause rare, le plus souvent non grave, et non le mécanisme général de la maladie."
+    },
+    {
+     "l": "E",
+     "t": "reflux duodénal de trypsine déjà activée dans le canal pancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'activation du trypsinogène en trypsine se fait à l'intérieur du pancréas, et non dans la lumière duodénale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "La pancréatite aiguë est une inflammation aiguë du pancréas associant œdème interstitiel et cytostéatonécrose. Le mécanisme est l'autodigestion par les enzymes pancréatiques. Elle repose sur l'activation intrapancréatique du trypsinogène en trypsine.",
+   "raisonnement": "Le mécanisme de base est unique quelle que soit la cause : l'autodigestion par activation intrapancréatique du trypsinogène. Les autres propositions confondent mécanisme, cause rare ou complication secondaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0078",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels caractérisent la douleur d'une pancréatite aiguë ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "siège prédominant dans l'hypochondre droit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le siège est épigastrique ; la douleur ne déborde que rarement vers les hypochondres."
+    },
+    {
+     "l": "B",
+     "t": "irradiation dorsale transfixiante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'irradiation dans le dos, en transfixion, est typique de la douleur pancréatique."
+    },
+    {
+     "l": "C",
+     "t": "installation progressive sur plusieurs jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'installation est rapide, avec une intensité maximale en quelques heures."
+    },
+    {
+     "l": "D",
+     "t": "position antalgique en chien de fusil",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La position en chien de fusil fait partie des signes associés à la douleur."
+    },
+    {
+     "l": "E",
+     "t": "inhibition de l'inspiration",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'inhibition de l'inspiration accompagne la douleur pancréatique, très intense."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-03",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic de pancréatite aiguë : sémiologie de la douleur pancréatique et biologie (lipase)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La douleur pancréatique est présente dans plus de 90 % des cas. Elle est épigastrique, d'installation rapide, très intense, à irradiation dorsale transfixiante. Elle s'accompagne d'une inhibition de l'inspiration et d'une position en chien de fusil.",
+   "raisonnement": "Reconnaître le tableau typique : épigastrique, rapide, transfixiant. Les pièges sont le siège de l'hypochondre droit (évoquant plutôt une autre origine) et l'installation lente.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0079",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 52 ans, hospitalisé ce matin pour une pancréatite aiguë (douleur épigastrique transfixiante depuis 14 heures, lipasémie à 7 N). Aucune cause n'est évidente à l'interrogatoire. Quel examen d'imagerie est systématique, à réaliser en urgence dans les 48 heures, à visée étiologique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "échographie abdominale",
+     "échographie",
+     "echographie abdominale"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-07",
+    "rang": "A",
+    "libelle": "Connaître les indications et les objectifs des examens d'imagerie devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'échographie abdominale est systématique, à visée uniquement étiologique. Elle est réalisée en urgence, avant 48 h après le début de la douleur, avant l'apparition d'un sludge vésiculaire induit par le jeûne. Le scanner ne la remplace pas, car il est moins performant pour la lithiase.",
+   "raisonnement": "Deux imageries sont complémentaires : l'échographie précoce pour la cause (lithiase vésiculaire), le scanner vers 72 h pour la gravité. La question vise l'imagerie précoce étiologique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0080",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 55 ans, tabagique et hypertendu, consulte aux urgences pour une douleur épigastrique brutale, très intense, depuis 4 heures, avec vomissements et sueurs. La pression artérielle est à 100/60 mmHg, la fréquence cardiaque à 110/min. L'abdomen est souple. Quels sont les 2 examens à réaliser en première intention ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dosage de la lipasémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diagnostic de pancréatite aiguë repose sur la douleur évocatrice et une lipasémie supérieure à 3 N."
+    },
+    {
+     "l": "B",
+     "t": "dosage de la CRP à 48 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CRP supérieure à 150 mg/L à 48 h est un critère de gravité secondaire, pas un examen de première intention pour le diagnostic."
+    },
+    {
+     "l": "C",
+     "t": "écho-endoscopie biliopancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'écho-endoscopie n'intervient qu'après une enquête étiologique complète négative (pancréatite idiopathique)."
+    },
+    {
+     "l": "D",
+     "t": "ECG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un infarctus du myocarde inférieur doit être systématiquement évoqué devant une douleur épigastrique aiguë et se recherche par l'ECG."
+    },
+    {
+     "l": "E",
+     "t": "scanner abdomino-pelvien injecté à 72 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner à 72 h évalue la gravité d'une pancréatite déjà diagnostiquée ; ce n'est pas un examen de première intention."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-04",
+    "rang": "A",
+    "libelle": "Connaître le diagnostic différentiel des douleurs abdominales"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une douleur épigastrique aiguë, il faut éliminer un infarctus du myocarde inférieur (ECG), un ulcère perforé, une cholécystite, un infarctus mésentérique, une péritonite et une rupture d'anévrisme aortique. Le diagnostic de pancréatite repose sur la douleur et la lipasémie.",
+   "raisonnement": "Associer le dosage de la lipasémie, qui permet d'affirmer la pancréatite, à l'ECG, qui élimine le diagnostic différentiel à ne pas manquer. Les autres examens sont des examens de gravité ou de deuxième intention.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0081",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "358-D01",
+   "enonce": "La lipasémie est à 2 fois la normale ; la créatininémie est normale. Quelle est la conduite à tenir pour confirmer le diagnostic de pancréatite aiguë ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner abdomino-pelvien injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Après 48 h, la lipasémie peut repasser sous 3 N ; le scanner, après dosage de la créatininémie, confirme la pancréatite chez un patient vu après le pic de lipase."
+    },
+    {
+     "l": "B",
+     "t": "nouveau dosage de la lipasémie à 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lipasémie ne remonte pas après son pic : un nouveau dosage n'apporterait rien chez un patient vu à J3."
+    },
+    {
+     "l": "C",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'échographie a un objectif uniquement étiologique ; elle ne confirme pas le diagnostic positif."
+    },
+    {
+     "l": "D",
+     "t": "écho-endoscopie biliopancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'écho-endoscopie n'est utilisée qu'au terme de l'enquête étiologique, en cas de pancréatite apparemment idiopathique."
+    },
+    {
+     "l": "E",
+     "t": "aucun examen, diagnostic écarté car lipasémie inférieure à 3 N",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une lipasémie inférieure à 3 N après 48 h n'élimine pas une pancréatite aiguë."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-03",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic de pancréatite aiguë : sémiologie de la douleur pancréatique et biologie (lipase)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic repose sur une douleur évocatrice et une lipasémie supérieure à 3 N. Le pic de lipase est maximal à 24–48 h et, après 48 h, la valeur peut repasser sous 3 N. Le scanner confirme alors la pancréatite chez un patient vu tardivement ou avec une douleur atypique.",
+   "raisonnement": "Patient vu à J3 avec douleur typique et lipase à 2 N : on ne doit pas écarter le diagnostic. Le scanner est l'examen qui confirme ; l'échographie sert à la cause, non au diagnostic.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0082",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "358-D01",
+   "enonce": "Le scanner confirme une pancréatite aiguë œdémateuse sans nécrose. L'échographie abdominale ne montre ni lithiase vésiculaire ni dilatation de la voie biliaire principale. Vous débutez le bilan étiologique. Quels examens biologiques demandez-vous d'emblée ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dosage de la CRP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CRP est un marqueur de gravité (seuil de 150 mg/L à 48 h) et non un examen étiologique."
+    },
+    {
+     "l": "B",
+     "t": "triglycéridémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypertriglycéridémie (> 10 mmol/L) est une cause à doser d'emblée, car elle baisse rapidement au jeûne."
+    },
+    {
+     "l": "C",
+     "t": "hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les hémocultures précèdent l'antibiothérapie probabiliste en cas d'angiocholite ; ce n'est pas un examen étiologique de la pancréatite."
+    },
+    {
+     "l": "D",
+     "t": "calcémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypercalcémie (> 3 mmol/L), quelle qu'en soit la cause, est à doser d'emblée."
+    },
+    {
+     "l": "E",
+     "t": "ASAT et ALAT",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un pic précoce de transaminases est un argument en faveur d'une origine biliaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-11",
+    "rang": "B",
+    "libelle": "Connaître les autres causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan étiologique recherche d'abord la cause biliaire (échographie, transaminases, cholestase) et l'alcool. Triglycérides (> 10 mmol/L) et calcémie (> 3 mmol/L) sont à doser dès l'admission, car ces anomalies disparaissent rapidement. Les marqueurs de gravité (CRP) n'ont pas de rôle étiologique.",
+   "raisonnement": "Ne pas confondre bilan de cause et bilan de gravité. Les dosages qui s'effacent vite (triglycérides, transaminases) se demandent sans attendre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0083",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "358-D01",
+   "enonce": "Le bilan est normal : triglycéridémie à 1,8 mmol/L, calcémie à 2,35 mmol/L, ASAT et ALAT normales. Le patient n'a ni lithiase ni consommation d'alcool. Quelle est la première cause à évoquer chez ce patient de 58 ans ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "cause tumorale",
+     "origine tumorale",
+     "tumeur",
+     "tumeur du pancréas",
+     "tumeur pancréatique",
+     "adénocarcinome du pancréas",
+     "adénocarcinome"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-11",
+    "rang": "B",
+    "libelle": "Connaître les autres causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après 50 ans, en l'absence d'alcool et de lithiase, la cause tumorale est la première à évoquer. Elle résulte de la compression du canal de Wirsung, surtout par un adénocarcinome (aussi TIPMP). Les signes sont directs (obstacle) ou indirects (dilatation segmentaire des canaux).",
+   "raisonnement": "Les causes fréquentes (alcool, lithiase) et métaboliques (triglycérides, calcium) sont éliminées. L'âge de 58 ans fait penser à une tumeur obstructive du pancréas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0084",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "358-D01",
+   "enonce": "Une cause tumorale est recherchée en parallèle. Le patient est hospitalisé en service conventionnel. À la 48e heure, les douleurs et les vomissements ont disparu. Quelle est la conduite nutritionnelle ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "jeûne strict jusqu'à la normalisation de la lipasémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le jeûne n'est maintenu que tant que la douleur est importante ; la lipasémie n'est pas un critère de reprise alimentaire."
+    },
+    {
+     "l": "B",
+     "t": "réalimentation orale précoce",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la forme non sévère, la réalimentation orale est précoce (48–72 h) dès la disparition des douleurs et des vomissements."
+    },
+    {
+     "l": "C",
+     "t": "nutrition entérale par sonde nasogastrique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La nutrition entérale est préférée dans la forme sévère ; la sonde nasogastrique n'est posée que si vomissements incoercibles dans la forme non sévère."
+    },
+    {
+     "l": "D",
+     "t": "nutrition parentérale exclusive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée dans la forme non sévère, où la voie orale est reprise dès la disparition des symptômes."
+    },
+    {
+     "l": "E",
+     "t": "réalimentation orale différée au septième jour",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La reprise est précoce, entre 48 et 72 h, dès que douleurs et vomissements ont disparu."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-12",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge symptomatique : nutrition des pancréatites, analgésie multimodale, principes de réanimation hydroélectrolytique, indication de transfert en réanimation ou surveillance continue"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la pancréatite non sévère, le patient est à jeun tant que la douleur est importante. La réalimentation orale est précoce (48–72 h) dès la disparition des douleurs et des vomissements. La nutrition artificielle, entérale de préférence, est réservée aux formes sévères.",
+   "raisonnement": "Le critère de reprise est clinique (douleur, vomissements), pas biologique. Attention à ne pas appliquer à la forme non sévère les règles de la forme sévère.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0085",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "358-D02",
+   "enonce": "Quel geste endoscopique est indiqué en urgence, dans un délai de moins de 24 heures, chez cette patiente ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "CPRE avec sphinctérotomie endoscopique",
+     "CPRE avec sphinctérotomie",
+     "cholangiopancréatographie rétrograde endoscopique avec sphinctérotomie",
+     "sphinctérotomie endoscopique"
+    ],
+    "acceptables": [
+     "CPRE",
+     "cholangiopancréatographie rétrograde endoscopique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-358-13",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge étiologique : connaître les principes de prise en charge d'une pancréatite biliaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la pancréatite aiguë biliaire, la CPRE avec sphinctérotomie endoscopique (extraction des calculs cholédociens) est indiquée en urgence, dans les 24 heures, si une angiocholite est associée. Sans angiocholite, elle est réalisée à distance (ou si obstacle persistant), après information et consentement.",
+   "raisonnement": "La décision clé est l'angiocholite associée : elle transforme la CPRE, habituellement différée, en geste urgent.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0086",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "358-D02",
+   "enonce": "En attendant la réalisation du geste endoscopique, quels sont les 4 éléments de prise en charge indispensables à ce stade ? (4 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner abdomino-pelvien injecté en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner évalue la gravité vers 72 h ; réalisé trop tôt, il sous-estime la gravité."
+    },
+    {
+     "l": "B",
+     "t": "hémocultures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles précèdent l'antibiothérapie probabiliste en cas d'angiocholite associée."
+    },
+    {
+     "l": "C",
+     "t": "cholécystectomie en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cholécystectomie est réalisée avant la reprise alimentaire, dans la même hospitalisation si la pancréatite est non sévère, et non en urgence."
+    },
+    {
+     "l": "D",
+     "t": "antibiothérapie probabiliste",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est indiquée après les hémocultures si une angiocholite est associée."
+    },
+    {
+     "l": "E",
+     "t": "réalimentation orale immédiate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient reste à jeun tant que la douleur est importante."
+    },
+    {
+     "l": "F",
+     "t": "échographie abdominale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est systématique, en urgence (< 48 h), pour rechercher une lithiase vésiculaire et une dilatation de la voie biliaire principale."
+    },
+    {
+     "l": "G",
+     "t": "transfert en réanimation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La réanimation est réservée aux défaillances d'organes, absentes ici (pression artérielle, SpO2, conscience et diurèse normales)."
+    },
+    {
+     "l": "H",
+     "t": "sonde nasogastrique d'aspiration",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la forme non sévère, la sonde nasogastrique n'est posée qu'en cas de vomissements incoercibles."
+    },
+    {
+     "l": "I",
+     "t": "analgésie par morphine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'analgésie multimodale, avec la morphine comme antalgique de choix, est un élément de la prise en charge."
+    },
+    {
+     "l": "J",
+     "t": "ponction-drainage percutanée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne les coulées de nécrose suspectes d'infection, complication de la 2e–4e semaine."
+    },
+    {
+     "l": "K",
+     "t": "report de la CPRE à distance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. En cas d'angiocholite associée, la CPRE se fait en urgence (< 24 h)."
+    },
+    {
+     "l": "L",
+     "t": "nutrition parentérale exclusive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette nutrition n'est pas indiquée dans la forme non sévère ; l'entérale est préférée dans la forme sévère."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-358-13",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge étiologique : connaître les principes de prise en charge d'une pancréatite biliaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la pancréatite biliaire avec angiocholite, la CPRE est urgente (< 24 h) et une antibiothérapie probabiliste est débutée après hémocultures. Le traitement symptomatique comprend analgésie multimodale (morphine) et échographie étiologique systématique en urgence. Les gestes et examens de gravité sont prématurés.",
+   "raisonnement": "Sélectionner ce qui est indispensable maintenant : prélèvements puis antibiotiques, antalgique, échographie. Les pièges sont le scanner précoce, la cholécystectomie urgente et le transfert en réanimation sans défaillance.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0087",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "358-D02",
+   "enonce": "La sphinctérotomie endoscopique est réalisée avec extraction de calculs cholédociens. Deux jours plus tard, la patiente est apyrétique, la douleur et les vomissements ont disparu et aucun critère de gravité n'est apparu : la pancréatite est non sévère. Quelles sont les mesures à mettre en œuvre ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cholécystectomie différée de 3 à 6 semaines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette cholécystectomie différée concerne la pancréatite sévère ; si elle est non sévère, elle se fait dans la même hospitalisation."
+    },
+    {
+     "l": "B",
+     "t": "cholécystectomie au cours de la même hospitalisation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La cholécystectomie est systématique après une pancréatite biliaire, dans la même hospitalisation si elle est non sévère, afin de prévenir une récidive de gravité imprévisible."
+    },
+    {
+     "l": "C",
+     "t": "antibioprophylaxie de l'infection de nécrose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'antibioprophylaxie de l'infection de nécrose."
+    },
+    {
+     "l": "D",
+     "t": "prévention thromboembolique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie de la prise en charge de la pancréatite non sévère."
+    },
+    {
+     "l": "E",
+     "t": "surveillance clinique quotidienne (douleur, hémodynamique, température, diurèse)",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La surveillance est quotidienne dans la forme non sévère, et pluriquotidienne dans la forme sévère."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-13",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge étiologique : connaître les principes de prise en charge d'une pancréatite biliaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la pancréatite biliaire non sévère, la cholécystectomie systématique est faite dans la même hospitalisation, avant la reprise alimentaire le plus souvent. Elle est différée (souvent 3 à 6 semaines) si la pancréatite est sévère. Le traitement symptomatique comprend la prévention thromboembolique et une surveillance quotidienne.",
+   "raisonnement": "La sévérité décide du délai de cholécystectomie : même hospitalisation si non sévère, différée si sévère. Ne pas ajouter d'antibioprophylaxie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0088",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "358-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une pancréatite aiguë d'origine biliaire",
+    "information": "les ASAT et les ALAT sont à 12 fois la normale",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     1,
+     3,
+     10,
+     6
+    ]
+   },
+   "objectif": {
+    "code": "OIC-358-06",
+    "rang": "B",
+    "libelle": "Connaître les éléments biologiques permettant de suspecter une origine biliaire devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un pic précoce des transaminases, souvent supérieur à 10 N, traduit la migration d'un calcul dans la voie biliaire principale. Il oriente vers une origine biliaire.",
+   "raisonnement": "L'éthylisme chronique oriente vers l'alcool, mais des transaminases à 12 N sont un argument biologique net pour une origine biliaire. L'information augmente la probabilité de façon marquée, sans l'établir à elle seule chez un éthylique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0089",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "358-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une pancréatite aiguë sévère",
+    "information": "la lipasémie, contrôlée, est à 25 fois la normale",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     1,
+     17,
+     2,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-358-03",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic de pancréatite aiguë : sémiologie de la douleur pancréatique et biologie (lipase)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La lipasémie fait le diagnostic de pancréatite aiguë (> 3 N) mais n'a aucune valeur pronostique : son taux n'est pas corrélé à la gravité.",
+   "raisonnement": "Une lipasémie à 25 N ne modifie pas la probabilité d'une forme sévère. La gravité se juge sur les défaillances d'organes, le SRIS persistant, la CRP à 48 h et le CTSI.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0090",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "358-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander un scanner abdomino-pelvien injecté à la 72e heure",
+    "information": "la CRP est à 220 mg/L à la 48e heure",
+    "echelle": "examen",
+    "panel": [
+     0,
+     0,
+     3,
+     9,
+     8
+    ]
+   },
+   "objectif": {
+    "code": "OIC-358-07",
+    "rang": "A",
+    "libelle": "Connaître les indications et les objectifs des examens d'imagerie devant une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner abdomino-pelvien injecté évalue la gravité (nécrose, CTSI) vers 72 h après le début de la douleur. Une CRP supérieure à 150 mg/L à 48 h est un critère de gravité.",
+   "raisonnement": "Une CRP à 220 mg/L à 48 h oriente vers une forme sévère et rend le scanner plus utile pour préciser la nécrose. L'effet reste modéré, car le scanner est de toute façon réalisé vers 72 h pour évaluer la gravité.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
