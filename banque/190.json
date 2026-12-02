@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "190",
  "titre": "Fièvre prolongée",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "190-D01",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation M. D., 46 ans, ouvrier du bâtiment, pour une fièvre évoluant depuis 4 semaines. Il mesure lui-même une température comprise entre 38,4 et 38,8 °C au repos, plusieurs fois par jour. Il décrit des sueurs nocturnes et une perte de 4 kg. Il n'est pas hospitalisé et ne prend aucun traitement immunosuppresseur. Il a déjà consulté trois fois pour ce motif sans qu'une cause soit identifiée.",
+   "questions": [
+    "190-0040",
+    "190-0041",
+    "190-0042",
+    "190-0043",
+    "190-0044"
+   ],
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "190-D02",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale Léa, 3 ans, accueillie en crèche depuis septembre, pour des fièvres qui durent depuis 5 semaines selon sa mère. Le carnet de santé montre une croissance staturo-pondérale normale et des vaccinations à jour. L'examen clinique du jour est normal.",
+   "questions": [
+    "190-0045",
+    "190-0046",
+    "190-0047",
+    "190-0048"
+   ],
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "190-D03",
+   "type": "KFP",
+   "enonce": "Vous recevez en consultation Mme B., 34 ans, sans antécédent notable, pour une fièvre à 38,5 °C mesurée au repos à plusieurs reprises depuis 5 semaines, avec une asthénie et des sueurs. C'est sa troisième consultation pour ce motif. Elle ne prend aucun médicament et n'a reçu aucune antibiothérapie. Les examens réalisés jusqu'ici n'ont pas retrouvé de cause.",
+   "questions": [
+    "190-0049",
+    "190-0050",
+    "190-0051"
+   ],
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "190-D04",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation de médecine interne Mme L., 64 ans, pour une fièvre à 38,5 °C au repos depuis 4 semaines, avec une asthénie et une perte de poids de 4 kg. Elle a déjà consulté trois fois et n'est pas immunodéprimée. Le bilan biologique initial montre un syndrome inflammatoire (CRP à 80 mg/L). Les hémocultures et l'ECBU sont stériles.",
+   "questions": [
+    "190-0052",
+    "190-0053",
+    "190-0054"
+   ],
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "190-0001",
@@ -918,6 +978,2482 @@
    "origine": {
     "serie": "190-V1",
     "n": 14
+   }
+  },
+  {
+   "id": "190-0015",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un patient adressé pour une fièvre persistante. Quelle valeur de température, mesurée au repos et à plusieurs reprises, constitue le seuil retenu pour définir une fièvre prolongée « classique » ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "38,3 °C",
+     "38,3",
+     "38,3 degrés Celsius",
+     "38,3 degrés",
+     "38,3 °"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-190-01",
+    "rang": "A",
+    "libelle": "Connaître ladéfinition d'une fièvre prolongée \"classique\""
+   },
+   "hors_objectifs": null,
+   "contexte": "La fièvre prolongée dite « classique » répond à quatre critères réunis : un terrain sans particularité, une température élevée, une durée d'au moins 3 semaines et l'absence de diagnostic après des investigations adaptées. Le seuil de température est mesuré au repos et doit être retrouvé à plusieurs reprises.",
+   "raisonnement": "Il s'agit d'un seuil chiffré à connaître précisément : le piège est de répondre 38 °C, valeur usuelle de la fièvre mais non retenue pour cette définition.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0016",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 47 ans, sans antécédent notable, non hospitalisée. Elle a une température à 38,6 °C, mesurée au repos à plusieurs reprises depuis 25 jours. Elle a déjà consulté deux fois, avec un examen clinique et un bilan de première intention normaux. Quel critère de la définition d'une fièvre prolongée « classique » reste à remplir à ce stade ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "température à 38,3 °C ou plus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil est de 38,3 °C au repos ; une valeur de 38,6 °C, retrouvée à plusieurs reprises, le satisfait."
+    },
+    {
+     "l": "B",
+     "t": "fièvre depuis 3 semaines ou plus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une fièvre évoluant depuis 25 jours dépasse les 3 semaines exigées."
+    },
+    {
+     "l": "C",
+     "t": "mesure de la température au repos",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La température a bien été prise au repos et de façon répétée, ce qui est exigé."
+    },
+    {
+     "l": "D",
+     "t": "absence de diagnostic après 3 consultations",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence de cause doit persister après des investigations adaptées menées pendant 3 jours d'hospitalisation ou 3 consultations ; la patiente n'en a eu que deux."
+    },
+    {
+     "l": "E",
+     "t": "absence d'immunodépression et d'hospitalisation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La patiente est décrite comme non hospitalisée et sans antécédent notable : le terrain est sans particularité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-01",
+    "rang": "A",
+    "libelle": "Connaître ladéfinition d'une fièvre prolongée \"classique\""
+   },
+   "hors_objectifs": null,
+   "contexte": "La définition classique associe un terrain sans particularité (ni immunodépression ni hospitalisation), une température d'au moins 38,3 °C au repos à plusieurs reprises, une durée d'au moins 3 semaines, et l'absence de cause après 3 jours d'hospitalisation ou 3 consultations.",
+   "raisonnement": "Reprendre les quatre critères un à un en confrontant chacun aux données de la vignette. Le seul qui n'est pas atteint est le nombre de consultations : 3 jours ou 3 consultations se rapportent aux investigations, pas à la durée de la fièvre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0017",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 40 ans, greffée rénale et traitée par immunosuppresseurs. Elle a une fièvre à 38,6 °C, mesurée au repos à plusieurs reprises, depuis 4 semaines, sans cause retrouvée après 3 consultations. Quel élément de son terrain l'exclut de la définition d'une fièvre prolongée « classique » ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "immunodépression",
+     "immunodéprimée",
+     "patiente immunodéprimée",
+     "terrain immunodéprimé",
+     "traitement immunosuppresseur",
+     "immunosuppression"
+    ],
+    "acceptables": [
+     "greffe rénale",
+     "greffe",
+     "greffe d'organe"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-190-01",
+    "rang": "A",
+    "libelle": "Connaître ladéfinition d'une fièvre prolongée \"classique\""
+   },
+   "hors_objectifs": null,
+   "contexte": "La définition classique ne s'applique qu'à un sujet non immunodéprimé et non hospitalisé. Chez un patient immunodéprimé ou hospitalisé, les causes diffèrent et la démarche relève d'un autre cadre (fièvre de l'immunodéprimé).",
+   "raisonnement": "La température, la durée et le nombre de consultations de la vignette satisfont la définition ; seul le terrain la met en défaut. Le piège est de croire que la définition ne dépend que de la température et de la durée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0018",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Quelles sont les 3 grandes catégories de causes d'une fièvre prolongée classique ? (3 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "causes infectieuses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les infections (virales, bactériennes, parasitaires) forment la première grande catégorie."
+    },
+    {
+     "l": "B",
+     "t": "causes néoplasiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cancers solides et hémopathies constituent la deuxième catégorie."
+    },
+    {
+     "l": "C",
+     "t": "causes inflammatoires non infectieuses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Vascularites, lupus, maladie de Still, MICI, polyarthrite rhumatoïde et Kawasaki chez l'enfant en font partie."
+    },
+    {
+     "l": "D",
+     "t": "causes médicamenteuses",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les médicaments sont une cause à rechercher, mais ils s'ajoutent aux trois catégories principales sans en faire partie."
+    },
+    {
+     "l": "E",
+     "t": "causes endocriniennes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperthyroïdie est classée parmi les causes diverses, hors des trois catégories principales."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-190-02",
+    "rang": "A",
+    "libelle": "Connaître les trois principales catégories de causes de fièvres prolongées"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les causes de fièvre prolongée se répartissent en trois grandes catégories : infectieuses, néoplasiques (dont les hémopathies) et inflammatoires non infectieuses. Les médicaments et quelques causes diverses (hyperthyroïdie, maladie thrombo-embolique veineuse, syndromes auto-inflammatoires) s'y ajoutent.",
+   "raisonnement": "Reconnaître les trois catégories et écarter les causes qui s'y ajoutent sans en faire partie : les médicaments et les causes diverses sont de bons distracteurs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0019",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un garçon de 7 ans, non immunodéprimé, qui a une fièvre à 38,5 °C au repos depuis 3 semaines, avec une asthénie et un amaigrissement. Aucun élément ne vous oriente à l'examen. Parmi les causes néoplasiques, laquelle évoquez-vous en premier lieu chez l'enfant ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "hémopathie",
+     "hémopathie maligne",
+     "hémopathies",
+     "hémopathie maligne de l'enfant"
+    ],
+    "acceptables": [
+     "leucémie aiguë",
+     "leucémie",
+     "lymphome"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-190-02",
+    "rang": "A",
+    "libelle": "Connaître les trois principales catégories de causes de fièvres prolongées"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la catégorie néoplasique, l'adulte est exposé aux cancers solides et aux hémopathies. Chez l'enfant, la cause néoplasique à évoquer en premier lieu est l'hémopathie, devant le neuroblastome, les lymphomes et le néphroblastome.",
+   "raisonnement": "Il faut donner le groupe de cause néoplasique prioritaire chez l'enfant : l'hémopathie. Les tumeurs solides citées sont moins fréquemment au premier plan.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0020",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 58 ans pour une fièvre à 38,4 °C depuis 4 semaines. Les bilans infectieux, tumoral et inflammatoire sont négatifs. Un écho-Doppler veineux des membres inférieurs montre une thrombose veineuse profonde du mollet, retenue comme cause de la fièvre. Dans quelle catégorie de causes classez-vous la maladie thrombo-embolique veineuse ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "causes infectieuses",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun agent infectieux n'est en cause ; le bilan infectieux est négatif."
+    },
+    {
+     "l": "B",
+     "t": "causes néoplasiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La maladie thrombo-embolique veineuse n'est pas rattachée aux cancers ou hémopathies dans cette classification."
+    },
+    {
+     "l": "C",
+     "t": "causes inflammatoires non infectieuses",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette catégorie regroupe vascularites, lupus, MICI, polyarthrite rhumatoïde, maladie de Still ; la maladie thrombo-embolique veineuse n'y figure pas."
+    },
+    {
+     "l": "D",
+     "t": "causes médicamenteuses",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun médicament n'est incriminé dans la vignette."
+    },
+    {
+     "l": "E",
+     "t": "causes diverses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La maladie thrombo-embolique veineuse fait partie des causes diverses, avec l'hyperthyroïdie et les syndromes auto-inflammatoires."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-02",
+    "rang": "A",
+    "libelle": "Connaître les trois principales catégories de causes de fièvres prolongées"
+   },
+   "hors_objectifs": null,
+   "contexte": "En plus des trois grandes catégories, des causes diverses sont décrites chez l'adulte : hyperthyroïdie, maladie thrombo-embolique veineuse et syndromes auto-inflammatoires. Les médicaments sont aussi à rechercher.",
+   "raisonnement": "Un bilan infectieux, tumoral et inflammatoire négatif ne doit pas faire oublier cette catégorie résiduelle. Le piège est de forcer la maladie thrombo-embolique dans l'une des trois grandes catégories.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0021",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous examinez un adulte non immunodéprimé adressé pour une fièvre prolongée. Quels sont les 2 gestes qui font partie de l'examen clinique initial ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bandelette urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La bandelette urinaire est réalisée dès l'examen clinique initial de l'adulte."
+    },
+    {
+     "l": "B",
+     "t": "intradermoréaction à la tuberculine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'intradermoréaction à la tuberculine fait partie des gestes de l'examen initial de l'adulte."
+    },
+    {
+     "l": "C",
+     "t": "ECBU",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ECBU est un examen microbiologique de première ligne, distinct des gestes réalisés lors de l'examen clinique."
+    },
+    {
+     "l": "D",
+     "t": "hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les hémocultures sont un examen microbiologique prescrit après l'examen clinique, avant toute antibiothérapie."
+    },
+    {
+     "l": "E",
+     "t": "TEP-TDM au 18FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TEP-TDM est un examen d'imagerie de deuxième intention, non un geste clinique."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-190-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques dans l'enquête étiologique d'une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'examen clinique est l'étape essentielle de l'enquête étiologique : interrogatoire, examen physique complet, puis gestes simples. Chez l'adulte, la bandelette urinaire et l'IDR à la tuberculine en font partie.",
+   "raisonnement": "Distinguer les gestes qui relèvent de l'examen clinique des examens de première ligne prescrits ensuite : l'ECBU et les hémocultures sont des examens complémentaires.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0022",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 38 ans, non immunodéprimé, pour une fièvre à 38,5 °C depuis 4 semaines, avec des sueurs et un amaigrissement de 4 kg. L'examen clinique initial est normal. Quels éléments recherchez-vous à l'interrogatoire ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "voyages récents",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les voyages récents font partie de l'interrogatoire de l'adulte comme de l'enfant."
+    },
+    {
+     "l": "B",
+     "t": "rapports sexuels à risque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'interrogatoire de l'adulte explore la sexualité à risque."
+    },
+    {
+     "l": "C",
+     "t": "contacts avec des animaux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le contact avec les animaux et les insectes est à rechercher."
+    },
+    {
+     "l": "D",
+     "t": "courbe de croissance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La courbe de croissance se consulte dans le carnet de santé de l'enfant, pas chez l'adulte."
+    },
+    {
+     "l": "E",
+     "t": "fréquentation d'une crèche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La collectivité (crèche, école) et la fratrie sont à rechercher chez l'enfant."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques dans l'enquête étiologique d'une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'interrogatoire recherche le terrain et les expositions : toxiques (alcool, tabac), animaux et insectes, voyages récents, contages, sexualité à risque et prises médicamenteuses chez l'adulte. Chez l'enfant, on y ajoute le mode de vie (collectivité, fratrie) et le carnet de santé.",
+   "raisonnement": "Trier les items selon la population : l'adulte et l'enfant partagent certains éléments (voyages, animaux, contages, médicaments), mais la crèche et la courbe de croissance sont propres à l'enfant.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0023",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous examinez un nourrisson de 10 mois adressé pour une fièvre prolongée. Quelles mesures réalisez-vous lors de l'examen physique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "poids seul",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La taille est aussi mesurée chez tous les enfants, avec le périmètre crânien chez le nourrisson."
+    },
+    {
+     "l": "B",
+     "t": "poids et taille seulement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez le nourrisson, le périmètre crânien s'ajoute au poids et à la taille."
+    },
+    {
+     "l": "C",
+     "t": "poids, taille et périmètre crânien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Poids et taille concernent tous les enfants ; le périmètre crânien est mesuré chez le nourrisson."
+    },
+    {
+     "l": "D",
+     "t": "taille et périmètre crânien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le poids doit aussi être mesuré chez tous les enfants."
+    },
+    {
+     "l": "E",
+     "t": "périmètre crânien seul",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le périmètre crânien s'ajoute au poids et à la taille, il ne les remplace pas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques dans l'enquête étiologique d'une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, l'examen physique inclut des mesures : poids et taille pour tous, périmètre crânien chez le nourrisson. La courbe de croissance du carnet de santé aide à repérer le retentissement d'une maladie chronique.",
+   "raisonnement": "Le piège est de transposer l'examen de l'adulte, où ces mesures ne sont pas citées, ou d'oublier que le périmètre crânien est réservé au nourrisson.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0024",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les infections suivantes, lesquelles font partie des causes fréquentes de fièvre prolongée chez l'adulte non immunodéprimé ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dengue",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La dengue est citée parmi les viroses fréquentes de l'adulte, avec l'EBV et le CMV."
+    },
+    {
+     "l": "B",
+     "t": "paludisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le paludisme fait partie des causes infectieuses fréquentes de l'adulte."
+    },
+    {
+     "l": "C",
+     "t": "tuberculose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tuberculose est une cause bactérienne fréquente de fièvre prolongée."
+    },
+    {
+     "l": "D",
+     "t": "brucellose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La brucellose figure parmi les causes plus rares."
+    },
+    {
+     "l": "E",
+     "t": "leptospirose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La leptospirose figure parmi les causes plus rares."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-04",
+    "rang": "A",
+    "libelle": "Citer les principales infections responsables de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, les infections fréquentes sont les viroses (EBV, CMV, dengue), la tuberculose, l'endocardite (surtout sur matériel étranger) et le paludisme. Brucellose, leptospirose, fièvre typhoïde, rickettsiose, VIH ou maladie de Whipple sont plus rares.",
+   "raisonnement": "Séparer les causes fréquentes des causes plus rares : les distracteurs sont de vraies causes, mais de moindre fréquence.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0025",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 70 ans, porteur d'une prothèse valvulaire aortique, pour une fièvre à 38,5 °C évoluant depuis 5 semaines, avec un amaigrissement. Quelle cause infectieuse fréquente évoquez-vous en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "endocardite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'endocardite est une cause fréquente chez l'adulte, surtout en présence d'un matériel étranger comme une prothèse valvulaire."
+    },
+    {
+     "l": "B",
+     "t": "brucellose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La brucellose est une cause plus rare et rien dans la vignette ne l'évoque."
+    },
+    {
+     "l": "C",
+     "t": "fièvre typhoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fièvre typhoïde est une cause plus rare de fièvre prolongée."
+    },
+    {
+     "l": "D",
+     "t": "leptospirose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La leptospirose est une cause plus rare ; la prothèse valvulaire oriente vers une autre infection."
+    },
+    {
+     "l": "E",
+     "t": "maladie de Whipple",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La maladie de Whipple fait partie des causes rares de l'adulte."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-04",
+    "rang": "A",
+    "libelle": "Citer les principales infections responsables de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'endocardite est une cause infectieuse fréquente de fièvre prolongée chez l'adulte, en particulier en cas de matériel étranger. Elle est plus rare chez l'enfant.",
+   "raisonnement": "La prothèse valvulaire est l'indice discriminant : elle fait préférer l'endocardite aux infections plus rares de la liste.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0026",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez une fille de 6 ans, sans immunodépression, qui a une fièvre depuis 3 semaines. Quelles causes infectieuses sont fréquentes à cet âge ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "infection urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'infection urinaire est fréquente chez l'enfant, alors qu'elle est plus rare chez l'adulte."
+    },
+    {
+     "l": "B",
+     "t": "bartonellose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La bartonellose est fréquente chez l'enfant, avec une forme systémique plus fréquente que chez l'adulte."
+    },
+    {
+     "l": "C",
+     "t": "toxoplasmose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La toxoplasmose figure parmi les causes parasitaires fréquentes de l'enfant."
+    },
+    {
+     "l": "D",
+     "t": "endocardite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'endocardite est plus rare chez l'enfant que chez l'adulte."
+    },
+    {
+     "l": "E",
+     "t": "fièvre typhoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fièvre typhoïde fait partie des causes vraiment plus rares chez l'enfant."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-04",
+    "rang": "A",
+    "libelle": "Citer les principales infections responsables de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, les causes infectieuses fréquentes sont virales (EBV, CMV), parasitaires (toxoplasmose, paludisme) et bactériennes (tuberculose, infection urinaire, bartonellose). L'endocardite est plus rare que chez l'adulte.",
+   "raisonnement": "Le piège est de transposer la liste de l'adulte : l'endocardite est fréquente chez l'adulte et plus rare chez l'enfant, où l'infection urinaire et la bartonellose sont fréquentes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0027",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les diagnostics suivants, lesquels sont des causes inflammatoires ou auto-immunes de fièvre prolongée chez l'adulte ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "artérite à cellules géantes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'artérite à cellules géantes, avec la pseudo-polyarthrite rhizomélique, est une cause inflammatoire de l'adulte."
+    },
+    {
+     "l": "B",
+     "t": "lupus systémique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le lupus systémique fait partie des maladies auto-immunes responsables de fièvre prolongée."
+    },
+    {
+     "l": "C",
+     "t": "maladie de Still",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La maladie de Still est une cause inflammatoire de l'adulte."
+    },
+    {
+     "l": "D",
+     "t": "tuberculose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tuberculose est une cause infectieuse."
+    },
+    {
+     "l": "E",
+     "t": "hémopathie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les hémopathies relèvent des causes néoplasiques."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-05",
+    "rang": "A",
+    "libelle": "Citer les principales causes non infectieuses de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, les causes inflammatoires ou auto-immunes comprennent l'artérite à cellules géantes et la pseudo-polyarthrite rhizomélique, les autres vascularites, le lupus systémique, les MICI, la polyarthrite rhumatoïde et la maladie de Still.",
+   "raisonnement": "Classer chaque diagnostic dans sa catégorie : deux distracteurs appartiennent aux catégories infectieuse et néoplasique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0028",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une fille de 3 ans pour une fièvre à 39 °C évoluant depuis 6 jours, avec une éruption cutanée et un érythème des extrémités. Aucune infection n'est identifiée. Quel diagnostic inflammatoire évoquez-vous sans attendre ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "maladie de Kawasaki",
+     "Kawasaki",
+     "syndrome de Kawasaki"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-190-05",
+    "rang": "A",
+    "libelle": "Citer les principales causes non infectieuses de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, la maladie de Kawasaki est la cause inflammatoire à évoquer en premier devant une fièvre de plus de 5 jours, sans attendre les 3 semaines de la définition classique.",
+   "raisonnement": "Une fièvre de l'enfant de plus de 5 jours avec signes cutanés doit faire penser à la maladie de Kawasaki, qui impose ensuite une échographie cardiaque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0029",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un adolescent de 14 ans pour une fièvre depuis 4 semaines, avec une diarrhée, des douleurs abdominales et un amaigrissement. Le bilan infectieux est négatif. Quelle cause inflammatoire non infectieuse est la plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "maladie de Crohn",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La maladie de Crohn est une cause inflammatoire du grand enfant, et le tableau digestif l'oriente."
+    },
+    {
+     "l": "B",
+     "t": "maladie de Still",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La maladie de Still est la forme systémique d'arthrite chronique juvénile ; aucun signe articulaire n'est rapporté."
+    },
+    {
+     "l": "C",
+     "t": "lupus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le lupus est possible chez l'enfant, mais rien dans la vignette n'en évoque d'autres signes que la fièvre ; le tableau digestif est plus évocateur de Crohn."
+    },
+    {
+     "l": "D",
+     "t": "syndrome d'inflammation multisystémique pédiatrique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il survient après une infection à SARS-CoV-2 et est plus rare ; ce contexte est absent."
+    },
+    {
+     "l": "E",
+     "t": "artérite à cellules géantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette maladie est une cause inflammatoire de l'adulte, rattachée à la biopsie temporale après 50 ans."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-05",
+    "rang": "A",
+    "libelle": "Citer les principales causes non infectieuses de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, les causes inflammatoires comprennent la maladie de Kawasaki, la maladie de Crohn (grand enfant), plus rarement le PIMS, la maladie de Still (forme systémique d'arthrite chronique juvénile) et le lupus. Le PIMS survient après une infection à SARS-CoV-2.",
+   "raisonnement": "Les signes digestifs (diarrhée, douleurs abdominales) chez un grand enfant orientent vers une maladie de Crohn. Chaque distracteur impose un terrain ou un signe absent de la vignette.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0030",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un adulte non immunodéprimé avec une fièvre prolongée, sans orientation clinique après un examen complet. Quelle imagerie prescrivez-vous le plus souvent en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TDM thoraco-abdomino-pelvienne avec injection",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle remplace le plus souvent l'association radiographie thoracique et échographie abdomino-pelvienne, qui représente le minimum."
+    },
+    {
+     "l": "B",
+     "t": "TEP-TDM au 18FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TEP-TDM est une imagerie de deuxième intention."
+    },
+    {
+     "l": "C",
+     "t": "IRM cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IRM cérébrale est un examen de deuxième intention ou selon le contexte."
+    },
+    {
+     "l": "D",
+     "t": "panoramique dentaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est demandé selon le contexte clinique, pas en l'absence d'orientation."
+    },
+    {
+     "l": "E",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La scintigraphie osseuse n'est citée que chez l'enfant, en fonction du contexte."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-06",
+    "rang": "B",
+    "libelle": "Connaître l'indication des examens d'imagerie devant une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, l'imagerie de première intention comprend au minimum une radiographie thoracique de face et une échographie abdomino-pelvienne, le plus souvent remplacées par une TDM thoraco-abdomino-pelvienne injectée. Une échocardiographie transthoracique est faite si l'on suspecte une endocardite.",
+   "raisonnement": "Sans orientation, on choisit l'imagerie large de première intention. Les examens de deuxième intention (TEP, IRM) et ceux guidés par le contexte sont des distracteurs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0031",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous suivez un garçon de 4 ans, non immunodéprimé, qui a une fièvre persistante depuis 8 jours sans cause évidente. Quels sont les 3 examens d'imagerie de première intention ? (3 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "radiographie thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La radiographie thoracique fait partie de l'imagerie de première intention chez l'enfant."
+    },
+    {
+     "l": "B",
+     "t": "échographie abdominale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'échographie abdominale est un examen de première intention chez l'enfant."
+    },
+    {
+     "l": "C",
+     "t": "échographie cardiaque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche une complication de la maladie de Kawasaki."
+    },
+    {
+     "l": "D",
+     "t": "TDM thoraco-abdomino-pelvienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l'enfant, la TDM thoraco-abdomino-pelvienne est une imagerie de seconde intention, contrairement à l'adulte."
+    },
+    {
+     "l": "E",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est demandée selon le contexte, en seconde intention."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-190-06",
+    "rang": "B",
+    "libelle": "Connaître l'indication des examens d'imagerie devant une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, l'imagerie de première intention comprend la radiographie thoracique, l'échographie abdominale et l'échographie cardiaque. La TDM thoraco-abdomino-pelvienne, le panoramique dentaire, la scintigraphie osseuse, l'IRM cérébrale et la TEP sont réservés au contexte clinique.",
+   "raisonnement": "Le piège est d'appliquer la stratégie de l'adulte, pour qui la TDM TAP est de première intention, alors qu'elle est de seconde intention chez l'enfant.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0032",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 52 ans pour une fièvre prolongée de 5 semaines. Le bilan de première ligne et la TDM thoraco-abdomino-pelvienne injectée sont normaux. Quelles imageries envisagez-vous en deuxième intention ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TEP-TDM au 18FDG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La TEP-TDM au 18FDG est une imagerie de deuxième intention."
+    },
+    {
+     "l": "B",
+     "t": "IRM cérébrale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'IRM cérébrale est un examen de deuxième intention ou selon le contexte."
+    },
+    {
+     "l": "C",
+     "t": "TDM des sinus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TDM des sinus est une imagerie de première intention, demandée selon le contexte clinique."
+    },
+    {
+     "l": "D",
+     "t": "radiographie thoracique de face",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen de première intention, déjà couvert ici par la TDM injectée."
+    },
+    {
+     "l": "E",
+     "t": "échographie abdomino-pelvienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen de première intention, remplacé par la TDM thoraco-abdomino-pelvienne injectée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-06",
+    "rang": "B",
+    "libelle": "Connaître l'indication des examens d'imagerie devant une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, la TEP-TDM au 18FDG et l'IRM cérébrale sont des examens de deuxième intention ou selon le contexte. La TDM des sinus, le panoramique dentaire et la mammographie sont des imageries de première intention selon le contexte clinique.",
+   "raisonnement": "Après une TDM TAP normale, on passe à la deuxième intention. Les examens de première intention conditionnés par le contexte (sinus) et ceux déjà faits sont des distracteurs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0033",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous suivez un enfant fébrile, non immunodéprimé, sans cause évidente. À quel jour de fièvre le bilan de première intention est-il réalisé ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "J7",
+     "7e jour",
+     "septième jour",
+     "7 jours",
+     "jour 7",
+     "7"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-190-07",
+    "rang": "B",
+    "libelle": "Connaître la démarche diagnostique et la stratégie de hiérarchisation des examens complémentaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, la démarche est plus précoce que chez l'adulte : un bilan de première intention est réalisé au septième jour de fièvre (biologie, microbiologie, radiographie thoracique, échographies abdominale et cardiaque). Si la fièvre persiste sans explication, un avis spécialisé pédiatrique est demandé.",
+   "raisonnement": "Retenir le jour de déclenchement du bilan chez l'enfant : le septième jour, très en deçà des 3 semaines de la définition de l'adulte.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0034",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 40 ans, non immunodéprimé, pour une fièvre à 38,5 °C depuis 4 semaines. L'examen clinique complet, avec bandelette urinaire et IDR à la tuberculine, est normal. Quels examens microbiologiques de première ligne prescrivez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hémocultures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles sont réalisées en série de 3, avant toute antibiothérapie."
+    },
+    {
+     "l": "B",
+     "t": "ECBU",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ECBU fait partie du bilan microbiologique de première ligne de l'adulte."
+    },
+    {
+     "l": "C",
+     "t": "sérologie du VIH",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les sérologies de première ligne chez l'adulte sont EBV, CMV et VIH."
+    },
+    {
+     "l": "D",
+     "t": "sérologie du parvovirus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle figure dans le bilan de première intention de l'enfant, pas dans celui de l'adulte."
+    },
+    {
+     "l": "E",
+     "t": "coproculture",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'appartient pas au bilan de première ligne ; les autres examens microbiologiques dépendent du contexte."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-07",
+    "rang": "B",
+    "libelle": "Connaître la démarche diagnostique et la stratégie de hiérarchisation des examens complémentaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, le bilan microbiologique de première ligne comprend trois hémocultures avant toute antibiothérapie, un ECBU et les sérologies EBV, CMV et VIH, complétées selon l'épidémiologie. Chez l'enfant, la sérologie du parvovirus remplace celle du VIH.",
+   "raisonnement": "Les sérologies de première ligne diffèrent entre adulte (VIH) et enfant (parvovirus). Les autres examens microbiologiques sont guidés par le contexte.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0035",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 55 ans pour une fièvre à 38,5 °C depuis 4 semaines, avec une CRP élevée. Le bilan de première ligne est en cours. Quelle est la place de la biopsie de l'artère temporale dans la démarche ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "première ligne, chez tout adulte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette biopsie n'appartient pas au bilan de première ligne."
+    },
+    {
+     "l": "B",
+     "t": "première ligne, après 50 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge de 50 ans est bien un repère, mais la biopsie reste un examen de deuxième ligne."
+    },
+    {
+     "l": "C",
+     "t": "deuxième ligne, après 50 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La biopsie de l'artère temporale est un examen de deuxième ligne, après 50 ans, ce qui est le cas de cette patiente."
+    },
+    {
+     "l": "D",
+     "t": "deuxième ligne, après 65 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil retenu est 50 ans, pas 65."
+    },
+    {
+     "l": "E",
+     "t": "deuxième ligne, avant 50 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux patients de plus de 50 ans."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-07",
+    "rang": "B",
+    "libelle": "Connaître la démarche diagnostique et la stratégie de hiérarchisation des examens complémentaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après l'examen clinique, un bilan de première ligne est fait chez tous ; les examens de deuxième ligne sont guidés par le contexte. Parmi eux, la biopsie de l'artère temporale est indiquée après 50 ans en cas de suspicion d'artérite à cellules géantes.",
+   "raisonnement": "Deux variables sont à retenir : le rang (deuxième ligne) et le seuil d'âge (50 ans). Les distracteurs modifient l'une ou l'autre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin généraliste et recevez cinq adultes consultant pour une fièvre mesurée à 38,5 °C au repos à plusieurs reprises. Laquelle de ces situations correspond à une fièvre prolongée classique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Patient non immunodéprimé, fièvre depuis 4 semaines, sans cause après 3 consultations",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les quatre critères sont réunis : terrain sans particularité, température d'au moins 38,3 °C au repos, durée d'au moins 3 semaines et absence de cause après 3 consultations."
+    },
+    {
+     "l": "B",
+     "t": "Patient non immunodéprimé, fièvre depuis 10 jours, sans cause après 3 consultations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La durée de fièvre exigée est d'au moins 3 semaines ; les 3 consultations concernent les investigations, pas la durée."
+    },
+    {
+     "l": "C",
+     "t": "Patient non immunodéprimé, fièvre depuis 4 semaines, sans cause après une seule consultation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de diagnostic doit persister après 3 consultations ou 3 jours d'hospitalisation d'investigations."
+    },
+    {
+     "l": "D",
+     "t": "Patient hospitalisé depuis 4 semaines, fièvre persistante, sans cause après 3 jours d'investigations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un patient hospitalisé sort de la définition de la fièvre prolongée classique."
+    },
+    {
+     "l": "E",
+     "t": "Patient sous chimiothérapie, fièvre depuis 4 semaines, sans cause après 3 consultations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un patient immunodéprimé relève d'un autre cadre (fièvre de l'immunodéprimé), pas de la définition classique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-01",
+    "rang": "A",
+    "libelle": "Connaître ladéfinition d'une fièvre prolongée \"classique\""
+   },
+   "hors_objectifs": null,
+   "contexte": "La fièvre prolongée classique associe quatre critères : un sujet non immunodéprimé et non hospitalisé, une température d'au moins 38,3 °C au repos et répétée, une durée d'au moins 3 semaines, et une absence de cause après 3 jours d'hospitalisation ou 3 consultations d'investigations.",
+   "raisonnement": "Vérifier un à un les quatre critères. Le piège est de confondre la durée de la fièvre (3 semaines) avec les 3 jours ou 3 consultations, qui qualifient la phase d'investigation, et d'oublier que le terrain exclut l'immunodéprimé et le patient hospitalisé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0037",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle est la valeur minimale de température, en degrés Celsius, mesurée au repos à plusieurs reprises, retenue pour définir la fièvre prolongée classique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "38,3",
+     "38,3 °C",
+     "38,3 degrés",
+     "38.3",
+     "38.3 °C",
+     "38,3 degrés Celsius"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-190-01",
+    "rang": "A",
+    "libelle": "Connaître ladéfinition d'une fièvre prolongée \"classique\""
+   },
+   "hors_objectifs": null,
+   "contexte": "La définition de la fièvre prolongée classique exige une température d'au moins 38,3 °C, prise au repos et à plusieurs reprises, pendant au moins 3 semaines.",
+   "raisonnement": "Le seuil à retenir est 38,3 °C, et non 38 °C ni 38,5 °C. Il se combine à la répétition des mesures et à la durée de 3 semaines.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0038",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les causes infectieuses suivantes, lesquelles figurent parmi les plus fréquentes de fièvre prolongée classique chez l'adulte ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Tuberculose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tuberculose fait partie des infections fréquentes responsables de fièvre prolongée chez l'adulte."
+    },
+    {
+     "l": "B",
+     "t": "Paludisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le paludisme est une cause infectieuse fréquente chez l'adulte, à rechercher devant un voyage récent."
+    },
+    {
+     "l": "C",
+     "t": "Dengue",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La dengue figure avec l'EBV et le CMV parmi les viroses fréquentes de l'adulte."
+    },
+    {
+     "l": "D",
+     "t": "Infection urinaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infection urinaire est fréquente chez l'enfant mais plus rare chez l'adulte."
+    },
+    {
+     "l": "E",
+     "t": "Brucellose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La brucellose est classée parmi les causes infectieuses plus rares de l'adulte."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-04",
+    "rang": "A",
+    "libelle": "Citer les principales infections responsables de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, les infections fréquentes sont les viroses (EBV, CMV, dengue), la tuberculose, les endocardites (surtout sur matériel étranger) et le paludisme. Brucellose, fièvre typhoïde, abcès profonds, infection urinaire ou VIH sont plus rares.",
+   "raisonnement": "Distinguer les causes fréquentes des causes plus rares. L'infection urinaire est un piège classique : fréquente chez l'enfant, rare chez l'adulte.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation Mme F., 38 ans, pour une fièvre à 38,4 °C au repos depuis 3 semaines, avec amaigrissement, hypersudation et palpitations. Elle n'est pas immunodéprimée et ne prend aucun traitement. L'examen physique complet est sans particularité. Vous évoquez une hyperthyroïdie. Quel examen biologique de première ligne est le plus utile pour étayer cette hypothèse ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TSHus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hyperthyroïdie est une cause diverse de fièvre prolongée de l'adulte et le dosage de la TSHus fait partie du bilan de première ligne pour la rechercher."
+    },
+    {
+     "l": "B",
+     "t": "CK",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les CK explorent le muscle ou la lyse cellulaire, pas la fonction thyroïdienne."
+    },
+    {
+     "l": "C",
+     "t": "Ferritine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La ferritine fait partie du bilan initial mais n'explore pas la thyroïde."
+    },
+    {
+     "l": "D",
+     "t": "Fibrinogène",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le fibrinogène relève du bilan d'hémostase et de l'inflammation, pas de la thyroïde."
+    },
+    {
+     "l": "E",
+     "t": "Calcémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La calcémie est un examen de première ligne rénal et électrolytique, sans lien direct avec l'hyperthyroïdie ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-05",
+    "rang": "A",
+    "libelle": "Citer les principales causes non infectieuses de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les causes non infectieuses diverses de la fièvre prolongée de l'adulte comprennent l'hyperthyroïdie, la maladie thrombo-embolique veineuse et les syndromes auto-inflammatoires. La TSHus est incluse dans le bilan biologique de première ligne pour cette raison.",
+   "raisonnement": "Tous les examens proposés appartiennent au bilan de première ligne : il faut associer chaque examen à l'organe ou à la cause explorée. Ici, seul le dosage de la TSHus répond à l'hypothèse thyroïdienne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0040",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "190-D01",
+   "enonce": "Vous commencez l'interrogatoire de M. D. pour orienter la recherche étiologique. Parmi les éléments suivants, lesquels recherchez-vous chez cet adulte ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Voyages récents",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les voyages récents orientent vers des causes infectieuses comme le paludisme ou la dengue."
+    },
+    {
+     "l": "B",
+     "t": "Rapports sexuels à risque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils font partie de l'interrogatoire de l'adulte, notamment pour évoquer une infection par le VIH."
+    },
+    {
+     "l": "C",
+     "t": "Prises médicamenteuses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les médicaments constituent une cause de fièvre prolongée et doivent être recensés."
+    },
+    {
+     "l": "D",
+     "t": "Courbe de croissance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La courbe de croissance du carnet de santé concerne l'enfant, pour juger du retentissement d'une maladie chronique."
+    },
+    {
+     "l": "E",
+     "t": "Fréquentation d'une crèche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le mode de vie en collectivité (crèche, école) est un élément d'interrogatoire de l'enfant."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques dans l'enquête étiologique d'une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'examen clinique est l'étape essentielle de l'enquête. Chez l'adulte, l'interrogatoire recherche les toxiques (alcool, tabac), les contacts avec des animaux ou insectes, les voyages récents, les contages, les rapports sexuels à risque et les prises médicamenteuses.",
+   "raisonnement": "Séparer les éléments d'interrogatoire propres à l'adulte de ceux propres à l'enfant (courbe de croissance, vaccinations, collectivité, fratrie).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0041",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "190-D01",
+   "enonce": "L'interrogatoire et l'examen physique ne retrouvent pas d'orientation nette. Vous débutez le bilan de première ligne. Quels sont les 5 examens à prescrire à ce stade ? (5 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Hémocultures × 3 avant antibiothérapie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les hémocultures répétées, avant tout antibiotique, sont un examen microbiologique de première ligne."
+    },
+    {
+     "l": "B",
+     "t": "NFS avec analyse du frottis",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hémogramme avec frottis fait partie du bilan biologique de première ligne."
+    },
+    {
+     "l": "C",
+     "t": "Électrophorèse des protéines sériques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle explore l'inflammation et fait partie du bilan initial chez l'adulte."
+    },
+    {
+     "l": "D",
+     "t": "TDM thoraco-abdomino-pelvienne avec injection",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez l'adulte, cette TDM est l'imagerie de première intention, qui remplace le plus souvent radiographie thoracique et échographie."
+    },
+    {
+     "l": "E",
+     "t": "Sérologie VIH",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les sérologies EBV, CMV et VIH sont prescrites d'emblée chez l'adulte."
+    },
+    {
+     "l": "F",
+     "t": "TEP-TDM au 18FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet examen est de deuxième intention, jamais de première."
+    },
+    {
+     "l": "G",
+     "t": "Biopsie de l'artère temporale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève de la deuxième ligne et seulement après 50 ans ; ici le patient a 46 ans."
+    },
+    {
+     "l": "H",
+     "t": "IRM cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen d'imagerie de deuxième intention."
+    },
+    {
+     "l": "I",
+     "t": "Endoscopies digestives",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles sont réservées à la deuxième ligne, selon le contexte."
+    },
+    {
+     "l": "J",
+     "t": "Mammographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est utile que selon le contexte clinique chez une femme ; le patient est un homme."
+    },
+    {
+     "l": "K",
+     "t": "Sérologie parvovirus B19",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le parvovirus est inclus dans le bilan de première intention de l'enfant, pas de l'adulte."
+    },
+    {
+     "l": "L",
+     "t": "Scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est citée que chez l'enfant, parmi les examens selon le contexte."
+    }
+   ],
+   "n_attendu": 5,
+   "objectif": {
+    "code": "OIC-190-07",
+    "rang": "B",
+    "libelle": "Connaître la démarche diagnostique et la stratégie de hiérarchisation des examens complémentaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, le bilan de première ligne associe un bilan biologique étendu (NFS-frottis, CRP, électrophorèse, ionogramme, bilan hépatique, CK, LDH, TSHus, hémostase, ferritine, auto-anticorps), des examens microbiologiques (3 hémocultures avant antibiotique, ECBU, sérologies EBV, CMV, VIH) et une imagerie thoraco-abdomino-pelvienne.",
+   "raisonnement": "Écarter les examens de deuxième ligne (TEP, IRM, endoscopies, biopsie temporale) et ceux propres à l'enfant (parvovirus, scintigraphie osseuse). Les examens du bilan initial sont ceux qui explorent d'emblée les trois grandes catégories de causes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0042",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "190-D01",
+   "enonce": "La CRP est à 85 mg/L et la NFS est sans anomalie. À l'auscultation, vous entendez un souffle cardiaque diastolique que le patient ne se connaissait pas. Vous apprenez qu'il est porteur d'une prothèse valvulaire aortique posée il y a 3 ans. Quel diagnostic évoquez-vous en premier ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Endocardite infectieuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'endocardite est une cause fréquente chez l'adulte, surtout en présence de matériel étranger, et une anomalie à l'auscultation cardiaque doit la faire évoquer."
+    },
+    {
+     "l": "B",
+     "t": "Tuberculose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une cause fréquente de fièvre prolongée, mais le souffle nouveau sur prothèse valvulaire oriente d'abord ailleurs."
+    },
+    {
+     "l": "C",
+     "t": "Artérite à cellules géantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne les sujets de plus de 50 ans et n'explique pas un souffle sur prothèse."
+    },
+    {
+     "l": "D",
+     "t": "Hémopathie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une cause néoplasique possible de fièvre prolongée, mais sans lien avec l'anomalie auscultatoire."
+    },
+    {
+     "l": "E",
+     "t": "Maladie de Still",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une cause inflammatoire de l'adulte, sans rapport avec le matériel valvulaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-04",
+    "rang": "A",
+    "libelle": "Citer les principales infections responsables de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'endocardite est une cause infectieuse fréquente de fièvre prolongée chez l'adulte, en particulier en cas de matériel étranger. À l'examen cardiaque, toute anomalie auscultatoire doit la faire rechercher.",
+   "raisonnement": "Les distracteurs sont des causes réelles de fièvre prolongée. Il faut s'appuyer sur les indices de la vignette : souffle nouveau et prothèse valvulaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0043",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "190-D01",
+   "enonce": "Vous évoquez une endocardite infectieuse. Quels sont les 2 examens à prescrire immédiatement ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Échocardiographie transthoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est indiquée chez l'adulte dès qu'une endocardite est suspectée."
+    },
+    {
+     "l": "B",
+     "t": "Hémocultures × 3",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles doivent être prélevées avant toute antibiothérapie, l'endocardite étant une cause fréquente de l'adulte."
+    },
+    {
+     "l": "C",
+     "t": "TEP-TDM au 18FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet examen est de deuxième intention et ne se prescrit pas d'emblée."
+    },
+    {
+     "l": "D",
+     "t": "Biopsie de l'artère temporale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux sujets de plus de 50 ans, en deuxième ligne."
+    },
+    {
+     "l": "E",
+     "t": "Antibiothérapie probabiliste avant les hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les antibiotiques ne doivent pas précéder les hémocultures, qui perdraient leur rentabilité."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-190-06",
+    "rang": "B",
+    "libelle": "Connaître l'indication des examens d'imagerie devant une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, l'échocardiographie transthoracique est réalisée si une endocardite est suspectée. Les hémocultures sont à prélever en nombre de trois, avant toute antibiothérapie.",
+   "raisonnement": "Associer l'imagerie ciblée sur l'hypothèse (ETT) et la preuve microbiologique prélevée avant tout traitement. Le piège est de traiter avant de prélever.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0044",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "190-D01",
+   "enonce": "Les trois hémocultures sont stériles, l'échocardiographie transthoracique est normale et la TDM thoraco-abdomino-pelvienne avec injection ne montre aucune anomalie. L'enquête reste sans cause et le patient a toujours de la fièvre. Quels examens de deuxième ligne peuvent être envisagés ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TEP-TDM au 18FDG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des imageries de deuxième intention devant une fièvre prolongée."
+    },
+    {
+     "l": "B",
+     "t": "IRM cérébrale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est proposée en deuxième intention, selon le contexte."
+    },
+    {
+     "l": "C",
+     "t": "Endoscopies digestives",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles font partie des examens de deuxième ligne chez l'adulte."
+    },
+    {
+     "l": "D",
+     "t": "Biopsie de l'artère temporale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est indiquée qu'après 50 ans ; le patient a 46 ans."
+    },
+    {
+     "l": "E",
+     "t": "Scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est citée que chez l'enfant."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-06",
+    "rang": "B",
+    "libelle": "Connaître l'indication des examens d'imagerie devant une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les examens de deuxième ligne sont guidés par le contexte clinique : endoscopies digestives, biopsie de l'artère temporale après 50 ans, IRM cérébrale et TEP-TDM au 18FDG chez l'adulte.",
+   "raisonnement": "Le bilan de première ligne étant négatif, on passe à la deuxième ligne. Écarter ce qui dépend de l'âge (biopsie temporale après 50 ans) ou de la population (scintigraphie osseuse de l'enfant).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0045",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "190-D02",
+   "enonce": "Chez cette enfant, vous devez déterminer s'il s'agit de fièvres répétées plutôt que d'une fièvre prolongée. Quels éléments de l'histoire ou de l'examen orientent vers des fièvres répétées ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Intervalle libre entre les épisodes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des périodes sans fièvre entre les épisodes orientent vers des fièvres répétées."
+    },
+    {
+     "l": "B",
+     "t": "Signes respiratoires associés aux épisodes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils sont évocateurs d'un enchaînement de viroses."
+    },
+    {
+     "l": "C",
+     "t": "Fièvre sans interruption entre les épisodes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence d'intervalle libre oriente vers une fièvre réellement prolongée."
+    },
+    {
+     "l": "D",
+     "t": "Courbe de croissance infléchie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un fléchissement de la croissance traduit le retentissement d'une maladie chronique, ce qui n'oriente pas vers des viroses."
+    },
+    {
+     "l": "E",
+     "t": "Antécédent familial de déficit immunitaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet antécédent est recherché pour évoquer une maladie sous-jacente, pas pour retenir des viroses répétées."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-01",
+    "rang": "A",
+    "libelle": "Connaître ladéfinition d'une fièvre prolongée \"classique\""
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, les fièvres répétées sont de loin plus fréquentes que la fièvre prolongée et correspondent souvent à des viroses en série. Il faut chercher un intervalle libre et des signes respiratoires associés.",
+   "raisonnement": "Les éléments qui rassurent sont l'intervalle libre et les signes de virose. Un retentissement sur la croissance ou des antécédents d'immunité ou de maladie inflammatoire orientent vers une cause organique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0046",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "190-D02",
+   "enonce": "Les parents confirment que Léa est apyrétique entre les épisodes et que chaque épisode s'accompagne de rhinorrhée et de toux. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Enchaînement de viroses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Intervalle libre et signes respiratoires chez un enfant en collectivité évoquent des fièvres répétées par viroses, de loin la situation la plus fréquente."
+    },
+    {
+     "l": "B",
+     "t": "Leucémie aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hémopathie est la première cause néoplasique de l'enfant, mais la fièvre y est prolongée, sans intervalle libre."
+    },
+    {
+     "l": "C",
+     "t": "Bartonellose systémique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est fréquente chez l'enfant mais ne se manifeste pas par des épisodes brefs avec signes respiratoires."
+    },
+    {
+     "l": "D",
+     "t": "Maladie de Kawasaki",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est à évoquer devant une fièvre de plus de 5 jours, non devant des épisodes de 2 à 3 jours séparés par des intervalles libres."
+    },
+    {
+     "l": "E",
+     "t": "Infection urinaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est une cause fréquente chez l'enfant, mais l'histoire respiratoire n'y correspond pas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-01",
+    "rang": "A",
+    "libelle": "Connaître ladéfinition d'une fièvre prolongée \"classique\""
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, des épisodes fébriles entrecoupés d'intervalles sans fièvre et accompagnés de signes respiratoires correspondent le plus souvent à des viroses en série, pas à une fièvre prolongée.",
+   "raisonnement": "Les distracteurs sont des causes réelles de fièvre prolongée de l'enfant. Les deux indices à utiliser sont l'intervalle libre et les signes respiratoires.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0047",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "190-D02",
+   "enonce": "Vous revoyez Léa deux mois plus tard. Elle a depuis 6 jours une fièvre continue à 39 °C, sans intervalle libre, avec une éruption cutanée et un érythème des extrémités. Il n'y a ni toux ni rhinorrhée. Quel diagnostic évoquez-vous en priorité ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "maladie de Kawasaki",
+     "Kawasaki",
+     "syndrome de Kawasaki",
+     "la maladie de Kawasaki"
+    ],
+    "acceptables": [
+     "vascularite de l'enfant"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-190-05",
+    "rang": "A",
+    "libelle": "Citer les principales causes non infectieuses de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, la maladie de Kawasaki est la principale cause inflammatoire à évoquer dès que la fièvre dépasse 5 jours, sans attendre 3 semaines.",
+   "raisonnement": "La fièvre continue de plus de 5 jours, avec éruption et érythème des extrémités, et l'absence de signes respiratoires écartent la virose et font évoquer un Kawasaki.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0048",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "190-D02",
+   "enonce": "Vous retenez l'hypothèse d'une maladie de Kawasaki. Quel examen d'imagerie de première intention prescrivez-vous pour rechercher une complication de cette maladie ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Échographie cardiaque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est l'examen de première intention pour rechercher les complications du Kawasaki."
+    },
+    {
+     "l": "B",
+     "t": "Radiographie thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du bilan initial de l'enfant, mais ne recherche pas la complication cardiaque."
+    },
+    {
+     "l": "C",
+     "t": "Échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle figure dans le bilan initial de l'enfant, sans lien avec les complications du Kawasaki."
+    },
+    {
+     "l": "D",
+     "t": "TDM thoraco-abdomino-pelvienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l'enfant, cette TDM est une imagerie de seconde intention."
+    },
+    {
+     "l": "E",
+     "t": "Scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est un examen selon le contexte, en deuxième intention chez l'enfant."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-190-06",
+    "rang": "B",
+    "libelle": "Connaître l'indication des examens d'imagerie devant une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant, le bilan de première intention comprend radiographie thoracique, échographie abdominale et échographie cardiaque. L'échographie cardiaque recherche les complications du Kawasaki.",
+   "raisonnement": "Plusieurs examens du bilan initial de l'enfant sont proposés : il faut retenir celui qui répond à l'hypothèse posée. La TDM TAP et la scintigraphie sont de deuxième intention.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0049",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "190-D03",
+   "enonce": "Quel terme désigne la situation clinique de Mme B. ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "fièvre prolongée classique",
+     "fièvre prolongée",
+     "fièvre prolongée de l'adulte"
+    ],
+    "acceptables": [
+     "fièvre prolongée inexpliquée",
+     "fièvre d'origine inconnue"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-190-01",
+    "rang": "A",
+    "libelle": "Connaître ladéfinition d'une fièvre prolongée \"classique\""
+   },
+   "hors_objectifs": null,
+   "contexte": "La fièvre prolongée classique concerne un sujet non immunodéprimé et non hospitalisé, avec une température d'au moins 38,3 °C au repos pendant au moins 3 semaines, sans cause après 3 consultations ou 3 jours d'hospitalisation.",
+   "raisonnement": "Les quatre critères sont présents : terrain sans particularité, fièvre à 38,5 °C répétée, 5 semaines d'évolution et 3 consultations sans cause. Le cadre est celui de la fièvre prolongée classique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0050",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "190-D03",
+   "enonce": "Vous poursuivez l'enquête étiologique, centrée sur l'examen clinique. Quels sont les 5 éléments de l'enquête clinique à réaliser à ce stade chez Mme B. ? (5 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Examen gynécologique avec palpation des seins",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie de l'examen orienté de la femme."
+    },
+    {
+     "l": "B",
+     "t": "Bandelette urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez l'adulte, elle fait partie de l'examen clinique initial."
+    },
+    {
+     "l": "C",
+     "t": "Intradermoréaction à la tuberculine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est réalisée dans le cadre de l'examen clinique initial de l'adulte."
+    },
+    {
+     "l": "D",
+     "t": "Recherche d'adénopathies",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'examen physique complet recherche adénopathies, hépatomégalie et splénomégalie."
+    },
+    {
+     "l": "E",
+     "t": "Interrogatoire sur les voyages récents",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les voyages récents sont un élément clé de l'interrogatoire de l'adulte."
+    },
+    {
+     "l": "F",
+     "t": "Examen de la prostate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il concerne l'homme ; la patiente est une femme."
+    },
+    {
+     "l": "G",
+     "t": "Mesure du périmètre crânien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne le nourrisson."
+    },
+    {
+     "l": "H",
+     "t": "Analyse de la courbe de croissance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est utile chez l'enfant pour juger du retentissement d'une maladie chronique."
+    },
+    {
+     "l": "I",
+     "t": "TEP-TDM au 18FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen d'imagerie de deuxième intention, non un élément de l'enquête clinique."
+    },
+    {
+     "l": "J",
+     "t": "IRM cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une imagerie de deuxième intention."
+    },
+    {
+     "l": "K",
+     "t": "Biopsie de l'artère temporale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est indiquée qu'après 50 ans, en deuxième ligne ; la patiente a 34 ans."
+    },
+    {
+     "l": "L",
+     "t": "Endoscopies digestives",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles relèvent de la deuxième ligne."
+    }
+   ],
+   "n_attendu": 5,
+   "objectif": {
+    "code": "OIC-190-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques dans l'enquête étiologique d'une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'examen clinique est l'étape essentielle de l'enquête. Chez l'adulte, il comporte un interrogatoire (voyages, animaux, contages, médicaments, toxiques, sexualité), un examen physique complet, la bandelette urinaire et l'IDR à la tuberculine, et un examen gynécologique chez la femme.",
+   "raisonnement": "Sélectionner les gestes cliniques propres à l'adulte de sexe féminin. Les éléments de l'enfant, de l'homme ou les examens de deuxième ligne ne sont pas indiqués à ce stade.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0051",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "190-D03",
+   "enonce": "Vous complétez le bilan de première ligne. Quels sont les 3 examens microbiologiques à prescrire, avant toute antibiothérapie ? (3 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Hémocultures × 3",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles se prélèvent en nombre de trois, avant toute antibiothérapie."
+    },
+    {
+     "l": "B",
+     "t": "ECBU",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie des examens microbiologiques de première ligne."
+    },
+    {
+     "l": "C",
+     "t": "Sérologies EBV, CMV et VIH",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ces sérologies sont prescrites d'emblée chez l'adulte."
+    },
+    {
+     "l": "D",
+     "t": "Sérologie parvovirus B19",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le parvovirus fait partie du bilan de première intention de l'enfant."
+    },
+    {
+     "l": "E",
+     "t": "Une seule hémoculture",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il faut trois hémocultures, pas une seule."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-190-07",
+    "rang": "B",
+    "libelle": "Connaître la démarche diagnostique et la stratégie de hiérarchisation des examens complémentaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, les examens microbiologiques de première ligne sont trois hémocultures avant toute antibiothérapie, un ECBU et des sérologies EBV, CMV et VIH, auxquelles s'ajoutent d'autres sérologies selon l'épidémiologie.",
+   "raisonnement": "La sécurité du patient impose de prélever les hémocultures avant tout antibiotique. Écarter ce qui relève du bilan de l'enfant et le nombre insuffisant d'hémocultures.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0052",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "190-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une endocardite infectieuse",
+    "information": "Elle est porteuse d'une prothèse valvulaire mitrale",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     2,
+     7,
+     11
+    ]
+   },
+   "objectif": {
+    "code": "OIC-190-04",
+    "rang": "A",
+    "libelle": "Citer les principales infections responsables de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'endocardite est une cause fréquente de fièvre prolongée chez l'adulte, surtout en présence de matériel étranger. La présence d'une prothèse valvulaire augmente nettement sa probabilité.",
+   "raisonnement": "La prothèse valvulaire est le facteur de risque le plus net d'endocardite : l'hypothèse devient beaucoup plus probable, même si les hémocultures sont stériles à ce stade.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0053",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "190-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une hyperthyroïdie",
+    "information": "Les CK sont normales",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     3,
+     14,
+     3,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-190-05",
+    "rang": "A",
+    "libelle": "Citer les principales causes non infectieuses de fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hyperthyroïdie est une cause diverse de fièvre prolongée de l'adulte, explorée par la TSHus. Les CK explorent le muscle et la lyse cellulaire.",
+   "raisonnement": "Des CK normales n'apportent aucun argument pour ou contre une cause thyroïdienne : l'information est sans effet sur l'hypothèse.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "190-0054",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "190-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander une TEP-TDM au 18FDG",
+    "information": "La TDM thoraco-abdomino-pelvienne avec injection est normale",
+    "echelle": "examen",
+    "panel": [
+     0,
+     1,
+     4,
+     10,
+     5
+    ]
+   },
+   "objectif": {
+    "code": "OIC-190-06",
+    "rang": "B",
+    "libelle": "Connaître l'indication des examens d'imagerie devant une fièvre prolongée"
+   },
+   "hors_objectifs": null,
+   "contexte": "La TEP-TDM au 18FDG n'est jamais un examen de première intention ; elle se discute en deuxième intention. L'imagerie de première intention de l'adulte est la TDM thoraco-abdomino-pelvienne injectée.",
+   "raisonnement": "Une TDM thoraco-abdomino-pelvienne injectée normale signifie que la première ligne d'imagerie est épuisée : la TEP-TDM devient plus utile, de façon modérée, d'où une réponse majoritairement à +1.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "190-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

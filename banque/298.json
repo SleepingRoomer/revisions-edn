@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "298",
  "titre": "Tumeurs de la cavité buccale, naso-sinusiennes et du cavum, et des voies aérodigestives supérieures",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "298-D01",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale un homme de 49 ans, cadre, sans antécédent notable. Il a découvert il y a 4 semaines une masse cervicale droite indolore. Il signale une gêne à la déglutition du côté droit et une douleur intermittente de l'oreille droite. Il ne fume pas et boit un verre de vin par semaine. Il n'a pas de fièvre et son poids est stable.",
+   "questions": [
+    "298-0049",
+    "298-0050",
+    "298-0051",
+    "298-0052",
+    "298-0053"
+   ],
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "298-D02",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences un homme de 64 ans, ouvrier retraité, adressé par son médecin traitant pour une lésion de la langue évoluant depuis 6 semaines, sans amélioration malgré des bains de bouche. Il fume 40 paquets-années et boit environ 80 g d'alcool par jour. L'état dentaire est mauvais, avec plusieurs racines délabrées. Il a perdu 4 kg en 2 mois.",
+   "questions": [
+    "298-0054",
+    "298-0055",
+    "298-0056",
+    "298-0057"
+   ],
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "298-D03",
+   "type": "KFP",
+   "enonce": "Vous recevez aux urgences un homme de 61 ans, fumeur à 35 paquets-années, qui boit 120 g d'alcool par jour. Il consulte pour une dysphagie douloureuse évoluant depuis 2 mois, avec une otalgie droite persistante et un amaigrissement de 6 kg. Vous palpez une adénopathie jugulocarotidienne droite dure et indolore. L'examen de la cavité buccale est normal.",
+   "questions": [
+    "298-0058",
+    "298-0059",
+    "298-0060"
+   ],
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "298-D04",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation un homme de 63 ans, tabagique à 45 paquets-années, pour une dysphonie persistante depuis 2 mois, sans dysphagie. La nasofibroscopie montre une lésion bourgeonnante de la corde vocale gauche. Une panendoscopie sous anesthésie générale est programmée.",
+   "questions": [
+    "298-0061",
+    "298-0062",
+    "298-0063"
+   ],
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "298-0001",
@@ -902,6 +962,3059 @@
    "origine": {
     "serie": "298-V1",
     "n": 14
+   }
+  },
+  {
+   "id": "298-0015",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Combien de sinus de la face compte-t-on au total parmi les structures des VADS ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "8",
+     "huit",
+     "8 sinus",
+     "huit sinus"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-298-01",
+    "rang": "A",
+    "libelle": "Connaître les généralités anatomiques des cancers des voies aérodigestives supérieures (VADS)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les VADS regroupent cinq ensembles : fosses nasales, sinus, cavité buccale, pharynx et larynx. Les sinus forment quatre paires (maxillaires, frontaux, ethmoïdaux, sphénoïdaux), chacun portant le nom de l'os qui le renferme.",
+   "raisonnement": "Il suffit de compter les paires : quatre paires de sinus donnent huit cavités. Le piège est de ne compter qu'un côté et de répondre quatre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0016",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation d'ORL un homme de 58 ans, tabagique, adressé pour une dysphagie douloureuse avec une otalgie droite. Le scanner cervical montre une tumeur du sinus piriforme droit. Quelle région des VADS est atteinte ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cavité buccale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cavité buccale s'arrête en arrière au V lingual, aux piliers antérieurs et à l'isthme du gosier ; elle ne contient pas les sinus piriformes."
+    },
+    {
+     "l": "B",
+     "t": "oropharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'oropharynx comprend les amygdales, la base de langue, le voile du palais et la paroi postérieure, pas les sinus piriformes."
+    },
+    {
+     "l": "C",
+     "t": "hypopharynx",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les sinus piriformes constituent l'hypopharynx, situé en arrière du larynx et sous l'oropharynx."
+    },
+    {
+     "l": "D",
+     "t": "rhinopharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rhinopharynx (cavum) est en arrière des fosses nasales et porte les orifices des trompes d'Eustache."
+    },
+    {
+     "l": "E",
+     "t": "sus-glotte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sus-glotte est l'étage supérieur du larynx (margelle, épiglotte, bandes ventriculaires) ; les sinus piriformes sont situés derrière le larynx."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-01",
+    "rang": "A",
+    "libelle": "Connaître les généralités anatomiques des cancers des voies aérodigestives supérieures (VADS)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le pharynx comprend trois étages : rhinopharynx, oropharynx et hypopharynx. L'hypopharynx contient les sinus piriformes, se situe derrière le larynx et se termine en bas au sphincter supérieur de l'œsophage.",
+   "raisonnement": "Relier la structure citée à son étage. Le piège est de confondre l'hypopharynx avec le larynx, qui lui est contigu, alors que les sinus piriformes sont une structure pharyngée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0017",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous assistez à une panendoscopie chez un homme de 64 ans, pour des biopsies d'une tumeur de l'oropharynx. Parmi les structures suivantes, lesquelles appartiennent à cet étage ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "base de langue",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La base de langue, en arrière du V lingual, fait partie de l'oropharynx ; seule la langue mobile appartient à la cavité buccale."
+    },
+    {
+     "l": "B",
+     "t": "palais osseux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le palais osseux fait partie de la cavité buccale ; l'oropharynx commence à la jonction avec le palais membraneux."
+    },
+    {
+     "l": "C",
+     "t": "loges amygdaliennes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les amygdales et leurs loges sont des structures de l'oropharynx."
+    },
+    {
+     "l": "D",
+     "t": "plancher buccal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le plancher buccal est un élément de la cavité buccale."
+    },
+    {
+     "l": "E",
+     "t": "voile du palais",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le voile du palais appartient à l'oropharynx, comme la paroi postérieure du pharynx."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-01",
+    "rang": "A",
+    "libelle": "Connaître les généralités anatomiques des cancers des voies aérodigestives supérieures (VADS)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La cavité buccale est limitée en arrière par le V lingual, les piliers antérieurs des amygdales et l'isthme du gosier. L'oropharynx lui fait suite : amygdales, base de langue, voile du palais et paroi postérieure, jusqu'à l'os hyoïde.",
+   "raisonnement": "Repérer la frontière entre cavité buccale et oropharynx : le V lingual sépare la langue mobile de la base de langue. Le piège est de classer le palais osseux ou la base de langue dans le mauvais étage.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0018",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les localisations suivantes, lesquelles sont le siège habituel d'un carcinome épidermoïde ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cavité buccale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les cancers de la cavité buccale sont des carcinomes épidermoïdes, liés à l'alcool, au tabac et au mauvais état dentaire."
+    },
+    {
+     "l": "B",
+     "t": "hypopharynx",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypopharynx est le siège de carcinomes épidermoïdes, liés à l'alcool et au tabac."
+    },
+    {
+     "l": "C",
+     "t": "rhinopharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cancer du cavum est un carcinome nasopharyngé (ancien carcinome indifférencié), lié à l'EBV."
+    },
+    {
+     "l": "D",
+     "t": "larynx",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cancer du larynx est un carcinome épidermoïde, lié surtout au tabac."
+    },
+    {
+     "l": "E",
+     "t": "sinus maxillaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cancer du sinus maxillaire est un carcinome épidermoïde, qui touche surtout le sujet âgé."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-02",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des tumeurs bénignes et malignes ORL par localisation (hors glandes salivaires)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome épidermoïde est l'histologie de la cavité buccale, de l'oropharynx, de l'hypopharynx, du larynx et du sinus maxillaire. Les exceptions sont l'ethmoïde (adénocarcinome), le cavum (carcinome nasopharyngé) et les lymphomes.",
+   "raisonnement": "Partir de la règle (épidermoïde presque partout) puis retirer les exceptions qui ont leur propre type. Le piège est d'attribuer le même type au cavum, dont l'histologie et le facteur de risque (EBV) sont différents.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0019",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un menuisier de 59 ans, exposé aux poussières de bois depuis 35 ans. Le scanner montre une masse de l'ethmoïde. Quel est le type histologique attendu ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "carcinome épidermoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le type habituel de la cavité buccale, du pharynx et du larynx, pas de l'ethmoïde exposé au bois."
+    },
+    {
+     "l": "B",
+     "t": "adénocarcinome",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ethmoïde est le siège d'adénocarcinomes, liés aux poussières de bois (maladie professionnelle), au nickel et à d'autres agents professionnels."
+    },
+    {
+     "l": "C",
+     "t": "carcinome nasopharyngé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce type concerne le cavum et est lié à l'EBV, avec une origine géographique particulière."
+    },
+    {
+     "l": "D",
+     "t": "lymphome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les lymphomes touchent surtout l'anneau de Waldeyer, et les sinus plus rarement ; l'exposition au bois ne les explique pas."
+    },
+    {
+     "l": "E",
+     "t": "mélanome muqueux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est possible dans les sinus et fosses nasales mais rare, sans lien avec les poussières de bois."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-02",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des tumeurs bénignes et malignes ORL par localisation (hors glandes salivaires)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'adénocarcinome de l'ethmoïde représente moins de 1 % des cancers des VADS. Son facteur principal est l'exposition professionnelle aux poussières de bois, reconnue comme maladie professionnelle, ainsi qu'au nickel, à l'aldéhyde formique et à l'acide chromique.",
+   "raisonnement": "Le terrain professionnel (bois) oriente vers l'ethmoïde et son histologie particulière. Le piège est de répondre carcinome épidermoïde par réflexe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0020",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les tumeurs suivantes des VADS, lesquelles sont histologiquement bénignes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "polype antrochoanal",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le polype antrochoanal est une tumeur bénigne naso-sinusienne."
+    },
+    {
+     "l": "B",
+     "t": "chondrosarcome du cricoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une tumeur maligne, d'évolution lente, à ne pas confondre avec le chondrome, bénin."
+    },
+    {
+     "l": "C",
+     "t": "fibrome nasopharyngien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le fibrome nasopharyngien est une tumeur bénigne de l'adolescent."
+    },
+    {
+     "l": "D",
+     "t": "papillome inversé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le papillome inversé des sinus est bénin, mais il peut évoluer en carcinome, d'où un traitement et une surveillance spécifiques."
+    },
+    {
+     "l": "E",
+     "t": "mélanome muqueux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le mélanome muqueux est une tumeur maligne rare, quelle que soit la localisation, sinus et fosses nasales compris."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-02",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des tumeurs bénignes et malignes ORL par localisation (hors glandes salivaires)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Parmi les tumeurs bénignes des VADS figurent le papillome (larynx, fosses nasales), le polype antrochoanal et le fibrome nasopharyngien de l'adolescent. Les tumeurs malignes rares comprennent le chondrosarcome du cricoïde, les sarcomes et le mélanome muqueux.",
+   "raisonnement": "Distinguer les homonymes : chondrome (bénin) et chondrosarcome (malin). Le papillome inversé reste classé bénin malgré son potentiel de dégénérescence, qui impose une surveillance.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0021",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Dans la cancérisation par étapes d'une muqueuse des VADS, quel stade suit la dysplasie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "carcinome in situ",
+     "cancer in situ"
+    ],
+    "acceptables": [
+     "in situ",
+     "carcinome invasif"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-298-03",
+    "rang": "B",
+    "libelle": "Connaître l'histoire naturelle et les facteurs de risque des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "La cancérisation progresse par étapes : lésion précancéreuse (leucoplasie, érythroplasie, kératose), dysplasie, carcinome in situ puis carcinome invasif. L'extension se fait ensuite en surface puis en profondeur (muscle, os, cartilage).",
+   "raisonnement": "Reprendre la séquence dans l'ordre. Le piège est d'omettre le stade in situ et de répondre carcinome invasif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0022",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 61 ans, fumeur (40 paquets-années) et buveur (100 g/j d'alcool), dont la biopsie confirme un carcinome épidermoïde de l'hypopharynx. Quels sont les 2 organes, en dehors des VADS, à explorer à la recherche d'un cancer synchrone ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "foie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le foie est un siège de métastases à distance, mais pas un site habituel de second cancer primitif lié au tabac et à l'alcool dans ce cadre."
+    },
+    {
+     "l": "B",
+     "t": "œsophage",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le même facteur de risque expose la muqueuse œsophagienne, d'où les biopsies de l'œsophage supérieur lors de la panendoscopie."
+    },
+    {
+     "l": "C",
+     "t": "côlon",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le côlon ne fait pas partie des localisations à risque associées au tabac et à l'alcool dans ce contexte."
+    },
+    {
+     "l": "D",
+     "t": "poumon",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le poumon est le second site à explorer, d'où le scanner thoracique du bilan d'extension."
+    },
+    {
+     "l": "E",
+     "t": "pancréas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pancréas n'est pas une localisation à explorer pour les tumeurs synchrones des VADS."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-298-03",
+    "rang": "B",
+    "libelle": "Connaître l'histoire naturelle et les facteurs de risque des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avec le tabac et l'alcool, les tumeurs peuvent être multiples. Les tumeurs synchrones sont découvertes en même temps, dans les VADS, l'œsophage et le poumon ; un second cancer métachrone survient plus tard, chez environ 20 % des patients à 5 ans.",
+   "raisonnement": "Un même carcinogène expose tout l'arbre aérodigestif. Il faut distinguer les localisations de second primitif (œsophage, poumon) des sites de métastases (poumon, foie, os).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0023",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 49 ans, non fumeur et sans consommation d'alcool, pour une adénopathie sous-angulo-maxillaire dure et indolore. La biopsie révèle un carcinome épidermoïde de l'amygdale. Quel est le facteur de risque le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "infection par l'EBV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'EBV est le facteur du carcinome nasopharyngé (cavum), pas du carcinome épidermoïde de l'amygdale."
+    },
+    {
+     "l": "B",
+     "t": "consommation de bétel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bétel est un facteur de la cavité buccale, pas de l'oropharynx de ce patient."
+    },
+    {
+     "l": "C",
+     "t": "mauvais état dentaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il favorise les cancers de la cavité buccale ; il n'explique pas un cancer amygdalien chez un patient sans intoxication."
+    },
+    {
+     "l": "D",
+     "t": "infection persistante par un HPV oncogène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'HPV 16 surtout est responsable de carcinomes de l'oropharynx chez des patients plus jeunes, sans intoxication."
+    },
+    {
+     "l": "E",
+     "t": "exposition aux poussières de bois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les poussières de bois sont liées à l'adénocarcinome de l'ethmoïde."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-03",
+    "rang": "B",
+    "libelle": "Connaître l'histoire naturelle et les facteurs de risque des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les HPV oncogènes (16 surtout) provoquent, par infection persistante, des carcinomes de l'oropharynx chez des patients plus jeunes, sans intoxication alcoolo-tabagique. L'absence de tabac et d'alcool n'élimine donc pas un carcinome épidermoïde des VADS.",
+   "raisonnement": "Jeune, sans intoxication, oropharynx : penser à l'HPV. Chaque autre facteur est associé à une autre localisation ou à un autre type histologique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0024",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle était la survie globale à 5 ans des patients atteints d'un cancer des VADS de sexe masculin en 2017, en pourcentage ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "34 %",
+     "34",
+     "34 pour cent",
+     "34%"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-298-04",
+    "rang": "B",
+    "libelle": "Connaître les généralités épidémiologiques des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "En 2017, la survie globale à 5 ans était de 34 % chez l'homme et de 49 % chez la femme. Le pronostic dépend du stade, des facteurs de risque (meilleur pour les cancers liés à l'HPV) et de la localisation (meilleur pour le larynx).",
+   "raisonnement": "Ne pas inverser les deux chiffres : la survie est moins bonne chez l'homme que chez la femme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0025",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 52 ans, non fumeur, pour un carcinome épidermoïde de l'amygdale, p16 positif en immunohistochimie. Quelles sont les 2 caractéristiques attendues de ce type de cancer, par rapport aux cancers de l'oropharynx liés au tabac et à l'alcool ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "patients plus jeunes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les patients atteints d'un cancer de l'oropharynx HPV positif ont typiquement 45 à 55 ans."
+    },
+    {
+     "l": "B",
+     "t": "incidence en diminution",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les cancers de l'oropharynx HPV positifs sont en hausse, et représentent environ 40 % des cancers de l'oropharynx."
+    },
+    {
+     "l": "C",
+     "t": "prédominance féminine nette",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rapport homme/femme est d'environ 2 : les hommes restent plus touchés."
+    },
+    {
+     "l": "D",
+     "t": "meilleur pronostic",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les cancers induits par l'HPV ont un meilleur pronostic."
+    },
+    {
+     "l": "E",
+     "t": "pronostic plus péjoratif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pronostic est meilleur, pas moins bon, que celui des cancers liés à l'intoxication."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-298-04",
+    "rang": "B",
+    "libelle": "Connaître les généralités épidémiologiques des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Environ 40 % des cancers de l'oropharynx sont HPV positifs, avec une proportion en hausse. Ces patients sont plus jeunes (45 à 55 ans), le rapport homme/femme est d'environ 2 et le pronostic est meilleur.",
+   "raisonnement": "Le statut HPV change l'âge, l'épidémiologie et le pronostic. Le piège est de transposer le profil du fumeur-buveur âgé à ce sous-groupe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0026",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle est l'évolution récente de l'incidence des cancers des VADS en France selon le sexe ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "baisse chez l'homme, hausse chez la femme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'incidence baisse d'environ 2,6 % par an chez l'homme et augmente d'environ 1,6 % par an chez la femme."
+    },
+    {
+     "l": "B",
+     "t": "hausse chez l'homme, baisse chez la femme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'inverse de la réalité : l'incidence baisse chez l'homme et augmente chez la femme."
+    },
+    {
+     "l": "C",
+     "t": "baisse dans les deux sexes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle augmente chez la femme."
+    },
+    {
+     "l": "D",
+     "t": "hausse dans les deux sexes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle baisse chez l'homme."
+    },
+    {
+     "l": "E",
+     "t": "stabilité dans les deux sexes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les tendances sont opposées selon le sexe."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-04",
+    "rang": "B",
+    "libelle": "Connaître les généralités épidémiologiques des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les cancers des VADS touchent 80 % d'hommes, avec un pic à 60-70 ans et un bas niveau socio-économique. En 2017, ils occupaient le 4e rang des cancers chez l'homme en nouveaux cas (10 932) et le 10e chez la femme (4 332).",
+   "raisonnement": "La tendance suit l'évolution du tabagisme : en recul chez l'homme, en progression chez la femme. Le piège est d'inverser les sexes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0027",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les signes suivants, lesquels sont des signes d'appel d'un cancer de l'ethmoïde ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "obstruction nasale unilatérale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un signe d'appel majeur, avec l'épistaxis."
+    },
+    {
+     "l": "B",
+     "t": "otite séreuse unilatérale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le signe d'appel du cancer du cavum, par dysfonction tubaire."
+    },
+    {
+     "l": "C",
+     "t": "épistaxis",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'épistaxis fait partie des signes principaux de l'ethmoïde."
+    },
+    {
+     "l": "D",
+     "t": "mobilité dentaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les douleurs et la mobilité dentaires orientent vers le sinus maxillaire."
+    },
+    {
+     "l": "E",
+     "t": "exophtalmie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'extension à l'orbite donne des signes ophtalmologiques : exophtalmie, paralysie oculomotrice."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer de l'ethmoïde donne une obstruction nasale unilatérale, une épistaxis, une rhinorrhée mucopurulente, une hyposmie ou anosmie. Une masse tumorale peut s'accompagner de signes ophtalmologiques (exophtalmie) et neurologiques (syndrome frontal, névralgie du V).",
+   "raisonnement": "Associer chaque localisation à son signe dominant. Les distracteurs sont les signes d'autres sièges : otite séreuse pour le cavum, mobilité dentaire pour le sinus maxillaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0028",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 41 ans, originaire du Vietnam, pour une hypoacousie droite évoluant depuis 2 mois. L'otoscopie montre une otite séromuqueuse unilatérale. Il n'a pas d'antécédent ORL notable. Quel diagnostic évoquez-vous en premier lieu ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cancer de l'oropharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il donne une otalgie réflexe, pas une otite séreuse par dysfonction tubaire."
+    },
+    {
+     "l": "B",
+     "t": "carcinome du nasopharynx",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une otite séromuqueuse unilatérale de l'adulte est un signe d'appel du cavum, d'autant plus avec une origine d'Asie du Sud-Est (EBV)."
+    },
+    {
+     "l": "C",
+     "t": "cancer de l'ethmoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il se manifeste par une obstruction nasale unilatérale et une épistaxis."
+    },
+    {
+     "l": "D",
+     "t": "cancer du sinus maxillaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il donne des douleurs et une mobilité dentaires, une algie du V2, un tableau de sinusite."
+    },
+    {
+     "l": "E",
+     "t": "cancer de la glotte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il donne une dysphonie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer du cavum donne une dysfonction tubaire avec otite séreuse, une obstruction nasale, une épistaxis, une adénopathie cervicale. Il est fréquent en Asie du Sud-Est, avec une endémie intermédiaire autour de la Méditerranée.",
+   "raisonnement": "Otite séreuse unilatérale chez l'adulte : cavum jusqu'à preuve du contraire. Le piège est de choisir l'oropharynx à cause de l'otalgie, qui est un symptôme différent.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0029",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un homme de 66 ans, fumeur (45 paquets-années), consulte pour une dysphonie persistante depuis 2 mois. L'examen cervical ne retrouve aucune adénopathie. Quelle localisation est la plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sus-glotte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'atteinte sus-glottique donne surtout une dysphagie, avec des adénopathies jugulocarotidiennes."
+    },
+    {
+     "l": "B",
+     "t": "glotte",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cancer glottique donne une dysphonie précoce et pas d'adénopathie tant qu'il ne s'étend pas en dehors de la glotte."
+    },
+    {
+     "l": "C",
+     "t": "sous-glotte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La forme sous-glottique précoce est rare ; elle se révèle surtout par une dyspnée."
+    },
+    {
+     "l": "D",
+     "t": "hypopharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il donne dysphagie, odynophagie et otalgie réflexe, avec des adénopathies fréquentes."
+    },
+    {
+     "l": "E",
+     "t": "oropharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il donne ulcération, dysphagie, otalgie réflexe et une adénopathie souvent inaugurale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans le larynx, la glotte se révèle par une dysphonie, sans adénopathie sauf extension extraglottique. La sus-glotte se révèle surtout par une dysphagie, la sous-glotte par une dyspnée.",
+   "raisonnement": "La localisation découle du symptôme dominant : dysphonie égale glotte. L'absence d'adénopathie renforce l'hypothèse.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0030",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un carcinome épidermoïde de l'amygdale droite étendu au voile du palais appartient à quel étage du pharynx ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "oropharynx"
+    ],
+    "acceptables": [
+     "pharynx"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-298-06",
+    "rang": "B",
+    "libelle": "Iconographies cliniques typiques des principales formes de carcinome épidermoïde de l'amygdale palatine"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'amygdale est dans l'oropharynx, comme le voile du palais, la base de langue et la paroi postérieure. Le carcinome épidermoïde de l'amygdale est une lésion unilatérale, avec dysphagie, odynophagie et otalgie réflexe.",
+   "raisonnement": "Les amygdales et le voile du palais sont deux structures de l'oropharynx. Le piège est de répondre cavité buccale du fait du voisinage de la langue.",
+   "remarque": "Objectif iconographique : question portant sur la description de l'image donnée dans la source, sans image.",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0031",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous examinez un homme de 61 ans, fumeur, qui présente une lésion unilatérale de l'amygdale droite étendue au voile du palais. Quels sont les 3 signes fonctionnels les plus attendus ? (3 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dysphagie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La dysphagie est un signe de l'oropharynx."
+    },
+    {
+     "l": "B",
+     "t": "dysphonie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dysphonie évoque une atteinte glottique, ou une extension laryngée ; ce n'est pas un signe attendu d'une lésion amygdalienne."
+    },
+    {
+     "l": "C",
+     "t": "odynophagie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'odynophagie accompagne la lésion oropharyngée."
+    },
+    {
+     "l": "D",
+     "t": "épistaxis",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'épistaxis est un signe du cavum et de l'ethmoïde."
+    },
+    {
+     "l": "E",
+     "t": "otalgie réflexe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'otalgie réflexe est fréquente dans les cancers de l'oropharynx."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-298-06",
+    "rang": "B",
+    "libelle": "Iconographies cliniques typiques des principales formes de carcinome épidermoïde de l'amygdale palatine"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un carcinome de l'amygdale étendu au voile du palais est une lésion de l'oropharynx, unilatérale. Il donne dysphagie, odynophagie et otalgie réflexe, avec des adénopathies sous-angulo-maxillaires, parfois bilatérales.",
+   "raisonnement": "Prendre les signes de l'oropharynx et écarter ceux d'autres étages (dysphonie du larynx, épistaxis du cavum et de l'ethmoïde).",
+   "remarque": "Objectif iconographique : question portant sur la description de l'image donnée dans la source, sans image.",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0032",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 68 ans pour une gêne pharyngée avec voix étouffée depuis 6 semaines. Vous constatez une hypertrophie amygdalienne unilatérale, sans autre anomalie. Quels diagnostics évoquez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "lymphome non hodgkinien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une hypertrophie amygdalienne unilatérale avec gêne pharyngée et voix étouffée est évocatrice de lymphome, l'amygdale étant la première atteinte de l'anneau de Waldeyer."
+    },
+    {
+     "l": "B",
+     "t": "polype antrochoanal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Tumeur bénigne naso-sinusienne, sans rapport avec l'amygdale."
+    },
+    {
+     "l": "C",
+     "t": "carcinome épidermoïde",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une lésion unilatérale de l'amygdale doit faire évoquer un carcinome épidermoïde de l'oropharynx."
+    },
+    {
+     "l": "D",
+     "t": "fibrome nasopharyngien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Tumeur bénigne du rhinopharynx de l'adolescent."
+    },
+    {
+     "l": "E",
+     "t": "papillome inversé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Tumeur bénigne des sinus, sans lien avec l'amygdale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-06",
+    "rang": "B",
+    "libelle": "Iconographies cliniques typiques des principales formes de carcinome épidermoïde de l'amygdale palatine"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les lymphomes sont la première localisation extraganglionnaire des VADS après le tube digestif. Ils touchent l'anneau de Waldeyer, surtout les amygdales palatines, et se révèlent par une hypertrophie amygdalienne unilatérale, une gêne pharyngée, parfois une voix étouffée.",
+   "raisonnement": "Ne pas conclure d'emblée à un carcinome devant une amygdale unilatérale : le lymphome est le diagnostic voisin à évoquer, la biopsie tranche.",
+   "remarque": "Objectif iconographique : questions portant sur la description de l'image donnée dans la source, sans image.",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0033",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels sont attendus à l'examen d'un carcinome épidermoïde du bord libre de la langue mobile ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "lésion molle et souple",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lésion est indurée à la palpation."
+    },
+    {
+     "l": "B",
+     "t": "induration à la palpation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'induration est un signe clé de la lésion cancéreuse de la cavité buccale."
+    },
+    {
+     "l": "C",
+     "t": "saignement au contact",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La lésion saigne facilement au contact."
+    },
+    {
+     "l": "D",
+     "t": "ulcération ou tuméfaction",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La lésion se présente sous l'une de ces deux formes."
+    },
+    {
+     "l": "E",
+     "t": "siège oropharyngé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La langue mobile appartient à la cavité buccale, en avant du V lingual."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-07",
+    "rang": "A",
+    "libelle": "Iconographies cliniques typiques des principales formes de carcinome épidermoïde de la langue"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome épidermoïde du bord libre de la langue mobile est une lésion de la cavité buccale : ulcération ou tuméfaction, indurée à la palpation, saignant au contact. L'ulcération infiltrée est souvent indolore.",
+   "raisonnement": "Reconnaître la sémiologie : induration et saignement au contact. Le piège est de situer la langue mobile dans l'oropharynx.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0034",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 63 ans, tabagique et buveur, pour une lésion unilatérale du bord latéral de la langue mobile, évoluant depuis 5 semaines et saignant au contact. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aphte banal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une lésion unilatérale persistant plus de 3 semaines chez un patient à risque doit faire évoquer un cancer."
+    },
+    {
+     "l": "B",
+     "t": "carcinome épidermoïde",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Terrain à risque, lésion de la langue mobile persistante, unilatérale, saignant au contact : carcinome épidermoïde jusqu'à preuve du contraire."
+    },
+    {
+     "l": "C",
+     "t": "candidose aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne donne pas une lésion unilatérale persistante saignant au contact."
+    },
+    {
+     "l": "D",
+     "t": "lymphome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les lymphomes des VADS touchent surtout l'anneau de Waldeyer, pas la langue mobile."
+    },
+    {
+     "l": "E",
+     "t": "mélanome muqueux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une tumeur rare ; le terrain oriente vers le carcinome épidermoïde."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-07",
+    "rang": "A",
+    "libelle": "Iconographies cliniques typiques des principales formes de carcinome épidermoïde de la langue"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un symptôme unilatéral persistant plus de 3 semaines doit faire évoquer un cancer, surtout chez un patient à risque. Dans la cavité buccale, l'ulcération infiltrée, saignant au contact, est le tableau typique.",
+   "raisonnement": "Prendre en compte la durée supérieure à 3 semaines, l'unilatéralité et le terrain. Le diagnostic de certitude repose ensuite sur les biopsies lors d'une panendoscopie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0035",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 66 ans atteint d'un carcinome épidermoïde de la langue mobile localement avancé. Quels sont les 2 signes cliniques associés à un stade T4 ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "trismus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le trismus traduit l'envahissement avancé et est associé au stade T4."
+    },
+    {
+     "l": "B",
+     "t": "saignement au contact",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe de la lésion en général, pas spécifique du stade T4."
+    },
+    {
+     "l": "C",
+     "t": "trouble de la protraction linguale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie des signes associés au stade T4."
+    },
+    {
+     "l": "D",
+     "t": "ulcération superficielle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est présente dès les formes débutantes."
+    },
+    {
+     "l": "E",
+     "t": "gingivorragie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe d'appel général de la cavité buccale, sans valeur de stade T4."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-298-07",
+    "rang": "A",
+    "libelle": "Iconographies cliniques typiques des principales formes de carcinome épidermoïde de la langue"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la cavité buccale, les troubles de la protraction linguale et le trismus sont associés au stade T4. Les signes d'appel plus généraux sont l'ulcération, la tuméfaction, l'induration, le saignement au contact et la mobilité dentaire.",
+   "raisonnement": "Distinguer les signes de présentation courants des signes d'extension locale avancée. Le trismus et la gêne à la protraction traduisent l'atteinte de structures profondes.",
+   "remarque": "Objectif iconographique : question portant sur la description de l'image donnée dans la source, sans image.",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle est la nature d'une leucoplasie de la face interne de la joue ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tumeur bénigne sans évolution",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une leucoplasie n'est pas une tumeur sans risque : elle expose à la cancérisation."
+    },
+    {
+     "l": "B",
+     "t": "lésion précancéreuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La leucoplasie est une lésion blanche de la muqueuse buccale précancéreuse."
+    },
+    {
+     "l": "C",
+     "t": "carcinome invasif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le carcinome invasif est le stade ultime de la cancérisation, après la dysplasie et le carcinome in situ."
+    },
+    {
+     "l": "D",
+     "t": "lésion infectieuse banale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La candidose chronique est un agent infectieux associé au risque, mais la leucoplasie est classée parmi les lésions précancéreuses."
+    },
+    {
+     "l": "E",
+     "t": "lymphome muqueux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les lymphomes touchent surtout l'anneau de Waldeyer et les sinus."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-08",
+    "rang": "B",
+    "libelle": "Photographie d'une leucoplasie de la face interne de joue"
+   },
+   "hors_objectifs": null,
+   "contexte": "La leucoplasie de la face interne de la joue est une lésion blanche de la muqueuse buccale, précancéreuse. Elle précède la dysplasie, puis le carcinome in situ et le carcinome invasif.",
+   "raisonnement": "Retenir le statut de la leucoplasie : ni tumeur bénigne anodine, ni cancer déjà établi.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0037",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 57 ans, non fumeur et sans consommation d'alcool, pour une plaque rouge et blanche de la face interne de la joue gauche, de surface irrégulière, persistante depuis 2 mois. Que suspectez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "lésion bénigne, l'absence d'intoxication écartant un cancer",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence d'intoxication alcoolo-tabagique n'élimine pas un carcinome épidermoïde de la cavité buccale."
+    },
+    {
+     "l": "B",
+     "t": "carcinome épidermoïde débutant de la cavité buccale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une leucoplasie hétérogène (rouge et blanche) persistante doit faire suspecter un cancer."
+    },
+    {
+     "l": "C",
+     "t": "candidose aiguë banale de la cavité buccale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une lésion hétérogène persistante depuis 2 mois n'évoque pas une candidose aiguë banale."
+    },
+    {
+     "l": "D",
+     "t": "lymphome de l'anneau de Waldeyer",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le lymphome touche amygdales, cavum et sinus, pas la face interne de la joue."
+    },
+    {
+     "l": "E",
+     "t": "mélanome muqueux de la cavité buccale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Tumeur rare, qui ne prend pas ce tableau de plaque rouge et blanche."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-08",
+    "rang": "B",
+    "libelle": "Photographie d'une leucoplasie de la face interne de joue"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une leucoplasie homogène est une lésion précancéreuse ; une leucoplasie hétérogène (rouge et blanche) persistante doit faire suspecter un cancer. L'absence d'intoxication n'élimine pas le diagnostic.",
+   "raisonnement": "Deux pièges : le caractère rouge et blanc, qui change l'interprétation, et le terrain sans tabac ni alcool, qui ne rassure pas.",
+   "remarque": "Objectif iconographique : question portant sur la description de l'image donnée dans la source, sans image.",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0038",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les lésions suivantes, lesquelles sont associées à un risque accru de cancer de la cavité buccale ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "érythroplasie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'érythroplasie est une lésion précancéreuse."
+    },
+    {
+     "l": "B",
+     "t": "aphtose buccale récidivante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne figure pas parmi les lésions précancéreuses de la cavité buccale."
+    },
+    {
+     "l": "C",
+     "t": "lichen plan buccal",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le lichen plan buccal est une lésion précancéreuse."
+    },
+    {
+     "l": "D",
+     "t": "candidose chronique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La candidose chronique est un agent infectieux associé à la cancérisation."
+    },
+    {
+     "l": "E",
+     "t": "mucocèle labiale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne figure pas parmi les lésions précancéreuses de la cavité buccale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-08",
+    "rang": "B",
+    "libelle": "Photographie d'une leucoplasie de la face interne de joue"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les lésions précancéreuses incluent leucoplasies, érythroplasies, lichen plan buccal et chéilite achromique. Parmi les agents infectieux, la candidose chronique et la papillomatose orale floride ou laryngée favorisent la cancérisation.",
+   "raisonnement": "Reconnaître la liste des lésions précancéreuses et des agents infectieux associés. Les distracteurs sont des affections buccales banales sans potentiel de cancérisation décrit.",
+   "remarque": "Objectif iconographique : question portant sur le contexte de la leucoplasie décrit dans la source, sans image.",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0039",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Après traitement d'un cancer de la cavité buccale, à quel délai, en mois, réalise-t-on le scanner cervico-thoracique de surveillance de référence ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "3 mois",
+     "trois mois",
+     "3"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-298-09",
+    "rang": "B",
+    "libelle": "Connaître l'indication de l'imagerie devant un cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "La surveillance systématique d'un cancer de la cavité buccale, de l'oropharynx, du larynx, de l'hypopharynx ou du sinus maxillaire repose sur un scanner cervico-thoracique à 3 mois, puis un scanner thoracique low dose annuel pendant 5 ans. Dans le cavum, c'est une IRM à 3 mois.",
+   "raisonnement": "Retenir le délai de la première imagerie de référence. Le piège est de confondre avec l'IRM du cavum, ou avec le rythme annuel du scanner thoracique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0040",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 61 ans, fumeur, atteint d'un carcinome épidermoïde du bord de la langue mobile, avec une atteinte mandibulaire suspectée. Le scanner est gêné par d'importants artéfacts dentaires. Quels examens d'imagerie prévoyez-vous pour le bilan d'extension ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner cervico-thoracique injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est réalisé pour tout cancer des VADS : extension locorégionale, métastases pulmonaires, tumeur synchrone et second primitif bronchique."
+    },
+    {
+     "l": "B",
+     "t": "artériographie des membres inférieurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est indiquée qu'en cas de reconstruction par lambeau osseux."
+    },
+    {
+     "l": "C",
+     "t": "IRM de la cavité buccale et de la mandibule",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle explore l'extension médullaire osseuse et la langue, et pallie les artéfacts dentaires du scanner."
+    },
+    {
+     "l": "D",
+     "t": "TEP-TDM en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux atteintes ganglionnaires ≥ N2b, aux secteurs IV et V, aux métastases, au second primitif ou au primitif inconnu."
+    },
+    {
+     "l": "E",
+     "t": "échographie hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie du bilan d'extension d'un cancer de la cavité buccale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-09",
+    "rang": "B",
+    "libelle": "Connaître l'indication de l'imagerie devant un cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour la cavité buccale, l'oropharynx et le sinus maxillaire, le bilan associe un scanner cervico-thoracique injecté et une IRM (cavité buccale, mandibule). L'IRM est utile en cas d'artéfacts dentaires. La TEP-TDM a des indications ciblées.",
+   "raisonnement": "Le scanner cervico-thoracique est toujours réalisé ; l'IRM s'ajoute pour les lésions au-dessus de l'os hyoïde. Le piège est de demander la TEP-TDM d'emblée ou l'artériographie sans indication.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0041",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 63 ans atteint d'un carcinome épidermoïde de l'oropharynx, avec des adénopathies classées N2b dont une du secteur IV. Quel examen d'imagerie ajoutez-vous au scanner cervico-thoracique et à l'IRM ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "artériographie des membres inférieurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle prépare une reconstruction par lambeau osseux, ce qui n'est pas indiqué ici."
+    },
+    {
+     "l": "B",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie du bilan d'extension codifié."
+    },
+    {
+     "l": "C",
+     "t": "TEP-TDM",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est indiquée si N2b ou plus, ou atteinte des secteurs IV et V, pour chercher des métastases ou un second primitif."
+    },
+    {
+     "l": "D",
+     "t": "IRM cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IRM cérébrale concerne l'ethmoïde, pour l'extension encéphalique."
+    },
+    {
+     "l": "E",
+     "t": "échographie hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie du bilan d'extension codifié."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-09",
+    "rang": "B",
+    "libelle": "Connaître l'indication de l'imagerie devant un cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "La TEP-TDM est demandée si N2b ou plus, en cas d'adénopathies des secteurs IV et V, pour la recherche de métastases, de second primitif ou de primitif inconnu. Elle est systématique dans le cavum.",
+   "raisonnement": "Identifier le déclencheur de l'examen : le stade ganglionnaire N2b et le secteur IV justifient la TEP-TDM. Ne pas la généraliser à tous les patients hors cavum.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0042",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "À partir de quel âge, en années, la vaccination contre l'HPV est-elle recommandée chez les filles et les garçons ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "11 ans",
+     "11",
+     "onze ans",
+     "onze"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-298-10",
+    "rang": "A",
+    "libelle": "Connaître les généralités sur la prévention en cancérologie VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "La vaccination HPV est une mesure de prévention primaire : elle est proposée dès 11 ans aux filles et aux garçons, avec un rattrapage jusqu'à 26 ans depuis décembre 2025. Elle est proposée au collège, en classe de 5e.",
+   "raisonnement": "Retenir l'âge de début, identique pour les deux sexes. Le piège est de répondre 26 ans, qui est l'âge limite de rattrapage.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 28,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0043",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin généraliste. Une mère vous demande si son fils de 12 ans, scolarisé en 5e, doit être vacciné contre l'HPV, car elle pense que ce vaccin ne concerne que les filles. Quelle est votre réponse ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vaccination réservée aux filles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vaccination concerne les filles et les garçons."
+    },
+    {
+     "l": "B",
+     "t": "vaccination proposée aux deux sexes dès 11 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une mesure de prévention primaire, proposée aux filles et aux garçons dès 11 ans."
+    },
+    {
+     "l": "C",
+     "t": "vaccination inutile si usage du préservatif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HPV se transmet par simple contact : le préservatif ne protège pas."
+    },
+    {
+     "l": "D",
+     "t": "vaccination à reporter jusqu'à 26 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 26 ans est la limite du rattrapage, pas l'âge de début."
+    },
+    {
+     "l": "E",
+     "t": "vaccination après le premier rapport",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vaccination est proposée dès 11 ans, bien avant l'exposition, en classe de 5e."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-10",
+    "rang": "A",
+    "libelle": "Connaître les généralités sur la prévention en cancérologie VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "La vaccination HPV, dès 11 ans, concerne les filles et les garçons, avec un rattrapage jusqu'à 26 ans. L'HPV se transmet par simple contact et le préservatif ne protège pas ; les rapports bucco-génitaux et le nombre de partenaires sont des facteurs de risque.",
+   "raisonnement": "Deux idées fausses fréquentes : vaccin réservé aux filles, préservatif suffisant. Les deux sont à corriger.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 29,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0044",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous êtes médecin du travail dans une scierie. Parmi les mesures suivantes, lesquelles relèvent de la prévention secondaire des cancers des VADS ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dépistage naso-sinusien des travailleurs du bois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il vise à détecter précocement les cancers naso-sinusiens chez les sujets exposés : c'est de la prévention secondaire."
+    },
+    {
+     "l": "B",
+     "t": "vaccination HPV des filles et garçons",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une mesure de prévention primaire."
+    },
+    {
+     "l": "C",
+     "t": "surveillance dentaire régulière",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle dépiste les lésions précancéreuses de la cavité buccale."
+    },
+    {
+     "l": "D",
+     "t": "arrêt du tabac",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une mesure de prévention primaire, comme l'arrêt de l'alcool."
+    },
+    {
+     "l": "E",
+     "t": "suivi post-thérapeutique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève de la prévention tertiaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-10",
+    "rang": "A",
+    "libelle": "Connaître les généralités sur la prévention en cancérologie VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "La prévention primaire comprend l'arrêt de l'alcool et du tabac, la vaccination HPV et le contrôle des expositions professionnelles. La prévention secondaire comprend le dépistage chez les travailleurs du bois et la surveillance dentaire ; la prévention tertiaire est le suivi post-thérapeutique.",
+   "raisonnement": "Classer chaque mesure selon son but : éviter la maladie (primaire), la dépister tôt (secondaire), surveiller après traitement (tertiaire). Le piège est de ranger le dépistage des travailleurs du bois parmi les mesures primaires, par confusion avec le contrôle des expositions.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-apprentissage",
+    "n": 30,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0045",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 76 ans pour des douleurs de la joue gauche évoluant depuis 2 mois, avec une mobilité de deux molaires supérieures gauches et un écoulement nasal du même côté. Un traitement antibiotique prescrit pour une sinusite n'a pas amélioré les symptômes. La muqueuse buccale est d'aspect normal. Quelle est la localisation tumorale la plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sinus maxillaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Douleurs et mobilité dentaires, algie faciale dans le territoire du V2 et tableau de sinusite rebelle sont les signes du cancer du sinus maxillaire, qui touche surtout le sujet âgé."
+    },
+    {
+     "l": "B",
+     "t": "sinus ethmoïdal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ethmoïde donne surtout une obstruction nasale unilatérale et des épistaxis, avec des signes ophtalmologiques ou neurologiques à un stade avancé, pas des douleurs dentaires."
+    },
+    {
+     "l": "C",
+     "t": "cavité buccale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une lésion de l'arcade peut gagner le sinus, mais la muqueuse buccale est normale ici, ce qui n'évoque pas une tumeur buccale."
+    },
+    {
+     "l": "D",
+     "t": "cavum",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cavum se révèle par une otite séreuse unilatérale, une obstruction nasale, une épistaxis ou une adénopathie, pas par des douleurs dentaires."
+    },
+    {
+     "l": "E",
+     "t": "oropharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'oropharynx se manifeste par une dysphagie, une odynophagie, une otalgie réflexe et des adénopathies, sans douleur dentaire ni tableau de sinusite."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les tumeurs du sinus maxillaire sont des carcinomes épidermoïdes du sujet âgé. Elles se révèlent par des douleurs et une mobilité dentaires, une algie faciale (nerf sous-orbitaire, branche du V2) ou un tableau de sinusite aiguë ou chronique.",
+   "raisonnement": "Le piège est de s'arrêter à la sinusite : un tableau unilatéral qui résiste au traitement, associé à une atteinte dentaire chez un sujet âgé, doit faire évoquer une tumeur. La muqueuse buccale normale écarte une origine buccale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0046",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un menuisier de 58 ans, qui travaille le bois depuis 30 ans, pour une obstruction nasale droite permanente et des épistaxis du même côté évoluant depuis 2 mois. Il ne fume pas. Quelles sont les caractéristiques de la tumeur que vous suspectez ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "carcinome épidermoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans l'ethmoïde, la tumeur est un adénocarcinome ; le carcinome épidermoïde est le type de la cavité buccale, du pharynx, du larynx et du sinus maxillaire."
+    },
+    {
+     "l": "B",
+     "t": "adénocarcinome",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Obstruction nasale unilatérale et épistaxis évoquent une tumeur ethmoïdale, dont le type histologique est l'adénocarcinome."
+    },
+    {
+     "l": "C",
+     "t": "infection par l'EBV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'EBV est le facteur du carcinome nasopharyngé (cavum), pas de la tumeur ethmoïdale."
+    },
+    {
+     "l": "D",
+     "t": "exposition aux poussières de bois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le facteur de risque principal de l'adénocarcinome de l'ethmoïde, avec le nickel et certains produits chimiques."
+    },
+    {
+     "l": "E",
+     "t": "reconnaissance en maladie professionnelle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'adénocarcinome de l'ethmoïde lié aux poussières de bois relève d'une maladie professionnelle, ce qui justifie aussi un dépistage chez les travailleurs du bois."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-02",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des tumeurs bénignes et malignes ORL par localisation (hors glandes salivaires)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'adénocarcinome de l'ethmoïde représente moins de 1 % des cancers des VADS. Il est lié à des expositions professionnelles (poussières de bois surtout, nickel, aldéhyde formique, acide chromique). Les ganglions sont rares et les métastases pulmonaires exceptionnelles.",
+   "raisonnement": "Le métier (bois) et le tableau nasal unilatéral orientent vers l'ethmoïde. Le piège est de répondre carcinome épidermoïde par réflexe, alors que le type histologique dépend de la localisation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0047",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 42 ans, originaire du Vietnam, pour une hypoacousie droite évoluant depuis 2 mois. L'otoscopie montre une otite séromuqueuse droite isolée, sans antécédent d'infection de l'oreille. Vous palpez une adénopathie cervicale droite. Quelle est la localisation tumorale à évoquer en premier ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "cavum",
+     "le cavum",
+     "rhinopharynx",
+     "le rhinopharynx",
+     "nasopharynx",
+     "le nasopharynx",
+     "cancer du cavum",
+     "carcinome du cavum",
+     "carcinome nasopharyngé"
+    ],
+    "acceptables": [
+     "pharynx",
+     "rhinopharynx et fosses nasales"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome nasopharyngé est lié à l'EBV, avec une forte endémie en Asie du Sud-Est et une endémie intermédiaire autour de la Méditerranée. Il se révèle par une dysfonction tubaire (otite séreuse), une obstruction nasale, une épistaxis ou une adénopathie cervicale.",
+   "raisonnement": "Une otite séreuse unilatérale chez l'adulte est une tumeur du cavum jusqu'à preuve du contraire. L'origine géographique et l'adénopathie renforcent cette hypothèse.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0048",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 55 ans, adressée par son chirurgien-dentiste pour une plaque de la face interne de la joue gauche apparue il y a 2 mois. La lésion associe des zones blanches et des zones rouges et ne régresse pas. La patiente fume 10 cigarettes par jour. Quel diagnostic devez-vous redouter ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mélanome muqueux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le mélanome muqueux est une tumeur rare qui peut siéger dans toutes les localisations, mais il ne correspond pas à une plaque mixte blanche et rouge persistante."
+    },
+    {
+     "l": "B",
+     "t": "lésion bénigne sans risque de cancérisation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une leucoplasie est une lésion précancéreuse, et un aspect hétérogène persistant doit faire suspecter un cancer."
+    },
+    {
+     "l": "C",
+     "t": "carcinome épidermoïde de la cavité buccale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une leucoplasie hétérogène (rouge et blanche) persistante chez une fumeuse fait redouter un carcinome épidermoïde, stade ultime de la cancérisation par étapes."
+    },
+    {
+     "l": "D",
+     "t": "tumeur d'une glande salivaire accessoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ces tumeurs siègent surtout au palais et à l'oropharynx et se présentent comme un nodule ou une tuméfaction pouvant s'ulcérer, pas comme une plaque de la joue."
+    },
+    {
+     "l": "E",
+     "t": "lymphome de l'amygdale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le lymphome de l'amygdale se révèle par une hypertrophie amygdalienne unilatérale, et non par une lésion de la face interne de la joue."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-08",
+    "rang": "B",
+    "libelle": "Photographie d'une leucoplasie de la face interne de joue"
+   },
+   "hors_objectifs": null,
+   "contexte": "La leucoplasie de la cavité buccale est une lésion précancéreuse. La cancérisation se fait par étapes : lésion précancéreuse, dysplasie, carcinome in situ, puis carcinome invasif.",
+   "raisonnement": "L'aspect rouge et blanc persistant est le critère d'alerte. Il ne faut pas banaliser une leucoplasie comme une lésion bénigne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0049",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "298-D01",
+   "enonce": "L'examen de la cavité buccale et l'otoscopie sont normaux. Vous palpez une adénopathie sous-angulo-maxillaire droite de 3 cm, dure, indolore, sans autre adénopathie. Quelle est la localisation tumorale la plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "oropharynx",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dysphagie, otalgie réflexe et adénopathie sous-angulo-maxillaire isolée sont typiques de l'oropharynx, où une adénopathie isolée est un premier signe d'appel fréquent."
+    },
+    {
+     "l": "B",
+     "t": "hypopharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hypopharynx donne aussi dysphagie et otalgie, mais avec des adénopathies jugulocarotidiennes plutôt unilatérales, chez un patient le plus souvent alcoolo-tabagique."
+    },
+    {
+     "l": "C",
+     "t": "cavum",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cavum se manifeste par une otite séreuse unilatérale, une obstruction nasale ou une épistaxis ; l'otoscopie est normale ici."
+    },
+    {
+     "l": "D",
+     "t": "étage glottique du larynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cancer glottique donne une dysphonie précoce et pas d'adénopathie en l'absence d'extension extraglottique."
+    },
+    {
+     "l": "E",
+     "t": "sinus maxillaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le sinus maxillaire se révèle par des douleurs et une mobilité dentaires ou un tableau de sinusite, chez le sujet âgé."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les cancers de l'oropharynx se révèlent par une dysphagie, une odynophagie, une otalgie réflexe et des adénopathies sous-angulo-maxillaires, parfois bilatérales. Une adénopathie isolée est un premier signe d'appel fréquent.",
+   "raisonnement": "Rapprocher l'otalgie, la gêne à la déglutition et l'adénopathie sous-angulo-maxillaire. L'absence d'intoxication n'écarte pas le diagnostic : les cancers de l'oropharynx liés à l'HPV touchent des patients plus jeunes, sans intoxication.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0050",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "298-D01",
+   "enonce": "Vous évoquez un cancer de l'oropharynx. L'examen de l'oropharynx retrouve une ulcération indurée de l'amygdale droite étendue au voile du palais, et l'adénopathie est unique, du secteur II. Une panendoscopie avec biopsies est programmée. Quels sont les 2 examens d'imagerie à demander pour le bilan d'extension ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner cervico-thoracique injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il explore les tissus mous et l'os, les ganglions, les métastases pulmonaires, et recherche une tumeur synchrone ou un second primitif bronchique."
+    },
+    {
+     "l": "B",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les métastases sont surtout pulmonaires, et le thorax est exploré par le scanner du bilan ; une imagerie abdominale ne fait pas partie du bilan standard."
+    },
+    {
+     "l": "C",
+     "t": "IRM de l'oropharynx",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'IRM complète le scanner pour les lésions situées au-dessus de l'os hyoïde et précise l'atteinte du voile, des muscles masticateurs et de la langue."
+    },
+    {
+     "l": "D",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les métastases osseuses sont moins fréquentes que les métastases pulmonaires, et cet examen ne fait pas partie du bilan d'extension d'un cancer de l'oropharynx."
+    },
+    {
+     "l": "E",
+     "t": "artériographie des membres inférieurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est indiquée qu'avant une reconstruction par lambeau osseux, ce qui n'est pas envisagé à ce stade."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-298-09",
+    "rang": "B",
+    "libelle": "Connaître l'indication de l'imagerie devant un cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour la cavité buccale, l'oropharynx et le sinus maxillaire, le bilan associe un scanner cervico-thoracique injecté et une IRM. La TEP-TDM est réservée aux adénopathies ≥ N2b, aux secteurs IV et V, aux métastases, au second primitif et au primitif inconnu.",
+   "raisonnement": "Le scanner cervico-thoracique est toujours demandé. L'IRM s'y ajoute pour toute lésion au-dessus de l'os hyoïde, ce qui est le cas de l'oropharynx. Écarter les examens d'extension à distance non prévus par la stratégie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0051",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "298-D01",
+   "enonce": "La panendoscopie avec biopsies conclut à un carcinome épidermoïde de l'amygdale droite. La recherche de l'HPV par immunohistochimie (p16) est positive. Quelles sont les affirmations exactes concernant ce type de cancer ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "survenue à un âge plus jeune que dans les formes alcoolo-tabagiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les cancers de l'oropharynx liés à l'HPV touchent des patients plus jeunes, vers 45 à 55 ans."
+    },
+    {
+     "l": "B",
+     "t": "intoxication alcoolo-tabagique indispensable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ces cancers surviennent chez des patients sans intoxication ; l'absence de tabac et d'alcool n'élimine pas un carcinome épidermoïde des VADS."
+    },
+    {
+     "l": "C",
+     "t": "meilleur pronostic",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les cancers induits par l'HPV ont un meilleur pronostic que les formes liées au tabac et à l'alcool."
+    },
+    {
+     "l": "D",
+     "t": "infection persistante par un HPV oncogène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le mécanisme est une infection persistante, le type 16 étant le plus en cause."
+    },
+    {
+     "l": "E",
+     "t": "incidence en baisse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les cancers de l'oropharynx HPV positifs, environ 40 % des cancers de l'oropharynx, sont en augmentation."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-04",
+    "rang": "B",
+    "libelle": "Connaître les généralités épidémiologiques des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome de l'oropharynx lié à l'HPV (type 16 surtout) représente environ 40 % des cancers de l'oropharynx. Il est en hausse, survient chez des patients plus jeunes (45 à 55 ans), avec un rapport hommes/femmes proche de 2, et son pronostic est meilleur.",
+   "raisonnement": "Ne pas confondre avec la forme alcoolo-tabagique. L'HPV 16 concerne l'oropharynx et pas la cavité buccale. Le profil du patient (49 ans, non fumeur) correspond à cette forme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0052",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "298-D01",
+   "enonce": "Le patient s'inquiète pour ses enfants : une fille de 12 ans et un fils de 24 ans, tous deux non vaccinés contre l'HPV. Quelles mesures de prévention proposez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vaccination anti-HPV du fils",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La vaccination concerne aussi les garçons, avec un rattrapage possible jusqu'à 26 ans depuis décembre 2025."
+    },
+    {
+     "l": "B",
+     "t": "préservatif comme protection contre l'HPV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HPV se transmet par simple contact : le préservatif ne protège pas de l'infection."
+    },
+    {
+     "l": "C",
+     "t": "vaccination anti-HPV de la fille",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La vaccination est recommandée dès 11 ans, chez la fille comme chez le garçon."
+    },
+    {
+     "l": "D",
+     "t": "vaccination du fils réservée aux moins de 19 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rattrapage vaccinal est possible jusqu'à 26 ans pour les filles et pour les garçons."
+    },
+    {
+     "l": "E",
+     "t": "report de la vaccination de la fille à l'entrée dans la vie sexuelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vaccination est proposée dès 11 ans, notamment par la campagne au collège en classe de 5e, avant l'exposition."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-10",
+    "rang": "A",
+    "libelle": "Connaître les généralités sur la prévention en cancérologie VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "La vaccination anti-HPV est une prévention primaire : dès 11 ans pour les filles et les garçons, avec rattrapage jusqu'à 26 ans depuis décembre 2025. L'HPV se transmet par simple contact et le préservatif ne protège pas.",
+   "raisonnement": "La vaccination est une mesure de prévention primaire des cancers de l'oropharynx liés à l'HPV. Deux pièges : la limiter aux filles, et croire que le préservatif protège.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0053",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "298-D01",
+   "enonce": "Une radiothérapie est décidée en réunion de concertation pluridisciplinaire. Le bilan dentaire avec panoramique retrouve plusieurs dents cariées, dont certaines sont à extraire. Le chirurgien-dentiste prévoit les soins et les avulsions avant le début de la radiothérapie. Quelle complication cette stratégie vise-t-elle à prévenir ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mucite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mucite est une toxicité aiguë, dès la 3e semaine de radiothérapie, qui n'est pas évitée par les avulsions."
+    },
+    {
+     "l": "B",
+     "t": "hypothyroïdie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie des toxicités de la radiothérapie cervicale, mais elle n'a aucun lien avec l'état dentaire."
+    },
+    {
+     "l": "C",
+     "t": "ostéoradionécrose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une avulsion sur un os irradié expose à l'ostéoradionécrose : les soins et avulsions sont donc faits avant la radiothérapie, avec des gouttières de fluoration."
+    },
+    {
+     "l": "D",
+     "t": "hyposialie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sécheresse buccale est liée à l'irradiation des glandes salivaires ; la radiothérapie conformationnelle avec modulation d'intensité aide à la récupération."
+    },
+    {
+     "l": "E",
+     "t": "radiodermite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La radiodermite est une toxicité cutanée aiguë qui régresse en un mois, sans lien avec les soins dentaires."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-10",
+    "rang": "A",
+    "libelle": "Connaître les généralités sur la prévention en cancérologie VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avant une radiothérapie des VADS, un bilan dentaire avec panoramique est indispensable : soins ou avulsions avant l'irradiation et gouttières de fluoration. L'objectif est de prévenir l'ostéoradionécrose, qui survient après une avulsion sur os irradié.",
+   "raisonnement": "Distinguer les toxicités aiguës (mucite, radiodermite, dysgueusie, hyposialie, hypothyroïdie) de la complication tardive osseuse. Seule l'ostéoradionécrose dépend du geste dentaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0054",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "298-D02",
+   "enonce": "L'examen retrouve sur le bord libre gauche de la langue mobile une ulcération de 2 cm, indolore, dure à la palpation, qui saigne au contact. Il existe une adénopathie sous-angulo-maxillaire gauche. Vous évoquez un carcinome épidermoïde de la langue mobile et recherchez des signes d'extension locale avancée. Quels sont les 2 signes à rechercher à l'examen ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "épistaxis unilatérale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'épistaxis unilatérale oriente vers une tumeur ethmoïdale ou du cavum, pas vers une extension d'un cancer de la langue."
+    },
+    {
+     "l": "B",
+     "t": "trismus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le trismus traduit un envahissement local avancé (T4) d'une tumeur de la cavité buccale."
+    },
+    {
+     "l": "C",
+     "t": "otite séromuqueuse unilatérale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le signe d'appel d'une tumeur du cavum, par dysfonction tubaire."
+    },
+    {
+     "l": "D",
+     "t": "trouble de la protraction linguale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un trouble de la protraction de la langue signe l'extension profonde d'une tumeur de la cavité buccale (T4)."
+    },
+    {
+     "l": "E",
+     "t": "exophtalmie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie des signes ophtalmologiques des tumeurs de l'ethmoïde."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la cavité buccale, les signes d'appel sont l'ulcération ou la tuméfaction indurée, le saignement au contact, la mobilité dentaire, avec des adénopathies sous-mentales ou sous-angulo-maxillaires. Un trismus et des troubles de la protraction linguale traduisent un stade T4.",
+   "raisonnement": "Chaque localisation a ses signes d'extension propres. Ne pas importer les signes du cavum (otite séreuse, paralysie oculomotrice) ou de l'ethmoïde (épistaxis, exophtalmie) dans un cancer de la langue.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0055",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "298-D02",
+   "enonce": "Une biopsie en consultation a été refusée par le patient ; le diagnostic de carcinome épidermoïde de la langue mobile est fortement suspecté, avec une adénopathie unique du secteur II gauche. Quels sont les 3 éléments à réaliser à ce stade pour confirmer le diagnostic et faire le bilan d'extension ? (3 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les métastases osseuses viennent après les métastases pulmonaires, et la scintigraphie ne fait pas partie du bilan d'extension standard."
+    },
+    {
+     "l": "B",
+     "t": "scanner cervico-thoracique injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est demandé dans tous les cas : extension aux tissus mous et à l'os, ganglions, métastases pulmonaires, tumeur synchrone."
+    },
+    {
+     "l": "C",
+     "t": "recherche de p16 sur la biopsie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le statut HPV est recherché dans les cancers de l'oropharynx ; l'HPV 16 n'est pas le facteur de la cavité buccale."
+    },
+    {
+     "l": "D",
+     "t": "IRM de la cavité buccale et de la mandibule",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle précise l'extension à la langue et l'atteinte médullaire de l'os, et elle est utile devant les artéfacts dentaires au scanner, fréquents ici."
+    },
+    {
+     "l": "E",
+     "t": "artériographie des membres inférieurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est demandée que si une reconstruction par lambeau osseux est prévue."
+    },
+    {
+     "l": "F",
+     "t": "bilan gériatrique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est prévu après 70 ans, et non à 64 ans."
+    },
+    {
+     "l": "G",
+     "t": "sérologie EBV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'EBV est le facteur étiologique du carcinome nasopharyngé, pas d'un cancer de la langue."
+    },
+    {
+     "l": "H",
+     "t": "panendoscopie des VADS sous anesthésie générale avec biopsies",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen du diagnostic de certitude, qui explore aussi cavité buccale, pharynx, larynx et œsophage supérieur pour chercher une tumeur synchrone."
+    },
+    {
+     "l": "I",
+     "t": "IRM de la base du crâne et cervicale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est indiquée pour le cavum, avec une TEP-TDM, et non pour un cancer de la langue."
+    },
+    {
+     "l": "J",
+     "t": "scanner thoracique low dose annuel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une modalité de surveillance après traitement ; le bilan initial utilise le scanner cervico-thoracique injecté."
+    },
+    {
+     "l": "K",
+     "t": "échographie hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les métastases sont surtout pulmonaires et le bilan ne comporte pas d'imagerie hépatique de principe."
+    },
+    {
+     "l": "L",
+     "t": "IRM cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est utile pour l'ethmoïde (orbite, sinus caverneux, cerveau), pas pour la langue."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-298-09",
+    "rang": "B",
+    "libelle": "Connaître l'indication de l'imagerie devant un cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "La preuve du cancer repose sur les biopsies au cours d'une panendoscopie des VADS sous anesthésie générale. Pour la cavité buccale, le bilan d'extension associe un scanner cervico-thoracique injecté et une IRM de la cavité buccale et de la mandibule, notamment en cas d'artéfacts dentaires.",
+   "raisonnement": "Hiérarchiser : preuve histologique, extension locale (scanner et IRM), puis recherche de tumeur synchrone. Écarter les examens propres à d'autres localisations (cavum, ethmoïde) et ceux qui ne sont pas indiqués sans conditions précises.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0056",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "298-D02",
+   "enonce": "La panendoscopie confirme un carcinome épidermoïde de la langue mobile. Elle découvre aussi une lésion de l'œsophage supérieur, dont la biopsie révèle un second carcinome épidermoïde primitif. Quel terme qualifie ce second cancer, découvert en même temps que le premier ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "synchrone",
+     "cancer synchrone",
+     "tumeur synchrone",
+     "second cancer synchrone",
+     "second primitif synchrone",
+     "tumeur primitive synchrone"
+    ],
+    "acceptables": [
+     "second cancer primitif",
+     "second primitif",
+     "cancer associé",
+     "tumeur associée"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-298-03",
+    "rang": "B",
+    "libelle": "Connaître l'histoire naturelle et les facteurs de risque des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Sous l'effet du tabac et de l'alcool, l'ensemble de la muqueuse est exposé et plusieurs tumeurs peuvent coexister dans les VADS, l'œsophage et le poumon. Les tumeurs découvertes simultanément sont dites synchrones, celles survenant plus tard métachrones (environ 20 % à 5 ans).",
+   "raisonnement": "Le terme dépend du moment de découverte : même bilan, synchrone ; plus tard, métachrone. C'est la raison de la panendoscopie complète et du scanner thoracique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0057",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "298-D02",
+   "enonce": "Le patient est pris en charge en cancérologie. Il décide d'arrêter l'alcool et vous demande au bout de combien de temps d'abstinence son risque de cancer des VADS sera comparable à celui d'une personne qui ne boit pas. Que répondez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "2 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce délai est trop court : le bénéfice n'apparaît qu'après plusieurs années d'arrêt."
+    },
+    {
+     "l": "B",
+     "t": "5 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. À 5 ans, le risque reste nettement supérieur à celui des non-buveurs."
+    },
+    {
+     "l": "C",
+     "t": "10 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. À 10 ans, le risque est diminué, mais il n'a pas encore rejoint celui des non-buveurs."
+    },
+    {
+     "l": "D",
+     "t": "20 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le risque baisse après 10 ans d'arrêt et devient comparable à celui des non-buveurs après 20 ans."
+    },
+    {
+     "l": "E",
+     "t": "30 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le risque est déjà comparable à celui des non-buveurs dès 20 ans d'arrêt."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-10",
+    "rang": "A",
+    "libelle": "Connaître les généralités sur la prévention en cancérologie VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'arrêt de l'alcool et du tabac constitue la prévention primaire des cancers des VADS. Le bénéfice de l'arrêt de l'alcool est progressif : risque diminué après 10 ans, comparable à celui des non-buveurs après 20 ans.",
+   "raisonnement": "Le piège est le seuil décalé : 10 ans correspond à la baisse du risque, 20 ans au retour au niveau de base.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0058",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "298-D03",
+   "enonce": "Vous suspectez un cancer des voies aérodigestives supérieures. Quel examen permet d'obtenir le diagnostic de certitude ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "panendoscopie",
+     "panendoscopie des voies aérodigestives supérieures",
+     "panendoscopie des VADS",
+     "panendoscopie sous anesthésie générale",
+     "panendoscopie avec biopsies",
+     "la panendoscopie"
+    ],
+    "acceptables": [
+     "biopsie",
+     "biopsies",
+     "endoscopie",
+     "biopsie sous anesthésie générale"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic de certitude repose sur des biopsies faites au cours d'une panendoscopie des VADS sous anesthésie générale. L'exploration couvre la cavité buccale, l'oropharynx, l'hypopharynx, le larynx et l'œsophage supérieur, avec un compte rendu schématisé, daté et signé.",
+   "raisonnement": "La preuve est histologique et l'exploration est complète, car des tumeurs synchrones sont possibles. Aucune imagerie ne remplace la biopsie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0059",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "298-D03",
+   "enonce": "La panendoscopie sous anesthésie générale avec biopsies confirme un carcinome épidermoïde de l'hypopharynx. Le dossier sera présenté en réunion de concertation pluridisciplinaire. Une radiothérapie est envisagée et aucune reconstruction par lambeau osseux n'est prévue. Quels sont les 4 éléments de préparation à prévoir avant le début du traitement ? (4 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "artériographie des membres inférieurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux reconstructions par lambeau osseux, qui ne sont pas prévues ici."
+    },
+    {
+     "l": "B",
+     "t": "bilan dentaire avec panoramique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il permet de prévoir les soins ou avulsions avant la radiothérapie, pour prévenir l'ostéoradionécrose."
+    },
+    {
+     "l": "C",
+     "t": "IRM de l'hypopharynx",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IRM s'ajoute au scanner pour les lésions situées au-dessus de l'os hyoïde ; le scanner cervico-thoracique suffit pour l'hypopharynx."
+    },
+    {
+     "l": "D",
+     "t": "bilan nutritionnel",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La dysphagie et l'amaigrissement de 6 kg imposent une évaluation nutritionnelle avant un traitement lourd."
+    },
+    {
+     "l": "E",
+     "t": "bilan gériatrique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est prévu après 70 ans, et le patient a 61 ans."
+    },
+    {
+     "l": "F",
+     "t": "recherche de p16 sur la biopsie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le statut HPV est recherché pour les cancers de l'oropharynx, pas pour l'hypopharynx alcoolo-tabagique."
+    },
+    {
+     "l": "G",
+     "t": "gouttières de fluoration",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles font partie de la préparation dentaire avant radiothérapie, avec les soins ou avulsions."
+    },
+    {
+     "l": "H",
+     "t": "scanner thoracique low dose annuel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une modalité de surveillance après traitement, pas de préparation."
+    },
+    {
+     "l": "I",
+     "t": "sérologie EBV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'EBV est le facteur du carcinome nasopharyngé, pas de l'hypopharynx."
+    },
+    {
+     "l": "J",
+     "t": "bilan addictologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À 120 g d'alcool par jour, le sevrage expose à un risque de delirium tremens qu'il faut anticiper."
+    },
+    {
+     "l": "K",
+     "t": "avulsions dentaires après la radiothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les avulsions sur os irradié exposent à l'ostéoradionécrose : elles se font avant l'irradiation."
+    },
+    {
+     "l": "L",
+     "t": "vaccination anti-HPV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une prévention primaire dès 11 ans, avec rattrapage jusqu'à 26 ans, et non une préparation à la radiothérapie."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-298-10",
+    "rang": "A",
+    "libelle": "Connaître les généralités sur la prévention en cancérologie VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avant le traitement d'un cancer des VADS, on réalise un bilan dentaire avec panoramique (soins ou avulsions avant radiothérapie, gouttières de fluoration), un bilan nutritionnel, respiratoire, cardiovasculaire, biologique et addictologique (risque de delirium tremens). Le bilan gériatrique est réservé aux plus de 70 ans.",
+   "raisonnement": "Sélectionner ce qui prépare le patient au traitement et à ses complications : dents, nutrition, sevrage. Écarter les examens propres à d'autres localisations, la surveillance et la prévention primaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0060",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "298-D03",
+   "enonce": "Le traitement est terminé, sans signe de récidive. Quelles sont les modalités de surveillance par imagerie à prévoir en l'absence de point d'appel ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner cervico-thoracique à 3 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'imagerie de référence de la surveillance après traitement d'un cancer de l'hypopharynx, du larynx, de l'oropharynx ou de la cavité buccale."
+    },
+    {
+     "l": "B",
+     "t": "IRM cervicale à 3 mois puis tous les 6 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce rythme concerne le cavum, avec une IRM pendant au moins 3 ans."
+    },
+    {
+     "l": "C",
+     "t": "scanner thoracique low dose tous les ans pendant 5 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il dépiste les métastases pulmonaires et un second primitif bronchique."
+    },
+    {
+     "l": "D",
+     "t": "TEP-TDM annuelle pendant 5 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TEP n'est demandée qu'en cas de suspicion de récidive ou selon le contexte, pas en surveillance de routine."
+    },
+    {
+     "l": "E",
+     "t": "scanner thoracique low dose après 5 ans en cas d'intoxication poursuivie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au-delà de 5 ans, il est poursuivi si l'intoxication continue ou si le tabac est arrêté depuis peu."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-298-09",
+    "rang": "B",
+    "libelle": "Connaître l'indication de l'imagerie devant un cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour la cavité buccale, l'oropharynx, le larynx et l'hypopharynx, la surveillance associe un scanner cervico-thoracique à 3 mois et un scanner thoracique low dose annuel pendant 5 ans. Il est prolongé au-delà de 5 ans si l'arrêt du tabac est récent ou l'intoxication poursuivie. Le cavum relève d'une IRM.",
+   "raisonnement": "Le rythme et l'examen dépendent de la localisation. Le risque de second cancer (20 % à 5 ans) justifie la surveillance thoracique, surtout si l'intoxication persiste.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0061",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "298-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un carcinome épidermoïde du larynx",
+    "information": "Il a arrêté de fumer il y a 3 ans",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     1,
+     12,
+     6,
+     1
+    ]
+   },
+   "objectif": {
+    "code": "OIC-298-03",
+    "rang": "B",
+    "libelle": "Connaître l'histoire naturelle et les facteurs de risque des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le larynx est le siège d'un carcinome épidermoïde dont le facteur de risque principal est le tabac. Pour le tabac, la durée d'exposition compte plus que la quantité, et un arrêt récent ne protège pas.",
+   "raisonnement": "Un arrêt du tabac datant de 3 ans ne modifie pas la probabilité d'un cancer du larynx chez un patient qui a fumé 45 paquets-années avec une lésion bourgeonnante. L'information a un effet quasi nul : le mode est à 0.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0062",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "298-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un cancer limité à l'étage glottique",
+    "information": "Une adénopathie jugulocarotidienne dure est palpée",
+    "echelle": "diagnostic",
+    "panel": [
+     2,
+     12,
+     5,
+     1,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-298-05",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques des cancers de la cavité buccale, des cancers nasosinusiens ou des cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer glottique se manifeste par une dysphonie précoce, sans adénopathie tant qu'il n'y a pas d'extension extraglottique.",
+   "raisonnement": "Une adénopathie jugulocarotidienne dure oriente vers une extension au-delà de la glotte, ce qui rend moins probable un cancer strictement glottique. L'effet est modéré (−1), car l'hypothèse n'est pas exclue.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "298-0063",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "298-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander une TEP-TDM",
+    "information": "Le scanner cervico-thoracique montre des adénopathies du secteur IV",
+    "echelle": "examen",
+    "panel": [
+     0,
+     0,
+     3,
+     7,
+     10
+    ]
+   },
+   "objectif": {
+    "code": "OIC-298-09",
+    "rang": "B",
+    "libelle": "Connaître l'indication de l'imagerie devant un cancers VADS"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour le larynx et l'hypopharynx, la TEP-TDM est demandée si l'atteinte ganglionnaire est ≥ N2b, si des adénopathies siègent dans les secteurs IV et V, ou en cas de métastases ou de second primitif.",
+   "raisonnement": "Des adénopathies du secteur IV rendent la TEP-TDM nettement plus utile, car elles correspondent à une indication du bilan d'extension. L'effet est net (+2 ou +1).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "298-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

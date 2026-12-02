@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "195",
  "titre": "Artérite à cellules géantes",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "195-D01",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale M. L., 76 ans, hypertendu et dyslipidémique, traité par amlodipine et statine. Il consulte pour des céphalées de la région temporale droite évoluant depuis trois semaines, que le paracétamol ne soulage pas. Il rapporte une fatigue, une perte de poids de 4 kg en deux mois et une gêne douloureuse à la mastication. Sa température est à 37,9 °C.",
+   "questions": [
+    "195-0085",
+    "195-0086",
+    "195-0087",
+    "195-0088",
+    "195-0089"
+   ],
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "195-D02",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation Mme B., 71 ans, retraitée, traitée par statine depuis plusieurs années pour une hypercholestérolémie. Elle se plaint depuis six semaines de douleurs des deux épaules et des deux cuisses, avec réveils nocturnes et raideur matinale supérieure à une heure. Elle a du mal à se lever d'un fauteuil. Elle signale une asthénie et une perte de 3 kg. Elle est apyrétique et n'a aucune céphalée.",
+   "questions": [
+    "195-0090",
+    "195-0091",
+    "195-0092",
+    "195-0093"
+   ],
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "195-D03",
+   "type": "KFP",
+   "enonce": "Vous accueillez aux urgences M. R., 79 ans, sans antécédent ophtalmologique, pour une baisse brutale et indolore de la vision de l'œil gauche apparue ce matin. L'œil est blanc. Il décrit des céphalées temporales depuis deux semaines et une asthénie. Le fond d'œil montre un œdème papillaire avec des hémorragies en flammèches péripapillaires. Aucun bilan biologique n'a encore été réalisé.",
+   "questions": [
+    "195-0094",
+    "195-0095",
+    "195-0096"
+   ],
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "195-D04",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation Mme T., 69 ans, pour des céphalées de la région temporale droite évoluant depuis 10 jours, associées à une asthénie et à une température à 38 °C. Elle ne signale aucun trouble visuel. L'examen neurologique est normal. Aucun bilan biologique n'a encore été réalisé.",
+   "questions": [
+    "195-0097",
+    "195-0098",
+    "195-0099"
+   ],
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "195-0001",
@@ -1992,6 +2052,4181 @@
    "origine": {
     "serie": "195-V1",
     "n": 32
+   }
+  },
+  {
+   "id": "195-0033",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle est la nature de l'artérite à cellules géantes ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vascularite nécrosante des petits vaisseaux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ACG touche les gros vaisseaux et ne comporte pas de nécrose fibrinoïde ; les vascularites nécrosantes relèvent d'un autre item."
+    },
+    {
+     "l": "B",
+     "t": "vascularite granulomateuse des gros vaisseaux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ACG est une vascularite granulomateuse des vaisseaux de gros calibre (aorte et ses branches), après 50 ans."
+    },
+    {
+     "l": "C",
+     "t": "rhumatisme inflammatoire des ceintures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la définition de la pseudo-polyarthrite rhizomélique, qui n'est pas une vascularite."
+    },
+    {
+     "l": "D",
+     "t": "vascularite nécrosante des vaisseaux de moyen calibre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ACG atteint les vaisseaux de gros calibre et son histologie est granulomateuse, sans nécrose."
+    },
+    {
+     "l": "E",
+     "t": "artériopathie dégénérative athéromateuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'athérome est une cause fréquente de NOIAA non artéritique, pas la définition de l'ACG, qui est une vascularite inflammatoire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de l'artérite à cellules géantes (ACG)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'artérite à cellules géantes (ex-maladie de Horton) est une vascularite granulomateuse des vaisseaux de gros calibre, c'est-à-dire l'aorte et ses branches. Elle survient après 50 ans, avec une atteinte prédominante des artères à destinée céphalique.",
+   "raisonnement": "Associer ACG à granulomateuse et gros calibre. Les propositions voisines décrivent d'autres calibres ou la PPR, qui est un rhumatisme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0034",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 72 ans pour une céphalée temporale récente, une asthénie et un amaigrissement. Vous évoquez une artérite à cellules géantes. Parmi les territoires suivants, lesquels sont atteints de façon prédominante dans cette maladie ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "branches de la carotide externe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les vaisseaux à destinée céphalique sont l'atteinte prédominante de l'ACG, dont les branches de la carotide externe (artère temporale)."
+    },
+    {
+     "l": "B",
+     "t": "aorte",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'aorte est un territoire classique de l'ACG (aortite, parfois asymptomatique)."
+    },
+    {
+     "l": "C",
+     "t": "artères axillaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les artères des membres supérieurs, sous-clavières et axillaires, sont atteintes dans l'ACG."
+    },
+    {
+     "l": "D",
+     "t": "capillaires glomérulaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ACG touche des vaisseaux de gros calibre, pas la microcirculation."
+    },
+    {
+     "l": "E",
+     "t": "artérioles cutanées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les artérioles relèvent des petits vaisseaux, non concernés par l'ACG."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de l'artérite à cellules géantes (ACG)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ACG atteint surtout les vaisseaux à destinée céphalique (carotide externe, carotide interne, vertébrales), l'aorte et les artères des membres supérieurs (sous-clavières, axillaires). Ce sont des vaisseaux de gros calibre.",
+   "raisonnement": "Retenir trois groupes : céphalique, aortique et membres supérieurs. Écarter tout ce qui relève de la microcirculation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0035",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 46 ans pour une douleur du bras gauche à l'effort, avec un souffle sous-clavier et un pouls radial gauche aboli. Un collègue propose une artérite à cellules géantes. Après quel âge cette maladie survient-elle ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "50 ans",
+     "plus de 50 ans",
+     "après 50 ans",
+     "cinquante ans",
+     "plus de cinquante ans",
+     "après cinquante ans",
+     "supérieur à 50 ans"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-195-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de l'artérite à cellules géantes (ACG)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ACG est une vascularite des sujets de plus de 50 ans. Avant 50 ans, une atteinte comparable des gros vaisseaux évoque plutôt l'artérite de Takayasu.",
+   "raisonnement": "Le seuil d'âge de 50 ans est un critère de définition de l'ACG ; une femme de 46 ans oriente vers une autre vascularite des gros vaisseaux.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle est la définition de la pseudo-polyarthrite rhizomélique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vascularite des gros vaisseaux du sujet âgé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'ACG ; la PPR n'est pas une vascularite."
+    },
+    {
+     "l": "B",
+     "t": "rhumatisme inflammatoire des ceintures scapulaire et pelvienne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La PPR est un rhumatisme inflammatoire des ceintures, chez le sujet de plus de 50 ans."
+    },
+    {
+     "l": "C",
+     "t": "myopathie inflammatoire proximale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les myosites sont un diagnostic différentiel de la PPR, avec des CK élevées ; la PPR est un rhumatisme."
+    },
+    {
+     "l": "D",
+     "t": "polyarthrite rhumatoïde du sujet âgé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La polyarthrite rhumatoïde à début rhizomélique est un diagnostic différentiel, avec FR et anti-CCP."
+    },
+    {
+     "l": "E",
+     "t": "arthrose des ceintures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PPR est inflammatoire, avec raideur matinale et syndrome inflammatoire biologique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-02",
+    "rang": "A",
+    "libelle": "Connaître la définition de la pseudo-polyarthrite rhizomélique (PPR)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR est un rhumatisme inflammatoire des ceintures scapulaire et pelvienne, du sujet de plus de 50 ans. Elle ne touche que l'appareil locomoteur et n'est pas une vascularite.",
+   "raisonnement": "Les deux mots clés sont inflammatoire et ceintures. Les autres propositions sont des maladies voisines, certaines étant de vrais diagnostics différentiels.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0037",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 68 ans pour des douleurs bilatérales des épaules et des cuisses, avec un dérouillage matinal prolongé, évoluant depuis 6 semaines, associées à une asthénie et un fébricule. Vous évoquez une pseudo-polyarthrite rhizomélique. Parmi les éléments suivants, lesquels caractérisent cette maladie ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rhumatisme inflammatoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La PPR est un rhumatisme de rythme inflammatoire."
+    },
+    {
+     "l": "B",
+     "t": "atteinte limitée à l'appareil locomoteur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La PPR ne touche que l'appareil locomoteur, à la différence de l'ACG."
+    },
+    {
+     "l": "C",
+     "t": "vascularite granulomateuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PPR n'est pas une vascularite ; c'est l'ACG qui est une vascularite granulomateuse."
+    },
+    {
+     "l": "D",
+     "t": "évolution érosive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PPR est non érosive et de bon pronostic."
+    },
+    {
+     "l": "E",
+     "t": "atteinte des artères temporales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une atteinte artérielle temporale relève de l'ACG, parfois associée à la PPR, mais ne fait pas partie de la PPR elle-même."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-02",
+    "rang": "A",
+    "libelle": "Connaître la définition de la pseudo-polyarthrite rhizomélique (PPR)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR est un rhumatisme inflammatoire des ceintures, sans atteinte vasculaire propre. Elle est non érosive et de bon pronostic. Elle est fréquemment associée à l'ACG, ce qui impose de rechercher cette dernière.",
+   "raisonnement": "Le tableau clinique est une PPR : il faut distinguer ce qui définit la PPR (rhumatisme, appareil locomoteur) de ce qui appartient à l'ACG associée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0038",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Une femme de 70 ans a une pseudo-polyarthrite rhizomélique typique, sans aucun signe d'artérite à cellules géantes. Quelle complication fonctionnelle grave menace les patients atteints d'ACG mais pas ceux atteints de PPR isolée ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "cécité",
+     "la cécité",
+     "perte de la vision",
+     "perte de vision",
+     "cécité irréversible"
+    ],
+    "acceptables": [
+     "baisse d'acuité visuelle",
+     "complications ophtalmologiques",
+     "complication ischémique",
+     "complications ischémiques",
+     "atteinte ophtalmologique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-02",
+    "rang": "A",
+    "libelle": "Connaître la définition de la pseudo-polyarthrite rhizomélique (PPR)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR n'est pas une vascularite : elle n'expose à aucun risque majeur et son pronostic est bon. L'ACG expose au risque de cécité par complications ischémiques.",
+   "raisonnement": "La différence essentielle entre les deux maladies se traduit par le risque majeur : cécité pour l'ACG, aucun risque majeur pour la PPR.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle est l'incidence annuelle approximative de l'artérite à cellules géantes chez les personnes de plus de 50 ans ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "1 pour 100",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cela correspondrait à une maladie fréquente, ce qui n'est pas le cas de l'ACG."
+    },
+    {
+     "l": "B",
+     "t": "1 pour 1 000",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est dix fois trop élevé par rapport à l'incidence réelle."
+    },
+    {
+     "l": "C",
+     "t": "1 pour 10 000",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'incidence est d'environ 1 pour 10 000 personnes de plus de 50 ans par an."
+    },
+    {
+     "l": "D",
+     "t": "1 pour 100 000",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ACG est peu fréquente mais pas à ce point ; c'est dix fois trop bas."
+    },
+    {
+     "l": "E",
+     "t": "1 pour 1 000 000",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cela correspondrait à une maladie ultra-rare, comme on peut le dire de l'artérite de Takayasu, pas de l'ACG."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-03",
+    "rang": "B",
+    "libelle": "Connaître les principales caractéristiques épidémiologiques de l'ACG et la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ACG est la vascularite la plus fréquente de l'adulte, mais reste peu fréquente : environ 1 pour 10 000 personnes de plus de 50 ans par an. Elle touche 4 femmes pour 1 homme.",
+   "raisonnement": "Retenir l'ordre de grandeur (10 000) ; les autres propositions décalent la puissance de 10.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0040",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous suivez une femme de 70 ans atteinte d'une pseudo-polyarthrite rhizomélique. Quelle proportion approximative des patients atteints de PPR présentent aussi une artérite à cellules géantes ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "20 %",
+     "20 pour cent",
+     "environ 20 %",
+     "20%",
+     "un cinquième",
+     "1 sur 5"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-195-03",
+    "rang": "B",
+    "libelle": "Connaître les principales caractéristiques épidémiologiques de l'ACG et la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les deux maladies sont fréquemment associées : une PPR est présente chez 40 à 60 % des patients atteints d'ACG, tandis qu'une ACG existe chez environ 20 % des patients atteints de PPR.",
+   "raisonnement": "Ne pas inverser les deux pourcentages : l'association est plus fréquente dans le sens ACG vers PPR que dans le sens PPR vers ACG.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0041",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un homme de 66 ans, chez qui vous diagnostiquez une pseudo-polyarthrite rhizomélique, s'étonne : il pensait cette maladie réservée aux femmes et très rare. Parmi les éléments épidémiologiques suivants, lesquels sont exacts ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "environ 4 femmes pour 1 homme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le sex-ratio est d'environ 4 femmes pour 1 homme dans la PPR comme dans l'ACG ; un homme peut donc être atteint."
+    },
+    {
+     "l": "B",
+     "t": "PPR 3 fois plus fréquente que l'ACG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La PPR est environ trois fois plus fréquente que l'ACG."
+    },
+    {
+     "l": "C",
+     "t": "ACG 3 fois plus fréquente que la PPR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'inverse : la PPR est la plus fréquente des deux."
+    },
+    {
+     "l": "D",
+     "t": "environ 9 femmes pour 1 homme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce sex-ratio est celui de l'artérite de Takayasu."
+    },
+    {
+     "l": "E",
+     "t": "prédominance masculine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prédominance est féminine."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-03",
+    "rang": "B",
+    "libelle": "Connaître les principales caractéristiques épidémiologiques de l'ACG et la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "ACG et PPR touchent environ 4 femmes pour 1 homme. La PPR est 3 fois plus fréquente que l'ACG, laquelle est la vascularite la plus fréquente de l'adulte. Le sex-ratio de 9/1 est celui de Takayasu.",
+   "raisonnement": "Les pièges sont l'inversion de la fréquence relative et la confusion du sex-ratio avec celui de Takayasu.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0042",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les signes suivants, lesquels sont observés dans l'atteinte céphalique de l'artérite à cellules géantes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hyperesthésie du cuir chevelu",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le signe du peigne."
+    },
+    {
+     "l": "B",
+     "t": "claudication intermittente de la mâchoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des signes céphaliques de l'ACG."
+    },
+    {
+     "l": "C",
+     "t": "artère temporale indurée ou sensible",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'examen des deux artères temporales peut retrouver une artère indurée, sensible, ou un pouls diminué voire aboli."
+    },
+    {
+     "l": "D",
+     "t": "céphalée calmée par le paracétamol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La céphalée de l'ACG résiste au paracétamol."
+    },
+    {
+     "l": "E",
+     "t": "céphalée occipitale ancienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La céphalée de l'ACG est temporale et d'apparition récente."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-04",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques fréquemment observés au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "La présentation de l'ACG est polymorphe, sans signe constant. L'atteinte céphalique associe une céphalée temporale récente résistant au paracétamol, une hyperesthésie du cuir chevelu, une claudication de la mâchoire et des anomalies de l'artère temporale.",
+   "raisonnement": "Décrire la céphalée type : temporale, récente, rebelle au paracétamol. Les caractéristiques inverses sont des pièges.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0043",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 69 ans pour une douleur du bras droit survenant à l'effort et cédant au repos depuis 2 mois, avec un amaigrissement de 4 kg et un fébricule. Le pouls radial droit est diminué. Vous évoquez une artérite à cellules géantes. Quels sont les 2 signes d'atteinte artérielle des membres supérieurs que vous recherchez en complément ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "souffle sous-clavier",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un souffle sous-clavier, huméral ou fémoral traduit l'atteinte des artères des membres."
+    },
+    {
+     "l": "B",
+     "t": "asymétrie tensionnelle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La pression artérielle est à comparer aux deux bras : une asymétrie traduit une sténose artérielle."
+    },
+    {
+     "l": "C",
+     "t": "hypertension artérielle rénovasculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HTA rénovasculaire est un signe de l'artérite de Takayasu, pas de l'atteinte des membres de l'ACG."
+    },
+    {
+     "l": "D",
+     "t": "carotidodynie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La douleur sur le trajet carotidien est décrite dans l'artérite de Takayasu."
+    },
+    {
+     "l": "E",
+     "t": "arthrite des poignets",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'arthrite distale est un signe rhumatologique de l'ACG, mais n'est pas un signe d'atteinte artérielle."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-195-04",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques fréquemment observés au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'atteinte des artères des membres, surtout supérieurs, se manifeste par une claudication intermittente, un souffle sous-clavier, huméral ou fémoral, un pouls diminué ou aboli et une asymétrie tensionnelle.",
+   "raisonnement": "La vignette décrit une claudication d'un membre ; il faut chercher les signes objectifs d'une sténose artérielle (souffle, asymétrie de PA) et écarter les signes propres à Takayasu.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0044",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes interne en neurologie. Une femme de 77 ans est hospitalisée pour un AVC ischémique avec déficit moteur et sensitif. Elle se plaint depuis 1 mois d'une céphalée temporale et sa VS est à 90 mm à la première heure. Vous suspectez une artérite à cellules géantes. Dans quel territoire cet AVC siège-t-il le plus probablement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "territoire vertébro-basilaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les AVC de l'ACG, environ 7 % des cas, touchent surtout le territoire vertébro-basilaire."
+    },
+    {
+     "l": "B",
+     "t": "territoire sylvien superficiel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas le territoire préférentiel dans l'ACG."
+    },
+    {
+     "l": "C",
+     "t": "territoire cérébral antérieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce territoire n'est pas le plus fréquent dans l'ACG."
+    },
+    {
+     "l": "D",
+     "t": "territoire choroïdien antérieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas le territoire préférentiel dans l'ACG."
+    },
+    {
+     "l": "E",
+     "t": "territoire cérébral postérieur uniquement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'atteinte est vertébro-basilaire dans son ensemble, pas limitée au territoire cérébral postérieur."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-04",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques fréquemment observés au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'AVC ischémique complique environ 7 % des ACG et siège surtout dans le territoire vertébro-basilaire. Il se manifeste par un déficit neurologique sensitif et/ou moteur.",
+   "raisonnement": "Ne pas écarter l'ACG parce que l'AVC est le motif d'hospitalisation. Le territoire préférentiel est vertébro-basilaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0045",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Chez un sujet de plus de 50 ans ayant une neuropathie optique ischémique antérieure aiguë inaugurale, quelle est la cause non artéritique la plus fréquente à évoquer ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "athérome",
+     "artériosclérose",
+     "athérosclérose",
+     "l'athérome",
+     "NOIAA non artéritique"
+    ],
+    "acceptables": [
+     "maladie athéromateuse",
+     "atteinte artérielle dégénérative"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-05",
+    "rang": "B",
+    "libelle": "Connaître les principaux diagnostics différentiels de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une NOIAA inaugurale, le principal diagnostic différentiel de l'ACG est l'athérome (NOIAA non artéritique), qui est aussi la cause la plus fréquente. La conduite reste la même : CRP et fibrinogène en urgence et corticoïdes au moindre doute.",
+   "raisonnement": "Il s'agit du diagnostic différentiel principal de la NOIAA. La fréquence de l'athérome ne dispense pas de rechercher l'ACG en urgence.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0046",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 71 ans pour un amaigrissement de 6 kg en 2 mois, un fébricule et une asthénie. La CRP est à 95 mg/L et la VS à 110 mm à la première heure. Il n'a ni céphalée ni signe vasculaire. Une forme fruste d'artérite à cellules géantes est évoquée. Quelles autres causes de ce syndrome inflammatoire prolongé évoquez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "endocardite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'infection, notamment l'endocardite, est une cause de syndrome inflammatoire prolongé à écarter."
+    },
+    {
+     "l": "B",
+     "t": "néoplasie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les néoplasies figurent parmi les autres causes de syndrome inflammatoire prolongé."
+    },
+    {
+     "l": "C",
+     "t": "pathologie thrombo-embolique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des causes à rechercher."
+    },
+    {
+     "l": "D",
+     "t": "hyperthyroïdie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est évoquée devant un tableau rhizomélique sans syndrome inflammatoire, pas devant un syndrome inflammatoire marqué."
+    },
+    {
+     "l": "E",
+     "t": "ostéomalacie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est évoquée en l'absence de syndrome inflammatoire, ce qui n'est pas le cas ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-05",
+    "rang": "B",
+    "libelle": "Connaître les principaux diagnostics différentiels de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une forme fruste est un syndrome inflammatoire prolongé isolé après 50 ans. Il faut éliminer les infections (dont l'endocardite), les néoplasies, la pathologie thrombo-embolique et les autres maladies inflammatoires, et prouver la vascularite (BAT ou imagerie) avant de conclure.",
+   "raisonnement": "Le point clé est le syndrome inflammatoire marqué : ce qui se voit sans inflammation (hyperthyroïdie, ostéomalacie) ne convient pas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0047",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge dans un service de médecine une femme de 74 ans traitée par corticoïdes depuis 48 heures pour une artérite à cellules géantes suspectée devant une céphalée temporale et un syndrome inflammatoire. Il n'y a aucune amélioration clinique ni biologique. Que faites-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "remise en cause du diagnostic",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence de corticosensibilité à 48 heures impose de remettre en cause l'ACG et de chercher une autre cause, notamment infectieuse ou néoplasique."
+    },
+    {
+     "l": "B",
+     "t": "majoration de la dose de corticoïdes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de réponse rapide est un argument contre le diagnostic, pas une indication d'augmenter la dose."
+    },
+    {
+     "l": "C",
+     "t": "poursuite du traitement sans modification",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de réponse à 48 heures doit faire reconsidérer le diagnostic."
+    },
+    {
+     "l": "D",
+     "t": "ajout de tocilizumab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tocilizumab est réservé aux rechutes ou à la cortico-dépendance."
+    },
+    {
+     "l": "E",
+     "t": "diagnostic de pseudo-polyarthrite rhizomélique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PPR répond aussi rapidement aux corticoïdes ; une non-réponse oriente vers une autre cause."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-05",
+    "rang": "B",
+    "libelle": "Connaître les principaux diagnostics différentiels de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans l'ACG comme dans la PPR, la réponse aux corticoïdes est rapide. En l'absence de corticosensibilité à 48 heures, le diagnostic doit être remis en cause et une autre cause recherchée.",
+   "raisonnement": "La corticosensibilité est un test diagnostique. Une absence de réponse ne se traite pas par une escalade thérapeutique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0048",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les manifestations suivantes, lesquelles sont des prodromes d'une atteinte visuelle définitive au cours de l'artérite à cellules géantes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "amaurose transitoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une perte de vision de quelques secondes à quelques minutes, complète ou partielle, prévient d'une atteinte définitive."
+    },
+    {
+     "l": "B",
+     "t": "diplopie transitoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle traduit une paralysie oculomotrice et fait partie des prodromes à rechercher."
+    },
+    {
+     "l": "C",
+     "t": "cécité irréversible",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la complication installée, non un prodrome."
+    },
+    {
+     "l": "D",
+     "t": "occlusion de l'artère centrale de la rétine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une complication ischémique plus rare, constituée, non un prodrome."
+    },
+    {
+     "l": "E",
+     "t": "hémorragie conjonctivale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas un prodrome ; l'œil est blanc dans la NOIAA."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-06",
+    "rang": "A",
+    "libelle": "Connaître les complications ophtalmologiques de l'ACG : amaurose brutale, paralysie oculomotrice"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'atteinte ophtalmologique expose à la cécité et constitue l'urgence de l'item. Les prodromes à rechercher sont l'amaurose transitoire et la diplopie transitoire (paralysie oculomotrice).",
+   "raisonnement": "Un prodrome précède l'atteinte définitive et se résout. Une complication déjà constituée n'est plus un prodrome.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0049",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin aux urgences. Une femme de 77 ans décrit un épisode de perte de la vision de l'œil droit pendant 3 minutes, survenu hier, avec une céphalée temporale depuis 15 jours. La CRP est à 90 mg/L. L'examen ophtalmologique est actuellement normal. Que faites-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "corticothérapie générale immédiate",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Devant un prodrome visuel, la corticothérapie est débutée en urgence, sans attendre la biopsie."
+    },
+    {
+     "l": "B",
+     "t": "biopsie d'artère temporale avant tout traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La biopsie ne doit pas retarder le traitement."
+    },
+    {
+     "l": "C",
+     "t": "aspirine seule en attendant l'imagerie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'aspirine seule ne remplace pas la corticothérapie, pierre angulaire du traitement."
+    },
+    {
+     "l": "D",
+     "t": "surveillance avec réévaluation à une semaine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'examen normal est trompeur : l'atteinte visuelle définitive peut survenir rapidement."
+    },
+    {
+     "l": "E",
+     "t": "avis ophtalmologique à distance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une urgence thérapeutique immédiate ; le traitement ne peut pas attendre."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-06",
+    "rang": "A",
+    "libelle": "Connaître les complications ophtalmologiques de l'ACG : amaurose brutale, paralysie oculomotrice"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'amaurose transitoire est un prodrome de cécité définitive. Devant ce prodrome après 50 ans, la corticothérapie est débutée en urgence sans attendre la biopsie, avec CRP et fibrinogène en urgence et corticoïdes au moindre doute.",
+   "raisonnement": "Le fond d'œil normal est rassurant à tort : le prodrome suffit à déclencher le traitement immédiat.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0050",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 74 ans consulte aux urgences pour une baisse brutale de l'acuité visuelle de l'œil gauche constatée au réveil, avec une céphalée temporale. Vous évoquez une neuropathie optique ischémique antérieure aiguë d'origine artéritique. Quels sont les 2 éléments attendus à l'examen ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "œil blanc et indolore",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'œil est blanc et indolore dans la NOIAA de l'ACG."
+    },
+    {
+     "l": "B",
+     "t": "œil rouge et douloureux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'œil est blanc et indolore, ce qui distingue la NOIAA des atteintes oculaires inflammatoires douloureuses."
+    },
+    {
+     "l": "C",
+     "t": "fond d'œil normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le fond d'œil montre un œdème papillaire."
+    },
+    {
+     "l": "D",
+     "t": "œdème papillaire avec hémorragies en flammèches",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le fond d'œil montre un œdème papillaire et des hémorragies en flammèches péripapillaires."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-195-06",
+    "rang": "A",
+    "libelle": "Connaître les complications ophtalmologiques de l'ACG : amaurose brutale, paralysie oculomotrice"
+   },
+   "hors_objectifs": null,
+   "contexte": "La NOIAA est liée à l'atteinte des artères ciliaires courtes, qui vascularisent la tête du nerf optique. La baisse d'acuité est brutale, unilatérale, souvent définitive. L'œil est blanc et indolore, et le fond d'œil montre un œdème papillaire avec des hémorragies en flammèches.",
+   "raisonnement": "La douleur et la rougeur n'existent pas dans la NOIAA. Associer la baisse brutale à un fond d'œil anormal avec œdème papillaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0051",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les anomalies biologiques suivantes, lesquelles sont fréquemment retrouvées au cours de l'artérite à cellules géantes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "élévation de la CRP et du fibrinogène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un syndrome inflammatoire est présent dans plus de 95 % des cas."
+    },
+    {
+     "l": "B",
+     "t": "anémie inflammatoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une anémie d'origine inflammatoire est fréquente à l'hémogramme."
+    },
+    {
+     "l": "C",
+     "t": "thrombocytose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La thrombocytose inflammatoire est fréquente."
+    },
+    {
+     "l": "D",
+     "t": "thrombopénie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hémogramme montre une thrombocytose, non une thrombopénie."
+    },
+    {
+     "l": "E",
+     "t": "polyglobulie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'anomalie des globules rouges est une anémie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-07",
+    "rang": "A",
+    "libelle": "Connaître les signes biologiques fréquents au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ACG s'accompagne d'un syndrome inflammatoire dans plus de 95 % des cas, d'une anémie et/ou d'une thrombocytose inflammatoires, et parfois d'une cholestase anictérique.",
+   "raisonnement": "Les anomalies de l'hémogramme sont celles d'une inflammation : anémie et thrombocytose.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0052",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 72 ans pour une céphalée temporale récente et une asthénie. Vous suspectez une artérite à cellules géantes et souhaitez explorer le syndrome inflammatoire en dosant une protéine rapide et une protéine lente. Quels sont les 2 dosages à prescrire ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "CRP",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La CRP est la protéine inflammatoire rapide à doser."
+    },
+    {
+     "l": "B",
+     "t": "fibrinogène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le fibrinogène, comme la VS, est une protéine lente de l'inflammation."
+    },
+    {
+     "l": "C",
+     "t": "procalcitonine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas le dosage de référence pour le syndrome inflammatoire de l'ACG."
+    },
+    {
+     "l": "D",
+     "t": "créatine kinase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les CK explorent les myosites et la toxicité des statines, pas l'inflammation."
+    },
+    {
+     "l": "E",
+     "t": "TSH",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TSH cherche une hyperthyroïdie dans le diagnostic différentiel de la PPR."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-195-07",
+    "rang": "A",
+    "libelle": "Connaître les signes biologiques fréquents au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome inflammatoire se définit par l'élévation de 2 protéines de l'inflammation, ou de la VS et d'une protéine. Il faut doser une protéine rapide (CRP) et une lente (VS, fibrinogène). Son absence rend le diagnostic improbable.",
+   "raisonnement": "La demande est un couple rapide-lent. Éliminer les dosages relevant d'autres diagnostics (myosite, thyroïde, infection).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0053",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 75 ans chez qui vous suspectez une artérite à cellules géantes. Le bilan montre une CRP élevée, des γGT à 3 fois la normale, des phosphatases alcalines à 2 fois la normale, une bilirubine et des transaminases normales. Comment interprétez-vous le bilan hépatique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cholestase anictérique compatible avec une ACG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'élévation des γGT et des PAL avec bilirubine normale est une cholestase anictérique, qui fait partie du tableau de l'ACG."
+    },
+    {
+     "l": "B",
+     "t": "cholestase ictérique par obstacle biliaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La bilirubine est normale : la cholestase est anictérique."
+    },
+    {
+     "l": "C",
+     "t": "cytolyse hépatique inflammatoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les transaminases sont normales ; il n'y a pas de cytolyse."
+    },
+    {
+     "l": "D",
+     "t": "hépatite médicamenteuse au paracétamol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une cholestase, sans cytolyse. L'ACG explique les anomalies."
+    },
+    {
+     "l": "E",
+     "t": "argument contre le diagnostic d'ACG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette anomalie est fréquente dans l'ACG et n'est pas un argument contre."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-07",
+    "rang": "A",
+    "libelle": "Connaître les signes biologiques fréquents au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan hépatique de l'ACG montre une cholestase anictérique : élévation des γGT et des phosphatases alcalines, bilirubine normale. Elle fait partie du tableau et n'est pas un argument contre le diagnostic.",
+   "raisonnement": "Lire le profil : γGT et PAL augmentées, bilirubine et transaminases normales. Ne pas rejeter l'ACG devant une anomalie hépatique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0054",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est l'examen de référence pour confirmer le diagnostic d'artérite à cellules géantes ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "biopsie d'artère temporale",
+     "biopsie de l'artère temporale",
+     "biopsie de l'artère temporale",
+     "biopsie temporale",
+     "biopsie artérielle temporale"
+    ],
+    "acceptables": [
+     "biopsie",
+     "imagerie vasculaire"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires utiles pour confirmer le diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic est confirmé par la biopsie d'artère temporale, examen de référence, et/ou par l'imagerie vasculaire. La biopsie se fait sous anesthésie locale, du côté le plus symptomatique.",
+   "raisonnement": "La biopsie de l'artère temporale est l'examen de référence, même si elle ne conditionne pas le début du traitement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0055",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous prenez en charge une femme de 76 ans chez qui vous suspectez une artérite à cellules géantes, traitée par corticoïdes depuis hier. Vous demandez une imagerie vasculaire. Quels sont les 2 résultats en faveur du diagnostic ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "épaississement hypoéchogène de la paroi temporale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le signe du halo à l'écho-Doppler des artères temporales."
+    },
+    {
+     "l": "B",
+     "t": "hypermétabolisme des parois vasculaires au TEP-TDM",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le TEP-TDM au 18F-FDG montre un hypermétabolisme pariétal."
+    },
+    {
+     "l": "C",
+     "t": "paroi temporale hyperéchogène à l'écho-Doppler",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'épaississement de la paroi est hypoéchogène."
+    },
+    {
+     "l": "D",
+     "t": "épaississement pariétal excentrique à l'angio-IRM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'épaississement est circonférentiel et homogène, supérieur à 3 mm."
+    },
+    {
+     "l": "E",
+     "t": "hypométabolisme des parois vasculaires au TEP-TDM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un hypermétabolisme qui est recherché."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-195-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires utiles pour confirmer le diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'imagerie vasculaire confirme l'ACG : écho-Doppler (halo hypoéchogène, opérateur entraîné), angio-TDM ou angio-IRM (épaississement circonférentiel et homogène > 3 mm), TEP-TDM (hypermétabolisme). L'écho-Doppler des membres n'explore pas l'aorte.",
+   "raisonnement": "Chaque distracteur modifie une seule variable du signe réel : échogénicité, forme de l'épaississement ou sens du métabolisme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0056",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez en service de médecine un homme de 71 ans avec une céphalée temporale récente, une VS à 95 mm et une CRP à 80 mg/L, traité par corticoïdes dès son admission. La biopsie d'artère temporale, réalisée au 5e jour du côté le plus symptomatique, est normale. Quelle est votre conclusion ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "diagnostic d'ACG non éliminé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte est segmentaire et focale : la biopsie est normale dans environ un tiers des cas et ne permet pas d'écarter l'ACG."
+    },
+    {
+     "l": "B",
+     "t": "diagnostic d'ACG éliminé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une biopsie normale n'élimine pas le diagnostic."
+    },
+    {
+     "l": "C",
+     "t": "arrêt de la corticothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement ne dépend pas du résultat de la biopsie."
+    },
+    {
+     "l": "D",
+     "t": "diagnostic de PPR isolée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La céphalée temporale récente oriente vers l'ACG ; une biopsie normale ne permet pas de conclure à une PPR."
+    },
+    {
+     "l": "E",
+     "t": "diagnostic d'artérite de Takayasu",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient a plus de 50 ans, ce qui oriente vers l'ACG et non vers Takayasu, qui débute avant 50 ans."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires utiles pour confirmer le diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "La biopsie d'artère temporale est normale dans environ un tiers des ACG car l'atteinte est segmentaire et focale. Une biopsie négative n'élimine pas le diagnostic. Les lésions persistent des mois sous corticoïdes, mais la sensibilité baisse après 2 semaines de traitement.",
+   "raisonnement": "Piège classique : conclure à l'absence de maladie devant une biopsie normale. Le contexte clinique et biologique reste évocateur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0057",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle classe thérapeutique constitue la pierre angulaire du traitement de l'artérite à cellules géantes, à instaurer dès la suspicion diagnostique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "corticothérapie par voie générale",
+     "corticothérapie",
+     "corticoïdes",
+     "corticostéroïdes",
+     "glucocorticoïdes",
+     "corticothérapie générale",
+     "corticoïdes par voie générale"
+    ],
+    "acceptables": [
+     "prednisone",
+     "méthylprednisolone",
+     "prednisolone"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de l'ACG et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans l'artérite à cellules géantes, le traitement repose sur une corticothérapie par voie générale. Elle est instaurée immédiatement devant le soupçon, avant la biopsie, afin d'éviter les complications ischémiques, notamment oculaires. Elle est suivie d'une décroissance progressive avec un sevrage vers 18 mois.",
+   "raisonnement": "Question de connaissance socle : la base du traitement est la corticothérapie générale, débutée sans attendre la preuve histologique. Les traitements d'épargne ne viennent qu'en cas de rechute ou de cortico-dépendance.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0058",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous suivez en consultation de médecine interne une femme de 74 ans atteinte d'une artérite à cellules géantes, sans complication ischémique, traitée par prednisone depuis 9 mois. Lors de la décroissance, les céphalées temporales réapparaissent et la CRP remonte à 60 mg/L. Quels sont les 2 traitements à envisager pour cette rechute ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cyclophosphamide",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il ne figure pas parmi les options validées pour la rechute de l'ACG, qui repose sur le tocilizumab ou le méthotrexate."
+    },
+    {
+     "l": "B",
+     "t": "tocilizumab",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Anticorps monoclonal anti-récepteur de l'IL-6 ayant une AMM dans l'ACG, il est proposé en cas de rechute ou de cortico-dépendance."
+    },
+    {
+     "l": "C",
+     "t": "aspirine à dose antiagrégante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'aspirine vise la prévention des complications ischémiques (systématique si complication ischémique, à discuter sinon) ; elle ne traite pas une rechute."
+    },
+    {
+     "l": "D",
+     "t": "méthotrexate",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est utilisé hors AMM comme alternative d'épargne cortisonique en cas de rechute ou de cortico-dépendance."
+    },
+    {
+     "l": "E",
+     "t": "hydroxychloroquine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas un traitement de la rechute de l'ACG ; les options sont le tocilizumab et le méthotrexate."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-195-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de l'ACG et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Environ la moitié des ACG rechutent lors de la décroissance des corticoïdes. En cas de rechute ou de cortico-dépendance, on associe le tocilizumab (anti-récepteur de l'IL-6, avec AMM) ou le méthotrexate (hors AMM). L'aspirine relève d'une autre indication : la prévention ischémique.",
+   "raisonnement": "Il s'agit d'une rechute à la décroissance : on cherche les traitements d'épargne cortisonique. Le piège est l'aspirine, utile en cas d'ischémie mais pas pour contrôler la maladie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0059",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 76 ans atteint d'une artérite à cellules géantes, traité depuis 14 mois par prednisone, actuellement à 8 mg/j. Il est asymptomatique : pas de céphalée, de fièvre ni de douleur des ceintures. Le bilan de contrôle montre une CRP à 48 mg/L, alors qu'elle était normale depuis 6 mois. Que faites-vous en premier ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "augmentation de la dose de prednisone",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans signe clinique de rechute, une remontée isolée de la CRP ne justifie pas d'intensifier la corticothérapie avant d'avoir écarté une infection."
+    },
+    {
+     "l": "B",
+     "t": "recherche d'une infection",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un syndrome inflammatoire qui réapparaît sans signe clinique évoque d'abord une infection, masquée par les corticoïdes."
+    },
+    {
+     "l": "C",
+     "t": "introduction du tocilizumab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'adresse à une rechute avérée ou à une cortico-dépendance, pas à une CRP isolée non expliquée."
+    },
+    {
+     "l": "D",
+     "t": "nouvelle biopsie d'artère temporale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'a pas de place dans l'exploration d'une remontée biologique isolée, et le diagnostic d'ACG est déjà établi."
+    },
+    {
+     "l": "E",
+     "t": "TEP-TDM au 18F-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'imagerie vasculaire n'est pas la première étape tant qu'une cause infectieuse n'a pas été recherchée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de l'ACG et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Sous corticothérapie prolongée, le risque infectieux est accru et les signes d'infection peuvent être atténués. Quand le syndrome inflammatoire réapparaît sans manifestation clinique de rechute, la première hypothèse est l'infection.",
+   "raisonnement": "Le piège est de conclure à une rechute biologique et d'augmenter les corticoïdes. Il faut d'abord éliminer une infection, d'autant que le patient est asymptomatique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0060",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Chez un sujet de plus de 50 ans, quelle durée minimale d'évolution des douleurs de ceintures, exprimée en mois, est retenue pour évoquer une pseudo-polyarthrite rhizomélique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "1 mois",
+     "un mois",
+     "plus d'un mois",
+     "plus de 1 mois",
+     "plus de un mois"
+    ],
+    "acceptables": [
+     "4 semaines",
+     "quatre semaines"
+    ],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-195-10",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques de la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR touche les sujets de plus de 50 ans. Elle se manifeste par des douleurs rhizoméliques bilatérales et symétriques de rythme inflammatoire, avec raideur matinale et impotence. L'évolution dure depuis plus d'un mois.",
+   "raisonnement": "Il suffit de se rappeler que le tableau est installé depuis plus d'un mois ; ce critère de durée sépare la PPR d'un épisode aigu récent.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 28,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0061",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 71 ans pour des douleurs des épaules et des cuisses évoluant depuis 2 mois. Elles sont bilatérales, réveillent la nuit, avec un dérouillage matinal de 90 minutes. Elle a perdu 4 kg et se plaint d'asthénie. La CRP est à 55 mg/L. Il n'y a ni céphalée ni trouble visuel. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ostéomalacie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est évoquée devant des douleurs de ceintures sans syndrome inflammatoire ; ici la CRP est élevée."
+    },
+    {
+     "l": "B",
+     "t": "artérite de Takayasu",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle débute avant 50 ans et se manifeste par une atteinte artérielle (pouls abolis, souffles), absente ici."
+    },
+    {
+     "l": "C",
+     "t": "pseudo-polyarthrite rhizomélique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Douleurs rhizoméliques bilatérales de rythme inflammatoire, raideur matinale, évolution de plus d'un mois, signes généraux et syndrome inflammatoire après 50 ans."
+    },
+    {
+     "l": "D",
+     "t": "endocardite subaiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle associe fièvre, syndrome inflammatoire et arthromyalgies ; ici il n'y a pas de fièvre et le tableau est typique de ceintures."
+    },
+    {
+     "l": "E",
+     "t": "artérite à cellules géantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans céphalée, trouble visuel ni autre signe vasculaire, le tableau limité à l'appareil locomoteur est celui de la PPR."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-10",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques de la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR associe chez le sujet de plus de 50 ans des douleurs articulaires rhizoméliques bilatérales et symétriques, de rythme inflammatoire, avec raideur matinale, évoluant depuis plus d'un mois. Les signes généraux (asthénie, anorexie, amaigrissement, fébricule) sont fréquents, de même qu'un syndrome inflammatoire.",
+   "raisonnement": "Les indices discriminants sont l'âge, le caractère bilatéral des ceintures, le rythme inflammatoire, la raideur matinale et la durée. L'absence de signe céphalique ou visuel écarte une ACG associée à ce stade.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 29,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0062",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 66 ans, tabagique sevré et traité pour une hypertension, adressé pour des douleurs bilatérales des ceintures évoluant depuis 7 semaines, évocatrices d'une pseudo-polyarthrite rhizomélique. Il n'a ni céphalée ni douleur des petites articulations des mains. Parmi les éléments suivants, lesquels sont attendus dans cette maladie ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "asthénie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les signes généraux sont fréquents dans la PPR : asthénie, anorexie, amaigrissement."
+    },
+    {
+     "l": "B",
+     "t": "élévation des créatine kinase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les CK sont normales dans la PPR ; leur élévation orienterait vers une myosite ou une toxicité des statines."
+    },
+    {
+     "l": "C",
+     "t": "érosions radiographiques des épaules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PPR est non érosive et les radiographies des épaules et du bassin sont normales."
+    },
+    {
+     "l": "D",
+     "t": "amaigrissement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie des signes généraux fréquents de la PPR."
+    },
+    {
+     "l": "E",
+     "t": "syndrome inflammatoire biologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un syndrome inflammatoire d'intensité variable est attendu dans la PPR ; son absence est un argument contre le diagnostic."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-10",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques de la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la PPR, les signes généraux (asthénie, anorexie, amaigrissement, parfois fébricule) sont fréquents et s'accompagnent d'un syndrome inflammatoire d'intensité variable. La maladie est non érosive et ne touche que l'appareil locomoteur.",
+   "raisonnement": "Il faut distinguer ce qui appartient au tableau (signes généraux, syndrome inflammatoire) de ce qui n'en fait pas partie (érosions, CK élevées). Le piège est de confondre PPR et myosite ou polyarthrite érosive.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 30,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0063",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 69 ans pour des douleurs inflammatoires bilatérales des ceintures évoluant depuis 6 semaines, évocatrices d'une pseudo-polyarthrite rhizomélique. Quelle vascularite faut-il rechercher systématiquement chez cette patiente ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "artérite à cellules géantes",
+     "maladie de Horton",
+     "artérite temporale",
+     "Horton"
+    ],
+    "acceptables": [
+     "ACG"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-11",
+    "rang": "B",
+    "libelle": "Connaître les principaux diagnostics différentiels de la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR est un diagnostic d'élimination. L'artérite à cellules géantes doit être recherchée devant toute PPR, avec biopsie d'artère temporale en présence d'un signe évocateur. Les deux maladies sont fréquemment associées, mais ni la dose de corticoïdes ni l'urgence ne sont les mêmes.",
+   "raisonnement": "Le diagnostic différentiel à rechercher dans tous les cas est l'ACG, car elle expose au risque de cécité et change la prise en charge.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 31,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0064",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 73 ans pour des douleurs bilatérales des épaules et des cuisses depuis 2 mois, avec une impotence matinale. Il n'a ni fièvre ni céphalée. La CRP et le fibrinogène sont normaux. Quels sont les 2 diagnostics à évoquer en priorité ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "endocardite subaiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'accompagne de fièvre et d'un syndrome inflammatoire, absents ici."
+    },
+    {
+     "l": "B",
+     "t": "artérite à cellules géantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un syndrome inflammatoire est présent dans plus de 95 % des ACG ; son absence rend le diagnostic improbable."
+    },
+    {
+     "l": "C",
+     "t": "ostéomalacie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est évoquée devant des douleurs de ceintures sans syndrome inflammatoire."
+    },
+    {
+     "l": "D",
+     "t": "pseudo-polyarthrite rhizomélique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de syndrome inflammatoire est un argument contre la PPR."
+    },
+    {
+     "l": "E",
+     "t": "hyperthyroïdie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des diagnostics à évoquer sans syndrome inflammatoire, avec dosage de la TSH."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-195-11",
+    "rang": "B",
+    "libelle": "Connaître les principaux diagnostics différentiels de la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "En l'absence de syndrome inflammatoire, la PPR est peu probable. Les diagnostics à évoquer sont alors l'ostéomalacie et l'hyperthyroïdie (TSH). La PPR reste un diagnostic d'élimination, et l'ACG exige un syndrome inflammatoire.",
+   "raisonnement": "La normalité de la CRP et du fibrinogène écarte ACG et endocardite et affaiblit fortement la PPR : il faut se tourner vers les causes sans inflammation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 32,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0065",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 71 ans adressé pour suspicion de pseudo-polyarthrite rhizomélique : douleurs des cuisses et des fesses depuis 6 semaines, sans douleur des épaules, avec raideur matinale, amaigrissement de 10 kg, asthénie majeure et CRP à 80 mg/L. Quels éléments de cette présentation vont à l'encontre du diagnostic de PPR ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "raideur matinale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La raideur matinale fait partie du tableau habituel de la PPR."
+    },
+    {
+     "l": "B",
+     "t": "épaules épargnées",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence d'atteinte des épaules est un argument contre une PPR."
+    },
+    {
+     "l": "C",
+     "t": "âge supérieur à 50 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PPR touche les sujets de plus de 50 ans."
+    },
+    {
+     "l": "D",
+     "t": "signes généraux intenses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un amaigrissement important et une asthénie majeure sont atypiques et orientent vers une néoplasie ou une autre cause."
+    },
+    {
+     "l": "E",
+     "t": "syndrome inflammatoire biologique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est attendu dans la PPR ; c'est son absence qui irait contre le diagnostic."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-11",
+    "rang": "B",
+    "libelle": "Connaître les principaux diagnostics différentiels de la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les arguments contre une PPR sont les signes généraux intenses, l'absence de syndrome inflammatoire, les épaules épargnées et la réponse incomplète aux faibles doses de corticoïdes. Les néoplasies (myélome, métastases osseuses, syndrome paranéoplasique) font partie des diagnostics différentiels.",
+   "raisonnement": "Il faut trier les éléments typiques de la PPR (raideur matinale, âge, inflammation) de ceux qui s'en écartent (épaules épargnées, altération importante de l'état général).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 33,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0066",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Dans une pseudo-polyarthrite rhizomélique typique, quel résultat est attendu au bilan initial ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "créatine kinase élevée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les CK sont normales dans la PPR ; une élévation évoque une myosite ou une toxicité musculaire des statines."
+    },
+    {
+     "l": "B",
+     "t": "créatine kinase normale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La normalité des CK est attendue et permet d'écarter myosite et toxicité des statines."
+    },
+    {
+     "l": "C",
+     "t": "TSH abaissée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TSH est normale dans la PPR ; une anomalie évoque une dysthyroïdie."
+    },
+    {
+     "l": "D",
+     "t": "érosions radiographiques des épaules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PPR est non érosive et les radiographies des épaules et du bassin sont normales."
+    },
+    {
+     "l": "E",
+     "t": "anti-CCP à taux élevé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Des anti-CCP élevés orientent vers une polyarthrite rhumatoïde, pas vers une PPR."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-12",
+    "rang": "B",
+    "libelle": "Connaître les principaux examens complémentaires utiles au diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan de la PPR comprend hémogramme, CRP et fibrinogène (ou VS), électrophorèse des protéines sériques, CK, TSH, FR et anti-CCP, radiographies des épaules et du bassin. Les CK, la TSH et les radiographies sont normales ; le syndrome inflammatoire est présent.",
+   "raisonnement": "Les examens servent surtout à écarter les diagnostics différentiels : un résultat anormal pour CK, TSH ou radiographies remet en cause la PPR.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 34,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0067",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 72 ans présentant des douleurs inflammatoires des ceintures depuis 2 mois, sans signe d'artérite à cellules géantes, et traitée par statine depuis 4 ans. Vous voulez étayer le diagnostic de pseudo-polyarthrite rhizomélique et écarter les principaux diagnostics différentiels. Quels examens prescrivez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biopsie d'artère temporale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée à la présence d'un signe évocateur d'ACG, absent ici."
+    },
+    {
+     "l": "B",
+     "t": "CRP et fibrinogène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils documentent le syndrome inflammatoire attendu dans la PPR."
+    },
+    {
+     "l": "C",
+     "t": "électromyogramme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il ne fait pas partie du bilan utile ; la recherche de myosite ou de toxicité des statines passe par le dosage des CK."
+    },
+    {
+     "l": "D",
+     "t": "créatine kinase",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est normale dans la PPR et écarte myosite et toxicité musculaire des statines, ici pertinente."
+    },
+    {
+     "l": "E",
+     "t": "TSH",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est normale dans la PPR et permet d'écarter une hyperthyroïdie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-12",
+    "rang": "B",
+    "libelle": "Connaître les principaux examens complémentaires utiles au diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les examens utiles au diagnostic de PPR sont l'hémogramme, la CRP et le fibrinogène (ou la VS), l'électrophorèse des protéines sériques, les CK, la TSH, le FR et les anti-CCP, et les radiographies des épaules et du bassin. Aucun n'est spécifique : la PPR reste un diagnostic d'élimination.",
+   "raisonnement": "Le traitement par statine impose les CK. Les examens invasifs (biopsie temporale) ne sont justifiés que par des signes évocateurs d'ACG, ce qui n'est pas le cas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 35,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0068",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 77 ans pour des douleurs inflammatoires des ceintures évoluant depuis 2 mois, sans arthrite. Le facteur rhumatoïde est faiblement positif. Vous voulez discuter une polyarthrite rhumatoïde à début rhizomélique. Quel examen complémentaire plus spécifique demandez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "anticorps antinucléaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils ne font pas partie du bilan de la PPR décrit ; la recherche de polyarthrite rhumatoïde repose sur le FR et les anti-CCP."
+    },
+    {
+     "l": "B",
+     "t": "anticorps anti-CCP",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils sont bien plus spécifiques que le FR : environ 30 % des sujets âgés ont un FR positif sans polyarthrite rhumatoïde."
+    },
+    {
+     "l": "C",
+     "t": "répétition du facteur rhumatoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un FR positif est fréquent chez le sujet âgé sans polyarthrite ; le répéter n'apporte pas de spécificité."
+    },
+    {
+     "l": "D",
+     "t": "biopsie synoviale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas un examen du bilan de la PPR."
+    },
+    {
+     "l": "E",
+     "t": "TEP-TDM au 18F-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il sert à l'exploration vasculaire de l'ACG, pas à discuter une polyarthrite rhumatoïde."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-12",
+    "rang": "B",
+    "libelle": "Connaître les principaux examens complémentaires utiles au diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le facteur rhumatoïde et les anti-CCP sont dosés pour rechercher une polyarthrite rhumatoïde à début rhizomélique, plus fréquente chez le sujet âgé. Environ 30 % des sujets âgés ont un FR positif sans polyarthrite rhumatoïde ; les anti-CCP sont bien plus spécifiques.",
+   "raisonnement": "Le piège est de conclure à une polyarthrite devant un FR isolé. Il faut chercher le marqueur le plus spécifique, les anti-CCP.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 36,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0069",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous prenez en charge une femme de 70 ans atteinte d'une pseudo-polyarthrite rhizomélique typique, sans signe d'artérite à cellules géantes. Quels éléments font partie de sa prise en charge ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bolus de méthylprednisolone",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les bolus concernent l'ACG avec atteinte ophtalmologique ou ischémique ; la PPR relève d'une faible dose de corticoïdes."
+    },
+    {
+     "l": "B",
+     "t": "corticothérapie à faible dose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le traitement de la PPR, dont l'efficacité est constante et remarquable."
+    },
+    {
+     "l": "C",
+     "t": "tocilizumab d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tocilizumab est réservé à la rechute ou à la cortico-dépendance de l'ACG, pas au traitement initial de la PPR."
+    },
+    {
+     "l": "D",
+     "t": "mesures associées à la corticothérapie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Prévention de l'ostéoporose, mesures hygiéno-diététiques et prévention infectieuse s'appliquent comme dans l'ACG."
+    },
+    {
+     "l": "E",
+     "t": "suivi clinique et biologique régulier",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il permet d'adapter la décroissance et de dépister rechutes et complications."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-13",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement de la PPR et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR est traitée par une corticothérapie à faible dose, suivie d'une diminution progressive et d'un sevrage en 12 à 18 mois. Les mesures associées à la corticothérapie et un suivi clinique et biologique régulier sont requis. Le pronostic est bon, avec des rechutes possibles à la décroissance.",
+   "raisonnement": "Il faut distinguer la PPR (faible dose, pas d'urgence) de l'ACG (dose d'attaque, bolus possible, tocilizumab en cas de rechute).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 37,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0070",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous avez débuté une corticothérapie à faible dose chez un patient de 73 ans atteint de pseudo-polyarthrite rhizomélique typique. Les douleurs ont disparu en 48 heures et la CRP s'est normalisée en 3 semaines. Quelle est la durée prévue, en mois, de la décroissance jusqu'au sevrage ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "12 à 18 mois",
+     "12-18 mois",
+     "entre 12 et 18 mois",
+     "de 12 à 18 mois",
+     "un an à dix-huit mois"
+    ],
+    "acceptables": [
+     "18 mois",
+     "environ 18 mois",
+     "1 an",
+     "12 mois"
+    ],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-195-13",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement de la PPR et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la PPR, les symptômes disparaissent en 24 à 72 heures et le syndrome inflammatoire en 2 à 4 semaines. La corticothérapie est ensuite diminuée progressivement, avec un sevrage en 12 à 18 mois.",
+   "raisonnement": "La bonne évolution initiale n'autorise pas un arrêt précoce : la décroissance est lente, et les rechutes surviennent surtout lors de la décroissance.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 38,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0071",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous avez débuté il y a 7 jours une corticothérapie à faible dose chez une patiente de 75 ans pour une pseudo-polyarthrite rhizomélique présumée. Les douleurs des ceintures et la raideur matinale sont inchangées, et elle a perdu 3 kg depuis la première consultation. Quelle est votre attitude ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "doublement de la dose de corticoïdes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de réponse aux faibles doses remet en cause le diagnostic ; elle ne justifie pas d'augmenter la dose."
+    },
+    {
+     "l": "B",
+     "t": "ajout de méthotrexate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les traitements d'épargne ne se discutent pas à ce stade ; l'absence de réponse impose d'abord de réviser le diagnostic."
+    },
+    {
+     "l": "C",
+     "t": "recherche d'un autre diagnostic",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les symptômes disparaissent normalement en 24 à 72 heures ; l'absence de réponse impose de chercher une autre cause (infection, néoplasie, autre rhumatisme)."
+    },
+    {
+     "l": "D",
+     "t": "ajout de tocilizumab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé à la rechute ou à la cortico-dépendance de l'ACG."
+    },
+    {
+     "l": "E",
+     "t": "poursuite du traitement sans modification",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Attendre ferait retarder la recherche d'un autre diagnostic alors que la réponse devrait être rapide."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-13",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement de la PPR et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la PPR, l'efficacité des corticoïdes à faible dose est constante : les symptômes disparaissent en 24 à 72 heures. Une absence de réponse doit faire rechercher une autre cause.",
+   "raisonnement": "La corticosensibilité est un test diagnostique. À 7 jours, l'absence d'amélioration n'est pas un échec thérapeutique à corriger par une escalade mais un signal pour revoir le diagnostic.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 39,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0072",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Parmi les propositions suivantes, laquelle définit l'artérite de Takayasu ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vascularite nécrosante des vaisseaux de moyen calibre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'artérite de Takayasu est granulomateuse et touche les gros vaisseaux ; les vascularites nécrosantes relèvent d'un autre item."
+    },
+    {
+     "l": "B",
+     "t": "rhumatisme inflammatoire des ceintures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la définition de la pseudo-polyarthrite rhizomélique."
+    },
+    {
+     "l": "C",
+     "t": "vascularite à ANCA des petits vaisseaux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle touche l'aorte et ses collatérales, vaisseaux de gros calibre."
+    },
+    {
+     "l": "D",
+     "t": "vascularite granulomateuse des vaisseaux de gros calibre",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'artérite de Takayasu est une maladie très rare de ce type, débutant avant 50 ans."
+    },
+    {
+     "l": "E",
+     "t": "vascularite cutanée leucocytoclasique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne correspond pas à l'atteinte des gros vaisseaux de la maladie de Takayasu."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-14",
+    "rang": "B",
+    "libelle": "Connaître la définition de l'artérite de Takayasu"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'artérite de Takayasu est une maladie très rare, vascularite granulomateuse des vaisseaux de gros calibre, débutant avant 50 ans. Elle partage donc la nature et le calibre atteint avec l'ACG, mais pas l'âge de début.",
+   "raisonnement": "Question de définition : nature (granulomateuse) et calibre (gros vaisseaux). Ne pas confondre avec la PPR, qui n'est pas une vascularite.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 40,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0073",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 27 ans pour une claudication douloureuse du bras gauche à l'effort, une asthénie et un amaigrissement de 5 kg. Le pouls radial gauche est aboli, un souffle sous-clavier gauche est audible et la pression artérielle est à 185/105 mmHg au bras droit. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "artérite de Takayasu",
+     "maladie de Takayasu",
+     "Takayasu",
+     "maladie des femmes sans pouls"
+    ],
+    "acceptables": [
+     "artérite des gros vaisseaux",
+     "vascularite des gros vaisseaux"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-14",
+    "rang": "B",
+    "libelle": "Connaître la définition de l'artérite de Takayasu"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'artérite de Takayasu est une vascularite granulomateuse des gros vaisseaux débutant avant 50 ans, avec 9 femmes pour 1 homme. Elle associe claudication des membres, souffles, abolition d'un pouls (maladie des femmes sans pouls), HTA rénovasculaire et signes généraux.",
+   "raisonnement": "Jeune femme, atteinte artérielle des membres, pouls aboli, souffle, HTA et signes généraux : le terrain et la clinique orientent vers l'artérite de Takayasu et non vers l'ACG, réservée aux plus de 50 ans.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 41,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0074",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous discutez en réunion de médecine interne le dossier d'une femme de 34 ans : douleurs des membres supérieurs à l'effort, souffle huméral, asymétrie tensionnelle, VS à 18 mm à la première heure, CRP à 9 mg/L, sténose de l'artère sous-clavière à l'angio-IRM. Quels sont les 2 éléments en faveur d'une artérite de Takayasu plutôt que d'une artérite à cellules géantes ? ",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sexe féminin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ACG touche aussi surtout les femmes (4 femmes pour 1 homme) ; le sexe ne les départage pas."
+    },
+    {
+     "l": "B",
+     "t": "âge inférieur à 50 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ACG survient après 50 ans, l'artérite de Takayasu débute avant 50 ans."
+    },
+    {
+     "l": "C",
+     "t": "claudication d'un membre supérieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La claudication des membres existe dans les deux maladies."
+    },
+    {
+     "l": "D",
+     "t": "souffle huméral",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les souffles vasculaires peuvent aussi s'observer dans l'ACG avec atteinte des membres."
+    },
+    {
+     "l": "E",
+     "t": "syndrome inflammatoire modeste",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est souvent modeste ou absent dans Takayasu, alors qu'il existe dans plus de 95 % des ACG."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-195-14",
+    "rang": "B",
+    "libelle": "Connaître la définition de l'artérite de Takayasu"
+   },
+   "hors_objectifs": null,
+   "contexte": "Takayasu débute avant 50 ans, avec un sexe-ratio de 9 femmes pour 1 homme, et un syndrome inflammatoire souvent modeste ou absent au diagnostic. L'ACG survient après 50 ans, avec un syndrome inflammatoire dans plus de 95 % des cas.",
+   "raisonnement": "Il faut chercher ce qui différencie les deux vascularites des gros vaisseaux : l'âge et l'intensité du syndrome inflammatoire. Les éléments communs (sexe féminin, claudication, souffle) ne discriminent pas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 42,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0075",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel est le sexe-ratio (femmes/hommes) de l'artérite de Takayasu ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "4/1",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le sexe-ratio de l'ACG et de la PPR."
+    },
+    {
+     "l": "B",
+     "t": "1/1",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La maladie touche très majoritairement les femmes."
+    },
+    {
+     "l": "C",
+     "t": "9/1",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'artérite de Takayasu touche 9 femmes pour 1 homme."
+    },
+    {
+     "l": "D",
+     "t": "1/9",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'inverse : la prédominance est féminine."
+    },
+    {
+     "l": "E",
+     "t": "15/1",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le chiffre exact est 9 femmes pour 1 homme."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-15",
+    "rang": "B",
+    "libelle": "Connaître les principales caractéristiques de l'artérite de Takayasu (généralités)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'artérite de Takayasu est très rare, avec un début insidieux avant 50 ans et un diagnostic tardif. Le sexe-ratio est de 9 femmes pour 1 homme, contre 4 pour 1 dans l'ACG.",
+   "raisonnement": "Piège classique : confondre le sexe-ratio de Takayasu (9/1) avec celui de l'ACG et de la PPR (4/1).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 43,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0076",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous suivez en consultation une femme de 27 ans atteinte d'une artérite de Takayasu, qui consulte pour de la fièvre, un amaigrissement et des arthralgies. Quelles manifestations cliniques sont attendues dans cette maladie ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hyperesthésie du cuir chevelu",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le signe du peigne appartient à l'atteinte céphalique de l'ACG ; les artères céphaliques sont plus rarement atteintes dans Takayasu."
+    },
+    {
+     "l": "B",
+     "t": "carotidodynie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les douleurs sur le trajet des gros vaisseaux, en particulier la carotidodynie, sont caractéristiques."
+    },
+    {
+     "l": "C",
+     "t": "claudication intermittente de la mâchoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe céphalique de l'ACG."
+    },
+    {
+     "l": "D",
+     "t": "HTA rénovasculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte des artères rénales peut expliquer une HTA rénovasculaire."
+    },
+    {
+     "l": "E",
+     "t": "souffles vasculaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Souffles et abolition de pouls traduisent l'atteinte artérielle."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-15",
+    "rang": "B",
+    "libelle": "Connaître les principales caractéristiques de l'artérite de Takayasu (généralités)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La clinique de Takayasu associe atteinte artérielle (claudication des membres, souffles, abolition d'un pouls, HTA rénovasculaire), signes généraux, arthralgies et myalgies, et douleurs sur le trajet des gros vaisseaux, dont la carotidodynie.",
+   "raisonnement": "Les signes céphaliques de l'ACG (signe du peigne, claudication de la mâchoire) servent de distracteurs : le territoire de Takayasu est surtout aortique, rénal et des membres.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 44,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0077",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous préparez le bilan d'imagerie d'une femme de 29 ans chez qui vous suspectez une artérite de Takayasu (asthénie, arthralgies, CRP modérée). Quels sont les 3 territoires artériels les plus touchés dans cette maladie ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "artères temporales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les artères céphaliques sont plus rarement atteintes dans Takayasu, d'où l'absence de biopsie temporale."
+    },
+    {
+     "l": "B",
+     "t": "aorte et ses collatérales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le territoire principal de la maladie."
+    },
+    {
+     "l": "C",
+     "t": "artères ciliaires courtes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Leur atteinte, responsable de la NOIAA, est caractéristique de l'ACG."
+    },
+    {
+     "l": "D",
+     "t": "artères rénales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Leur atteinte est possible et peut causer une HTA rénovasculaire."
+    },
+    {
+     "l": "E",
+     "t": "artères des membres",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles sont fréquemment touchées, avec claudication, souffles et pouls abolis."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-195-15",
+    "rang": "B",
+    "libelle": "Connaître les principales caractéristiques de l'artérite de Takayasu (généralités)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans Takayasu, les lésions touchent l'aorte et ses collatérales, les artères rénales et les artères des membres ; les artères céphaliques sont plus rarement atteintes, à l'opposé de l'ACG. Les lésions vasculaires (sténoses, anévrismes) sont fréquentes au diagnostic.",
+   "raisonnement": "Piège de confusion avec l'ACG, dont les territoires sont céphaliques, aortiques et des membres supérieurs. Il faut retenir les territoires aortique, rénal et des membres pour Takayasu.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 45,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0078",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Quelles lésions histologiques sont retrouvées sur une biopsie d'artère temporale positive dans l'artérite à cellules géantes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "nécrose fibrinoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de nécrose fibrinoïde distingue l'ACG des vascularites nécrosantes."
+    },
+    {
+     "l": "B",
+     "t": "panartérite à cellules mononucléées",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'infiltrat inflammatoire (lymphocytes T, macrophages) touche les trois tuniques : c'est la lésion de base."
+    },
+    {
+     "l": "C",
+     "t": "cellules géantes obligatoires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les cellules géantes multinucléées sont caractéristiques mais inconstantes."
+    },
+    {
+     "l": "D",
+     "t": "fragmentation de la limitante élastique interne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une lésion classique de la BAT positive."
+    },
+    {
+     "l": "E",
+     "t": "hyperplasie intimale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est responsable de sténose, voire d'occlusion."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-16",
+    "rang": "B",
+    "libelle": "Connaître la place de l'anatomie pathologique pour le diagnostic de l'ACG et de la maladie de Takayasu"
+   },
+   "hors_objectifs": null,
+   "contexte": "La BAT positive montre un infiltrat à cellules mononucléées des trois tuniques (panartérite), une fragmentation de la limitante élastique interne et une hyperplasie intimale ; des cellules géantes sont possibles mais inconstantes. Il n'y a pas de nécrose fibrinoïde.",
+   "raisonnement": "Le piège est de croire que la cellule géante est indispensable (elle est inconstante) ou qu'il existe une nécrose fibrinoïde, caractéristique des vascularites nécrosantes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 46,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0079",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 74 ans avec une céphalée temporale récente, une hyperesthésie du cuir chevelu, une CRP à 85 mg/L et un fibrinogène élevé. Une corticothérapie a été débutée il y a 5 jours. La biopsie d'artère temporale, réalisée du côté le plus symptomatique, est normale. Que concluez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ACG éliminée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La BAT est normale dans environ un tiers des cas, en raison d'une atteinte segmentaire et focale."
+    },
+    {
+     "l": "B",
+     "t": "Takayasu confirmée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette maladie débute avant 50 ans et ne se confirme pas par une BAT normale."
+    },
+    {
+     "l": "C",
+     "t": "ACG non éliminée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une BAT négative n'élimine pas le diagnostic, qui reste porté sur la clinique et le syndrome inflammatoire."
+    },
+    {
+     "l": "D",
+     "t": "arrêt de la corticothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement ne dépend pas du résultat de la biopsie et ne doit pas être interrompu devant ce tableau."
+    },
+    {
+     "l": "E",
+     "t": "PPR isolée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La céphalée temporale et l'hyperesthésie du cuir chevelu sont des signes céphaliques d'ACG."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-16",
+    "rang": "B",
+    "libelle": "Connaître la place de l'anatomie pathologique pour le diagnostic de l'ACG et de la maladie de Takayasu"
+   },
+   "hors_objectifs": null,
+   "contexte": "La BAT est l'examen de référence mais est normale dans environ un tiers des ACG (atteinte segmentaire et focale). Une BAT normale n'élimine pas le diagnostic, et le traitement ne doit jamais être retardé par la biopsie.",
+   "raisonnement": "Devant un tableau clinique et biologique typique, la biopsie négative ne l'emporte pas. L'imagerie vasculaire peut confirmer le diagnostic.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 47,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0080",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous suspectez une artérite de Takayasu chez une femme de 28 ans (fièvre, amaigrissement, souffle sous-clavier, pouls radial gauche aboli). Quels examens envisagez-vous pour confirmer le diagnostic ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biopsie d'artère temporale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne se fait pas dans Takayasu, car l'artère temporale est rarement atteinte."
+    },
+    {
+     "l": "B",
+     "t": "angio-IRM",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'imagerie vasculaire a un rôle diagnostique et de suivi dans Takayasu."
+    },
+    {
+     "l": "C",
+     "t": "biopsie de l'aorte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a le plus souvent pas de prélèvement artériel disponible, sauf pièce opératoire."
+    },
+    {
+     "l": "D",
+     "t": "TEP-scanner",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie de l'imagerie vasculaire utile au diagnostic et au suivi."
+    },
+    {
+     "l": "E",
+     "t": "angio-TDM",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle permet d'explorer l'aorte et ses collatérales, avec rôle diagnostique et de suivi."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-16",
+    "rang": "B",
+    "libelle": "Connaître la place de l'anatomie pathologique pour le diagnostic de l'ACG et de la maladie de Takayasu"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans Takayasu, le diagnostic repose sur l'imagerie vasculaire (écho-Doppler, angio-TDM, angio-IRM, TEP-scanner). L'histologie, proche de celle de l'ACG mais plus fibreuse, est le plus souvent indisponible, sauf sur pièce opératoire. La BAT ne doit pas être faite.",
+   "raisonnement": "Contrairement à l'ACG, où la BAT est l'examen de référence, Takayasu se diagnostique par imagerie. Le piège est de transposer la BAT à cette maladie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-apprentissage",
+    "n": 48,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0081",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une patiente de 32 ans pour une fatigue, une perte de poids de 4 kg en trois mois et une douleur du bras gauche à l'effort. La pression artérielle est à 170/100 mmHg au bras droit, le pouls radial gauche n'est pas perçu et vous entendez un souffle sous-clavier gauche. La palpation de la carotide gauche est douloureuse. La CRP est à 12 mg/L. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "artérite à cellules géantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'artérite à cellules géantes débute après 50 ans et s'accompagne d'un syndrome inflammatoire franc dans plus de 95 % des cas."
+    },
+    {
+     "l": "B",
+     "t": "pseudo-polyarthrite rhizomélique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La pseudo-polyarthrite rhizomélique n'est pas une vascularite : elle touche seulement l'appareil locomoteur et n'explique ni abolition de pouls ni souffle."
+    },
+    {
+     "l": "C",
+     "t": "endocardite subaiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'endocardite est un diagnostic différentiel des syndromes inflammatoires prolongés, mais rien dans la vignette ne l'évoque et elle n'explique pas l'abolition d'un pouls avec HTA et carotidodynie."
+    },
+    {
+     "l": "D",
+     "t": "artérite de Takayasu",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Femme de moins de 50 ans, pouls aboli, souffle, HTA, carotidodynie et syndrome inflammatoire modeste : tableau de la maladie de Takayasu."
+    },
+    {
+     "l": "E",
+     "t": "polyarthrite rhumatoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La polyarthrite rhumatoïde est une atteinte articulaire ; elle n'entraîne pas d'atteinte des gros vaisseaux avec abolition d'un pouls."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-15",
+    "rang": "B",
+    "libelle": "Connaître les principales caractéristiques de l'artérite de Takayasu (généralités)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'artérite de Takayasu est une vascularite granulomateuse des gros vaisseaux, très rare, touchant 9 femmes pour 1 homme avec un début avant 50 ans. Elle atteint l'aorte et ses collatérales, les artères rénales et celles des membres. Le syndrome inflammatoire est souvent modeste ou absent.",
+   "raisonnement": "L'âge inférieur à 50 ans élimine l'artérite à cellules géantes. L'association pouls aboli, souffle, HTA rénovasculaire et douleur carotidienne est caractéristique. Le piège est de retenir une ACG sur la seule notion de vascularite des gros vaisseaux.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0082",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Une patiente de 74 ans consulte pour une céphalée temporale gauche récente, résistante au paracétamol. Vous suspectez une artérite à cellules géantes. Parmi les signes suivants, lesquels sont évocateurs de cette maladie ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hyperesthésie du cuir chevelu",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le signe du peigne fait partie des signes céphaliques de l'artérite à cellules géantes."
+    },
+    {
+     "l": "B",
+     "t": "œil rouge et douloureux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'atteinte oculaire de la maladie donne une baisse de vision brutale sur un œil blanc et indolore."
+    },
+    {
+     "l": "C",
+     "t": "claudication intermittente de la mâchoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Douleur à la mastication qui cède au repos : signe céphalique typique de l'ischémie des artères de la face."
+    },
+    {
+     "l": "D",
+     "t": "artère temporale indurée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'examen des deux artères temporales peut retrouver une induration, une sensibilité ou un pouls diminué ou aboli."
+    },
+    {
+     "l": "E",
+     "t": "fièvre à 40,5 °C",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fièvre existe mais dépasse rarement 39 °C dans cette maladie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-04",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques fréquemment observés au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les signes céphaliques de l'ACG comprennent la céphalée temporale récente, le signe du peigne, la claudication de la mâchoire et les anomalies de l'artère temporale. La fièvre reste modérée, rarement au-delà de 39 °C. Aucun signe n'est constant.",
+   "raisonnement": "Il faut distinguer les signes céphaliques typiques de ceux qui orientent ailleurs. Piège : un œil rouge douloureux ne correspond pas à la NOIAA (œil blanc, indolore).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0083",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Une biopsie d'artère temporale est réalisée chez un patient de 71 ans suspect d'artérite à cellules géantes. Elle est positive. Quels sont les 2 éléments histologiques attendus ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "nécrose fibrinoïde de la paroi",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de nécrose fibrinoïde distingue l'ACG des vascularites nécrosantes."
+    },
+    {
+     "l": "B",
+     "t": "infiltrat de cellules mononucléées dans les trois tuniques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la lésion de base : une panartérite à lymphocytes T et macrophages."
+    },
+    {
+     "l": "C",
+     "t": "infiltrat limité à l'adventice",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infiltrat touche les trois tuniques de la paroi et pas seulement l'adventice."
+    },
+    {
+     "l": "D",
+     "t": "fragmentation de la limitante élastique interne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cette lésion fait partie du tableau histologique habituel."
+    },
+    {
+     "l": "E",
+     "t": "infiltrat à polynucléaires neutrophiles prédominants",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infiltrat est composé de cellules mononucléées, avec des cellules géantes inconstantes."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-195-16",
+    "rang": "B",
+    "libelle": "Connaître la place de l'anatomie pathologique pour le diagnostic de l'ACG et de la maladie de Takayasu"
+   },
+   "hors_objectifs": null,
+   "contexte": "La biopsie d'artère temporale est l'examen de référence. Elle montre une panartérite à cellules mononucléées avec fragmentation de la limitante élastique interne, parfois des cellules géantes (inconstantes) et une hyperplasie intimale.",
+   "raisonnement": "Retenir une vascularite granulomateuse sans nécrose fibrinoïde. Le piège est d'attribuer à l'ACG les caractères des vascularites nécrosantes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0084",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un patient de 70 ans traité par prednisone pour une artérite à cellules géantes. Il envisage un voyage en zone d'endémie de fièvre jaune. À partir de quelle dose quotidienne de prednisone les vaccins vivants sont-ils contre-indiqués chez l'adulte ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "plus de 5 mg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil de contre-indication des vaccins vivants est fixé à 10 mg/j de prednisone, pas à 5 mg/j."
+    },
+    {
+     "l": "B",
+     "t": "plus de 10 mg/j",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au-delà de 10 mg/j de prednisone chez l'adulte, les vaccins vivants (ROR, BCG, varicelle, fièvre jaune, polio orale) sont contre-indiqués."
+    },
+    {
+     "l": "C",
+     "t": "plus de 20 mg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce seuil est trop élevé : la contre-indication commence dès 10 mg/j."
+    },
+    {
+     "l": "D",
+     "t": "plus de 40 mg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La contre-indication ne se limite pas aux fortes doses."
+    },
+    {
+     "l": "E",
+     "t": "plus de 1 mg/kg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette dose correspond au traitement d'attaque en cas d'atteinte oculaire, pas au seuil vaccinal."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de l'ACG et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Parmi les mesures associées à la corticothérapie prolongée figurent la vaccination antigrippale annuelle et antipneumococcique. Les vaccins vivants sont contre-indiqués sous immunosuppresseur ou sous corticoïdes à plus de 10 mg/j de prednisone.",
+   "raisonnement": "Il s'agit de connaître le seuil exact. Piège : confondre ce seuil avec les doses d'attaque du traitement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0085",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "195-D01",
+   "enonce": "À l'examen, l'artère temporale droite est indurée et son pouls est diminué. Quel diagnostic évoquez-vous en premier ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "pseudo-polyarthrite rhizomélique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle donne des douleurs des ceintures et n'explique ni céphalée temporale ni claudication de la mâchoire ; elle ne touche pas les artères."
+    },
+    {
+     "l": "B",
+     "t": "artérite à cellules géantes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Céphalée temporale récente résistante au paracétamol, claudication de la mâchoire, altération de l'état général et artère temporale anormale après 50 ans : ACG jusqu'à preuve du contraire."
+    },
+    {
+     "l": "C",
+     "t": "céphalée de tension",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une céphalée d'autre cause ne s'accompagne pas d'anomalie de l'artère temporale ni de signes généraux."
+    },
+    {
+     "l": "D",
+     "t": "artérite de Takayasu",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette maladie débute avant 50 ans, chez la femme, et touche rarement les artères céphaliques."
+    },
+    {
+     "l": "E",
+     "t": "endocardite subaiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est un diagnostic différentiel de l'ACG avec syndrome inflammatoire, mais la présentation céphalique typique n'en laisse quasiment aucun."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-04",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques fréquemment observés au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une céphalée associée à un syndrome inflammatoire après 50 ans, on évoque une ACG. La présentation typique n'a quasiment aucun diagnostic différentiel.",
+   "raisonnement": "Les indices (âge, céphalée résistante au paracétamol, claudication de la mâchoire, artère temporale indurée) convergent. La statine est un détail non discriminant ici.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0086",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "195-D01",
+   "enonce": "Vous évoquez une artérite à cellules géantes. Quels examens biologiques demandez-vous en première intention ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "CRP et fibrinogène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un syndrome inflammatoire est présent dans plus de 95 % des ACG ; on dose une protéine rapide et une protéine lente."
+    },
+    {
+     "l": "B",
+     "t": "dosage des CK",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les CK servent à écarter une myosite ou une toxicité des statines dans une PPR, pas à explorer une suspicion d'ACG."
+    },
+    {
+     "l": "C",
+     "t": "hémogramme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il peut montrer une anémie et/ou une thrombocytose inflammatoires."
+    },
+    {
+     "l": "D",
+     "t": "γGT et phosphatases alcalines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une cholestase anictérique fait partie du tableau biologique."
+    },
+    {
+     "l": "E",
+     "t": "anticorps anti-CCP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils recherchent une polyarthrite rhumatoïde, hors de la question ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-07",
+    "rang": "A",
+    "libelle": "Connaître les signes biologiques fréquents au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan biologique de l'ACG comprend un syndrome inflammatoire (CRP, fibrinogène, VS), une anémie et/ou thrombocytose inflammatoires et une cholestase anictérique. Son absence rend le diagnostic improbable.",
+   "raisonnement": "Choisir les examens de l'ACG et non ceux du différentiel de la PPR. Piège : la statine du patient incite à demander les CK, qui n'ont pas de place ici.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0087",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "195-D01",
+   "enonce": "Le bilan montre une CRP à 85 mg/L, un fibrinogène à 7,4 g/L, une hémoglobine à 10,4 g/dL, des plaquettes à 520 G/L, des γGT à 3 fois la normale et des phosphatases alcalines à 2 fois la normale, bilirubine normale. Le patient vous rappelle le lendemain : la veille au soir, il a perdu complètement la vision de l'œil droit pendant deux minutes, avec récupération totale. Comment nomme-t-on ce symptôme, prodrome d'une atteinte visuelle définitive ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "amaurose transitoire",
+     "amaurose fugace",
+     "amaurose transitoire monoculaire",
+     "amaurose"
+    ],
+    "acceptables": [
+     "perte de vision transitoire",
+     "baisse de vision transitoire",
+     "cécité transitoire"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-06",
+    "rang": "A",
+    "libelle": "Connaître les complications ophtalmologiques de l'ACG : amaurose brutale, paralysie oculomotrice"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'amaurose transitoire est une perte de vision de quelques secondes à quelques minutes, complète ou limitée à une amputation du champ visuel. Elle annonce une atteinte visuelle définitive et impose une corticothérapie en urgence.",
+   "raisonnement": "Il faut reconnaître le prodrome. La diplopie transitoire, autre prodrome, correspond à une paralysie oculomotrice.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0088",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "195-D01",
+   "enonce": "Vous retenez le diagnostic d'artérite à cellules géantes avec prodrome visuel. Quels sont les 4 éléments à mettre en œuvre à ce stade ? (4 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "attente du résultat de la biopsie avant traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Devant un prodrome visuel, la corticothérapie est débutée en urgence sans attendre la biopsie."
+    },
+    {
+     "l": "B",
+     "t": "corticothérapie par voie générale immédiate",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est la pierre angulaire du traitement et prévient la cécité."
+    },
+    {
+     "l": "C",
+     "t": "tocilizumab d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tocilizumab est réservé à la rechute ou à la cortico-dépendance."
+    },
+    {
+     "l": "D",
+     "t": "biopsie d'artère temporale du côté symptomatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen de référence ; il est réalisé sans retarder le traitement."
+    },
+    {
+     "l": "E",
+     "t": "dosage des anticorps anti-CCP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il recherche une polyarthrite rhumatoïde, pas une ACG."
+    },
+    {
+     "l": "F",
+     "t": "radiographies des épaules et du bassin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles appartiennent au bilan d'une PPR."
+    },
+    {
+     "l": "G",
+     "t": "calcium et vitamine D",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils entrent dans la prévention de l'ostéoporose cortisonique."
+    },
+    {
+     "l": "H",
+     "t": "méthotrexate d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est utilisé hors AMM en cas de rechute ou de cortico-dépendance."
+    },
+    {
+     "l": "I",
+     "t": "vaccination contre la fièvre jaune",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les vaccins vivants sont contre-indiqués sous corticoïdes au-delà de 10 mg/j de prednisone."
+    },
+    {
+     "l": "J",
+     "t": "dosage de la TSH",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TSH est utile dans une PPR sans syndrome inflammatoire."
+    },
+    {
+     "l": "K",
+     "t": "dépistage de la tuberculose latente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie de la prévention infectieuse avant une corticothérapie prolongée."
+    },
+    {
+     "l": "L",
+     "t": "dosage des CK",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils servent au diagnostic différentiel de la PPR (myosite, statines)."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-195-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de l'ACG et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement de l'ACG est une corticothérapie par voie générale débutée dès la suspicion, sans attendre la biopsie. Celle-ci confirme le diagnostic mais ne conditionne pas le traitement. Des mesures associées sont mises en place : prévention de l'ostéoporose, prévention infectieuse, vaccinations.",
+   "raisonnement": "Trier ce qui est urgent (corticoïdes), ce qui confirme (biopsie) et ce qui protège (mesures associées). Les traitements de rechute et le bilan de PPR sont hors sujet.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0089",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "195-D01",
+   "enonce": "La corticothérapie a été débutée. À J5, les céphalées ont disparu et la CRP a nettement baissé. La biopsie d'artère temporale droite, côté le plus symptomatique, est normale. Quelles sont les conclusions exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "diagnostic d'ACG éliminé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une biopsie normale n'élimine pas le diagnostic : elle l'est dans environ un tiers des cas."
+    },
+    {
+     "l": "B",
+     "t": "atteinte segmentaire et focale en cause",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les lésions étant segmentaires et focales, le fragment prélevé peut être indemne."
+    },
+    {
+     "l": "C",
+     "t": "arrêt immédiat de la corticothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'évolution clinique favorable à la corticothérapie et le tableau initial maintiennent le diagnostic."
+    },
+    {
+     "l": "D",
+     "t": "imagerie vasculaire de confirmation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La confirmation repose sur la biopsie et/ou l'imagerie vasculaire (écho-Doppler, angio-TDM ou IRM, TEP-TDM)."
+    },
+    {
+     "l": "E",
+     "t": "recherche d'une endocardite subaiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de corticosensibilité à 48 heures conduit à remettre en cause le diagnostic ; ici la réponse est rapide."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires utiles pour confirmer le diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "La biopsie d'artère temporale est normale dans environ un tiers des cas en raison d'une atteinte segmentaire et focale. L'imagerie vasculaire (halo à l'écho-Doppler, épaississement pariétal, hypermétabolisme au TEP) peut compléter la confirmation.",
+   "raisonnement": "Une biopsie normale ne remet pas en cause le diagnostic quand le tableau est typique et la réponse aux corticoïdes rapide. Piège : arrêter le traitement ou chercher un autre diagnostic sans argument.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0090",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "195-D02",
+   "enonce": "À l'examen, la mobilisation des épaules et des hanches est douloureuse des deux côtés, sans déficit moteur, sans synovite périphérique. Les artères temporales sont normales. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "polyarthrite rhumatoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un diagnostic différentiel à discuter, mais l'absence de synovite périphérique et le tableau de ceintures orientent d'abord vers une PPR."
+    },
+    {
+     "l": "B",
+     "t": "toxicité musculaire de la statine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rythme inflammatoire et les signes généraux sont contre cette hypothèse ; les CK la départageront."
+    },
+    {
+     "l": "C",
+     "t": "pseudo-polyarthrite rhizomélique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Douleurs rhizoméliques bilatérales de rythme inflammatoire, raideur matinale, évolution de plus d'un mois, après 50 ans, avec signes généraux."
+    },
+    {
+     "l": "D",
+     "t": "artérite à cellules géantes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est à rechercher mais rien ne l'évoque : pas de céphalée ni d'anomalie temporale."
+    },
+    {
+     "l": "E",
+     "t": "myélome multiple",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un diagnostic différentiel à éliminer, mais il n'est pas le plus probable avec ce tableau."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-10",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques de la PPR"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR touche les sujets de plus de 50 ans : douleurs rhizoméliques bilatérales et symétriques de rythme inflammatoire, raideur matinale, évolution de plus d'un mois, signes généraux fréquents. C'est un diagnostic d'élimination.",
+   "raisonnement": "Le terrain et la sémiologie suffisent à évoquer une PPR. La statine est un piège (myalgies), mais le rythme inflammatoire et la raideur matinale orientent ailleurs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0091",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "195-D02",
+   "enonce": "Vous évoquez une pseudo-polyarthrite rhizomélique. La CRP est à 48 mg/L et le fibrinogène à 6,2 g/L. Quels sont les 3 résultats attendus du reste du bilan en faveur de ce diagnostic ? (3 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "CK normales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des CK normales vont contre une myosite ou une toxicité musculaire des statines."
+    },
+    {
+     "l": "B",
+     "t": "anticorps anti-CCP positifs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils orienteraient vers une polyarthrite rhumatoïde, dont ils sont bien plus spécifiques que le facteur rhumatoïde."
+    },
+    {
+     "l": "C",
+     "t": "TSH normale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La TSH est normale ; une hyperthyroïdie est un diagnostic différentiel en l'absence de syndrome inflammatoire."
+    },
+    {
+     "l": "D",
+     "t": "érosions osseuses des épaules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PPR est non érosive."
+    },
+    {
+     "l": "E",
+     "t": "radiographies des épaules et du bassin normales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'imagerie standard est normale dans la PPR."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-195-12",
+    "rang": "B",
+    "libelle": "Connaître les principaux examens complémentaires utiles au diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la PPR, aucun signe n'est spécifique. Le bilan montre un syndrome inflammatoire avec CK, TSH et radiographies des épaules et du bassin normales. Le facteur rhumatoïde est positif chez 30 % des sujets âgés sans polyarthrite.",
+   "raisonnement": "Les examens servent à écarter les diagnostics différentiels. Piège : des érosions ou des anti-CCP positifs plaident contre la PPR.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0092",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "195-D02",
+   "enonce": "Le bilan est normal, hormis le syndrome inflammatoire, et vous ne retrouvez aucun signe d'artérite à cellules géantes. Le diagnostic de pseudo-polyarthrite rhizomélique est retenu. Quels sont les éléments exacts de la prise en charge ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prednisone à faible dose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La corticothérapie à faible dose est efficace de façon constante et remarquable."
+    },
+    {
+     "l": "B",
+     "t": "méthylprednisolone en bolus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les doses élevées relèvent de l'ACG avec atteinte ophtalmologique ou ischémique."
+    },
+    {
+     "l": "C",
+     "t": "amélioration attendue en 24 à 72 heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les symptômes disparaissent en 24 à 72 h ; sans réponse, il faut chercher une autre cause."
+    },
+    {
+     "l": "D",
+     "t": "méthotrexate d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les traitements d'épargne ne sont pas des traitements d'emblée de la PPR."
+    },
+    {
+     "l": "E",
+     "t": "sevrage en 12 à 18 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La décroissance est progressive avec un sevrage en 12 à 18 mois."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-13",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement de la PPR et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PPR est traitée par corticoïdes à faible dose (environ 20 mg/j de prednisone). Les symptômes disparaissent en 24 à 72 h et le syndrome inflammatoire en 2 à 4 semaines. Le pronostic est bon.",
+   "raisonnement": "Comparer ACG et PPR : dose faible, pas d'urgence, sevrage de 12 à 18 mois. L'absence de réponse en quelques jours est un argument contre le diagnostic.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0093",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "195-D02",
+   "enonce": "Mme B. reçoit de la prednisone à environ 20 mg/j ; les douleurs ont disparu en 48 heures et la CRP s'est normalisée en un mois. Deux mois plus tard, elle présente des céphalées temporales gauches avec douleur à la mastication. La CRP remonte à 38 mg/L. Quelle maladie associée évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "artérite à cellules géantes",
+     "maladie de Horton",
+     "artérite de Horton",
+     "artérite gigantocellulaire",
+     "artérite temporale"
+    ],
+    "acceptables": [
+     "ACG",
+     "vascularite des gros vaisseaux",
+     "vascularite"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-04",
+    "rang": "A",
+    "libelle": "Connaître les signes cliniques fréquemment observés au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "Environ 20 % des PPR s'associent à une ACG, et 40 à 60 % des ACG s'accompagnent d'une PPR. Chez un patient suivi pour PPR, il faut rechercher les signes d'ACG car la dose et l'urgence diffèrent.",
+   "raisonnement": "Céphalée temporale et claudication de la mâchoire chez une patiente suivie pour PPR doivent faire évoquer l'ACG, avec risque ophtalmologique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0094",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "195-D03",
+   "enonce": "Quel diagnostic ophtalmologique retenez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "neuropathie optique ischémique antérieure aiguë",
+     "neuropathie optique ischémique antérieure aiguë artéritique",
+     "neuropathie optique ischémique antérieure aiguë de l'artérite à cellules géantes"
+    ],
+    "acceptables": [
+     "neuropathie optique ischémique",
+     "neuropathie optique",
+     "NOIAA",
+     "neuropathie optique ischémique antérieure"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-195-06",
+    "rang": "A",
+    "libelle": "Connaître les complications ophtalmologiques de l'ACG : amaurose brutale, paralysie oculomotrice"
+   },
+   "hors_objectifs": null,
+   "contexte": "La neuropathie optique ischémique antérieure aiguë est la complication ischémique oculaire la plus fréquente de l'ACG. Elle donne une baisse brutale, unilatérale, indolore de l'acuité visuelle sur un œil blanc, avec œdème papillaire et hémorragies en flammèches péripapillaires.",
+   "raisonnement": "Les données (baisse brutale, indolore, œil blanc, FO caractéristique, céphalées temporales) désignent la NOIAA artéritique. Le principal diagnostic différentiel est l'athérome (NOIAA non artéritique).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0095",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "195-D03",
+   "enonce": "Vous évoquez une artérite à cellules géantes compliquée d'une neuropathie optique ischémique. Quels sont les 4 éléments indispensables à ce stade ? (4 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prednisone à 0,7 mg/kg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette dose correspond aux formes sans atteinte ophtalmologique ni complication ischémique."
+    },
+    {
+     "l": "B",
+     "t": "prednisone à 1 mg/kg/j ou plus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas d'atteinte ophtalmologique, le traitement d'attaque est plus élevé (1 mg/kg/j ou plus), avec ou sans bolus de méthylprednisolone."
+    },
+    {
+     "l": "C",
+     "t": "attente de la biopsie avant traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La corticothérapie est débutée en urgence dès la suspicion."
+    },
+    {
+     "l": "D",
+     "t": "aspirine à dose antiagrégante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas de complication ischémique, l'aspirine à dose antiagrégante est prescrite."
+    },
+    {
+     "l": "E",
+     "t": "tocilizumab d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé à la rechute ou à la cortico-dépendance."
+    },
+    {
+     "l": "F",
+     "t": "CRP et fibrinogène en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Devant toute NOIAA après 50 ans, ces dosages sont demandés en urgence."
+    },
+    {
+     "l": "G",
+     "t": "méthotrexate d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est utilisé hors AMM pour la rechute ou la cortico-dépendance."
+    },
+    {
+     "l": "H",
+     "t": "dosage des anticorps anti-CCP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il recherche une polyarthrite rhumatoïde, pas une ACG."
+    },
+    {
+     "l": "I",
+     "t": "biopsie d'artère temporale sans retarder le traitement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle confirme le diagnostic mais ne doit pas différer la corticothérapie."
+    },
+    {
+     "l": "J",
+     "t": "prednisone à 20 mg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette dose faible est celle de la PPR."
+    },
+    {
+     "l": "K",
+     "t": "radiographies des épaules et du bassin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles appartiennent au bilan de PPR."
+    },
+    {
+     "l": "L",
+     "t": "vaccination contre la fièvre jaune",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les vaccins vivants sont contre-indiqués sous corticoïdes au-delà de 10 mg/j de prednisone."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-195-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de l'ACG et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "La NOIAA est l'urgence de l'ACG, souvent définitive. La corticothérapie est débutée sans attendre la biopsie, à dose plus élevée en cas d'atteinte ophtalmologique. L'aspirine est prescrite en cas de complication ischémique.",
+   "raisonnement": "Les décisions clés sont la dose d'attaque élevée, l'aspirine, le bilan inflammatoire urgent et la biopsie sans délai de traitement. Les pièges sont la dose faible, l'attente de la preuve et les traitements de la rechute.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil",
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0096",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "195-D03",
+   "enonce": "Le traitement a été conduit avec décroissance progressive. Huit mois plus tard, sous prednisone 8 mg/j, le patient est asymptomatique et apyrétique. La CRP, normalisée, remonte à 40 mg/L. Il n'y a aucun signe clinique de rechute. Quelle est la première cause à envisager ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rechute de l'artérite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de signe clinique de rechute oriente d'abord vers une autre cause."
+    },
+    {
+     "l": "B",
+     "t": "infection",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un syndrome inflammatoire qui réapparaît sans signe clinique de rechute fait penser d'abord à une infection, masquée par les corticoïdes."
+    },
+    {
+     "l": "C",
+     "t": "néoplasie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une cause de syndrome inflammatoire prolongé, mais la première hypothèse ici est infectieuse."
+    },
+    {
+     "l": "D",
+     "t": "aortite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est souvent asymptomatique mais n'est pas l'hypothèse première devant cette remontée sans signe de rechute."
+    },
+    {
+     "l": "E",
+     "t": "cortico-dépendance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle se traduit par une rechute à la décroissance, avec signes cliniques."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-195-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de l'ACG et son pronostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "Environ 50 % des ACG rechutent à la décroissance. Si le syndrome inflammatoire réapparaît sans signe clinique, il faut d'abord penser à une infection, que la corticothérapie peut masquer.",
+   "raisonnement": "Ne pas augmenter les corticoïdes sans avoir cherché une infection. Le piège est de conclure à une rechute sur la seule biologie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0097",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "195-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une artérite à cellules géantes",
+    "information": "la CRP est à 90 mg/L et le fibrinogène à 7 g/L",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     1,
+     9,
+     10
+    ]
+   },
+   "objectif": {
+    "code": "OIC-195-07",
+    "rang": "A",
+    "libelle": "Connaître les signes biologiques fréquents au cours de l'ACG"
+   },
+   "hors_objectifs": null,
+   "contexte": "La céphalée temporale récente après 50 ans avec fièvre évoque une ACG. Un syndrome inflammatoire est présent dans plus de 95 % des cas.",
+   "raisonnement": "Une CRP à 90 mg/L et un fibrinogène élevé renforcent nettement l'hypothèse d'ACG (céphalée et syndrome inflammatoire après 50 ans = ACG jusqu'à preuve du contraire). Ils ne la prouvent pas : la confirmation repose sur la biopsie ou l'imagerie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0098",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "195-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "débuter une corticothérapie par voie générale en urgence",
+    "information": "elle décrit un épisode de vision double de quelques minutes survenu hier",
+    "echelle": "traitement",
+    "panel": [
+     0,
+     0,
+     1,
+     4,
+     15
+    ]
+   },
+   "objectif": {
+    "code": "OIC-195-06",
+    "rang": "A",
+    "libelle": "Connaître les complications ophtalmologiques de l'ACG : amaurose brutale, paralysie oculomotrice"
+   },
+   "hors_objectifs": null,
+   "contexte": "La diplopie transitoire, par paralysie oculomotrice, est un prodrome d'atteinte visuelle définitive. Elle impose une corticothérapie en urgence, sans attendre la biopsie.",
+   "raisonnement": "Cette information rend l'indication de la corticothérapie immédiate nettement plus forte, car le risque de cécité est imminent.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "195-0099",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "195-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "réaliser une biopsie d'artère temporale",
+    "information": "elle reçoit de la prednisone depuis 3 jours",
+    "echelle": "examen",
+    "panel": [
+     0,
+     2,
+     12,
+     5,
+     1
+    ]
+   },
+   "objectif": {
+    "code": "OIC-195-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires utiles pour confirmer le diagnostic"
+   },
+   "hors_objectifs": null,
+   "contexte": "La biopsie d'artère temporale est l'examen de référence. Sa sensibilité baisse après 2 semaines de corticoïdes, mais les lésions persistent plusieurs mois.",
+   "raisonnement": "Trois jours de prednisone ne réduisent pas de façon notable l'intérêt de la biopsie : l'information a peu d'effet. La corticothérapie ne doit de toute façon pas être retardée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "195-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

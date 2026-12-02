@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "308",
  "titre": "Tumeurs du pancréas",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "308-D01",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale un homme de 66 ans, fumeur (35 paquets-années), pour un ictère apparu il y a trois semaines, avec urines foncées, selles décolorées et prurit. Il a perdu 8 kg en deux mois et se plaint d'une grande fatigue. Il n'a aucun antécédent biliaire connu. Sa pression artérielle est normale.",
+   "questions": [
+    "308-0035",
+    "308-0036",
+    "308-0037",
+    "308-0038",
+    "308-0039"
+   ],
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "308-D02",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation d'endocrinologie une femme de 38 ans, sans antécédent notable, adressée pour des malaises répétés depuis trois mois, survenant en fin de nuit ou à l'effort : sueurs, tremblements, palpitations, parfois confusion. Les malaises cèdent après la prise de sucre. Elle a pris 5 kg. Elle ne prend aucun traitement et n'a pas de diabète.",
+   "questions": [
+    "308-0040",
+    "308-0041",
+    "308-0042",
+    "308-0043"
+   ],
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "308-D03",
+   "type": "KFP",
+   "enonce": "Vous recevez aux urgences un homme de 62 ans, fumeur (40 paquets-années), pour une douleur épigastrique intense, transfixiante, qui l'empêche de dormir depuis trois semaines. Elle est soulagée quand il se penche en avant. Il a perdu 9 kg en deux mois. Un écho-doppler réalisé la veille a montré une thrombose veineuse profonde surale gauche. L'examen abdominal est sans particularité et la température est à 37 °C.",
+   "questions": [
+    "308-0044",
+    "308-0045",
+    "308-0046"
+   ],
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "308-D04",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation de gastro-entérologie une femme de 66 ans, adressée pour un kyste pancréatique de 25 mm découvert fortuitement sur un scanner réalisé pour une lombalgie. Elle est asymptomatique, n'a aucun antécédent de pancréatite et ne consomme pas d'alcool. Son IMC est à 24 kg/m². Une IRM pancréatique est prévue.",
+   "questions": [
+    "308-0047",
+    "308-0048",
+    "308-0049"
+   ],
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "308-0001",
@@ -758,6 +818,2320 @@
    "origine": {
     "serie": "308-V1",
     "n": 12
+   }
+  },
+  {
+   "id": "308-0013",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est le type histologique le plus fréquent parmi les tumeurs malignes du pancréas ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "adénocarcinome canalaire",
+     "adénocarcinome",
+     "adénocarcinome pancréatique",
+     "adénocarcinome du pancréas",
+     "adénocarcinome canalaire pancréatique"
+    ],
+    "acceptables": [
+     "carcinome canalaire",
+     "carcinome pancréatique",
+     "cancer exocrine du pancréas"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-308-01",
+    "rang": "A",
+    "libelle": "Connaître les deux principaux types histologiques des tumeurs du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le pancréas peut porter des tumeurs solides ou kystiques, exocrines ou endocrines. L'adénocarcinome canalaire, issu du tissu exocrine, représente environ 90 % des tumeurs malignes pancréatiques et son pronostic est très sombre. Les tumeurs neuro-endocrines, issues du tissu endocrine, sont beaucoup plus rares.",
+   "raisonnement": "Il faut distinguer le tissu d'origine (exocrine canalaire contre endocrine) et la fréquence relative. Le piège serait de répondre tumeur neuro-endocrine, qui est rare (2 à 4 % des tumeurs pancréatiques).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0014",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 57 ans adressé pour une masse pancréatique découverte sur un scanner réalisé pour des lombalgies. Il n'a aucun malaise hypoglycémique, aucune diarrhée, aucun ulcère digestif ; il a perdu 4 kg en deux mois. L'écho-endoscopie avec biopsie conclut à une tumeur neuro-endocrine bien différenciée. Quelle est la situation la plus probable sur le plan sécrétoire ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tumeur non sécrétante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Environ 75 % des tumeurs neuro-endocrines pancréatiques ne sécrètent pas d'hormone ; c'est le cas le plus fréquent, surtout en l'absence de syndrome hormonal."
+    },
+    {
+     "l": "B",
+     "t": "insulinome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un insulinome se manifeste par des malaises hypoglycémiques sévères, absents ici."
+    },
+    {
+     "l": "C",
+     "t": "gastrinome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un gastrinome donne des ulcères duodénaux multiples récidivants et une diarrhée chronique, absents ici."
+    },
+    {
+     "l": "D",
+     "t": "VIPome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un VIPome donne une diarrhée sécrétoire profuse avec hypokaliémie, ce qui n'est pas le cas."
+    },
+    {
+     "l": "E",
+     "t": "glucagonome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le glucagonome associe érythème nécrolytique migrateur, diabète et thromboses ; l'amaigrissement seul n'est pas spécifique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-01",
+    "rang": "A",
+    "libelle": "Connaître les deux principaux types histologiques des tumeurs du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les tumeurs neuro-endocrines pancréatiques sont non sécrétantes dans 75 % des cas, sécrétantes dans 25 % (insuline, gastrine, glucagon, VIP, somatostatine). Les formes non sécrétantes donnent des signes peu spécifiques ou sont découvertes fortuitement.",
+   "raisonnement": "Aucun syndrome hormonal n'est décrit : la forme non sécrétante, la plus fréquente, est la plus probable. L'amaigrissement est un détail non discriminant.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0015",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 55 ans adressée pour une lésion kystique du pancréas découverte fortuitement lors d'une IRM. Vous revoyez avec elle les lésions pancréatiques à risque de cancérisation. Quels sont les 2 types de lésion précancéreuse de l'adénocarcinome du pancréas ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tumeur intracanalaire papillaire et mucineuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La TIPMP est l'une des deux principales lésions précancéreuses de l'adénocarcinome."
+    },
+    {
+     "l": "B",
+     "t": "cystadénome séreux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cystadénome séreux a un risque de cancérisation négligeable."
+    },
+    {
+     "l": "C",
+     "t": "cystadénome mucineux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cystadénome mucineux est précancéreux et justifie une exérèse chirurgicale."
+    },
+    {
+     "l": "D",
+     "t": "pseudokyste",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pseudokyste complique une pancréatite, il n'est pas tumoral et ne dégénère pas."
+    },
+    {
+     "l": "E",
+     "t": "tumeur neuro-endocrine non sécrétante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les tumeurs neuro-endocrines sont une entité endocrine distincte, non précancéreuse de l'adénocarcinome."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-308-01",
+    "rang": "A",
+    "libelle": "Connaître les deux principaux types histologiques des tumeurs du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les deux lésions précancéreuses principales de l'adénocarcinome canalaire sont la TIPMP et le cystadénome mucineux. Les lésions qui sécrètent du mucus sont les plus à risque. Le pseudokyste n'est pas tumoral.",
+   "raisonnement": "Écarter d'abord la lésion non tumorale (pseudokyste) et la lésion à risque négligeable (séreux), puis la tumeur endocrine, qui n'est pas une lésion kystique précancéreuse de l'adénocarcinome.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0016",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est le seul facteur de risque exogène clairement identifié de l'adénocarcinome du pancréas ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "tabac",
+     "le tabac",
+     "tabagisme",
+     "tabagisme actif",
+     "consommation de tabac"
+    ],
+    "acceptables": [
+     "cigarette",
+     "fumée de cigarette"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-308-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie et les facteurs de risque de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le tabac est le seul facteur de risque exogène clairement établi de l'adénocarcinome du pancréas ; c'est la première cause évitable (environ 20 % des cas). L'alcool n'intervient qu'à travers la pancréatite chronique.",
+   "raisonnement": "Ne pas répondre alcool : son effet passe par la pancréatite chronique. L'obésité et le diabète sont des facteurs de risque, mais ne sont pas exogènes au sens de la source.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0017",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 38 ans pour une tumeur neuro-endocrine du pancréas découverte à l'IRM. Le bilan biologique montre une hypercalcémie avec une hyperparathyroïdie. Quel syndrome héréditaire recherchez-vous en priorité, par une consultation d'oncogénétique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "néoplasie endocrinienne multiple de type 1",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une tumeur neuro-endocrine avec hypercalcémie ou hyperparathyroïdie, chez un sujet de moins de 50 ans, impose de rechercher une NEM 1."
+    },
+    {
+     "l": "B",
+     "t": "maladie de von Hippel-Lindau",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est citée parmi les causes héréditaires de tumeur neuro-endocrine, mais l'atteinte parathyroïdienne oriente vers la NEM 1."
+    },
+    {
+     "l": "C",
+     "t": "sclérose tubéreuse de Bourneville",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie des causes rares de forme héréditaire, sans lien avec l'hyperparathyroïdie dans la source."
+    },
+    {
+     "l": "D",
+     "t": "syndrome de Peutz-Jeghers",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Lié à STK11, il prédispose à l'adénocarcinome du pancréas, pas à la NEM 1."
+    },
+    {
+     "l": "E",
+     "t": "syndrome FAMMM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Lié à CDKN2A (mélanome familial), il prédispose à l'adénocarcinome."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie et les facteurs de risque de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Environ 5 % des tumeurs neuro-endocrines pancréatiques sont héréditaires (NEM 1, von Hippel-Lindau, sclérose tubéreuse de Bourneville). Une NEM 1 se recherche en cas d'âge inférieur à 50 ans, d'histoire familiale, d'atteinte de 2 organes, de syndrome de Zollinger-Ellison ou d'hyperparathyroïdie ou hypercalcémie.",
+   "raisonnement": "L'hypercalcémie avec hyperparathyroïdie est le critère qui désigne la NEM 1 parmi les syndromes cités. Les syndromes de prédisposition à l'adénocarcinome sont des distracteurs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0018",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 62 ans pour une perte de poids de 5 kg. Il fume 30 paquets-années, son IMC est à 32 kg/m², son diabète de type 2 a été découvert il y a 8 mois et il boit deux verres de vin par jour, sans pancréatite connue. Parmi les éléments de son dossier, lesquels constituent des facteurs de risque d'adénocarcinome du pancréas ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tabagisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le seul facteur de risque exogène clairement identifié."
+    },
+    {
+     "l": "B",
+     "t": "diabète découvert il y a 8 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un diabète récent (moins de 2 ans) est révélateur, paranéoplasique, et non causal ; seul le diabète de type 2 ancien est un facteur de risque."
+    },
+    {
+     "l": "C",
+     "t": "obésité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un IMC supérieur à 30 est un facteur de risque (RR proche de 1,7)."
+    },
+    {
+     "l": "D",
+     "t": "consommation d'alcool sans pancréatite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'alcool n'agit qu'à travers la pancréatite chronique qu'il provoque."
+    },
+    {
+     "l": "E",
+     "t": "perte de poids de 5 kg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'amaigrissement est un signe clinique tardif de la maladie, pas un facteur de risque."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie et les facteurs de risque de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les facteurs de risque sont le tabac, le diabète de type 2 ancien, l'obésité, la pancréatite chronique, l'âge, les antécédents familiaux et les lésions précancéreuses. Un diabète récent est un signe révélateur.",
+   "raisonnement": "Séparer ce qui cause (tabac, obésité) de ce qui révèle (diabète récent, amaigrissement) et de ce qui n'agit que par un intermédiaire (alcool, via la pancréatite chronique).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0019",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un gastrinome se révèle par l'association d'ulcères duodénaux multiples, sévères et récidivants (avec risque d'hémorragie ou de perforation) et d'une diarrhée chronique. Quel est le nom de ce syndrome ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "syndrome de Zollinger-Ellison",
+     "Zollinger-Ellison",
+     "syndrome de Zollinger Ellison"
+    ],
+    "acceptables": [
+     "gastrinome",
+     "hypergastrinémie"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-308-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Parmi les tumeurs neuro-endocrines sécrétantes, le gastrinome donne le syndrome de Zollinger-Ellison. Sa malignité est de 50 à 60 % et il est souvent multiple, dans le triangle des gastrinomes.",
+   "raisonnement": "Associer chaque tumeur sécrétante à son syndrome : insulinome (hypoglycémies), gastrinome (ulcères et diarrhée), VIPome (diarrhée sécrétoire hydrique).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0020",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 67 ans pour une douleur épigastrique intense évoluant depuis 6 semaines, transfixiante, insomniante, aggravée en décubitus et soulagée en position penchée en avant, nécessitant un antalgique de palier 3. Elle a perdu 8 kg. Il n'y a pas d'ictère. Quelle est la localisation la plus probable de la tumeur ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tête du pancréas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les tumeurs céphaliques se révèlent surtout par un ictère nu progressif, absent ici."
+    },
+    {
+     "l": "B",
+     "t": "corps ou queue du pancréas",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La douleur solaire transfixiante et insomniante, soulagée par l'antéflexion, traduit l'envahissement des plexus cœliaques, typique des tumeurs du corps et de la queue."
+    },
+    {
+     "l": "C",
+     "t": "ampoule de Vater",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une lésion ampullaire donne un ictère obstructif, pas ce tableau douloureux."
+    },
+    {
+     "l": "D",
+     "t": "voie biliaire principale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un cholangiocarcinome donne un ictère obstructif ; il n'explique pas cette douleur solaire."
+    },
+    {
+     "l": "E",
+     "t": "duodénum",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une tumeur duodénale se révèle plutôt par une obstruction digestive haute avec vomissements."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les tumeurs du corps et de la queue se révèlent par une douleur épigastrique solaire, transfixiante, insomniante, par envahissement des plexus cœliaques, nécessitant vite des antalgiques de palier 3. La douleur peut même être dorsale isolée. La tête (60 à 70 % des tumeurs) donne l'ictère.",
+   "raisonnement": "La douleur solaire sans ictère oriente vers le corps ou la queue. Les positions antalgiques et l'intensité sont les indices discriminants.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0021",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 66 ans pour un ictère progressif depuis trois semaines avec urines foncées, selles décolorées et prurit antérieur à l'ictère. Il a perdu 6 kg. Parmi les éléments suivants, lesquels sont en faveur d'un cancer de la tête du pancréas plutôt que d'une lithiase de la voie biliaire principale ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ictère apyrétique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ictère du cancer de la tête est dit nu : sans fièvre."
+    },
+    {
+     "l": "B",
+     "t": "colique hépatique initiale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de colique hépatique est un argument contre la lithiase ; sa présence orienterait vers celle-ci."
+    },
+    {
+     "l": "C",
+     "t": "grosse vésicule palpable",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est évocatrice d'une compression tumorale de la voie biliaire principale (loi de Courvoisier-Terrier)."
+    },
+    {
+     "l": "D",
+     "t": "ictère rémittent",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ictère tumoral est progressif, sans rémission."
+    },
+    {
+     "l": "E",
+     "t": "frissons avec fièvre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fièvre fait évoquer une lithiase ou une angiocholite compliquant la tumeur, non l'ictère nu."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer de la tête du pancréas donne un ictère cholestatique sans fièvre, progressif sans rémission, parfois précédé d'un prurit, avec grosse vésicule palpable. L'absence de fièvre et de colique hépatique le distingue de la lithiase. Une angiocholite peut compliquer l'évolution.",
+   "raisonnement": "Les urines foncées et les selles décolorées traduisent la cholestase en général. Les éléments discriminants sont l'absence de fièvre, l'évolution progressive et la grosse vésicule.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0022",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Parmi les examens biologiques suivants, lequel est nécessaire pour établir le diagnostic d'adénocarcinome du pancréas ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dosage du CA 19-9",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le CA 19-9 n'est pas un outil diagnostique, sauf cas particulier d'une masse sans histologie possible, et il a surtout une valeur pronostique."
+    },
+    {
+     "l": "B",
+     "t": "dosage de la lipase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lipase n'est utile qu'en cas de pancréatite associée."
+    },
+    {
+     "l": "C",
+     "t": "aucun examen biologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Aucun examen biologique n'est nécessaire au diagnostic, et aucun marqueur de dépistage n'existe."
+    },
+    {
+     "l": "D",
+     "t": "dosage de l'antigène carcino-embryonnaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas requis au diagnostic ; aucun examen biologique ne l'est."
+    },
+    {
+     "l": "E",
+     "t": "dosage de la chromogranine A",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est un marqueur de suivi des tumeurs neuro-endocrines, pas de l'adénocarcinome."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-04",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens de biologie devant une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic d'adénocarcinome repose sur l'imagerie et la preuve histologique, jamais sur la biologie seule. La biologie sert au bilan pré-thérapeutique (NFS, fonction rénale, bilan hépatique, bilan nutritionnel, TP).",
+   "raisonnement": "Question piège classique : la bonne réponse est l'absence d'examen biologique diagnostique. Le CA 19-9 est tentant, mais il n'est pas diagnostique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0023",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 70 ans pour un ictère cholestatique avec une bilirubine à 180 µmol/L. Le scanner montre une masse hypodense de la tête du pancréas. Le CA 19-9 est à 12 fois la normale. Quelle est votre attitude vis-à-vis de ce résultat ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "diagnostic d'adénocarcinome confirmé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le CA 19-9 n'est pas diagnostique, et la cholestase l'élève faussement."
+    },
+    {
+     "l": "B",
+     "t": "redosage après la levée de l'ictère",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Toute cholestase donne un faux positif ; le dosage n'est interprétable qu'après drainage ou levée de l'ictère."
+    },
+    {
+     "l": "C",
+     "t": "chimiothérapie sans biopsie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une preuve histologique est obligatoire avant tout traitement non chirurgical."
+    },
+    {
+     "l": "D",
+     "t": "contre-indication à la chirurgie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'existe pas de seuil consensuel de CA 19-9 contre-indiquant la chirurgie."
+    },
+    {
+     "l": "E",
+     "t": "preuve de métastases hépatiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le CA 19-9 suit la masse tumorale au stade métastatique, mais n'établit pas la présence de métastases."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-04",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens de biologie devant une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le CA 19-9 a surtout une valeur pronostique. Il est faussement élevé par la cholestase (et par d'autres cancers digestifs, la pancréatite, le diabète) et non synthétisé chez les sujets Lewis a- b-. Il ne permet de retenir l'adénocarcinome que s'il dépasse 10 fois la normale sans cholestase, en l'absence d'histologie possible.",
+   "raisonnement": "Ici la cholestase est avérée (bilirubine à 180 µmol/L) : la valeur n'est pas interprétable. Le chiffre supérieur à 10 N est un piège, car la condition d'absence de cholestase n'est pas remplie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0024",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 61 ans porteur d'une tumeur neuro-endocrine du pancréas, dont la chromogranine A est élevée. Il prend un traitement quotidien pour un reflux gastro-œsophagien. Quelle classe médicamenteuse est la première cause de faux positif de la chromogranine A ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "inhibiteur de la pompe à protons",
+     "inhibiteurs de la pompe à protons",
+     "IPP",
+     "inhibiteur de pompe à protons"
+    ],
+    "acceptables": [
+     "antisécrétoire gastrique",
+     "antiacide",
+     "oméprazole"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-308-04",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens de biologie devant une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "La chromogranine A est le seul marqueur utile au suivi des tumeurs neuro-endocrines. Ses faux positifs sont dus en premier lieu aux inhibiteurs de la pompe à protons, par hypergastrinémie, puis à l'insuffisance rénale ou cardiaque, la gastrite atrophique, le stress et les analogues de la somatostatine.",
+   "raisonnement": "Devant une chromogranine A élevée sous traitement antisécrétoire gastrique, on n'interprète le résultat qu'avec une gastrinémie normale. Le traitement du reflux donne l'indice.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0025",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel est l'examen d'imagerie de référence pour le diagnostic et le bilan d'extension d'un adénocarcinome du pancréas ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est insuffisante seule, opérateur-dépendante, ininterprétable dans 20 % des cas ; une échographie normale n'élimine rien."
+    },
+    {
+     "l": "B",
+     "t": "scanner thoraco-abdomino-pelvien injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen de référence : diagnostic, rapports vasculaires et recherche de métastases."
+    },
+    {
+     "l": "C",
+     "t": "TEP-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas indiqué : il ne distingue pas cancer et pancréatite chronique."
+    },
+    {
+     "l": "D",
+     "t": "cholangiopancréatographie rétrograde endoscopique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Non indiquée à visée diagnostique, elle sert seulement à poser une prothèse biliaire."
+    },
+    {
+     "l": "E",
+     "t": "IRM hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est un examen de deuxième intention pour rechercher des métastases hépatiques si la tumeur est résécable."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner thoraco-abdomino-pelvien injecté, avec un protocole pancréas triphasique, est l'examen de référence. Il montre une masse hypodense mal limitée, une dilatation canalaire, les rapports vasculaires et les métastases. Il se fait avant toute prothèse biliaire.",
+   "raisonnement": "Les distracteurs sont soit insuffisants (échographie), soit non indiqués (TEP-FDG, CPRE diagnostique), soit de deuxième intention (IRM hépatique).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0026",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 65 ans, en bon état général, pour un ictère nu évoluant depuis 2 semaines. Il est apyrétique, la bilirubine est à 120 µmol/L et l'albumine à 38 g/L. Le scanner thoraco-abdomino-pelvien injecté montre une masse hypodense de la tête du pancréas avec dilatation bicanalaire, un liseré graisseux préservé autour des artères et aucune métastase. Quelles sont les mesures à prendre à ce stade ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "IRM hépatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pour une tumeur localisée résécable, elle est réalisée en deuxième intention : le scanner normal manque des métastases hépatiques chez 15 % des patients."
+    },
+    {
+     "l": "B",
+     "t": "écho-endoscopie avec biopsies",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une tumeur résécable chez un patient opérable ne se ponctionne pas : la chirurgie est décidée sans preuve histologique."
+    },
+    {
+     "l": "C",
+     "t": "CPRE avec pose de prothèse biliaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a ni angiocholite, ni bilirubine supérieure à 250 µmol/L, ni dénutrition sévère, ni traitement néoadjuvant prévu : pas d'indication de drainage."
+    },
+    {
+     "l": "D",
+     "t": "TEP-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas indiqué dans le bilan d'un adénocarcinome, car il ne distingue pas cancer et pancréatite chronique."
+    },
+    {
+     "l": "E",
+     "t": "présentation en réunion de concertation pluridisciplinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La décision thérapeutique se prend en RCP après un bilan d'imagerie complet."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une tumeur résécable chez un patient opérable, on complète le bilan par une IRM hépatique, puis on décide en RCP. On ne ponctionne pas et on ne draine pas sans indication, car la prothèse gêne l'imagerie et augmente le risque infectieux postopératoire.",
+   "raisonnement": "Le piège est de multiplier les gestes : ponction et prothèse sont à éviter quand la chirurgie première est possible et qu'aucun critère de drainage n'est présent.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0027",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 45 ans pour des malaises hypoglycémiques. Pendant l'hypoglycémie, l'insuline n'est pas freinée et le peptide C est supérieur à 0,6 ng/mL. Vous suspectez un insulinome de petite taille, donc une tumeur neuro-endocrine bien différenciée, et devez le localiser avec certitude avant l'exérèse. Quels sont les 2 examens d'imagerie à privilégier ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est opérateur-dépendante et insuffisante pour les petites tumeurs, notamment de moins de 2 cm."
+    },
+    {
+     "l": "B",
+     "t": "écho-endoscopie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est l'examen le plus sensible pour les petites tumeurs neuro-endocrines (insulinome, gastrinome)."
+    },
+    {
+     "l": "C",
+     "t": "TEP-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé aux carcinomes neuro-endocrines peu différenciés."
+    },
+    {
+     "l": "D",
+     "t": "TEP aux analogues de la somatostatine marqués au gallium 68",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen de référence pour les tumeurs neuro-endocrines bien différenciées."
+    },
+    {
+     "l": "E",
+     "t": "scintigraphie à l'Octréoscan",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet examen est devenu obsolète, remplacé par la TEP aux analogues de la somatostatine."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les tumeurs neuro-endocrines sont solides, bien limitées, hypervasculaires, sans dilatation du Wirsung. La TEP aux analogues de la somatostatine est la référence pour les formes bien différenciées ; l'écho-endoscopie est la plus sensible pour les petites lésions ; la TEP-FDG est réservée aux carcinomes peu différenciés.",
+   "raisonnement": "Distinguer la TEP aux analogues de la somatostatine (tumeurs bien différenciées) de la TEP-FDG (peu différenciées). L'Octréoscan est le piège de l'examen ancien.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0028",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les propositions suivantes concernant le pseudokyste du pancréas, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "lésion kystique la plus fréquente du pancréas",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il représente environ 90 % des lésions kystiques."
+    },
+    {
+     "l": "B",
+     "t": "complication d'une pancréatite aiguë ou chronique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Son diagnostic est évoqué par l'anamnèse : antécédent de pancréatite, alcool, pancréas anormal."
+    },
+    {
+     "l": "C",
+     "t": "lésion précancéreuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pseudokyste est bénin, non tumoral, et ne dégénère pas ; les lésions précancéreuses sont le cystadénome mucineux et la TIPMP."
+    },
+    {
+     "l": "D",
+     "t": "risque de cancérisation élevé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le risque de cancérisation est nul."
+    },
+    {
+     "l": "E",
+     "t": "tumeur sécrétant du mucus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sécrétion de mucus caractérise la TIPMP et le cystadénome mucineux, pas le pseudokyste."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-06",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive d'une tumeur kystique du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les lésions kystiques pancréatiques sont de découverte fortuite le plus souvent (prévalence de 2 à 4 %, environ 10 % après 70 ans). Le pseudokyste est la plus fréquente (environ 90 %), survient chez l'homme avec alcool et antécédent de pancréatite, et n'a aucun risque de cancérisation.",
+   "raisonnement": "Le terrain (pancréatite, alcool) fait le diagnostic. L'enjeu des kystes étant le risque de cancérisation, retenir que le pseudokyste est le seul à risque nul car non tumoral.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0029",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 64 ans, adressée pour une lésion kystique de la tête du pancréas découverte fortuitement lors d'un scanner pour lombalgies. L'IRM montre de multiples microkystes groupés en nid d'abeille. Quelles caractéristiques attendez-vous pour cette lésion ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cicatrice centrale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cystadénome séreux a une cicatrice centrale, parfois calcifiée."
+    },
+    {
+     "l": "B",
+     "t": "absence de communication avec le Wirsung",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cystadénome séreux ne communique pas avec le canal de Wirsung, contrairement à la TIPMP."
+    },
+    {
+     "l": "C",
+     "t": "ACE intrakystique élevé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ACE est bas dans le cystadénome séreux ; il est élevé dans le cystadénome mucineux."
+    },
+    {
+     "l": "D",
+     "t": "stroma de type ovarien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il caractérise le cystadénome mucineux, de siège corps-queue."
+    },
+    {
+     "l": "E",
+     "t": "macrokyste unique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le macrokyste unique ou oligokystique est celui du cystadénome mucineux ; le séreux est microkystique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-06",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive d'une tumeur kystique du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cystadénome séreux touche la femme de plus de 50 ans, siège dans la tête, avec microkystes en nid d'abeille, cicatrice centrale et sans communication avec le Wirsung ; son risque est négligeable. Le cystadénome mucineux touche la femme de 40 à 60 ans au niveau du corps-queue, avec macrokyste, stroma ovarien et ACE élevé.",
+   "raisonnement": "Aspect en nid d'abeille et siège céphalique orientent vers le séreux. Les distracteurs sont des attributs du cystadénome mucineux, que l'on confond souvent avec lui.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0030",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 68 ans adressé après une pancréatite aiguë. L'IRM montre des kystes en grappe de raisin communiquant avec le canal de Wirsung ; l'endoscopie retrouve une papille béante d'où s'écoule du mucus. Vous retenez une TIPMP et discutez la chirurgie. Quels sont les 2 signes de malignité à rechercher ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "nodule mural",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le nodule mural est un signe de malignité de la TIPMP."
+    },
+    {
+     "l": "B",
+     "t": "communication avec le canal de Wirsung",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est le critère diagnostiqueur de la TIPMP, pas un signe de malignité."
+    },
+    {
+     "l": "C",
+     "t": "papille béante avec écoulement de mucus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe pathognomonique de TIPMP à l'endoscopie, sans valeur de malignité."
+    },
+    {
+     "l": "D",
+     "t": "kystes en grappe de raisin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect décrit l'atteinte des canaux secondaires ; ce n'est pas un signe de malignité."
+    },
+    {
+     "l": "E",
+     "t": "ganglions suspects",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'envahissement ganglionnaire, comme le bourgeon endocanalaire, la paroi rehaussée ou l'envahissement vasculaire, signe la malignité."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-308-06",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive d'une tumeur kystique du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "La TIPMP est une lésion précancéreuse sécrétant du mucus, avec communication avec le Wirsung et papille béante pathognomonique. Les signes de malignité sont le nodule mural, le bourgeon endocanalaire, la paroi rehaussée, l'envahissement local et les ganglions. Un Wirsung de 10 mm ou plus est un critère absolu de chirurgie.",
+   "raisonnement": "Ne pas confondre les signes qui font le diagnostic de TIPMP (communication, mucus, grappe) avec les signes qui en traduisent la dégénérescence (nodule mural, ganglions).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0031",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez les résultats anatomopathologiques d'un homme de 69 ans adressé pour une masse pancréatique de 4 cm. La biopsie montre des glandes atypiques dans un stroma desmoplasique, avec des engainements périnerveux. Les cellules expriment CK7 et CK19 mais pas CK20, et une mutation de KRAS est retrouvée. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "adénocarcinome canalaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Stroma desmoplasique, engainements périnerveux, profil CK7+ CK19+ CK20− et mutation de KRAS (≈ 90 %) caractérisent l'adénocarcinome canalaire, tumeur maligne la plus fréquente du pancréas."
+    },
+    {
+     "l": "B",
+     "t": "tumeur neuro-endocrine bien différenciée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une tumeur neuro-endocrine se reconnaît à l'expression d'au moins deux marqueurs parmi chromogranine A, synaptophysine et CD56."
+    },
+    {
+     "l": "C",
+     "t": "cystadénome mucineux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une lésion kystique précancéreuse de la femme, avec un stroma de type ovarien, et non une prolifération glandulaire infiltrante."
+    },
+    {
+     "l": "D",
+     "t": "pancréatite auto-immune pseudotumorale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle simule une tumeur mais reste rare (moins de 2 % des pancréatites chroniques) et ne donne pas ce tableau histologique ; elle est corticosensible."
+    },
+    {
+     "l": "E",
+     "t": "TIPMP du canal principal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une lésion précancéreuse des canaux, sécrétant du mucus, qui se manifeste par une dilatation du Wirsung."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-01",
+    "rang": "A",
+    "libelle": "Connaître les deux principaux types histologiques des tumeurs du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'adénocarcinome canalaire naît du tissu exocrine et représente environ 90 % des tumeurs malignes du pancréas. Les tumeurs neuro-endocrines sont beaucoup plus rares (2 à 4 %). L'anatomopathologie montre un nodule scléreux mal limité avec stroma desmoplasique et engainements périnerveux.",
+   "raisonnement": "Le piège est de se laisser attirer par un diagnostic de lésion rare ou précancéreuse. Les cytokératines, le stroma desmoplasique et KRAS pointent vers l'adénocarcinome, tumeur de loin la plus fréquente.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0032",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous participez à une action de prévention sur le cancer du pancréas. Parmi les éléments suivants, lesquels sont des facteurs de risque d'adénocarcinome du pancréas ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tabagisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le seul facteur de risque exogène clairement identifié et la première cause évitable (environ 20 % des cas)."
+    },
+    {
+     "l": "B",
+     "t": "obésité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un IMC supérieur à 30 kg/m² augmente le risque (RR ≈ 1,7)."
+    },
+    {
+     "l": "C",
+     "t": "diabète de type 2 ancien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diabète de type 2 de longue date est un facteur de risque."
+    },
+    {
+     "l": "D",
+     "t": "diabète de type 1",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Seul le diabète de type 2 est reconnu comme facteur de risque ; le diabète de type 1 n'en fait pas partie."
+    },
+    {
+     "l": "E",
+     "t": "diabète découvert il y a 6 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un diabète récent (moins de 2 ans) n'est pas causal mais révélateur : il est paranéoplasique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie et les facteurs de risque de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les facteurs de risque de l'adénocarcinome sont le tabac, l'obésité, le diabète de type 2 ancien, la pancréatite chronique, l'âge et les antécédents familiaux. Le diabète récent est un signe révélateur de la tumeur et non une cause.",
+   "raisonnement": "Distinguer facteur de risque (cause) et signe révélateur (conséquence). Deux diabètes sont proposés : seul le diabète de type 2 ancien compte comme facteur de risque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0033",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 72 ans ictérique (bilirubine à 180 µmol/L), chez qui un scanner a montré une masse de la tête du pancréas. Le dosage du CA 19-9, demandé par un collègue, est à 15 fois la normale. Que concluez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "résultat non interprétable avant la levée de l'ictère",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La cholestase élève faussement le CA 19-9 ; il faut le redoser après la levée de l'ictère."
+    },
+    {
+     "l": "B",
+     "t": "diagnostic d'adénocarcinome confirmé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le CA 19-9 supérieur à 10 fois la normale ne permet de retenir le diagnostic que sans cholestase et si la preuve histologique est impossible."
+    },
+    {
+     "l": "C",
+     "t": "tumeur non résécable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'existe pas de seuil consensuel de CA 19-9 contre-indiquant la chirurgie ; la résécabilité dépend de l'imagerie."
+    },
+    {
+     "l": "D",
+     "t": "présence de métastases",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le CA 19-9 a une valeur pronostique et suit la masse tumorale au stade métastatique, mais il ne prouve pas l'existence de métastases."
+    },
+    {
+     "l": "E",
+     "t": "preuve histologique inutile",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun dosage biologique ne remplace la preuve histologique, obligatoire avant tout traitement non chirurgical."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-04",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens de biologie devant une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le CA 19-9 n'est pas un outil diagnostique. Il a une valeur pronostique. Il est faussement élevé par toute cholestase, ainsi que par d'autres cancers digestifs, la pancréatite ou le diabète, et il est absent chez les sujets Lewis a− b−.",
+   "raisonnement": "La bilirubine à 180 µmol/L est l'indice clé : on ne peut rien déduire du CA 19-9 pendant l'ictère. Le piège est de lui donner une valeur diagnostique ou de résécabilité.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0034",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 52 ans, éthylique chronique, qui a présenté une pancréatite aiguë il y a quatre mois. Le scanner montre une lésion kystique de 5 cm de la queue du pancréas, dans un pancréas d'aspect remanié. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "pseudokyste",
+     "pseudokyste pancréatique",
+     "pseudokyste du pancréas",
+     "pseudo-kyste",
+     "pseudo-kyste du pancréas",
+     "pseudokyste post-pancréatite"
+    ],
+    "acceptables": [
+     "kyste pancréatique",
+     "kyste du pancréas",
+     "kyste post-pancréatite"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-308-06",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive d'une tumeur kystique du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le pseudokyste est la lésion kystique pancréatique la plus fréquente (environ 90 %). Il complique une pancréatite aiguë ou chronique, touche surtout l'homme alcoolique, est bénin et ne dégénère jamais. Le diagnostic est évoqué par l'anamnèse.",
+   "raisonnement": "Homme, alcool, antécédent de pancréatite et pancréas anormal : le terrain suffit à évoquer un pseudokyste. Les tumeurs kystiques (séreux, mucineux, TIPMP) surviennent sur un autre terrain.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0035",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "308-D01",
+   "enonce": "Vous cherchez des arguments en faveur d'une origine tumorale plutôt que lithiasique de cet ictère. Parmi les éléments suivants à rechercher, lesquels orientent vers un cancer de la tête du pancréas ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "absence de fièvre",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ictère du cancer de la tête est « nu », sans fièvre ; la fièvre fait évoquer une lithiase ou une angiocholite."
+    },
+    {
+     "l": "B",
+     "t": "absence de colique hépatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ictère tumoral n'est pas précédé ni accompagné de colique hépatique, contrairement à la lithiase."
+    },
+    {
+     "l": "C",
+     "t": "grosse vésicule palpable",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une vésicule distendue, palpable, avec ictère évoque une tumeur de la tête (loi de Courvoisier-Terrier)."
+    },
+    {
+     "l": "D",
+     "t": "ictère d'intensité fluctuante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ictère tumoral est progressif, sans rémission."
+    },
+    {
+     "l": "E",
+     "t": "coliques hépatiques à répétition",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles orientent vers une lithiase biliaire et non vers un obstacle tumoral."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer de la tête du pancréas (60 à 70 % des cas) donne un ictère cholestatique progressif, sans fièvre, parfois précédé d'un prurit, avec une grosse vésicule palpable par compression de la voie biliaire principale.",
+   "raisonnement": "Urines foncées et selles décolorées traduisent la cholestase, quelle qu'en soit la cause. Ce qui oriente vers la tumeur, c'est le caractère nu, progressif et indolore de l'ictère.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "308-D01",
+   "enonce": "À l'examen, vous palpez une grosse vésicule. L'état général est altéré (OMS 2) et la température est à 37 °C. Vous suspectez fortement un cancer de la tête du pancréas. Quel examen demandez-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner thoraco-abdomino-pelvien injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Devant un ictère nu avec altération de l'état général, le scanner injecté est demandé d'emblée : il fait le diagnostic et le bilan d'extension."
+    },
+    {
+     "l": "B",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Réservée aux douleurs ou ictères sans forte suspicion ; elle est insuffisante seule et une échographie normale n'élimine rien."
+    },
+    {
+     "l": "C",
+     "t": "CPRE diagnostique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée à visée diagnostique ; elle sert seulement à poser une prothèse biliaire."
+    },
+    {
+     "l": "D",
+     "t": "TEP-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Non indiquée, elle ne distingue pas un cancer d'une pancréatite chronique."
+    },
+    {
+     "l": "E",
+     "t": "écho-endoscopie avec biopsies",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle vient en cas de doute persistant ou si la chirurgie n'est pas indiquée d'emblée, pas en première intention."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner thoraco-abdomino-pelvien injecté, protocole pancréas triphasique, est l'examen de référence : masse hypodense mal limitée, dilatation du canal pancréatique et des voies biliaires, rapports vasculaires, métastases. Il se fait avant toute prothèse biliaire.",
+   "raisonnement": "Quand la suspicion est forte (ictère nu + altération de l'état général), on saute l'échographie. Le piège est de choisir un examen plus invasif ou non indiqué.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0037",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "308-D01",
+   "enonce": "Le scanner triphasique montre une masse hypodense mal limitée de 3 cm de la tête du pancréas, avec dilatation des voies biliaires et du canal pancréatique. Le liseré graisseux autour des artères est préservé, l'axe veineux est libre et aucune métastase n'est visible. Le patient est opérable. Quels sont les 2 éléments de la conduite à tenir à ce stade ? (deux réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "IRM hépatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des métastases hépatiques existent chez 15 % des patients dont le scanner est normal ; l'IRM hépatique est faite en deuxième intention si la tumeur est résécable."
+    },
+    {
+     "l": "B",
+     "t": "décision en RCP",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La stratégie est décidée en réunion de concertation pluridisciplinaire, après un bilan d'imagerie complet."
+    },
+    {
+     "l": "C",
+     "t": "écho-endoscopie avec biopsies",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. On ne ponctionne pas une tumeur résécable chez un patient opérable ; la sensibilité n'est que d'environ 80 %."
+    },
+    {
+     "l": "D",
+     "t": "CPRE avec pose de prothèse biliaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas de drainage systématique avant la chirurgie, et la prothèse gêne l'imagerie et augmente le risque infectieux."
+    },
+    {
+     "l": "E",
+     "t": "TEP-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée dans le bilan de l'adénocarcinome."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour une tumeur résécable, l'IRM hépatique complète le scanner en deuxième intention. La décision se prend en RCP. Aucune preuve histologique n'est nécessaire si une chirurgie première est envisagée chez un patient opérable.",
+   "raisonnement": "Le piège est de vouloir une preuve histologique ou un drainage systématique par réflexe. Ici la tumeur est résécable : on complète le bilan d'extension puis on décide en RCP.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0038",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "308-D01",
+   "enonce": "L'IRM hépatique est normale. La bilirubine est à 140 µmol/L, l'albumine à 34 g/L, le patient est apyrétique et la chirurgie est prévue. Dans quelles situations un drainage biliaire préopératoire serait-il indiqué ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "survenue d'une angiocholite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'angiocholite est une indication de drainage, avec culture de la bile."
+    },
+    {
+     "l": "B",
+     "t": "bilirubine supérieure à 250 µmol/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ce seuil de bilirubine justifie le drainage biliaire avant la chirurgie."
+    },
+    {
+     "l": "C",
+     "t": "dénutrition sévère",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le drainage et la renutrition précèdent alors la chirurgie."
+    },
+    {
+     "l": "D",
+     "t": "bilirubine supérieure à 100 µmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil est de 250 µmol/L ; la bilirubine actuelle (140 µmol/L) ne justifie pas le drainage."
+    },
+    {
+     "l": "E",
+     "t": "prurit invalidant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le prurit ne fait pas partie des indications ; le drainage n'est pas systématique avant la chirurgie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le drainage biliaire par CPRE avec prothèse est réservé à des indications précises : angiocholite, bilirubine supérieure à 250 µmol/L, dénutrition sévère, tumeur non résécable ou patient inopérable, traitement néoadjuvant prévu. Il suit le bilan d'imagerie complet et la décision de RCP.",
+   "raisonnement": "Un drainage systématique augmente le risque infectieux et la mortalité postopératoire. Les distracteurs reprennent un seuil décalé ou un symptôme réel mais non retenu comme indication.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0039",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "308-D01",
+   "enonce": "L'intervention est programmée. Le patient vous apprend que son père et sa sœur ont eu un cancer du pancréas. Quelle consultation spécialisée lui proposez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "consultation d'oncogénétique",
+     "oncogénétique",
+     "consultation oncogénétique",
+     "oncogénétique médicale"
+    ],
+    "acceptables": [
+     "consultation de génétique",
+     "génétique",
+     "consultation génétique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-308-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie et les facteurs de risque de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Toute suspicion de prédisposition génétique à un adénocarcinome ou à une tumeur neuro-endocrine justifie une consultation d'oncogénétique. Un critère est la présence d'au moins deux apparentés atteints dont un au premier degré.",
+   "raisonnement": "Deux apparentés atteints, dont un au premier degré (le père) : le critère est rempli. La réponse est une consultation d'oncogénétique, qui précède toute surveillance familiale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0040",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "308-D02",
+   "enonce": "Vous évoquez un insulinome. Quels sont les 3 éléments de la triade de Whipple, qui permet d'attribuer les malaises à une hypoglycémie ? (trois réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "signes de neuroglycopénie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Confusion, troubles du comportement, de la vision ou de la parole, convulsions ou coma constituent le premier élément."
+    },
+    {
+     "l": "B",
+     "t": "glycémie inférieure à 0,50 g/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une glycémie basse (< 0,50 g/L, soit 2,8 mmol/L) documentée lors du malaise est le deuxième élément."
+    },
+    {
+     "l": "C",
+     "t": "disparition immédiate des signes après resucrage",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La correction immédiate par le resucrage est le troisième élément."
+    },
+    {
+     "l": "D",
+     "t": "peptide C supérieur à 0,6 ng/mL",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un critère biologique de l'hyperinsulinisme endogène, pas un élément de la triade."
+    },
+    {
+     "l": "E",
+     "t": "prise de poids",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est fréquente à cause des resucrages mais ne fait pas partie de la triade."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-308-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insulinome est la tumeur neuro-endocrine sécrétante la plus fréquente (environ 50 % des TNE pancréatiques). Il donne des malaises hypoglycémiques à jeun, à l'effort ou en fin de nuit, avec prise de poids. La triade de Whipple associe symptômes, glycémie basse et correction par le sucre.",
+   "raisonnement": "Deux propositions sont des données réelles de la vignette ou de la biologie, mais n'appartiennent pas à la triade : il faut s'en tenir aux trois critères cliniques et glycémiques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0041",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "308-D02",
+   "enonce": "La triade de Whipple est présente. Vous hospitalisez la patiente pour confirmer le mécanisme des hypoglycémies. Quels sont les 4 éléments du bilan à réaliser ? (quatre réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "épreuve de jeûne de 72 heures à l'hôpital",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle permet de provoquer l'hypoglycémie sous surveillance et de faire les dosages au bon moment."
+    },
+    {
+     "l": "B",
+     "t": "dosage de l'insuline pendant l'hypoglycémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans l'insulinome, l'insuline n'est pas freinée pendant l'hypoglycémie."
+    },
+    {
+     "l": "C",
+     "t": "dosage du peptide C",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un peptide C supérieur à 0,6 ng/mL traduit une sécrétion endogène ; effondré, il oriente vers une insuline exogène."
+    },
+    {
+     "l": "D",
+     "t": "dosage de la proinsuline",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une proinsuline supérieure à 5 pmol/L accompagne l'hyperinsulinisme endogène."
+    },
+    {
+     "l": "E",
+     "t": "dosage de la gastrinémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle explore un gastrinome (ulcères multiples, diarrhée) ; les dosages hormonaux sont orientés par les symptômes."
+    },
+    {
+     "l": "F",
+     "t": "dosage du VIP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il explore un VIPome (diarrhée sécrétoire avec hypokaliémie), absent ici."
+    },
+    {
+     "l": "G",
+     "t": "dosage du glucagon",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il explore un glucagonome (érythème nécrolytique migrateur, diabète), absent ici."
+    },
+    {
+     "l": "H",
+     "t": "dosage de la chromogranine A",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Seul marqueur utile au suivi des tumeurs neuro-endocrines, il n'est pas un examen diagnostique."
+    },
+    {
+     "l": "I",
+     "t": "dosage du CA 19-9",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Marqueur de l'adénocarcinome, sans valeur diagnostique ici."
+    },
+    {
+     "l": "J",
+     "t": "dosage de la lipase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est utile qu'en cas de pancréatite."
+    },
+    {
+     "l": "K",
+     "t": "dosage de l'énolase neuronale spécifique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne les carcinomes neuro-endocrines peu différenciés, pas l'exploration d'un hyperinsulinisme."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-308-04",
+    "rang": "A",
+    "libelle": "Connaître les indications des examens de biologie devant une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pendant une hypoglycémie, un insulinome se traduit par une insuline non freinée, un peptide C supérieur à 0,6 ng/mL et une proinsuline supérieure à 5 pmol/L. L'épreuve de jeûne de 72 heures se fait à l'hôpital. Les dosages hormonaux sont orientés par les symptômes.",
+   "raisonnement": "Choisir uniquement les dosages qui confirment l'hyperinsulinisme endogène. Les autres hormones et marqueurs ont des indications propres, éloignées du tableau de la patiente.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0042",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "308-D02",
+   "enonce": "Le bilan pendant le jeûne montre une hypoglycémie à 0,38 g/L avec insuline non freinée, peptide C et proinsuline élevés. Aucun sulfamide n'est pris. Vous cherchez à localiser la tumeur, probablement de petite taille. Quel examen est le plus sensible ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "écho-endoscopie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen le plus sensible pour les petites tumeurs neuro-endocrines, notamment insulinome et gastrinome."
+    },
+    {
+     "l": "B",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Opérateur-dépendante, elle est insuffisante seule et limitée pour les lésions de moins de 2 cm."
+    },
+    {
+     "l": "C",
+     "t": "TEP-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux carcinomes peu différenciés ; la référence des tumeurs bien différenciées est la TEP aux analogues de la somatostatine."
+    },
+    {
+     "l": "D",
+     "t": "Octréoscan",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet examen est obsolète."
+    },
+    {
+     "l": "E",
+     "t": "CPRE diagnostique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée à visée diagnostique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insulinome est unique dans 90 % des cas, petit (moins de 15 mm) et doit être localisé avec certitude avant l'exérèse. L'écho-endoscopie est l'examen le plus sensible pour les petites tumeurs.",
+   "raisonnement": "La petite taille oriente vers l'écho-endoscopie. Les examens proposés sont obsolètes, mal adaptés à cette histologie ou insuffisants pour des lésions de moins de 2 cm.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0043",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "308-D02",
+   "enonce": "L'écho-endoscopie montre une tumeur unique de 10 mm de la queue du pancréas. L'insulinome est retenu. Quelles propositions sont exactes concernant cette patiente ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tumeur bénigne dans plus de 90 % des cas",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'insulinome est l'exception parmi les tumeurs neuro-endocrines : il est le plus souvent bénin."
+    },
+    {
+     "l": "B",
+     "t": "recherche d'une NEM 1",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est justifiée par l'insulinome et l'âge inférieur à 50 ans ; elle passe par l'oncogénétique."
+    },
+    {
+     "l": "C",
+     "t": "localisation certaine avant l'exérèse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tumeur doit être localisée avec certitude avant l'intervention."
+    },
+    {
+     "l": "D",
+     "t": "tumeur maligne dans plus de 60 % des cas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la fréquence des autres tumeurs neuro-endocrines ; l'insulinome est malin dans moins de 10 % des cas."
+    },
+    {
+     "l": "E",
+     "t": "taille habituelle supérieure à 30 mm",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'insulinome est petit, le plus souvent inférieur à 15 mm."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insulinome concerne des patients de 30 à 50 ans, est unique dans 90 % des cas, petit (moins de 15 mm) et bénin dans plus de 90 % des cas. Les autres tumeurs neuro-endocrines sont malignes dans plus de 60 % des cas. Une NEM 1 doit être recherchée.",
+   "raisonnement": "L'insulinome est l'exception bénigne de la famille des tumeurs neuro-endocrines. Le piège est de lui appliquer la malignité des autres TNE.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0044",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "308-D03",
+   "enonce": "Quel diagnostic évoquez-vous en priorité ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "adénocarcinome du pancréas",
+     "cancer du pancréas",
+     "adénocarcinome pancréatique",
+     "cancer du corps du pancréas",
+     "adénocarcinome du corps du pancréas",
+     "cancer pancréatique"
+    ],
+    "acceptables": [
+     "tumeur du pancréas",
+     "tumeur pancréatique",
+     "néoplasie pancréatique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-308-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes cliniques de l'adénocarcinome du pancréas et des tumeurs neuroendocrines"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une tumeur du corps ou de la queue du pancréas donne une douleur épigastrique solaire, transfixiante, insomniante, soulagée par l'antéflexion, par envahissement des plexus cœliaques. L'amaigrissement et la thrombose veineuse profonde sont des signes généraux fréquents. Une thrombose après 50 ans impose de chercher un cancer.",
+   "raisonnement": "Douleur solaire insomniante soulagée penché en avant, amaigrissement important, thrombose veineuse profonde chez un fumeur : le diagnostic à évoquer est le cancer du pancréas, dont la sécurité repose sur la rapidité du bilan.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0045",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "308-D03",
+   "enonce": "Vous évoquez un cancer du corps du pancréas. Quels sont les 4 éléments à mettre en œuvre à ce stade ? (quatre réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner thoraco-abdomino-pelvien injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La suspicion est forte : le scanner injecté est demandé d'emblée, il donne diagnostic et extension."
+    },
+    {
+     "l": "B",
+     "t": "dosage de la créatinine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La fonction rénale doit être connue avant un scanner injecté et une chimiothérapie."
+    },
+    {
+     "l": "C",
+     "t": "dosage de l'albumine et de la préalbumine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils font le bilan nutritionnel d'un patient qui a beaucoup maigri."
+    },
+    {
+     "l": "D",
+     "t": "antalgique de palier 3",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La douleur solaire est intense et nécessite rapidement des antalgiques de palier 3."
+    },
+    {
+     "l": "E",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Insuffisante seule, elle est réservée aux situations sans forte suspicion ; une échographie normale n'élimine rien."
+    },
+    {
+     "l": "F",
+     "t": "CPRE diagnostique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée à visée diagnostique."
+    },
+    {
+     "l": "G",
+     "t": "TEP-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne distingue pas un cancer d'une pancréatite chronique et n'est pas indiquée."
+    },
+    {
+     "l": "H",
+     "t": "écho-endoscopie avec biopsies",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est indiquée en cas de doute persistant ou si la chirurgie n'est pas indiquée d'emblée, pas à ce stade."
+    },
+    {
+     "l": "I",
+     "t": "CA 19-9 à visée diagnostique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun examen biologique n'est nécessaire au diagnostic ; le CA 19-9 n'est pas un outil diagnostique."
+    },
+    {
+     "l": "J",
+     "t": "dosage de la lipase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est utile qu'en cas de pancréatite."
+    },
+    {
+     "l": "K",
+     "t": "chimiothérapie d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une preuve histologique est obligatoire avant tout traitement non chirurgical."
+    },
+    {
+     "l": "L",
+     "t": "IRM hépatique en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle vient en deuxième intention, si la tumeur est résécable, après le scanner."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une forte suspicion de cancer du pancréas, le scanner thoraco-abdomino-pelvien injecté est l'examen de référence. Le bilan pré-thérapeutique comprend NFS, ionogramme, créatinine, bilan hépatique, albumine et préalbumine. La douleur solaire nécessite vite des antalgiques de palier 3.",
+   "raisonnement": "Rien ne justifie de retarder le scanner ni d'ajouter des examens superflus : les distracteurs sont des examens de deuxième intention, non indiqués ou sans valeur diagnostique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0046",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "308-D03",
+   "enonce": "Le scanner thoraco-abdomino-pelvien injecté montre une masse hypodense du corps du pancréas de 4 cm avec dilatation du canal pancréatique d'amont et plusieurs métastases hépatiques. Une chimiothérapie est envisagée. Quelle est la conduite concernant la preuve histologique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biopsie d'une métastase hépatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La preuve histologique est obligatoire avant chimiothérapie ; en cas de tumeur métastatique, on biopsie de préférence une métastase."
+    },
+    {
+     "l": "B",
+     "t": "chimiothérapie d'emblée sans biopsie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La preuve histologique est obligatoire avant tout traitement non chirurgical, pour éliminer une tumeur neuro-endocrine, un lymphome ou une pancréatite."
+    },
+    {
+     "l": "C",
+     "t": "diagnostic sur le seul CA 19-9",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le CA 19-9 supérieur à 10 fois la normale n'est utilisable que sans cholestase et si la preuve histologique est impossible après biopsie négative."
+    },
+    {
+     "l": "D",
+     "t": "TEP-FDG pour affirmer la nature",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée et ne remplace pas l'histologie."
+    },
+    {
+     "l": "E",
+     "t": "exérèse chirurgicale pour obtenir la preuve",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une tumeur métastatique n'est pas opérée d'emblée ; la biopsie de métastase donne le diagnostic."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-308-05",
+    "rang": "B",
+    "libelle": "Connaître les indications des examens d'imagerie d'une tumeur du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "La preuve histologique est obligatoire avant tout traitement non chirurgical. Pour une tumeur non résécable ou métastatique, la biopsie se fait de préférence sur une métastase (foie, ganglion de Troisier, carcinose) ou sous écho-endoscopie.",
+   "raisonnement": "Contrairement à la tumeur résécable chez un patient opérable (pas de ponction), la tumeur métastatique relève de la chimiothérapie : la biopsie, de préférence d'une métastase, devient indispensable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0047",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "308-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un cystadénome séreux",
+    "information": "l'IRM montre une lésion microkystique en nid d'abeille avec une cicatrice centrale calcifiée",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     2,
+     6,
+     12
+    ]
+   },
+   "objectif": {
+    "code": "OIC-308-06",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive d'une tumeur kystique du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cystadénome séreux touche la femme de plus de 50 ans, siège dans la tête et se présente en microkystes en nid d'abeille avec une cicatrice centrale parfois calcifiée. Son risque de cancérisation est négligeable.",
+   "raisonnement": "Cette description radiologique typique renforce nettement l'hypothèse d'un cystadénome séreux, déjà compatible avec l'âge et le sexe de la patiente : effet fortement positif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0048",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "308-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un cystadénome mucineux",
+    "information": "le kyste siège dans la tête du pancréas",
+    "echelle": "diagnostic",
+    "panel": [
+     2,
+     10,
+     6,
+     2,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-308-06",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive d'une tumeur kystique du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cystadénome mucineux touche la femme de 40 à 60 ans et siège dans le corps ou la queue du pancréas, sous forme de macrokyste unique ou oligokystique.",
+   "raisonnement": "Une localisation dans la tête est moins typique d'un cystadénome mucineux, sans l'exclure, et la patiente a 66 ans : l'hypothèse devient un peu moins probable, effet modéré.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "308-0049",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "308-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une exérèse chirurgicale",
+    "information": "l'IRM montre un canal de Wirsung dilaté à 12 mm, sans sténose",
+    "echelle": "traitement",
+    "panel": [
+     0,
+     0,
+     1,
+     5,
+     14
+    ]
+   },
+   "objectif": {
+    "code": "OIC-308-06",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive d'une tumeur kystique du pancréas"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un TIPMP du canal principal est une lésion précancéreuse à risque très élevé (environ 50 % à 5 ans si le Wirsung atteint 10 mm). Une dilatation du Wirsung supérieure ou égale à 10 mm est un critère absolu de chirurgie.",
+   "raisonnement": "Un Wirsung à 12 mm sans sténose atteint le seuil absolu de chirurgie : l'indication opératoire devient franchement plus justifiée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "308-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
