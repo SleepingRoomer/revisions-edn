@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "258",
  "titre": "Élévation de la créatininémie",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,52 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "258-D01",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences un homme de 72 ans, hypertendu, traité depuis plusieurs années par ramipril et hydrochlorothiazide. Il consulte pour une diarrhée avec vomissements évoluant depuis 4 jours. Il a pris de l'ibuprofène pour une lombalgie. Il est apyrétique. Le bilan sanguin réalisé à l'arrivée montre une créatininémie à 215 µmol/L. Vous ne disposez d'aucun dosage antérieur.",
+   "questions": [
+    "258-0065",
+    "258-0066",
+    "258-0067",
+    "258-0068",
+    "258-0069"
+   ],
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "258-D02",
+   "type": "KFP",
+   "enonce": "Vous êtes médecin aux urgences. Un homme de 78 ans est amené pour des douleurs sus-pubiennes et une absence de miction depuis 24 heures. Il décrit depuis plusieurs mois une dysurie progressive avec un jet faible. La pression artérielle est à 150/85 mmHg, la fréquence cardiaque à 82/min, la température à 37,2 °C. La créatininémie est à 340 µmol/L.",
+   "questions": [
+    "258-0070",
+    "258-0071",
+    "258-0072"
+   ],
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "258-D03",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation un homme de 58 ans, diabétique de type 2 depuis 18 ans et hypertendu, adressé pour une créatininémie à 240 µmol/L découverte lors d'un bilan systématique. Il est asymptomatique, n'a aucun trouble mictionnel et ne prend ni anti-inflammatoire ni autre médicament néphrotoxique. Aucun dosage antérieur n'est disponible dans son dossier.",
+   "questions": [
+    "258-0073",
+    "258-0074",
+    "258-0075"
+   ],
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "258-0001",
@@ -1557,6 +1602,3163 @@
    "origine": {
     "serie": "258-V1",
     "n": 24
+   }
+  },
+  {
+   "id": "258-0025",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Outre le débit de filtration glomérulaire, de quelle caractéristique corporelle dépend la production de créatinine, et donc la créatininémie d'un sujet ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "masse musculaire",
+     "la masse musculaire",
+     "production musculaire",
+     "masse musculaire du sujet",
+     "musculature"
+    ],
+    "acceptables": [
+     "muscles",
+     "muscle",
+     "amyotrophie"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-01",
+    "rang": "A",
+    "libelle": "Connaître l'interprétation d'un dosage de créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La créatininémie varie en sens inverse du débit de filtration glomérulaire : elle monte quand la fonction rénale baisse. Elle reflète aussi la quantité de créatinine fabriquée par les muscles. Une même valeur n'a donc pas le même sens chez un sujet très musclé et chez un sujet dénutri.",
+   "raisonnement": "Il faut penser que la créatinine est un produit du métabolisme musculaire. Le piège serait de répondre « poids » ou « âge », qui interviennent seulement de façon indirecte ou dans certaines formules.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0026",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un garçon de 4 ans, à la croissance normale, pour un bilan sanguin après un épisode fébrile banal. La créatininémie est à 60 µmol/L et le laboratoire l'a rendue comme « normale » en reprenant la zone de référence de l'adulte. Quelle est votre interprétation ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "créatininémie normale pour l'âge",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Jusqu'à 5 ans, la valeur normale est en général inférieure à 35 µmol/L ; 60 µmol/L est donc nettement trop élevé."
+    },
+    {
+     "l": "B",
+     "t": "créatininémie élevée pour l'âge",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les valeurs normales sont plus basses chez l'enfant : une valeur « normale » d'adulte peut traduire une insuffisance rénale chez un petit enfant."
+    },
+    {
+     "l": "C",
+     "t": "élévation liée à une forte masse musculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La masse musculaire modifie la créatininémie, mais ne explique pas ici une valeur près du double de la norme d'un enfant de 4 ans."
+    },
+    {
+     "l": "D",
+     "t": "élévation physiologique avant 10 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les valeurs physiologiques avant 10 ans sont plus basses que chez l'adulte (moins de 35 µmol/L jusqu'à 5 ans, moins de 50 de 6 à 10 ans)."
+    },
+    {
+     "l": "E",
+     "t": "dosage ininterprétable chez l'enfant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le dosage est interprétable avec les normes pédiatriques adaptées à l'âge."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-01",
+    "rang": "A",
+    "libelle": "Connaître l'interprétation d'un dosage de créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les normes de créatininémie dépendent du sexe et de l'âge. Chez l'enfant, elles sont plus basses que chez l'adulte : moins de 35 µmol/L jusqu'à 5 ans, moins de 50 µmol/L de 6 à 10 ans, moins de 90 µmol/L après la puberté.",
+   "raisonnement": "Ne pas se fier à la zone de référence rendue par défaut : replacer la valeur dans la norme pour l'âge. Le piège est de valider une valeur « adulte normale » chez un petit enfant.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0027",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous voyez en consultation de gériatrie une femme de 84 ans très amaigrie (IMC 16 kg/m²), amyotrophique, adressée après une chute. Sa créatininémie est à 75 µmol/L, dans la zone de référence de la femme adulte. Comment interprétez-vous cette valeur ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "fonction rénale normale, car valeur dans les normes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une valeur « normale » n'a pas le même sens chez un sujet dénutri ou amyotrophique : la production de créatinine est réduite."
+    },
+    {
+     "l": "B",
+     "t": "fonction rénale surestimée, faible production musculaire de créatinine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La créatinine dépend de la production musculaire ; chez ce sujet dénutri, une valeur normale peut cacher un DFG abaissé."
+    },
+    {
+     "l": "C",
+     "t": "insuffisance rénale aiguë, car âge supérieur à 80 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge seul ne permet pas de conclure à une insuffisance rénale aiguë ; aucune élévation récente n'est décrite."
+    },
+    {
+     "l": "D",
+     "t": "valeur artificiellement augmentée par la dénutrition",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dénutrition diminue la production de créatinine, elle ne l'augmente pas."
+    },
+    {
+     "l": "E",
+     "t": "hyperfiltration glomérulaire liée à l'amaigrissement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune notion d'hyperfiltration n'explique cette valeur ; c'est la faible masse musculaire qui est en cause."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-01",
+    "rang": "A",
+    "libelle": "Connaître l'interprétation d'un dosage de créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La créatininémie traduit à la fois le DFG et la production musculaire de créatinine. Un dosage isolé s'interprète selon le sexe, l'âge et la masse musculaire. Chez un sujet dénutri ou amyotrophique, la créatininémie est basse pour un même DFG.",
+   "raisonnement": "Devant une valeur située dans la zone de référence chez un sujet à très faible masse musculaire, il faut se méfier : la créatinine rassure à tort. Le piège est de se contenter de la comparaison à la norme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0028",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Quelles sont les variables, hors créatininémie, utilisées par la formule CKD-EPI pour estimer le débit de filtration glomérulaire chez l'adulte ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sexe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le sexe fait partie des variables de CKD-EPI."
+    },
+    {
+     "l": "B",
+     "t": "poids",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le poids n'intervient pas dans CKD-EPI ni dans MDRD ; il figure dans Cockcroft-Gault."
+    },
+    {
+     "l": "C",
+     "t": "ethnie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ethnie est une variable de CKD-EPI et de MDRD."
+    },
+    {
+     "l": "D",
+     "t": "taille",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La taille est une variable de la formule de Schwartz chez l'enfant, pas de CKD-EPI."
+    },
+    {
+     "l": "E",
+     "t": "âge",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'âge est une variable de CKD-EPI."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-02",
+    "rang": "A",
+    "libelle": "Connaître les formules d'estimation du débit de filtration glomérulaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "CKD-EPI et MDRD estiment directement un DFG indexé sur la surface corporelle, en mL/min/1,73 m². Elles utilisent le sexe, l'âge, la créatininémie et l'ethnie, mais pas le poids. La HAS recommande CKD-EPI avec une créatinine dosée par méthode enzymatique.",
+   "raisonnement": "Retenir que l'absence de poids est précisément ce qui distingue CKD-EPI de Cockcroft-Gault, et que la taille est propre à Schwartz.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0029",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 50 ans, sans antécédent, pour un bilan de santé. La bandelette urinaire est normale, sans protéinurie ni hématurie, et l'échographie rénale est normale. Le DFG estimé par CKD-EPI est à 75 mL/min/1,73 m², avec le même résultat depuis plus de 3 mois. Quelle est votre conclusion ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "DFG normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le DFG normal se situe entre 90 et 120 mL/min/1,73 m²."
+    },
+    {
+     "l": "B",
+     "t": "insuffisance rénale légère non pathologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un DFG entre 60 et 89 sans marqueur d'atteinte rénale persistant plus de 3 mois ne définit pas une maladie rénale chronique."
+    },
+    {
+     "l": "C",
+     "t": "maladie rénale chronique de stade 2",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans marqueur d'atteinte rénale, un DFG entre 60 et 89 ne suffit pas à parler de maladie rénale chronique."
+    },
+    {
+     "l": "D",
+     "t": "maladie rénale chronique de stade 3",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le stade 3 correspond à un DFG entre 30 et 59 ; ici le DFG est supérieur à 60."
+    },
+    {
+     "l": "E",
+     "t": "insuffisance rénale aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Rien n'indique une dégradation récente : le résultat est stable."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-02",
+    "rang": "A",
+    "libelle": "Connaître les formules d'estimation du débit de filtration glomérulaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un DFG de 90 à 120 mL/min/1,73 m² est normal. Entre 60 et 89, on parle d'insuffisance rénale légère, non pathologique en l'absence de marqueur d'atteinte rénale persistant plus de 3 mois. Un DFG inférieur à 60 suffit à définir une maladie rénale chronique.",
+   "raisonnement": "Chercher d'abord les marqueurs d'atteinte rénale (protéinurie, hématurie, leucocyturie, anomalie morphologique). Le piège est de poser le diagnostic de maladie rénale chronique sur un DFG de 60 à 89 seul.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0030",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez en hépatologie un homme de 58 ans atteint d'une cirrhose avec ascite. Sa créatininémie est à 105 µmol/L, dans la zone de référence, mais vous souhaitez connaître précisément son DFG. Que faites-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "formule CKD-EPI",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cirrhose met en défaut les formules d'estimation, dont CKD-EPI."
+    },
+    {
+     "l": "B",
+     "t": "formule MDRD",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. MDRD est également non utilisable en cas de cirrhose."
+    },
+    {
+     "l": "C",
+     "t": "formule de Cockcroft-Gault",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les formules fondées sur la créatininémie ne sont pas valables dans cette situation ; il faut mesurer le DFG."
+    },
+    {
+     "l": "D",
+     "t": "clairance de l'iohexol",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas de cirrhose, dénutrition, amyotrophie, grossesse ou gabarit hors norme, on mesure le DFG par la clairance d'une substance exogène (iohexol, DTPA marqué)."
+    },
+    {
+     "l": "E",
+     "t": "dosage répété de la créatininémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Répéter le dosage ne corrige pas la limite de la créatinine, qui dépend de la production musculaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-02",
+    "rang": "A",
+    "libelle": "Connaître les formules d'estimation du débit de filtration glomérulaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les formules d'estimation du DFG sont mises en défaut en cas de dénutrition ou amyotrophie importantes, de cirrhose, de grossesse et de gabarit hors norme. Dans ces situations, on mesure le DFG par la clairance d'une substance exogène filtrée par le rein, comme le DTPA marqué ou l'iohexol.",
+   "raisonnement": "Repérer le terrain qui invalide les formules (ici la cirrhose) et passer directement à la mesure. Le piège est de croire qu'une autre formule règle le problème.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0031",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel résultat fournit la formule de Cockcroft et Gault ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "DFG indexé, en mL/min/1,73 m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'indexation sur la surface corporelle caractérise CKD-EPI, MDRD et Schwartz."
+    },
+    {
+     "l": "B",
+     "t": "clairance de la créatinine, en mL/min non indexée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cockcroft-Gault estime la clairance de la créatinine, elle-même estimation du DFG, en mL/min sans indexation."
+    },
+    {
+     "l": "C",
+     "t": "DFG mesuré, en mL/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le DFG mesuré s'obtient par la clairance d'un traceur exogène, pas par cette formule."
+    },
+    {
+     "l": "D",
+     "t": "clairance indexée, en mL/min/1,73 m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le résultat de Cockcroft-Gault n'est pas indexé sur la surface corporelle."
+    },
+    {
+     "l": "E",
+     "t": "créatininémie corrigée, en µmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La formule utilise la créatininémie comme donnée et ne la corrige pas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-03",
+    "rang": "B",
+    "libelle": "Connaître les formules d'estimation d'une clairance rénale de la créatinine"
+   },
+   "hors_objectifs": null,
+   "contexte": "La formule de Cockcroft et Gault utilise l'âge, le sexe, le poids et la créatininémie. Elle donne une clairance de la créatinine en mL/min, non rapportée à la surface corporelle. Elle diffère de CKD-EPI, qui donne un DFG indexé.",
+   "raisonnement": "Associer chaque formule à son unité : mL/min pour Cockcroft-Gault, mL/min/1,73 m² pour CKD-EPI, MDRD et Schwartz.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0032",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de pédiatrie un enfant de 8 ans, qui mesure 130 cm. Sa créatininémie est à 50 µmol/L. Quel est son DFG estimé par la formule de Schwartz révisée, en mL/min/1,73 m², arrondi à l'unité ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "95",
+     "95 mL/min/1,73 m²",
+     "94,9",
+     "environ 95"
+    ],
+    "acceptables": [
+     "90",
+     "environ 90",
+     "94",
+     "96"
+    ],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-258-03",
+    "rang": "B",
+    "libelle": "Connaître les formules d'estimation d'une clairance rénale de la créatinine"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant de moins de 18 ans, on utilise la formule de Schwartz : DFG (mL/min/1,73 m²) = 36,5 × taille (cm) / créatininémie (µmol/L). Elle utilise la taille et non le poids.",
+   "raisonnement": "Appliquer la formule : 36,5 × 130 / 50 = 94,9, soit environ 95 mL/min/1,73 m². L'erreur classique est de remplacer la taille par le poids ou d'utiliser la formule adulte.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0033",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 75 ans, pesant 60 kg, dont la créatininémie est à 90 µmol/L. Avant de prescrire un médicament à adapter à la fonction rénale, vous estimez sa clairance de la créatinine par la formule de Cockcroft et Gault. Quel résultat obtenez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "29 mL/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le calcul (140 − 75) × 60 × 1,04 / 90 donne environ 45 mL/min."
+    },
+    {
+     "l": "B",
+     "t": "38 mL/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le calcul correct donne environ 45 mL/min."
+    },
+    {
+     "l": "C",
+     "t": "45 mL/min",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. (140 − 75) × 60 × 1,04 / 90 ≈ 45 mL/min, avec k = 1,04 chez la femme."
+    },
+    {
+     "l": "D",
+     "t": "53 mL/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce résultat correspond à l'emploi erroné de k = 1,23, valeur réservée à l'homme."
+    },
+    {
+     "l": "E",
+     "t": "70 mL/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le calcul correct donne environ 45 mL/min."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-03",
+    "rang": "B",
+    "libelle": "Connaître les formules d'estimation d'une clairance rénale de la créatinine"
+   },
+   "hors_objectifs": null,
+   "contexte": "Clcr = [(140 − âge) × poids (kg) × k] / créatininémie (µmol/L), avec k = 1,23 chez l'homme et 1,04 chez la femme. Le résultat est exprimé en mL/min, sans indexation.",
+   "raisonnement": "Le piège principal est la constante k, qui dépend du sexe. Calculer pas à pas : 65 × 60 = 3 900, × 1,04 = 4 056, puis / 90.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0034",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Selon les recommandations de la HAS, quelles sont les 3 situations suivantes qui justifient le dosage de la créatininémie chez l'adulte ? (3 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "diabète",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diabète fait partie des terrains cardio-métaboliques à risque de maladie rénale."
+    },
+    {
+     "l": "B",
+     "t": "âge supérieur à 50 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil d'âge retenu est 60 ans."
+    },
+    {
+     "l": "C",
+     "t": "obésité avec IMC supérieur à 30 kg/m²",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'obésité définie par un IMC supérieur à 30 kg/m² est une situation de dosage."
+    },
+    {
+     "l": "D",
+     "t": "IMC supérieur à 25 kg/m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil d'IMC retenu est 30 kg/m², pas 25."
+    },
+    {
+     "l": "E",
+     "t": "antécédent familial de maladie rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les antécédents familiaux de maladie rénale justifient le dosage."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-258-04",
+    "rang": "A",
+    "libelle": "Citer les circonstances au cours desquelles il convient de doser la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La HAS recommande de doser la créatininémie dans les populations à risque : diabète, HTA traitée ou non, âge supérieur à 60 ans, obésité (IMC > 30 kg/m²), maladie cardio-vasculaire athéromateuse, insuffisance cardiaque, maladies systémiques, anomalies urologiques, antécédents d'IRA ou familiaux, toxiques professionnels et néphrotoxiques antérieurs.",
+   "raisonnement": "Les seuils sont le piège : 60 ans et IMC 30 kg/m². Reconnaître les situations exactes et écarter les seuils décalés.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0035",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine générale une femme de 48 ans, asymptomatique, venue pour un bilan de santé. Elle mesure 1,65 m et pèse 90 kg. Sa pression artérielle est à 120/75 mmHg, elle prend une contraception orale et sa mère est suivie pour une maladie rénale. Quels sont les 2 éléments qui justifient de doser la créatininémie ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge de 48 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le facteur d'âge concerne les sujets de plus de 60 ans."
+    },
+    {
+     "l": "B",
+     "t": "IMC à 33 kg/m²",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. 90 / 1,65² ≈ 33 kg/m², soit une obésité (IMC supérieur à 30)."
+    },
+    {
+     "l": "C",
+     "t": "contraception orale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La contraception orale ne fait pas partie des situations de dosage recommandées."
+    },
+    {
+     "l": "D",
+     "t": "pression artérielle à 120/75 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une HTA, traitée ou non, qui justifie le dosage ; cette tension est normale."
+    },
+    {
+     "l": "E",
+     "t": "mère suivie pour une maladie rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un antécédent familial de maladie rénale justifie le dosage."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-258-04",
+    "rang": "A",
+    "libelle": "Citer les circonstances au cours desquelles il convient de doser la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le dosage de la créatininémie est recommandé chez les sujets à risque de maladie rénale : obésité (IMC > 30 kg/m²), âge supérieur à 60 ans, HTA, diabète, antécédents familiaux de maladie rénale, entre autres.",
+   "raisonnement": "Calculer l'IMC, puis repérer l'antécédent familial. Ne pas s'arrêter à des détails de la vignette (contraception, tension normale) sans portée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0036",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine du travail un homme de 63 ans, normotendu et non diabétique, mesurant 1,75 m pour 80 kg. Il a travaillé 30 ans dans une fonderie exposant au plomb et a reçu une radiothérapie abdominale il y a 10 ans. Il prend du paracétamol de façon occasionnelle. Parmi les éléments suivants, lesquels justifient de doser la créatininémie ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge de 63 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un âge supérieur à 60 ans justifie le dosage."
+    },
+    {
+     "l": "B",
+     "t": "exposition professionnelle au plomb",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les toxiques professionnels (plomb, cadmium, mercure) sont une indication de dosage."
+    },
+    {
+     "l": "C",
+     "t": "IMC à 26 kg/m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 80 / 1,75² ≈ 26 kg/m² : il n'y a pas d'obésité, le seuil est 30."
+    },
+    {
+     "l": "D",
+     "t": "radiothérapie abdominale antérieure",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La radiothérapie fait partie des traitements néphrotoxiques antérieurs."
+    },
+    {
+     "l": "E",
+     "t": "prise occasionnelle de paracétamol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le paracétamol n'est pas cité parmi les néphrotoxiques à l'origine du dosage ; ce sont les AINS."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-04",
+    "rang": "A",
+    "libelle": "Citer les circonstances au cours desquelles il convient de doser la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Sont des indications de dosage : âge supérieur à 60 ans, obésité (IMC > 30), toxiques professionnels (plomb, cadmium, mercure), traitements néphrotoxiques antérieurs (AINS, produits de contraste iodés, chimiothérapie, radiothérapie).",
+   "raisonnement": "Calculer l'IMC pour éviter l'erreur d'obésité, et ne pas confondre le paracétamol avec les AINS.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0037",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "En dessous de quelle longueur, en centimètres, des reins à l'échographie parle-t-on de petits reins, en faveur d'une insuffisance rénale chronique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "10",
+     "10 cm",
+     "10 centimètres",
+     "moins de 10 cm",
+     "inférieur à 10 cm"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-258-05",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale chronique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Parmi les arguments morphologiques en faveur d'une insuffisance rénale chronique figurent les petits reins, de taille inférieure à 10 cm. Certaines maladies chroniques font exception avec des reins de taille normale ou augmentée.",
+   "raisonnement": "Il s'agit d'un seuil à connaître : 10 cm. Un décalage du seuil est l'erreur typique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0038",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 66 ans, adressé pour une créatininémie à 310 µmol/L, sans plainte urinaire. Sa créatininémie était à 190 µmol/L il y a deux ans. L'hémoglobine est à 8,9 g/dL, normocytaire, avec des réticulocytes bas. L'échographie montre des reins de 8 cm. Quels éléments orientent vers une insuffisance rénale chronique ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "créatininémie élevée deux ans auparavant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une créatininémie déjà élevée plusieurs mois ou années plus tôt est un argument anamnestique de chronicité."
+    },
+    {
+     "l": "B",
+     "t": "anémie normocytaire arégénérative",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle traduit un défaut de production d'EPO, en faveur d'une insuffisance rénale chronique."
+    },
+    {
+     "l": "C",
+     "t": "reins mesurant 8 cm",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des reins de moins de 10 cm sont de petits reins, en faveur d'une atteinte chronique."
+    },
+    {
+     "l": "D",
+     "t": "valeur actuelle de 310 µmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le niveau de la créatininémie ne permet pas à lui seul de distinguer une atteinte aiguë d'une atteinte chronique."
+    },
+    {
+     "l": "E",
+     "t": "absence de plainte urinaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de symptôme urinaire n'est pas un argument de chronicité ; ce sont l'ancienneté, la morphologie et la biologie qui orientent."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-05",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale chronique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Trois groupes d'arguments orientent vers une insuffisance rénale chronique : anamnestiques (maladie rénale ancienne, créatininémie déjà élevée, absence de contexte d'IRA), morphologiques (petits reins < 10 cm) et biologiques (anémie arégénérative, hypocalcémie).",
+   "raisonnement": "Trier les éléments entre arguments discriminants (ancienneté, taille des reins, anémie) et données qui décrivent seulement la gravité ou le motif de consultation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de néphrologie un homme de 58 ans, diabétique de type 2 depuis 20 ans. La créatininémie est à 280 µmol/L ; elle était à 230 µmol/L il y a 18 mois. L'échographie montre deux reins de 12 cm. L'hémoglobine est à 9 g/dL, normocytaire arégénérative. Quel est le caractère de l'insuffisance rénale le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "insuffisance rénale chronique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Créatininémie déjà élevée auparavant et anémie arégénérative orientent vers une atteinte chronique ; le diabète fait partie des exceptions à reins de taille normale."
+    },
+    {
+     "l": "B",
+     "t": "insuffisance rénale aiguë obstructive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'élévation est ancienne et lente, et aucun signe d'obstacle n'est décrit."
+    },
+    {
+     "l": "C",
+     "t": "insuffisance rénale aiguë fonctionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune hypovolémie ni médicament hémodynamique n'est évoqué, et la créatininémie est élevée depuis plus d'un an."
+    },
+    {
+     "l": "D",
+     "t": "insuffisance rénale aiguë par nécrose tubulaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas de contexte de choc ou de toxique, et l'évolution est chronique."
+    },
+    {
+     "l": "E",
+     "t": "insuffisance rénale aiguë par syndrome hémolytique et urémique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le syndrome hémolytique et urémique est une cause d'anémie au cours d'une IRA, mais le contexte est ici chronique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-05",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale chronique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Des reins de taille normale n'excluent pas une insuffisance rénale chronique : diabète (++), hydronéphrose bilatérale, polykystose autosomique dominante, amylose et néphropathie du VIH font exception. Il faut s'appuyer sur l'ensemble des arguments.",
+   "raisonnement": "Les reins de 12 cm ne doivent pas faire conclure à une IRA : l'ancienneté de l'élévation, l'anémie arégénérative et le terrain diabétique tranchent. Le piège est l'exception du diabète.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0040",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels sont en faveur d'une insuffisance rénale aiguë ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "reins de taille normale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des reins de taille normale à l'échographie orientent vers une atteinte aiguë."
+    },
+    {
+     "l": "B",
+     "t": "élévation de la créatininémie en quelques jours",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une élévation récente, sur quelques jours ou quelques semaines, est un argument d'IRA."
+    },
+    {
+     "l": "C",
+     "t": "reins mesurant 8 cm",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Des reins de moins de 10 cm sont en faveur d'une insuffisance rénale chronique."
+    },
+    {
+     "l": "D",
+     "t": "anémie normocytaire arégénérative",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette anémie par défaut d'EPO oriente vers la chronicité."
+    },
+    {
+     "l": "E",
+     "t": "créatininémie élevée un an auparavant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une créatininémie déjà élevée longtemps auparavant est un argument de chronicité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-06",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une insuffisance rénale aiguë se reconnaît à des reins de taille normale et à une élévation récente de la créatininémie, en quelques jours ou semaines. Les petits reins, l'anémie arégénérative, l'hypocalcémie et un antécédent d'élévation ancienne orientent vers la chronicité.",
+   "raisonnement": "Opposer les arguments aigus (reins normaux, élévation récente) aux arguments chroniques (petits reins, anémie arégénérative, créatininémie ancienne).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0041",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 72 ans, hypertendu traité par amlodipine. Sa créatininémie est à 390 µmol/L ; elle était à 80 µmol/L il y a deux semaines lors d'un bilan systématique. L'échographie montre deux reins de 11,5 cm. Quels sont les 2 éléments en faveur d'une insuffisance rénale aiguë ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge de 72 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge n'est pas un argument discriminant entre aigu et chronique."
+    },
+    {
+     "l": "B",
+     "t": "hypertension artérielle traitée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne permet pas de dater l'insuffisance rénale."
+    },
+    {
+     "l": "C",
+     "t": "créatininémie normale deux semaines auparavant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une élévation récente, en quelques jours ou semaines, est un argument d'IRA."
+    },
+    {
+     "l": "D",
+     "t": "valeur actuelle de 390 µmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le niveau de la créatininémie ne tranche pas entre aigu et chronique."
+    },
+    {
+     "l": "E",
+     "t": "reins de 11,5 cm",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des reins de taille normale sont en faveur d'une IRA."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-258-06",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les arguments en faveur d'une IRA sont des reins de taille normale et une élévation récente de la créatininémie, en quelques jours ou semaines.",
+   "raisonnement": "Rechercher la chronologie (valeur antérieure) et la taille des reins ; écarter les détails de terrain sans valeur discriminante.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0042",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin aux urgences. Un homme de 25 ans, sans antécédent rénal, est retrouvé au sol après une soirée, immobilisé environ 12 heures. Sa créatininémie est à 520 µmol/L et la calcémie est basse. L'échographie montre des reins de taille normale. Quelle est la cause la plus probable de cette insuffisance rénale aiguë ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rhabdomyolyse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rhabdomyolyse est une cause d'IRA avec hypocalcémie ; le contexte d'immobilisation et les reins normaux concordent."
+    },
+    {
+     "l": "B",
+     "t": "myélome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le myélome est une cause d'insuffisance rénale chronique sans hypocalcémie."
+    },
+    {
+     "l": "C",
+     "t": "sarcoïdose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sarcoïdose fait partie des causes d'IRC sans hypocalcémie."
+    },
+    {
+     "l": "D",
+     "t": "syndrome hémolytique et urémique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une cause d'IRA avec anémie, sans signe d'hémolyse ni de diarrhée ici."
+    },
+    {
+     "l": "E",
+     "t": "hydronéphrose bilatérale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'échographie ne montre aucune dilatation et le contexte est celui d'une immobilisation prolongée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-06",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hypocalcémie oriente en général vers une IRC (carence en calcitriol), mais des exceptions existent : une IRA peut s'accompagner d'hypocalcémie en cas de rhabdomyolyse ou de syndrome de lyse tumorale, et une IRC peut être sans hypocalcémie (myélome, sarcoïdose).",
+   "raisonnement": "Ne pas conclure à une IRC devant une hypocalcémie : replacer dans le contexte (reins normaux, immobilisation prolongée). Le piège est de ne pas connaître les exceptions.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0043",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments cliniques suivants, lesquels sont en faveur d'une insuffisance rénale obstructive ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mictions par regorgement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les mictions par regorgement, comme une dysurie importante, évoquent un obstacle."
+    },
+    {
+     "l": "B",
+     "t": "globe vésical à la percussion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le globe vésical se recherche à la percussion et évoque un obstacle."
+    },
+    {
+     "l": "C",
+     "t": "sensibilité des fosses lombaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un gros rein ou une sensibilité à la palpation bimanuelle (contact lombaire) évoque un obstacle."
+    },
+    {
+     "l": "D",
+     "t": "hypotension orthostatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle évoque une hypovolémie, donc une insuffisance rénale fonctionnelle."
+    },
+    {
+     "l": "E",
+     "t": "pli cutané persistant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pli cutané est un signe de déshydratation extracellulaire, donc d'hypovolémie vraie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-07",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature obstructive d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insuffisance rénale obstructive se suspecte à l'interrogatoire (dysurie importante, mictions par regorgement) et à l'examen (globe vésical, gros rein, sensibilité des fosses lombaires). Les touchers pelviens recherchent un obstacle sous-vésical, surtout adénome de prostate ou maladie du col vésical.",
+   "raisonnement": "Séparer les signes d'obstacle de ceux d'hypovolémie, qui orientent vers une cause fonctionnelle.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0044",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 74 ans pour une altération de l'état général. Il décrit depuis plusieurs mois une dysurie importante avec des mictions par regorgement. Il a pris un anti-inflammatoire non stéroïdien pendant 3 jours. La créatininémie est à 380 µmol/L. Quel mécanisme est le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "insuffisance rénale obstructive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dysurie importante et mictions par regorgement sont des arguments cliniques d'obstacle."
+    },
+    {
+     "l": "B",
+     "t": "insuffisance rénale fonctionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les AINS peuvent donner une insuffisance rénale fonctionnelle, mais la prise brève ne doit pas masquer les signes d'obstacle."
+    },
+    {
+     "l": "C",
+     "t": "nécrose tubulaire aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les AINS donnent des insuffisances rénales fonctionnelles, pas des nécroses tubulaires."
+    },
+    {
+     "l": "D",
+     "t": "néphropathie glomérulaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun signe glomérulaire (HTA, œdèmes, hématurie, protéinurie) n'est décrit."
+    },
+    {
+     "l": "E",
+     "t": "atteinte réno-vasculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Rien n'évoque une sténose de l'artère rénale (HTA résistante, OAP flash)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-07",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature obstructive d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dysurie importante et mictions par regorgement évoquent un obstacle sous-vésical, le plus souvent un adénome de prostate ou une maladie du col vésical. Les AINS agissent sur l'hémodynamique rénale et donnent des insuffisances rénales fonctionnelles.",
+   "raisonnement": "Hiérarchiser les indices : les signes mictionnels pèsent plus qu'une prise d'AINS brève. Le piège est de s'arrêter au médicament, détail réel mais non discriminant.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0045",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous examinez en consultation un homme de 70 ans en insuffisance rénale, avec une dysurie. Le toucher rectal retrouve une prostate augmentée de volume et régulière, et la percussion sus-pubienne un globe vésical. Par rapport à la vessie, quelle est la localisation de l'obstacle ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "sous-vésical",
+     "obstacle sous-vésical",
+     "sous vésical",
+     "sous la vessie"
+    ],
+    "acceptables": [
+     "prostatique",
+     "bas appareil urinaire",
+     "obstacle prostatique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-07",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature obstructive d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les touchers pelviens recherchent surtout un obstacle sous-vésical, dont les causes citées sont l'adénome de prostate et la maladie du col vésical. Les obstacles sus-vésicaux sont d'autres origines (fibrose rétro-péritonéale, lithiase bilatérale…).",
+   "raisonnement": "Une pathologie prostatique ou du col vésical siège en aval de la vessie : l'obstacle est donc sous-vésical.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0046",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel examen d'imagerie réalise-t-on de principe devant toute insuffisance rénale aiguë, pour rechercher une dilatation des cavités pyélo-calicielles ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "échographie rénale",
+     "échographie des reins",
+     "échographie de l'appareil urinaire"
+    ],
+    "acceptables": [
+     "échographie",
+     "échographie abdominale"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine obstructive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant toute insuffisance rénale aiguë, on réalise de principe une échographie rénale pour rechercher une dilatation des cavités pyélo-calicielles. L'imagerie (TDM…) vient ensuite compléter la recherche de l'obstacle.",
+   "raisonnement": "L'échographie est le premier examen, indépendamment du mécanisme présumé, pour ne pas méconnaître un obstacle.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0047",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 66 ans, avec des douleurs lombaires bilatérales et une diurèse diminuée. La créatininémie est à 600 µmol/L. L'échographie rénale montre une dilatation bilatérale des cavités pyélo-calicielles. Quel examen demandez-vous pour rechercher l'obstacle ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TDM abdomino-pelvienne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Après l'échographie, l'imagerie par TDM complète la recherche de l'obstacle."
+    },
+    {
+     "l": "B",
+     "t": "biopsie rénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La biopsie rénale relève d'une atteinte parenchymateuse et d'un avis néphrologique, pas de la recherche d'un obstacle."
+    },
+    {
+     "l": "C",
+     "t": "électrophorèse des protéines sanguines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen du bilan d'une atteinte parenchymateuse."
+    },
+    {
+     "l": "D",
+     "t": "protéinurie des 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du bilan d'une atteinte parenchymateuse."
+    },
+    {
+     "l": "E",
+     "t": "cytologie urinaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle explore une hématurie ou une leucocyturie dans une atteinte parenchymateuse, pas un obstacle."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine obstructive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une insuffisance rénale présumée obstructive, l'échographie rénale recherche une dilatation des cavités ; l'imagerie, notamment la TDM, complète ensuite la recherche de l'obstacle.",
+   "raisonnement": "Le bilan parenchymateux ne répond pas à la question de l'obstacle : il faut localiser et caractériser l'obstacle par l'imagerie. Le piège est un bon examen au mauvais moment.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0048",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un patient en insuffisance rénale aiguë, avec une dilatation bilatérale des cavités pyélo-calicielles à l'échographie. Le toucher rectal est normal et il n'y a pas de globe vésical. Quelles sont les 2 causes d'obstacle sus-vésical parmi les suivantes ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "adénome de prostate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'adénome de prostate est un obstacle sous-vésical."
+    },
+    {
+     "l": "B",
+     "t": "fibrose rétro-péritonéale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une cause d'obstacle sus-vésical."
+    },
+    {
+     "l": "C",
+     "t": "maladie du col vésical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La maladie du col vésical est un obstacle sous-vésical."
+    },
+    {
+     "l": "D",
+     "t": "lithiase urinaire bilatérale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La lithiase bilatérale est une cause d'obstacle sus-vésical."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-258-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine obstructive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les obstacles sous-vésicaux sont l'adénome de prostate et la maladie du col vésical. Les obstacles sus-vésicaux incluent la fibrose rétro-péritonéale, la lithiase urinaire bilatérale, le syndrome de la jonction et les tumeurs de la prostate ou du col de l'utérus.",
+   "raisonnement": "Classer chaque cause en amont ou en aval de la vessie. Le piège est de confondre les causes prostatiques (sous-vésicales) avec les causes sus-vésicales.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0049",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les médicaments suivants, lesquels sont responsables d'une insuffisance rénale fonctionnelle par modification de l'hémodynamique rénale ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "anti-inflammatoire non stéroïdien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les AINS modifient l'hémodynamique rénale et donnent une insuffisance rénale fonctionnelle."
+    },
+    {
+     "l": "B",
+     "t": "inhibiteur de l'enzyme de conversion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les IEC donnent des insuffisances rénales fonctionnelles."
+    },
+    {
+     "l": "C",
+     "t": "antagoniste des récepteurs de l'angiotensine II",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les ARA II agissent aussi sur l'hémodynamique rénale."
+    },
+    {
+     "l": "D",
+     "t": "produit de contraste iodé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un néphrotoxique, cause toxique de nécrose tubulaire, pas un médicament de l'hémodynamique rénale."
+    },
+    {
+     "l": "E",
+     "t": "chimiothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est classée parmi les traitements néphrotoxiques, source d'atteinte tubulaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-09",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature fonctionnelle d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insuffisance rénale fonctionnelle correspond à une hypovolémie vraie ou efficace. Les médicaments de l'hémodynamique rénale (AINS, IEC, ARA II) en sont une cause fréquente.",
+   "raisonnement": "Distinguer les médicaments hémodynamiques (fonctionnels) des toxiques tubulaires. Le piège est de classer les AINS, IEC ou ARA II parmi les causes de nécrose tubulaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0050",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 82 ans, qui a une diarrhée depuis 3 jours et un pli cutané persistant. Sa pression artérielle couchée est à 120/70 mmHg, et sa créatininémie à 190 µmol/L contre 70 µmol/L habituellement. Quel signe clinique recherchez-vous, avant le stade d'hypotension, pour confirmer l'hypovolémie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "hypotension orthostatique",
+     "chute de la pression artérielle debout",
+     "baisse de la pression artérielle à l'orthostatisme"
+    ],
+    "acceptables": [
+     "pression artérielle debout",
+     "mesure de la tension debout",
+     "tension debout"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-09",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature fonctionnelle d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une insuffisance rénale fonctionnelle traduit une hypovolémie vraie ou efficace. En cas d'hypovolémie vraie, on observe une hypotension, mais avant ce stade il faut rechercher une hypotension orthostatique.",
+   "raisonnement": "Une tension couchée normale n'élimine pas l'hypovolémie : il faut mesurer la pression debout. Le piège est de conclure à une volémie normale sur la seule tension de repos.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0051",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 62 ans atteint d'une cirrhose en décompensation œdémato-ascitique, avec des œdèmes des membres inférieurs et une prise de poids de 6 kg. Sa pression artérielle est à 100/60 mmHg. Sa créatininémie est passée de 80 à 190 µmol/L en 10 jours et la bandelette urinaire est normale. Quel mécanisme est le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hypovolémie vraie par déshydratation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prise de poids et les œdèmes montrent que le volume total n'est pas bas."
+    },
+    {
+     "l": "B",
+     "t": "hypovolémie efficace",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la cirrhose décompensée, la pression de perfusion rénale est basse sans hypovolémie vraie : c'est une insuffisance rénale fonctionnelle."
+    },
+    {
+     "l": "C",
+     "t": "nécrose tubulaire aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Rien n'évoque un choc ou une cause toxique, et la cirrhose décompensée est un contexte d'hypovolémie efficace."
+    },
+    {
+     "l": "D",
+     "t": "obstacle sous-vésical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun signe d'obstacle (dysurie, globe) n'est décrit."
+    },
+    {
+     "l": "E",
+     "t": "néphropathie glomérulaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La bandelette urinaire normale ne montre ni protéinurie ni hématurie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-09",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature fonctionnelle d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insuffisance rénale fonctionnelle est fréquente. L'hypovolémie efficace concerne les états œdémateux (syndrome néphrotique, insuffisance hépatocellulaire, dénutrition), la cirrhose décompensée, l'insuffisance cardiaque et les chocs à la phase initiale.",
+   "raisonnement": "Des œdèmes et une prise de poids n'excluent pas l'hypovolémie : le volume efficace est bas, pas la volémie totale. Le piège est de réserver l'IR fonctionnelle aux déshydratations.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0052",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les résultats suivants, lesquels sont en faveur d'une insuffisance rénale fonctionnelle ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sodium urinaire inférieur à 20 mmol/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il traduit une réabsorption sodée maximale."
+    },
+    {
+     "l": "B",
+     "t": "rapport U/P urée supérieur à 10",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il traduit des urines concentrées, tubule intact."
+    },
+    {
+     "l": "C",
+     "t": "rapport U/P osmolaire inférieur à 2",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil en faveur d'une cause fonctionnelle est un rapport supérieur à 2."
+    },
+    {
+     "l": "D",
+     "t": "FENa supérieure à 1 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une insuffisance rénale fonctionnelle se manifeste par une FENa inférieure à 1 %."
+    },
+    {
+     "l": "E",
+     "t": "1000 × urée / créatininémie inférieur à 100",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rapport est supérieur à 100 dans l'insuffisance rénale fonctionnelle."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-10",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant élévation de la créatininémie présumée d'origine fonctionnelle"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les indices en faveur d'une insuffisance rénale fonctionnelle : urée × 1000 / créatininémie > 100, U/P osmolaire > 2, U/P urée > 10, U/P créatinine > 30, Na urinaire < 20 mmol/L, FENa < 1 %, fraction excrétée de l'urée < 35 %, rapport Na/K urinaire inversé.",
+   "raisonnement": "Un tubule intact concentre les urines et retient le sodium : tous les seuils vont dans ce sens. Le piège est d'inverser le sens d'un seuil.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 28,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0053",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 78 ans après plusieurs jours de vomissements. Le bilan montre une urée plasmatique à 24 mmol/L et une créatininémie à 160 µmol/L. Quelle est la valeur du rapport 1000 × urée plasmatique (mmol/L) / créatininémie (µmol/L) ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "150"
+    ],
+    "acceptables": [
+     "environ 150",
+     "supérieur à 100"
+    ],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-258-10",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant élévation de la créatininémie présumée d'origine fonctionnelle"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le rapport 1000 × urée plasmatique (mmol/L) / créatininémie (µmol/L) est supérieur à 100 en faveur d'une origine fonctionnelle, car l'urée est davantage réabsorbée que la créatinine.",
+   "raisonnement": "Calcul : 1000 × 24 / 160 = 150. Cette valeur supérieure à 100 est compatible avec une insuffisance rénale fonctionnelle.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 29,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0054",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous suivez en cardiologie une femme de 75 ans insuffisante cardiaque, dont la créatininémie augmente depuis l'instauration d'un diurétique la veille. Vous suspectez une insuffisance rénale fonctionnelle, mais la fraction d'excrétion du sodium est ininterprétable. Quel indice urinaire utilisez-vous à la place ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "fraction excrétée de l'urée",
+     "fraction d'excrétion de l'urée",
+     "fraction excrétée d'urée"
+    ],
+    "acceptables": [
+     "urée urinaire",
+     "rapport U/P urée"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-10",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant élévation de la créatininémie présumée d'origine fonctionnelle"
+   },
+   "hors_objectifs": null,
+   "contexte": "La FENa inférieure à 1 % est ininterprétable en cas de pertes rénales de sodium, par exemple après instauration d'un diurétique. On recourt alors à la fraction excrétée de l'urée, inférieure à 35 % dans l'insuffisance rénale fonctionnelle.",
+   "raisonnement": "Un diurétique provoque des pertes sodées rénales qui faussent la FENa ; l'urée est un indice non perturbé. Le piège est d'interpréter la FENa malgré le diurétique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 30,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0055",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "La nécrose tubulaire aiguë est la cause parenchymateuse la plus fréquente d'élévation aiguë de la créatininémie. Parmi les contextes suivants, lesquels l'évoquent ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rhabdomyolyse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un contexte évocateur de nécrose tubulaire."
+    },
+    {
+     "l": "B",
+     "t": "cause toxique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les toxiques sont une cause de nécrose tubulaire."
+    },
+    {
+     "l": "C",
+     "t": "traitement par IEC",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les IEC donnent une insuffisance rénale fonctionnelle, pas une nécrose tubulaire."
+    },
+    {
+     "l": "D",
+     "t": "hypotension orthostatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe d'hypovolémie, donc de cause fonctionnelle."
+    },
+    {
+     "l": "E",
+     "t": "obstruction intra-tubulaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des contextes évocateurs d'atteinte tubulaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-11",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature parenchymateuse d'une élévation"
+   },
+   "hors_objectifs": null,
+   "contexte": "La nécrose tubulaire est souvent une IRA « nue » : bandelette et sédiment urinaires normaux, pas d'HTA. Elle survient dans un contexte de choc, de cause toxique, de rhabdomyolyse ou d'obstruction intra-tubulaire.",
+   "raisonnement": "Classer les contextes selon le mécanisme : hémodynamique (fonctionnel) ou lésion tubulaire (nécrose). Le piège est de ranger les médicaments de l'hémodynamique rénale dans la nécrose tubulaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 31,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0056",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 68 ans, aux antécédents d'infarctus du myocarde. Sa pression artérielle reste élevée malgré une trithérapie incluant un diurétique, et il a présenté deux épisodes d'œdème aigu du poumon brutaux. La créatininémie est à 210 µmol/L, la kaliémie à 3,1 mmol/L avec une alcalose. La protéinurie est faible. L'échographie montre un petit rein gauche. Quelle atteinte est la plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "néphropathie glomérulaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle donne une protéinurie à albumine et des reins symétriques, souvent avec hématurie."
+    },
+    {
+     "l": "B",
+     "t": "néphropathie tubulo-interstitielle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'accompagne d'une leucocyturie sans germes et d'une HTA absente ou tardive."
+    },
+    {
+     "l": "C",
+     "t": "nécrose tubulaire aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est une IRA « nue » sans HTA, dans un contexte de choc ou de toxique."
+    },
+    {
+     "l": "D",
+     "t": "atteinte vasculaire parenchymateuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle donne une HTA ancienne avec des reins de taille symétrique, sans alcalose hypokaliémique ni petit rein unilatéral."
+    },
+    {
+     "l": "E",
+     "t": "atteinte réno-vasculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. HTA résistante, OAP flash, athéromatose, reins asymétriques avec petit rein du côté de la sténose et alcalose hypokaliémique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-11",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature parenchymateuse d'une élévation"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'atteinte réno-vasculaire associe HTA résistante à une trithérapie incluant un diurétique, OAP flash, athéromatose, protéinurie faible, reins asymétriques (petit rein du côté de la sténose) et alcalose hypokaliémique.",
+   "raisonnement": "Les reins asymétriques, l'alcalose hypokaliémique et l'OAP flash distinguent l'atteinte réno-vasculaire de l'atteinte vasculaire parenchymateuse, qui donne des reins symétriques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 32,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0057",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 40 ans présentant des œdèmes des membres inférieurs, une pression artérielle à 160/100 mmHg et une créatininémie à 220 µmol/L. Il a eu une hématurie macroscopique à 20 ans. Vous suspectez une néphropathie glomérulaire. Parmi les résultats suivants, lesquels vous attendez-vous à trouver ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "protéinurie à plus de 50 % d'albumine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La protéinurie glomérulaire comporte plus de 50 % d'albumine."
+    },
+    {
+     "l": "B",
+     "t": "leucocyturie sans germes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle caractérise la néphropathie tubulo-interstitielle."
+    },
+    {
+     "l": "C",
+     "t": "cylindres hématiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Hématurie et cylindres hématiques s'observent selon la cause glomérulaire."
+    },
+    {
+     "l": "D",
+     "t": "reins asymétriques à contours bosselés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect évoque une atteinte tubulo-interstitielle."
+    },
+    {
+     "l": "E",
+     "t": "reins symétriques à contours réguliers",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les reins sont symétriques, à contours réguliers dans une atteinte glomérulaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-11",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature parenchymateuse d'une élévation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Néphropathie glomérulaire : HTA, œdèmes, protéinurie à plus de 50 % d'albumine, hématurie ou cylindres hématiques, reins symétriques à contours réguliers. Néphropathie tubulo-interstitielle : HTA absente ou tardive, protéinurie faible (< 1 g/j, < 50 % d'albumine), leucocyturie sans germes, reins asymétriques à contours bosselés.",
+   "raisonnement": "Opposer systématiquement les profils glomérulaire et tubulo-interstitiel : composition de la protéinurie, sédiment, morphologie des reins.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 33,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0058",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les examens suivants, lesquels font partie du bilan de première intention devant une élévation de la créatininémie présumée d'origine parenchymateuse ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "électrophorèse des protéines sanguines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie du bilan sanguin de première intention."
+    },
+    {
+     "l": "B",
+     "t": "biopsie rénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Son indication est discutée avec le néphrologue, après le bilan de première intention."
+    },
+    {
+     "l": "C",
+     "t": "cytologie urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche une hématurie et une leucocyturie."
+    },
+    {
+     "l": "D",
+     "t": "enquête génétique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève de l'avis néphrologique, pas du bilan de première intention."
+    },
+    {
+     "l": "E",
+     "t": "rapport protéinurie/créatininurie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il remplace la protéinurie des 24 heures sur un échantillon."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-12",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine parenchymateuse"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan de première intention d'une atteinte parenchymateuse comprend : électrophorèse des protéines, glycémie à jeun, ionogramme sanguin ; protéinurie des 24 h ou rapport protéinurie/créatininurie, cytologie urinaire ; échographie rénale et vésicale.",
+   "raisonnement": "Distinguer le bilan initial, accessible d'emblée, des examens spécialisés (biopsie, génétique) qui passent par un avis néphrologique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 34,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0059",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 52 ans, adressée pour une créatininémie à 190 µmol/L. Elle n'est pas hypotendue et ne prend aucun médicament de l'hémodynamique rénale. L'échographie rénale ne montre pas de dilatation. Vous suspectez une atteinte parenchymateuse. Quels sont les 2 examens urinaires à prescrire en première intention ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rapport protéinurie/créatininurie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il quantifie la protéinurie sur un échantillon."
+    },
+    {
+     "l": "B",
+     "t": "ionogramme sanguin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen sanguin du bilan initial, pas urinaire."
+    },
+    {
+     "l": "C",
+     "t": "cytologie urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche une hématurie et une leucocyturie."
+    },
+    {
+     "l": "D",
+     "t": "électrophorèse des protéines sanguines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen sanguin, pas urinaire."
+    },
+    {
+     "l": "E",
+     "t": "glycémie à jeun",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen sanguin, pas urinaire."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-258-12",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine parenchymateuse"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan urinaire de première intention comprend la protéinurie des 24 h ou le rapport protéinurie/créatininurie sur échantillon, et la cytologie urinaire. Le bilan sanguin comprend électrophorèse des protéines, glycémie à jeun et ionogramme.",
+   "raisonnement": "La question limite aux examens urinaires : écarter les examens sanguins, pourtant bien du bilan initial.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 35,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0060",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine générale un homme de 45 ans. La créatininémie est à 160 µmol/L, la protéinurie des 24 heures à 2,5 g avec plus de 50 % d'albumine, avec une hématurie microscopique. L'échographie montre des reins symétriques à contours réguliers. Vous suspectez une néphropathie glomérulaire. Quelle est votre attitude ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biopsie rénale immédiate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'indication de la biopsie rénale se discute avec un néphrologue."
+    },
+    {
+     "l": "B",
+     "t": "avis néphrologique pour discuter une biopsie rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'avis néphrologique est recommandé pour l'indication de biopsie rénale, d'explorations complémentaires et d'enquêtes génétiques."
+    },
+    {
+     "l": "C",
+     "t": "corticothérapie d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun traitement n'est débuté avant caractérisation de l'atteinte, qui passe par l'avis spécialisé."
+    },
+    {
+     "l": "D",
+     "t": "scintigraphie rénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie du bilan de première intention de l'atteinte parenchymateuse."
+    },
+    {
+     "l": "E",
+     "t": "surveillance de la créatininémie à un an",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une protéinurie glomérulaire avec hématurie et créatininémie élevée justifie un avis rapide, pas une surveillance différée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-12",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine parenchymateuse"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après le bilan de première intention, l'avis néphrologique est recommandé pour l'indication d'une biopsie rénale, d'explorations fonctionnelles (tubulopathie, lithiase) ou morphologiques complémentaires, et d'enquêtes génétiques.",
+   "raisonnement": "Le bilan initial étant fait, l'étape suivante est l'avis spécialisé et non la biopsie d'emblée ni un traitement probabiliste. Le piège est un traitement ou une attente.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-apprentissage",
+    "n": 36,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0061",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 68 ans, hypertendu, dont la créatininémie dosée par méthode enzymatique est à 135 µmol/L. Vous souhaitez estimer son débit de filtration glomérulaire. Quelle formule recommandée par la HAS utilisez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "formule de Schwartz",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette formule est réservée à l'enfant de moins de 18 ans et repose sur la taille."
+    },
+    {
+     "l": "B",
+     "t": "formule de Cockcroft et Gault",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait intervenir le poids et donne une clairance non indexée en mL/min ; ce n'est pas la formule retenue par la HAS pour estimer le DFG."
+    },
+    {
+     "l": "C",
+     "t": "formule CKD-EPI",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. CKD-EPI est la formule recommandée par la HAS chez l'adulte, avec une créatininémie dosée par méthode enzymatique, et donne un DFG indexé en mL/min/1,73 m²."
+    },
+    {
+     "l": "D",
+     "t": "formule MDRD",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle estime aussi le DFG indexé à partir des mêmes variables, mais la HAS a choisi CKD-EPI."
+    },
+    {
+     "l": "E",
+     "t": "mesure par clairance de l'iohexol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mesure est réservée aux situations où les formules sont mises en défaut (dénutrition, cirrhose, grossesse, gabarit extrême), ce qui n'est pas le cas ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-02",
+    "rang": "A",
+    "libelle": "Connaître les formules d'estimation du débit de filtration glomérulaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, MDRD et CKD-EPI estiment directement le DFG indexé sur la surface corporelle (mL/min/1,73 m²) à partir du sexe, de l'âge, de la créatininémie et de l'ethnie, sans le poids. La HAS (2012) recommande CKD-EPI avec une créatinine enzymatique.",
+   "raisonnement": "Le piège est de choisir Cockcroft-Gault par habitude : elle sert à calculer une clairance en mL/min, non indexée. Devant un adulte sans situation particulière, c'est CKD-EPI.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0062",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les situations suivantes, lesquelles justifient un dosage de la créatininémie dans le cadre du dépistage d'une maladie rénale ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge supérieur à 50 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil d'âge retenu pour doser la créatininémie est de plus de 60 ans."
+    },
+    {
+     "l": "B",
+     "t": "polyarthrite rhumatoïde",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une maladie de système ou auto-immune (lupus, vascularite, polyarthrite rhumatoïde) est une indication au dosage."
+    },
+    {
+     "l": "C",
+     "t": "surpoids avec IMC à 27 kg/m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'obésité, avec un IMC supérieur à 30 kg/m², qui justifie le dosage."
+    },
+    {
+     "l": "D",
+     "t": "antécédents familiaux de maladie rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les antécédents familiaux de maladie rénale font partie des populations à risque."
+    },
+    {
+     "l": "E",
+     "t": "exposition professionnelle au plomb",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Plomb, cadmium et mercure figurent parmi les toxiques professionnels qui justifient le dosage."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-04",
+    "rang": "A",
+    "libelle": "Citer les circonstances au cours desquelles il convient de doser la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La HAS recommande de doser la créatininémie dans les populations à risque : diabète, HTA, âge supérieur à 60 ans, obésité, maladie cardio-vasculaire, maladie de système, uropathie, antécédent d'IRA ou familial, toxiques et néphrotoxiques antérieurs.",
+   "raisonnement": "Repérer les seuils exacts : âge supérieur à 60 ans et IMC supérieur à 30 kg/m². Les distracteurs décalent ces seuils.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0063",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 62 ans atteint d'une cirrhose, très amaigri avec une fonte musculaire importante. Sa créatininémie est à 65 µmol/L. Les formules d'estimation du DFG ne sont pas utilisables chez lui. Quelles sont les 2 méthodes à utiliser pour mesurer son DFG ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "formule CKD-EPI",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une formule d'estimation, mise en défaut en cas de cirrhose et d'amyotrophie."
+    },
+    {
+     "l": "B",
+     "t": "clairance de l'iohexol",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La clairance d'une substance exogène filtrée par le rein, comme l'iohexol, mesure le DFG."
+    },
+    {
+     "l": "C",
+     "t": "formule de Cockcroft et Gault",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle estime une clairance de la créatinine et reste dépendante de la masse musculaire ; elle n'est pas valable ici."
+    },
+    {
+     "l": "D",
+     "t": "clairance du DTPA marqué",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le DTPA marqué est le second traceur exogène permettant la mesure du DFG."
+    },
+    {
+     "l": "E",
+     "t": "formule MDRD",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Comme CKD-EPI, elle est mise en défaut en cas de cirrhose et de dénutrition."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-258-02",
+    "rang": "A",
+    "libelle": "Connaître les formules d'estimation du débit de filtration glomérulaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les formules d'estimation reposent sur la créatininémie, qui dépend de la production musculaire. Elles sont inutilisables en cas de dénutrition, d'amyotrophie, de cirrhose, de grossesse ou de gabarit hors norme.",
+   "raisonnement": "Une créatininémie à 65 µmol/L est trompeuse chez un patient amyotrophique. Il faut passer d'une estimation à une mesure avec un traceur exogène.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0064",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous examinez en consultation un garçon de 4 ans qui mesure 100 cm. Sa créatininémie est à 50 µmol/L. Quel est son DFG estimé par la formule adaptée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "18 mL/min/1,73 m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce résultat vient d'une inversion de la taille et de la créatininémie dans la formule."
+    },
+    {
+     "l": "B",
+     "t": "73 mL/min/1,73 m²",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Schwartz : 36,5 × 100 / 50 = 73 mL/min/1,73 m²."
+    },
+    {
+     "l": "C",
+     "t": "110 mL/min/1,73 m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ne correspond pas au calcul 36,5 × taille / créatininémie avec ces valeurs."
+    },
+    {
+     "l": "D",
+     "t": "146 mL/min/1,73 m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce résultat correspond à une créatininémie deux fois plus basse que celle du patient."
+    },
+    {
+     "l": "E",
+     "t": "37 mL/min/1,73 m²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce résultat correspond à une taille deux fois plus petite, ce qui est inexact."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-03",
+    "rang": "B",
+    "libelle": "Connaître les formules d'estimation d'une clairance rénale de la créatinine"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'enfant de moins de 18 ans, le DFG se calcule par la formule de Schwartz (version 2019) : 36,5 × taille (cm) / créatininémie (µmol/L), en mL/min/1,73 m². La créatininémie normale est inférieure à 35 µmol/L jusqu'à 5 ans.",
+   "raisonnement": "Appliquer la formule sans erreur : la taille est au numérateur. Noter aussi que 50 µmol/L dépasse la norme pour un enfant de 4 ans.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0065",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "258-D01",
+   "enonce": "L'échographie rénale réalisée en urgence montre deux reins de 11 cm, sans dilatation des cavités pyélo-calicielles. Quel élément est en faveur du caractère aigu de l'insuffisance rénale ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge supérieur à 70 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge ne permet pas de trancher entre une atteinte aiguë et chronique."
+    },
+    {
+     "l": "B",
+     "t": "hypertension artérielle traitée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HTA est fréquente dans les deux situations et n'est pas un argument en faveur d'une IRA."
+    },
+    {
+     "l": "C",
+     "t": "lombalgie chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce symptôme ne renseigne pas sur l'ancienneté de l'atteinte rénale."
+    },
+    {
+     "l": "D",
+     "t": "reins de taille normale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des reins de taille normale, de 11 cm, plaident pour une IRA, alors que des petits reins (< 10 cm) évoquent une IRC."
+    },
+    {
+     "l": "E",
+     "t": "absence de dilatation des cavités",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle élimine un obstacle, mais ne renseigne pas sur le caractère aigu ou chronique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-06",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une créatininémie élevée, on cherche d'abord à savoir si l'atteinte est aiguë ou chronique. Les reins de taille normale et une élévation récente (jours ou semaines) orientent vers l'IRA, alors que des petits reins (< 10 cm) évoquent une IRC.",
+   "raisonnement": "Sans dosage antérieur, l'échographie est l'élément qui oriente. Attention : certaines IRC ont des reins normaux (diabète, polykystose, amylose...), mais ce n'est pas le cas décrit ici.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0066",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "258-D01",
+   "enonce": "À l'examen, la pression artérielle est à 128/76 mmHg en position couchée et à 94/60 mmHg debout. Le patient a perdu 4 kg en 4 jours et le pli cutané persiste. Il n'y a pas de globe vésical et la bandelette urinaire est normale. Quel est le mécanisme le plus probable de l'insuffisance rénale aiguë ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "fonctionnel",
+     "fonctionnelle",
+     "mécanisme fonctionnel",
+     "origine fonctionnelle",
+     "insuffisance rénale fonctionnelle",
+     "insuffisance rénale aiguë fonctionnelle",
+     "atteinte fonctionnelle"
+    ],
+    "acceptables": [
+     "hypovolémie",
+     "hypovolémie vraie",
+     "déshydratation extracellulaire",
+     "déshydratation"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-09",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature fonctionnelle d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insuffisance rénale fonctionnelle correspond à une hypovolémie vraie ou efficace et reste une situation fréquente. Les médicaments de l'hémodynamique rénale (AINS, IEC, ARA II) peuvent en être la cause.",
+   "raisonnement": "Pertes digestives avec hypotension orthostatique, perte de poids et pli cutané, associées à un AINS et un IEC, sans globe et avec une bandelette normale : le mécanisme est fonctionnel.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0067",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "258-D01",
+   "enonce": "Vous retenez l'hypothèse d'une insuffisance rénale aiguë fonctionnelle. Quels sont les 4 examens à réaliser à ce stade pour éliminer un obstacle et étayer ce mécanisme ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biopsie rénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève de l'avis du néphrologue en cas de suspicion d'atteinte parenchymateuse, ce qui n'est pas le cas ici."
+    },
+    {
+     "l": "B",
+     "t": "échographie rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est réalisée de principe devant toute IRA pour rechercher une dilatation des cavités."
+    },
+    {
+     "l": "C",
+     "t": "électrophorèse des protéines plasmatiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du bilan d'une origine parenchymateuse, pas d'un mécanisme fonctionnel évident."
+    },
+    {
+     "l": "D",
+     "t": "dosage du sodium urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un sodium urinaire inférieur à 20 mmol/L traduit une réabsorption sodée maximale, en faveur d'une IR fonctionnelle."
+    },
+    {
+     "l": "E",
+     "t": "TDM abdominopelvienne injectée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle sert à compléter la recherche d'un obstacle si l'échographie le suggère ; ce n'est pas le cas ici, et l'injection d'iode est néphrotoxique."
+    },
+    {
+     "l": "F",
+     "t": "rapport urée/créatininémie plasmatiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le rapport 1000 × urée (mmol/L) / créatininémie (µmol/L) supérieur à 100 est en faveur d'une origine fonctionnelle."
+    },
+    {
+     "l": "G",
+     "t": "protéinurie des 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle appartient au bilan d'une atteinte parenchymateuse, avec une bandelette urinaire normale ici."
+    },
+    {
+     "l": "H",
+     "t": "rapport urinaire/plasmatique de l'urée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un rapport U/P urée supérieur à 10 indique des urines concentrées, en faveur d'une IR fonctionnelle."
+    },
+    {
+     "l": "I",
+     "t": "mesure du DFG par iohexol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mesure du DFG est réservée aux situations où les formules sont invalides ; elle n'aide pas à déterminer le mécanisme."
+    },
+    {
+     "l": "J",
+     "t": "enquête génétique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève du néphrologue pour une maladie héréditaire suspectée, hors contexte."
+    },
+    {
+     "l": "K",
+     "t": "glycémie à jeun",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du bilan sanguin d'une origine parenchymateuse, pas des indices d'une cause fonctionnelle."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-258-10",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant élévation de la créatininémie présumée d'origine fonctionnelle"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant toute IRA, l'échographie rénale recherche un obstacle. Pour une IR fonctionnelle, on interprète des indices sanguins et urinaires : urée × 1000 / créatininémie > 100, Na urinaire < 20 mmol/L, FENa < 1 %, U/P urée > 10.",
+   "raisonnement": "Trier les examens par mécanisme : les indices de réabsorption tubulaire pour le fonctionnel, le bilan protéinurie, électrophorèse et biopsie pour le parenchymateux. Ne pas multiplier les examens superflus.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0068",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "258-D01",
+   "enonce": "L'échographie est normale. Le bilan urinaire montre un sodium urinaire à 14 mmol/L, une FENa à 0,7 %, un U/P urée à 15, un U/P créatinine à 40, une fraction excrétée de l'urée à 30 % et un rapport urée/créatininémie plasmatiques à 150. Le patient a pris son hydrochlorothiazide ce matin. Quel indice est ininterprétable en raison de ce traitement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rapport urinaire/plasmatique de la créatinine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il reflète la concentration des urines et reste interprétable sous diurétique, dans la limite de ce que dit la source."
+    },
+    {
+     "l": "B",
+     "t": "fraction d'excrétion du sodium",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un diurétique provoque des pertes rénales de sodium : la FENa inférieure à 1 % devient ininterprétable."
+    },
+    {
+     "l": "C",
+     "t": "rapport urinaire/plasmatique de l'urée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'U/P urée supérieur à 10 traduit des urines concentrées ; il n'est pas faussé par les pertes sodées."
+    },
+    {
+     "l": "D",
+     "t": "rapport urée/créatininémie plasmatiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un indice sanguin, qui ne dépend pas de l'excrétion urinaire de sodium."
+    },
+    {
+     "l": "E",
+     "t": "fraction excrétée de l'urée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est justement l'indice à utiliser en alternative quand la FENa est ininterprétable (seuil < 35 %)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-10",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant élévation de la créatininémie présumée d'origine fonctionnelle"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les indices urinaires reflètent la réabsorption tubulaire. La FENa inférieure à 1 % est ininterprétable lorsqu'il existe des pertes rénales de sodium, par exemple sous diurétique. On utilise alors la fraction excrétée de l'urée (< 35 %).",
+   "raisonnement": "Le piège est de conclure avec une FENa à 0,7 % alors que le patient est sous diurétique. Les autres indices restent cohérents et confirment le mécanisme fonctionnel.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0069",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "258-D01",
+   "enonce": "Le caractère fonctionnel de l'insuffisance rénale aiguë est retenu. Quelles mesures initiales prenez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "arrêt de l'ibuprofène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'AINS altère l'hémodynamique rénale ; son arrêt fait partie de la correction de la cause."
+    },
+    {
+     "l": "B",
+     "t": "hémodialyse en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une IRA fonctionnelle est réversible par correction de la cause ; rien n'indique ici une épuration extra-rénale."
+    },
+    {
+     "l": "C",
+     "t": "arrêt du ramipril",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les IEC donnent des insuffisances rénales fonctionnelles, surtout en cas d'hypovolémie."
+    },
+    {
+     "l": "D",
+     "t": "biopsie rénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée devant une cause fonctionnelle évidente avec un sédiment normal."
+    },
+    {
+     "l": "E",
+     "t": "restauration de la volémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le patient est en hypovolémie vraie : le remplissage corrige la cause de l'IRA."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-09",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature fonctionnelle d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une IRA est potentiellement réversible si on corrige vite la cause : lever l'obstacle, restaurer la volémie, arrêter le médicament en cause. Les IEC, ARA II et AINS donnent des IR fonctionnelles.",
+   "raisonnement": "Traiter la cause plutôt que le chiffre de créatininémie : arrêter les médicaments d'hémodynamique rénale et restaurer la volémie. Aucun geste invasif n'est nécessaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0070",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "258-D02",
+   "enonce": "Quel mécanisme de l'insuffisance rénale suspectez-vous en priorité ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "obstructif",
+     "obstructive",
+     "mécanisme obstructif",
+     "origine obstructive",
+     "insuffisance rénale obstructive",
+     "insuffisance rénale aiguë obstructive",
+     "obstacle",
+     "obstacle sous-vésical",
+     "obstacle sur les voies urinaires"
+    ],
+    "acceptables": [
+     "globe vésical",
+     "rétention d'urine",
+     "adénome de prostate",
+     "adénome prostatique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-07",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature obstructive d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une insuffisance rénale obstructive est suggérée par une dysurie importante, des mictions par regorgement, un globe vésical, un gros rein ou une sensibilité des fosses lombaires. L'obstacle sous-vésical est le plus fréquent.",
+   "raisonnement": "Une dysurie progressive chez un homme âgé, avec rétention d'urine aiguë, évoque d'emblée un obstacle sur les voies urinaires. C'est la première cause à éliminer car elle est réversible.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0071",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "258-D02",
+   "enonce": "Vous suspectez une insuffisance rénale obstructive. Quels sont les 4 éléments d'examen à réaliser à ce stade pour confirmer l'obstacle et en rechercher le siège ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dosage du sodium urinaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un indice de la cause fonctionnelle, qui n'aide pas à confirmer un obstacle."
+    },
+    {
+     "l": "B",
+     "t": "percussion de l'hypogastre",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche un globe vésical."
+    },
+    {
+     "l": "C",
+     "t": "biopsie rénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'a pas sa place devant une suspicion d'obstacle ; elle relève de l'avis du néphrologue pour une atteinte parenchymateuse."
+    },
+    {
+     "l": "D",
+     "t": "échographie rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est réalisée de principe devant toute IRA et recherche une dilatation des cavités pyélo-calicielles."
+    },
+    {
+     "l": "E",
+     "t": "rapport urée/créatininémie plasmatiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il appartient aux indices de la cause fonctionnelle, non à la recherche d'un obstacle."
+    },
+    {
+     "l": "F",
+     "t": "touchers pelviens",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils orientent vers un obstacle sous-vésical, en particulier un adénome de prostate."
+    },
+    {
+     "l": "G",
+     "t": "électrophorèse des protéines plasmatiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du bilan d'une origine parenchymateuse."
+    },
+    {
+     "l": "H",
+     "t": "recherche d'une hypotension orthostatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe d'hypovolémie, donc de cause fonctionnelle, hors de la question posée."
+    },
+    {
+     "l": "I",
+     "t": "mesure du DFG par iohexol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux situations où les formules sont invalides, et ne recherche pas d'obstacle."
+    },
+    {
+     "l": "J",
+     "t": "palpation bimanuelle des fosses lombaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche un gros rein ou une sensibilité lombaire (contact lombaire)."
+    },
+    {
+     "l": "K",
+     "t": "protéinurie des 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle appartient au bilan parenchymateux, sans utilité pour rechercher un obstacle."
+    },
+    {
+     "l": "L",
+     "t": "hémodialyse en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Rien dans la situation ne l'impose à ce stade ; il faut d'abord rechercher et lever l'obstacle."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-258-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine obstructive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic d'obstacle repose sur l'examen clinique (globe vésical, gros rein, sensibilité des fosses lombaires, touchers pelviens) puis l'échographie rénale, réalisée de principe devant toute IRA. La TDM complète ensuite la recherche de l'obstacle.",
+   "raisonnement": "Choisir les examens qui prouvent l'obstacle : clinique ciblée et échographie. Écarter les examens d'une autre cause (indices fonctionnels, bilan parenchymateux) et les gestes sans indication.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0072",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "258-D02",
+   "enonce": "La percussion retrouve une matité sus-pubienne convexe. L'échographie rénale montre une dilatation bilatérale des cavités pyélo-calicielles. Au toucher rectal, la prostate est augmentée de volume et régulière. Quel est le siège de l'obstacle ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "sous-vésical",
+     "sous vésical",
+     "obstacle sous-vésical",
+     "obstacle sous vésical",
+     "siège sous-vésical",
+     "en aval de la vessie"
+    ],
+    "acceptables": [
+     "prostate",
+     "adénome de prostate",
+     "adénome prostatique",
+     "col vésical"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-258-07",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature obstructive d'une élévation de la créatininémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les touchers pelviens orientent vers un obstacle sous-vésical (adénome de prostate, maladie du col vésical). Un obstacle sus-vésical évoque plutôt fibrose rétro-péritonéale, lithiase bilatérale, syndrome de la jonction ou tumeur pelvienne.",
+   "raisonnement": "Le globe vésical et la dilatation bilatérale s'expliquent par un obstacle situé en aval de la vessie, ici la prostate.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0073",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "258-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une insuffisance rénale chronique",
+    "information": "l'échographie montre deux reins de 12 cm de taille normale",
+    "echelle": "diagnostic",
+    "panel": [
+     1,
+     7,
+     10,
+     2,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-258-05",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale chronique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les petits reins orientent vers une IRC, mais certaines IRC ont des reins de taille normale ou augmentée : diabète (++), hydronéphrose bilatérale, polykystose, amylose, néphropathie associée au VIH.",
+   "raisonnement": "Chez un diabétique de longue date, des reins de 12 cm ne permettent pas d'écarter une IRC. L'information a un effet faible, voire nul, sur l'hypothèse.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0074",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "258-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une insuffisance rénale chronique",
+    "information": "l'hémogramme montre une anémie normochrome normocytaire arégénérative",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     1,
+     3,
+     11,
+     5
+    ]
+   },
+   "objectif": {
+    "code": "OIC-258-05",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale chronique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une anémie normochrome normocytaire arégénérative traduit un défaut de production d'EPO et oriente vers une IRC. Elle est rare au cours d'une IRA (exceptions : syndrome hémolytique et urémique, choc hémorragique).",
+   "raisonnement": "Aucun contexte d'IRA avec anémie n'est décrit ici. L'anémie arégénérative renforce modérément l'hypothèse d'une IRC, d'où un effet positif mais non maximal.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0075",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "258-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une insuffisance rénale aiguë",
+    "information": "le laboratoire retrouve une créatininémie à 70 µmol/L il y a 3 semaines",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     1,
+     4,
+     15
+    ]
+   },
+   "objectif": {
+    "code": "OIC-258-06",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur d'une insuffisance rénale aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une élévation récente de la créatininémie, en quelques jours ou quelques semaines, est un argument en faveur d'une insuffisance rénale aiguë. Une valeur antérieure normale est le meilleur argument anamnestique.",
+   "raisonnement": "Une créatininémie normale 3 semaines plus tôt établit le caractère récent de l'élévation, ce qui rend l'hypothèse d'IRA nettement plus probable, malgré le diabète.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

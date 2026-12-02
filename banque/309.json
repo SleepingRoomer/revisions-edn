@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "309",
  "titre": "Tumeurs du poumon, primitives et secondaires",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,51 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "309-D01",
+   "type": "DP",
+   "enonce": "Vous êtes médecin aux urgences. Un homme de 59 ans, fumeur actif (40 paquets-années), consulte pour une dyspnée croissante depuis trois semaines. Il a perdu 7 kg en deux mois et se plaint d'asthénie. Vous notez un œdème du visage et du cou en pèlerine, une turgescence jugulaire et une circulation veineuse collatérale thoracique. La natrémie est à 123 mmol/L avec une natriurèse conservée.",
+   "questions": [
+    "309-0057",
+    "309-0058",
+    "309-0059",
+    "309-0060"
+   ],
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "309-D02",
+   "type": "KFP",
+   "enonce": "Vous recevez en consultation une femme de 57 ans, fumeuse active (30 paquets-années), pour une douleur de l'épaule droite persistante depuis deux mois, irradiant dans le membre supérieur droit. Elle a été traitée par anti-inflammatoires et kinésithérapie sans amélioration. Vous constatez un ptosis, un myosis et une énophtalmie du côté droit. La radiographie de thorax de face, réalisée il y a une semaine, a été jugée normale.",
+   "questions": [
+    "309-0061",
+    "309-0062",
+    "309-0063"
+   ],
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "309-D03",
+   "type": "TCS",
+   "enonce": "Vous suivez en consultation d'oncologie thoracique un homme de 68 ans, ancien fumeur, adressé pour un adénocarcinome périphérique du lobe supérieur droit, de 3 cm, prouvé par ponction transpariétale sous scanner. La TDM thoraco-abdominale injectée ne retrouve pas de métastase à distance et l'IRM cérébrale est normale. Le patient est autonome (PS OMS 1), sans symptôme, et un traitement à visée curative est envisagé.",
+   "questions": [
+    "309-0064",
+    "309-0065",
+    "309-0066"
+   ],
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "309-0001",
@@ -1228,6 +1272,2904 @@
    "origine": {
     "serie": "309-V1",
     "n": 19
+   }
+  },
+  {
+   "id": "309-0020",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est le type histologique le plus fréquent des cancers bronchiques primitifs ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "adénocarcinome",
+     "l'adénocarcinome",
+     "adénocarcinome bronchique",
+     "adénocarcinome pulmonaire"
+    ],
+    "acceptables": [
+     "carcinome non à petites cellules",
+     "carcinome bronchique non à petites cellules"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-309-01",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des cancers broncho-pulmonaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les cancers broncho-pulmonaires se divisent en carcinomes non à petites cellules (environ 80 à 85 %) et carcinomes à petites cellules (environ 15 %). Parmi les non à petites cellules, l'adénocarcinome représente environ la moitié de l'ensemble des cas, devant le carcinome épidermoïde (environ 25 %).",
+   "raisonnement": "Il s'agit d'une donnée de fréquence à connaître : l'adénocarcinome est devenu le type dominant, de siège périphérique. Ne pas répondre par le grand groupe (non à petites cellules), moins précis.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0021",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez le compte rendu anatomopathologique de la biopsie bronchique d'un homme de 64 ans, fumeur, porteur d'une masse proximale du lobe supérieur droit. L'analyse montre des ponts intercellulaires et une kératinisation avec globes cornés ; en immunohistochimie, p40 est positif et TTF1 négatif. Quel est le diagnostic histologique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "adénocarcinome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'adénocarcinome associe une différenciation glandulaire et un marquage TTF1 positif, ce qui n'est pas le cas ici."
+    },
+    {
+     "l": "B",
+     "t": "carcinome épidermoïde",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ponts intercellulaires, kératinisation, globes cornés et p40 positif traduisent une différenciation malpighienne ; le siège proximal est typique."
+    },
+    {
+     "l": "C",
+     "t": "carcinome à petites cellules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce carcinome est neuroendocrine et exprime CD56, synaptophysine ou chromogranine A, sans différenciation malpighienne."
+    },
+    {
+     "l": "D",
+     "t": "carcinome adénosquameux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il suppose que TTF1 et p40 soient tous deux positifs ; ici TTF1 est négatif."
+    },
+    {
+     "l": "E",
+     "t": "carcinoïde typique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le carcinoïde est une tumeur neuroendocrine de bas grade, sans kératinisation ni marquage p40."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-01",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des cancers broncho-pulmonaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome épidermoïde est de siège proximal, accessible à la fibroscopie. Il montre une différenciation malpighienne (ponts intercellulaires, kératinisation, globes cornés) et exprime p40. L'adénocarcinome exprime TTF1 ; si les deux marqueurs sont positifs, on parle d'adénosquameux.",
+   "raisonnement": "Reconnaître les critères morphologiques malpighiens et le couple d'immunohistochimie (p40 positif, TTF1 négatif). Le siège proximal conforte mais ne suffit pas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0022",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Chez un homme de 70 ans, la biopsie bronchique d'une tumeur montre un carcinome peu différencié, sans différenciation glandulaire ni malpighienne. TTF1 et p40 sont négatifs, sans marqueur neuroendocrine. Quelle est la dénomination retenue sur cette biopsie ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "carcinome à grandes cellules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce terme est réservé aux pièces opératoires, où la tumeur peut être entièrement examinée ; il ne s'emploie pas sur une biopsie."
+    },
+    {
+     "l": "B",
+     "t": "carcinome non à petites cellules de type NOS",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Sur une biopsie, un carcinome indifférencié TTF1 et p40 négatifs est classé carcinome non à petites cellules sans autre précision."
+    },
+    {
+     "l": "C",
+     "t": "adénocarcinome peu différencié",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'adénocarcinome nécessite une différenciation glandulaire ou un TTF1 positif."
+    },
+    {
+     "l": "D",
+     "t": "carcinome adénosquameux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il exige la positivité simultanée de TTF1 et de p40."
+    },
+    {
+     "l": "E",
+     "t": "carcinome neuroendocrine à grandes cellules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il requiert un phénotype neuroendocrine, absent ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-01",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des cancers broncho-pulmonaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les carcinomes indifférenciés, dits à grandes cellules, sont minoritaires et négatifs pour TTF1 et p40. L'appellation « grandes cellules » ne s'applique qu'aux pièces opératoires. Sur biopsie, on parle de carcinome non à petites cellules NOS.",
+   "raisonnement": "Le piège est de nommer « grandes cellules » un résultat de biopsie. Le prélèvement limité impose la formule NOS.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0023",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Parmi les données épidémiologiques suivantes concernant le cancer bronchique en France, quelles sont les 2 exactes ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "première cause de mortalité par cancer",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est responsable de plus de 33 000 décès par an, soit environ 20 % des décès par cancer."
+    },
+    {
+     "l": "B",
+     "t": "survie à 5 ans proche de 50 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La survie à 5 ans est d'environ 17 %."
+    },
+    {
+     "l": "C",
+     "t": "diagnostic aux stades III ou IV dans la majorité des cas",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Entre 60 et 75 % des cancers sont découverts à un stade localement avancé ou métastatique."
+    },
+    {
+     "l": "D",
+     "t": "incidence en baisse chez la femme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'incidence suit le tabagisme : elle augmente chez la femme et baisse légèrement chez l'homme."
+    },
+    {
+     "l": "E",
+     "t": "premier cancer de la femme en incidence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez la femme, c'est le troisième cancer ; chez l'homme, le deuxième cancer solide."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-309-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive"
+   },
+   "hors_objectifs": null,
+   "contexte": "En France, plus de 46 000 nouveaux cas par an font du cancer bronchique le 3e cancer incident. C'est la première cause de décès par cancer. La survie à 5 ans est faible (environ 17 %) parce que le diagnostic est tardif.",
+   "raisonnement": "Distinguer rang d'incidence (3e) et rang de mortalité (1er), et retenir la tendance opposée selon le sexe. Un chiffre de survie élevé est incompatible avec un diagnostic tardif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0024",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de tabacologie deux frères de 60 ans. Le premier fume 20 cigarettes par jour depuis 10 ans, le second 10 cigarettes par jour depuis 20 ans. Ils totalisent le même nombre de paquets-années. Que concluez-vous sur leur risque de cancer bronchique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "risque identique pour les deux frères",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le risque ne dépend pas que du produit quantité par durée : les paquets-années l'évaluent mal."
+    },
+    {
+     "l": "B",
+     "t": "risque plus élevé chez le premier frère",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La quantité quotidienne pèse moins que la durée de tabagisme."
+    },
+    {
+     "l": "C",
+     "t": "risque plus élevé chez le second frère",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le risque augmente avec la quantité à la puissance 2 mais avec la durée à la puissance 4 : 20 ans de tabagisme sont plus délétères que 10 ans."
+    },
+    {
+     "l": "D",
+     "t": "risque négligeable chez les deux frères",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'existe pas de seuil de consommation sans risque."
+    },
+    {
+     "l": "E",
+     "t": "risque évaluable précisément par les paquets-années",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les paquets-années sont un mauvais indicateur du risque, car ils sous-estiment le poids de la durée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le tabagisme actif et passif est responsable d'environ 85 % des cancers bronchiques. Le risque croît de façon linéaire avec la quantité et de façon exponentielle avec la durée. Les paquets-années évaluent donc mal le risque réel, et aucun seuil n'est sans danger.",
+   "raisonnement": "Deux consommations égales en paquets-années ne se valent pas : privilégier la durée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0025",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine générale un homme de 68 ans, fumeur depuis 45 ans, qui estime qu'arrêter ne sert plus à rien à son âge. Quelles informations lui donnez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "l'arrêt est utile à tout âge",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le sevrage reste bénéfique quel que soit l'âge."
+    },
+    {
+     "l": "B",
+     "t": "le risque diminue progressivement après l'arrêt",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le risque décroît avec la durée du sevrage."
+    },
+    {
+     "l": "C",
+     "t": "le risque redevient celui d'un non-fumeur après 10 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le risque diminue mais ne rejoint pas celui du non-fumeur."
+    },
+    {
+     "l": "D",
+     "t": "il existe un seuil de consommation sans risque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun niveau de consommation n'est dépourvu de risque."
+    },
+    {
+     "l": "E",
+     "t": "l'arrêt est sans bénéfice après 60 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'arrêt est utile à tout âge."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le risque de cancer bronchique décroît à l'arrêt du tabac sans jamais atteindre le niveau d'un non-fumeur. Arrêter reste utile à tout âge, y compris après un diagnostic de cancer. Il n'existe pas de seuil sans risque.",
+   "raisonnement": "Le piège classique est le retour complet au risque du non-fumeur après un délai donné : il n'a pas lieu. Mais cela ne rend pas le sevrage inutile.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0026",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Parmi les facteurs suivants, quels sont les 2 facteurs de risque professionnels de cancer bronchique ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prédisposition familiale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un facteur de risque personnel, non une exposition professionnelle."
+    },
+    {
+     "l": "B",
+     "t": "amiante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'amiante est un cancérogène professionnel majeur, avec indemnisation complémentaire par le FIVA."
+    },
+    {
+     "l": "C",
+     "t": "pollution atmosphérique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un facteur environnemental (particules fines, dont le diesel), non spécifiquement professionnel."
+    },
+    {
+     "l": "D",
+     "t": "silice",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La silice figure parmi les expositions professionnelles reconnues, à côté des HAP et du diesel."
+    },
+    {
+     "l": "E",
+     "t": "BPCO",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La BPCO est un facteur de risque personnel, indépendant du tabac."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-309-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque professionnels et environnementaux"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les expositions professionnelles représentent environ 20 % des cancers bronchiques et sont sous-estimées, car elles sont confondues avec le tabac. Les principales sont l'amiante, la silice, les hydrocarbures aromatiques polycycliques et le diesel, auxquels s'ajoutent chrome, nickel, arsenic et rayonnements ionisants.",
+   "raisonnement": "Classer chaque facteur dans sa catégorie : professionnel, environnemental ou personnel.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0027",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 56 ans, non fumeuse, sans exposition professionnelle, chez qui un adénocarcinome bronchique vient d'être diagnostiqué. Elle vit depuis 25 ans dans une maison construite sur un sol granitique. Quel facteur de risque environnemental évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "radon",
+     "le radon",
+     "exposition au radon"
+    ],
+    "acceptables": [
+     "gaz radioactif"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-309-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque professionnels et environnementaux"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le radon est un gaz radioactif incolore et inodore issu des sols granitiques. Il serait impliqué dans environ 10 % des cancers bronchiques en France. Il touche les non-fumeurs et son effet est potentialisé par le tabac.",
+   "raisonnement": "Non-fumeuse, sol granitique : l'indice discriminant est la nature du sol, qui oriente vers le radon et non vers le tabagisme passif ou la pollution.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0028",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 49 ans, non fumeuse, atteinte d'un adénocarcinome dont l'analyse moléculaire retrouve une mutation activatrice d'EGFR. Sa sœur s'inquiète d'un risque familial. Quelles informations sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mutation somatique des cellules tumorales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les mutations EGFR ou KRAS sont acquises dans la tumeur, non constitutionnelles."
+    },
+    {
+     "l": "B",
+     "t": "mutation constitutionnelle transmissible",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas présente dans toutes les cellules de l'organisme et n'est pas transmise."
+    },
+    {
+     "l": "C",
+     "t": "fréquente dans l'adénocarcinome du non-fumeur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'addiction oncogénique EGFR (environ 44 % chez le non-fumeur) concerne surtout l'adénocarcinome du non-fumeur."
+    },
+    {
+     "l": "D",
+     "t": "témoin d'une exposition professionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne signe pas une exposition particulière ; l'enquête professionnelle reste à faire par ailleurs."
+    },
+    {
+     "l": "E",
+     "t": "facteur de risque héréditaire de cancer bronchique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ces mutations ne sont pas des facteurs de risque héréditaires."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque professionnels et environnementaux"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les mutations EGFR, KRAS ou le réarrangement ALK sont des altérations somatiques de la tumeur. Elles ne sont ni constitutionnelles ni héréditaires. L'addiction oncogénique touche surtout les adénocarcinomes de non-fumeurs ou de sevrés depuis plus de 10 ans.",
+   "raisonnement": "Ne pas confondre altération moléculaire tumorale (cible thérapeutique) et facteur de risque génétique. La prédisposition familiale est une notion distincte.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0029",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel symptôme traduit l'atteinte du nerf récurrent gauche dans la fenêtre aorto-pulmonaire par un cancer bronchique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "dysphonie",
+     "la dysphonie",
+     "voix rauque",
+     "raucité de la voix"
+    ],
+    "acceptables": [
+     "paralysie récurrentielle",
+     "paralysie du nerf récurrent"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-309-04",
+    "rang": "A",
+    "libelle": "Connaître les circonstances de découvertes et les manifestations cliniques des tumeurs du poumon (y compris syndromes para-néoplasiques)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le nerf récurrent gauche passe dans la fenêtre aorto-pulmonaire. Un envahissement médiastinal à ce niveau entraîne une paralysie récurrentielle, qui se manifeste par une dysphonie.",
+   "raisonnement": "La latéralité compte : le récurrent gauche est concerné par la fenêtre aorto-pulmonaire. La dysphonie témoigne d'un envahissement médiastinal.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0030",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 61 ans, fumeur à 40 paquets-années, qui consulte pour une douleur de l'épaule droite persistante depuis 2 mois, irradiant dans le bras et résistant aux antalgiques usuels. Vous notez un ptosis et un myosis droits. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome de Pancoast-Tobias",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Douleur d'épaule chez un fumeur, atteinte du plexus brachial et syndrome de Claude Bernard-Horner homolatéral (ptosis, myosis) signent une tumeur de l'apex."
+    },
+    {
+     "l": "B",
+     "t": "névralgie cervico-brachiale discale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'erreur diagnostique classique, mais elle n'explique pas le syndrome de Claude Bernard-Horner."
+    },
+    {
+     "l": "C",
+     "t": "périarthrite scapulo-humérale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Atteinte articulaire, elle n'explique ni l'irradiation neurologique ni le ptosis et le myosis."
+    },
+    {
+     "l": "D",
+     "t": "syndrome cave supérieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il associe œdème en pèlerine, circulation collatérale et turgescence jugulaire."
+    },
+    {
+     "l": "E",
+     "t": "paralysie phrénique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle se manifeste par une ascension de coupole et un hoquet, non par une douleur d'épaule avec ptosis."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-04",
+    "rang": "A",
+    "libelle": "Connaître les circonstances de découvertes et les manifestations cliniques des tumeurs du poumon (y compris syndromes para-néoplasiques)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome de Pancoast-Tobias correspond à une tumeur de l'apex envahissant la paroi, le plexus brachial et le ganglion stellaire. Il associe douleur thoraco-scapulaire, névralgie cervico-brachiale C8-D1 et syndrome de Claude Bernard-Horner homolatéral. Il est souvent pris pour une pathologie rachidienne ou de l'épaule.",
+   "raisonnement": "Le ptosis et le myosis homolatéraux sont les indices discriminants. Toute épaule douloureuse persistante chez un fumeur impose un scanner thoracique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0031",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 66 ans, fumeur, chez qui une masse pulmonaire vient d'être découverte ; l'histologie n'est pas encore connue. Parmi les syndromes paranéoplasiques suivants, quels sont les 2 plus souvent associés aux carcinomes non à petites cellules ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome de Lambert-Eaton",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce syndrome neurologique paranéoplasique est le plus souvent lié au carcinome à petites cellules."
+    },
+    {
+     "l": "B",
+     "t": "hypercalcémie par sécrétion de PTHrp",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La sécrétion de PTHrp, comme la lyse osseuse, est associée aux carcinomes non à petites cellules."
+    },
+    {
+     "l": "C",
+     "t": "SIADH",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyponatrémie avec natriurèse conservée est surtout liée au carcinome à petites cellules."
+    },
+    {
+     "l": "D",
+     "t": "ostéoarthropathie hypertrophiante pneumique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Hippocratisme, œdème douloureux des extrémités et périostite engainante orientent vers un carcinome non à petites cellules."
+    },
+    {
+     "l": "E",
+     "t": "syndrome de Cushing par ACTH ectopique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sécrétion ectopique d'ACTH est surtout liée au carcinome à petites cellules."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-309-04",
+    "rang": "A",
+    "libelle": "Connaître les circonstances de découvertes et les manifestations cliniques des tumeurs du poumon (y compris syndromes para-néoplasiques)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les syndromes paranéoplasiques sont des manifestations à distance sans envahissement. SIADH, Cushing ectopique et syndromes neurologiques (Lambert-Eaton, encéphalite limbique) relèvent plutôt du carcinome à petites cellules. Ostéoarthropathie hypertrophiante, hippocratisme isolé, hypercalcémie par PTHrp et dermatomyosite relèvent des carcinomes non à petites cellules.",
+   "raisonnement": "Trier par type histologique : endocrine et neurologique pour les petites cellules ; ostéo-articulaire et calcique pour les non à petites cellules.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0032",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les propositions suivantes, lesquelles font partie de la démarche initiale devant une suspicion de cancer bronchique ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "recherche d'une exposition au tabac et professionnelle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'exposition tabagique d'abord, puis la profession, sont recherchées à l'interrogatoire."
+    },
+    {
+     "l": "B",
+     "t": "évaluation de l'état général par le PS OMS",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'état général, avec le poids et la perte de poids, est un facteur pronostique majeur."
+    },
+    {
+     "l": "C",
+     "t": "palpation des aires ganglionnaires sus-claviculaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une adénopathie sus-claviculaire est une cible de prélèvement simple et un élément de stadification."
+    },
+    {
+     "l": "D",
+     "t": "TEP-TDM en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TEP-TDM n'est jamais un examen de première intention."
+    },
+    {
+     "l": "E",
+     "t": "radiographie de thorax pour le bilan d'extension",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La radiographie ne participe ni au diagnostic ni au bilan d'extension."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-05",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique devant une tumeur du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "La démarche comporte deux temps : prouver par un prélèvement histologique, puis classer (stade TNM). L'examen clinique recherche les expositions, évalue l'état général (poids, PS OMS) et explore adénopathies sus-claviculaires, syndrome pleural, hippocratisme et signes d'extension.",
+   "raisonnement": "L'examen clinique et le recueil des expositions précèdent l'imagerie. Éliminer les examens qui ne servent pas à ce stade.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0033",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 72 ans, ancien fumeur, atteint d'une BPCO et d'un adénocarcinome du lobe supérieur droit jugé résécable. Le bilan d'extension est terminé. Quels sont les 3 éléments à réunir pour évaluer son opérabilité ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'un examen d'extension, non d'opérabilité, et elle n'est pas indiquée en plus d'une TEP-TDM."
+    },
+    {
+     "l": "B",
+     "t": "spirométrie avec mesure de la DLCO",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les EFR comprennent au minimum spirométrie et DLCO, surtout en cas de BPCO."
+    },
+    {
+     "l": "C",
+     "t": "dosage de marqueurs tumoraux sériques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun marqueur tumoral sérique n'est indiqué dans le bilan."
+    },
+    {
+     "l": "D",
+     "t": "échographie cardiaque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bilan des comorbidités cardiovasculaires comprend ECG et échographie cardiaque."
+    },
+    {
+     "l": "E",
+     "t": "évaluation oncogériatrique par le score G8",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Après 70 ans, une évaluation oncogériatrique est requise, avec au moins le G8."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-309-05",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique devant une tumeur du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "Résécable ne veut pas dire opérable : l'opérabilité concerne le patient. Elle repose sur l'état général (PS OMS), l'état nutritionnel, les comorbidités (cardiovasculaires, rénales, BPCO), les EFR (spirométrie et DLCO) et, après 70 ans, l'évaluation oncogériatrique.",
+   "raisonnement": "Séparer les examens qui évaluent le patient de ceux qui évaluent la tumeur. Le terrain (72 ans, BPCO) oriente vers G8, EFR et bilan cardiaque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0034",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 64 ans, fumeur à 40 paquets-années, pour des hémoptysies minimes répétées depuis 3 semaines et une toux modifiée. La radiographie de thorax est normale. Que faites-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TDM thoracique injectée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est indispensable devant une suspicion de cancer, avant toute bronchoscopie qu'elle guide."
+    },
+    {
+     "l": "B",
+     "t": "surveillance clinique et radiographie à 3 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une radiographie normale n'élimine pas un cancer ; ces symptômes chez un fumeur imposent d'explorer."
+    },
+    {
+     "l": "C",
+     "t": "fibroscopie bronchique d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner précède la fibroscopie, car il guide le prélèvement."
+    },
+    {
+     "l": "D",
+     "t": "TEP-TDM au 18-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TEP-TDM n'est jamais un examen de première intention."
+    },
+    {
+     "l": "E",
+     "t": "cytologie de l'expectoration",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée dans le diagnostic du cancer bronchique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-05",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique devant une tumeur du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "La radiographie de thorax est normale dans moins de 5 % des cancers avérés et ne participe ni au diagnostic ni au bilan d'extension. Le scanner thoracique injecté est indispensable et précède la fibroscopie. Tout symptôme récent et persistant chez un fumeur doit alerter.",
+   "raisonnement": "Piège : se rassurer devant une radiographie normale. Chez un fumeur symptomatique, enchaîner sur le scanner injecté, puis choisir la voie de prélèvement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0035",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle classe de molécules constitue la base de la chimiothérapie du carcinome bronchique à petites cellules ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "sel de platine",
+     "sels de platine",
+     "platine",
+     "doublet à base de sel de platine"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-309-06",
+    "rang": "B",
+    "libelle": "Connaître les particularités du cancer à petites cellules"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome à petites cellules est une urgence oncologique. Le traitement systémique repose sur un doublet à base de sel de platine, associé à l'étoposide, avec immunothérapie en cas de forme métastatique.",
+   "raisonnement": "Le sel de platine est la base commune des chimiothérapies thoraciques, en doublet.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 59 ans, fumeur, pour une dyspnée d'aggravation rapide depuis 3 semaines. Vous constatez un œdème en pèlerine, une turgescence jugulaire et une circulation collatérale thoracique. Le scanner montre une volumineuse masse hilaire droite avec des adénopathies médiastinales. Quel type histologique est le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "adénocarcinome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est le plus souvent périphérique et ne se présente pas d'ordinaire sous forme d'une masse médiastinale explosive."
+    },
+    {
+     "l": "B",
+     "t": "carcinome à petites cellules",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Tumeur neuroendocrine proximale, volumineuse, étendue au médiastin, avec syndrome cave supérieur d'évolution rapide."
+    },
+    {
+     "l": "C",
+     "t": "carcinome épidermoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est proximal mais ne réalise pas la présentation explosive avec syndrome cave supérieur."
+    },
+    {
+     "l": "D",
+     "t": "carcinome à grandes cellules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Minoritaire, variable dans sa localisation et sans présentation médiastinale évocatrice."
+    },
+    {
+     "l": "E",
+     "t": "carcinoïde atypique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Tumeur neuroendocrine de bas grade, sans évolution aussi rapide."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-06",
+    "rang": "B",
+    "libelle": "Connaître les particularités du cancer à petites cellules"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome à petites cellules est une tumeur neuroendocrine proximale, volumineuse, étendue au médiastin, avec syndrome cave supérieur. Il est métastatique dans 70 à 75 % des cas au diagnostic et l'évolution sans traitement est fatale en moins de 3 mois.",
+   "raisonnement": "Les indices discriminants sont la rapidité d'évolution (3 semaines), le syndrome cave et l'envahissement médiastinal. Le siège proximal seul ne départage pas de l'épidermoïde.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0037",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 61 ans, tabagique, atteint d'un carcinome à petites cellules prouvé, limité au thorax, avec un état général conservé. Quelles affirmations sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "la chimiothérapie est une urgence oncologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'évolution très rapide impose de ne pas différer le traitement."
+    },
+    {
+     "l": "B",
+     "t": "la tumeur est chimiosensible au début puis rechute rapidement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La réponse initiale est fréquente, mais les rechutes, notamment cérébrales, et la chimiorésistance surviennent vite."
+    },
+    {
+     "l": "C",
+     "t": "la chirurgie est le traitement de référence au stade limité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. En règle, il n'y a pas de chirurgie, même au stade localisé : on associe chimiothérapie et radiothérapie."
+    },
+    {
+     "l": "D",
+     "t": "l'évolution sans traitement est lente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans traitement, le décès survient en moins de 3 mois."
+    },
+    {
+     "l": "E",
+     "t": "les syndromes paranéoplasiques sont rares",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont fréquents (SIADH, Cushing, Lambert-Eaton)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-06",
+    "rang": "B",
+    "libelle": "Connaître les particularités du cancer à petites cellules"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome à petites cellules est un cancer neuroendocrine d'évolution très rapide. Il est chimiosensible puis rechute vite avec chimiorésistance. La chirurgie n'est pas indiquée en règle, même au stade localisé, et les syndromes paranéoplasiques sont fréquents.",
+   "raisonnement": "Contrairement aux carcinomes non à petites cellules, le stade localisé ne mène pas à la chirurgie. Retenir la notion d'urgence et de rechute précoce.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0038",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel examen d'imagerie cérébrale est à privilégier dans le bilan d'extension d'un carcinome bronchique non à petites cellules ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "IRM cérébrale",
+     "IRM encéphalique",
+     "IRM du cerveau",
+     "imagerie par résonance magnétique cérébrale"
+    ],
+    "acceptables": [
+     "TDM cérébrale injectée",
+     "scanner cérébral injecté",
+     "scanner cérébral avec injection"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-309-07",
+    "rang": "B",
+    "libelle": "Connaître les examens d'imagerie et leurs indications dans l'exploration d'une tumeur primitive du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'imagerie cérébrale est indispensable dans le bilan d'extension. L'IRM cérébrale est préférée ; à défaut, on réalise un scanner cérébral avec injection. Un scanner sans injection n'a pas de valeur.",
+   "raisonnement": "Choisir l'IRM, plus performante ; le scanner injecté n'est qu'une alternative en cas de contre-indication ou d'impossibilité.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 66 ans, fumeur à 45 paquets-années, atteint d'un adénocarcinome pulmonaire prouvé du lobe inférieur droit. La TDM thoracique injectée a été réalisée et vous poursuivez le bilan d'extension. Quel examen demandez-vous en première intention pour rechercher des métastases hépatiques et surrénaliennes ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TDM abdominale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle explore les sites métastatiques sous-diaphragmatiques, en particulier le foie et les surrénales, et fait partie du bilan standard."
+    },
+    {
+     "l": "B",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas l'examen du bilan d'extension et ne s'ajoute pas à une TEP-TDM."
+    },
+    {
+     "l": "C",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle explore le squelette, non le foie ni les surrénales."
+    },
+    {
+     "l": "D",
+     "t": "IRM hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IRM caractérise certains sites métastatiques mais n'est pas l'examen de première intention."
+    },
+    {
+     "l": "E",
+     "t": "TEP-TDM au 18-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TEP-TDM n'est jamais un examen de première intention."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-07",
+    "rang": "B",
+    "libelle": "Connaître les examens d'imagerie et leurs indications dans l'exploration d'une tumeur primitive du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan d'extension standard associe une TDM thoracique injectée, une TDM abdominale (métastases hépatiques et surrénaliennes) et une imagerie cérébrale. La TEP-TDM s'ajoute seulement si la maladie semble localisée et qu'un traitement local est envisagé.",
+   "raisonnement": "Chercher l'examen standard, accessible en première intention, qui couvre les sites sous-diaphragmatiques ; la TEP-TDM relève d'une indication ciblée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0040",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 67 ans atteint d'un adénocarcinome de 3 cm, a priori localisé, candidat à une lobectomie. La TEP-TDM au 18-FDG montre une adénopathie sous-carinaire de 8 mm de petit axe, hypermétabolique. Quelles affirmations sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "la TEP-TDM a une forte valeur prédictive négative",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un examen négatif a une bonne valeur pour exclure l'atteinte."
+    },
+    {
+     "l": "B",
+     "t": "le FDG se fixe aussi sur l'inflammation et l'infection",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ces faux positifs expliquent qu'une fixation ne suffit pas à conclure."
+    },
+    {
+     "l": "C",
+     "t": "une preuve histologique ganglionnaire est nécessaire avant la chirurgie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une adénopathie de taille normale mais hypermétabolique impose une preuve histologique avant chirurgie."
+    },
+    {
+     "l": "D",
+     "t": "la TEP-TDM est indiquée en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est jamais un examen de première intention."
+    },
+    {
+     "l": "E",
+     "t": "la TEP-TDM est indiquée en cas de maladie d'emblée métastatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans ce cas, pas de bilan exhaustif ni de TEP : les examens dépendent des symptômes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-07",
+    "rang": "B",
+    "libelle": "Connaître les examens d'imagerie et leurs indications dans l'exploration d'une tumeur primitive du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "La TEP-TDM au 18-FDG est une imagerie métabolique à forte valeur prédictive négative. Elle sert au staging médiastinal et à distance chez un patient candidat à un traitement local. Le FDG se fixe aussi dans l'inflammation et l'infection.",
+   "raisonnement": "Un résultat de TEP ne remplace pas la preuve histologique quand un ganglion modifie la stratégie. L'indication est celle d'une maladie a priori localisée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0041",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous analysez la radiographie de thorax de face d'une patiente de 66 ans atteinte d'un adénocarcinome pulmonaire du lobe inférieur gauche. Quelle description correspond à l'aspect attendu ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "volumineuse opacité arrondie polylobée du champ pulmonaire inférieur gauche",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'adénocarcinome lobaire inférieur gauche se traduit par une volumineuse opacité arrondie, polylobée, du champ inférieur gauche."
+    },
+    {
+     "l": "B",
+     "t": "opacité alvéolaire systématisée du lobe supérieur droit avec bronchogramme aérien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Siège et nature de l'opacité ne correspondent pas à une masse lobaire inférieure gauche."
+    },
+    {
+     "l": "C",
+     "t": "opacité hilaire gauche dense, irrégulière, spiculée, sans atteinte du champ inférieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect décrit une tumeur proximale hilaire, non une masse du champ pulmonaire inférieur."
+    },
+    {
+     "l": "D",
+     "t": "image hydro-aérique de la base gauche avec ascension de la coupole",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ascension de coupole est un signe indirect (paralysie phrénique), non l'aspect de cette masse."
+    },
+    {
+     "l": "E",
+     "t": "multiples opacités nodulaires bilatérales en lâcher de ballons",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect évoque des métastases hématogènes, non une tumeur primitive unique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-08",
+    "rang": "A",
+    "libelle": "Radiographie de face d'un adénocarcinome pulmonaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Sur la radiographie de face d'un adénocarcinome lobaire inférieur gauche, on voit une volumineuse opacité arrondie polylobée du champ pulmonaire inférieur gauche. Elle n'efface pas le bord gauche du cœur.",
+   "raisonnement": "Retenir forme (arrondie, polylobée), taille (volumineuse) et siège (champ inférieur gauche), pour écarter les aspects proximaux, alvéolaires ou métastatiques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0042",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous analysez la radiographie de thorax d'un homme de 66 ans, fumeur, porteur d'une opacité périphérique arrondie. Quels signes indirects de cancer bronchique recherchez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "atélectasie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atélectasie par obstruction bronchique est un signe indirect."
+    },
+    {
+     "l": "B",
+     "t": "ascension d'une coupole diaphragmatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle traduit une paralysie phrénique."
+    },
+    {
+     "l": "C",
+     "t": "lyse costale ou vertébrale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle traduit un envahissement osseux de contiguïté ou une métastase."
+    },
+    {
+     "l": "D",
+     "t": "pneumothorax",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas un signe indirect de cancer bronchique."
+    },
+    {
+     "l": "E",
+     "t": "calcifications pleurales diffuses",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles ne figurent pas parmi les signes indirects de cancer ; pleurésie et adénopathies en font partie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-08",
+    "rang": "A",
+    "libelle": "Radiographie de face d'un adénocarcinome pulmonaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Sur la radiographie, les signes directs sont une opacité hilaire ou périhilaire dense, irrégulière, spiculée, ou une opacité périphérique arrondie, parfois excavée. Les signes indirects sont l'atélectasie, la pleurésie, les adénopathies, la lyse costale ou vertébrale et l'ascension de coupole.",
+   "raisonnement": "Distinguer l'opacité elle-même des signes de retentissement ou d'extension, à rechercher systématiquement autour d'elle.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0043",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Sur la radiographie de face d'une patiente de 66 ans, une volumineuse opacité arrondie polylobée occupe le champ pulmonaire inférieur gauche. Elle n'efface pas le bord gauche du cœur. Que déduisez-vous de ce signe ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "lésion non au contact du bord du cœur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence d'effacement du bord cardiaque (signe de la silhouette) signifie que la lésion n'est pas à son contact, ce qui concorde avec un siège lobaire inférieur."
+    },
+    {
+     "l": "B",
+     "t": "lésion au contact du bord gauche du cœur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une lésion au contact du bord cardiaque l'effacerait."
+    },
+    {
+     "l": "C",
+     "t": "envahissement médiastinal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il ne se déduit pas de ce signe."
+    },
+    {
+     "l": "D",
+     "t": "tumeur de l'apex",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lésion décrite siège dans le champ inférieur."
+    },
+    {
+     "l": "E",
+     "t": "épanchement pleural abondant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le signe de la silhouette ne renseigne pas sur un épanchement."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-08",
+    "rang": "A",
+    "libelle": "Radiographie de face d'un adénocarcinome pulmonaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le signe de la silhouette repose sur la perte de netteté d'un contour (cœur, coupole) quand une opacité est à son contact. Ici, la masse n'efface pas le bord gauche du cœur : elle n'est pas à son contact, ce qui concorde avec une situation lobaire inférieure.",
+   "raisonnement": "Le piège consiste à inverser le raisonnement : c'est l'effacement du bord qui indique le contact, et non son absence.",
+   "remarque": "Objectif évalué sans image, à partir de la description des signes dans la source.",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0044",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Sur la coupe axiale du scanner thoracique en fenêtre parenchymateuse de la patiente dont la radiographie montre une opacité du champ inférieur gauche, quels éléments sont décrits ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "masse du lobe inférieur gauche",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La coupe montre une masse du lobe inférieur gauche."
+    },
+    {
+     "l": "B",
+     "t": "contact pariétal",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La masse est en contact avec la paroi thoracique."
+    },
+    {
+     "l": "C",
+     "t": "épanchement pleural de faible abondance",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un épanchement pleural de faible abondance est associé."
+    },
+    {
+     "l": "D",
+     "t": "épanchement pleural abondant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'épanchement décrit est de faible abondance."
+    },
+    {
+     "l": "E",
+     "t": "masse du lobe supérieur droit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La masse siège dans le lobe inférieur gauche."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-09",
+    "rang": "B",
+    "libelle": "Tomodensitométrie thoracique en fenêtre parenchymateuse d'une tumeur primitive du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "Sur la coupe axiale en fenêtre parenchymateuse, la tumeur est une masse du lobe inférieur gauche en contact avec la paroi, avec un épanchement pleural de faible abondance. Une masse désigne une lésion de plus de 3 cm.",
+   "raisonnement": "Reprendre systématiquement siège, taille, rapports (paroi) et épanchement. Ne pas gonfler l'abondance de l'épanchement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0045",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un scanner thoracique montre chez un homme de 68 ans, fumeur, une lésion parenchymateuse du lobe supérieur droit mesurant 4 cm de grand axe, aux contours spiculés, sans excavation. Comment qualifie-t-on cette lésion selon sa taille ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "masse",
+     "une masse",
+     "masse pulmonaire"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-309-09",
+    "rang": "B",
+    "libelle": "Tomodensitométrie thoracique en fenêtre parenchymateuse d'une tumeur primitive du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "Au scanner, une lésion parenchymateuse de plus de 3 cm est une masse, en deçà c'est un nodule. Des contours spiculés ou lobulés, une excavation ou une atélectasie orientent vers la malignité.",
+   "raisonnement": "Le seuil de 3 cm sépare nodule et masse. Les contours spiculés sont un critère de suspicion, non un critère de taille.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0046",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous analysez le scanner thoracique injecté d'un homme de 65 ans, fumeur, atteint d'un cancer bronchique, qui montre une adénopathie sous-carinaire de 14 mm de petit axe. Quelles affirmations sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "l'adénopathie dépasse le seuil de 10 mm de petit axe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une adénomégalie se définit au scanner par un petit axe supérieur à 10 mm."
+    },
+    {
+     "l": "B",
+     "t": "ce critère de taille est non spécifique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une adénopathie volumineuse peut être réactive, et une petite peut être envahie."
+    },
+    {
+     "l": "C",
+     "t": "une preuve par EBUS est indiquée en première intention si elle change la stratégie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La preuve ganglionnaire se fait par ponction sous écho-endoscopie en première intention."
+    },
+    {
+     "l": "D",
+     "t": "l'adénopathie correspond à un stade N3",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une atteinte sous-carinaire est classée N2 ; N3 correspond au médiastin controlatéral ou au sus-claviculaire."
+    },
+    {
+     "l": "E",
+     "t": "la médiastinoscopie est le prélèvement de première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'EBUS est la première intention ; la médiastinoscopie vise les ganglions latérotrachéaux."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-09",
+    "rang": "B",
+    "libelle": "Tomodensitométrie thoracique en fenêtre parenchymateuse d'une tumeur primitive du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "Au scanner, le T et le N sont évalués ; une adénomégalie dépasse 10 mm de petit axe mais ce critère est non spécifique. La preuve ganglionnaire se fait par EBUS en première intention lorsqu'elle change la stratégie. N2 correspond au médiastin homolatéral ou sous-carinaire.",
+   "raisonnement": "Ne pas conclure à partir de la taille : la preuve histologique tranche. Attention au niveau ganglionnaire (N2 contre N3).",
+   "remarque": "Objectif évalué sans image, à partir des critères scanographiques de la source.",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0047",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Quelles analyses sont à demander sur le prélèvement d'un adénocarcinome bronchique avant le choix du traitement ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "PD-L1 par immunohistochimie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il prédit la réponse à l'immunothérapie et se recherche pour tout carcinome non à petites cellules."
+    },
+    {
+     "l": "B",
+     "t": "recherche de mutation d'EGFR",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La recherche d'altérations ciblables est obligatoire dans les carcinomes non épidermoïdes."
+    },
+    {
+     "l": "C",
+     "t": "recherche de réarrangement d'ALK",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. ALK, avec ROS1, RET et d'autres, relève de thérapies ciblées."
+    },
+    {
+     "l": "D",
+     "t": "dosage d'un marqueur tumoral sérique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun marqueur tumoral sérique n'est indiqué, ni pour le diagnostic, ni pour le pronostic, ni pour le suivi."
+    },
+    {
+     "l": "E",
+     "t": "cytologie de l'expectoration",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée, la preuve histologique étant le standard."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-10",
+    "rang": "A",
+    "libelle": "Connaître les principales investigations à visée diagnostique d'un cancer bronchique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le prélèvement doit être de qualité et de quantité suffisantes, fixé au formol. PD-L1 est recherché pour tout carcinome non à petites cellules. Les altérations moléculaires (EGFR, ALK, ROS1, RET...) sont obligatoires dans les non épidermoïdes et dans les épidermoïdes du non-fumeur.",
+   "raisonnement": "Séparer ce qui se fait sur le tissu (immunohistochimie, biologie moléculaire) de ce qui n'est pas indiqué (marqueurs sériques, cytologie de l'expectoration).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 28,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0048",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 63 ans, fumeur, porteur d'une masse périphérique de 4 cm du lobe supérieur droit au scanner. La fibroscopie bronchique ne montre aucune anomalie. Quel prélèvement réalisez-vous pour obtenir la preuve histologique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ponction transpariétale sous scanner",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pour une lésion périphérique, c'est le geste de référence ; sensibilité d'environ 90 %, pneumothorax dans 10 à 20 % des cas."
+    },
+    {
+     "l": "B",
+     "t": "nouvelle fibroscopie avec biopsies de l'éperon",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibroscopie est normale dans les tumeurs périphériques."
+    },
+    {
+     "l": "C",
+     "t": "cytologie de l'expectoration",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée."
+    },
+    {
+     "l": "D",
+     "t": "médiastinoscopie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle vise les ganglions latérotrachéaux, non une lésion parenchymateuse périphérique."
+    },
+    {
+     "l": "E",
+     "t": "thoracoscopie chirurgicale d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux lésions inaccessibles aux méthodes moins invasives, après échec."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-10",
+    "rang": "A",
+    "libelle": "Connaître les principales investigations à visée diagnostique d'un cancer bronchique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le choix de la voie dépend du siège : lésion proximale, fibroscopie ; lésion périphérique, ponction transpariétale sous scanner (échographie si contact pleural) ; lésion inaccessible, thoracoscopie. La fibroscopie est normale dans les tumeurs périphériques.",
+   "raisonnement": "Siège périphérique et fibroscopie normale : le geste le moins invasif qui donne la preuve est la ponction transpariétale. Un résultat négatif n'exclurait pas le diagnostic.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 29,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0049",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 60 ans, fumeur, avec une masse pulmonaire du lobe inférieur droit et une adénopathie sus-claviculaire gauche dure de 2 cm. Quel est le geste de prélèvement à privilégier ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biopsie de l'adénopathie sus-claviculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Geste simple et accessible, qui donne le diagnostic et affirme un stade N3 si elle est positive."
+    },
+    {
+     "l": "B",
+     "t": "ponction transpariétale de la masse sous scanner",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est plus invasive et ne donne pas à elle seule le stade."
+    },
+    {
+     "l": "C",
+     "t": "fibroscopie bronchique avec biopsies",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est moins adaptée à une lésion périphérique et ne stadifie pas."
+    },
+    {
+     "l": "D",
+     "t": "ponction ganglionnaire médiastinale par EBUS",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Plus invasive, alors qu'un site plus accessible est disponible."
+    },
+    {
+     "l": "E",
+     "t": "thoracoscopie chirurgicale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux échecs des méthodes moins invasives."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-10",
+    "rang": "A",
+    "libelle": "Connaître les principales investigations à visée diagnostique d'un cancer bronchique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La preuve histologique peut être obtenue sur la tumeur primitive ou sur une métastase facilement accessible. Une adénopathie sus-claviculaire positive affirme N3 ; une métastase cutanée affirme M1 : diagnostic et stade sont obtenus en un geste.",
+   "raisonnement": "Devant plusieurs cibles, choisir la moins invasive qui prouve le cancer et le classe aussi.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 30,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0050",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Parmi les mesures suivantes, quelles sont les 2 à proposer à tous les patients dès le diagnostic de cancer bronchique, quel que soit le stade ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "irradiation cérébrale prophylactique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne le carcinome à petites cellules localisé en réponse complète."
+    },
+    {
+     "l": "B",
+     "t": "soins de support",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Soutien nutritionnel, psychologique, social, antalgie et prise en charge de la dyspnée sont proposés dès le diagnostic."
+    },
+    {
+     "l": "C",
+     "t": "chirurgie d'exérèse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne concerne que certains stades localisés opérables."
+    },
+    {
+     "l": "D",
+     "t": "arrêt du tabac",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est impératif : la poursuite augmente complications, risque de second cancer et mortalité, et réduit l'efficacité des traitements."
+    },
+    {
+     "l": "E",
+     "t": "thérapie ciblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle suppose une altération moléculaire ciblable."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-309-11",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge d'une tumeur du poumon primitive ou secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "La prise en charge est décidée en RCP, formalisée dans un programme personnalisé de soins et annoncée en consultation d'annonce. Quel que soit le stade, on associe arrêt du tabac, soins de support dès le diagnostic, recherche d'exposition professionnelle, ALD 30 et inclusion possible dans des essais.",
+   "raisonnement": "Distinguer les mesures communes à tous des traitements spécifiques d'un stade ou d'un profil moléculaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 31,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0051",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez en consultation d'oncologie thoracique une femme de 58 ans, non fumeuse, atteinte d'un adénocarcinome bronchique de stade IV. L'analyse moléculaire retrouve une mutation activatrice d'EGFR ; l'expression de PD-L1 est de 60 %. Quel est le traitement de première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "inhibiteur de tyrosine kinase",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une altération ciblable (EGFR, ALK, ROS1, RET) conduit à un inhibiteur de tyrosine kinase avant tout autre traitement."
+    },
+    {
+     "l": "B",
+     "t": "immunothérapie seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est indiquée si PD-L1 ≥ 50 % sans altération ciblable."
+    },
+    {
+     "l": "C",
+     "t": "chimio-immunothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'adresse aux patients sans altération ciblable, notamment avec PD-L1 < 50 %."
+    },
+    {
+     "l": "D",
+     "t": "radiochimiothérapie concomitante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne le stade III."
+    },
+    {
+     "l": "E",
+     "t": "lobectomie avec curage",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le stade IV relève d'un traitement systémique exclusif."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-11",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge d'une tumeur du poumon primitive ou secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Au stade IV d'un carcinome non à petites cellules, le traitement est systémique exclusif. S'il existe une altération ciblable, on prescrit un inhibiteur de tyrosine kinase. Sinon, PD-L1 ≥ 50 % : immunothérapie seule ou chimio-immunothérapie ; PD-L1 < 50 % : chimio-immunothérapie.",
+   "raisonnement": "Le piège est le taux de PD-L1 élevé : l'altération ciblable prime sur l'immunothérapie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 32,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0052",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 67 ans traitée il y a 12 ans pour un cancer du sein considéré comme guéri. Un scanner réalisé pour une toux révèle un nodule pulmonaire isolé. Quelles attitudes sont adaptées ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "preuve histologique du nodule",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une atteinte pulmonaire isolée sur un primitif ancien impose la preuve histologique."
+    },
+    {
+     "l": "B",
+     "t": "discussion d'un traitement local radical",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chirurgie, radiothérapie stéréotaxique ou radiofréquence sont envisageables pour une métastase isolée."
+    },
+    {
+     "l": "C",
+     "t": "élimination d'une métastase en raison du délai écoulé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les métastases peuvent survenir plus de 10 ans après le primitif, notamment pour le sein."
+    },
+    {
+     "l": "D",
+     "t": "chimiothérapie à base de platine d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement d'une tumeur secondaire dépend du primitif, après preuve."
+    },
+    {
+     "l": "E",
+     "t": "abstention sans prélèvement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le prélèvement est nécessaire, car un cancer bronchique primitif reste possible chez cette patiente."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-11",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge d'une tumeur du poumon primitive ou secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le poumon est un site métastatique fréquent (poumon, sein, côlon-rectum, thyroïde, mélanome, rein). Le traitement d'une tumeur secondaire dépend du primitif. Pour un primitif ancien, une métastase est possible plus de 10 ans après ; une atteinte isolée impose une preuve histologique et un traitement local radical peut être discuté.",
+   "raisonnement": "Le délai long n'écarte pas la métastase. La preuve tissulaire est la règle quand la lésion est isolée, et la stratégie dépend du primitif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-apprentissage",
+    "n": 33,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0053",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Dans le cadre d'une consultation de sevrage, vous comparez le risque de cancer bronchique de patients de 60 ans ayant tous cumulé 20 paquets-années. Lequel de ces profils expose au risque le plus élevé ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "40 cigarettes par jour pendant 10 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le risque croît de façon linéaire avec la quantité, alors qu'il augmente de façon exponentielle avec la durée : une forte consommation sur une courte période est moins dangereuse."
+    },
+    {
+     "l": "B",
+     "t": "30 cigarettes par jour pendant 13 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La durée d'exposition est plus courte que dans les profils prolongés, donc le risque est inférieur."
+    },
+    {
+     "l": "C",
+     "t": "20 cigarettes par jour pendant 20 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. À nombre de paquets-années égal, ce profil est moins risqué que celui dont la durée est la plus longue."
+    },
+    {
+     "l": "D",
+     "t": "10 cigarettes par jour pendant 40 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le risque dépend davantage de la durée que de la quantité : fumer moins longtemps est plus protecteur que fumer moins par jour."
+    },
+    {
+     "l": "E",
+     "t": "risque identique dans les quatre profils",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les paquets-années évaluent mal le risque : à valeur égale, les profils ne sont pas équivalents."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le tabagisme actif et passif est responsable de la grande majorité des cancers bronchiques. Le risque augmente avec la précocité et surtout la durée de l'intoxication (durée à la puissance 4, quantité à la puissance 2). Il n'existe aucun seuil sans risque.",
+   "raisonnement": "Le piège est de raisonner en paquets-années, qui masquent le poids de la durée. Il faut choisir le profil dont la durée d'exposition est la plus longue.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0054",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 62 ans, non-fumeur, qui a travaillé quinze ans comme calorifugeur. Il habite une maison construite sur un sol granitique et est suivi pour une BPCO. Il marche trois fois par semaine. Parmi les éléments suivants, lesquels constituent des facteurs de risque de cancer bronchique chez ce patient ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "exposition professionnelle à l'amiante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'amiante fait partie des cancérogènes professionnels majeurs du poumon, avec la silice, les HAP et le diesel."
+    },
+    {
+     "l": "B",
+     "t": "exposition domestique au radon",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le radon est un gaz radioactif issu des sols granitiques ; il touche les non-fumeurs et son effet est potentialisé par le tabac."
+    },
+    {
+     "l": "C",
+     "t": "BPCO",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La BPCO est un facteur de risque personnel, indépendamment du tabagisme."
+    },
+    {
+     "l": "D",
+     "t": "pratique régulière de la marche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'activité physique est un facteur protecteur et non un facteur de risque."
+    },
+    {
+     "l": "E",
+     "t": "mutation constitutionnelle d'EGFR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les mutations d'EGFR sont somatiques, présentes dans les cellules tumorales ; elles ne sont pas des facteurs de risque héréditaires."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque professionnels et environnementaux"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les expositions professionnelles (amiante, silice, HAP, diesel) expliquent environ 20 % des cancers bronchiques et sont sous-estimées. Le radon concerne environ 10 % des cas en France. Les antécédents personnels (BPCO, fibrose pulmonaire) augmentent le risque indépendamment du tabac.",
+   "raisonnement": "Chez un non-fumeur, chercher les expositions professionnelles et environnementales. Piège : confondre une mutation somatique tumorale avec une prédisposition héréditaire, et prendre un facteur protecteur pour un facteur de risque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0055",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle est la part, en pourcentage, des cancers bronchiques attribuables au tabagisme actif et passif en France ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "85",
+     "85 %",
+     "85 pour cent",
+     "85%"
+    ],
+    "acceptables": [
+     "80 %",
+     "80",
+     "80 pour cent"
+    ],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-309-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie descriptive"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le tabagisme actif et passif est le facteur de risque principal du cancer bronchique : il est en cause dans 85 % des cas, dont 80 % pour le seul tabac actif. Ce cancer fréquent et grave reste évitable par la prévention primaire.",
+   "raisonnement": "Ne pas confondre la part du tabac actif seul (80 %) avec celle du tabagisme actif et passif réunis (85 %).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0056",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 52 ans, suivie pour un cancer du sein traité il y a 12 ans et considéré comme guéri. Un scanner thoracique réalisé pour une toux récente montre un nodule pulmonaire unique, sans adénopathie ni lésion à distance. Quels sont les 2 éléments de prise en charge adaptés à ce stade ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "preuve histologique du nodule",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Devant une atteinte pulmonaire isolée longtemps après un primitif considéré guéri, la preuve histologique est nécessaire."
+    },
+    {
+     "l": "B",
+     "t": "traitement local radical à discuter",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une métastase pulmonaire isolée peut relever d'un traitement local radical : chirurgie, radiothérapie stéréotaxique ou radiofréquence."
+    },
+    {
+     "l": "C",
+     "t": "diagnostic de métastase mammaire sans biopsie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans cette situation, la biopsie n'est pas facultative : un nouveau cancer primitif bronchique reste possible et la preuve histologique est exigée."
+    },
+    {
+     "l": "D",
+     "t": "chimiothérapie palliative d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'atteinte étant isolée, un traitement local radical est envisagé ; un traitement systémique palliatif d'emblée n'est pas la conduite à tenir."
+    },
+    {
+     "l": "E",
+     "t": "abstention avec scanner de contrôle à 3 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Retarder la preuve histologique n'est pas adapté : une métastase peut survenir plus de 10 ans après le primitif et doit être prouvée."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-309-11",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge d'une tumeur du poumon primitive ou secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le poumon est un site métastatique privilégié (sein, côlon-rectum, rein, thyroïde, mélanome). La prise en charge dépend de l'origine du primitif. Des métastases peuvent survenir plus de 10 ans après le traitement du primitif.",
+   "raisonnement": "Primitif ancien considéré guéri et atteinte pulmonaire isolée : preuve histologique, puis traitement local radical à discuter. Piège : se contenter d'une présomption de métastase ou traiter en systémique sans preuve.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0057",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "309-D01",
+   "enonce": "Quels sont les 2 syndromes que vous retenez chez ce patient ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome cave supérieur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'œdème en pèlerine, la turgescence jugulaire et la circulation collatérale traduisent une compression de la veine cave supérieure."
+    },
+    {
+     "l": "B",
+     "t": "SIADH",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une hyponatrémie avec natriurèse conservée évoque un syndrome de Schwartz-Bartter paranéoplasique."
+    },
+    {
+     "l": "C",
+     "t": "syndrome de Pancoast-Tobias",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il associe une douleur de l'épaule, une névralgie cervico-brachiale et un syndrome de Claude Bernard-Horner, absents ici."
+    },
+    {
+     "l": "D",
+     "t": "syndrome de Cushing paranéoplasique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il correspond à une sécrétion ectopique d'ACTH et ne se manifeste pas par une hyponatrémie à natriurèse conservée."
+    },
+    {
+     "l": "E",
+     "t": "syndrome de Lambert-Eaton",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une pseudomyasthénie paranéoplasique, sans rapport avec les signes décrits."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-309-04",
+    "rang": "A",
+    "libelle": "Connaître les circonstances de découvertes et les manifestations cliniques des tumeurs du poumon (y compris syndromes para-néoplasiques)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome cave supérieur est une manifestation médiastinale du cancer bronchique : œdème en pèlerine, circulation collatérale, turgescence jugulaire. Les syndromes paranéoplasiques se produisent à distance de la tumeur ; le SIADH et le syndrome de Cushing, comme le Lambert-Eaton, relèvent surtout du carcinome à petites cellules.",
+   "raisonnement": "Rattacher chaque signe à son mécanisme : compression veineuse pour la pèlerine, sécrétion hormonale pour l'hyponatrémie. Les autres syndromes proposés ont une sémiologie différente.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0058",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "309-D01",
+   "enonce": "La TDM thoracique injectée montre une volumineuse masse hilaire droite avec des adénopathies latérotrachéales droites comprimant la veine cave supérieure. La fibroscopie bronchique montre une infiltration de la bronche souche droite. Les biopsies révèlent une prolifération de petites cellules peu différenciées. Quels résultats sont en faveur d'un carcinome à petites cellules ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "expression de CD56",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. CD56 est un marqueur neuroendocrine exprimé par le carcinome à petites cellules."
+    },
+    {
+     "l": "B",
+     "t": "expression de la synaptophysine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La synaptophysine, comme CD56 et la chromogranine A, signe la nature neuroendocrine de la tumeur."
+    },
+    {
+     "l": "C",
+     "t": "expression de p40",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. p40 est positif dans le carcinome épidermoïde."
+    },
+    {
+     "l": "D",
+     "t": "globes cornés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les globes cornés, la kératinisation et les ponts intercellulaires traduisent une différenciation malpighienne, donc un carcinome épidermoïde."
+    },
+    {
+     "l": "E",
+     "t": "différenciation glandulaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle caractérise l'adénocarcinome, qui est typiquement périphérique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-01",
+    "rang": "B",
+    "libelle": "Connaître les principaux types histologiques des cancers broncho-pulmonaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome à petites cellules est une tumeur neuroendocrine peu différenciée, proximale, avec envahissement médiastinal fréquent. Son immunohistochimie montre CD56, synaptophysine et chromogranine A. L'adénocarcinome est TTF1 positif et glandulaire, l'épidermoïde p40 positif et malpighien.",
+   "raisonnement": "Associer chaque type histologique à son profil : neuroendocrine pour les petites cellules, glandulaire pour l'adénocarcinome, malpighien pour l'épidermoïde.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0059",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "309-D01",
+   "enonce": "Le diagnostic de carcinome à petites cellules est confirmé. Le bilan d'extension (TDM thoraco-abdominale et IRM cérébrale) montre des métastases hépatiques et surrénaliennes. Le patient est autonome (PS OMS 1). Quel traitement de première intention proposez-vous en urgence ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "platine-étoposide associé à une immunothérapie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le carcinome à petites cellules métastatique relève d'un traitement systémique exclusif par chimiothérapie à base de platine et immunothérapie, en urgence."
+    },
+    {
+     "l": "B",
+     "t": "lobectomie supérieure droite suivie d'une chimiothérapie adjuvante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le carcinome à petites cellules n'est pas opéré en règle, même localisé, et encore moins lorsqu'il est métastatique."
+    },
+    {
+     "l": "C",
+     "t": "radiochimiothérapie concomitante précoce par platine-étoposide",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne la forme limitée au thorax, irradiable, et non la forme métastatique."
+    },
+    {
+     "l": "D",
+     "t": "inhibiteur de tyrosine kinase anti-EGFR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les thérapies ciblées s'adressent surtout aux adénocarcinomes porteurs d'une altération ciblable, non au carcinome à petites cellules."
+    },
+    {
+     "l": "E",
+     "t": "platine-pémétrexed",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pémétrexed est utilisé seulement dans les carcinomes non à petites cellules non épidermoïdes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-06",
+    "rang": "B",
+    "libelle": "Connaître les particularités du cancer à petites cellules"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome à petites cellules est une urgence oncologique, chimiosensible au début, avec métastases dans 70 à 75 % des cas au diagnostic. Le traitement est un doublet à base de platine (étoposide), associé à l'immunothérapie en cas de maladie métastatique. La chirurgie n'est pas indiquée en règle.",
+   "raisonnement": "Identifier la forme (limitée ou métastatique) : la forme métastatique est systémique exclusive. Piège : appliquer le schéma du carcinome non à petites cellules ou la radiochimiothérapie de la forme limitée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0060",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "309-D01",
+   "enonce": "Deux jours plus tard, le patient reste dyspnéique avec un syndrome cave supérieur persistant, alors que la chimiothérapie vient d'être débutée. Pour traiter la compression de la veine cave supérieure, quelles mesures sont indiquées ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "anticoagulation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'anticoagulation fait partie de la prise en charge du syndrome cave supérieur."
+    },
+    {
+     "l": "B",
+     "t": "corticothérapie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les corticoïdes sont indiqués dans le syndrome cave supérieur."
+    },
+    {
+     "l": "C",
+     "t": "pose d'un stent cave",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le stent cave est le geste de désobstruction de la veine cave supérieure comprimée."
+    },
+    {
+     "l": "D",
+     "t": "talcage pleural",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le talcage traite une pleurésie récidivante, pas une compression veineuse."
+    },
+    {
+     "l": "E",
+     "t": "prothèse bronchique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle se pose en cas d'obstruction trachéale ou bronchique, ce qui n'est pas la cause de la dyspnée ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-11",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge d'une tumeur du poumon primitive ou secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "La dyspnée du cancer bronchique se traite selon son mécanisme : désobstruction avec prothèse pour une obstruction trachéale ou bronchique, talcage ou cathéter pleural tunnelisé pour une pleurésie récidivante. Dans le syndrome cave supérieur, on associe anticoagulation, corticoïdes et stent cave, avec le traitement du cancer.",
+   "raisonnement": "Rattacher chaque geste à son mécanisme. Les gestes pour la plèvre ou les bronches sont des distracteurs : ils traitent d'autres causes de dyspnée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0061",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "309-D02",
+   "enonce": "Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "syndrome de Pancoast-Tobias",
+     "Pancoast-Tobias",
+     "syndrome de Pancoast et Tobias",
+     "tumeur de Pancoast-Tobias",
+     "tumeur de Pancoast",
+     "syndrome de Pancoast"
+    ],
+    "acceptables": [
+     "cancer bronchique de l'apex",
+     "tumeur de l'apex pulmonaire",
+     "cancer bronchique",
+     "tumeur de l'apex"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-309-04",
+    "rang": "A",
+    "libelle": "Connaître les circonstances de découvertes et les manifestations cliniques des tumeurs du poumon (y compris syndromes para-néoplasiques)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome de Pancoast-Tobias est dû à une tumeur de l'apex qui envahit la paroi, le plexus brachial et le ganglion stellaire. Il associe une douleur thoraco-scapulaire, une névralgie cervico-brachiale C8–D1 et un syndrome de Claude Bernard-Horner homolatéral. Il est souvent pris pour une périarthrite ou une névralgie discale.",
+   "raisonnement": "Un ptosis, un myosis et une énophtalmie homolatéraux avec une douleur d'épaule chez une fumeuse imposent d'évoquer une tumeur apicale. La radiographie normale ne l'élimine pas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0062",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "309-D02",
+   "enonce": "Quels sont les 5 éléments indispensables de la prise en charge initiale de cette patiente ? (5 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TDM thoracique injectée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Toute épaule douloureuse persistante chez un fumeur impose un scanner thoracique injecté, qui précède les prélèvements."
+    },
+    {
+     "l": "B",
+     "t": "prélèvement histologique de la tumeur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diagnostic de cancer repose sur une preuve histologique."
+    },
+    {
+     "l": "C",
+     "t": "IRM cérébrale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'imagerie cérébrale est systématique dans le bilan d'extension, l'IRM étant préférée."
+    },
+    {
+     "l": "D",
+     "t": "discussion en RCP d'oncologie thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La décision thérapeutique est prise en RCP puis formalisée dans un programme personnalisé de soins."
+    },
+    {
+     "l": "E",
+     "t": "aide à l'arrêt du tabac",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'arrêt du tabac est impératif : sa poursuite augmente les complications et réduit l'efficacité des traitements."
+    },
+    {
+     "l": "F",
+     "t": "radiographie de thorax de profil",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La radiographie ne participe ni au diagnostic ni au bilan d'extension, et sa normalité n'élimine rien."
+    },
+    {
+     "l": "G",
+     "t": "dosage des marqueurs tumoraux sériques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun marqueur tumoral sérique n'est indiqué."
+    },
+    {
+     "l": "H",
+     "t": "cytologie de l'expectoration",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée ; une preuve histologique est nécessaire."
+    },
+    {
+     "l": "I",
+     "t": "infiltration cortisonique de l'épaule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce geste traite une périarthrite, diagnostic erroné ici, et retarde la prise en charge du cancer."
+    },
+    {
+     "l": "J",
+     "t": "IRM de l'épaule d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La démarche débute par le scanner thoracique injecté ; l'IRM thoracique n'est demandée que pour le bilan loco-régional de l'apex si le scanner ne suffit pas."
+    },
+    {
+     "l": "K",
+     "t": "fibroscopie bronchique avant tout scanner",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner précède la bronchoscopie, qu'il guide."
+    },
+    {
+     "l": "L",
+     "t": "chirurgie d'exérèse apicale d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement ne se décide qu'après preuve et bilan ; dans le Pancoast, une radiochimiothérapie d'induction précède la chirurgie."
+    }
+   ],
+   "n_attendu": 5,
+   "objectif": {
+    "code": "OIC-309-05",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique devant une tumeur du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une épaule douloureuse persistante chez un fumeur, le scanner thoracique injecté est indiqué. La démarche comporte la preuve histologique et le bilan d'extension, puis une décision en RCP. Le sevrage tabagique est impératif dès le diagnostic.",
+   "raisonnement": "Les décisions de sécurité sont : ne pas rassurer sur une radiographie normale, ne pas attribuer la douleur à une cause rhumatologique, obtenir le scanner avant tout geste, prouver, classer et décider en RCP.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0063",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "309-D02",
+   "enonce": "Le diagnostic de carcinome bronchique non à petites cellules de l'apex est prouvé. Le bilan conclut à un stade III, sans métastase, chez une patiente opérable et autonome. Quelle est la stratégie thérapeutique de principe ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "radiochimiothérapie d'induction puis chirurgie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans le syndrome de Pancoast, localement avancé, le traitement multimodal associe une radiochimiothérapie d'induction puis la chirurgie."
+    },
+    {
+     "l": "B",
+     "t": "chirurgie d'emblée suivie d'une radiothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La séquence est inversée : le traitement d'induction précède la chirurgie."
+    },
+    {
+     "l": "C",
+     "t": "traitement systémique exclusif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'applique au stade IV métastatique, non à un stade III."
+    },
+    {
+     "l": "D",
+     "t": "radiothérapie stéréotaxique seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux tumeurs localisées inopérables."
+    },
+    {
+     "l": "E",
+     "t": "soins de support seuls",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont indiqués dès le diagnostic mais exclusifs seulement si le PS OMS est de 3 ou plus ; ici la patiente est autonome."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-11",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge d'une tumeur du poumon primitive ou secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le stade III est localement avancé et relève d'un traitement multimodal : radiochimiothérapie concomitante, puis immunothérapie de consolidation si PD-L1 positif, ou chirurgie associée au traitement systémique. Pour le Pancoast, on réalise une radiochimiothérapie d'induction puis la chirurgie.",
+   "raisonnement": "Le stade III implique un traitement multimodal. Piège : opérer d'emblée ou appliquer un traitement systémique exclusif réservé au stade IV.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0064",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "309-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une atteinte ganglionnaire médiastinale (N2)",
+    "information": "Sur le scanner, une adénopathie sous-carinaire mesure 12 mm de petit axe.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     1,
+     5,
+     10,
+     4
+    ]
+   },
+   "objectif": {
+    "code": "OIC-309-05",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique devant une tumeur du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une adénopathie médiastinale de plus de 10 mm de petit axe sur le scanner est suspecte mais non spécifique : elle peut être inflammatoire. Elle rend l'atteinte N2 plus probable sans la prouver.",
+   "raisonnement": "Le seuil de 10 mm de petit axe oriente l'hypothèse mais ne permet pas de conclure sans preuve histologique ; l'augmentation de probabilité est modérée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0065",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "309-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "réaliser une ponction transbronchique sous écho-endoscopie (EBUS)",
+    "information": "La TEP-TDM montre que cette adénopathie sous-carinaire est hypermétabolique.",
+    "echelle": "examen",
+    "panel": [
+     0,
+     0,
+     1,
+     5,
+     14
+    ]
+   },
+   "objectif": {
+    "code": "OIC-309-07",
+    "rang": "B",
+    "libelle": "Connaître les examens d'imagerie et leurs indications dans l'exploration d'une tumeur primitive du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "La TEP-TDM au 18-FDG a une forte valeur prédictive négative, mais le FDG se fixe aussi sur l'inflammation. Une adénopathie hypermétabolique impose une preuve histologique avant la chirurgie ; l'EBUS est la méthode de première intention pour les ganglions médiastinaux.",
+   "raisonnement": "L'information modifie nettement la conduite : une adénopathie hypermétabolique, même de taille normale, justifie la preuve histologique avant la chirurgie, ce qui rend l'EBUS très utile.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0066",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "309-D03",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "proposer une radiothérapie stéréotaxique à la place de la chirurgie",
+    "information": "Le VEMS est à 80 % de la valeur théorique, le VEMS postopératoire prédit à 60 %, sans comorbidité cardiovasculaire.",
+    "echelle": "traitement",
+    "panel": [
+     11,
+     7,
+     2,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-309-11",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge d'une tumeur du poumon primitive ou secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement standard d'un cancer bronchique non à petites cellules localisé est la chirurgie par lobectomie avec curage, la radiothérapie stéréotaxique étant réservée au patient inopérable. Une lobectomie retire environ un quart de la fonction : un VEMS à 80 % donne un VEMS postopératoire prédit d'environ 60 %.",
+   "raisonnement": "Le patient est opérable sur le plan respiratoire et cardiovasculaire : la radiothérapie stéréotaxique à la place de la chirurgie devient peu indiquée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "310",
  "titre": "Tumeurs de la prostate",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "310-D01",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale M. L., 66 ans, qui ne se plaint de rien. Retraité actif, il fait du vélo trois fois par semaine, sans antécédent notable ni traitement au long cours. Son père est décédé d'un cancer du côlon à 80 ans. Un ami de son club vient d'apprendre qu'il a un cancer de la prostate et M. L. vous demande « un contrôle de la prostate ».",
+   "questions": [
+    "310-0039",
+    "310-0040",
+    "310-0041",
+    "310-0042",
+    "310-0043"
+   ],
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "310-D02",
+   "type": "DP",
+   "enonce": "Vous êtes de garde aux urgences. Un homme de 74 ans, sans suivi médical, vous est adressé pour impossibilité d'uriner depuis 10 heures. Il décrit depuis trois mois des douleurs lombaires basses, une asthénie et un amaigrissement de 6 kg. À l'examen, vous constatez un globe vésical et un œdème du membre inférieur gauche.",
+   "questions": [
+    "310-0044",
+    "310-0045",
+    "310-0046",
+    "310-0047"
+   ],
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "310-D03",
+   "type": "KFP",
+   "enonce": "Vous recevez en consultation M. D., 58 ans, en bonne santé, adressé pour un PSA à 7,5 ng/mL, confirmé à 7,8 ng/mL deux mois plus tard. Le toucher rectal est normal. L'IRM montre une lésion PI-RADS 4 de 8 mm sans extension extraprostatique. Les biopsies (12 systématiques et ciblées) retrouvent un adénocarcinome de groupe ISUP 1 sur 2 prélèvements, avec une longueur tumorale maximale de 2 mm. Il vous demande d'être opéré rapidement.",
+   "questions": [
+    "310-0048",
+    "310-0049",
+    "310-0050"
+   ],
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "310-D04",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation un homme de 69 ans, asymptomatique, adressé pour un PSA à 5,8 ng/mL découvert lors d'un bilan sanguin de routine. Le toucher rectal est normal. Il n'a pas d'antécédent familial de cancer et ne prend aucun traitement.",
+   "questions": [
+    "310-0051",
+    "310-0052",
+    "310-0053"
+   ],
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "310-0001",
@@ -925,6 +985,2405 @@
    "origine": {
     "serie": "310-V1",
     "n": 14
+   }
+  },
+  {
+   "id": "310-0015",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle zone de la prostate est à l'origine de l'hyperplasie bénigne ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "zone de transition",
+     "la zone de transition",
+     "zone transitionnelle"
+    ],
+    "acceptables": [
+     "transition"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-310-01",
+    "rang": "B",
+    "libelle": "Connaître les principales lésions bénignes et malignes de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Deux lésions prostatiques fréquentes naissent dans des zones différentes. L'hyperplasie bénigne (adénomyomateuse) se développe dans la zone de transition, au contact de l'urètre. L'adénocarcinome naît surtout dans la zone périphérique, accessible au toucher rectal.",
+   "raisonnement": "Il faut relier chaque lésion à sa zone d'origine : la zone périphérique est celle du cancer, la zone de transition celle de l'hyperplasie bénigne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0016",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine générale un homme de 68 ans suivi pour une hyperplasie bénigne de la prostate. Son père est décédé d'un cancer prostatique et il craint que son adénome ne se transforme en cancer. Son PSA est à 7 ng/mL. Parmi les affirmations suivantes sur l'hyperplasie bénigne, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "origine dans la zone de transition",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hyperplasie bénigne naît de la zone de transition."
+    },
+    {
+     "l": "B",
+     "t": "transformation secondaire en adénocarcinome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperplasie bénigne ne dégénère pas ; le cancer est une lésion distincte, qui peut coexister avec elle."
+    },
+    {
+     "l": "C",
+     "t": "élévation modérée du PSA",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le PSA peut augmenter, en général en dessous de 10 ng/mL."
+    },
+    {
+     "l": "D",
+     "t": "origine dans la zone périphérique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La zone périphérique est le siège habituel de l'adénocarcinome, pas de l'hyperplasie."
+    },
+    {
+     "l": "E",
+     "t": "lésion adénomyomateuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hyperplasie bénigne est dite adénomyomateuse (prolifération glandulaire et musculaire)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-01",
+    "rang": "B",
+    "libelle": "Connaître les principales lésions bénignes et malignes de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hyperplasie bénigne de la prostate est une lésion adénomyomateuse née de la zone de transition. Elle ne se transforme pas en cancer. Elle peut faire monter le PSA, en général sous 10 ng/mL.",
+   "raisonnement": "Le piège est de croire que l'adénome évolue vers le cancer ou qu'il naît de la même zone que lui. Il faut rappeler la zone d'origine, la nature bénigne et l'effet modéré sur le PSA.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0017",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez le compte rendu anatomopathologique d'un homme de 66 ans adressé pour un PSA élevé. Les biopsies montrent un adénocarcinome de score de Gleason 7 (4+3), avec un grade 4 majoritaire. Quel est le groupe ISUP correspondant ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "groupe ISUP 1",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ISUP 1 correspond à un Gleason 6 (3+3)."
+    },
+    {
+     "l": "B",
+     "t": "groupe ISUP 2",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ISUP 2 correspond à 7 avec grade 3 majoritaire (3+4)."
+    },
+    {
+     "l": "C",
+     "t": "groupe ISUP 3",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un Gleason 7 (4+3), grade 4 majoritaire, correspond à l'ISUP 3."
+    },
+    {
+     "l": "D",
+     "t": "groupe ISUP 4",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ISUP 4 correspond à un Gleason 8."
+    },
+    {
+     "l": "E",
+     "t": "groupe ISUP 5",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ISUP 5 correspond à un Gleason 9 ou 10."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-01",
+    "rang": "B",
+    "libelle": "Connaître les principales lésions bénignes et malignes de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le score ISUP remplace le score de Gleason et classe le degré de différenciation de 1 (le moins agressif) à 5 (le plus agressif). ISUP 1 correspond à 6, ISUP 2 à 7 (3+4), ISUP 3 à 7 (4+3), ISUP 4 à 8 et ISUP 5 à 9 ou 10.",
+   "raisonnement": "Deux scores de Gleason 7 ne sont pas équivalents : l'ordre des grades compte. Quand le grade 4 est majoritaire, le groupe est plus élevé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0018",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est l'âge médian au diagnostic du cancer de la prostate, en années ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "68 ans",
+     "68"
+    ],
+    "acceptables": [
+     "69 ans",
+     "69"
+    ],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-310-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer de la prostate est le cancer le plus fréquent de l'homme, avec environ 51 000 nouveaux cas par an. Il est rare avant 50 ans. L'âge médian au diagnostic est de 68 ans.",
+   "raisonnement": "Question de mémoire chiffrée : l'âge médian se situe à la fin de la soixantaine.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0019",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 62 ans, en bonne santé, sans antécédent notable, dont l'espérance de vie dépasse 10 ans. Il demande à être « dépisté » pour le cancer de la prostate. Parmi les éléments suivants, lesquels font partie de la démarche recommandée ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "information préalable sur bénéfices et risques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'information du patient est une condition du diagnostic précoce individuel (surdiagnostic, surtraitement, bénéfice tardif)."
+    },
+    {
+     "l": "B",
+     "t": "toucher rectal associé au dosage du PSA",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diagnostic précoce repose sur ces deux examens."
+    },
+    {
+     "l": "C",
+     "t": "renouvellement tous les 2 à 4 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le rythme proposé est de 2 à 4 ans, même si le rythme optimal n'est pas établi."
+    },
+    {
+     "l": "D",
+     "t": "IRM prostatique avant tout dosage",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IRM intervient après un TR ou un PSA anormal, avant les biopsies, pas comme examen de repérage."
+    },
+    {
+     "l": "E",
+     "t": "invitation à un dépistage organisé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le dépistage organisé n'est pas recommandé."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le dépistage organisé du cancer de la prostate n'est pas recommandé. Un diagnostic précoce individuel est proposé entre 50 et 70 ans si l'espérance de vie dépasse 10 ans, après information sur les bénéfices et les risques. Il repose sur le toucher rectal et le PSA, tous les 2 à 4 ans.",
+   "raisonnement": "Il faut distinguer le dépistage organisé, non recommandé, du diagnostic précoce individuel informé. L'IRM n'est pas un examen de repérage.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0020",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 44 ans, d'origine antillaise, en bonne santé et sans symptôme. Il s'interroge sur le diagnostic précoce du cancer de la prostate. Que lui proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "diagnostic précoce individuel dès maintenant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un facteur de risque ethnique permet de proposer la démarche dès 40-45 ans, après information."
+    },
+    {
+     "l": "B",
+     "t": "diagnostic précoce à partir de 50 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 50 ans est la borne sans facteur de risque ; ici elle est avancée."
+    },
+    {
+     "l": "C",
+     "t": "diagnostic précoce à partir de 55 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune recommandation ne fixe ce seuil."
+    },
+    {
+     "l": "D",
+     "t": "diagnostic précoce à partir de 70 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. 70 ans est la borne haute de la démarche, pas son début."
+    },
+    {
+     "l": "E",
+     "t": "dépistage organisé dès maintenant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le dépistage organisé n'est pas recommandé ; seul le diagnostic précoce individuel l'est."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-02",
+    "rang": "B",
+    "libelle": "Connaître l'épidémiologie du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic précoce individuel est recommandé entre 50 et 70 ans. Il est avancé à 40-45 ans en cas de facteur de risque familial ou ethnique, après information du patient.",
+   "raisonnement": "Le piège est d'appliquer la borne habituelle de 50 ans. L'origine africaine ou antillaise est un facteur de risque ethnique qui avance l'âge de la démarche.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0021",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel pesticide, utilisé aux Antilles, voit son exposition professionnelle reconnue comme maladie professionnelle dans le cancer de la prostate depuis 2021 ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "chlordécone",
+     "chlordecone",
+     "le chlordécone"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-310-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Parmi les facteurs environnementaux, les pesticides et les perturbateurs endocriniens sont cités. Aux Antilles, le chlordécone est un facteur de risque possible, et l'exposition professionnelle est reconnue en maladie professionnelle depuis 2021.",
+   "raisonnement": "Il s'agit d'identifier le pesticide antillais associé au cancer de la prostate.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0022",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 58 ans chez qui un adénocarcinome de la prostate vient d'être diagnostiqué. Vous recherchez une forme héréditaire dans sa famille. Quelles sont les 2 configurations familiales, chez des apparentés du 1er ou du 2e degré, qui la font suspecter ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "2 cas avant 55 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Deux cas avant 55 ans chez des apparentés du 1er ou 2e degré font suspecter une forme héréditaire."
+    },
+    {
+     "l": "B",
+     "t": "3 cas quel que soit l'âge",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Trois cas, quel que soit l'âge, suffisent."
+    },
+    {
+     "l": "C",
+     "t": "2 cas après 70 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Deux cas ne comptent que s'ils surviennent avant 55 ans."
+    },
+    {
+     "l": "D",
+     "t": "1 cas avant 50 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un cas isolé ne suffit pas, même précoce."
+    },
+    {
+     "l": "E",
+     "t": "1 cas chez un apparenté du 3e degré",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Seuls les apparentés du 1er ou du 2e degré sont pris en compte, et un seul cas ne suffit pas."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-310-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une forme héréditaire est suspectée devant 2 cas avant 55 ans ou 3 cas quel que soit l'âge, chez des apparentés du 1er ou du 2e degré. L'hérédité monogénique concerne environ 5 % des cas.",
+   "raisonnement": "Il faut retenir les deux critères chiffrés, l'un sur l'âge, l'autre sur le nombre de cas. Les distracteurs reprennent des âges ou des nombres décalés.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0023",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 66 ans atteint d'un cancer de la prostate métastatique osseux. Il n'a aucun antécédent familial connu de cancer. Quelle démarche génétique recommandez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "consultation d'oncogénétique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est recommandée chez tout homme métastatique, quels que soient les antécédents familiaux."
+    },
+    {
+     "l": "B",
+     "t": "aucune démarche génétique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence d'antécédent familial n'écarte pas l'indication dans une forme métastatique."
+    },
+    {
+     "l": "C",
+     "t": "oncogénétique en cas d'antécédent familial",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la forme métastatique, l'indication ne dépend pas de l'histoire familiale."
+    },
+    {
+     "l": "D",
+     "t": "test génétique chez ses enfants",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La démarche débute par le patient atteint, dans le cadre d'une consultation d'oncogénétique."
+    },
+    {
+     "l": "E",
+     "t": "chimioprévention chez les apparentés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune chimioprévention du cancer de la prostate n'existe."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "La mutation germinale de BRCA2 touche environ 10 % des formes métastatiques, contre 2 % de la population générale. Une consultation d'oncogénétique est recommandée chez tout homme atteint d'une forme métastatique.",
+   "raisonnement": "Le piège est de conditionner la démarche aux antécédents familiaux. La forme métastatique justifie à elle seule l'avis d'oncogénétique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0024",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est le principal site des métastases hématogènes du cancer de la prostate ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "os",
+     "les os",
+     "squelette",
+     "tissu osseux",
+     "métastases osseuses"
+    ],
+    "acceptables": [
+     "rachis"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-310-04",
+    "rang": "B",
+    "libelle": "Connaître le mode d'extension du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'extension hématogène du cancer de la prostate touche surtout l'os, avec des métastases ostéocondensantes. Le poumon et le foie sont des sites plus rares.",
+   "raisonnement": "Le site principal est osseux ; poumon et foie viennent loin derrière.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0025",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez l'IRM pelvienne d'un homme de 67 ans dont les biopsies ont montré un adénocarcinome prostatique. La tumeur franchit la capsule et envahit les vésicules séminales, sans atteinte du rectum ni du sphincter externe. Il n'y a pas d'adénopathie. Quel est le stade T selon la classification TNM ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "T1c",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. T1c est une tumeur découverte sur biopsies pour PSA élevé, ni palpable ni visible."
+    },
+    {
+     "l": "B",
+     "t": "T2c",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. T2c est limité à la prostate, avec atteinte des deux lobes."
+    },
+    {
+     "l": "C",
+     "t": "T3a",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. T3a correspond à l'extension extraprostatique sans atteinte des vésicules séminales."
+    },
+    {
+     "l": "D",
+     "t": "T3b",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte des vésicules séminales définit le stade T3b."
+    },
+    {
+     "l": "E",
+     "t": "T4",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. T4 suppose l'atteinte du sphincter externe, du rectum, des releveurs ou de la paroi pelvienne."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-04",
+    "rang": "B",
+    "libelle": "Connaître le mode d'extension du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la classification TNM 2018, T2 est limité à la prostate. T3 dépasse la prostate : T3a pour l'extension extraprostatique, T3b pour les vésicules séminales. T4 correspond à une fixation ou à l'atteinte d'autres structures (rectum, sphincter externe, paroi pelvienne).",
+   "raisonnement": "L'atteinte des vésicules séminales prime sur l'extension capsulaire simple. L'absence d'atteinte du rectum ou du sphincter externe exclut T4.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0026",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 72 ans atteint d'un cancer de la prostate. Le scanner montre un envahissement du trigone vésical, des adénopathies iliaques et des adénopathies lombo-aortiques. Quelles associations entre la localisation et la voie d'extension sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "trigone vésical : extension locale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le col vésical (trigone) est un organe adjacent atteint par extension locale."
+    },
+    {
+     "l": "B",
+     "t": "trigone vésical : extension hématogène",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'extension hématogène concerne surtout l'os, plus rarement le poumon et le foie."
+    },
+    {
+     "l": "C",
+     "t": "ganglions iliaques : relais lymphatique régional",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les ganglions pelviens (iliaques, ilio-obturateurs) sont les relais régionaux."
+    },
+    {
+     "l": "D",
+     "t": "ganglions lombo-aortiques : relais lymphatique régional",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les ganglions lombo-aortiques sont non régionaux."
+    },
+    {
+     "l": "E",
+     "t": "ganglions lombo-aortiques : relais lymphatique à distance",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils constituent l'extension ganglionnaire à distance, classée M1a."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-04",
+    "rang": "B",
+    "libelle": "Connaître le mode d'extension du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'extension locale franchit la capsule puis atteint les vésicules séminales, le col vésical (trigone), le rectum, le sphincter externe et la paroi pelvienne. L'extension lymphatique touche d'abord les ganglions régionaux pelviens (iliaques), puis les ganglions à distance, dont les lombo-aortiques.",
+   "raisonnement": "Le piège est de classer les ganglions lombo-aortiques comme régionaux. Seuls les ganglions pelviens sont régionaux ; l'atteinte du trigone relève de l'extension locale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0027",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle est la présentation clinique typique d'un cancer de la prostate localisé ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "asymptomatique",
+     "sans symptôme",
+     "aucun symptôme",
+     "absence de symptôme"
+    ],
+    "acceptables": [
+     "peu symptomatique",
+     "silencieux"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-310-05",
+    "rang": "A",
+    "libelle": "Connaître les grandes présentations cliniques du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer localisé est typiquement asymptomatique. Le toucher rectal est normal ou retrouve un nodule ou une induration, et le diagnostic est porté sur des biopsies faites pour un PSA élevé.",
+   "raisonnement": "Les formes symptomatiques correspondent à des stades avancés ou métastatiques ; le stade localisé ne donne pas de symptôme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0028",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 69 ans connu pour un cancer de la prostate non traité, avec un PSA à 250 ng/mL. Il se plaint de douleurs dorsales nocturnes depuis un mois, de paresthésies des deux jambes depuis 48 heures et d'une gêne à la marche. Quelle complication redoutez-vous en urgence ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "compression médullaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une métastase rachidienne peut comprimer la moelle : douleurs, paresthésies, déficit, urgence neurologique."
+    },
+    {
+     "l": "B",
+     "t": "rétention aiguë d'urine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève de l'obstruction urétrale d'une forme localement avancée, non du tableau neurologique décrit."
+    },
+    {
+     "l": "C",
+     "t": "insuffisance rénale aiguë obstructive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle résulte d'une obstruction urinaire, ce qui ne correspond pas aux signes présentés."
+    },
+    {
+     "l": "D",
+     "t": "compression veineuse ganglionnaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle se manifeste par un œdème d'un membre inférieur, pas par des paresthésies."
+    },
+    {
+     "l": "E",
+     "t": "anémie par envahissement médullaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'envahissement de la moelle osseuse donne une anémie, pas des signes neurologiques."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-05",
+    "rang": "A",
+    "libelle": "Connaître les grandes présentations cliniques du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "La forme métastatique associe altération de l'état général, anémie par envahissement médullaire, douleurs osseuses, œdème des membres inférieurs par compression veineuse ganglionnaire et compression médullaire sur métastase rachidienne (paresthésies, paraplégie, syndrome de la queue de cheval).",
+   "raisonnement": "Douleurs dorsales, paresthésies et troubles de la marche chez un patient métastatique orientent vers une métastase rachidienne comprimant la moelle. Il ne faut pas confondre envahissement de la moelle osseuse (anémie) et compression de la moelle épinière.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0029",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les situations suivantes, lesquelles augmentent le PSA en l'absence de cancer de la prostate ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hyperplasie bénigne de la prostate",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle élève le PSA, en général sous 10 ng/mL."
+    },
+    {
+     "l": "B",
+     "t": "prostatite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle peut entraîner un PSA parfois très élevé."
+    },
+    {
+     "l": "C",
+     "t": "toucher rectal récent",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les manipulations de la prostate, dont le toucher rectal, peuvent l'augmenter légèrement ; d'où le dosage avant le toucher."
+    },
+    {
+     "l": "D",
+     "t": "inhibiteur de la 5-alpha-réductase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ces médicaments abaissent artificiellement le PSA."
+    },
+    {
+     "l": "E",
+     "t": "âge inférieur à 50 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le PSA est bas à cet âge (inférieur à 1 ng/mL) ; il augmente avec l'âge."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-06",
+    "rang": "A",
+    "libelle": "Connaître les examens paracliniques de première intention devant une suspicion de cancer de la prostate règles de bon usage du dosage de l'antigène prostatique spécifique (PSA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le PSA est spécifique de l'épithélium prostatique, mais pas du cancer. Il augmente avec une hyperplasie bénigne, une prostatite, des manipulations de la prostate (dont le toucher rectal), le volume prostatique et l'âge. Les inhibiteurs de la 5-alpha-réductase le diminuent artificiellement.",
+   "raisonnement": "Séparer les causes d'élévation de celles de baisse : l'inhibiteur de la 5-alpha-réductase agit en sens inverse, et un jeune âge s'accompagne d'un PSA bas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0030",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 66 ans, asymptomatique, adressé pour un PSA à 6,4 ng/mL, confirmé à 6,9 ng/mL trois mois plus tard. Le toucher rectal est normal. Quel examen réalisez-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "IRM prostatique et pelvienne multiparamétrique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle précède les biopsies et permet de les cibler."
+    },
+    {
+     "l": "B",
+     "t": "biopsies prostatiques écho-guidées d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IRM est systématique avant les biopsies pour guider le prélèvement."
+    },
+    {
+     "l": "C",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen d'extension, utile une fois le cancer prouvé et classé."
+    },
+    {
+     "l": "D",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il fait partie du bilan d'extension des cancers à haut risque, après diagnostic."
+    },
+    {
+     "l": "E",
+     "t": "échographie pelvienne sus-pubienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne remplace pas l'IRM multiparamétrique dans la démarche diagnostique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-06",
+    "rang": "A",
+    "libelle": "Connaître les examens paracliniques de première intention devant une suspicion de cancer de la prostate règles de bon usage du dosage de l'antigène prostatique spécifique (PSA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un PSA supérieur à 4 ng/mL, contrôlé au moins une fois, ou un toucher rectal anormal justifie la démarche diagnostique. L'IRM prostatique et pelvienne multiparamétrique est réalisée avant les biopsies : elle repère les lésions suspectes, guide les biopsies ciblées et évalue l'extension locale.",
+   "raisonnement": "Le PSA est confirmé : on enchaîne IRM puis biopsies. Les examens d'extension (scintigraphie, scanner) viennent après la preuve histologique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0031",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 69 ans adressé pour un PSA à 8,1 ng/mL, confirmé à 3 mois. Le toucher rectal est normal. L'IRM prostatique multiparamétrique ne montre aucune lésion suspecte (PI-RADS 2). Quels sont les 2 éléments de la conduite à tenir, sachant que la voie d'abord à privilégier est celle qui expose le moins aux infections ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biopsies écho-guidées avec 12 prélèvements",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un PSA anormal justifie des biopsies systématiques malgré une IRM sans lésion."
+    },
+    {
+     "l": "B",
+     "t": "voie d'abord transpérinéale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est privilégiée car elle expose à moins d'infections."
+    },
+    {
+     "l": "C",
+     "t": "simple surveillance du PSA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une IRM normale ne dispense pas des biopsies quand le PSA est anormal."
+    },
+    {
+     "l": "D",
+     "t": "scintigraphie osseuse avant biopsies",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bilan d'extension suppose un cancer prouvé histologiquement."
+    },
+    {
+     "l": "E",
+     "t": "nouvelle IRM à 6 mois seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle retarderait le diagnostic histologique, obligatoire."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-310-06",
+    "rang": "A",
+    "libelle": "Connaître les examens paracliniques de première intention devant une suspicion de cancer de la prostate règles de bon usage du dosage de l'antigène prostatique spécifique (PSA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une IRM normale n'élimine pas la nécessité des biopsies si le PSA ou le toucher rectal sont anormaux. Les biopsies écho-guidées comportent 12 prélèvements systématiques, plus des biopsies ciblées sur les lésions PI-RADS 3 à 5. La voie transpérinéale est à privilégier car elle donne moins d'infections.",
+   "raisonnement": "Le piège est de rassurer le patient grâce à l'IRM normale. Le PSA confirmé reste anormal : biopsies systématiques, par voie transpérinéale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0032",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle prise en charge est recommandée pour un cancer de la prostate localisé de faible risque de D'Amico ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "surveillance active",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la prise en charge recommandée du faible risque, sans perte de chance."
+    },
+    {
+     "l": "B",
+     "t": "abstention-surveillance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est palliative et réservée aux patients fragiles ou à l'espérance de vie limitée."
+    },
+    {
+     "l": "C",
+     "t": "prostatectomie totale avec curage",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prostatectomie est une option, non la recommandation du faible risque."
+    },
+    {
+     "l": "D",
+     "t": "radiothérapie pelvienne avec hormonothérapie longue",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce schéma est réservé au haut risque."
+    },
+    {
+     "l": "E",
+     "t": "hormonothérapie seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas recommandée dans le cancer localisé de faible risque."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-07",
+    "rang": "B",
+    "libelle": "Connaître les grands principes des différentes prises en charge au stade localisé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer de faible risque relève d'une surveillance active : PSA, toucher rectal, IRM et biopsies répétées, avec traitement curatif en cas de progression. Prostatectomie, radiothérapie et curiethérapie sont des options. L'hormonothérapie seule n'est pas recommandée.",
+   "raisonnement": "La surveillance active est une stratégie curative qui évite le surtraitement. Elle ne se confond pas avec l'abstention-surveillance, réservée aux patients fragiles.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0033",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 67 ans, en bon état général, avec un adénocarcinome de la prostate : PSA à 14 ng/mL, ISUP 2, toucher rectal normal (T1c). Le bilan d'extension est négatif. Quelles prises en charge sont recommandées après discussion en RCP ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prostatectomie totale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Avec ou sans curage, c'est un traitement recommandé du risque intermédiaire."
+    },
+    {
+     "l": "B",
+     "t": "radiothérapie avec hormonothérapie de 6 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La radiothérapie, avec ou sans hormonothérapie de 6 mois, est recommandée."
+    },
+    {
+     "l": "C",
+     "t": "hormonothérapie seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas recommandée dans le cancer localisé."
+    },
+    {
+     "l": "D",
+     "t": "radiothérapie pelvienne avec hormonothérapie de 24 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hormonothérapie longue (18 à 36 mois) est réservée au haut risque."
+    },
+    {
+     "l": "E",
+     "t": "HIFU hors essai clinique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans le risque intermédiaire, le HIFU relève uniquement d'essais cliniques."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-07",
+    "rang": "B",
+    "libelle": "Connaître les grands principes des différentes prises en charge au stade localisé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le groupe de D'Amico est défini par le PSA, le groupe ISUP et le stade clinique ; un seul critère suffit pour classer. Pour le risque intermédiaire, la prostatectomie totale ± curage ou la radiothérapie ± hormonothérapie de 6 mois sont recommandées. Hormonothérapie seule, cryothérapie et HIFU ne le sont pas.",
+   "raisonnement": "Un PSA entre 10 et 20 ou un ISUP 2 classe en risque intermédiaire, même avec un toucher rectal normal. Il ne faut pas appliquer les schémas du faible ou du haut risque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0034",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 63 ans atteint d'un adénocarcinome de la prostate : PSA à 26 ng/mL, ISUP 3, toucher rectal classé T2a. Une IRM pelvi-prostatique a été réalisée. Quels sont les 2 examens à associer à l'IRM pour le bilan d'extension ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scintigraphie osseuse avec TEMP/TDM",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle explore l'os, site métastatique principal, dans le haut risque."
+    },
+    {
+     "l": "B",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il complète le bilan d'extension du haut risque."
+    },
+    {
+     "l": "C",
+     "t": "IRM cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie du bilan d'extension standard."
+    },
+    {
+     "l": "D",
+     "t": "échographie abdominale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas un examen du bilan d'extension recommandé."
+    },
+    {
+     "l": "E",
+     "t": "radiographies du squelette entier",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'exploration osseuse repose sur la scintigraphie avec TEMP/TDM."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-310-07",
+    "rang": "B",
+    "libelle": "Connaître les grands principes des différentes prises en charge au stade localisé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le groupe de D'Amico est fixé par le critère le plus péjoratif : un PSA supérieur à 20 ng/mL classe en haut risque. Le bilan d'extension du haut risque associe IRM pelvi-prostatique, scintigraphie osseuse avec TEMP/TDM et scanner thoraco-abdomino-pelvien.",
+   "raisonnement": "Le piège est de classer le patient d'après l'ISUP 3 et le T2a, plus rassurants. Le PSA supérieur à 20 impose le groupe élevé et donc le bilan complet.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0035",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels sont des facteurs de risque de cancer de la prostate ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ascendance africaine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le risque est augmenté chez les hommes d'ascendance africaine ou antillaise."
+    },
+    {
+     "l": "B",
+     "t": "ascendance asiatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans les populations asiatiques, le risque est plus faible, et non plus élevé."
+    },
+    {
+     "l": "C",
+     "t": "syndrome métabolique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le syndrome métabolique est associé à une augmentation du risque de cancer de la prostate."
+    },
+    {
+     "l": "D",
+     "t": "hyperplasie bénigne de la prostate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperplasie bénigne naît de la zone de transition et ne se transforme jamais en cancer ; elle n'est pas un facteur de risque."
+    },
+    {
+     "l": "E",
+     "t": "antécédent de cancer du sein ou de l'ovaire chez des apparentés",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. De tels antécédents évoquent une mutation BRCA, et donc une forme héréditaire à explorer en oncogénétique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les principaux facteurs de risque sont l'âge, la génétique (cas familiaux, mutation BRCA), l'ascendance africaine ou antillaise, certains facteurs environnementaux (pesticides dont le chlordécone) et le syndrome métabolique. Il n'existe aucune chimioprévention.",
+   "raisonnement": "Séparer les facteurs de risque réels de la lésion bénigne voisine (hyperplasie) et ne pas inverser le sens du risque selon l'origine ethnique : augmenté si ascendance africaine, plus faible si asiatique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 66 ans pour une hyperplasie bénigne de la prostate, traitée depuis 3 ans par un inhibiteur de la 5-alpha-réductase. Le toucher rectal est normal et le PSA est à 3,1 ng/mL. Quelle est l'interprétation de ce PSA ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "valeur normale excluant un cancer",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune valeur de PSA n'exclut un cancer, et le PSA n'est ni sensible ni spécifique à lui seul."
+    },
+    {
+     "l": "B",
+     "t": "valeur élevée par le traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce médicament ne fait pas monter le PSA : il le fait baisser."
+    },
+    {
+     "l": "C",
+     "t": "valeur artificiellement abaissée par le traitement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les inhibiteurs de la 5-alpha-réductase diminuent artificiellement le PSA ; il faut en tenir compte dans l'interprétation, la valeur réelle étant plus haute que la valeur mesurée."
+    },
+    {
+     "l": "D",
+     "t": "valeur élevée par l'hyperplasie bénigne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperplasie peut augmenter le PSA, mais 3,1 ng/mL reste sous le seuil d'alerte et le traitement en cours abaisse la valeur."
+    },
+    {
+     "l": "E",
+     "t": "valeur sans lien avec le traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement par inhibiteur de la 5-alpha-réductase modifie le dosage."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-06",
+    "rang": "A",
+    "libelle": "Connaître les examens paracliniques de première intention devant une suspicion de cancer de la prostate règles de bon usage du dosage de l'antigène prostatique spécifique (PSA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le PSA est spécifique de l'épithélium prostatique mais pas du cancer. Il augmente en cas d'hyperplasie, de prostatite ou de manipulation de la prostate, et il baisse artificiellement sous inhibiteur de la 5-alpha-réductase.",
+   "raisonnement": "Le piège est de se rassurer devant une valeur inférieure à 4 ng/mL chez un patient dont le traitement fausse le dosage.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0037",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un homme de 68 ans consulte pour une pollakiurie et une dysurie. Une hyperplasie bénigne de la prostate est retenue. Dans quelle zone de la prostate cette lésion se développe-t-elle ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "zone de transition",
+     "la zone de transition",
+     "zone transitionnelle",
+     "la zone transitionnelle"
+    ],
+    "acceptables": [
+     "transition",
+     "région de transition"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-310-01",
+    "rang": "B",
+    "libelle": "Connaître les principales lésions bénignes et malignes de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hyperplasie bénigne (adénomyomateuse) naît de la zone de transition. L'adénocarcinome, lui, naît dans environ 75 % des cas de la zone périphérique, accessible au toucher rectal.",
+   "raisonnement": "Ne pas confondre les deux zones : la zone périphérique est celle du cancer, la zone de transition celle de l'hyperplasie bénigne, qui ne dégénère jamais.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0038",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 61 ans atteint d'un cancer prostatique localisé de risque intermédiaire. Il hésite entre une prostatectomie totale et une radiothérapie externe. Parmi les complications suivantes, lesquelles figurent dans l'information que vous lui délivrez ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sténose de l'anastomose urétro-vésicale après radiothérapie externe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'anastomose urétro-vésicale n'existe qu'après prostatectomie ; après radiothérapie, on décrit plutôt une sténose urétrale."
+    },
+    {
+     "l": "B",
+     "t": "rectite radique après radiothérapie externe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rectite et la cystite radiques font partie des complications à distance de la radiothérapie."
+    },
+    {
+     "l": "C",
+     "t": "lymphocèle après radiothérapie externe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le lymphocèle est une complication précoce de la prostatectomie avec curage ganglionnaire."
+    },
+    {
+     "l": "D",
+     "t": "dysfonction érectile après prostatectomie totale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la complication à distance la plus fréquente de la prostatectomie."
+    },
+    {
+     "l": "E",
+     "t": "infertilité après prostatectomie totale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ablation de la prostate et des vésicules séminales entraîne une infertilité et une anéjaculation constantes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-07",
+    "rang": "B",
+    "libelle": "Connaître les grands principes des différentes prises en charge au stade localisé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les traitements curatifs ont des séquelles fonctionnelles. La prostatectomie expose à la dysfonction érectile, à l'incontinence urinaire, à l'infertilité et à l'anéjaculation. La radiothérapie expose à la dysfonction érectile, à la cystite et à la rectite radiques.",
+   "raisonnement": "Rattacher chaque complication à son traitement : lymphocèle et anastomose concernent la chirurgie, rectite et cystite radiques concernent l'irradiation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "310-D01",
+   "enonce": "M. L. n'a aucun trouble urinaire. Quelle attitude adoptez-vous à ce stade ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dépistage organisé par PSA annuel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le dépistage organisé n'est pas recommandé, et le rythme proposé en diagnostic précoce est de 2 à 4 ans."
+    },
+    {
+     "l": "B",
+     "t": "toucher rectal et PSA après information du patient",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un diagnostic précoce individuel est recommandé entre 50 et 70 ans avec une espérance de vie supérieure à 10 ans, après information sur les bénéfices et les risques."
+    },
+    {
+     "l": "C",
+     "t": "PSA seul, sans information préalable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'information sur le surdiagnostic et le surtraitement est un préalable, et le toucher rectal est associé au dosage."
+    },
+    {
+     "l": "D",
+     "t": "biopsies prostatiques d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les biopsies ne se discutent qu'en cas d'anomalie du toucher rectal ou de PSA élevé, après IRM."
+    },
+    {
+     "l": "E",
+     "t": "abstention en raison de l'âge",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. À 66 ans, avec une espérance de vie supérieure à 10 ans, le patient est dans la tranche d'âge concernée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-06",
+    "rang": "A",
+    "libelle": "Connaître les examens paracliniques de première intention devant une suspicion de cancer de la prostate règles de bon usage du dosage de l'antigène prostatique spécifique (PSA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le dépistage organisé du cancer de la prostate n'est pas recommandé. Le diagnostic précoce individuel l'est chez l'homme de 50 à 70 ans (40-45 ans si facteur de risque), avec une espérance de vie supérieure à 10 ans, après information, par toucher rectal et PSA tous les 2 à 4 ans.",
+   "raisonnement": "Distinguer dépistage organisé (non recommandé) et diagnostic précoce individuel informé (recommandé), en vérifiant l'âge et l'espérance de vie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0040",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "310-D01",
+   "enonce": "Après information, M. L. accepte la démarche. Le PSA, dosé avant le toucher rectal, est à 14 ng/mL. Au toucher rectal, vous palpez un nodule du lobe droit, occupant moins de la moitié du lobe. Quels sont les 2 caractères du nodule en faveur d'un cancer ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "consistance dure",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le nodule cancéreux est dur."
+    },
+    {
+     "l": "B",
+     "t": "caractère douloureux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le nodule du cancer est indolore."
+    },
+    {
+     "l": "C",
+     "t": "surface irrégulière",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le nodule cancéreux est irrégulier."
+    },
+    {
+     "l": "D",
+     "t": "consistance molle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une induration ferme, et non une consistance molle, évoque le cancer."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-310-05",
+    "rang": "A",
+    "libelle": "Connaître les grandes présentations cliniques du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Au toucher rectal, le cancer se présente comme un nodule dur, irrégulier et indolore. On précise son siège, sa taille, le nombre de lobes atteints, la capsule et les vésicules séminales. Le PSA se dose avant le toucher rectal, qui peut l'augmenter légèrement.",
+   "raisonnement": "Retenir la triade dur, irrégulier, indolore. Un toucher rectal normal n'écarterait pas le diagnostic, mais ici il est anormal.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0041",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "310-D01",
+   "enonce": "Devant l'anomalie du toucher rectal associée à l'élévation du PSA, vous poursuivez les explorations. Quel examen d'imagerie demandez-vous avant la réalisation de biopsies prostatiques ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "IRM prostatique",
+     "IRM multiparamétrique",
+     "IRM prostatique multiparamétrique",
+     "IRM pelvi-prostatique",
+     "IRM prostatique et pelvienne",
+     "IRM de la prostate",
+     "IRM",
+     "imagerie par résonance magnétique prostatique",
+     "imagerie par résonance magnétique"
+    ],
+    "acceptables": [
+     "imagerie prostatique",
+     "IRM pelvienne"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-310-06",
+    "rang": "A",
+    "libelle": "Connaître les examens paracliniques de première intention devant une suspicion de cancer de la prostate règles de bon usage du dosage de l'antigène prostatique spécifique (PSA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une anomalie du toucher rectal et/ou un PSA supérieur à 4 ng/mL contrôlé justifient une IRM prostatique et pelvienne multiparamétrique avant les biopsies. Elle repère les lésions suspectes, guide des biopsies ciblées et évalue l'extension locale.",
+   "raisonnement": "La séquence est IRM puis biopsies, et non l'inverse. L'anomalie du toucher rectal suffit à poursuivre sans attendre un second dosage.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0042",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "310-D01",
+   "enonce": "L'IRM montre une lésion PI-RADS 5 de la zone périphérique droite, sans signe d'extension extracapsulaire. Des biopsies prostatiques écho-guidées vont être réalisées. Parmi les éléments suivants, lesquels sont corrects pour ces biopsies ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "12 prélèvements systématiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les biopsies comportent 12 prélèvements systématiques en plus des prélèvements ciblés."
+    },
+    {
+     "l": "B",
+     "t": "prélèvements ciblés seuls",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les biopsies ciblées s'ajoutent aux prélèvements systématiques et ne les remplacent pas."
+    },
+    {
+     "l": "C",
+     "t": "prélèvements ciblés sur la lésion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une lésion PI-RADS 5 (environ 90 % de cancer) impose des biopsies ciblées."
+    },
+    {
+     "l": "D",
+     "t": "voie transrectale privilégiée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La voie transpérinéale est à privilégier car elle provoque moins d'infections."
+    },
+    {
+     "l": "E",
+     "t": "voie transpérinéale privilégiée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cette voie expose à moins d'infections."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-06",
+    "rang": "A",
+    "libelle": "Connaître les examens paracliniques de première intention devant une suspicion de cancer de la prostate règles de bon usage du dosage de l'antigène prostatique spécifique (PSA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les biopsies prostatiques sont écho-guidées : 12 prélèvements systématiques et biopsies ciblées des lésions PI-RADS 3, 4 et 5, obligatoires si PI-RADS 4-5. Le diagnostic est histologique, et la voie transpérinéale est à privilégier.",
+   "raisonnement": "Retenir l'association systématiques + ciblées, et le choix de la voie qui limite le risque infectieux.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0043",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "310-D01",
+   "enonce": "Les biopsies montrent un adénocarcinome de score de Gleason 4+3 (groupe ISUP 3). Le stade clinique est T2a et le PSA est à 14 ng/mL. Le patient est en bonne santé, sans trouble urinaire, avec une espérance de vie supérieure à 10 ans. Le cancer est classé de risque intermédiaire de D'Amico. L'IRM prostatique a déjà été réalisée. Quels sont les 4 éléments de prise en charge recommandés ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scintigraphie osseuse avec TEMP/TDM",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En risque intermédiaire, elle est demandée si le groupe ISUP est 3, 4 ou 5, ce qui est le cas ici."
+    },
+    {
+     "l": "B",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé au haut risque et aux formes métastatiques."
+    },
+    {
+     "l": "C",
+     "t": "IRM rachidienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle se discute en cas de doute ou de risque neurologique, absents ici."
+    },
+    {
+     "l": "D",
+     "t": "prostatectomie totale avec ou sans curage",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'une des deux options recommandées en risque intermédiaire."
+    },
+    {
+     "l": "E",
+     "t": "radiothérapie avec hormonothérapie de 6 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'autre option recommandée, l'hormonothérapie associée étant transitoire."
+    },
+    {
+     "l": "F",
+     "t": "radiothérapie pelvienne avec hormonothérapie de 18 à 36 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce schéma correspond au haut risque."
+    },
+    {
+     "l": "G",
+     "t": "hormonothérapie seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas recommandée seule dans les cancers localisés."
+    },
+    {
+     "l": "H",
+     "t": "abstention-surveillance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est palliative et réservée aux patients fragiles ou à l'espérance de vie limitée."
+    },
+    {
+     "l": "I",
+     "t": "HIFU",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il reste réservé aux essais cliniques pour ce groupe de risque."
+    },
+    {
+     "l": "J",
+     "t": "cryothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle reste réservée aux essais cliniques pour ce groupe de risque."
+    },
+    {
+     "l": "K",
+     "t": "présentation du dossier en RCP",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La décision thérapeutique est prise en réunion de concertation pluridisciplinaire, le patient étant informé."
+    },
+    {
+     "l": "L",
+     "t": "photothérapie dynamique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est utilisée que dans le cadre d'essais cliniques."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-310-07",
+    "rang": "B",
+    "libelle": "Connaître les grands principes des différentes prises en charge au stade localisé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le groupe de D'Amico (PSA, groupe ISUP, stade clinique) commande le bilan et le traitement. En risque intermédiaire, le bilan associe l'IRM et, si ISUP 3 à 5, une scintigraphie osseuse. Le traitement recommandé est la prostatectomie ou la radiothérapie avec hormonothérapie de 6 mois.",
+   "raisonnement": "Ne pas appliquer le bilan ni le traitement d'un autre groupe de risque : scanner et hormonothérapie longue sont ceux du haut risque. Les techniques en évaluation ne sont pas recommandées.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0044",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "310-D02",
+   "enonce": "Vous évoquez un cancer de la prostate évolué. Quels mécanismes expliquent les signes de ce patient ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dégénérescence d'une hyperplasie bénigne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperplasie bénigne ne dégénère jamais ; le cancer naît d'une autre zone de la prostate."
+    },
+    {
+     "l": "B",
+     "t": "obstruction urétrale par la tumeur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un cancer localement avancé obstrue l'urètre et provoque une rétention aiguë d'urine."
+    },
+    {
+     "l": "C",
+     "t": "compression veineuse par des ganglions pelviens",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle explique un œdème d'un membre inférieur, surtout asymétrique."
+    },
+    {
+     "l": "D",
+     "t": "lymphocèle après curage ganglionnaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le lymphocèle est une complication d'un curage chirurgical, or le patient n'a jamais été opéré."
+    },
+    {
+     "l": "E",
+     "t": "métastases osseuses rachidiennes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les métastases osseuses expliquent les douleurs et exposent à une compression médullaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-05",
+    "rang": "A",
+    "libelle": "Connaître les grandes présentations cliniques du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un cancer localement avancé peut obstruer l'urètre (rétention aiguë, insuffisance rénale obstructive). Un cancer métastatique donne altération de l'état général, anémie, douleurs osseuses, compression médullaire et œdème des membres inférieurs par compression veineuse.",
+   "raisonnement": "Relier chaque signe à son mécanisme : rétention, œdème, douleurs rachidiennes. Écarter les mécanismes d'une autre situation, comme le lymphocèle postopératoire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0045",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "310-D02",
+   "enonce": "Le sondage vésical ramène 1,5 L d'urines. Le bilan montre une créatininémie à 310 µmol/L, une hémoglobine à 8,9 g/dL et un PSA à 420 ng/mL. Le patient décrit maintenant des paresthésies des deux membres inférieurs. Quel examen d'imagerie demandez-vous en urgence pour explorer ses douleurs lombaires ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scintigraphie osseuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du bilan d'extension mais n'explore pas le risque de compression médullaire."
+    },
+    {
+     "l": "B",
+     "t": "IRM rachidienne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas de risque neurologique, elle recherche une épidurite et un risque de compression médullaire."
+    },
+    {
+     "l": "C",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il participe au bilan d'extension mais ne répond pas à la question du retentissement médullaire."
+    },
+    {
+     "l": "D",
+     "t": "IRM prostatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle évalue l'extension locale de la tumeur, pas la colonne vertébrale."
+    },
+    {
+     "l": "E",
+     "t": "radiographie du rachis lombaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'examen indiqué en cas de risque neurologique est l'IRM rachidienne."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-05",
+    "rang": "A",
+    "libelle": "Connaître les grandes présentations cliniques du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les métastases rachidiennes du cancer de la prostate peuvent comprimer la moelle (paresthésies, paraplégie, syndrome de la queue de cheval). En cas de doute ou de risque neurologique, une IRM osseuse ou rachidienne est demandée.",
+   "raisonnement": "Devant des paresthésies et des douleurs rachidiennes, l'urgence est de chercher une compression médullaire ; le bilan d'extension général vient ensuite.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0046",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "310-D02",
+   "enonce": "Les biopsies confirment un adénocarcinome prostatique. Le scanner thoraco-abdomino-pelvien montre des adénopathies iliaques. La scintigraphie osseuse montre de multiples foyers hyperfixants rachidiens et costaux. Quel est le stade M de la classification TNM ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "M0",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les foyers osseux sont des métastases à distance."
+    },
+    {
+     "l": "B",
+     "t": "M1a",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. M1a désigne des ganglions non régionaux (lombo-aortiques) ; les ganglions iliaques sont régionaux."
+    },
+    {
+     "l": "C",
+     "t": "M1b",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. M1b correspond aux métastases osseuses, site principal des métastases ostéocondensantes du cancer de la prostate."
+    },
+    {
+     "l": "D",
+     "t": "M1c",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. M1c correspond aux autres sites métastatiques (poumon, foie)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-04",
+    "rang": "B",
+    "libelle": "Connaître le mode d'extension du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer de la prostate s'étend par voie locale, lymphatique (ganglions pelviens, puis lombo-aortiques) et hématogène, surtout vers l'os. En TNM, N1 désigne les ganglions régionaux, M1a les ganglions non régionaux, M1b l'os, M1c les autres sites.",
+   "raisonnement": "Les adénopathies iliaques sont un piège : elles relèvent du N et non du M. L'atteinte osseuse définit M1b.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0047",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "310-D02",
+   "enonce": "Vous demandez une consultation d'oncogénétique, recommandée chez tout homme atteint d'une forme métastatique. Quelle est la fréquence de la mutation germinale de BRCA2 dans les formes métastatiques ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "2 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la fréquence dans la population générale."
+    },
+    {
+     "l": "B",
+     "t": "5 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la fréquence dans les formes localisées."
+    },
+    {
+     "l": "C",
+     "t": "10 %",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La mutation est présente dans environ 10 % des formes métastatiques."
+    },
+    {
+     "l": "D",
+     "t": "25 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fréquence est bien plus basse dans les formes métastatiques."
+    },
+    {
+     "l": "E",
+     "t": "50 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fréquence est bien plus basse dans les formes métastatiques."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-310-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une mutation germinale de BRCA2 est retrouvée chez environ 2 % de la population, 5 % des formes localisées et 10 % des formes métastatiques. L'hérédité monogénique concerne environ 5 % des cancers de la prostate.",
+   "raisonnement": "Ne pas confondre les trois pourcentages : population générale, formes localisées, formes métastatiques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0048",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "310-D03",
+   "enonce": "Quel est le groupe de D'Amico de ce patient ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "faible risque",
+     "risque faible",
+     "groupe à faible risque",
+     "bas risque",
+     "risque bas"
+    ],
+    "acceptables": [
+     "faible"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-310-07",
+    "rang": "B",
+    "libelle": "Connaître les grands principes des différentes prises en charge au stade localisé"
+   },
+   "hors_objectifs": null,
+   "contexte": "La classification de D'Amico repose sur le PSA, le groupe ISUP et le stade clinique. Le faible risque exige que tous les critères soient remplis : PSA ≤ 10 ng/mL, ISUP 1, stade T1c ou T2a.",
+   "raisonnement": "PSA à 7,8 ng/mL, ISUP 1 et toucher rectal normal (T1c) : tous les critères du faible risque sont réunis. La lésion visible à l'IRM ne change pas la classification.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0049",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "310-D03",
+   "enonce": "Le patient insiste pour une chirurgie immédiate. Quels sont les 4 éléments de prise en charge que vous retenez pour ce cancer de faible risque ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "surveillance active",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la prise en charge curative recommandée en faible risque : elle évite les séquelles des traitements invasifs sans perte de chance."
+    },
+    {
+     "l": "B",
+     "t": "présentation du dossier en RCP",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Tout dossier de cancer localisé est discuté en réunion de concertation pluridisciplinaire."
+    },
+    {
+     "l": "C",
+     "t": "dosage du PSA tous les 6 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le PSA fait partie du suivi de la surveillance active, avec un rythme de 6 mois."
+    },
+    {
+     "l": "D",
+     "t": "biopsies de contrôle à 12-18 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des biopsies itératives permettent de détecter une progression tumorale."
+    },
+    {
+     "l": "E",
+     "t": "scintigraphie osseuse avec TEMP/TDM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. En faible risque, le bilan d'extension se limite à l'IRM pelvi-prostatique."
+    },
+    {
+     "l": "F",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé au haut risque et aux formes métastatiques."
+    },
+    {
+     "l": "G",
+     "t": "hormonothérapie seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas recommandée seule dans les cancers localisés de faible risque."
+    },
+    {
+     "l": "H",
+     "t": "HIFU",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il reste réservé aux essais cliniques en faible risque."
+    },
+    {
+     "l": "I",
+     "t": "cryothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle reste réservée aux essais cliniques en faible risque."
+    },
+    {
+     "l": "J",
+     "t": "abstention-surveillance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est palliative et destinée aux patients fragiles ; ce patient est en bonne santé."
+    },
+    {
+     "l": "K",
+     "t": "radiothérapie pelvienne avec hormonothérapie de 18 à 36 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce schéma est celui du haut risque."
+    },
+    {
+     "l": "L",
+     "t": "photothérapie dynamique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est utilisée que dans des essais cliniques."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-310-07",
+    "rang": "B",
+    "libelle": "Connaître les grands principes des différentes prises en charge au stade localisé"
+   },
+   "hors_objectifs": null,
+   "contexte": "En faible risque, la surveillance active est recommandée : PSA tous les 6 mois, IRM et biopsies de contrôle à 12-18 mois, avec traitement curatif en cas de progression. Prostatectomie, radiothérapie et curiethérapie restent des options, mais pas des urgences.",
+   "raisonnement": "La demande du patient ne justifie pas un traitement invasif immédiat : le risque principal est le surtraitement d'un cancer indolent. Ne pas transposer bilan et traitements d'un groupe plus sévère.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0050",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "310-D03",
+   "enonce": "Vous mettez en place une surveillance active. Parmi les évènements suivants survenant au cours du suivi, lesquels sont les 2 qui justifient de proposer un traitement curatif ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "apparition d'un grade 4 sur les biopsies de contrôle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'apparition d'un grade 4 traduit une progression de la maladie."
+    },
+    {
+     "l": "B",
+     "t": "pollakiurie nocturne récente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les symptômes urinaires sont le plus souvent dus à une hyperplasie bénigne associée et ne signent pas une progression tumorale."
+    },
+    {
+     "l": "C",
+     "t": "toucher rectal normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un toucher rectal normal est rassurant et n'indique aucun traitement."
+    },
+    {
+     "l": "D",
+     "t": "PSA stable à 7 ng/mL",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un PSA stable ne témoigne pas d'une progression."
+    },
+    {
+     "l": "E",
+     "t": "augmentation du nombre de biopsies positives",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un nombre croissant de biopsies positives témoigne d'une progression."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-310-07",
+    "rang": "B",
+    "libelle": "Connaître les grands principes des différentes prises en charge au stade localisé"
+   },
+   "hors_objectifs": null,
+   "contexte": "La surveillance active est une prise en charge curative : PSA, toucher rectal, IRM et biopsies itératives. Un traitement curatif est proposé en cas de progression, notamment l'apparition d'un grade 4 ou un nombre plus élevé de biopsies positives.",
+   "raisonnement": "Distinguer une progression histologique d'un simple symptôme urinaire, probablement lié à l'hyperplasie, ou d'un examen stable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0051",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "310-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un cancer de la prostate",
+    "information": "Le patient est d'ascendance antillaise",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     1,
+     4,
+     11,
+     4
+    ]
+   },
+   "objectif": {
+    "code": "OIC-310-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux facteurs de risque du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ascendance africaine ou antillaise augmente le risque de cancer de la prostate. Cet élément rend l'hypothèse un peu plus probable sans la confirmer : le PSA reste à recontrôler et la décision dépend de la suite des examens.",
+   "raisonnement": "Facteur de risque réel mais d'effet modéré : le mode du panel est à +1 et non à +2.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0052",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "310-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander des biopsies prostatiques d'emblée",
+    "information": "Le patient a eu une prostatite aiguë il y a trois semaines",
+    "echelle": "examen",
+    "panel": [
+     11,
+     7,
+     2,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-310-06",
+    "rang": "A",
+    "libelle": "Connaître les examens paracliniques de première intention devant une suspicion de cancer de la prostate règles de bon usage du dosage de l'antigène prostatique spécifique (PSA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une prostatite peut augmenter fortement le PSA. Un premier dosage élevé doit de toute façon être confirmé par un second dosage dans les 3 mois, et les biopsies ne sont indiquées qu'après toucher rectal anormal ou PSA élevé contrôlé, précédés d'une IRM.",
+   "raisonnement": "La demande de biopsies immédiates était déjà prématurée ; la prostatite récente la rend nettement moins utile, car elle explique l'élévation du PSA. Le mode du panel est à −2.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "310-0053",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "310-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un cancer de la prostate",
+    "information": "Le patient signale un épisode isolé d'hémospermie",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     2,
+     14,
+     4,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-310-05",
+    "rang": "A",
+    "libelle": "Connaître les grandes présentations cliniques du cancer de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cancer prostatique localisé est typiquement asymptomatique, sans troubles sexuels et en général sans hémospermie. Un épisode isolé d'hémospermie n'est donc pas un argument pour ou contre ce diagnostic.",
+   "raisonnement": "Information sans portée diagnostique : l'hémospermie n'est pas un signe de cancer localisé. Le mode du panel est à 0, avec un léger étalement de part et d'autre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "310-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

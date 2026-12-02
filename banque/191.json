@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "191",
  "titre": "Fièvre chez un patient immunodéprimé",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "191-D01",
+   "type": "DP",
+   "enonce": "Vous prenez en charge dans un service d'hématologie un homme de 54 ans, suivi pour une leucémie aiguë myéloïde. Il est hospitalisé pour une chimiothérapie d'induction débutée il y a 8 jours et il est porteur d'un cathéter central tunnelisé. L'aplasie doit encore durer environ deux semaines. Ce matin, il présente des frissons et une température à 38,7 °C, première mesure de la journée. Il n'a ni toux ni diarrhée.",
+   "questions": [
+    "191-0059",
+    "191-0060",
+    "191-0061",
+    "191-0062",
+    "191-0063"
+   ],
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "191-D02",
+   "type": "DP",
+   "enonce": "Vous êtes médecin urgentiste. Un homme de 28 ans est amené aux urgences pour une fièvre à 39,6 °C avec frissons, évoluant depuis trois heures, associée à des myalgies et des vomissements. Il a été splénectomisé il y a 4 mois pour un traumatisme abdominal. La PA est à 85/50 mmHg et la FC à 130/min. L'examen ne retrouve ni toux, ni signe urinaire, ni point d'appel cutané.",
+   "questions": [
+    "191-0064",
+    "191-0065",
+    "191-0066",
+    "191-0067"
+   ],
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "191-D03",
+   "type": "KFP",
+   "enonce": "Vous recevez en consultation d'oncologie une femme de 47 ans traitée par chimiothérapie pour un cancer du sein ; la dernière cure date de 10 jours. Elle consulte pour une température à 38,5 °C mesurée ce matin. Elle est en bon état général, s'alimente normalement et n'a ni toux ni diarrhée. PA 125/75 mmHg, FC 88/min, FR 16/min, Glasgow 15, diurèse conservée. Elle n'a ni cathéter central ni antécédent respiratoire. La NFS montre des PNN à 0,4 G/L, avec une remontée attendue d'ici trois jours.",
+   "questions": [
+    "191-0068",
+    "191-0069",
+    "191-0070"
+   ],
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "191-D04",
+   "type": "TCS",
+   "enonce": "Vous êtes l'interne du service d'hématologie. Une patiente de 52 ans, suivie pour une leucémie aiguë myéloïde, est au 9e jour d'une chimiothérapie d'induction et porte une chambre implantable. Elle présente des frissons et une température à 38,8 °C. Les PNN sont à 0,2 G/L et la PA à 120/70 mmHg. Les hémocultures sont prélevées et la première dose de pipéracilline-tazobactam IV vient d'être administrée.",
+   "questions": [
+    "191-0071",
+    "191-0072",
+    "191-0073"
+   ],
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "191-0001",
@@ -1377,6 +1437,3196 @@
    "origine": {
     "serie": "191-V1",
     "n": 22
+   }
+  },
+  {
+   "id": "191-0023",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel seuil de polynucléaires neutrophiles est retenu, en association à la fièvre, pour définir la neutropénie fébrile ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "< 0,1 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce seuil définit la neutropénie profonde, pas la neutropénie fébrile."
+    },
+    {
+     "l": "B",
+     "t": "< 0,5 G/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La neutropénie fébrile associe une fièvre à des polynucléaires neutrophiles inférieurs à 0,5 G/L."
+    },
+    {
+     "l": "C",
+     "t": "< 1,0 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce seuil n'est pas utilisé dans la définition ; le seuil exact est 0,5 G/L."
+    },
+    {
+     "l": "D",
+     "t": "< 1,5 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit du seuil biologique de la neutropénie simple, non de la neutropénie fébrile."
+    },
+    {
+     "l": "E",
+     "t": "< 2,0 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce chiffre ne correspond à aucun seuil de la définition ; la neutropénie débute sous 1,5 G/L."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "La neutropénie se définit biologiquement par des polynucléaires neutrophiles inférieurs à 1,5 G/L. Le risque infectieux devient majeur sous 0,5 G/L, et c'est ce seuil qui définit la neutropénie fébrile lorsqu'il s'associe à une fièvre.",
+   "raisonnement": "Ne pas confondre le seuil de la neutropénie (1,5 G/L) avec celui de la neutropénie fébrile (0,5 G/L). Le seuil de 0,1 G/L correspond à la neutropénie profonde, qui intervient dans le choix de la voie du traitement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0024",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous accueillez aux urgences un homme de 62 ans traité par chimiothérapie pour un lymphome, au neuvième jour du cycle. Il est asthénique et frissonne. Sa température est mesurée à 38,4 °C lors d'une seule prise, sa pression artérielle est à 118/72 mmHg. La NFS montre des polynucléaires neutrophiles à 0,3 G/L. Quel diagnostic retenez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "neutropénie fébrile",
+     "aplasie fébrile",
+     "neutropénie fébrile post-chimiothérapie",
+     "fièvre chez un neutropénique"
+    ],
+    "acceptables": [
+     "neutropénie",
+     "fièvre post-chimiothérapie",
+     "infection chez un neutropénique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "La neutropénie fébrile associe des polynucléaires neutrophiles inférieurs à 0,5 G/L et une fièvre. Une seule température à 38,3 °C ou plus suffit pour parler de fièvre ; à 38 °C, il faut deux mesures ou une durée de plus d'une heure.",
+   "raisonnement": "La température dépasse 38,3 °C en une mesure et les neutrophiles sont sous 0,5 G/L : les deux critères sont réunis. Le détail d'une mesure unique n'exclut pas le diagnostic ici.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0025",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous suivez en hôpital de jour une femme de 55 ans en cours de chimiothérapie, dont les polynucléaires neutrophiles sont à 0,3 G/L. Plusieurs prises de température sont notées par l'infirmière dans la matinée. Quels profils thermiques répondent à la définition de la fièvre dans ce contexte ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "38,1 °C en une seule mesure",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Entre 38 et 38,3 °C, une mesure isolée ne suffit pas ; il faut deux mesures ou une durée de plus d'une heure."
+    },
+    {
+     "l": "B",
+     "t": "38,3 °C en une seule mesure",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une seule température d'au moins 38,3 °C suffit pour définir la fièvre."
+    },
+    {
+     "l": "C",
+     "t": "37,8 °C pendant plus de deux heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La température doit atteindre au moins 38 °C ; une durée prolongée sous ce seuil ne définit pas la fièvre."
+    },
+    {
+     "l": "D",
+     "t": "38,0 °C à deux reprises",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une température d'au moins 38 °C relevée à deux reprises répond à la définition."
+    },
+    {
+     "l": "E",
+     "t": "38,0 °C pendant plus d'une heure",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une température d'au moins 38 °C maintenue plus d'une heure définit aussi la fièvre."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez le neutropénique, la fièvre est définie par une température d'au moins 38 °C à deux reprises ou pendant plus d'une heure, ou par une seule température d'au moins 38,3 °C. Les deux conditions de durée ou de répétition ne s'appliquent donc qu'aux valeurs comprises entre 38 et 38,3 °C.",
+   "raisonnement": "Le piège est de croire qu'une seule mesure à 38,1 °C suffit : en dessous de 38,3 °C, il faut deux mesures ou une durée supérieure à une heure. Une valeur inférieure à 38 °C ne définit jamais la fièvre, quelle que soit sa durée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0026",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel terrain favorise spécifiquement la cryptococcose ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "neutropénie < 0,5 G/L au-delà de 7 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce terrain favorise surtout l'aspergillose et la candidémie."
+    },
+    {
+     "l": "B",
+     "t": "cathéter veineux central",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est associé à la candidémie, notamment avec la nutrition parentérale."
+    },
+    {
+     "l": "C",
+     "t": "VIH avec CD4 < 100/mm³",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un taux de CD4 inférieur à 100/mm³ chez un patient VIH expose à la cryptococcose."
+    },
+    {
+     "l": "D",
+     "t": "chirurgie abdominale lourde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle favorise la candidémie, par la brèche digestive."
+    },
+    {
+     "l": "E",
+     "t": "corticothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle favorise la candidémie et la pneumocystose, pas la cryptococcose."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-02",
+    "rang": "B",
+    "libelle": "Connaître les facteurs de risque des principales infections fongiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chaque infection fongique invasive est associée à un terrain. La candidémie relève surtout de la réanimation, l'aspergillose de la neutropénie prolongée et des greffes, la pneumocystose du déficit cellulaire, la cryptococcose de l'infection par le VIH profondément immunodéprimée.",
+   "raisonnement": "La cryptococcose se rattache à l'infection par le VIH avec un taux de CD4 inférieur à 100/mm³. Les autres propositions sont des facteurs de risque de candidémie, d'aspergillose ou de pneumocystose.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0027",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge en réanimation un homme de 60 ans hospitalisé depuis trois semaines pour une péritonite postopératoire après laparotomie. Il reçoit une nutrition parentérale par cathéter veineux central et une antibiothérapie à large spectre. Il reste fébrile à 38,9 °C. Les polynucléaires neutrophiles sont à 6 G/L. Quelle infection fongique invasive redoutez-vous en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aspergillose invasive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle suppose une neutropénie prolongée ou une greffe, absentes ici."
+    },
+    {
+     "l": "B",
+     "t": "pneumocystose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève du déficit cellulaire (corticoïdes, VIH, greffes)."
+    },
+    {
+     "l": "C",
+     "t": "cryptococcose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est liée au VIH avec CD4 inférieurs à 100/mm³."
+    },
+    {
+     "l": "D",
+     "t": "candidémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chirurgie digestive, cathéter central, nutrition parentérale, antibiothérapie et séjour prolongé en réanimation sont des facteurs de risque de candidémie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-02",
+    "rang": "B",
+    "libelle": "Connaître les facteurs de risque des principales infections fongiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "La candidémie est l'infection fongique du patient de réanimation : cathéter veineux central, nutrition parentérale, antibiothérapie antérieure, chirurgie abdominale lourde, insuffisance rénale, séjour prolongé. L'aspergillose est liée à la neutropénie prolongée et aux greffes.",
+   "raisonnement": "Les indices sont la chirurgie digestive, le cathéter central, la nutrition parentérale et l'antibiothérapie. Les neutrophiles normaux écartent l'aspergillose liée à la neutropénie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0028",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 38 ans va recevoir une allogreffe de cellules souches pour une leucémie aiguë. Quelles sont les 3 infections fongiques invasives favorisées par ce type de greffe ? (3 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aspergillose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'allogreffe favorise l'aspergillose."
+    },
+    {
+     "l": "B",
+     "t": "cryptococcose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est associée au VIH avec CD4 inférieurs à 100/mm³, non à l'allogreffe."
+    },
+    {
+     "l": "C",
+     "t": "candidémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La candidémie fait partie des infections favorisées par l'allogreffe."
+    },
+    {
+     "l": "D",
+     "t": "pneumocystose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'allogreffe entraîne un déficit cellulaire qui favorise la pneumocystose."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-191-02",
+    "rang": "B",
+    "libelle": "Connaître les facteurs de risque des principales infections fongiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'allogreffe est un facteur de risque de candidémie, de pneumocystose et d'aspergillose. La greffe d'organe expose aux mêmes trois infections.",
+   "raisonnement": "Le piège est la cryptococcose, souvent rattachée par réflexe aux immunodéprimés : elle est ici associée au VIH avec CD4 inférieurs à 100/mm³, non à l'allogreffe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0029",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels caractérisent l'examen clinique d'un patient neutropénique fébrile ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "examen unique à l'admission",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'examen doit être répété, car les signes peuvent apparaître secondairement."
+    },
+    {
+     "l": "B",
+     "t": "examen du périnée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le périnée est examiné minutieusement car il constitue une porte d'entrée digestive basse."
+    },
+    {
+     "l": "C",
+     "t": "inspection des points d'insertion des cathéters",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les abords veineux sont une porte d'entrée cutanée fréquente."
+    },
+    {
+     "l": "D",
+     "t": "examen limité au site symptomatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'examen est complet, sur un patient déshabillé, tout le revêtement cutané et les muqueuses étant inspectés."
+    },
+    {
+     "l": "E",
+     "t": "examen des muqueuses buccale et génitale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. On recherche notamment une mucite."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-03",
+    "rang": "A",
+    "libelle": "Connaître les caractéristiques de l'examen clinique en cas de neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'examen peut être peu informatif au début. Il doit donc être minutieux, complet et répété, patient déshabillé : constantes, peau, muqueuses buccale et génitale, points d'insertion des cathéters, sonde urinaire, abdomen, périnée.",
+   "raisonnement": "Un examen limité à un site ou fait une seule fois expose à manquer une porte d'entrée discrète. Retenir la logique : complet, répété, avec périnée, muqueuses et dispositifs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0030",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous examinez aux urgences un homme de 58 ans en aplasie après une chimiothérapie, fébrile à 38,8 °C. Il ne se plaint de rien. L'auscultation pulmonaire, l'abdomen et la peau sont normaux, sans cathéter ni sonde. Quelle région anatomique devez-vous examiner minutieusement pour rechercher une porte d'entrée digestive basse ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "périnée",
+     "le périnée",
+     "région périnéale",
+     "examen du périnée"
+    ],
+    "acceptables": [
+     "région anale",
+     "anus",
+     "marge anale"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-03",
+    "rang": "A",
+    "libelle": "Connaître les caractéristiques de l'examen clinique en cas de neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez le neutropénique, le tube digestif est une porte d'entrée de la bouche à l'anus. L'examen comprend donc la cavité buccale et, à l'autre extrémité, le périnée.",
+   "raisonnement": "Après avoir vérifié poumons, abdomen et peau, l'extrémité basse du tube digestif reste à inspecter. Cette zone est facilement oubliée alors que l'examen est parfois pauvre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0031",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous examinez aux urgences une femme de 48 ans, neutropénique après une chimiothérapie pour un cancer du sein, fébrile à 38,6 °C. Elle ne se plaint de rien. Votre examen initial (auscultation, abdomen, peau) est normal et les constantes sont stables. Quelle est votre attitude concernant l'examen clinique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "examen unique, suffisant car normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un examen initial normal n'élimine pas une porte d'entrée ; l'examen est répété."
+    },
+    {
+     "l": "B",
+     "t": "examen limité aux signes fonctionnels",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les signes cliniques peuvent manquer ; on examine tous les sites, même sans plainte."
+    },
+    {
+     "l": "C",
+     "t": "examen complet répété au cours de la prise en charge",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'examen est complet et répété car les signes peuvent apparaître secondairement."
+    },
+    {
+     "l": "D",
+     "t": "examen centré sur la sphère respiratoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le poumon n'est qu'une des portes d'entrée ; le tube digestif et la peau sont aussi examinés."
+    },
+    {
+     "l": "E",
+     "t": "examen différé après les hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'examen fait partie de l'évaluation initiale, notamment des signes de gravité, et ne se diffère pas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-03",
+    "rang": "A",
+    "libelle": "Connaître les caractéristiques de l'examen clinique en cas de neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez le neutropénique fébrile, l'examen est parfois pauvre au début. L'absence de signe ne rassure donc pas : l'examen doit être minutieux, complet et répété.",
+   "raisonnement": "Un premier examen normal n'élimine pas un foyer en cours de constitution. La bonne attitude est de réexaminer régulièrement, en cherchant tous les sites, sans attendre de signe fonctionnel.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0032",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel agent infectieux est typiquement redouté en cas de déficit de l'immunité humorale (déficit immunitaire commun variable, anti-CD20, leucémie lymphoïde chronique) ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Pseudomonas aeruginosa",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est redouté surtout en cas de neutropénie prolongée."
+    },
+    {
+     "l": "B",
+     "t": "Pneumocystis jirovecii",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève du déficit de l'immunité cellulaire."
+    },
+    {
+     "l": "C",
+     "t": "cytomégalovirus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est typique du déficit cellulaire."
+    },
+    {
+     "l": "D",
+     "t": "Streptococcus pneumoniae",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le pneumocoque est une bactérie encapsulée typique du déficit humoral."
+    },
+    {
+     "l": "E",
+     "t": "Aspergillus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est lié à la neutropénie prolongée, aux greffes et au déficit cellulaire, non au déficit humoral."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-04",
+    "rang": "B",
+    "libelle": "Connaître les principaux agents pathogènes responsables d'infections en fonction du type de déficit immunitaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le déficit humoral laisse passer les bactéries extracellulaires encapsulées : pneumocoque, Haemophilus influenzae, méningocoque. Le déficit cellulaire expose plutôt aux agents intracellulaires, au CMV et à Pneumocystis.",
+   "raisonnement": "Associer déficit humoral et bactéries encapsulées. Les autres propositions correspondent à la neutropénie (Pseudomonas, Aspergillus) ou au déficit cellulaire (Pneumocystis, CMV).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0033",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous suivez une femme de 52 ans atteinte de lupus, traitée depuis deux ans par prednisone et un immunosuppresseur. Elle consulte pour une fièvre, une toux sèche et une dyspnée croissante depuis une semaine. Dans ce déficit de l'immunité cellulaire, quels sont les 2 agents infectieux les plus fréquents ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Pneumocystis jirovecii",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'un des deux agents les plus fréquents du déficit cellulaire."
+    },
+    {
+     "l": "B",
+     "t": "Toxoplasma gondii",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il intervient dans le déficit cellulaire mais est plus rare."
+    },
+    {
+     "l": "C",
+     "t": "Nocardia",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Bactérie intracellulaire possible dans ce déficit, mais plus rare."
+    },
+    {
+     "l": "D",
+     "t": "cytomégalovirus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le CMV est, avec Pneumocystis, l'agent le plus fréquent du déficit cellulaire."
+    },
+    {
+     "l": "E",
+     "t": "Aspergillus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est plus rare que le CMV et Pneumocystis dans ce déficit."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-191-04",
+    "rang": "B",
+    "libelle": "Connaître les principaux agents pathogènes responsables d'infections en fonction du type de déficit immunitaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans le déficit cellulaire (immunosuppresseurs, corticoïdes même à petites doses, VIH), les agents les plus fréquents sont le cytomégalovirus et Pneumocystis jirovecii. Toxoplasme, Aspergillus, Candida, Nocardia et le bacille tuberculeux sont plus rares.",
+   "raisonnement": "Les quatre autres agents existent bien dans ce déficit mais sont plus rares. La question demande les plus fréquents : cytomégalovirus et Pneumocystis.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0034",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 35 ans traité depuis six mois par un anticorps anti-C5. Il présente depuis quelques heures une fièvre à 39,5 °C, des frissons et des céphalées. Quel agent infectieux redoutez-vous en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Streptococcus pneumoniae",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est typique du déficit humoral et de l'asplénie ; sous anti-C5 c'est le méningocoque qui prédomine."
+    },
+    {
+     "l": "B",
+     "t": "Neisseria meningitidis",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le déficit en complément expose surtout au méningocoque."
+    },
+    {
+     "l": "C",
+     "t": "Pseudomonas aeruginosa",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est lié à la neutropénie profonde et prolongée."
+    },
+    {
+     "l": "D",
+     "t": "Pneumocystis jirovecii",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève du déficit cellulaire."
+    },
+    {
+     "l": "E",
+     "t": "cytomégalovirus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève aussi du déficit cellulaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-04",
+    "rang": "B",
+    "libelle": "Connaître les principaux agents pathogènes responsables d'infections en fonction du type de déficit immunitaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un déficit en complément, héréditaire ou induit par un anti-C5, expose aux bactéries encapsulées, surtout Neisseria meningitidis. Le déficit humoral et l'asplénie exposent plutôt au pneumocoque.",
+   "raisonnement": "Le piège est de répondre pneumocoque par réflexe pour une bactérie encapsulée. Le contexte anti-C5 oriente en premier vers le méningocoque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0035",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Quelles sont les 3 principales portes d'entrée de la fièvre du neutropénique ? (3 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "voies urinaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ECBU est réalisé, mais les voies urinaires ne font pas partie des trois portes d'entrée principales."
+    },
+    {
+     "l": "B",
+     "t": "tube digestif",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est considéré de la bouche à l'anus."
+    },
+    {
+     "l": "C",
+     "t": "sphère ORL",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La muqueuse buccale est rattachée au tube digestif ; la sphère ORL n'est pas l'une des trois portes."
+    },
+    {
+     "l": "D",
+     "t": "poumon",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le foyer pulmonaire est l'une des trois portes d'entrée."
+    },
+    {
+     "l": "E",
+     "t": "peau",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est favorisée par les abords veineux."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-191-05",
+    "rang": "A",
+    "libelle": "Citer les trois principales portes d'entrée de fièvre du neutropénique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan et l'examen du neutropénique fébrile s'organisent autour de trois sites : le poumon, le tube digestif (de la bouche à l'anus) et la peau, notamment par les cathéters.",
+   "raisonnement": "Retenir le moyen mnémotechnique tube digestif, peau (cathéters), poumon. Les voies urinaires et la sphère ORL sont des sites d'infection mais ne font pas partie des trois portes principales ; les lésions buccales relèvent du tube digestif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 58 ans en aplasie depuis trois jours après une chimiothérapie pour une leucémie aiguë, porteur d'un cathéter veineux central. Il est fébrile à 39 °C. Il n'a ni toux, ni diarrhée, mais le point d'insertion du cathéter est rouge et suintant. Quel agent est le plus probablement en cause via cette porte d'entrée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Pseudomonas aeruginosa",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est attendu surtout dans la neutropénie prolongée et profonde, ici l'aplasie dure depuis trois jours."
+    },
+    {
+     "l": "B",
+     "t": "Aspergillus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est lié à la neutropénie prolongée, avec une porte d'entrée respiratoire."
+    },
+    {
+     "l": "C",
+     "t": "staphylocoque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une porte d'entrée cutanée sur cathéter oriente vers les staphylocoques."
+    },
+    {
+     "l": "D",
+     "t": "Pneumocystis jirovecii",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève du déficit cellulaire et d'une atteinte pulmonaire."
+    },
+    {
+     "l": "E",
+     "t": "Haemophilus influenzae",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Bactérie encapsulée du déficit humoral, sans lien avec un cathéter."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-05",
+    "rang": "A",
+    "libelle": "Citer les trois principales portes d'entrée de fièvre du neutropénique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La peau, notamment à travers les abords veineux périphériques et centraux, constitue l'une des trois portes d'entrée du neutropénique. Les staphylocoques sont les germes surtout rencontrés en présence d'un cathéter.",
+   "raisonnement": "Une porte d'entrée cutanée liée à un cathéter oriente vers les staphylocoques. Pseudomonas et Aspergillus concernent plutôt la neutropénie prolongée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0037",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une femme de 66 ans neutropénique (neutrophiles à 0,2 G/L) après chimiothérapie, fébrile à 38,7 °C. Elle est eupnéique, sans toux ni douleur thoracique, saturation à 98 % en air ambiant, auscultation pulmonaire normale. Quel examen d'imagerie réalisez-vous pour explorer la porte d'entrée respiratoire ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "radiographie de thorax",
+     "radiographie thoracique",
+     "scanner thoracique sans injection",
+     "radiographie du thorax de face"
+    ],
+    "acceptables": [
+     "scanner thoracique",
+     "imagerie thoracique",
+     "scanner du thorax"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-05",
+    "rang": "A",
+    "libelle": "Citer les trois principales portes d'entrée de fièvre du neutropénique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le poumon est l'une des trois portes d'entrée du neutropénique fébrile. Une imagerie thoracique est réalisée chez tous : radiographie de thorax de face, ou scanner thoracique sans injection.",
+   "raisonnement": "Le piège est d'omettre l'imagerie en l'absence de signe respiratoire. Chez le neutropénique, l'examen clinique peut être pauvre : l'imagerie thoracique est réalisée malgré tout.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0038",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous êtes médecin aux urgences. Un homme de 64 ans, traité par chimiothérapie pour un myélome, consulte pour une fièvre à 38,5 °C et des frissons. Les polynucléaires neutrophiles sont à 0,2 G/L, aucun point d'appel n'est retrouvé et l'état hémodynamique est stable. Quelles mesures mettez-vous en œuvre immédiatement ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "attente des résultats des hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antibiothérapie est débutée sans attendre les résultats."
+    },
+    {
+     "l": "B",
+     "t": "hémocultures avant la première dose d'antibiotique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les hémocultures sont prélevées avant l'antibiothérapie, sans la retarder."
+    },
+    {
+     "l": "C",
+     "t": "surveillance de 48 heures sans antibiotique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de point d'appel ne rassure pas ; la neutropénie fébrile est une urgence thérapeutique."
+    },
+    {
+     "l": "D",
+     "t": "antibiothérapie intraveineuse à large spectre",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est débutée le plus tôt possible, adaptée à la profondeur de la neutropénie et aux facteurs de risque."
+    },
+    {
+     "l": "E",
+     "t": "antibiothérapie différée jusqu'au scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner thoraco-abdomino-pelvien est demandé en cas de fièvre persistante à 48 heures, et ne retarde pas le traitement."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-06",
+    "rang": "A",
+    "libelle": "Reconnaître le caractère urgent de la prise en charge thérapeutique d'une neutropénie fébrile et d'un patient immunodéprimé fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une neutropénie fébrile, les prélèvements microbiologiques appropriés (hémocultures au minimum) sont faits, puis l'antibiothérapie large est débutée aussitôt, sans attendre les résultats.",
+   "raisonnement": "Les prélèvements précèdent l'antibiotique mais ne doivent pas le retarder. Un tableau sans point d'appel et stable ne justifie ni attente ni abstention.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une femme de 47 ans transplantée rénale depuis huit mois, sous traitement immunosuppresseur. Elle a une fièvre à 38,4 °C et une toux depuis deux jours. Les polynucléaires neutrophiles sont à 4,5 G/L et l'état général est conservé. Quelle est votre attitude ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "retour à domicile sous antipyrétique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un immunodéprimé fébrile est une urgence ; la fièvre n'est pas banalisée."
+    },
+    {
+     "l": "B",
+     "t": "surveillance simple en l'absence de neutropénie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'urgence concerne tout immunodéprimé, pas seulement le neutropénique."
+    },
+    {
+     "l": "C",
+     "t": "urgence thérapeutique avec prélèvements adaptés au déficit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Tout immunodéprimé fébrile est une urgence, avec recherche d'agents correspondant au déficit cellulaire (dont Pneumocystis)."
+    },
+    {
+     "l": "D",
+     "t": "attente d'une fièvre persistante à 48 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le délai de 48 heures concerne la réévaluation d'une antibiothérapie déjà débutée."
+    },
+    {
+     "l": "E",
+     "t": "traitement ambulatoire par amoxicilline-acide clavulanique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce traitement oral n'est pas adapté à un immunodéprimé fébrile non évalué."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-06",
+    "rang": "A",
+    "libelle": "Reconnaître le caractère urgent de la prise en charge thérapeutique d'une neutropénie fébrile et d'un patient immunodéprimé fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Tout patient immunodéprimé fébrile, et pas seulement le neutropénique, relève d'une urgence. L'agent à rechercher dépend du type de déficit, qui est cellulaire chez le transplanté.",
+   "raisonnement": "Le piège est de réserver l'urgence aux neutropéniques. Des neutrophiles normaux et un bon état général ne justifient pas d'attendre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0040",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les agents infectieux suivants, lesquels sont attendus lors d'une neutropénie profonde et prolongée (au moins 7 jours) ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Pseudomonas aeruginosa",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est attendu en cas de neutropénie prolongée."
+    },
+    {
+     "l": "B",
+     "t": "Pneumocystis jirovecii",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève du déficit de l'immunité cellulaire."
+    },
+    {
+     "l": "C",
+     "t": "Aspergillus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'aspergillose est favorisée par la neutropénie prolongée."
+    },
+    {
+     "l": "D",
+     "t": "cytomégalovirus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève du déficit de l'immunité cellulaire."
+    },
+    {
+     "l": "E",
+     "t": "Candida",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La candidose invasive est attendue en cas de neutropénie profonde et prolongée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-07",
+    "rang": "B",
+    "libelle": "Citer les principaux agents infectieux responsables d'infection en fonction des situations d'immunodépression"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avant 7 jours de neutropénie, on attend surtout des entérobactéries et des cocci Gram positif. À partir de 7 jours, Pseudomonas aeruginosa, la candidose invasive et Aspergillus deviennent les cibles.",
+   "raisonnement": "La durée de la neutropénie fait basculer l'écologie. Cytomégalovirus et Pneumocystis appartiennent au déficit cellulaire, non à la neutropénie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0041",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous suivez en service de néphrologie un homme de 50 ans greffé rénal depuis 12 jours, sondé, sous traitement immunosuppresseur. Il est fébrile à 38,6 °C avec des brûlures mictionnelles. Parmi les infections suivantes, lesquelles sont les plus attendues à ce stade après la greffe ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "pneumopathie nosocomiale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les pneumopathies nosocomiales dominent la phase précoce."
+    },
+    {
+     "l": "B",
+     "t": "pneumocystose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est typique de la phase intermédiaire, entre 1 et 6 mois."
+    },
+    {
+     "l": "C",
+     "t": "infection urinaire nosocomiale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des infections de la phase précoce."
+    },
+    {
+     "l": "D",
+     "t": "réactivation du cytomégalovirus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le CMV s'observe surtout lors du déficit cellulaire majeur de la phase intermédiaire."
+    },
+    {
+     "l": "E",
+     "t": "toxoplasmose acquise via le greffon",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle s'observe dans la phase précoce, par transmission par le greffon."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-07",
+    "rang": "B",
+    "libelle": "Citer les principaux agents infectieux responsables d'infection en fonction des situations d'immunodépression"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez le transplanté d'organe, les infections dépendent du délai. Avant 1 mois, elles sont surtout nosocomiales (pneumopathies, infections urinaires) avec la toxoplasmose acquise par le greffon. Entre 1 et 6 mois, le déficit cellulaire domine : CMV, Pneumocystis, réactivation de toxoplasmose.",
+   "raisonnement": "Le délai de 12 jours place le patient dans la phase précoce. Pneumocystose et réactivation du CMV sont des infections de la phase intermédiaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0042",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 59 ans traitée depuis un an par anti-TNF pour une polyarthrite rhumatoïde. Elle présente depuis trois semaines une fièvre persistante, une toux et un amaigrissement. Quel agent infectieux est spécifiquement favorisé par ce traitement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Streptococcus pneumoniae",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est typique du déficit humoral et de l'asplénie."
+    },
+    {
+     "l": "B",
+     "t": "Pseudomonas aeruginosa",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est lié à la neutropénie prolongée."
+    },
+    {
+     "l": "C",
+     "t": "Pneumocystis jirovecii",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est associé aux corticoïdes, au VIH et aux greffes, non spécifiquement aux anti-TNF."
+    },
+    {
+     "l": "D",
+     "t": "Aspergillus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est lié à la neutropénie prolongée et aux greffes."
+    },
+    {
+     "l": "E",
+     "t": "Mycobacterium tuberculosis",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tuberculose est spécifiquement favorisée par les anti-TNF."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-07",
+    "rang": "B",
+    "libelle": "Citer les principaux agents infectieux responsables d'infection en fonction des situations d'immunodépression"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans le déficit cellulaire, les mycobactéries font partie des bactéries intracellulaires redoutées. Le bacille tuberculeux est spécifiquement associé aux anti-TNF. Le pneumocoque relève du déficit humoral.",
+   "raisonnement": "Les anti-TNF affectent l'immunité cellulaire et conduisent à penser à la tuberculose. Pneumocystis, également cellulaire, est lié aux corticoïdes, au VIH et aux greffes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0043",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un patient neutropénique fébrile, porteur d'un cathéter veineux central, est admis en hématologie. Quels examens réalisez-vous avant la première dose d'antibiotique ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hémocultures périphériques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles sont systématiques avant l'antibiotique."
+    },
+    {
+     "l": "B",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est demandé en cas de fièvre persistante à 48 heures, non en première intention."
+    },
+    {
+     "l": "C",
+     "t": "hémocultures sur le cathéter central",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En présence d'un cathéter veineux central, on associe des hémocultures prélevées sur celui-ci."
+    },
+    {
+     "l": "D",
+     "t": "antigénémie aspergillaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée à la fièvre persistante à 48 heures avec neutropénie d'au moins 7 jours."
+    },
+    {
+     "l": "E",
+     "t": "examen cytobactériologique des urines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ECBU fait partie du bilan initial."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à effectuer chez le neutropénique fébrile en fonction de l'orientation clinique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avant tout antibiotique, on prélève des hémocultures aéro-anaérobies périphériques, et centrales en cas de cathéter veineux central, ainsi qu'un ECBU. Le scanner thoraco-abdomino-pelvien et le bilan fongique sont réservés à la fièvre persistante à 48 heures.",
+   "raisonnement": "Distinguer le bilan initial du bilan de réévaluation. Les prélèvements ne doivent pas retarder l'antibiothérapie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0044",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 63 ans neutropénique fébrile (neutrophiles à 0,2 G/L), récemment traité par amoxicilline-acide clavulanique pour une bronchite. Il présente depuis 24 heures une diarrhée liquide abondante, sans toux. Quels sont les 2 examens à demander en complément pour explorer ce point d'appel ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "examen cytobactériologique des crachats",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est demandé en cas de symptômes respiratoires, absents ici."
+    },
+    {
+     "l": "B",
+     "t": "coproculture",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est demandée devant toute diarrhée."
+    },
+    {
+     "l": "C",
+     "t": "recherche de Clostridioides difficile",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'antibiothérapie préalable la justifie."
+    },
+    {
+     "l": "D",
+     "t": "PCR des virus respiratoires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne les symptômes respiratoires en période épidémique."
+    },
+    {
+     "l": "E",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé à la fièvre persistante à 48 heures d'antibiothérapie."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-191-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à effectuer chez le neutropénique fébrile en fonction de l'orientation clinique"
+   },
+   "hors_objectifs": null,
+   "contexte": "En cas de diarrhée chez le neutropénique fébrile, on réalise une coproculture, et on recherche Clostridioides difficile si une antibiothérapie a été prise auparavant. Les prélèvements respiratoires sont réservés aux symptômes respiratoires.",
+   "raisonnement": "Choisir les examens correspondant au point d'appel digestif. L'antibiothérapie récente justifie la recherche de Clostridioides difficile.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0045",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez une femme de 44 ans en aplasie après chimiothérapie, avec des neutrophiles à 0,2 G/L depuis trois jours et une sortie d'aplasie attendue dans deux à trois jours. Elle reste fébrile malgré 48 heures de pipéracilline-tazobactam, sans point d'appel, hémocultures négatives. Quel examen demandez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "antigénémie aspergillaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux neutropénies d'au moins 7 jours."
+    },
+    {
+     "l": "B",
+     "t": "dosage des β-D-glucanes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'adresse aux neutropénies d'au moins 7 jours."
+    },
+    {
+     "l": "C",
+     "t": "hémocultures mycologiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles sont indiquées en cas de neutropénie d'au moins 7 jours."
+    },
+    {
+     "l": "D",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche un foyer profond en cas de fièvre persistante à 48 heures."
+    },
+    {
+     "l": "E",
+     "t": "ponction lombaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie du bilan de la fièvre persistante du neutropénique en l'absence de signe d'orientation."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à effectuer chez le neutropénique fébrile en fonction de l'orientation clinique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Lorsque la fièvre persiste à 48 heures d'antibiothérapie probabiliste, on réalise un scanner thoraco-abdomino-pelvien pour chercher un foyer profond. Le bilan fongique s'y ajoute seulement si la neutropénie dure au moins 7 jours.",
+   "raisonnement": "La neutropénie prévisible est inférieure à 7 jours : le scanner suffit et le bilan fongique n'est pas indiqué.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0046",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Quelles molécules sont recommandées comme β-lactamine à large spectre active sur Pseudomonas aeruginosa, par voie intraveineuse, chez un neutropénique fébrile ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ceftriaxone",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas le choix du neutropénique ; elle est utilisée chez l'asplénique fébrile."
+    },
+    {
+     "l": "B",
+     "t": "pipéracilline-tazobactam",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'une des deux β-lactamines anti-Pseudomonas de référence."
+    },
+    {
+     "l": "C",
+     "t": "amoxicilline-acide clavulanique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est utilisée que dans le schéma oral des situations de bas risque."
+    },
+    {
+     "l": "D",
+     "t": "céfépime",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'autre β-lactamine anti-Pseudomonas de référence."
+    },
+    {
+     "l": "E",
+     "t": "céfotaxime",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est utilisé chez l'asplénique fébrile, non chez le neutropénique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-09",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement antibiotique de la neutropénie fébrile, en fonction de sa profondeur"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement de référence est une β-lactamine à large spectre active sur Pseudomonas aeruginosa, par voie intraveineuse et en urgence : pipéracilline-tazobactam ou céfépime. La céphalosporine de troisième génération est le traitement de l'asplénique fébrile.",
+   "raisonnement": "Les céphalosporines de troisième génération (ceftriaxone, céfotaxime) ne sont pas anti-Pseudomonas. L'amoxicilline-acide clavulanique n'est utilisée que dans le schéma oral de bas risque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0047",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge à l'hôpital un homme de 57 ans neutropénique fébrile (neutrophiles à 0,1 G/L) après chimiothérapie. Il est confus, sa pression artérielle est à 80/45 mmHg, sa fréquence cardiaque à 125/min, sa diurèse de 200 mL sur 12 heures. Les hémocultures sont prélevées. Quelle antibiothérapie débutez-vous immédiatement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "pipéracilline-tazobactam IV seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les signes de gravité imposent d'y associer un aminoside."
+    },
+    {
+     "l": "B",
+     "t": "pipéracilline-tazobactam IV associée à la vancomycine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vancomycine est réservée aux infections cutanées, de cathéter ou à SARM, sans lien avec la gravité."
+    },
+    {
+     "l": "C",
+     "t": "amoxicilline-acide clavulanique avec ciprofloxacine par voie orale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le schéma oral exige l'absence de signe de gravité et une neutropénie non profonde."
+    },
+    {
+     "l": "D",
+     "t": "ceftriaxone IV seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La ceftriaxone n'est pas active sur Pseudomonas et n'est pas le choix chez le neutropénique."
+    },
+    {
+     "l": "E",
+     "t": "pipéracilline-tazobactam IV associée à un aminoside",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le signe de gravité impose l'ajout d'un aminoside à la β-lactamine anti-Pseudomonas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-09",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement antibiotique de la neutropénie fébrile, en fonction de sa profondeur"
+   },
+   "hors_objectifs": null,
+   "contexte": "La base du traitement est une β-lactamine anti-Pseudomonas par voie intraveineuse. On y ajoute un aminoside en cas de signe de gravité ou de suspicion de bacille Gram négatif multirésistant, et la vancomycine seulement en cas d'infection cutanée, de cathéter ou de SARM.",
+   "raisonnement": "L'hypotension, la confusion, la tachycardie et l'oligurie sont des signes de gravité : aminoside associé. Aucun élément cutané ou de cathéter ne justifie la vancomycine ; la voie orale est exclue.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0048",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous suivez une femme de 70 ans atteinte d'une insuffisance respiratoire chronique, en chimiothérapie. Elle est fébrile à 38,5 °C, neutrophiles à 0,4 G/L, durée prévisible de la neutropénie de quatre jours. Sa pression artérielle est normale, sans intolérance digestive. Par quelle voie administrez-vous l'antibiothérapie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "voie intraveineuse",
+     "intraveineuse",
+     "voie veineuse",
+     "par voie intraveineuse"
+    ],
+    "acceptables": [
+     "perfusion",
+     "voie parentérale"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-09",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement antibiotique de la neutropénie fébrile, en fonction de sa profondeur"
+   },
+   "hors_objectifs": null,
+   "contexte": "La voie orale n'est envisageable que si tous les critères sont réunis : neutrophiles d'au moins 0,1 G/L, durée inférieure à 7 jours, aucun signe de gravité, aucun antécédent à risque (insuffisance respiratoire chronique par exemple), aucune intolérance digestive.",
+   "raisonnement": "Tous les critères sont favorables sauf un : l'insuffisance respiratoire chronique est un antécédent à risque. Il suffit d'un seul critère manquant pour écarter la voie orale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0049",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel germe est le plus souvent responsable de l'infection fulminante postsplénectomie (OPSI) ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "pneumocoque",
+     "le pneumocoque",
+     "Streptococcus pneumoniae"
+    ],
+    "acceptables": [
+     "bactérie encapsulée",
+     "germe encapsulé"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-10",
+    "rang": "B",
+    "libelle": "Connaître les grands principes de la prévention du risque infecieux chez l'asplénique et le traitement d'urgence de l'asplénique fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'asplénie, par splénectomie ou asplénie fonctionnelle comme la drépanocytose, supprime l'élimination des bactéries encapsulées. L'OPSI est une infection fulgurante, le plus souvent due au pneumocoque.",
+   "raisonnement": "Rattacher asplénie et pneumocoque. Cela justifie l'antibiothérapie d'urgence et la vaccination antipneumococcique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 28,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0050",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 45 ans qui sera splénectomisé dans quatre semaines. Il vous interroge sur la prévention du risque infectieux. Quelles mesures recommandez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "interdiction de tous les vaccins vivants",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'asplénique peut recevoir les vaccins vivants, contrairement aux autres immunodéprimés."
+    },
+    {
+     "l": "B",
+     "t": "vaccination contre Haemophilus influenzae b",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est recommandée, en une seule injection."
+    },
+    {
+     "l": "C",
+     "t": "ciprofloxacine au long cours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antibioprophylaxie de l'asplénique repose sur la pénicilline V."
+    },
+    {
+     "l": "D",
+     "t": "vaccination antiméningococcique ACWY et B",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des vaccinations spécifiques de l'asplénique."
+    },
+    {
+     "l": "E",
+     "t": "pénicilline V en antibioprophylaxie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est prescrite pendant au moins 2 ans après la splénectomie chez l'adulte."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-10",
+    "rang": "B",
+    "libelle": "Connaître les grands principes de la prévention du risque infecieux chez l'asplénique et le traitement d'urgence de l'asplénique fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "La prévention chez l'asplénique comprend trois volets : vaccinations (pneumocoque, méningocoques ACWY et B, Haemophilus influenzae b, grippe annuelle, au moins 2 semaines avant une splénectomie programmée), antibioprophylaxie par pénicilline V, éducation (consultation en urgence si fièvre, carte).",
+   "raisonnement": "Les vaccins vivants ne sont pas contre-indiqués chez l'asplénique, exception aux règles de l'immunodéprimé. L'antibioprophylaxie repose sur la pénicilline V.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 29,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0051",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin aux urgences. Un homme de 32 ans drépanocytaire consulte pour une fièvre à 39 °C et des frissons depuis six heures. Il n'a ni toux, ni diarrhée, ni point d'appel, ses constantes sont stables. Il est à jour de ses vaccins et prend de la pénicilline V. Quelle est votre prise en charge ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "poursuite de la pénicilline V et surveillance à domicile",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prophylaxie ne remplace pas un traitement curatif et la fièvre est une urgence."
+    },
+    {
+     "l": "B",
+     "t": "attente des résultats des hémocultures avant antibiotique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. On prélève puis on traite aussitôt, sans attendre les résultats."
+    },
+    {
+     "l": "C",
+     "t": "antipyrétique seul avec contrôle à 48 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le risque d'infection fulminante interdit toute temporisation."
+    },
+    {
+     "l": "D",
+     "t": "amoxicilline-acide clavulanique par voie orale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement doit être parentéral et actif sur les encapsulés, en urgence."
+    },
+    {
+     "l": "E",
+     "t": "prélèvements puis ceftriaxone ou céfotaxime parentérale en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la céphalosporine de troisième génération parentérale, active sur le pneumocoque."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-10",
+    "rang": "B",
+    "libelle": "Connaître les grands principes de la prévention du risque infecieux chez l'asplénique et le traitement d'urgence de l'asplénique fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez un asplénique, y compris fonctionnel comme dans la drépanocytose, toute fièvre est une urgence thérapeutique en raison du risque d'OPSI. Après prélèvements microbiologiques, on administre en urgence une céphalosporine de troisième génération parentérale (céfotaxime ou ceftriaxone).",
+   "raisonnement": "Les vaccins et la pénicilline V ne protègent pas totalement et ne dispensent pas du traitement d'urgence. L'absence de point d'appel ne rassure pas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 30,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0052",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Quels vaccins sont contre-indiqués chez un patient sous immunosuppresseur en raison de leur caractère vivant atténué ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ROR",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Vaccin vivant atténué, contre-indiqué."
+    },
+    {
+     "l": "B",
+     "t": "vaccin antigrippal inactivé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La grippe annuelle est recommandée pour tous les immunodéprimés."
+    },
+    {
+     "l": "C",
+     "t": "vaccin antipneumococcique conjugué",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas un vaccin vivant et il est recommandé selon le déficit."
+    },
+    {
+     "l": "D",
+     "t": "BCG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Vaccin vivant atténué, contre-indiqué."
+    },
+    {
+     "l": "E",
+     "t": "vaccin contre la fièvre jaune",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Vaccin vivant atténué, contre-indiqué."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-11",
+    "rang": "B",
+    "libelle": "Connaître les indications et contre-indications vaccinales chez l'immunodéprimé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'immunodéprimé, les vaccins vivants atténués exposent à une maladie vaccinale : ROR, BCG, polio oral, fièvre jaune, varicelle. Le calendrier à jour et la grippe annuelle sont indiqués pour tous.",
+   "raisonnement": "Distinguer vaccins vivants (contre-indiqués) et vaccins inactivés ou conjugués (recommandés).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 31,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0053",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez en consultation une femme de 34 ans vivant avec le VIH, dont les CD4 sont à 150/mm³. Son calendrier vaccinal est à jour. Elle prépare un voyage en zone tropicale dans deux mois. Quel vaccin pouvez-vous lui administrer ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vaccin contre la fièvre jaune",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Vaccin vivant, contre-indiqué car les CD4 sont inférieurs à 200/mm³."
+    },
+    {
+     "l": "B",
+     "t": "ROR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Vaccin vivant, contre-indiqué à ce taux de CD4."
+    },
+    {
+     "l": "C",
+     "t": "BCG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Vaccin vivant, contre-indiqué à ce taux de CD4."
+    },
+    {
+     "l": "D",
+     "t": "vaccin contre la varicelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Vaccin vivant, contre-indiqué à ce taux de CD4."
+    },
+    {
+     "l": "E",
+     "t": "vaccin antigrippal annuel",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La grippe annuelle est indiquée chez tous les immunodéprimés."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-11",
+    "rang": "B",
+    "libelle": "Connaître les indications et contre-indications vaccinales chez l'immunodéprimé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez la personne vivant avec le VIH, les vaccins vivants sont contre-indiqués si les CD4 sont inférieurs à 0,2 G/L (200/mm³). La grippe annuelle et les vaccins du calendrier sont indiqués.",
+   "raisonnement": "Avec 150 CD4/mm³, le seuil est franchi : aucun vaccin vivant. Seul le vaccin antigrippal inactivé est possible parmi les propositions.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 32,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0054",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 29 ans splénectomisé pour traumatisme il y a six mois, vacciné selon les recommandations. Il part en zone d'endémie de fièvre jaune. Le vaccin vivant atténué contre la fièvre jaune est-il autorisé chez lui ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "oui",
+     "oui, il est autorisé",
+     "autorisé"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-11",
+    "rang": "B",
+    "libelle": "Connaître les indications et contre-indications vaccinales chez l'immunodéprimé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les vaccins vivants sont contre-indiqués chez l'immunodéprimé, avec une exception : l'asplénie, où ils sont autorisés. L'asplénique peut donc recevoir tous les vaccins.",
+   "raisonnement": "Le piège est d'étendre la contre-indication à tout patient à risque infectieux. L'asplénie n'altère pas l'immunité cellulaire au point de contre-indiquer les vaccins vivants.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-apprentissage",
+    "n": 33,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0055",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes interne dans un service d'hématologie. L'infirmière vous signale plusieurs patients sous chimiothérapie, chacun avec une mesure de température et une NFS. Lequel présente une neutropénie fébrile ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "température à 38,4 °C en une mesure, PNN à 0,3 G/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une seule température ≥ 38,3 °C suffit, et les PNN sont inférieurs à 0,5 G/L."
+    },
+    {
+     "l": "B",
+     "t": "température à 38,1 °C en une mesure, PNN à 0,3 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une température entre 38 et 38,3 °C n'est de la fièvre que si elle est retrouvée à deux reprises ou pendant plus d'une heure."
+    },
+    {
+     "l": "C",
+     "t": "température à 38,6 °C en une mesure, PNN à 1,2 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fièvre est avérée, mais des PNN à 1,2 G/L sont au-dessus du seuil de 0,5 G/L qui définit la neutropénie fébrile."
+    },
+    {
+     "l": "D",
+     "t": "température à 37,9 °C à deux reprises, PNN à 0,2 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une température inférieure à 38 °C ne répond pas à la définition de la fièvre, même répétée."
+    },
+    {
+     "l": "E",
+     "t": "température à 38,2 °C en une mesure, PNN à 0,4 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une mesure unique doit atteindre 38,3 °C ; à 38,2 °C il faudrait une seconde mesure ou une durée de plus d'une heure."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "La neutropénie se définit par des PNN inférieurs à 1,5 G/L, mais la neutropénie fébrile associe de la fièvre à des PNN inférieurs à 0,5 G/L. La fièvre correspond à une température ≥ 38,3 °C en une mesure, ou ≥ 38 °C à deux reprises ou pendant plus d'une heure.",
+   "raisonnement": "Vérifier séparément la température (une mesure à 38,3 °C ou deux à 38 °C) puis le seuil de PNN de 0,5 G/L. Le piège est de valider la fièvre sur une valeur isolée trop basse, ou de se contenter de la neutropénie à 1,5 G/L.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0056",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous examinez dans un service d'hématologie une patiente de 60 ans, sous chimiothérapie, porteuse d'une chambre implantable. Elle a 38,7 °C et des PNN à 0,2 G/L. Elle ne se plaint de rien et l'interrogatoire est pauvre. Parmi les éléments suivants, lesquels font partie de l'examen clinique à réaliser ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "inspection des points d'insertion du cathéter",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les abords veineux sont une porte d'entrée cutanée, notamment pour les staphylocoques."
+    },
+    {
+     "l": "B",
+     "t": "examen minutieux du périnée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le périnée est la porte d'entrée digestive basse et doit être examiné avec soin."
+    },
+    {
+     "l": "C",
+     "t": "auscultation cardiaque à la recherche d'un souffle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'apparition d'un souffle fait partie de l'examen cardiovasculaire du neutropénique fébrile."
+    },
+    {
+     "l": "D",
+     "t": "examen limité à la première évaluation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'examen peut être peu informatif au début ; il doit être répété."
+    },
+    {
+     "l": "E",
+     "t": "inspection cutanée limitée aux zones douloureuses",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il faut examiner tout le revêtement cutané, patient déshabillé, ainsi que les muqueuses buccale et génitale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-03",
+    "rang": "A",
+    "libelle": "Connaître les caractéristiques de l'examen clinique en cas de neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez le neutropénique fébrile, l'examen est initialement peu informatif. Il doit être minutieux, complet et répété, sur un patient déshabillé : constantes, peau et muqueuses, sites d'insertion des cathéters, sonde urinaire, auscultations, abdomen et périnée.",
+   "raisonnement": "L'absence de plainte ne rassure pas : l'examen couvre tous les sites, y compris ceux qu'on oublie volontiers (périnée, cathéter). Les distracteurs restreignent l'examen dans l'espace ou dans le temps.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0057",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un patient neutropénique fébrile. Les trois principales portes d'entrée de la fièvre sont la peau (favorisée par les abords veineux), le poumon et un troisième site. Quel est ce site ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "tube digestif",
+     "le tube digestif",
+     "appareil digestif",
+     "voie digestive",
+     "porte d'entrée digestive",
+     "digestif"
+    ],
+    "acceptables": [
+     "bouche à l'anus",
+     "muqueuses digestives",
+     "intestin",
+     "mucite"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-05",
+    "rang": "A",
+    "libelle": "Citer les trois principales portes d'entrée de fièvre du neutropénique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les trois portes d'entrée du neutropénique fébrile sont le tube digestif (de la bouche à l'anus), la peau avec les cathéters, et le poumon. L'examen clinique et le bilan s'organisent autour de ces trois sites.",
+   "raisonnement": "Le troisième site est le tube digestif, qui comprend la bouche (mucite), l'intestin (entérocolite) et le périnée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0058",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine générale des patients souhaitant une vaccination par le ROR avant un voyage. Chez quel patient ce vaccin est-il autorisé ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "patient splénectomisé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'asplénie est l'exception : tous les vaccins, y compris vivants, sont autorisés."
+    },
+    {
+     "l": "B",
+     "t": "patient vivant avec le VIH, CD4 à 150/mm³",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les vaccins vivants sont contre-indiqués dans le VIH quand les CD4 sont inférieurs à 200/mm³."
+    },
+    {
+     "l": "C",
+     "t": "patient sous prednisone 15 mg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une corticothérapie supérieure à 10 mg/j d'équivalent prednisone contre-indique les vaccins vivants chez l'adulte."
+    },
+    {
+     "l": "D",
+     "t": "patient greffé rénal sous immunosuppresseurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un traitement immunosuppresseur contre-indique les vaccins vivants atténués."
+    },
+    {
+     "l": "E",
+     "t": "patient atteint d'un DICV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un déficit immunitaire primitif contre-indique les vaccins vivants."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-11",
+    "rang": "B",
+    "libelle": "Connaître les indications et contre-indications vaccinales chez l'immunodéprimé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les vaccins vivants atténués (ROR, BCG, polio oral, fièvre jaune, varicelle) sont contre-indiqués en cas de déficit immunitaire primitif ou secondaire, d'immunosuppresseur, de corticoïdes à plus de 10 mg/j de prednisone ou de VIH avec CD4 < 200/mm³. L'asplénie fait exception.",
+   "raisonnement": "Passer chaque terrain au crible des situations contre-indiquées. Le piège est d'étendre la contre-indication à l'asplénique, qui est pourtant immunodéprimé vis-à-vis des encapsulés.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0059",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "191-D01",
+   "enonce": "Une NFS réalisée ce matin montre des PNN à 0,05 G/L. Quel est votre diagnostic ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "neutropénie fébrile",
+     "aplasie fébrile",
+     "aplasie fébrile post-chimiothérapie",
+     "neutropénie fébrile post-chimiothérapie"
+    ],
+    "acceptables": [
+     "fièvre chez un neutropénique",
+     "fièvre en aplasie",
+     "fièvre chez un patient neutropénique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la neutropénie fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "La neutropénie fébrile associe une fièvre (≥ 38,3 °C en une mesure) à des PNN inférieurs à 0,5 G/L. C'est une urgence thérapeutique.",
+   "raisonnement": "Une température à 38,7 °C en une mesure suffit, et les PNN sont très inférieurs à 0,5 G/L. Le terrain d'aplasie post-chimiothérapie complète le tableau.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0060",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "191-D01",
+   "enonce": "Vous décidez de débuter immédiatement la prise en charge. Quels examens réalisez-vous avant la première dose d'antibiotique ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hémocultures aéro-anaérobies périphériques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les hémocultures sont le prélèvement minimal à faire avant toute antibiothérapie."
+    },
+    {
+     "l": "B",
+     "t": "hémocultures sur le cathéter central",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En présence d'un cathéter veineux central, les hémocultures sont prélevées à la fois en périphérie et sur le cathéter."
+    },
+    {
+     "l": "C",
+     "t": "ECBU",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ECBU fait partie des prélèvements du bilan initial, même sans signe urinaire."
+    },
+    {
+     "l": "D",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé à la fièvre persistante après 48 heures d'antibiothérapie."
+    },
+    {
+     "l": "E",
+     "t": "antigénémie aspergillaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bilan fongique est demandé si la fièvre persiste à 48 heures et que la neutropénie dure au moins 7 jours."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à effectuer chez le neutropénique fébrile en fonction de l'orientation clinique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avant toute antibiothérapie, on réalise des hémocultures périphériques (et centrales si cathéter central) et un ECBU, avec NFS, CRP, bilan d'hémostase, ionogramme, bilans rénal et hépatique et imagerie thoracique. Le bilan ne doit jamais retarder l'antibiotique.",
+   "raisonnement": "Distinguer le bilan initial du bilan de réévaluation à 48 heures. Deux examens (scanner TAP, bilan fongique) sont de bonnes actions au mauvais moment.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0061",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "191-D01",
+   "enonce": "Les prélèvements sont faits. Le patient est pâle et marbré, avec une PA à 85/50 mmHg, une FC à 125/min, une FR à 26/min et une diurèse diminuée. L'orifice du cathéter est propre et il n'a ni portage connu de SARM ni antécédent de BMR. Quels sont les 2 antibiotiques à administrer en urgence ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "pipéracilline-tazobactam par voie IV",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une β-lactamine à large spectre active sur Pseudomonas aeruginosa, base du traitement du neutropénique fébrile."
+    },
+    {
+     "l": "B",
+     "t": "aminoside par voie IV",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un signe de gravité impose d'associer un aminoside à la β-lactamine."
+    },
+    {
+     "l": "C",
+     "t": "vancomycine par voie IV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est indiquée qu'en cas d'infection cutanée, d'infection de cathéter ou de colonisation à SARM, ce qui n'est pas le cas ici."
+    },
+    {
+     "l": "D",
+     "t": "ceftriaxone par voie IV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La C3G est le traitement de l'asplénique fébrile ; le neutropénique reçoit une β-lactamine anti-Pseudomonas."
+    },
+    {
+     "l": "E",
+     "t": "amoxicilline-acide clavulanique par voie orale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La voie orale est exclue en cas de neutropénie profonde (PNN < 0,1 G/L), de signe de gravité ou de neutropénie d'au moins 7 jours."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-191-06",
+    "rang": "A",
+    "libelle": "Reconnaître le caractère urgent de la prise en charge thérapeutique d'une neutropénie fébrile et d'un patient immunodéprimé fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le neutropénique fébrile reçoit en urgence, après hémocultures, pipéracilline-tazobactam ou céfépime IV. On ajoute un aminoside en cas de signe de gravité ou de BGN multirésistant, et la vancomycine en cas de peau, cathéter ou SARM.",
+   "raisonnement": "Repérer le choc (PA, FC, FR, diurèse) : il impose l'aminoside. L'orifice du cathéter propre et l'absence de SARM écartent la vancomycine. Le piège est d'associer systématiquement les deux ajouts.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0062",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "191-D01",
+   "enonce": "Quarante-huit heures plus tard, l'état hémodynamique est stabilisé, mais le patient reste fébrile à 38,9 °C sous traitement. Il n'a ni toux, ni diarrhée, ni point d'appel. Les PNN sont à 0,05 G/L et l'aplasie doit encore durer 10 jours. Quels sont les 4 éléments à mettre en œuvre à ce stade ? (4 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche un foyer profond en cas de fièvre persistante à 48 heures."
+    },
+    {
+     "l": "B",
+     "t": "antigénémie aspergillaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est demandée si la fièvre persiste et que la neutropénie dure au moins 7 jours."
+    },
+    {
+     "l": "C",
+     "t": "dosage des β-D-glucanes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie du bilan fongique d'une neutropénie prolongée fébrile."
+    },
+    {
+     "l": "D",
+     "t": "hémocultures mycologiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles complètent la recherche d'infection fongique en cas de neutropénie d'au moins 7 jours."
+    },
+    {
+     "l": "E",
+     "t": "coproculture",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est demandée qu'en présence d'une diarrhée, absente ici."
+    },
+    {
+     "l": "F",
+     "t": "ECBC",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé aux symptômes respiratoires, absents ici."
+    },
+    {
+     "l": "G",
+     "t": "PCR des virus respiratoires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'adresse aux symptômes respiratoires en période épidémique, ce qui n'est pas le cas."
+    },
+    {
+     "l": "H",
+     "t": "recherche de Clostridioides difficile",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne la diarrhée après antibiothérapie préalable."
+    },
+    {
+     "l": "I",
+     "t": "arrêt de l'antibiothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antibiothérapie est maintenue pendant toute la durée de la neutropénie."
+    },
+    {
+     "l": "J",
+     "t": "relais par antibiothérapie orale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La voie orale est exclue en cas de neutropénie profonde (PNN < 0,1 G/L) et d'aplasie d'au moins 7 jours."
+    },
+    {
+     "l": "K",
+     "t": "recherche de Pneumocystis jirovecii",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne le déficit cellulaire, non la neutropénie."
+    },
+    {
+     "l": "L",
+     "t": "scanner cérébral",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun signe neurologique ne l'oriente et il ne fait pas partie du bilan d'une fièvre persistante du neutropénique."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-191-08",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à effectuer chez le neutropénique fébrile en fonction de l'orientation clinique"
+   },
+   "hors_objectifs": null,
+   "contexte": "En cas de fièvre persistante à 48 heures d'antibiothérapie probabiliste, on réalise un scanner thoraco-abdomino-pelvien. Si la neutropénie dure au moins 7 jours, on y ajoute antigénémie aspergillaire, β-D-glucanes et hémocultures mycologiques.",
+   "raisonnement": "Deux critères déclenchent le bilan fongique : fièvre à 48 heures et neutropénie d'au moins 7 jours. Les examens ciblés sur un symptôme (toux, diarrhée) ne sont pas indiqués faute de point d'appel.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0063",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "191-D01",
+   "enonce": "Trois semaines plus tard, les PNN sont remontés à 1,8 G/L. Le patient est apyrexique depuis 24 heures et aucun germe n'a été isolé. Quelle est votre conduite concernant l'antibiothérapie ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "arrêt immédiat dès la sortie d'aplasie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans documentation, l'antibiothérapie est poursuivie au moins 48 heures après l'apyrexie."
+    },
+    {
+     "l": "B",
+     "t": "poursuite au moins 48 heures après l'apyrexie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la règle à la sortie d'aplasie en l'absence de documentation microbiologique."
+    },
+    {
+     "l": "C",
+     "t": "arrêt après 24 heures d'apyrexie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce délai est trop court : il faut au moins 48 heures d'apyrexie."
+    },
+    {
+     "l": "D",
+     "t": "poursuite jusqu'à normalisation de la CRP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CRP ne conditionne pas l'arrêt ; ce sont la sortie d'aplasie et l'apyrexie."
+    },
+    {
+     "l": "E",
+     "t": "poursuite jusqu'à la prochaine cure",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antibiothérapie n'est pas prolongée jusqu'à la cure suivante."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-09",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement antibiotique de la neutropénie fébrile, en fonction de sa profondeur"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'antibiothérapie est maintenue pendant toute la durée de la neutropénie. À la sortie d'aplasie, sans documentation microbiologique, elle est poursuivie au moins 48 heures après l'apyrexie.",
+   "raisonnement": "La sortie d'aplasie ne suffit pas à elle seule pour arrêter ; l'apyrexie doit durer 48 heures. Le piège est de s'arrêter dès la remontée des PNN.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0064",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "191-D02",
+   "enonce": "Quel est le germe le plus probable chez ce patient ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "pneumocoque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'asplénie expose aux bactéries encapsulées, le pneumocoque étant le plus fréquent (OPSI)."
+    },
+    {
+     "l": "B",
+     "t": "Pseudomonas aeruginosa",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est attendu en cas de neutropénie profonde et prolongée, pas en cas d'asplénie."
+    },
+    {
+     "l": "C",
+     "t": "Pneumocystis jirovecii",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'un agent du déficit cellulaire (corticoïdes, VIH, greffes)."
+    },
+    {
+     "l": "D",
+     "t": "Aspergillus fumigatus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'aspergillose touche surtout les neutropénies prolongées et les greffés."
+    },
+    {
+     "l": "E",
+     "t": "Cryptococcus neoformans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cryptococcose est associée au VIH avec CD4 inférieurs à 100/mm³."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-07",
+    "rang": "B",
+    "libelle": "Citer les principaux agents infectieux responsables d'infection en fonction des situations d'immunodépression"
+   },
+   "hors_objectifs": null,
+   "contexte": "La rate élimine les bactéries encapsulées et les parasites intra-érythrocytaires. L'asplénique est donc exposé à une infection fulminante, l'OPSI, le plus souvent à pneumocoque.",
+   "raisonnement": "Identifier le déficit (asplénie) puis en déduire la famille de germes. Les distracteurs sont les germes d'autres déficits : neutropénie, déficit cellulaire, VIH.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0065",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "191-D02",
+   "enonce": "Vous suspectez une infection fulminante post-splénectomie. Les hémocultures viennent d'être prélevées. Quelle prescription faites-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ceftriaxone IV immédiatement après les hémocultures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La fièvre de l'asplénique impose une C3G parentérale en urgence, après prélèvements."
+    },
+    {
+     "l": "B",
+     "t": "ceftriaxone IV après les résultats des hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement ne doit pas attendre les résultats : l'infection est fulgurante."
+    },
+    {
+     "l": "C",
+     "t": "ceftriaxone orale immédiatement après les hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La C3G est administrée par voie parentérale dans cette situation."
+    },
+    {
+     "l": "D",
+     "t": "aminoside IV immédiatement après les hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antibiotique de l'asplénique fébrile est une C3G (céfotaxime ou ceftriaxone)."
+    },
+    {
+     "l": "E",
+     "t": "amoxicilline-acide clavulanique orale immédiatement après les hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce schéma oral n'est pas adapté à l'urgence vitale de l'asplénique ; il relève de la neutropénie fébrile de bas risque."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-06",
+    "rang": "A",
+    "libelle": "Reconnaître le caractère urgent de la prise en charge thérapeutique d'une neutropénie fébrile et d'un patient immunodéprimé fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "La fièvre chez un asplénique est une urgence thérapeutique. Après prélèvements microbiologiques, on administre sans attendre une C3G parentérale (céfotaxime ou ceftriaxone), active sur les bactéries encapsulées.",
+   "raisonnement": "Trois variables piègent : la molécule (C3G), la voie (parentérale) et le moment (immédiat, sans attendre les résultats). Chaque distracteur en modifie une seule.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0066",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "191-D02",
+   "enonce": "Le patient guérit après une semaine d'hospitalisation. Vous constatez qu'aucune mesure de prévention n'a été mise en place depuis la splénectomie. Quels sont les 3 volets de la prévention du risque infectieux à instaurer ? (3 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vaccinations",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les vaccinations constituent le premier volet de la prévention chez l'asplénique."
+    },
+    {
+     "l": "B",
+     "t": "antibioprophylaxie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La pénicilline V est prescrite après splénectomie, pendant au moins 2 ans chez l'adulte."
+    },
+    {
+     "l": "C",
+     "t": "éducation du patient",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le patient doit consulter en urgence en cas de fièvre et porter une carte de splénectomisé."
+    },
+    {
+     "l": "D",
+     "t": "isolement protecteur en chambre seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève de la neutropénie profonde et ne fait pas partie de la prévention de l'asplénie."
+    },
+    {
+     "l": "E",
+     "t": "immunoglobulines polyvalentes mensuelles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le déficit humoral n'est pas en cause ; l'asplénie se prévient par vaccins, antibiotique et éducation."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-191-10",
+    "rang": "B",
+    "libelle": "Connaître les grands principes de la prévention du risque infecieux chez l'asplénique et le traitement d'urgence de l'asplénique fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "La prévention de l'asplénique repose sur trois volets : les vaccinations, l'antibioprophylaxie par pénicilline V et l'éducation (consultation urgente en cas de fièvre, carte de splénectomisé).",
+   "raisonnement": "Les trois volets forment un tout. Les distracteurs sont des mesures d'autres immunodépressions (neutropénie, déficit humoral).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0067",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "191-D02",
+   "enonce": "Vous revoyez le patient en consultation pour organiser sa vaccination. Parmi les propositions suivantes concernant sa vaccination, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vaccination antipneumococcique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le pneumocoque est le germe principal de l'OPSI ; selon le calendrier en vigueur, on utilise des vaccins conjugués de valence plus élevée."
+    },
+    {
+     "l": "B",
+     "t": "vaccination contre les méningocoques ACWY et B",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les méningocoques font partie des vaccinations spécifiques de l'asplénique."
+    },
+    {
+     "l": "C",
+     "t": "vaccination contre Haemophilus influenzae b en une injection",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une seule injection de Hib est recommandée chez l'asplénique."
+    },
+    {
+     "l": "D",
+     "t": "vaccination antigrippale tous les 5 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vaccination antigrippale est annuelle."
+    },
+    {
+     "l": "E",
+     "t": "interdiction de tous les vaccins vivants atténués",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'asplénie ne contre-indique aucun vaccin, y compris vivant."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-10",
+    "rang": "B",
+    "libelle": "Connaître les grands principes de la prévention du risque infecieux chez l'asplénique et le traitement d'urgence de l'asplénique fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'asplénique reçoit le calendrier usuel à jour, le pneumocoque, les méningocoques ACWY et B, Haemophilus influenzae b (une injection) et la grippe chaque année. Aucun vaccin n'est contre-indiqué, vaccins vivants compris.",
+   "raisonnement": "Les vaccins ciblent les bactéries encapsulées. Deux pièges : la périodicité de la grippe (annuelle) et l'extension de la contre-indication des vaccins vivants à l'asplénique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0068",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "191-D03",
+   "enonce": "Cette patiente remplit tous les critères permettant l'exception au traitement habituel. Par quelle voie administrez-vous l'antibiothérapie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "voie orale",
+     "orale",
+     "per os",
+     "par voie orale"
+    ],
+    "acceptables": [
+     "orale en ambulatoire",
+     "voie digestive"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-191-09",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement antibiotique de la neutropénie fébrile, en fonction de sa profondeur"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'antibiothérapie orale n'est envisageable que si tous les critères de bas risque sont réunis : PNN ≥ 0,1 G/L, durée < 7 jours, aucun signe de gravité, aucun antécédent à risque, aucune intolérance digestive. Le schéma est amoxicilline-acide clavulanique plus ciprofloxacine.",
+   "raisonnement": "PNN à 0,4 G/L, remontée dans trois jours, constantes normales, pas d'antécédent respiratoire, alimentation normale : tous les critères sont remplis. Le réflexe de la voie IV est le piège.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0069",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "191-D03",
+   "enonce": "Vous avez retenu une antibiothérapie par voie orale. Quels sont les 4 éléments de la prise en charge initiale à mettre en œuvre ? (4 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hémocultures aéro-anaérobies périphériques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles sont prélevées avant toute antibiothérapie, même orale."
+    },
+    {
+     "l": "B",
+     "t": "ECBU",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie des prélèvements initiaux de la neutropénie fébrile."
+    },
+    {
+     "l": "C",
+     "t": "radiographie de thorax de face",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une imagerie thoracique est réalisée dans le bilan initial."
+    },
+    {
+     "l": "D",
+     "t": "amoxicilline-acide clavulanique et ciprofloxacine par voie orale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le schéma oral de la neutropénie fébrile à bas risque."
+    },
+    {
+     "l": "E",
+     "t": "aminoside",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé aux signes de gravité ou à un BGN multirésistant suspecté."
+    },
+    {
+     "l": "F",
+     "t": "vancomycine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est indiquée en cas d'infection cutanée, de cathéter ou de SARM, ce qui n'est pas le cas."
+    },
+    {
+     "l": "G",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est demandé en cas de fièvre persistante à 48 heures."
+    },
+    {
+     "l": "H",
+     "t": "antigénémie aspergillaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne la fièvre persistante avec neutropénie d'au moins 7 jours."
+    },
+    {
+     "l": "I",
+     "t": "coproculture",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est demandée qu'en présence d'une diarrhée."
+    },
+    {
+     "l": "J",
+     "t": "ECBC",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est demandée qu'en présence de symptômes respiratoires, absents ici."
+    },
+    {
+     "l": "K",
+     "t": "hémocultures mycologiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles relèvent du bilan fongique d'une neutropénie d'au moins 7 jours."
+    },
+    {
+     "l": "L",
+     "t": "attente des résultats avant le premier antibiotique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. On prélève puis on traite sans attendre ; le bilan ne doit pas retarder l'antibiothérapie."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-191-06",
+    "rang": "A",
+    "libelle": "Reconnaître le caractère urgent de la prise en charge thérapeutique d'une neutropénie fébrile et d'un patient immunodéprimé fébrile"
+   },
+   "hors_objectifs": null,
+   "contexte": "Même en cas d'antibiothérapie orale, la neutropénie fébrile reste une urgence : hémocultures, ECBU, biologie et imagerie thoracique d'abord, puis antibiotique aussitôt. Aminoside et vancomycine ne sont ajoutés que sur indication précise.",
+   "raisonnement": "Sélectionner les éléments du bilan initial et le traitement oral, en écartant les examens de deuxième intention ou ciblés sur un symptôme absent, et les ajouts d'antibiotiques non justifiés.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0070",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "191-D03",
+   "enonce": "Le lendemain, la patiente est toujours fébrile et vomit à chaque tentative de prise médicamenteuse. La NFS de contrôle montre des PNN à 0,05 G/L. Quels éléments contre-indiquent désormais la voie orale ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "PNN à 0,05 G/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une neutropénie profonde (PNN < 0,1 G/L) exclut l'antibiothérapie orale."
+    },
+    {
+     "l": "B",
+     "t": "vomissements à chaque prise",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une intolérance digestive exclut la voie orale."
+    },
+    {
+     "l": "C",
+     "t": "persistance de la fièvre à 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La persistance de la fièvre n'est pas un critère d'exclusion de la voie orale ; la réévaluation avec scanner se fait à 48 heures."
+    },
+    {
+     "l": "D",
+     "t": "chimiothérapie reçue il y a 10 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le délai depuis la cure n'entre pas dans les critères ; seule compte la durée prévisible de la neutropénie."
+    },
+    {
+     "l": "E",
+     "t": "neutropénie inférieure à 1,5 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la définition de la neutropénie ; le seuil d'exclusion de la voie orale est 0,1 G/L."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-191-09",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement antibiotique de la neutropénie fébrile, en fonction de sa profondeur"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les cinq critères de la voie orale doivent tous être réunis : PNN ≥ 0,1 G/L, neutropénie de moins de 7 jours, absence de gravité, absence d'antécédent à risque, absence d'intolérance digestive. Si l'un manque, on passe à la voie IV.",
+   "raisonnement": "Deux critères sont désormais perdus (profondeur et intolérance digestive). Les autres propositions reprennent des données réelles de la vignette sans valeur d'exclusion.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0071",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "191-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "associer de la vancomycine",
+    "information": "l'orifice de la chambre implantable est rouge, avec un écoulement purulent",
+    "echelle": "traitement",
+    "panel": [
+     0,
+     0,
+     2,
+     5,
+     13
+    ]
+   },
+   "objectif": {
+    "code": "OIC-191-09",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement antibiotique de la neutropénie fébrile, en fonction de sa profondeur"
+   },
+   "hors_objectifs": null,
+   "contexte": "La vancomycine est ajoutée à la β-lactamine en cas de suspicion d'infection cutanée, d'infection de cathéter ou de colonisation à SARM. Un écoulement purulent à l'orifice d'une chambre implantable est un argument direct.",
+   "raisonnement": "Cette information rend l'association à la vancomycine nettement plus indiquée, car elle évoque une infection de cathéter et une porte d'entrée cutanée (staphylocoques). L'effet est fort.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0072",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "191-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une pneumopathie",
+    "information": "l'auscultation pulmonaire est normale et la patiente ne tousse pas",
+    "echelle": "diagnostic",
+    "panel": [
+     1,
+     8,
+     9,
+     2,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-191-05",
+    "rang": "A",
+    "libelle": "Citer les trois principales portes d'entrée de fièvre du neutropénique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le poumon est l'une des trois portes d'entrée du neutropénique fébrile, mais l'examen clinique peut être peu informatif et une auscultation normale ne rassure pas.",
+   "raisonnement": "Une auscultation normale et l'absence de toux diminuent un peu la probabilité d'une pneumopathie sans l'écarter, car l'examen est souvent pauvre chez le neutropénique. L'effet est faible.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "191-0073",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "191-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "remplacer l'antibiothérapie IV par amoxicilline-acide clavulanique et ciprofloxacine par voie orale",
+    "information": "la NFS de contrôle montre des PNN à 0,05 G/L",
+    "echelle": "traitement",
+    "panel": [
+     16,
+     3,
+     1,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-191-09",
+    "rang": "B",
+    "libelle": "Connaître les principes du traitement antibiotique de la neutropénie fébrile, en fonction de sa profondeur"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'antibiothérapie orale (amoxicilline-acide clavulanique et ciprofloxacine) n'est envisageable que si la neutropénie n'est pas profonde (PNN ≥ 0,1 G/L), dure moins de 7 jours et en l'absence de tout signe de gravité.",
+   "raisonnement": "Des PNN à 0,05 G/L correspondent à une neutropénie profonde, ce qui exclut la voie orale. Le traitement oral devient donc nettement moins indiqué.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "191-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

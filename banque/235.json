@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "235",
  "titre": "Péricardite aiguë",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "235-D01",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences un homme de 27 ans, étudiant en kinésithérapie, sans antécédent, pour une douleur thoracique rétrosternale évoluant depuis 24 heures. Il a présenté un syndrome pseudo-grippal il y a cinq jours. Il pèse 78 kg et pratique le football en club. Température 37,8 °C, PA 124/76 mmHg, FC 98/min, SpO2 98 % en air ambiant. La douleur augmente en position allongée.",
+   "questions": [
+    "235-0078",
+    "235-0079",
+    "235-0080",
+    "235-0081",
+    "235-0082"
+   ],
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "235-D02",
+   "type": "DP",
+   "enonce": "Vous êtes médecin aux urgences. Une femme de 64 ans, suivie pour un cancer bronchique, consulte pour une dyspnée croissante depuis cinq jours, associée à une douleur thoracique, une asthénie marquée et un amaigrissement de 6 kg en deux mois. Température 37,2 °C, FR 26/min, FC 124/min, PA 82/50 mmHg. Vous notez une turgescence jugulaire et des bruits du cœur assourdis.",
+   "questions": [
+    "235-0083",
+    "235-0084",
+    "235-0085",
+    "235-0086"
+   ],
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "235-D03",
+   "type": "KFP",
+   "enonce": "Vous êtes interne en cardiologie. Un homme de 61 ans, opéré d'un remplacement valvulaire aortique il y a trois semaines, est adressé pour une fièvre à 39,6 °C avec frissons, une douleur thoracique positionnelle et une dyspnée. PA 112/68 mmHg, FC 118/min. L'ECG montre un sus-décalage diffus du segment ST. Aucun traitement n'a été débuté.",
+   "questions": [
+    "235-0087",
+    "235-0088",
+    "235-0089"
+   ],
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "235-D04",
+   "type": "TCS",
+   "enonce": "Vous recevez aux urgences un homme de 48 ans, hypertendu et fumeur, pour une douleur thoracique rétrosternale évoluant depuis 6 heures. L'ECG montre un sus-décalage du segment ST. Vous hésitez entre un syndrome coronarien aigu et une péricardite aiguë.",
+   "questions": [
+    "235-0090",
+    "235-0091",
+    "235-0092"
+   ],
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "235-0001",
@@ -1860,6 +1920,4015 @@
    "origine": {
     "serie": "235-V1",
     "n": 28
+   }
+  },
+  {
+   "id": "235-0029",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Comment appelle-t-on une péricardite aiguë qui ne s'accompagne d'aucun épanchement péricardique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "péricardite sèche",
+     "péricardite aiguë sèche",
+     "forme sèche",
+     "la péricardite sèche"
+    ],
+    "acceptables": [
+     "sèche"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-01",
+    "rang": "A",
+    "libelle": "Connaître la définition d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite aiguë est une inflammation des feuillets du péricarde. Elle s'accompagne ou non d'un épanchement. Lorsqu'il n'y a pas de liquide entre les feuillets, on parle d'une forme particulière portant un nom imagé.",
+   "raisonnement": "Il s'agit d'un terme de vocabulaire : l'absence de liquide entre les deux feuillets définit la forme dite sèche.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0030",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 26 ans pour une douleur thoracique rétrosternale évoluant depuis 24 heures, survenue après un épisode grippal. L'ECG montre un sus-décalage diffus du segment ST et l'échocardiographie ne retrouve aucun épanchement. La troponine ultrasensible est élevée. Quel terme désigne ce tableau ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "péricardite sèche isolée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La forme sèche sans épanchement ne suffit pas ici : l'élévation de la troponine traduit une atteinte myocardique associée."
+    },
+    {
+     "l": "B",
+     "t": "myo-péricardite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une péricardite avec troponine élevée est par définition une myo-péricardite, qu'il y ait ou non un épanchement."
+    },
+    {
+     "l": "C",
+     "t": "tamponnade",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun épanchement n'est visible à l'échocardiographie et aucun signe de choc n'est décrit."
+    },
+    {
+     "l": "D",
+     "t": "péricardite constrictive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La constriction est une complication chronique avec péricarde fibreux ou calcifié, pas un tableau aigu fébrile post-grippal."
+    },
+    {
+     "l": "E",
+     "t": "syndrome de Dressler",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce syndrome survient après un infarctus du myocarde, ce qui n'est pas le cas ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-01",
+    "rang": "A",
+    "libelle": "Connaître la définition d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une péricardite aiguë peut s'associer à une atteinte du myocarde. La présence d'une élévation de la troponine, en plus du tableau péricardique, définit une myo-péricardite. L'absence d'épanchement n'est pas incompatible avec ce diagnostic.",
+   "raisonnement": "Le piège est de s'arrêter à la péricardite sèche parce que l'échographie est normale. La troponine est la donnée qui change le diagnostic et la gravité.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0031",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une femme de 55 ans pour une douleur thoracique aiguë associée à une fièvre modérée. Vous évoquez une péricardite aiguë mais souhaitez écarter d'autres diagnostics graves. Quels sont les 3 diagnostics différentiels à évoquer en priorité ? (3 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome coronarien aigu",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La douleur et le sus-décalage de ST peuvent imiter une péricardite."
+    },
+    {
+     "l": "B",
+     "t": "embolie pulmonaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des diagnostics à évoquer devant toute douleur thoracique aiguë."
+    },
+    {
+     "l": "C",
+     "t": "dissection aortique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est à évoquer systématiquement ; l'échocardiographie explore l'aorte initiale."
+    },
+    {
+     "l": "D",
+     "t": "tamponnade",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une complication de la péricardite, pas un diagnostic différentiel."
+    },
+    {
+     "l": "E",
+     "t": "cardiomyopathie restrictive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le diagnostic différentiel de la péricardite chronique constrictive, pas d'une douleur thoracique aiguë."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-235-01",
+    "rang": "A",
+    "libelle": "Connaître la définition d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une douleur thoracique suspecte de péricardite, trois diagnostics doivent être évoqués et éliminés : le syndrome coronarien aigu, l'embolie pulmonaire et la dissection aortique. La tamponnade est une complication de la péricardite et non un diagnostic différentiel.",
+   "raisonnement": "Séparer les diagnostics différentiels (SCA, embolie, dissection) des complications (tamponnade) et des diagnostics différentiels de la forme chronique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0032",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Dans une péricardite aiguë, quelle position soulage la douleur thoracique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "antéflexion",
+     "antéflexion du tronc",
+     "assis penché en avant",
+     "position penchée en avant",
+     "position assise penchée en avant",
+     "penché en avant"
+    ],
+    "acceptables": [
+     "position assise",
+     "assis"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-02",
+    "rang": "A",
+    "libelle": "Connaître les symptômes et les signes cliniques d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "La douleur de la péricardite est rétrosternale ou précordiale gauche, prolongée, majorée en décubitus, à l'inspiration profonde et à la toux. Elle est calmée par une position précise. Elle n'est pas liée à l'effort et résiste à la trinitrine.",
+   "raisonnement": "C'est la caractéristique sémiologique la plus classique, opposée à l'aggravation en décubitus dorsal.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0033",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 24 ans pour une douleur thoracique apparue deux jours après un syndrome grippal. La douleur est prolongée, rétrosternale, majorée par l'inspiration profonde, calmée en position penchée en avant, et résistante à deux prises de trinitrine. L'ECG montre un sus-décalage de ST sans image en miroir. Quels éléments orientent vers une péricardite plutôt qu'un SCA ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "douleur calmée par l'antéflexion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cette position soulage la douleur péricardique, ce qui n'est pas le cas dans un SCA."
+    },
+    {
+     "l": "B",
+     "t": "résistance à la trinitrine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence d'effet de la trinitrine oriente vers une origine péricardique."
+    },
+    {
+     "l": "C",
+     "t": "absence d'image en miroir",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le sus-décalage diffus sans miroir est typique de la péricardite ; un SCA ST+ donne un miroir."
+    },
+    {
+     "l": "D",
+     "t": "siège rétrosternal de la douleur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette localisation est commune à la péricardite et au SCA : elle ne discrimine pas."
+    },
+    {
+     "l": "E",
+     "t": "présence d'un sus-décalage de ST",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un sus-décalage existe aussi dans le SCA ; ce sont son caractère diffus, concave et sans miroir qui orientent."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-02",
+    "rang": "A",
+    "libelle": "Connaître les symptômes et les signes cliniques d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Plusieurs éléments font préférer une péricardite à un SCA : sujet jeune avec syndrome grippal, douleur positionnelle et respiratoire calmée par l'antéflexion, résistante à la trinitrine, non liée à l'effort, et sus-décalage de ST diffus sans miroir. Le siège rétrosternal et la simple présence d'un sus-décalage ne discriminent pas.",
+   "raisonnement": "Réemployer les détails de la vignette : retenir ceux qui sont discriminants et écarter ceux, réels, mais communs aux deux diagnostics.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0034",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 32 ans pour une douleur thoracique majorée à l'inspiration et en décubitus, calmée en position assise penchée en avant, apparue après un épisode grippal. L'ECG montre un sous-décalage du segment PQ. L'auscultation ne retrouve aucun frottement péricardique et la CRP est normale. Quelle est votre conclusion ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "péricardite retenue sur deux critères",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une douleur évocatrice et un ECG typique (sous-décalage de PQ) font deux critères sur quatre."
+    },
+    {
+     "l": "B",
+     "t": "péricardite écartée sans frottement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le frottement est inconstant et fugace : son absence n'élimine pas le diagnostic."
+    },
+    {
+     "l": "C",
+     "t": "péricardite écartée avec CRP normale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le syndrome inflammatoire n'est pas un critère et la CRP peut être normale."
+    },
+    {
+     "l": "D",
+     "t": "péricardite non retenue sans épanchement à l'échographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'épanchement est un critère parmi quatre, pas une condition nécessaire."
+    },
+    {
+     "l": "E",
+     "t": "péricardite non retenue sans élévation de la troponine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La troponine ne sert pas à poser le diagnostic ; son élévation signe une myocardite associée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-02",
+    "rang": "A",
+    "libelle": "Connaître les symptômes et les signes cliniques d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic de péricardite aiguë repose sur au moins 2 critères parmi 4 : douleur évocatrice, frottement péricardique, ECG typique, épanchement à l'échocardiographie. Le frottement est inconstant et fugace, et le syndrome inflammatoire n'est pas un critère.",
+   "raisonnement": "Compter les critères réellement présents. Les distracteurs reprennent des éléments réels mais non nécessaires.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0035",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels sont des signes de gravité d'une péricardite aiguë ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "élévation de la troponine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle traduit une myocardite associée."
+    },
+    {
+     "l": "B",
+     "t": "microvoltage à l'ECG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il évoque un épanchement abondant et une tamponnade."
+    },
+    {
+     "l": "C",
+     "t": "compression des cavités droites à l'échocardiographie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un signe échographique de tamponnade."
+    },
+    {
+     "l": "D",
+     "t": "frottement péricardique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe diagnostique, sans valeur de gravité."
+    },
+    {
+     "l": "E",
+     "t": "sous-décalage du segment PQ",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe ECG précoce et typique de péricardite, non un signe de gravité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-03",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité d'une péricardite aiguë et savoir appeler en urgence pour un drainage de l'épanchement"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les signes de gravité évoquent une tamponnade ou une myocardite associée. Clinique : signes droits, choc, pouls paradoxal, fièvre. Biologie : troponine élevée. ECG : microvoltage, alternance électrique, troubles du rythme ventriculaire. Échographie : épanchement abondant, compression des cavités droites.",
+   "raisonnement": "Distinguer les signes qui confirment la péricardite des signes qui annoncent une complication.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge aux urgences un homme de 58 ans suivi pour une péricardite aiguë en ambulatoire, qui consulte pour une dyspnée croissante. La PAS est à 82 mmHg, la fréquence cardiaque à 124/min, avec turgescence jugulaire et extrémités froides. L'échocardiographie montre un épanchement de 25 mm avec compression des cavités droites. Que faites-vous en urgence ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "drainage péricardique en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le tableau de choc obstructif avec confirmation échographique impose le drainage."
+    },
+    {
+     "l": "B",
+     "t": "furosémide par voie intraveineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les diurétiques sont contre-indiqués : la précharge doit être maintenue."
+    },
+    {
+     "l": "C",
+     "t": "majoration de la dose d'AINS",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement anti-inflammatoire ne règle pas la compression des cavités."
+    },
+    {
+     "l": "D",
+     "t": "IRM cardiaque en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Examen de deuxième intention, inadapté chez un patient instable."
+    },
+    {
+     "l": "E",
+     "t": "coronarographie en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun argument pour un SCA ; l'urgence est de lever la compression."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-03",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité d'une péricardite aiguë et savoir appeler en urgence pour un drainage de l'épanchement"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une tamponnade confirmée à l'échocardiographie impose un drainage en urgence, percutané ou chirurgical. Les diurétiques et vasodilatateurs sont proscrits car ils diminuent la précharge.",
+   "raisonnement": "Reconnaître le choc obstructif (PAS < 90, signes droits, compression des cavités droites) et conclure au drainage immédiat sans examen supplémentaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil",
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0037",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Une femme de 29 ans est hospitalisée pour une péricardite aiguë. Le scope montre des salves de tachycardie ventriculaire non soutenue. L'ECG retrouve un microvoltage et la troponine ultrasensible est élevée. L'échocardiographie montre un épanchement de 15 mm sans compression des cavités. Quels sont les 2 éléments évoquant une myocardite associée ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "élévation de la troponine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le marqueur biologique de la myocardite associée."
+    },
+    {
+     "l": "B",
+     "t": "troubles du rythme ventriculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils signent le risque rythmique de la myocardite."
+    },
+    {
+     "l": "C",
+     "t": "microvoltage à l'ECG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il évoque un épanchement abondant et une tamponnade."
+    },
+    {
+     "l": "D",
+     "t": "épanchement de 15 mm",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un épanchement modéré (10 à 20 mm) n'est pas un signe de myocardite."
+    },
+    {
+     "l": "E",
+     "t": "compression des cavités droites",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe échographique de tamponnade, absent de plus ici."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-235-03",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité d'une péricardite aiguë et savoir appeler en urgence pour un drainage de l'épanchement"
+   },
+   "hors_objectifs": null,
+   "contexte": "Deux familles de signes de gravité sont à distinguer. La myocardite se traduit par une élévation de la troponine et des troubles du rythme ventriculaire. La tamponnade se traduit par des signes droits, un choc, un pouls paradoxal, un microvoltage ou une alternance électrique et une compression des cavités droites.",
+   "raisonnement": "Piège : le microvoltage, signe réel de gravité, est rapporté à la tamponnade et non à la myocardite.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0038",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est le signe ECG le plus précoce d'une péricardite aiguë ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "sous-décalage du PQ",
+     "sous-décalage de PQ",
+     "sous-décalage du segment PQ",
+     "sous décalage du segment PQ",
+     "sous-décalage de PR"
+    ],
+    "acceptables": [
+     "sous-décalage"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-04",
+    "rang": "A",
+    "libelle": "Connaître les modalités d'interprétation de l'ECG et du bilan biologique initial"
+   },
+   "hors_objectifs": null,
+   "contexte": "À l'ECG, les signes précoces de la péricardite sont le sous-décalage du segment PQ et la tachycardie sinusale. L'ECG peut être normal au début et doit alors être répété.",
+   "raisonnement": "Ce signe est parfois présent avant le sus-décalage de ST ; il est à rechercher activement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0039",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 35 ans pour une douleur thoracique évocatrice de péricardite aiguë, apparue après un épisode grippal. Il est apyrétique, hémodynamiquement stable, sans antécédent notable. Quels examens biologiques demandez-vous en première intention ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "troponine ultrasensible",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est à doser chez tous les patients pour dépister une myocardite."
+    },
+    {
+     "l": "B",
+     "t": "ionogramme sanguin avec créatinine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche une insuffisance rénale avant la prescription d'AINS et de colchicine."
+    },
+    {
+     "l": "C",
+     "t": "CRP",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle explore le syndrome inflammatoire et sert au suivi, même si elle peut être normale."
+    },
+    {
+     "l": "D",
+     "t": "sérologies virales répétées à 15 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles sont inutiles dans une forme typique."
+    },
+    {
+     "l": "E",
+     "t": "hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles ne sont demandées qu'en cas de fièvre, ce qui n'est pas le cas ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-04",
+    "rang": "A",
+    "libelle": "Connaître les modalités d'interprétation de l'ECG et du bilan biologique initial"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan biologique initial comprend la CRP et la NFS, la troponine ultrasensible à doser chez tous les patients, et un ionogramme avec créatinine avant les AINS et la colchicine. Les hémocultures sont réservées aux patients fébriles. Les sérologies virales répétées ne sont pas faites dans la forme typique.",
+   "raisonnement": "Le bilan initial est limité : il cherche la gravité (troponine) et prépare le traitement (créatinine), sans bilan étiologique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0040",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous interprétez l'ECG d'une patiente suivie pour une péricardite aiguë avec épanchement abondant. Les QRS sont de faible amplitude. En dérivations périphériques, le microvoltage correspond à des QRS d'amplitude inférieure à combien de millimètres ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "5 mm",
+     "5 millimètres",
+     "cinq millimètres",
+     "5"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-235-04",
+    "rang": "A",
+    "libelle": "Connaître les modalités d'interprétation de l'ECG et du bilan biologique initial"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le microvoltage est défini par des QRS d'amplitude inférieure à 5 mm en dérivations périphériques et inférieure à 10 mm en précordiales. Il évoque un épanchement abondant.",
+   "raisonnement": "Le piège est d'inverser les seuils : 5 mm en périphériques, 10 mm en précordiales.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0041",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les situations suivantes, lesquelles justifient une ponction ou un drainage péricardique ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tamponnade",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le drainage est une urgence vitale."
+    },
+    {
+     "l": "B",
+     "t": "forte suspicion d'origine néoplasique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le liquide ou la biopsie apporte la preuve diagnostique."
+    },
+    {
+     "l": "C",
+     "t": "épanchement abondant symptomatique après 1 semaine de traitement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'échec du traitement médical avec épanchement abondant justifie la discussion d'un drainage."
+    },
+    {
+     "l": "D",
+     "t": "confirmation virologique d'une forme virale bénigne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Geste invasif sans conséquence thérapeutique dans une forme bénigne."
+    },
+    {
+     "l": "E",
+     "t": "épanchement minime asymptomatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun retentissement ni suspicion étiologique : pas d'indication."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-05",
+    "rang": "B",
+    "libelle": "Connaitre l'intérêt diagnostique d'une ponction péricardique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La ponction péricardique est indiquée en urgence en cas de tamponnade. Elle est aussi discutée en cas de forte suspicion néoplasique, d'épanchement abondant symptomatique après une semaine de traitement, ou d'épanchement abondant chronique sans cause évidente. Elle donne un diagnostic étiologique.",
+   "raisonnement": "La ponction se justifie par l'urgence hémodynamique ou par un enjeu étiologique qui change la conduite, jamais par simple curiosité.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0042",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 66 ans hospitalisé pour une tamponnade confirmée à l'échocardiographie. Sa PAS est à 78 mmHg avec des marbrures. Aucun élément ne fait suspecter un épanchement purulent. Quelle voie de drainage privilégiez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "péricardiocentèse écho-guidée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la voie à privilégier chez un patient instable sans suspicion de pus."
+    },
+    {
+     "l": "B",
+     "t": "drainage chirurgical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est préféré en cas d'épanchement purulent suspecté, ce qui n'est pas le cas."
+    },
+    {
+     "l": "C",
+     "t": "fenêtre péricardique chirurgicale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'envisage en contexte néoplasique, pas en première intention ici."
+    },
+    {
+     "l": "D",
+     "t": "ponction pleurale écho-guidée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne draine pas le péricarde et ne lève pas la compression."
+    },
+    {
+     "l": "E",
+     "t": "traitement médical seul",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tamponnade est une urgence vitale qui impose le drainage."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-05",
+    "rang": "B",
+    "libelle": "Connaitre l'intérêt diagnostique d'une ponction péricardique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La voie percutanée (ponction sous-sternale à l'aiguille, écho-guidée) est à privilégier chez un patient instable. La voie chirurgicale est préférée si un épanchement purulent est suspecté (drain de plus gros calibre) ou en cas de néoplasie avec fenêtre péricardique.",
+   "raisonnement": "Instabilité sans suspicion de pus : voie percutanée. La voie chirurgicale est réservée au pus (gros drain) et à certains contextes néoplasiques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0043",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 23 ans pour une douleur thoracique typique évoluant depuis 2 jours, après un syndrome grippal. Il est apyrétique et stable. L'ECG est typique, la troponine normale et l'échocardiographie montre un épanchement minime. Quelle est votre attitude concernant la ponction péricardique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aucune ponction péricardique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La forme virale bénigne n'a pas d'indication de ponction : geste invasif sans conséquence thérapeutique."
+    },
+    {
+     "l": "B",
+     "t": "ponction péricardique diagnostique en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a ni tamponnade ni instabilité."
+    },
+    {
+     "l": "C",
+     "t": "ponction avec recherche virale par PCR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PCR sur liquide donne la certitude mais n'a pas d'implication thérapeutique."
+    },
+    {
+     "l": "D",
+     "t": "drainage chirurgical avec biopsie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun argument de pus ni de néoplasie."
+    },
+    {
+     "l": "E",
+     "t": "ponction à programmer après 1 semaine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce délai concerne les épanchements abondants symptomatiques, pas un épanchement minime."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-05",
+    "rang": "B",
+    "libelle": "Connaitre l'intérêt diagnostique d'une ponction péricardique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans une forme virale bénigne, la ponction n'est pas indiquée à visée diagnostique : c'est un geste invasif qui ne modifie pas le traitement. Le diagnostic de certitude par PCR sur le liquide est rarement réalisé.",
+   "raisonnement": "Poser la question : le résultat changerait-il la conduite ? Dans la forme typique, non.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0044",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les apports de l'échocardiographie transthoracique dans une péricardite aiguë, lesquels sont exacts ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "estimation de l'abondance de l'épanchement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle mesure l'épaisseur de la lame liquidienne."
+    },
+    {
+     "l": "B",
+     "t": "recherche d'un retentissement hémodynamique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle détecte une compression des cavités."
+    },
+    {
+     "l": "C",
+     "t": "étude de l'aorte initiale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle aide à écarter une dissection aortique."
+    },
+    {
+     "l": "D",
+     "t": "mise en évidence d'un rehaussement tardif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'observe à l'IRM cardiaque, pas à l'échocardiographie."
+    },
+    {
+     "l": "E",
+     "t": "recherche de calcifications péricardiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles sont visibles à la radiographie et surtout au scanner."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-06",
+    "rang": "B",
+    "libelle": "Connaître l'objectif de l'imagerie dans l'exploration d'une péricardite aiguë : radiographie thoracique et échocardiographie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'échocardiographie transthoracique apprécie l'abondance, la localisation et le retentissement hémodynamique de l'épanchement, la fonction ventriculaire gauche et la cinétique (myocardite) et l'aorte initiale. Le rehaussement tardif relève de l'IRM, les calcifications de la radiographie ou du scanner.",
+   "raisonnement": "Rattacher chaque information à son examen : ETT pour le liquide, la fonction et l'aorte ; IRM pour l'inflammation ; scanner pour les calcifications.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0045",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 40 ans pour une péricardite aiguë. L'échocardiographie montre un décollement des deux feuillets péricardiques avec un espace vide d'échos de 22 mm en regard du ventricule droit. Il est hémodynamiquement stable. Comment qualifiez-vous cet épanchement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "minime",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Minime correspond à moins de 10 mm."
+    },
+    {
+     "l": "B",
+     "t": "modéré",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Modéré correspond à 10 à 20 mm."
+    },
+    {
+     "l": "C",
+     "t": "abondant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au-delà de 20 mm, l'épanchement est abondant, ce qui est un critère de gravité et d'hospitalisation."
+    },
+    {
+     "l": "D",
+     "t": "cloisonné",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet adjectif suppose des brides de fibrine, non décrites."
+    },
+    {
+     "l": "E",
+     "t": "constrictif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La constriction relève d'un péricarde épaissi et non d'un épanchement liquidien."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-06",
+    "rang": "B",
+    "libelle": "Connaître l'objectif de l'imagerie dans l'exploration d'une péricardite aiguë : radiographie thoracique et échocardiographie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'épanchement péricardique est qualifié selon l'épaisseur du décollement des feuillets : minime sous 10 mm, modéré de 10 à 20 mm, abondant au-delà de 20 mm. L'épanchement abondant est un signe de gravité.",
+   "raisonnement": "Appliquer les seuils d'épaisseur (10 et 20 mm) : le chiffre de 22 mm dépasse le seuil d'abondance.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0046",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Une femme de 68 ans, suivie pour un cancer du sein, présente un épanchement péricardique. L'échocardiographie est difficile à interpréter car la patiente est peu échogène. Vous suspectez une origine néoplasique. Quels sont les 2 examens de deuxième intention à demander pour explorer le péricarde ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il précise le péricarde chez un patient peu échogène ou en contexte néoplasique."
+    },
+    {
+     "l": "B",
+     "t": "IRM cardiaque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle explore l'inflammation, les masses et l'épanchement cloisonné."
+    },
+    {
+     "l": "C",
+     "t": "coronarographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle explore les artères coronaires, pas le péricarde."
+    },
+    {
+     "l": "D",
+     "t": "scintigraphie myocardique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'a aucune place dans l'exploration du péricarde."
+    },
+    {
+     "l": "E",
+     "t": "radiographie thoracique de face",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen de première intention, d'orientation étiologique."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-235-06",
+    "rang": "B",
+    "libelle": "Connaître l'objectif de l'imagerie dans l'exploration d'une péricardite aiguë : radiographie thoracique et échocardiographie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner et l'IRM cardiaque sont les examens de deuxième intention, utiles si le patient est peu échogène, en cas de néoplasie ou d'épanchement cloisonné. L'IRM montre l'inflammation péricardique et la myocardite.",
+   "raisonnement": "La difficulté technique de l'ETT oriente vers l'imagerie en coupes : scanner ou IRM.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0047",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Quelles sont les caractéristiques de l'ECG typique d'une péricardite aiguë ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sus-décalage de ST diffus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il n'est pas limité à un territoire coronaire."
+    },
+    {
+     "l": "B",
+     "t": "concavité du ST vers le haut",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle s'oppose à la convexité du SCA."
+    },
+    {
+     "l": "C",
+     "t": "sous-décalage du segment PQ",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un signe typique et précoce."
+    },
+    {
+     "l": "D",
+     "t": "image en miroir dans le territoire opposé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de miroir distingue la péricardite d'un SCA ST+."
+    },
+    {
+     "l": "E",
+     "t": "onde Q de nécrose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'onde Q dans la péricardite."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-07",
+    "rang": "A",
+    "libelle": "Electrocardiogramme (ECG) d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ECG typique associe un sus-décalage de ST diffus, non systématisé, à concavité supérieure, sans image en miroir ni onde Q, et un sous-décalage du segment PQ.",
+   "raisonnement": "Les caractéristiques « diffus, concave, sans miroir, sans Q » séparent la péricardite d'un SCA.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0048",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous interprétez l'ECG d'un homme de 30 ans admis pour une douleur thoracique : tachycardie sinusale à 105/min, sus-décalage de ST concave vers le haut en D1, D2, D3, aVF et de V2 à V6, sans image en miroir ni onde Q, avec sous-décalage du segment PQ. Quel diagnostic évoquez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "péricardite aiguë",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte diffuse concave sans miroir avec sous-décalage de PQ est typique."
+    },
+    {
+     "l": "B",
+     "t": "SCA ST+ inférieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un SCA donne une atteinte systématisée avec miroir."
+    },
+    {
+     "l": "C",
+     "t": "SCA ST+ antérieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'atteinte n'est pas limitée à un territoire et il n'y a pas de miroir."
+    },
+    {
+     "l": "D",
+     "t": "embolie pulmonaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne donne pas ce sus-décalage diffus avec sous-décalage de PQ."
+    },
+    {
+     "l": "E",
+     "t": "dissection aortique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas le tracé typique ; elle est à rechercher à l'ETT en cas de doute."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-07",
+    "rang": "A",
+    "libelle": "Electrocardiogramme (ECG) d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un sus-décalage de ST diffus, concave, sans miroir ni onde Q, associé à un sous-décalage de PQ, définit l'ECG typique de la péricardite aiguë.",
+   "raisonnement": "Diffus + concave + sans miroir + PQ sous-décalé : tous les éléments pointent vers la péricardite.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0049",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 27 ans, hospitalisé pour une douleur de péricardite aiguë débutée il y a 6 heures. L'ECG montre un sus-décalage de ST diffus, concave vers le haut, sans miroir, avec des ondes T positives. Quel est le stade évolutif de cet ECG ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "stade 1",
+     "stade I",
+     "stade un",
+     "premier stade"
+    ],
+    "acceptables": [
+     "1",
+     "I"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-07",
+    "rang": "A",
+    "libelle": "Electrocardiogramme (ECG) d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ECG évolue en quatre stades : stade I au 1er jour (sus-décalage de ST avec ondes T positives), stade II entre la 24e et la 48e heure (T plates), stade III la première semaine (T négatives), stade IV au cours du 1er mois (normalisation).",
+   "raisonnement": "Les ondes T positives avec sus-décalage de ST correspondent au tout début. Les T négatives n'apparaissent qu'au stade III.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0050",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels sont des critères d'hospitalisation d'une péricardite aiguë ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "fièvre supérieure à 38 °C",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un facteur majeur."
+    },
+    {
+     "l": "B",
+     "t": "épanchement supérieur à 20 mm",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'épanchement abondant est un facteur majeur."
+    },
+    {
+     "l": "C",
+     "t": "résistance aux AINS après 7 jours",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un traitement bien conduit sans amélioration impose l'hospitalisation."
+    },
+    {
+     "l": "D",
+     "t": "âge supérieur à 65 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge seul n'est pas un critère d'hospitalisation."
+    },
+    {
+     "l": "E",
+     "t": "CRP supérieure à 50 mg/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le syndrome inflammatoire n'est pas un critère d'hospitalisation."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-08",
+    "rang": "A",
+    "libelle": "Savoir évaluer les risques de complications nécessitant une hospitalisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "La plupart des péricardites sont traitées en ambulatoire. Un seul critère suffit pour hospitaliser : fièvre > 38 °C, début subaigu, épanchement > 20 mm ou tamponnade, résistance aux AINS après 7 jours, immunodépression, anticoagulant oral, traumatisme, myocardite. L'âge seul n'en est pas un.",
+   "raisonnement": "Retenir la liste des critères cliniques et échographiques ; ni l'âge ni le niveau de CRP n'en font partie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0051",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 28 ans pour une douleur thoracique typique évoluant depuis 3 jours. Sa température est à 38,6 °C et la CRP à 90 mg/L. L'ECG est typique, la troponine normale. L'échocardiographie montre un épanchement de 22 mm sans compression des cavités. Il est stable. Quels sont les 2 éléments qui justifient l'hospitalisation ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "fièvre à 38,6 °C",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une fièvre supérieure à 38 °C est un facteur majeur."
+    },
+    {
+     "l": "B",
+     "t": "épanchement de 22 mm",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au-delà de 20 mm, l'épanchement est abondant."
+    },
+    {
+     "l": "C",
+     "t": "CRP à 90 mg/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le syndrome inflammatoire n'est pas un critère."
+    },
+    {
+     "l": "D",
+     "t": "âge de 28 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge seul n'est pas un critère."
+    },
+    {
+     "l": "E",
+     "t": "douleur évoluant depuis 3 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un début aigu ; le critère concerne des symptômes depuis plusieurs semaines."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-235-08",
+    "rang": "A",
+    "libelle": "Savoir évaluer les risques de complications nécessitant une hospitalisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un seul critère suffit à hospitaliser. Une fièvre supérieure à 38 °C et un épanchement supérieur à 20 mm sont des facteurs majeurs. Le niveau de CRP et l'âge ne sont pas des critères.",
+   "raisonnement": "Repérer, parmi les données de la vignette, celles qui figurent dans la liste des critères.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0052",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une femme de 78 ans pour une douleur thoracique positionnelle brutale après un épisode grippal. Elle est apyrétique, stable, sans anticoagulant. L'ECG est typique, la troponine normale et l'échocardiographie montre un épanchement de 6 mm. Quelle est votre décision ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prise en charge ambulatoire avec contrôle à J7",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Aucun critère d'hospitalisation n'est présent."
+    },
+    {
+     "l": "B",
+     "t": "hospitalisation en raison de l'âge",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge seul n'est pas un critère d'hospitalisation."
+    },
+    {
+     "l": "C",
+     "t": "hospitalisation en soins intensifs cardiologiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun signe de gravité."
+    },
+    {
+     "l": "D",
+     "t": "hospitalisation pour surveillance de la CRP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CRP se surveille en ambulatoire."
+    },
+    {
+     "l": "E",
+     "t": "hospitalisation pour IRM cardiaque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IRM est un examen de deuxième intention, sans indication ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-08",
+    "rang": "A",
+    "libelle": "Savoir évaluer les risques de complications nécessitant une hospitalisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'âge seul n'est pas un critère d'hospitalisation. En l'absence de critère, la péricardite est traitée en ambulatoire avec un contrôle à J7 chez le médecin traitant.",
+   "raisonnement": "Le piège est d'hospitaliser par réflexe chez une personne âgée. Vérifier les critères un par un.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0053",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle est l'étiologie de la forme clinique usuelle de péricardite aiguë ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "virale",
+     "péricardite virale",
+     "origine virale",
+     "virale ou idiopathique",
+     "idiopathique",
+     "infection virale"
+    ],
+    "acceptables": [
+     "infectieuse"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-09",
+    "rang": "A",
+    "libelle": "Connaître l'étiologie de la forme clinique usuelle"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite aiguë est virale ou idiopathique dans 9 cas sur 10 et bénigne dans 90 % des cas. Elle touche l'adulte jeune, surtout masculin, après un épisode pseudo-grippal.",
+   "raisonnement": "L'étiologie la plus fréquente est virale (ou idiopathique), ce qui explique l'absence de bilan étiologique dans la forme typique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0054",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 22 ans pour une douleur thoracique typique après un épisode pseudo-grippal. Il est apyrétique et stable. L'ECG est typique, l'échocardiographie normale et la troponine normale. Quel bilan étiologique demandez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aucun bilan étiologique spécifique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans une forme typique, le bilan étiologique est inutile car il ne modifie pas la prise en charge."
+    },
+    {
+     "l": "B",
+     "t": "sérologies virales répétées à 15 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles ne sont pas réalisées en pratique dans les formes typiques."
+    },
+    {
+     "l": "C",
+     "t": "bilan immunologique à la recherche d'un lupus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bilan auto-immun n'est pas nécessaire dans la forme typique."
+    },
+    {
+     "l": "D",
+     "t": "IDR à la tuberculine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun élément ne fait évoquer une tuberculose."
+    },
+    {
+     "l": "E",
+     "t": "PCR virale sur liquide péricardique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'indication de ponction et le résultat ne change rien."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-09",
+    "rang": "A",
+    "libelle": "Connaître l'étiologie de la forme clinique usuelle"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la forme virale typique, le bilan viral et auto-immun n'est pas nécessaire. Les sérologies répétées ne sont pas réalisées en pratique. La PCR sur liquide ou la biopsie est rarement faite car invasive et sans implication thérapeutique.",
+   "raisonnement": "Un bilan n'a de sens que s'il change la conduite à tenir. Terrain typique et évolution bénigne : pas de bilan.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0055",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les propositions suivantes, lesquelles caractérisent la péricardite virale typique ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "épanchement pleural fréquent",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est classique dans cette forme."
+    },
+    {
+     "l": "B",
+     "t": "survenue chez l'homme adulte jeune",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le terrain habituel."
+    },
+    {
+     "l": "C",
+     "t": "épanchement de nature lymphocytaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le liquide est lymphocytaire et non purulent."
+    },
+    {
+     "l": "D",
+     "t": "tamponnade comme complication fréquente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tamponnade est rare dans cette forme."
+    },
+    {
+     "l": "E",
+     "t": "bilan viral nécessaire en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas nécessaire dans la forme typique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-09",
+    "rang": "A",
+    "libelle": "Connaître l'étiologie de la forme clinique usuelle"
+   },
+   "hors_objectifs": null,
+   "contexte": "La forme virale touche l'adulte jeune, surtout masculin. L'épanchement est lymphocytaire et non purulent, un épanchement pleural est fréquent. L'évolution est favorable, la tamponnade est rare et la constriction rare. Aucun bilan viral n'est nécessaire dans la forme typique.",
+   "raisonnement": "Opposer la forme bénigne (récidive, rares complications graves) aux étiologies graves, dans lesquelles tamponnade et constriction sont fréquentes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0056",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Dans quel intervalle de jours après un infarctus du myocarde survient une péricardite précoce ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "J3 à J5",
+     "entre J3 et J5",
+     "3 à 5 jours",
+     "du 3e au 5e jour",
+     "entre le 3e et le 5e jour",
+     "J3-J5"
+    ],
+    "acceptables": [
+     "première semaine",
+     "quelques jours"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-10",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de la péricardite au cours d'un infarctus du myocarde"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite précoce survient entre J3 et J5 d'un infarctus transmural. Le syndrome de Dressler est tardif, entre la 2e et la 16e semaine.",
+   "raisonnement": "Ne pas confondre avec le syndrome de Dressler, qui survient plusieurs semaines après l'infarctus.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 28,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0057",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 61 ans, hospitalisé il y a 6 semaines pour un infarctus du myocarde antérieur. Il consulte pour une fièvre à 38,5 °C, une douleur thoracique positionnelle et des arthralgies. L'ECG montre un allongement du QT, la CRP est très élevée et la radiographie montre une pleurésie. Quel est votre diagnostic ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome de Dressler",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Péricardite tardive post-infarctus avec fièvre, pleurésie, arthralgies et syndrome inflammatoire important."
+    },
+    {
+     "l": "B",
+     "t": "péricardite précoce post-infarctus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient entre J3 et J5, non à 6 semaines."
+    },
+    {
+     "l": "C",
+     "t": "récidive d'infarctus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Rien ne décrit un SCA ; le tableau est inflammatoire."
+    },
+    {
+     "l": "D",
+     "t": "péricardite virale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le contexte post-infarctus et la pleurésie avec arthralgies orientent vers le syndrome de Dressler."
+    },
+    {
+     "l": "E",
+     "t": "embolie pulmonaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les arthralgies, le syndrome inflammatoire et l'allongement du QT ne s'y expliquent pas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-10",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de la péricardite au cours d'un infarctus du myocarde"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome de Dressler est une péricardite tardive post-infarctus (2e à 16e semaine) associant fièvre, pleurésie, arthralgies, altération de l'état général, syndrome inflammatoire important et allongement du QT. Il est rare de nos jours.",
+   "raisonnement": "Délai (6 semaines) + fièvre + pleurésie + arthralgies : le Dressler se reconnaît à ce tableau de réaction inflammatoire post-infarctus.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 29,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0058",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes de garde en USIC auprès d'un homme de 70 ans hospitalisé pour un infarctus transmural étendu. À J4, il présente un collapsus brutal avec turgescence jugulaire. L'échocardiographie montre un hémopéricarde avec une rupture myocardique. Quelle prise en charge proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "chirurgie cardiaque en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rupture myocardique avec hémopéricarde impose une chirurgie en urgence."
+    },
+    {
+     "l": "B",
+     "t": "aspirine à pleine dose et colchicine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le traitement de la péricardite bénigne, inadapté à une rupture."
+    },
+    {
+     "l": "C",
+     "t": "corticothérapie à dose faible",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'a pas d'indication et favorise les récidives."
+    },
+    {
+     "l": "D",
+     "t": "diurétiques par voie intraveineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont contre-indiqués en cas de tamponnade."
+    },
+    {
+     "l": "E",
+     "t": "surveillance simple en USIC",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tableau est une urgence vitale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-10",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de la péricardite au cours d'un infarctus du myocarde"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite précoce post-infarctus est souvent minime et d'évolution favorable. En cas de rupture myocardique avec hémopéricarde, une chirurgie en urgence est nécessaire. Les diurétiques sont proscrits en cas de tamponnade.",
+   "raisonnement": "Piège : traiter comme une péricardite post-infarctus bénigne. Le collapsus avec rupture impose la chirurgie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil",
+    "urgence"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 30,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0059",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle étiologie de péricardite aiguë est associée à un liquide péricardique souvent hémorragique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "néoplasique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le liquide est souvent hémorragique et la tamponnade est fréquente."
+    },
+    {
+     "l": "B",
+     "t": "tuberculeuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est subaiguë et liquidienne, avec fièvre modérée persistante et altération de l'état général."
+    },
+    {
+     "l": "C",
+     "t": "purulente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle donne un liquide purulent, avec fièvre supérieure à 39 °C."
+    },
+    {
+     "l": "D",
+     "t": "urémique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient en insuffisance rénale sévère ou en dialyse inadaptée."
+    },
+    {
+     "l": "E",
+     "t": "virale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le liquide est lymphocytaire, non purulent."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-11",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de formes cliniques moins fréquentes"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite néoplasique est surtout métastatique (poumon, sein, mélanome, leucémies, lymphomes). Le liquide est souvent hémorragique ; tamponnade et récidive sont fréquentes. La preuve repose sur le liquide ou la biopsie.",
+   "raisonnement": "Associer chaque étiologie à son aspect du liquide et à son terrain.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 31,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0060",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 58 ans, traité par corticoïdes pour une vascularite, est opéré d'une lobectomie pulmonaire. Dix jours plus tard, il présente une fièvre à 39,5 °C et une douleur thoracique ; l'échocardiographie montre un épanchement péricardique. Une péricardite purulente est suspectée. Quels sont les 2 éléments de la prise en charge ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "antibiothérapie adaptée au germe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle repose sur les résultats bactériologiques du liquide."
+    },
+    {
+     "l": "B",
+     "t": "drainage chirurgical",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est souvent nécessaire (drain de plus gros calibre)."
+    },
+    {
+     "l": "C",
+     "t": "traitement antituberculeux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun argument tuberculeux ; il s'agit d'une cause bactérienne post-opératoire."
+    },
+    {
+     "l": "D",
+     "t": "corticoïdes en monothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont inadaptés dans une infection et le patient est déjà immunodéprimé."
+    },
+    {
+     "l": "E",
+     "t": "colchicine seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne traite pas une infection purulente."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-235-11",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de formes cliniques moins fréquentes"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite purulente est rare mais grave : terrain immunodéprimé, sepsis, infection pleuro-pulmonaire ou geste chirurgical récent, fièvre supérieure à 39 °C. Tamponnade et constriction sont fréquentes. Le traitement associe une antibiothérapie adaptée au germe du liquide et un drainage, souvent chirurgical.",
+   "raisonnement": "Reconnaître le terrain (immunodéprimé, post-chirurgie thoracique, fièvre > 39 °C) : traitement du germe et évacuation du pus.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 32,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0061",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Une femme de 74 ans, ayant un contage tuberculeux récent, présente depuis 6 semaines une altération de l'état général et une fièvre à 38 °C persistante. L'échocardiographie montre un épanchement péricardique de 15 mm. L'IDR à la tuberculine est négative. Quel élément du liquide péricardique est en faveur d'une origine tuberculeuse ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "activité élevée de l'adénosine désaminase",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un argument biologique en faveur de la tuberculose ; l'IDR négative n'élimine pas ce diagnostic."
+    },
+    {
+     "l": "B",
+     "t": "cellules tumorales à la cytologie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles orientent vers une péricardite néoplasique."
+    },
+    {
+     "l": "C",
+     "t": "germes à l'examen direct après coloration de Gram",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils orientent vers une péricardite purulente."
+    },
+    {
+     "l": "D",
+     "t": "PCR virale positive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle oriente vers une origine virale, sans lien avec le contage."
+    },
+    {
+     "l": "E",
+     "t": "anticorps antisarcolemme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont décrits dans la péricardite auto-immune isolée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-11",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de formes cliniques moins fréquentes"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite tuberculeuse est subaiguë, avec altération de l'état général et fièvre modérée persistante. L'adénosine désaminase est élevée dans le liquide et la biopsie montre un granulome. L'IDR est faussement négative dans environ un tiers des cas.",
+   "raisonnement": "Piège : l'IDR négative fait écarter la tuberculose à tort ; elle est faussement négative dans environ un tiers des cas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 33,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0062",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Quels traitements prescrivez-vous en première intention dans une péricardite aiguë bénigne ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aspirine à pleine dose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'aspirine ou l'ibuprofène sont les AINS de référence."
+    },
+    {
+     "l": "B",
+     "t": "colchicine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle calme la douleur et réduit les récidives."
+    },
+    {
+     "l": "C",
+     "t": "inhibiteur de la pompe à protons",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La protection gastrique accompagne les AINS."
+    },
+    {
+     "l": "D",
+     "t": "prednisone",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les corticoïdes favorisent les récidives : réservés à l'échec de la bithérapie."
+    },
+    {
+     "l": "E",
+     "t": "héparine à dose curative",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'indication d'anticoagulation dans la forme bénigne."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-12",
+    "rang": "A",
+    "libelle": "Connaître le traitement d'une péricardite aiguë bénigne"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement de la péricardite aiguë bénigne associe repos, antalgie, aspirine ou ibuprofène à pleine dose, colchicine et protection gastrique. Les corticoïdes ne sont pas prescrits en première intention car ils favorisent les récidives.",
+   "raisonnement": "Noyau thérapeutique : AINS + colchicine + IPP. Les corticoïdes en première intention sont une notion inacceptable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 34,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0063",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge en ambulatoire un homme de 34 ans, pesant 62 kg, pour un premier épisode de péricardite aiguë bénigne. Sa fonction rénale est normale et il n'a aucun traitement habituel. Vous prescrivez de la colchicine. Quelle prescription est adaptée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "colchicine 0,5 mg par jour pendant 3 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La demi-dose s'applique sous 70 kg, pour 3 mois lors d'une première poussée."
+    },
+    {
+     "l": "B",
+     "t": "colchicine 0,5 mg deux fois par jour pendant 3 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette dose concerne un poids supérieur à 70 kg."
+    },
+    {
+     "l": "C",
+     "t": "colchicine 1 mg deux fois par jour pendant 3 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dose excessive et non validée."
+    },
+    {
+     "l": "D",
+     "t": "colchicine 0,5 mg par jour pendant 1 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La durée d'une première poussée est de 3 mois."
+    },
+    {
+     "l": "E",
+     "t": "colchicine 0,5 mg un jour sur deux pendant 3 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce schéma ne concerne que la dernière semaine, lors de l'arrêt progressif."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-12",
+    "rang": "A",
+    "libelle": "Connaître le traitement d'une péricardite aiguë bénigne"
+   },
+   "hors_objectifs": null,
+   "contexte": "La colchicine est prescrite 3 mois pour une première poussée. La dose est de 0,5 mg deux fois par jour au-dessus de 70 kg ; elle est réduite à 0,5 mg par jour si le poids est inférieur à 70 kg (également au-delà de 70 ans ou si DFG < 35 mL/min).",
+   "raisonnement": "Combiner deux variables : poids (< 70 kg : demi-dose) et durée (3 mois en première poussée).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 35,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0064",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Une femme de 45 ans est traitée depuis 10 jours pour une péricardite aiguë par aspirine à pleine dose et colchicine à dose adaptée, avec une bonne observance. Les douleurs persistent et la CRP reste élevée. Quelles sont les 2 modalités de la prescription médicamenteuse ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "corticoïdes à 0,25-0,5 mg/kg/j",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la dose utilisée en cas d'échec de la bithérapie."
+    },
+    {
+     "l": "B",
+     "t": "maintien de l'aspirine et de la colchicine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les corticoïdes s'ajoutent à la bithérapie, sans la remplacer."
+    },
+    {
+     "l": "C",
+     "t": "corticoïdes à 1 mg/kg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dose indiquée est de 0,25 à 0,5 mg/kg/j."
+    },
+    {
+     "l": "D",
+     "t": "corticoïdes en remplacement des AINS",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont prescrits en association."
+    },
+    {
+     "l": "E",
+     "t": "arrêt de la colchicine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La colchicine est poursuivie car elle prévient les récidives."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-235-12",
+    "rang": "A",
+    "libelle": "Connaître le traitement d'une péricardite aiguë bénigne"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les corticoïdes sont réservés à l'échec de la bithérapie AINS plus colchicine. Ils sont alors prescrits en association à celle-ci, à la dose de 0,25 à 0,5 mg/kg/j.",
+   "raisonnement": "Les corticoïdes ne sont jamais une première intention ; en cas d'échec, ils s'ajoutent à la bithérapie à faible dose.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 36,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0065",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle est la complication la plus fréquente d'une péricardite aiguë ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "récidive",
+     "rechute",
+     "récidive de la péricardite",
+     "récidive péricardique"
+    ],
+    "acceptables": [
+     "péricardite récidivante"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-13",
+    "rang": "A",
+    "libelle": "Savoir énumérer les principales complications d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "La complication la plus fréquente de la péricardite aiguë est la récidive, surtout après une forme virale bénigne, souvent après un traitement trop court. La colchicine permet de la prévenir.",
+   "raisonnement": "Le point à retenir est la fréquence de la récidive, supérieure à celle des complications graves comme la tamponnade ou la constriction.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 37,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0066",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 52 ans, traité 8 mois plus tôt pour une péricardite purulente après chirurgie cardiaque. Il présente une dyspnée progressive, une turgescence jugulaire, un reflux hépato-jugulaire et une ascite. Le scanner montre un péricarde calcifié et le cathétérisme droit un aspect en dip-plateau. Quelle complication évoquez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "péricardite chronique constrictive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Péricarde calcifié, insuffisance cardiaque droite et dip-plateau le caractérisent ; la chirurgie cardiaque en est une cause."
+    },
+    {
+     "l": "B",
+     "t": "tamponnade",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est aiguë, avec choc et compression des cavités droites."
+    },
+    {
+     "l": "C",
+     "t": "récidive de péricardite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tableau est chronique et progressif, non inflammatoire."
+    },
+    {
+     "l": "D",
+     "t": "myocardite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle se manifeste par une troponine élevée et des troubles du rythme ventriculaire."
+    },
+    {
+     "l": "E",
+     "t": "cardiomyopathie restrictive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le diagnostic différentiel, mais le péricarde calcifié oriente vers la constriction."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-13",
+    "rang": "A",
+    "libelle": "Savoir énumérer les principales complications d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite chronique constrictive résulte d'un péricarde fibreux ou calcifié qui entraîne une adiastolie et une insuffisance cardiaque droite progressive. Le cathétérisme droit montre un dip-plateau avec égalisation des pressions diastoliques.",
+   "raisonnement": "Péricarde épaissi ou calcifié + insuffisance cardiaque droite + égalisation des pressions diastoliques : constriction.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 38,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0067",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un homme de 30 ans est pris en charge pour une péricardite virale bénigne, traitée en ambulatoire. Il est apyrétique, stable, avec un épanchement minime. Il vous demande quelles complications peuvent survenir dans les mois suivants. Lesquelles citez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "épanchement abondant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un épanchement supérieur à 20 mm est une complication."
+    },
+    {
+     "l": "B",
+     "t": "myocardite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle se traduit par une troponine élevée et expose à l'insuffisance cardiaque et aux troubles du rythme."
+    },
+    {
+     "l": "C",
+     "t": "tamponnade",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est rare dans la forme virale mais reste une complication à connaître."
+    },
+    {
+     "l": "D",
+     "t": "dissection aortique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un diagnostic différentiel, non une complication."
+    },
+    {
+     "l": "E",
+     "t": "cardiomyopathie restrictive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le diagnostic différentiel de la constriction."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-13",
+    "rang": "A",
+    "libelle": "Savoir énumérer les principales complications d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les principales complications de la péricardite aiguë sont la récidive, la myocardite, l'épanchement abondant, la tamponnade, la péricardite chronique et la constriction. La dissection aortique est un diagnostic différentiel et la cardiomyopathie restrictive le diagnostic différentiel de la constriction.",
+   "raisonnement": "Séparer ce qui complique la péricardite de ce qui la simule.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 39,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0068",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Quelles sont les étiologies fréquentes de tamponnade ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "péricardite néoplasique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tamponnade et la récidive sont fréquentes dans cette cause."
+    },
+    {
+     "l": "B",
+     "t": "péricardite tuberculeuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle se complique de tamponnade et de constriction."
+    },
+    {
+     "l": "C",
+     "t": "péricardite purulente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tamponnade est fréquente."
+    },
+    {
+     "l": "D",
+     "t": "hémopéricarde traumatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un épanchement brutal, même peu abondant, suffit à comprimer les cavités."
+    },
+    {
+     "l": "E",
+     "t": "péricardite virale typique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tamponnade est exceptionnelle dans la forme virale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-14",
+    "rang": "B",
+    "libelle": "Savoir évoquer les principales étiologies devant une tamponnade"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les causes fréquentes de tamponnade sont les péricardites purulente, néoplasique et tuberculeuse, ainsi que l'hémopéricarde traumatique ou post-opératoire, d'installation brutale. La tamponnade virale est exceptionnelle et constitue un diagnostic d'exclusion.",
+   "raisonnement": "Associer chaque cause à son contexte ; la forme virale est le piège classique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 40,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0069",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes appelé en rythmologie pour un homme de 55 ans présentant une dyspnée brutale avec hypotension quelques heures après une ablation de fibrillation atriale par cathéter. L'échocardiographie confirme une tamponnade avec un épanchement peu abondant. Quelle étiologie est la plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hémopéricarde post-cathétérisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un épanchement brutal après cathétérisme suffit à provoquer une tamponnade."
+    },
+    {
+     "l": "B",
+     "t": "péricardite virale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tamponnade virale est exceptionnelle et le contexte iatrogène est évident."
+    },
+    {
+     "l": "C",
+     "t": "péricardite tuberculeuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est subaiguë, avec altération de l'état général."
+    },
+    {
+     "l": "D",
+     "t": "péricardite néoplasique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun contexte de cancer et le début est brutal."
+    },
+    {
+     "l": "E",
+     "t": "syndrome de Dressler",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il survient après un infarctus, pas après un cathétérisme."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-14",
+    "rang": "B",
+    "libelle": "Savoir évoquer les principales étiologies devant une tamponnade"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un épanchement d'installation brutale, même peu abondant, peut provoquer une tamponnade : c'est le cas de l'hémopéricarde post-traumatique, post-opératoire ou après cathétérisme (ablation, pose de stimulateur).",
+   "raisonnement": "Le facteur décisif est l'installation brutale après un geste endocavitaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 41,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0070",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous prenez en charge un homme de 24 ans, sans antécédent, qui développe une tamponnade confirmée à l'échocardiographie deux jours après une rhinopharyngite. Il est apyrétique, sans contage ni cancer connu. Quel est le statut de l'origine virale devant cette tamponnade ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "diagnostic d'exclusion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une tamponnade virale est exceptionnelle : on écarte d'abord les autres causes."
+    },
+    {
+     "l": "B",
+     "t": "diagnostic le plus probable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Même si la péricardite virale est fréquente, la tamponnade y est exceptionnelle."
+    },
+    {
+     "l": "C",
+     "t": "diagnostic confirmé par la sérologie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les sérologies ne confirment pas ce diagnostic en pratique."
+    },
+    {
+     "l": "D",
+     "t": "cause la plus fréquente de tamponnade",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les causes fréquentes sont purulente, néoplasique, tuberculeuse et traumatique."
+    },
+    {
+     "l": "E",
+     "t": "diagnostic confirmé par l'IDR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IDR concerne la tuberculose, pas l'origine virale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-14",
+    "rang": "B",
+    "libelle": "Savoir évoquer les principales étiologies devant une tamponnade"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une péricardite virale peut évoluer vers la tamponnade, mais c'est exceptionnel. L'origine virale d'une tamponnade est donc un diagnostic d'exclusion, après recherche des causes purulente, néoplasique, tuberculeuse et traumatique.",
+   "raisonnement": "Le terrain jeune et le syndrome viral récent sont un piège : devant une tamponnade, on cherche d'abord une autre cause.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 42,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0071",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Une baisse de la pression artérielle systolique de plus de combien de mmHg à l'inspiration définit le pouls paradoxal ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "10 mmHg",
+     "10",
+     "dix millimètres de mercure",
+     "dix mmHg"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-235-15",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic d'une tamponnade"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le pouls paradoxal est une baisse de la pression artérielle systolique de plus de 10 mmHg à l'inspiration. Il s'explique par la compression du ventricule gauche par un ventricule droit dilaté. C'est un signe de tamponnade.",
+   "raisonnement": "C'est un seuil chiffré à connaître : 10 mmHg, à l'inspiration.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 43,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0072",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous examinez un homme de 63 ans, sous anticoagulants pour une fibrillation atriale, qui présente une dyspnée avec PAS à 85 mmHg, tachycardie à 120/min, turgescence jugulaire et bruits du cœur assourdis. Vous suspectez une tamponnade. Quels signes échographiques la confirment ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "compression diastolique des cavités droites",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le signe central de la tamponnade."
+    },
+    {
+     "l": "B",
+     "t": "swinging heart",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cœur se balance dans le liquide ; c'est l'équivalent de l'alternance électrique."
+    },
+    {
+     "l": "C",
+     "t": "septum paradoxal en inspiration",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À l'inspiration, le VD dilaté refoule le septum vers le VG."
+    },
+    {
+     "l": "D",
+     "t": "calcifications péricardiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles évoquent la constriction ou la tuberculose, et se voient surtout au scanner."
+    },
+    {
+     "l": "E",
+     "t": "rehaussement tardif sous-épicardique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe d'IRM dans la myocardite."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-15",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic d'une tamponnade"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'échocardiographie confirme la tamponnade : compression ou collapsus diastolique des cavités droites, surtout en inspiration, swinging heart et septum paradoxal en inspiration. Les calcifications relèvent de la constriction et le rehaussement tardif de la myocardite.",
+   "raisonnement": "Les signes de tamponnade sont des signes de compression des cavités ; les autres items renvoient à d'autres complications.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 44,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0073",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous êtes appelé aux urgences pour une femme de 70 ans en tamponnade confirmée à l'échocardiographie, avec PAS à 78 mmHg et marbrures. Le drainage est organisé. Quelles mesures prescrivez-vous dans l'attente ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "remplissage par macromolécules",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il maintient la précharge."
+    },
+    {
+     "l": "B",
+     "t": "amines vasopressives",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles soutiennent l'hémodynamique dans l'attente du drainage."
+    },
+    {
+     "l": "C",
+     "t": "transfert en soins intensifs cardiologiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La surveillance continue est indispensable."
+    },
+    {
+     "l": "D",
+     "t": "furosémide par voie intraveineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les diurétiques diminuent la précharge : ils sont proscrits."
+    },
+    {
+     "l": "E",
+     "t": "dérivés nitrés par voie intraveineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les vasodilatateurs sont contre-indiqués car ils réduisent la précharge."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-15",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic d'une tamponnade"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tamponnade est une adiastolie : le remplissage est le problème. En attendant le drainage, on prescrit remplissage par macromolécules et amines, en USIC. Les diurétiques et vasodilatateurs sont proscrits.",
+   "raisonnement": "Logique de remplissage : tout ce qui baisse la précharge aggrave l'adiastolie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-apprentissage",
+    "n": 45,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0074",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 24 ans, sans antécédent, pour une douleur thoracique rétrosternale évoluant depuis 18 heures. Il décrit un épisode pseudo-grippal la semaine dernière. Température 37,9 °C, PA 126/78 mmHg, FC 96/min. Quelle caractéristique de la douleur oriente le plus vers une péricardite aiguë plutôt que vers un syndrome coronarien aigu ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "soulagement en position penchée en avant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'antéflexion calme la douleur péricardique, alors que la position ne modifie pas la douleur d'origine coronarienne."
+    },
+    {
+     "l": "B",
+     "t": "déclenchement par l'effort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La douleur de péricardite n'est pas liée à l'effort ; un déclenchement à l'effort oriente plutôt vers une origine coronarienne."
+    },
+    {
+     "l": "C",
+     "t": "soulagement par la trinitrine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La douleur péricardique résiste à la trinitrine ; l'efficacité de ce traitement irait dans le sens d'un SCA."
+    },
+    {
+     "l": "D",
+     "t": "majoration en position debout",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La douleur est majorée en décubitus dorsal, à l'inspiration profonde et à la toux, pas debout."
+    },
+    {
+     "l": "E",
+     "t": "durée de quelques minutes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La douleur de péricardite est permanente ou prolongée, et non brève."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-02",
+    "rang": "A",
+    "libelle": "Connaître les symptômes et les signes cliniques d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une douleur thoracique, l'enjeu est de distinguer péricardite et SCA. La douleur péricardique est positionnelle : aggravée en décubitus, à l'inspiration profonde et à la toux, calmée par l'antéflexion, résistante à la trinitrine et sans lien avec l'effort.",
+   "raisonnement": "Cherchez le caractère positionnel, qui est le plus discriminant. Le piège est de retenir un détail du terrain (jeune, syndrome grippal) alors que la question porte sur la douleur elle-même.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0075",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous interprétez l'ECG d'une femme de 31 ans admise pour douleur thoracique, enregistré quelques heures après le début des symptômes. Le diagnostic de péricardite aiguë est évoqué. Parmi les anomalies suivantes, lesquelles sont attendues à ce stade initial ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sous-décalage du segment PQ",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le signe électrique le plus précoce de la péricardite."
+    },
+    {
+     "l": "B",
+     "t": "sus-décalage diffus du ST concave vers le haut",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le stade I associe un sus-décalage de ST diffus, concave, sans miroir, avec des ondes T positives."
+    },
+    {
+     "l": "C",
+     "t": "sus-décalage du ST avec miroir",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un sus-décalage systématisé avec image en miroir évoque un SCA ; dans la péricardite il est sans miroir."
+    },
+    {
+     "l": "D",
+     "t": "ondes T négatives diffuses",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les ondes T ne deviennent négatives qu'au stade III, au cours de la première semaine."
+    },
+    {
+     "l": "E",
+     "t": "ondes Q de nécrose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'onde Q dans la péricardite aiguë ; leur présence oriente vers un SCA."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-07",
+    "rang": "A",
+    "libelle": "Electrocardiogramme (ECG) d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ECG de péricardite associe un sus-décalage de ST diffus, non systématisé, concave vers le haut, sans miroir ni onde Q, et un sous-décalage de PQ. Il évolue en quatre stades sur environ un mois : T positives (stade I), T plates (II), T négatives (III), normalisation (IV).",
+   "raisonnement": "Situez le stade à partir du délai : quelques heures correspondent au stade I. Les distracteurs décrivent soit un SCA, soit un stade plus tardif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0076",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 68 ans, sans immunodépression ni traitement anticoagulant, pour une péricardite aiguë de diagnostic certain (douleur évocatrice, ECG typique). Quels sont les 2 éléments, parmi les suivants, qui justifient à eux seuls son hospitalisation ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "température à 38,5 °C",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une fièvre supérieure à 38 °C est un facteur majeur de gravité et un critère d'hospitalisation."
+    },
+    {
+     "l": "B",
+     "t": "symptômes évoluant depuis trois semaines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un début subaigu, sur plusieurs semaines, est un facteur majeur justifiant l'hospitalisation."
+    },
+    {
+     "l": "C",
+     "t": "âge de 68 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge seul n'est pas un critère d'hospitalisation."
+    },
+    {
+     "l": "D",
+     "t": "CRP à 40 mg/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le syndrome inflammatoire n'entre pas dans les critères d'hospitalisation."
+    },
+    {
+     "l": "E",
+     "t": "épanchement péricardique de 8 mm",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un épanchement inférieur à 10 mm est minime ; seul un épanchement supérieur à 20 mm est un critère."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-235-08",
+    "rang": "A",
+    "libelle": "Savoir évaluer les risques de complications nécessitant une hospitalisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "La majorité des péricardites se traitent en ambulatoire. Un seul critère suffit pour hospitaliser : fièvre > 38 °C, début subaigu, épanchement > 20 mm ou tamponnade, résistance aux AINS à 7 jours, ainsi que des facteurs mineurs (immunodépression, anticoagulant, traumatisme, myocardite).",
+   "raisonnement": "Passez en revue les critères de la liste. Les pièges sont l'âge et la CRP, réels dans la vignette mais sans valeur de critère.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0077",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous revoyez en consultation un homme de 63 ans, victime d'un infarctus du myocarde antérieur il y a six semaines. Depuis quatre jours, il présente de la fièvre, une douleur thoracique positionnelle et des arthralgies. La radiographie thoracique montre une pleurésie gauche et la CRP est élevée. Quel diagnostic retenez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "syndrome de Dressler",
+     "Dressler",
+     "le syndrome de Dressler"
+    ],
+    "acceptables": [
+     "péricardite post-infarctus tardive",
+     "péricardite tardive post-infarctus",
+     "péricardite post-infarctus"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-10",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de la péricardite au cours d'un infarctus du myocarde"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après un infarctus, la péricardite précoce survient entre J3 et J5 et reste souvent minime. La péricardite tardive, entre la 2e et la 16e semaine, correspond au syndrome de Dressler : fièvre, pleurésie, arthralgies, syndrome inflammatoire important.",
+   "raisonnement": "Le délai de six semaines et l'association fièvre, pleurésie et arthralgies écartent la péricardite précoce. Le tableau est celui d'une réaction inflammatoire tardive post-infarctus.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0078",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "235-D01",
+   "enonce": "L'auscultation cardiaque retrouve un bruit râpeux, systolo-diastolique, variable avec la position du patient. L'ECG montre un sus-décalage du segment ST diffus, concave vers le haut, sans miroir, et un sous-décalage du segment PQ. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "péricardite aiguë virale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le terrain (adulte jeune, syndrome pseudo-grippal), la douleur positionnelle, le frottement et l'ECG typique réunissent plusieurs critères diagnostiques."
+    },
+    {
+     "l": "B",
+     "t": "syndrome coronarien aigu avec sus-décalage de ST",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans un SCA, le sus-décalage est systématisé avec miroir et le terrain est vasculaire ; ici il est diffus, concave, sans miroir."
+    },
+    {
+     "l": "C",
+     "t": "embolie pulmonaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du diagnostic différentiel mais n'explique ni le frottement ni l'ECG typique."
+    },
+    {
+     "l": "D",
+     "t": "dissection aortique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est à évoquer en diagnostic différentiel, mais rien dans ce tableau ne l'oriente ; le frottement et l'ECG pointent vers le péricarde."
+    },
+    {
+     "l": "E",
+     "t": "péricardite tuberculeuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est subaiguë, avec altération de l'état général et fièvre persistante, sur un terrain particulier ; ce n'est pas le cas ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-02",
+    "rang": "A",
+    "libelle": "Connaître les symptômes et les signes cliniques d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic de péricardite repose sur au moins 2 critères sur 4 : douleur évocatrice, frottement péricardique, ECG typique, épanchement à l'échographie. La forme virale ou idiopathique représente 9 cas sur 10.",
+   "raisonnement": "Ici trois critères sont déjà présents (douleur, frottement, ECG). Le piège est le SCA, écarté par le caractère diffus et concave du sus-décalage sans miroir.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0079",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "235-D01",
+   "enonce": "Le diagnostic de péricardite aiguë est retenu. Quels examens complémentaires réalisez-vous en première intention ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dosage de la troponine ultrasensible",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Son dosage est indispensable : une élévation traduit une myocardite associée, signe de gravité."
+    },
+    {
+     "l": "B",
+     "t": "échocardiographie transthoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche un épanchement, évalue son abondance et son retentissement, et examine l'aorte initiale."
+    },
+    {
+     "l": "C",
+     "t": "ionogramme sanguin avec créatinine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche une insuffisance rénale avant la prescription d'AINS et de colchicine."
+    },
+    {
+     "l": "D",
+     "t": "IRM cardiaque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'un examen de deuxième intention (patient peu échogène, myocardite, épanchement cloisonné)."
+    },
+    {
+     "l": "E",
+     "t": "sérologies virales répétées à 15 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la forme typique, le bilan viral n'est pas nécessaire et ces sérologies ne sont pas réalisées en pratique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-04",
+    "rang": "A",
+    "libelle": "Connaître les modalités d'interprétation de l'ECG et du bilan biologique initial"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan initial est limité : ECG et échocardiographie, NFS-CRP, troponine ultrasensible, ionogramme-urée-créatinine, hémocultures si fièvre. Le bilan étiologique viral ou auto-immun est inutile dans une forme simple.",
+   "raisonnement": "Demandez ce qui change la conduite : gravité (troponine, ETT) et tolérance du traitement (créatinine). Le piège est la bonne action au mauvais moment (IRM) ou un bilan sans conséquence thérapeutique (sérologies).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0080",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "235-D01",
+   "enonce": "Les résultats montrent une troponine ultrasensible normale, une CRP à 38 mg/L et une créatinine à 74 µmol/L. L'échocardiographie retrouve un épanchement péricardique de 5 mm sans retentissement, avec une FEVG normale. Le patient n'est pas immunodéprimé, ne prend aucun traitement et n'a pas subi de traumatisme. Quelle prise en charge proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prise en charge ambulatoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Aucun critère d'hospitalisation n'est réuni : pas de fièvre > 38 °C, début aigu, épanchement minime, troponine normale."
+    },
+    {
+     "l": "B",
+     "t": "hospitalisation en cardiologie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hospitalisation n'est pas systématique ; la CRP élevée n'est pas un critère."
+    },
+    {
+     "l": "C",
+     "t": "hospitalisation en unité de soins intensifs cardiologiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux signes de gravité comme la tamponnade, absents ici."
+    },
+    {
+     "l": "D",
+     "t": "ponction péricardique diagnostique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans une forme virale bénigne, c'est un geste invasif sans conséquence thérapeutique."
+    },
+    {
+     "l": "E",
+     "t": "coronarographie en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tableau clinique et l'ECG sont typiques de péricardite et ne justifient pas ce geste."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-08",
+    "rang": "A",
+    "libelle": "Savoir évaluer les risques de complications nécessitant une hospitalisation"
+   },
+   "hors_objectifs": null,
+   "contexte": "La plupart des péricardites sont traitées en ambulatoire. L'hospitalisation est décidée dès qu'un critère est présent ; en son absence, un suivi par le médecin traitant à J7 est organisé.",
+   "raisonnement": "Cochez systématiquement les critères un par un. Un épanchement de 5 mm est minime (< 10 mm) et la troponine est normale, donc pas de myocardite.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0081",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "235-D01",
+   "enonce": "Vous optez pour un traitement ambulatoire. Quelle prescription médicamenteuse est adaptée à ce patient de 78 kg ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aspirine 1 000 mg × 3/j pendant 2 semaines, colchicine 0,5 mg × 2/j pendant 3 mois, protection gastrique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Association d'un AINS à pleine dose et de colchicine à pleine dose (poids > 70 kg) pendant 3 mois lors d'une première poussée, avec protection gastrique."
+    },
+    {
+     "l": "B",
+     "t": "aspirine 1 000 mg × 3/j pendant 2 semaines, colchicine 0,5 mg/j pendant 3 mois, protection gastrique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La demi-dose de colchicine est réservée au poids < 70 kg, à l'âge > 70 ans ou à un DFG < 35 mL/min ; ce patient pèse 78 kg."
+    },
+    {
+     "l": "C",
+     "t": "aspirine 1 000 mg × 3/j pendant 2 semaines, colchicine 0,5 mg × 2/j pendant 6 mois, protection gastrique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La durée de 6 mois concerne la récidive ; une première poussée justifie 3 mois."
+    },
+    {
+     "l": "D",
+     "t": "prednisone 0,5 mg/kg/j, colchicine 0,5 mg × 2/j pendant 3 mois, protection gastrique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les corticoïdes ne sont pas indiqués en première intention : ils favorisent les récidives et sont réservés à l'échec de la bithérapie."
+    },
+    {
+     "l": "E",
+     "t": "aspirine 1 000 mg × 3/j pendant 2 semaines, protection gastrique, sans colchicine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La colchicine est systématique car elle réduit les récidives."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-12",
+    "rang": "A",
+    "libelle": "Connaître le traitement d'une péricardite aiguë bénigne"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement de la péricardite bénigne associe repos et arrêt du sport, antalgie, AINS à pleine dose (aspirine surtout, ou ibuprofène) pendant 2 semaines puis décroissance, colchicine 3 mois et protection gastrique. La colchicine est à demi-dose si le poids est inférieur à 70 kg.",
+   "raisonnement": "Les propositions ne diffèrent que par la dose, la durée ou la classe médicamenteuse : vérifiez le poids (78 kg) et le caractère de première poussée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0082",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "235-D01",
+   "enonce": "Vous revoyez le patient à J7 : la douleur a disparu et la CRP diminue, mais il signale une diarrhée modérée depuis trois jours. Il demande s'il peut reprendre le football en club. Quelles mesures adoptez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "réduction de la dose de colchicine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une diarrhée sous colchicine conduit à diminuer la dose ; ce médicament reste bien toléré."
+    },
+    {
+     "l": "B",
+     "t": "poursuite de l'aspirine à pleine dose jusqu'à 2 semaines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'AINS est maintenu à pleine dose 2 semaines, puis décroissance progressive selon symptômes et CRP."
+    },
+    {
+     "l": "C",
+     "t": "consultation cardiologique avec échocardiographie à 1 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle a lieu avant l'arrêt des anti-inflammatoires, avec contrôle de la CRP."
+    },
+    {
+     "l": "D",
+     "t": "reprise du football dès la disparition des douleurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'arrêt du sport se prolonge jusqu'à la résolution des symptômes et la normalisation de CRP, ECG et ETT, soit 3 mois en pratique."
+    },
+    {
+     "l": "E",
+     "t": "arrêt de la colchicine à 1 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La colchicine est poursuivie 3 mois lors d'une première poussée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-12",
+    "rang": "A",
+    "libelle": "Connaître le traitement d'une péricardite aiguë bénigne"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le suivi comprend une consultation à J7 chez le médecin traitant (symptômes, tolérance, efficacité), puis à 1 mois chez le cardiologue avec ETT, puis à 3 et 6 mois. L'arrêt du sport dure jusqu'à normalisation de CRP, ECG et ETT.",
+   "raisonnement": "Séparez ce qui relève de la tolérance (diarrhée : réduire la dose, pas arrêter) de ce qui relève de la durée (AINS 2 semaines, colchicine 3 mois, sport 3 mois).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0083",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "235-D02",
+   "enonce": "Quel diagnostic évoquez-vous en priorité chez cette patiente ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tamponnade",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Hypotension, tachycardie, turgescence jugulaire et bruits du cœur assourdis traduisent un choc obstructif par compression des cavités droites."
+    },
+    {
+     "l": "B",
+     "t": "embolie pulmonaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle partage dyspnée et signes droits, mais les bruits du cœur assourdis orientent vers un épanchement péricardique ; l'ETT tranche."
+    },
+    {
+     "l": "C",
+     "t": "syndrome coronarien aigu",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Rien dans la vignette ne suggère une douleur d'effort ou un terrain d'ischémie ; l'association de signes droits et de bruits assourdis est celle d'une tamponnade."
+    },
+    {
+     "l": "D",
+     "t": "péricardite chronique constrictive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle donne une insuffisance cardiaque droite progressive, pas un état de choc évoluant en quelques jours."
+    },
+    {
+     "l": "E",
+     "t": "choc septique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'apyrexie et les signes droits orientent vers un choc obstructif plutôt qu'infectieux."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-15",
+    "rang": "A",
+    "libelle": "Savoir faire le diagnostic d'une tamponnade"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tamponnade est une adiastolie : l'épanchement comprime surtout les cavités droites. Elle associe signes droits, signes de choc, bruits du cœur assourdis et pouls paradoxal.",
+   "raisonnement": "Reconnaissez le choc avec signes droits sur un contexte néoplasique : c'est une urgence à identifier avant toute autre démarche. L'ETT confirme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0084",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "235-D02",
+   "enonce": "L'échocardiographie montre un épanchement péricardique circonférentiel de 28 mm, un collapsus diastolique des cavités droites et un cœur oscillant (« swinging heart »). La tamponnade est confirmée. Quels sont les 4 éléments de prise en charge à mettre en œuvre immédiatement ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "drainage péricardique en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La confirmation échographique de la tamponnade impose le drainage, percutané écho-guidé ou chirurgical."
+    },
+    {
+     "l": "B",
+     "t": "remplissage par macromolécules",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il maintient la précharge en attendant le drainage."
+    },
+    {
+     "l": "C",
+     "t": "perfusion d'amines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle soutient la pression artérielle d'un patient en choc obstructif avant le drainage."
+    },
+    {
+     "l": "D",
+     "t": "surveillance en unité de soins intensifs cardiologiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tamponnade est une urgence vitale à prendre en charge en USIC."
+    },
+    {
+     "l": "E",
+     "t": "furosémide par voie intraveineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les diurétiques sont proscrits : le remplissage est nécessaire pour maintenir la précharge."
+    },
+    {
+     "l": "F",
+     "t": "dérivés nitrés par voie intraveineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les vasodilatateurs sont contre-indiqués dans la tamponnade, pour la même raison."
+    },
+    {
+     "l": "G",
+     "t": "aspirine 1 000 mg × 3/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce traitement de la péricardite bénigne n'est pas la priorité devant une tamponnade, qui relève du drainage."
+    },
+    {
+     "l": "H",
+     "t": "colchicine 0,5 mg × 2/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle prévient les récidives des formes bénignes et ne traite pas une tamponnade."
+    },
+    {
+     "l": "I",
+     "t": "corticothérapie par voie intraveineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les corticoïdes ne sont pas un traitement de première intention de la péricardite et ne résolvent pas l'adiastolie."
+    },
+    {
+     "l": "J",
+     "t": "IRM cardiaque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen de deuxième intention, qui retarderait le drainage urgent."
+    },
+    {
+     "l": "K",
+     "t": "scanner thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ETT a déjà confirmé le diagnostic ; il n'y a pas lieu de différer le drainage."
+    },
+    {
+     "l": "L",
+     "t": "coronarographie en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le diagnostic est établi et la cause du choc est péricardique."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-235-03",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité d'une péricardite aiguë et savoir appeler en urgence pour un drainage de l'épanchement"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tamponnade est une urgence vitale médico-chirurgicale pouvant conduire à l'arrêt cardio-circulatoire par dissociation électromécanique. La confirmation échographique impose le drainage ; en attendant, on réalise un remplissage et on administre des amines, en USIC.",
+   "raisonnement": "Raisonnez en physiopathologie : l'adiastolie impose de préserver la précharge, donc remplissage et jamais de diurétiques ni de vasodilatateurs. Écartez les examens de deuxième intention et les traitements de la forme bénigne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil",
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0085",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "235-D02",
+   "enonce": "Le drainage ramène 700 mL de liquide d'aspect hémorragique et la patiente est stabilisée. Quels éléments orientent vers une cause néoplasique de cette tamponnade ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cancer bronchique connu",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le cancer du poumon est une cause fréquente d'atteinte péricardique métastatique."
+    },
+    {
+     "l": "B",
+     "t": "altération de l'état général",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'asthénie et l'amaigrissement sont des éléments d'orientation vers une origine néoplasique."
+    },
+    {
+     "l": "C",
+     "t": "aspect hémorragique du liquide",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le liquide d'une péricardite néoplasique est souvent hémorragique."
+    },
+    {
+     "l": "D",
+     "t": "tachycardie à 124/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle traduit la tamponnade, quelle qu'en soit la cause, et n'oriente pas vers la cause néoplasique."
+    },
+    {
+     "l": "E",
+     "t": "pression artérielle à 82/50 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle témoigne du choc obstructif, non de l'étiologie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-235-14",
+    "rang": "B",
+    "libelle": "Savoir évoquer les principales étiologies devant une tamponnade"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les causes fréquentes de tamponnade sont purulente (immunodéprimé, post-chirurgie, fièvre > 39 °C), néoplasique (cancer connu, altération de l'état général, liquide hémorragique), tuberculeuse (subaiguë, contage) et traumatique (installation brutale).",
+   "raisonnement": "Distinguez les signes de retentissement hémodynamique, communs à toutes les tamponnades, des éléments de contexte qui orientent vers l'étiologie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0086",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "235-D02",
+   "enonce": "La cytologie du liquide confirme un épanchement métastatique du cancer bronchique. La récidive de l'épanchement est fréquente dans cette étiologie. Quels sont les 2 gestes adaptés à cette étiologie ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "drainage chirurgical",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est adapté à l'épanchement néoplasique, exposé à la récidive."
+    },
+    {
+     "l": "B",
+     "t": "fenêtre péricardique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle peut compléter le drainage chirurgical en cas d'étiologie néoplasique."
+    },
+    {
+     "l": "C",
+     "t": "colchicine pendant 6 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette durée concerne la prévention des récidives de péricardite virale, non l'épanchement métastatique."
+    },
+    {
+     "l": "D",
+     "t": "aspirine à pleine dose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les AINS traitent la péricardite inflammatoire bénigne et n'agissent pas sur un épanchement néoplasique."
+    },
+    {
+     "l": "E",
+     "t": "prednisone 0,5 mg/kg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les corticoïdes ne sont pas indiqués en première intention et ne traitent pas une cause néoplasique."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-235-11",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de formes cliniques moins fréquentes"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les causes néoplasiques de péricardite sont surtout métastatiques (poumon, sein, lymphomes). Tamponnade et récidive sont fréquentes ; le drainage est chirurgical, éventuellement avec une fenêtre péricardique, la ponction restant l'urgence en cas de tamponnade.",
+   "raisonnement": "Reliez l'étiologie au geste : les traitements médicamenteux de la forme virale ne s'appliquent pas à un épanchement néoplasique récidivant.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0087",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "235-D03",
+   "enonce": "Quelle étiologie, rare mais grave, faut-il évoquer en priorité chez ce patient ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "péricardite purulente",
+     "péricardite bactérienne",
+     "purulente",
+     "bactérienne",
+     "péricardite aiguë purulente"
+    ],
+    "acceptables": [
+     "péricardite infectieuse",
+     "infection bactérienne"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-11",
+    "rang": "B",
+    "libelle": "Connaître les étiologies de formes cliniques moins fréquentes"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite purulente survient chez l'immunodéprimé, au cours d'un sepsis, d'une infection pleuro-pulmonaire ou après chirurgie cardiaque ou thoracique, avec une fièvre supérieure à 39 °C. Elle est grave, avec tamponnade et constriction fréquentes.",
+   "raisonnement": "Le contexte postopératoire et la fièvre à 39,6 °C font chercher une origine bactérienne. Le piège est d'évoquer une forme inflammatoire post-péricardotomie ou virale, de pronostic plus favorable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0088",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "235-D03",
+   "enonce": "Vous évoquez une péricardite purulente. Quels sont les 4 éléments indispensables de la prise en charge initiale ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hospitalisation immédiate",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Fièvre > 38 °C et cause spécifique grave imposent l'hospitalisation."
+    },
+    {
+     "l": "B",
+     "t": "échocardiographie transthoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche l'épanchement, son abondance et son retentissement."
+    },
+    {
+     "l": "C",
+     "t": "hémocultures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles sont demandées en cas de fièvre, ici pour documenter une origine bactérienne."
+    },
+    {
+     "l": "D",
+     "t": "dosage de la troponine ultrasensible",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est systématique : une élévation signe une myocardite associée, facteur de gravité."
+    },
+    {
+     "l": "E",
+     "t": "aspirine 1 000 mg × 3/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le traitement de la forme bénigne ; ici la prise en charge repose sur la documentation du germe et le drainage."
+    },
+    {
+     "l": "F",
+     "t": "colchicine 0,5 mg × 2/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle prévient les récidives des péricardites bénignes et ne figure pas parmi les priorités d'une forme purulente."
+    },
+    {
+     "l": "G",
+     "t": "corticothérapie à 0,5 mg/kg/j",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les corticoïdes ne sont pas indiqués en première intention."
+    },
+    {
+     "l": "H",
+     "t": "IRM cardiaque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Examen de deuxième intention, non indispensable à ce stade."
+    },
+    {
+     "l": "I",
+     "t": "scanner thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Examen de deuxième intention, qui ne remplace pas l'ETT."
+    },
+    {
+     "l": "J",
+     "t": "sérologies virales à 15 jours d'intervalle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ces sérologies ne sont pas utiles ; l'étiologie suspectée est bactérienne."
+    },
+    {
+     "l": "K",
+     "t": "retour à domicile avec contrôle à J7",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fièvre élevée et la cause grave suspectée imposent l'hospitalisation."
+    },
+    {
+     "l": "L",
+     "t": "coronarographie en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tableau est celui d'une atteinte péricardique fébrile postopératoire, pas d'un SCA."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-235-03",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité d'une péricardite aiguë et savoir appeler en urgence pour un drainage de l'épanchement"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une péricardite purulente est rare mais grave : tamponnade et constriction sont fréquentes. Le bilan initial de toute péricardite comprend ECG, ETT, troponine, CRP, et des hémocultures en cas de fièvre.",
+   "raisonnement": "Sélectionnez ce qui assure la sécurité immédiate : hospitaliser, évaluer l'épanchement, doser la troponine, documenter l'infection. Les traitements de la forme bénigne et les examens de deuxième intention ne sont pas prioritaires.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil",
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0089",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "235-D03",
+   "enonce": "L'ETT confirme un épanchement de 30 mm avec compression diastolique des cavités droites. Le patient reste stable, avec une PA à 112/68 mmHg. Un drainage est décidé car vous suspectez un épanchement purulent. Quelle voie de drainage privilégiez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "chirurgicale",
+     "voie chirurgicale",
+     "drainage chirurgical",
+     "chirurgie"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-235-05",
+    "rang": "B",
+    "libelle": "Connaitre l'intérêt diagnostique d'une ponction péricardique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La voie percutanée (péricardiocentèse écho-guidée) est privilégiée chez le patient instable. La voie chirurgicale est privilégiée si l'épanchement est suspecté purulent, car elle permet un drain de plus gros calibre. Le liquide est analysé en bactériologie, virologie et cytologie.",
+   "raisonnement": "Le patient étant stable, l'argument de l'instabilité ne s'applique pas ; la suspicion d'un épanchement purulent oriente vers la voie chirurgicale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0090",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "235-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un syndrome coronarien aigu",
+    "information": "Le sus-décalage du ST est diffus, concave vers le haut, sans miroir ni onde Q",
+    "echelle": "diagnostic",
+    "panel": [
+     15,
+     4,
+     1,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-235-02",
+    "rang": "A",
+    "libelle": "Connaître les symptômes et les signes cliniques d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un sus-décalage de ST peut traduire un SCA comme une péricardite. Ce qui sépare les deux, c'est la morphologie : un sus-décalage diffus, concave vers le haut, sans miroir ni onde Q va nettement contre un SCA.",
+   "raisonnement": "L'information est l'un des arguments majeurs de l'ECG en faveur de la péricardite et contre l'infarctus, d'où un effet marqué (−2 ou −1). Le terrain vasculaire du patient ne suffit pas à maintenir l'hypothèse coronarienne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0091",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "235-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une péricardite aiguë",
+    "information": "La CRP est normale",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     2,
+     15,
+     3,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-235-02",
+    "rang": "A",
+    "libelle": "Connaître les symptômes et les signes cliniques d'une péricardite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome inflammatoire n'est pas un critère diagnostique de péricardite, et la CRP peut être normale.",
+   "raisonnement": "Une CRP normale ne change presque pas la probabilité de péricardite : elle ne l'exclut pas et ne figure pas parmi les critères. L'effet est nul ou très faible (mode à 0).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "235-0092",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "235-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "réaliser une IRM cardiaque",
+    "information": "La troponine ultrasensible est élevée",
+    "echelle": "examen",
+    "panel": [
+     0,
+     1,
+     5,
+     10,
+     4
+    ]
+   },
+   "objectif": {
+    "code": "OIC-235-06",
+    "rang": "B",
+    "libelle": "Connaître l'objectif de l'imagerie dans l'exploration d'une péricardite aiguë : radiographie thoracique et échocardiographie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une troponine élevée traduit une myocardite associée, facteur de gravité. L'IRM cardiaque est un examen de deuxième intention qui montre l'inflammation péricardique et la myocardite (rehaussement tardif).",
+   "raisonnement": "L'élévation de la troponine rend l'IRM plus utile pour explorer une myocardite, mais elle reste un examen de deuxième intention : l'effet est modéré (+1).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "235-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
