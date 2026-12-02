@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "237",
  "titre": "Palpitations",
- "maj": "2026-12-01",
+ "maj": "2026-12-02",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -11,7 +11,37 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "237-D01",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation un homme de 56 ans, obèse (IMC 33 kg/m²), diabétique de type 2 et hypertendu. Il consulte pour des sensations de battements manqués et d'à-coups dans la poitrine, survenant plusieurs fois par jour depuis deux mois. Il n'a ni malaise, ni dyspnée, ni douleur thoracique. L'examen clinique est normal et la pression artérielle est à 138/82 mmHg. Vous réalisez un ECG de repos : rythme sinusal à 72/min, avec quelques battements prématurés isolés.",
+   "questions": [
+    "237-0047",
+    "237-0048",
+    "237-0049",
+    "237-0050"
+   ],
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "237-D02",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation un homme de 26 ans, sans antécédent, pour des palpitations évoluant depuis six mois. Il décrit des épisodes de tachycardie régulière, de début et de fin brutaux, durant une vingtaine de minutes, survenant au repos et bien tolérés. L'examen clinique est sans particularité et il n'existe aucune cardiopathie connue.",
+   "questions": [
+    "237-0051",
+    "237-0052",
+    "237-0053"
+   ],
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "237-0001",
@@ -1125,6 +1155,2122 @@
    "origine": {
     "serie": "237-V1",
     "n": 18
+   }
+  },
+  {
+   "id": "237-0019",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Une patiente décrit la sensation que son cœur bat trop fort dans la poitrine, sans accélération ni irrégularité du rythme. Quel adjectif qualifie ce type de palpitation ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "hyperkinétique",
+     "palpitation hyperkinétique",
+     "palpitations hyperkinétiques",
+     "hypercinétique"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des palpitations"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les palpitations sont la perception anormale de battements cardiaques, qui peuvent être normaux ou anormaux. On distingue la forme où le cœur est ressenti comme battant trop fort (hyperkinétique) et la forme où il est ressenti comme trop rapide ou irrégulier (rythmique).",
+   "raisonnement": "Il faut associer la sensation de battements trop forts à l'adjectif hyperkinétique, et réserver le terme rythmique à la sensation de rythme trop rapide ou irrégulier.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0020",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 57 ans, hypertendu, pour des palpitations évoluant depuis 3 heures. Il rapporte aussi un malaise avec brève perte de connaissance survenu ce matin. Sa pression artérielle est à 105/65 mmHg. Que cherchez-vous à éliminer en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "arythmie ventriculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bilan d'un patient qui consulte pour palpitations vise d'abord à écarter une TV ou une FV, d'autant qu'un malaise est associé."
+    },
+    {
+     "l": "B",
+     "t": "fibrillation atriale paroxystique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La FA est une étiologie fréquente, mais elle ne fait pas courir le risque de mort subite qui impose de l'éliminer en premier."
+    },
+    {
+     "l": "C",
+     "t": "tachycardie jonctionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient le plus souvent chez un sujet jeune à cœur sain et est en général bien tolérée."
+    },
+    {
+     "l": "D",
+     "t": "tachycardie sinusale réactionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est adaptative et de pronostic bénin ; elle ne constitue pas la priorité du bilan."
+    },
+    {
+     "l": "E",
+     "t": "extrasystoles atriales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles sont fréquentes et non pathologiques en elles-mêmes ; elles ne motivent pas l'urgence."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des palpitations"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le symptôme palpitations a un pronostic très variable, de la tachycardie sinusale réflexe à la tachycardie ventriculaire. Le bilan cherche l'étiologie, évalue la tolérance et estime le risque d'arythmie maligne et de mort subite.",
+   "raisonnement": "Un symptôme banal peut masquer un symptôme grave comme la syncope. Face à ce contexte, on élimine d'abord le diagnostic au pronostic vital, l'arythmie ventriculaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0021",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une étudiante de 24 ans pour des sensations de cœur qui bat fort, surtout en période d'examens. L'examen clinique et l'ECG de repos sont normaux ; la fréquence cardiaque est à 72/min. Parmi les propositions suivantes concernant les palpitations, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "symptôme subjectif",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une perception ressentie par le patient, qui ne repose sur aucun signe objectif."
+    },
+    {
+     "l": "B",
+     "t": "perception de battements cardiaques normaux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le patient peut percevoir des battements normaux comme anormaux ; l'ECG normal et la fréquence à 72/min n'excluent pas le symptôme."
+    },
+    {
+     "l": "C",
+     "t": "symptôme très spécifique d'une arythmie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le symptôme est très peu spécifique : il peut relever d'une tachycardie sinusale, d'extrasystoles ou d'une arythmie ventriculaire."
+    },
+    {
+     "l": "D",
+     "t": "pronostic bénin quelle que soit la cause",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pronostic est très variable, de la tachycardie sinusale réflexe à la TV."
+    },
+    {
+     "l": "E",
+     "t": "signe objectivé par l'ECG de repos",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ECG de repos est le plus souvent normal ; le symptôme n'est pas un signe objectif."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-01",
+    "rang": "A",
+    "libelle": "Connaître la définition des palpitations"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les palpitations sont une perception anormale de battements cardiaques, normaux ou anormaux. Le symptôme est fréquent, subjectif, très peu spécifique et souvent anxiogène.",
+   "raisonnement": "Ne pas confondre le symptôme (subjectif, possible avec des battements normaux) et l'arythmie (objectivée à l'ECG). Le pronostic dépend entièrement de la cause.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0022",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les signes cliniques suivants, lesquels sont des signes de gravité devant des palpitations ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syncope",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le malaise, lipothymie ou syncope, est un signe de mauvaise tolérance."
+    },
+    {
+     "l": "B",
+     "t": "confusion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un signe de bas débit cérébral."
+    },
+    {
+     "l": "C",
+     "t": "dyspnée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle traduit une insuffisance cardiaque et marque la mauvaise tolérance."
+    },
+    {
+     "l": "D",
+     "t": "polyurie en fin de crise",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La polyurie post-critique oriente vers une tachycardie jonctionnelle, le plus souvent bien tolérée."
+    },
+    {
+     "l": "E",
+     "t": "fréquence cardiaque à 120/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil de gravité est une fréquence supérieure à 150/min."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-02",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et diagnostiques ECG urgents"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les éléments de gravité sont le terrain, la mauvaise tolérance hémodynamique et la tachycardie ventriculaire. Les signes cliniques de mauvaise tolérance comprennent le malaise, le bas débit, la dyspnée, l'angor, une fréquence supérieure à 150/min et des signes neurologiques.",
+   "raisonnement": "Séparer les signes de gravité (malaise, bas débit, dyspnée, angor, seuil de 150/min) des signes d'orientation diagnostique comme la polyurie finale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0023",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous êtes urgentiste et envisagez l'adénosine en flash chez un patient en tachycardie régulière à QRS fins à 180/min, bien tolérée, après échec des manœuvres vagales. Quelles sont les 2 situations qui contre-indiquent ce traitement ? (deux réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "asthme sévère",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'asthme ou la BPCO sévère contre-indique l'adénosine."
+    },
+    {
+     "l": "B",
+     "t": "QT long",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un QT long fait partie des contre-indications de l'adénosine."
+    },
+    {
+     "l": "C",
+     "t": "hypertension artérielle non contrôlée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HTA non contrôlée n'est pas une contre-indication ; c'est l'hypotension sévère qui en est une."
+    },
+    {
+     "l": "D",
+     "t": "antécédent d'infarctus du myocarde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il constitue un terrain de gravité, mais pas une contre-indication de l'adénosine."
+    },
+    {
+     "l": "E",
+     "t": "âge supérieur à 65 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge n'est pas une contre-indication."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-237-02",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et diagnostiques ECG urgents"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les manœuvres vagales et l'adénosine en flash créent un bloc AV transitoire, utile pour le diagnostic et parfois le traitement d'une tachycardie régulière. Les contre-indications de l'adénosine sont l'asthme ou la BPCO sévère, l'hypotension sévère, le BAV de 2e-3e degré et la dysfonction sinusale non appareillés, et le QT long.",
+   "raisonnement": "Le piège est l'HTA non contrôlée, qui n'est pas une contre-indication, à ne pas confondre avec l'hypotension sévère.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0024",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 38 ans pour des palpitations évoluant depuis plusieurs mois, sans autre symptôme. Quelle démarche simple de l'interrogatoire permet de préciser la régularité du rythme ressenti ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "faire mimer le rythme sur la table",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Faire tapoter le rythme perçu permet d'apprécier sa régularité et sa vitesse."
+    },
+    {
+     "l": "B",
+     "t": "préciser la durée des crises",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La durée est utile à l'orientation, mais elle ne renseigne pas sur la régularité."
+    },
+    {
+     "l": "C",
+     "t": "rechercher un facteur déclenchant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un élément d'orientation, mais il ne dit rien du caractère régulier du rythme."
+    },
+    {
+     "l": "D",
+     "t": "estimer la fréquence des crises",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle guide le choix de la durée d'enregistrement, pas l'analyse du rythme."
+    },
+    {
+     "l": "E",
+     "t": "rechercher une polyurie en fin de crise",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle évoque une tachycardie jonctionnelle, mais ne précise pas la régularité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-03",
+    "rang": "A",
+    "libelle": "Connaître la notion de parallélisme électro-clinique"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'interrogatoire est le premier temps et oriente souvent : durée, facteur déclenchant, début et fin brutaux ou progressifs, effort ou repos, fréquence des crises, caractère régulier ou irrégulier. On peut faire mimer le rythme en tapotant sur la table.",
+   "raisonnement": "Toutes les propositions sont des éléments réels de l'interrogatoire. Seule une d'elles répond à la question de la régularité du rythme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0025",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 45 ans pour des palpitations survenant environ 3 fois par semaine et durant quelques minutes. L'ECG de repos et l'échocardiographie sont normaux. Quel examen proposez-vous pour obtenir un enregistrement pendant les symptômes ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "Holter ECG de 24 à 96 heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pour des palpitations de fréquence supérieure à une par semaine, le Holter de 24 à 96 heures donne une bonne chance d'enregistrer une crise."
+    },
+    {
+     "l": "B",
+     "t": "ECG ambulatoire de 7 à 21 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé aux palpitations rares, de fréquence inférieure à une par semaine."
+    },
+    {
+     "l": "C",
+     "t": "Holter implantable de 3 à 5 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé aux symptômes très rares avec bilan négatif."
+    },
+    {
+     "l": "D",
+     "t": "épreuve d'effort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'adresse aux palpitations survenant à l'effort ou à un doute ischémique."
+    },
+    {
+     "l": "E",
+     "t": "ECG 12 dérivations répété",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ECG de repos est rarement percritique et ne convient pas à des crises transitoires."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-03",
+    "rang": "A",
+    "libelle": "Connaître la notion de parallélisme électro-clinique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Plus l'enregistrement est long, meilleure est la sensibilité. Le choix dépend de la fréquence des crises : Holter de 24 à 96 heures si plus d'une fois par semaine, ECG ambulatoire de 7 à 21 jours si moins d'une fois par semaine, Holter implantable si symptômes très rares.",
+   "raisonnement": "Calculer la fréquence (3 par semaine, soit plus d'une par semaine) puis appliquer le bon palier ; le piège est d'inverser les deux examens.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0026",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel examen d'imagerie cardiaque est réalisé de façon systématique pour rechercher une cardiopathie sous-jacente chez un patient qui consulte pour des palpitations ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "échocardiographie transthoracique",
+     "échocardiographie",
+     "échographie cardiaque",
+     "échographie transthoracique",
+     "ETT"
+    ],
+    "acceptables": [
+     "échographie"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-04",
+    "rang": "B",
+    "libelle": "Connaître les modalités de réalisation des examens complémentaires de la prise en charge initiale"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan initial comprend la biologie (NFS, ionogramme, TSH) et l'échocardiographie transthoracique, qui recherche une cardiopathie sous-jacente. La première étape de la démarche étiologique est de chercher une cardiopathie.",
+   "raisonnement": "L'échocardiographie transthoracique est l'examen d'imagerie du bilan initial ; l'IRM myocardique et la coronarographie ne sont demandées que selon les hypothèses.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0027",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une femme de 29 ans pour des palpitations. Elle a un retard de règles de 2 semaines. La fréquence cardiaque est à 105/min, l'ECG montre un rythme sinusal, il n'y a ni douleur thoracique ni dyspnée. Quels examens biologiques prescrivez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "numération-formule sanguine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie du bilan de première intention et recherche notamment une anémie."
+    },
+    {
+     "l": "B",
+     "t": "ionogramme sanguin",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche une dyskaliémie ou une anomalie électrolytique, bilan de première intention."
+    },
+    {
+     "l": "C",
+     "t": "TSH",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche une hyperthyroïdie, cause extracardiaque, et fait partie du bilan de première intention."
+    },
+    {
+     "l": "D",
+     "t": "β-hCG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle s'ajoute selon le contexte : le retard de règles fait évoquer une grossesse, cause de palpitations."
+    },
+    {
+     "l": "E",
+     "t": "troponine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est demandée que selon le contexte (douleur thoracique, suspicion de SCA), absent ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-04",
+    "rang": "B",
+    "libelle": "Connaître les modalités de réalisation des examens complémentaires de la prise en charge initiale"
+   },
+   "hors_objectifs": null,
+   "contexte": "La biologie de première intention comprend NFS, ionogramme et TSH. On y ajoute selon le contexte β-hCG, D-dimères, troponines, et une alcoolémie.",
+   "raisonnement": "Prescrire le socle commun, puis ne compléter que si le contexte l'impose : le retard de règles justifie la β-hCG, aucun signe ne justifie troponine ou D-dimères.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0028",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 29 ans présente des crises paroxystiques invalidantes de palpitations, sans ECG percritique malgré plusieurs enregistrements. Le cardiologue propose une exploration électrophysiologique. Quels sont les 2 apports de cet examen ? (deux réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "reproduction de l'arythmie par stimulation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'exploration déclenche des arythmies atriales ou ventriculaires par stimulation, et met en évidence une dualité nodale ou une voie accessoire."
+    },
+    {
+     "l": "B",
+     "t": "ablation dans le même temps",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'examen est à la fois diagnostique et thérapeutique."
+    },
+    {
+     "l": "C",
+     "t": "mesure de la fraction d'éjection",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La FEVG est évaluée par l'échocardiographie."
+    },
+    {
+     "l": "D",
+     "t": "enregistrement continu pendant 3 à 5 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cela décrit le Holter implantable."
+    },
+    {
+     "l": "E",
+     "t": "recherche d'une ischémie à l'effort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le rôle de l'épreuve d'effort."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-237-04",
+    "rang": "B",
+    "libelle": "Connaître les modalités de réalisation des examens complémentaires de la prise en charge initiale"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'exploration électrophysiologique est demandée sur avis spécialisé. Elle est diagnostique (dualité nodale, voie accessoire, déclenchement d'arythmies par stimulation) et thérapeutique, l'ablation pouvant se faire dans le même temps.",
+   "raisonnement": "Distinguer les examens selon leur apport : l'exploration électrophysiologique stimule et ablate, alors que l'échographie mesure la FEVG, le Holter implantable enregistre longtemps et l'épreuve d'effort teste l'ischémie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0029",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel aspect ECG correspond à une extrasystole ventriculaire ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "QRS large prématuré sans onde P préalable",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'extrasystole ventriculaire est un QRS large, prématuré, différent du QRS de base, sans onde P devant."
+    },
+    {
+     "l": "B",
+     "t": "QRS fin prématuré précédé d'une onde P'",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'aspect d'une extrasystole atriale : onde P' de morphologie différente, suivie d'un QRS identique."
+    },
+    {
+     "l": "C",
+     "t": "QRS fin prématuré sans onde P préalable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un QRS prématuré identique au QRS de base sans onde P évoque une extrasystole jonctionnelle."
+    },
+    {
+     "l": "D",
+     "t": "QRS large précédé d'une onde P sinusale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un QRS prématuré d'origine ventriculaire n'est pas précédé de P ; un QRS large précédé d'une P sinusale n'est pas une extrasystole."
+    },
+    {
+     "l": "E",
+     "t": "onde P' bloquée sans QRS",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'aspect d'une extrasystole atriale très précoce bloquée, sans QRS."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-05",
+    "rang": "A",
+    "libelle": "Identifier les extrasystoles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une extrasystole est un battement prématuré et ectopique, de morphologie différente, souvent suivi d'un repos compensateur. L'extrasystole atriale a une P' prématurée et un QRS identique ; la ventriculaire a un QRS large sans P ; la jonctionnelle, plus rare, a un QRS identique sans P.",
+   "raisonnement": "Classer selon deux critères : la largeur du QRS par rapport au QRS de base et la présence d'une onde P préalable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0030",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 50 ans pour des palpitations. Le Holter ECG de 24 heures montre des ESV polymorphes, à couplage court sur l'onde T, peu nombreuses, survenant uniquement au repos. L'échocardiographie est normale. Quels sont les 2 éléments en faveur de la malignité de ces ESV ? (deux réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "polymorphisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des ESV polymorphes sont un critère de malignité."
+    },
+    {
+     "l": "B",
+     "t": "couplage court sur l'onde T",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le couplage court (phénomène R/T) est le marqueur majeur du risque d'arythmie ventriculaire maligne."
+    },
+    {
+     "l": "C",
+     "t": "survenue au repos",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce sont les ESV déclenchées à l'effort qui sont préoccupantes."
+    },
+    {
+     "l": "D",
+     "t": "échocardiographie normale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une échocardiographie normale va dans le sens de la bénignité ; c'est la survenue sur cardiopathie qui est péjorative."
+    },
+    {
+     "l": "E",
+     "t": "faible nombre d'ESV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le critère de malignité est la fréquence élevée des ESV."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-237-05",
+    "rang": "A",
+    "libelle": "Identifier les extrasystoles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les extrasystoles ne sont pas pathologiques en elles-mêmes, mais les ESV peuvent initier une TV ou une FV. Elles sont dites malignes si elles sont fréquentes, polymorphes, en salves, à couplage court (R/T), déclenchées à l'effort ou sur cardiopathie.",
+   "raisonnement": "Trier les éléments de la vignette : certains sont des critères de malignité (polymorphisme, couplage court) et d'autres vont dans le sens inverse (repos, peu nombreuses, échocardiographie normale).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0031",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 63 ans, obèse, diabétique et hypertendu, qui consulte pour des palpitations. Le Holter ECG de 24 heures montre de nombreuses ESA, sans FA. L'échocardiographie est normale. Que faites-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "répétition des Holter ECG",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez un patient obèse, diabétique et hypertendu, les ESA peuvent initier une FA : on répète les enregistrements pour chercher une FA à risque embolique."
+    },
+    {
+     "l": "B",
+     "t": "arrêt des investigations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les ESA sont fréquentes et bénignes en elles-mêmes, mais sur ce terrain le risque de FA impose de poursuivre la recherche."
+    },
+    {
+     "l": "C",
+     "t": "anticoagulant d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune FA n'est documentée ; la stratégie est de la rechercher par des enregistrements répétés."
+    },
+    {
+     "l": "D",
+     "t": "antiarythmique d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les extrasystoles ne sont pas pathologiques en elles-mêmes et la conduite ici est la recherche de FA."
+    },
+    {
+     "l": "E",
+     "t": "exploration électrophysiologique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est demandée sur avis spécialisé, pas devant des ESA isolées sans arythmie documentée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-05",
+    "rang": "A",
+    "libelle": "Identifier les extrasystoles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les ESA peuvent initier une FA et les ESV une TV ou une FV. Chez l'obèse, le diabétique ou l'hypertendu, l'association ESA et FA conduit à répéter les Holter pour chercher une FA à risque embolique.",
+   "raisonnement": "Des ESA ne sont pas en elles-mêmes pathologiques, mais le terrain à risque de FA change la conduite : on ne s'arrête pas à un premier Holter sans FA.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0032",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les situations suivantes, lesquelles sont des causes de tachycardie sinusale ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hyperthyroïdie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une cause extracardiaque, avec parfois un goitre comme point d'appel."
+    },
+    {
+     "l": "B",
+     "t": "syndrome d'apnées du sommeil",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le SAOS fait partie des causes à retenir."
+    },
+    {
+     "l": "C",
+     "t": "médicament atropinique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les médicaments sympathomimétiques, vasodilatateurs et atropiniques accélèrent le rythme sinusal."
+    },
+    {
+     "l": "D",
+     "t": "introduction d'un bêtabloquant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le sevrage brutal en bêtabloquants qui provoque une tachycardie sinusale."
+    },
+    {
+     "l": "E",
+     "t": "hypervolémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'hypovolémie qui entraîne une tachycardie sinusale adaptative."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-06",
+    "rang": "A",
+    "libelle": "Identifier la tachycardie sinusale"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tachycardie sinusale est une accélération du rythme sinusal au-delà de 100/min au repos. Elle est le plus souvent réactionnelle : effort, émotion, fièvre, anémie, hypovolémie, hypoxémie, hyperthyroïdie, grossesse, alcoolisme, sevrage, médicaments.",
+   "raisonnement": "Deux distracteurs sont les inversés de causes réelles (introduction au lieu de sevrage brutal du bêtabloquant, hypervolémie au lieu d'hypovolémie).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0033",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences une femme de 56 ans pour une dyspnée et une douleur thoracique d'apparition brutale. La fréquence cardiaque est à 115/min. L'ECG montre un rythme sinusal, un bloc de branche droit et un aspect S1Q3. Quel diagnostic évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "embolie pulmonaire",
+     "EP",
+     "une embolie pulmonaire"
+    ],
+    "acceptables": [
+     "cœur pulmonaire aigu"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-06",
+    "rang": "A",
+    "libelle": "Identifier la tachycardie sinusale"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tachycardie sinusale est souvent adaptative. Parmi les causes cardiaques figurent l'embolie pulmonaire, l'insuffisance cardiaque et l'épanchement péricardique, avec la dyspnée et la douleur thoracique comme points d'appel.",
+   "raisonnement": "Une tachycardie sinusale avec bloc de branche droit et S1Q3 traduit un cœur pulmonaire aigu : penser à l'embolie pulmonaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0034",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 25 ans pour des palpitations. Elle est fébrile à 39 °C depuis 2 jours, avec une toux. La fréquence cardiaque est à 120/min au repos, le début et la fin des palpitations sont progressifs, l'ECG montre des ondes P sinusales avec un rythme régulier. Quelle est la prise en charge de la tachycardie ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "traitement de la cause",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tachycardie sinusale est adaptative : traiter la cause (ici la fièvre) suffit le plus souvent."
+    },
+    {
+     "l": "B",
+     "t": "bêtabloquant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. On ne traite pas la tachycardie elle-même, qui est un signe adaptatif."
+    },
+    {
+     "l": "C",
+     "t": "manœuvres vagales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles servent à explorer ou arrêter une tachycardie jonctionnelle, pas une tachycardie sinusale réactionnelle."
+    },
+    {
+     "l": "D",
+     "t": "adénosine en flash",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle vise une tachycardie jonctionnelle et n'a pas d'indication ici."
+    },
+    {
+     "l": "E",
+     "t": "ablation de la voie lente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le traitement de référence de la réentrée intranodale, pas de la tachycardie sinusale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-06",
+    "rang": "A",
+    "libelle": "Identifier la tachycardie sinusale"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tachycardie sinusale a des ondes P sinusales et un début et une fin progressifs. Elle est le plus souvent réactionnelle (fièvre, sepsis, anémie, hypovolémie, etc.) et se traite en traitant la cause.",
+   "raisonnement": "Reconnaître le début et la fin progressifs avec P sinusales, puis le piège : un traitement antiarythmique ou une manœuvre ciblant la tachycardie est inadapté.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0035",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, lesquels sont observés sur l'ECG percritique d'une tachycardie jonctionnelle de Bouveret ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tachycardie régulière",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tachycardie est régulière, à 130 à 250/min environ."
+    },
+    {
+     "l": "B",
+     "t": "QRS fins",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les QRS sont le plus souvent fins, sauf aberration de conduction."
+    },
+    {
+     "l": "C",
+     "t": "onde P' rétrograde négative en inférieur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'activité atriale est rétrograde, parfois cachée dans la repolarisation ou collée au QRS."
+    },
+    {
+     "l": "D",
+     "t": "rythme irrégulier à QRS fins",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un rythme irrégulier à QRS fins évoque une FA."
+    },
+    {
+     "l": "E",
+     "t": "dissociation ventriculo-atriale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un signe ECG de tachycardie ventriculaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-07",
+    "rang": "A",
+    "libelle": "Identifier les tachycardies jonctionnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "La maladie de Bouveret touche un sujet jeune à cœur sain, le plus souvent par réentrée intranodale. L'ECG percritique montre une tachycardie régulière à QRS fins, avec activité atriale rétrograde parfois invisible ; l'ECG intercritique est normal ou montre une pré-excitation.",
+   "raisonnement": "Associer régularité, QRS fins et P' rétrograde ; écarter la FA (irrégulière) et la TV (dissociation ventriculo-atriale).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0036",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 23 ans pour des palpitations. Elles surviennent brutalement lorsqu'elle se penche en avant, durent environ 20 minutes, sont régulières et s'arrêtent d'un coup, suivies d'une envie d'uriner abondante. L'examen clinique et l'ECG de repos sont normaux. Quel diagnostic est le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tachycardie jonctionnelle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Sujet jeune, début et fin brutaux, déclenchement par changement de position et polyurie finale sont typiques de la maladie de Bouveret."
+    },
+    {
+     "l": "B",
+     "t": "tachycardie sinusale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle a un début et une fin progressifs."
+    },
+    {
+     "l": "C",
+     "t": "fibrillation atriale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La FA est irrégulière, alors que la sensation est ici régulière."
+    },
+    {
+     "l": "D",
+     "t": "tachycardie ventriculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient sur cardiopathie avec signes de gravité, ce qui n'est pas le cas ici."
+    },
+    {
+     "l": "E",
+     "t": "extrasystoles atriales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles donnent une sensation d'à-coup ou de battement manquant, pas de crise de 20 minutes à début et fin brutaux."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-07",
+    "rang": "A",
+    "libelle": "Identifier les tachycardies jonctionnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tachycardie jonctionnelle survient chez un sujet jeune à cœur sain. Elle se caractérise par un début et une fin brutaux, une sensation de tachycardie régulière, parfois un déclenchement au changement brusque de position, et une polyurie post-critique.",
+   "raisonnement": "La combinaison début et fin brutaux, régularité, polyurie finale et cœur sain oriente vers le diagnostic ; chaque autre diagnostic a un détail incompatible.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0037",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous suivez une femme de 30 ans, sans cardiopathie, qui présente des crises de tachycardie régulière à QRS fins. L'exploration électrophysiologique conclut à une réentrée intranodale. Quels sont les 2 éléments exacts du circuit de cette réentrée ? (deux réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "descente par la voie lente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'influx descend par la voie lente, postérieure et inférieure, à période réfractaire plus courte."
+    },
+    {
+     "l": "B",
+     "t": "remontée par la voie rapide",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La remontée se fait par la voie rapide, antérieure et supérieure, à période réfractaire longue."
+    },
+    {
+     "l": "C",
+     "t": "descente par la voie rapide",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le sens est inversé : la descente se fait par la voie lente."
+    },
+    {
+     "l": "D",
+     "t": "remontée par la voie lente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La remontée se fait par la voie rapide."
+    },
+    {
+     "l": "E",
+     "t": "descente par le faisceau de Kent",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le faisceau de Kent est une voie accessoire, circuit du syndrome de Wolff-Parkinson-White."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-237-07",
+    "rang": "A",
+    "libelle": "Identifier les tachycardies jonctionnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la réentrée intranodale, le circuit descend par la voie lente et remonte par la voie rapide. Il est souvent déclenché par une ESA bloquée dans la voie rapide, dont la période réfractaire est longue. Le traitement de référence est l'ablation de la voie lente.",
+   "raisonnement": "Retenir le sens du circuit : lente en descente, rapide en remontée. Ne pas inverser, ni confondre avec la voie accessoire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0038",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Comment appelle-t-on l'empâtement de la phase initiale du QRS observé sur l'ECG de repos d'un patient atteint du syndrome de Wolff-Parkinson-White ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "onde delta",
+     "onde δ",
+     "delta"
+    ],
+    "acceptables": [
+     "pré-excitation ventriculaire"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-08",
+    "rang": "B",
+    "libelle": "Identifier le Wolff Parkinson White"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome de Wolff-Parkinson-White est lié à une voie accessoire atrio-ventriculaire (faisceau de Kent), chez un sujet jeune à cœur sain. L'ECG en rythme sinusal montre une triade : PR court (< 120 ms), onde delta et QRS larges.",
+   "raisonnement": "L'empâtement initial du QRS est l'onde delta, un des trois signes de pré-excitation avec le PR court et les QRS larges.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 22 ans porteur d'un syndrome de Wolff-Parkinson-White. Une exploration électrophysiologique montre une période réfractaire antérograde de la voie accessoire à 220 ms. Quelle est votre conduite ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ablation de la voie accessoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une période réfractaire antérograde inférieure à 250 ms définit une voie maligne : l'ablation est formellement indiquée."
+    },
+    {
+     "l": "B",
+     "t": "abstention et surveillance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le risque de FA rapide pré-excitée, avec FV et mort subite, impose le traitement."
+    },
+    {
+     "l": "C",
+     "t": "pilule dans la poche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette option relève de la prise en charge de la gêne dans la réentrée intranodale, pas d'une voie maligne."
+    },
+    {
+     "l": "D",
+     "t": "bêtabloquant au long cours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les bloqueurs du nœud AV sont contre-indiqués en cas de FA sur voie accessoire."
+    },
+    {
+     "l": "E",
+     "t": "pose d'un défibrillateur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement de la voie maligne est l'ablation de la voie accessoire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-08",
+    "rang": "B",
+    "libelle": "Identifier le Wolff Parkinson White"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le pronostic du syndrome de Wolff-Parkinson-White est lié à la FA pré-excitée, qui peut provoquer syncope, FV et mort subite. La voie est maligne si sa période réfractaire antérograde est inférieure à 250 ms, ce qui donne une indication formelle d'ablation.",
+   "raisonnement": "220 ms est sous le seuil de 250 ms : voie maligne, donc ablation. L'absence de symptômes dans la vignette ne doit pas faire choisir l'abstention.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0040",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous prenez en charge une femme de 27 ans porteuse d'un syndrome de Wolff-Parkinson-White, en FA pré-excitée (QRS très larges, irréguliers et rapides), hémodynamiquement stable. Quels traitements sont formellement contre-indiqués ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "adénosine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'adénosine bloque le nœud AV et favorise la conduction par la voie accessoire."
+    },
+    {
+     "l": "B",
+     "t": "inhibiteur calcique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les inhibiteurs calciques sont des bloqueurs du nœud AV, formellement contre-indiqués."
+    },
+    {
+     "l": "C",
+     "t": "bêtabloquant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les bêtabloquants font partie des bloqueurs du nœud AV contre-indiqués."
+    },
+    {
+     "l": "D",
+     "t": "antiarythmique de classe Ic",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un antiarythmique de classe Ic est une option en l'absence d'instabilité."
+    },
+    {
+     "l": "E",
+     "t": "amiodarone",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'amiodarone est une option de traitement chez le patient stable."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-08",
+    "rang": "B",
+    "libelle": "Identifier le Wolff Parkinson White"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la FA sur voie accessoire, l'urgence est la cardioversion si le patient est instable. Sinon, on utilise un antiarythmique de classe Ic ou l'amiodarone. Les bloqueurs du nœud AV (adénosine, inhibiteurs calciques, bêtabloquants, digitaliques) sont formellement contre-indiqués.",
+   "raisonnement": "Le piège est de croire que la stabilité autorise un ralentisseur du nœud AV : même stable, ces classes sont contre-indiquées. Les options permises sont les classes Ic et l'amiodarone.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0041",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quel élément est indispensable pour retenir le diagnostic de névrose cardiaque ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ECG percritique strictement normal",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diagnostic est un diagnostic d'élimination qui repose sur un ECG enregistré pendant les palpitations strictement normal."
+    },
+    {
+     "l": "B",
+     "t": "ECG intercritique normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un ECG normal hors crise est la règle et n'élimine aucune arythmie."
+    },
+    {
+     "l": "C",
+     "t": "épreuve d'effort normale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas le critère clé ; c'est la corrélation avec un tracé pendant les symptômes qui compte."
+    },
+    {
+     "l": "D",
+     "t": "coronarographie normale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est demandée qu'en cas de doute ischémique, pas pour poser ce diagnostic."
+    },
+    {
+     "l": "E",
+     "t": "avis psychiatrique concluant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'avis psychiatrique est souhaitable en cas de dépression ou d'attaques de panique, mais il ne fait pas le diagnostic."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-09",
+    "rang": "B",
+    "libelle": "Identifier la névrose cardiaque"
+   },
+   "hors_objectifs": null,
+   "contexte": "La névrose cardiaque est un diagnostic d'élimination, assez fréquent, avec crainte irraisonnée de mourir subitement. Elle repose sur un ECG percritique strictement normal, souvent obtenu par un monitorage de longue durée.",
+   "raisonnement": "Le point clé est le tracé enregistré pendant les symptômes. Un tracé normal hors crise ne suffit pas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0042",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous suivez depuis 2 ans une femme de 34 ans, très anxieuse, qui craint de mourir subitement et consulte régulièrement pour des palpitations. L'ECG, la biologie, l'échocardiographie et l'enregistrement percritique sont strictement normaux. Quelles sont les mesures adaptées ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "arrêt des investigations cardiologiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Quand tous les examens sont normaux, on arrête les investigations, car les consultations itératives entretiennent l'anxiété."
+    },
+    {
+     "l": "B",
+     "t": "réassurance de la patiente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En l'absence de pathologie cardiaque ou extracardiaque, on rassure."
+    },
+    {
+     "l": "C",
+     "t": "éviction du terme de spasmophilie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un langage inadapté, comme parler de spasmophilie, est à éviter."
+    },
+    {
+     "l": "D",
+     "t": "coronarographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est demandée qu'en cas de doute ischémique, absent ici."
+    },
+    {
+     "l": "E",
+     "t": "exploration électrophysiologique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle se discute sur avis spécialisé quand une arythmie est suspectée ; ici l'enregistrement percritique est normal."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-09",
+    "rang": "B",
+    "libelle": "Identifier la névrose cardiaque"
+   },
+   "hors_objectifs": null,
+   "contexte": "La névrose cardiaque est évoquée quand tous les examens cliniques et paracliniques sont normaux. On arrête alors les investigations cardiologiques et on rassure, en évitant le mot spasmophilie. Un avis psychiatrique est souhaitable en cas de signes de dépression ou d'anxiété avec attaques de panique.",
+   "raisonnement": "Le bilan normal, y compris en crise, autorise à conclure et à arrêter les examens. Multiplier les explorations entretient l'angoisse.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0043",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez un homme de 32 ans, anxieux, pour des palpitations évoluant depuis un mois. Aucun examen n'a été réalisé et vous suspectez une origine psychogène. Quelle est votre attitude ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bilan cardiologique minimal avant toute conclusion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Avant de retenir une cause psychogène, il faut un bilan minimal (ECG, biologie, ETT, enregistrement percritique)."
+    },
+    {
+     "l": "B",
+     "t": "avis psychiatrique d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. S'orienter d'emblée vers une cause psychogène sans bilan minimal est inacceptable."
+    },
+    {
+     "l": "C",
+     "t": "diagnostic de névrose cardiaque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un diagnostic d'élimination, impossible sans examens."
+    },
+    {
+     "l": "D",
+     "t": "traitement anxiolytique d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Conclure à une cause psychogène sans bilan fait méconnaître une arythmie."
+    },
+    {
+     "l": "E",
+     "t": "diagnostic de spasmophilie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce terme est à éviter et ne remplace pas le bilan."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-09",
+    "rang": "B",
+    "libelle": "Identifier la névrose cardiaque"
+   },
+   "hors_objectifs": null,
+   "contexte": "La névrose cardiaque est un diagnostic d'élimination. Il est inacceptable de s'orienter d'emblée vers une cause psychogène sans bilan minimal comprenant ECG, biologie, ETT et enregistrement percritique.",
+   "raisonnement": "L'anxiété du patient est un piège : elle n'exclut pas une arythmie. Conclure trop vite méconnaît une arythmie et entretient l'anxiété.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0044",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 34 ans pour des palpitations quasi permanentes depuis trois semaines, associées à une perte de poids de 4 kg malgré un appétit conservé et à une sensation de chaleur. Elle ne rapporte ni dyspnée, ni douleur thoracique, ni fièvre. Vous notez un goitre diffus. L'ECG montre une tachycardie régulière à 115/min, à QRS fins, avec des ondes P sinusales. Quelle est la cause la plus probable de cette tachycardie ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hyperthyroïdie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une tachycardie sinusale accompagnée d'un amaigrissement et d'un goitre oriente vers une hyperthyroïdie, cause extracardiaque classique dont le dosage de la TSH fait partie du bilan initial."
+    },
+    {
+     "l": "B",
+     "t": "embolie pulmonaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'embolie pulmonaire est une cause cardiaque de tachycardie sinusale, mais elle s'accompagne d'une dyspnée ou d'une douleur thoracique, absentes ici."
+    },
+    {
+     "l": "C",
+     "t": "anémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'anémie est une cause de tachycardie sinusale, mais elle ne rend pas compte du goitre ni de l'amaigrissement avec appétit conservé."
+    },
+    {
+     "l": "D",
+     "t": "réentrée intranodale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La réentrée intranodale donne une tachycardie de début et de fin brutaux avec des palpitations paroxystiques, pas une tachycardie quasi permanente à ondes P sinusales."
+    },
+    {
+     "l": "E",
+     "t": "syndrome de sevrage alcoolique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le sevrage en alcool est une cause de tachycardie sinusale, mais le contexte d'alcoolisme n'est pas retrouvé et le goitre oriente ailleurs."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-06",
+    "rang": "A",
+    "libelle": "Identifier la tachycardie sinusale"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tachycardie sinusale est une accélération du rythme sinusal au-delà de 100/min au repos, avec ondes P sinusales et début et fin progressifs. Elle est le plus souvent adaptative ou réactionnelle. Parmi les causes extracardiaques figurent l'hyperthyroïdie, l'anémie, la fièvre, l'hypovolémie, l'hypoxémie, la grossesse et l'alcool.",
+   "raisonnement": "Les ondes P sinusales et la régularité orientent vers une tachycardie sinusale ; il faut alors chercher le point d'appel de la cause. Le goitre et l'amaigrissement désignent l'hyperthyroïdie. Le piège est de choisir une cause cardiaque alors que ni dyspnée ni douleur thoracique n'existent.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0045",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 45 ans pour des palpitations. Le Holter ECG de 24 heures montre 14 000 extrasystoles ventriculaires. Parmi les éléments suivants, lesquels sont en faveur d'extrasystoles ventriculaires à risque d'arythmie ventriculaire maligne ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "couplage court proche de l'onde T",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un couplage court, avec phénomène R/T, est un marqueur majeur de risque d'arythmie ventriculaire maligne."
+    },
+    {
+     "l": "B",
+     "t": "morphologies multiples",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des extrasystoles polymorphes font partie des critères de mauvais pronostic."
+    },
+    {
+     "l": "C",
+     "t": "salves répétées",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La survenue en salves, c'est-à-dire en séries rapprochées, est un critère de malignité."
+    },
+    {
+     "l": "D",
+     "t": "disparition à l'effort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le déclenchement à l'effort qui est un critère de malignité, pas la disparition."
+    },
+    {
+     "l": "E",
+     "t": "origine infundibulaire du ventricule droit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les extrasystoles infundibulaires du ventricule droit sont plutôt bénignes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-05",
+    "rang": "A",
+    "libelle": "Identifier les extrasystoles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les extrasystoles ne sont pas pathologiques en elles-mêmes, mais certaines caractéristiques les rendent redoutables : grande fréquence, polymorphisme, salves, couplage court (R/T), déclenchement à l'effort et cardiopathie associée. Le Holter précise la charge, les morphologies et le couplage.",
+   "raisonnement": "Il faut décrire l'extrasystole selon sa fréquence, sa répétitivité, son couplage, sa morphologie et son lien avec l'effort. L'origine infundibulaire du ventricule droit est le piège : elle rassure.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0046",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un étudiant de 19 ans pour des palpitations. Il décrit trois épisodes en deux mois, survenus au repos, de début et de fin brutaux, durant quelques minutes, parfois après un café. Son oncle paternel est décédé brutalement à 30 ans. Il prend depuis une semaine un médicament connu pour allonger l'intervalle QT. Quels sont les 2 éléments de l'anamnèse qui font craindre une arythmie grave ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mort subite d'un oncle à 30 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une mort subite familiale avant 35 ans fait évoquer une arythmie génétique et impose de reconstituer l'arbre généalogique."
+    },
+    {
+     "l": "B",
+     "t": "prise d'un médicament allongeant le QT",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un traitement allongeant le QT ou un antiarythmique fait partie de l'anamnèse alarmante."
+    },
+    {
+     "l": "C",
+     "t": "début et fin brutaux des crises",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce caractère oriente vers une tachycardie jonctionnelle et ne constitue pas un critère de gravité."
+    },
+    {
+     "l": "D",
+     "t": "déclenchement après un café",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un facteur déclenchant fait partie de l'interrogatoire orientant, mais il ne signe pas un risque d'arythmie grave."
+    },
+    {
+     "l": "E",
+     "t": "survenue des épisodes au repos",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le repos ou l'effort fait partie de la description des crises ; le risque est évoqué plutôt par un déclenchement à l'effort et par le terrain."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-237-02",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et diagnostiques ECG urgents"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le terrain est l'un des trois éléments de gravité. L'anamnèse alarmante recherche une cardiopathie, un trouble du rythme ventriculaire connu, un stimulateur ou défibrillateur, un traitement antiarythmique ou allongeant le QT, et une mort subite familiale avant 35 ans.",
+   "raisonnement": "Il faut distinguer les éléments qui orientent le mécanisme (brutal, déclencheur, repos) de ceux qui signent un terrain à risque. Les détails de la vignette sur les caractéristiques des crises sont non discriminants pour la gravité.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0047",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "237-D01",
+   "enonce": "Vous analysez les battements prématurés de l'ECG et concluez à des extrasystoles atriales. Parmi les éléments suivants, lesquels sont en faveur d'extrasystoles atriales plutôt que ventriculaires ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "onde P' prématurée de morphologie différente de la P sinusale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une onde P' précoce, de forme différente de la P sinusale, localise le foyer atrial."
+    },
+    {
+     "l": "B",
+     "t": "QRS prématuré identique au QRS de base",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Après une extrasystole atriale, le QRS est identique au QRS de base, parfois aberrant."
+    },
+    {
+     "l": "C",
+     "t": "QRS prématuré large sans onde P préalable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect est celui d'une extrasystole ventriculaire."
+    },
+    {
+     "l": "D",
+     "t": "QRS prématuré de morphologie différente du QRS basal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une morphologie différente du QRS de base est en faveur d'une extrasystole ventriculaire."
+    },
+    {
+     "l": "E",
+     "t": "couplage court avec l'onde T précédente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le couplage décrit la proximité avec l'onde T et marque le risque des extrasystoles ventriculaires ; il ne détermine pas l'origine."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-05",
+    "rang": "A",
+    "libelle": "Identifier les extrasystoles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les extrasystoles sont des battements prématurés et ectopiques. L'extrasystole atriale comporte une onde P' prématurée de morphologie différente, suivie d'un QRS identique au QRS de base. L'extrasystole ventriculaire est un QRS large prématuré sans onde P préalable.",
+   "raisonnement": "Pour l'origine, il faut regarder l'onde P' et la forme du QRS. Le couplage et le repos compensateur ne distinguent pas atrial et ventriculaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0048",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "237-D01",
+   "enonce": "La NFS, l'ionogramme sanguin et la TSH sont normaux. Les palpitations persistent plusieurs fois par jour. Quels sont les 2 examens à prescrire à ce stade ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "échocardiographie transthoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est systématique pour chercher une cardiopathie sous-jacente, qui conditionne l'interprétation des extrasystoles."
+    },
+    {
+     "l": "B",
+     "t": "Holter ECG de 24 à 96 heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les palpitations sont plus fréquentes qu'une fois par semaine : le Holter permet une corrélation et caractérise la charge extrasystolique."
+    },
+    {
+     "l": "C",
+     "t": "ECG ambulatoire de 7 à 21 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé aux palpitations rares, inférieures à une par semaine."
+    },
+    {
+     "l": "D",
+     "t": "coronarographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est discutée qu'en cas de doute ischémique, absent ici."
+    },
+    {
+     "l": "E",
+     "t": "Holter implantable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'adresse aux symptômes très rares avec bilan négatif, après les autres enregistrements."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-237-04",
+    "rang": "B",
+    "libelle": "Connaître les modalités de réalisation des examens complémentaires de la prise en charge initiale"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan initial des palpitations associe biologie de première intention, échocardiographie et enregistrement adapté à la fréquence des symptômes. Le Holter ECG de 24 à 96 heures s'applique aux palpitations plus fréquentes qu'une par semaine, et renseigne sur la charge, la répétitivité et le couplage des extrasystoles.",
+   "raisonnement": "Les palpitations sont quotidiennes : on choisit l'enregistrement court. L'ETT cherche la cardiopathie sans laquelle on ne peut interpréter les extrasystoles.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0049",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "237-D01",
+   "enonce": "Le Holter de 48 heures montre de nombreuses extrasystoles atriales, sans tachycardie soutenue, et l'échocardiographie est normale. Vous décidez de répéter les Holter à intervalles réguliers chez ce patient obèse, diabétique et hypertendu. Quelle arythmie cherchez-vous à dépister ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "fibrillation atriale",
+     "fibrillation auriculaire",
+     "la fibrillation atriale",
+     "la fibrillation auriculaire"
+    ],
+    "acceptables": [
+     "FA",
+     "arythmie atriale"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-05",
+    "rang": "A",
+    "libelle": "Identifier les extrasystoles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les extrasystoles atriales peuvent initier une fibrillation atriale. Chez un patient obèse, diabétique et hypertendu, l'association à des extrasystoles atriales justifie de répéter les Holter pour détecter une fibrillation atriale à risque embolique.",
+   "raisonnement": "Le terrain métabolique et la nature atriale des extrasystoles orientent vers la fibrillation atriale, dont le risque est embolique. Les extrasystoles ventriculaires, elles, initient des tachycardies ou fibrillations ventriculaires.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0050",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "237-D01",
+   "enonce": "Le patient revient avec ses résultats : la NFS, l'ionogramme sanguin et la TSH sont normaux, l'échocardiographie ne montre aucune cardiopathie, il ne consomme pas d'alcool. Son épouse rapporte des ronflements intenses avec des pauses respiratoires nocturnes et il a une somnolence diurne. Quelle cause extracardiaque de ses extrasystoles évoquez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome d'apnées du sommeil",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ronflements, pauses respiratoires et somnolence chez un patient obèse évoquent un syndrome d'apnées du sommeil, cause générale d'extrasystoles."
+    },
+    {
+     "l": "B",
+     "t": "hyperthyroïdie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperthyroïdie est une cause d'extrasystoles, mais la TSH est normale."
+    },
+    {
+     "l": "C",
+     "t": "dyskaliémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une anomalie électrolytique est une cause possible, mais l'ionogramme est normal."
+    },
+    {
+     "l": "D",
+     "t": "ivresse aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'alcoolisation aiguë est une cause d'extrasystoles, mais le patient ne consomme pas d'alcool."
+    },
+    {
+     "l": "E",
+     "t": "insuffisance rénale chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle agit par les troubles électrolytiques, normaux ici, et rien dans la vignette ne l'évoque."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-05",
+    "rang": "A",
+    "libelle": "Identifier les extrasystoles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Il faut toujours chercher une cardiopathie ou une cause extracardiaque devant des extrasystoles. Les causes générales comprennent l'alcoolisation aiguë, l'hyperthyroïdie, les troubles électrolytiques, les pathologies respiratoires, l'anxiété, la grossesse et le syndrome d'apnées du sommeil.",
+   "raisonnement": "Le bilan biologique normal élimine plusieurs causes ; les signes nocturnes de la vignette désignent le syndrome d'apnées du sommeil, fréquent sur ce terrain.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0051",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "237-D02",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un syndrome de Wolff-Parkinson-White",
+    "information": "L'ECG de repos montre un espace PR à 100 ms avec un empâtement initial du QRS",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     1,
+     4,
+     15
+    ]
+   },
+   "objectif": {
+    "code": "OIC-237-08",
+    "rang": "B",
+    "libelle": "Identifier le Wolff Parkinson White"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une tachycardie jonctionnelle chez un jeune au cœur sain peut reposer sur une voie accessoire. Le syndrome de Wolff-Parkinson-White se reconnaît à l'ECG de repos par un PR court inférieur à 120 ms, une onde delta et des QRS larges.",
+   "raisonnement": "Un PR court avec empâtement initial du QRS correspond à la pré-excitation ventriculaire. Combiné à des crises régulières de début et de fin brutaux chez un jeune, il rend très probable le syndrome de Wolff-Parkinson-White : effet fortement positif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0052",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "237-D02",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "réaliser un Holter ECG de 24 heures",
+    "information": "Les crises surviennent environ une fois par mois",
+    "echelle": "examen",
+    "panel": [
+     11,
+     7,
+     2,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-237-04",
+    "rang": "B",
+    "libelle": "Connaître les modalités de réalisation des examens complémentaires de la prise en charge initiale"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le Holter de 24 à 96 heures est indiqué pour des palpitations plus fréquentes qu'une par semaine ; en dessous, l'ECG ambulatoire de 7 à 21 jours est préféré. Plus l'enregistrement est long, meilleure est la sensibilité.",
+   "raisonnement": "Une crise par mois rend très improbable la survenue d'un épisode pendant 24 heures : l'examen devient nettement moins utile, d'où un effet négatif fort. La bonne alternative est l'enregistrement prolongé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0053",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "237-D02",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une névrose cardiaque",
+    "information": "L'ECG de repos est normal",
+    "echelle": "diagnostic",
+    "panel": [
+     1,
+     4,
+     13,
+     2,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-237-09",
+    "rang": "B",
+    "libelle": "Identifier la névrose cardiaque"
+   },
+   "hors_objectifs": null,
+   "contexte": "La névrose cardiaque est un diagnostic d'élimination qui repose sur un ECG percritique strictement normal. Un ECG intercritique est le plus souvent normal et ne fait pas le diagnostic.",
+   "raisonnement": "Un tracé de repos normal n'apporte aucun argument pour ou contre ce diagnostic : seul un enregistrement pendant les crises, avec un bilan complet, pourrait le soutenir. L'information a donc un effet nul ou très faible.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
