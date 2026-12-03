@@ -981,6 +981,19 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .t-tile>svg{flex:none;width:44px;height:44px;padding:11px;border-radius:12px;background:var(--surface-2);box-sizing:border-box}
 .t-tile .grow{flex:1;min-width:0}.t-tile b{display:block;font-size:17px;font-weight:600}.t-tile small{display:block;font-size:14px;color:var(--ink-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:720px){.t-next{grid-template-columns:1fr}.t-next>svg{display:none}.t-next-b{padding:24px}.t-next h2{font-size:24px}.t-tiles{grid-template-columns:minmax(0,1fr)}.t-next h2.long{font-size:20px}.t-stats{gap:4px 16px;font-size:14px}.t-stats b{font-size:16px}}
+.av{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
+.av-l{font-size:14px;color:var(--ink-2)}
+.av-t{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:15px;line-height:1.2;cursor:pointer}
+.av-t:hover{border-color:var(--line-strong)}.av-t[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok-bar)}.av-t.neg[aria-pressed="true"]{background:var(--bad-soft);border-color:var(--bad)}
+.av-c{font-size:14px}
+.av-box{margin:22px 0 6px;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.av-box .av{margin:0}.av-box .av-l{font-size:15px;color:var(--ink);font-weight:600}
+.av-q{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.av-scale{margin:10px 0 4px}.av-nums{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.av-nums button{min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;font-weight:600;cursor:pointer;padding:0}
+.av-nums button:hover{border-color:var(--line-strong)}.av-nums button[aria-pressed="true"]{background:var(--bar);border-color:var(--bar);color:#fff}
+.av-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:4px}
+.av-sond{display:flex;flex-direction:column;gap:6px;padding:20px 24px}.av-sond>b{font-size:17px}.av-sond>.t-link{align-self:flex-start}
+.foot-av{font-size:inherit}
 .t-marks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding:20px 24px;border-radius:18px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:15px}
 .t-marks b{font-weight:700;font-size:20px}
 .t-marks .go{margin-left:auto;font-weight:600}
@@ -1958,6 +1971,7 @@ function render(){var r=route();var exam=r.tab==="epreuve"||r.tab==="correction"
   if(dataMode()==="local"&&LDB.mem)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},"Ce navigateur n'autorise pas l'enregistrement (navigation privée ?) : tout sera perdu en fermant la page. Ouvre le site dans une fenêtre normale ou un autre navigateur."),view);
   if(S.toast)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},S.toast),view);
   if(S.sig)view=h("div",{},view,sigModal());
+  if(S.avis)view=h("div",{},view,avModal());
   app.replaceChildren(view);renderFoot()}
 function offView(){afterLogin();return loadingCard()}
 /* ---------- Accueil sans compte : créer un compte ou se connecter (25/11) ---------- */
@@ -3037,7 +3051,7 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
     lost.map(function(a){return h("div",{class:"fnote mine"},a.q?h("div",{class:"fa-q"},"« "+clip(a.q,200)+" »"):null,a.note?h("p",{},a.note):null,can?h("button",{class:"linkb",onclick:function(){annSave(id,annList(id).filter(function(x){return x.id!==a.id}))}},"Supprimer"):null)})));
   if(can&&!E&&!onlyA)body.append(h("div",{},h("button",{class:"btn sm",onclick:function(){var n=1;(f.sections||[]).forEach(function(x){var m=/^s(\d+)$/.exec(x.id||"");if(m)n=Math.max(n,+m[1]+1)});startEdit(id,{id:"s"+n,titre:"",blocs:[]},true)}},"Ajouter une section")));
   if(due.length)body.append(h("div",{class:"card pad fr-relec"},h("b",{},"Relecture terminée ?"),h("div",{class:"row wrapok",style:"gap:10px;margin-top:10px"},due.map(function(s){return relecBox(s.id,"Fiche relue ("+s.serie+")")}))));
-  if(!E&&/^\d+$/.test(String(num))&&tBank(String(num))&&tHasFiche(String(num)))body.append(synEnd(String(num)));if(f.intro||it.source)body.append(h("p",{class:"fr-src",id:"fs-src"},h("b",{},"Sources. "),f.intro||it.source,f.modifie?" Fiche modifiée sur le site le "+fdShort(f.modifie)+".":""));
+  if(!E&&/^\d+$/.test(String(num))&&tBank(String(num))&&tHasFiche(String(num)))body.append(synEnd(String(num)));if(!E&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(String(num)))add(body,avFiche(String(num)));if(f.intro||it.source)body.append(h("p",{class:"fr-src",id:"fs-src"},h("b",{},"Sources. "),f.intro||it.source,f.modifie?" Fiche modifiée sur le site le "+fdShort(f.modifie)+".":""));
   if(!E)glMark(body,num);
   root.append(h("div",{class:"fr-grid"+(S.ficheToc?" notoc":"")},S.ficheToc?null:toc,body));return root}
 
@@ -3847,7 +3861,7 @@ function sbSes(){return SB.ses&&SB.ses.at&&SB.ses.rt?SB.ses:null}
 function sbJwt(t){try{return JSON.parse(b64dec(String(t).split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))}catch(e){return {}}}
 function sbSetSes(j){var c=sbJwt(j.access_token),u=j.user||{};
   SB.ses={at:j.access_token,rt:j.refresh_token,exp:+j.expires_at||+c.exp||Math.floor(Date.now()/1000)+(+j.expires_in||3600),uid:u.id||c.sub||"",email:u.email||c.email||""};LS.set("edn-sb",SB.ses)}
-function sbDrop(msg){SB.ses=null;SB.profil=null;SB.profilState="";SB.relecteur=false;RV.state="";RV.rows=[];RV.form={};SB.sig={};SB.conf={};SB.seen=null;SB.mine=null;SB.mineState="";SB.pf=null;SB.sync.state="";LS.del("edn-sb");LS.del("edn-sb-profil");if(msg)toast(msg)}
+function sbDrop(msg){SB.ses=null;SB.avis={};if(typeof AV!=="undefined")AV.asked={};S.avis=null;SB.profil=null;SB.profilState="";SB.relecteur=false;RV.state="";RV.rows=[];RV.form={};SB.sig={};SB.conf={};SB.seen=null;SB.mine=null;SB.mineState="";SB.pf=null;SB.sync.state="";LS.del("edn-sb");LS.del("edn-sb-profil");if(msg)toast(msg)}
 function sbRefresh(){if(SB.refresh)return SB.refresh;var rt=SB.ses.rt;
   SB.refresh=sbRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:rt}}).then(function(j){SB.refresh=null;sbSetSes(j);return SB.ses.at},function(e){SB.refresh=null;
     if(e.status>=400&&e.status<500&&e.status!==429){var o=LS.get("edn-sb");if(o&&o.rt&&o.rt!==rt){SB.ses=o;return o.at}sbDrop("Ta session a expiré : reconnecte-toi depuis « Mon compte ».");sbPaint()}throw e});
@@ -3857,7 +3871,7 @@ function sbToken(){var s=sbSes();if(!s)return Promise.reject(sbErr(401,{message:
 function sbApi(path,opt){return sbToken().then(function(t){return sbRaw(path,opt,t).catch(function(e){if(e.status!==401||!sbSes())throw e;return sbRefresh().then(function(t2){return sbRaw(path,opt,t2)})})})}
 function sbMsg(e){if(!e)return "erreur";if(e.status===0)return "pas de connexion internet";if(e.status===429)return "trop de demandes, réessaie dans quelques minutes";return e.message||"erreur"}
 /* Rafraîchit l'écran sans faire perdre la saisie en cours. */
-function sbPaint(){var a=document.activeElement;if(S.sig||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){renderFoot();return}rerender()}
+function sbPaint(){var a=document.activeElement;if(S.sig||S.avis||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){renderFoot();return}rerender()}
 
 /* --- Connexion par lien reçu par mail --- */
 function sbBoot(){var hs=location.hash||"";
@@ -3975,7 +3989,7 @@ function sbWatch(qs){var ids=uniq(qs.map(function(q){return q._qid}).filter(Bool
   if(SB.seen&&SB.seen.key===key&&Date.now()-SB.seen.at<120000)return;SB.seen={key:key,at:Date.now()};var f="&question_id="+sbIn(ids),me=sbSes()&&SB.profil?SB.ses.uid:null;
   Promise.all([(me?sbApi:sbRaw)("/rest/v1/questions_etat?select=question_id,version,signalements_ouverts,confirmations,confirmations_relecteurs"+f),
     me?sbApi("/rest/v1/signalements?select=id,question_id,version,motif&statut=eq.ouvert&user_id=eq."+me+f):[],
-    me?sbApi("/rest/v1/confirmations?select=question_id,version&user_id=eq."+me+f):[]]).then(function(r){
+    me?sbApi("/rest/v1/confirmations?select=question_id,version&user_id=eq."+me+f):[]]).then(function(r){avLoad("question",ids);
       function mine(k){return ids.indexOf(k.split("@")[0])>=0}
       [SB.etat,SB.sig,SB.conf].forEach(function(m){Object.keys(m).forEach(function(k){if(mine(k))delete m[k]})});
       (r[0]||[]).forEach(function(x){SB.etat[x.question_id+"@"+x.version]={s:x.signalements_ouverts,c:x.confirmations,r:x.confirmations_relecteurs}});
@@ -4018,7 +4032,72 @@ function bqMeta(Q){if(!Q||!Q._qid)return null;var f=BQ.files[Q._item]||{},k=sbKe
     h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"},
       mine?[h("span",{},"Tu as signalé cette question."),h("button",{class:"btn sm",onclick:function(){sigDrop(k,mine.id)}},"Retirer mon signalement")]:
         [h("button",{class:"btn sm",onclick:function(){sigOpen(Q)}},"Signaler une erreur"),
-         h("button",{class:"btn sm","aria-pressed":String(conf===true),disabled:conf==="busy",title:"Tu as vérifié la correction et elle te paraît exacte",onclick:function(){confToggle(Q)}},conf===true?"Tu la juges juste · retirer":"Elle me paraît juste")]))}
+         h("button",{class:"btn sm","aria-pressed":String(conf===true),disabled:conf==="busy",title:"Tu as vérifié la correction et elle te paraît exacte",onclick:function(){confToggle(Q)}},conf===true?"Tu la juges juste · retirer":"Elle me paraît juste")]),avRow("question",Q._qid,Q.v||1))}
+
+/* --- Avis des utilisateurs (03/12), table « avis » : pouce sur chaque fiche et chaque question, retour libre sur le site, sondage de la bêta.
+   SB.avis["cible/ref"] = {id, note, motifs, commentaire} (avis de l'étudiant connecté). S.avis = formulaire ouvert. --- */
+var AV_MOTIFS={fiche:[["erreur","Une erreur"],["incomplet","Il manque quelque chose"],["pas_clair","Pas clair"],["trop_long","Trop long"],["hors_programme","Hors programme"],["autre","Autre"]],
+  question:[["mal_redigee","Mal rédigée"],["pas_clair","Énoncé ou correction pas clair"],["trop_facile","Trop facile"],["trop_dure","Trop dure"],["hors_programme","Hors programme"],["autre","Autre"]],
+  site:[["bug","Un bug"],["idee","Une idée"],["autre","Une remarque"]]};
+var AV_SONDAGE="beta-1";
+if(!SB.avis)SB.avis={};var AV={asked:{}};
+function avKey(c,r){return c+"/"+r}
+function avLoad(cible,refs){if(!sbSes())return;refs=uniq(refs.map(String)).filter(function(r){return !AV.asked[avKey(cible,r)]});if(!refs.length)return;refs.forEach(function(r){AV.asked[avKey(cible,r)]=1});
+  sbApi("/rest/v1/avis?select=id,ref,note,motifs,commentaire&cible=eq."+cible+"&user_id=eq."+SB.ses.uid+"&ref="+sbIn(refs)).then(function(r){(r||[]).forEach(function(x){SB.avis[avKey(cible,x.ref)]={id:x.id,note:x.note,motifs:x.motifs||[],commentaire:x.commentaire||""}});refs.forEach(function(x){AV.asked[avKey(cible,x)]=2});sbPaint()},function(){refs.forEach(function(r){delete AV.asked[avKey(cible,r)]})})}
+/* Enregistre (crée ou modifie) l'avis de l'étudiant sur une cible. o : {cible, ref, version, note, motifs, commentaire, page}. */
+function avSave(o){var k=avKey(o.cible,o.ref),old=SB.avis[k];var body={note:o.note==null?null:o.note,motifs:o.motifs||[],commentaire:(o.commentaire||"").trim().slice(0,2000)||null};if(o.version)body.version=o.version;if(o.page)body.page=String(o.page).slice(0,200);
+  function patch(id){return sbApi("/rest/v1/avis?id=eq."+id+"&select=id",{method:"PATCH",body:body,prefer:"return=representation"}).then(function(){return id})}
+  var pr=old&&old.id?patch(old.id):sbApi("/rest/v1/avis?select=id",{method:"POST",body:Object.assign({cible:o.cible,ref:o.ref},body),prefer:"return=representation"}).then(function(r){return r&&r[0]?r[0].id:null},function(e){
+    if(e.code!=="23505")throw e;return sbApi("/rest/v1/avis?select=id&cible=eq."+o.cible+"&ref=eq."+encodeURIComponent(o.ref)+"&user_id=eq."+SB.ses.uid).then(function(r){if(!r||!r[0])throw e;return patch(r[0].id)})});
+  return pr.then(function(id){SB.avis[k]={id:id,note:body.note,motifs:body.motifs,commentaire:body.commentaire||""};return id})}
+function avErr(e){return /Limite de 200/.test(e&&e.message||"")?"Tu as atteint la limite de 200 avis par 24 heures.":"L'envoi a échoué ("+sbMsg(e)+")."}
+/* Pouce rapide : enregistre tout de suite ; un pouce vers le bas ouvre le formulaire pour dire ce qui ne va pas. */
+function avThumb(cible,ref,version,n){if(!sbSes()){S.avis={need:true};render();return}var k=avKey(cible,ref),old=SB.avis[k];if(old&&old.busy)return;
+  if(n<0||(old&&old.note===n)){avOpen(cible,ref,version,n);return}
+  var prev=old;SB.avis[k]=Object.assign({},old||{},{note:n,busy:true});render();
+  avSave({cible:cible,ref:ref,version:version,note:n,motifs:[],commentaire:old&&old.commentaire||""}).then(function(){render()},function(e){if(prev)SB.avis[k]=prev;else delete SB.avis[k];toast(avErr(e));render()})}
+function avOpen(cible,ref,version,note){if(!sbSes()){S.avis={need:true};render();return}var old=SB.avis[avKey(cible,ref)]||{};
+  S.avis={cible:cible,ref:String(ref),version:version||null,note:note!=null?note:old.note!=null?old.note:null,motifs:(old.motifs||[]).slice(),txt:old.commentaire||"",busy:false,err:"",page:cible==="site"?location.hash||"#today":null};render()}
+function avClose(){S.avis=null;render()}
+function avSend(){var g=S.avis;if(!g||g.busy)return;
+  if(g.cible==="site"&&!g.motifs.length){g.err="Choisis le type de retour.";render();return}
+  if(g.cible==="site"&&!(g.txt||"").trim()){g.err="Écris ton message.";render();return}
+  if(g.cible!=="site"&&g.note==null){g.err="Choisis une note.";render();return}
+  g.busy=true;g.err="";render();
+  avSave({cible:g.cible,ref:g.ref,version:g.version,note:g.cible==="site"?null:g.note,motifs:g.cible==="site"||g.note===-1?g.motifs:[],commentaire:g.txt,page:g.page}).then(function(){S.avis={done:true,cible:g.cible};render()},function(e){g.busy=false;g.err=avErr(e);render()})}
+function avModal(){var g=S.avis,body,foot,title;
+  if(g.need){title="Un compte est nécessaire";body=h("div",{class:"mb"},"Pour donner ton avis, connecte-toi : c'est gratuit et sans mot de passe.");
+    foot=[h("button",{class:"btn",onclick:avClose},"Plus tard"),h("button",{class:"btn salmon",onclick:function(){S.avis=null;go("#compte")}},"Me connecter")]}
+  else if(g.done){title="Merci !";body=h("div",{class:"mb"},g.cible==="site"?"Ton message est bien arrivé. Il nous aide à améliorer Thalamus pendant la bêta.":"Ton avis est enregistré. Il nous aide à repérer ce qu'il faut améliorer en priorité.");foot=[h("button",{class:"btn navy",onclick:avClose},"Fermer")]}
+  else{var C=g.cible;title=C==="fiche"?"Ton avis sur la fiche":C==="question"?"Ton avis sur la question":C==="sondage"?"Ton avis sur Thalamus":"Donner mon avis";
+    var ta=h("textarea",{class:"cin",rows:"4",maxlength:"2000",style:"width:100%;margin-top:12px;resize:vertical","aria-label":"Commentaire",
+      placeholder:C==="site"?"Décris le bug (sur quelle page, ce que tu faisais) ou ton idée.":C==="sondage"?"Facultatif : qu'est-ce qui te ferait mettre une meilleure note ?":g.note<0?"Facultatif : précise ce qui ne va pas, sans recopier de passage.":"Facultatif : ce qui t'a plu, ce qui manque.",oninput:function(e){g.txt=e.target.value}});ta.value=g.txt||"";
+    var parts=[];
+    if(C==="fiche"||C==="question")parts.push(h("div",{class:"av-q"},h("span",{},C==="fiche"?"Cette fiche t'a été utile ?":"Cette question est bien faite ?"),
+      [[1,"👍 Oui"],[-1,"👎 Non"]].map(function(x){return h("button",{class:"av-t"+(x[0]<0?" neg":""),"aria-pressed":String(g.note===x[0]),onclick:function(){g.note=x[0];render()}},x[1])})));
+    if(C==="sondage")parts.push(h("p",{style:"margin:0 0 10px"},"Recommanderais-tu Thalamus à un ami qui prépare les EDN ?"),avScale(g.note,function(n){g.note=n;render()}));
+    var M=AV_MOTIFS[C];if(M&&(C==="site"||g.note===-1))parts.push(h("div",{style:"margin-top:12px"},h("div",{class:"small muted",style:"margin-bottom:6px"},C==="site"?"C'est plutôt :":"Qu'est-ce qui ne va pas ? (plusieurs choix possibles)"),
+      h("div",{class:"chips",role:"group"},M.map(function(m){var on=g.motifs.indexOf(m[0])>=0;return h("button",{class:"chip","aria-pressed":String(on),onclick:function(){if(C==="site")g.motifs=[m[0]];else if(on)g.motifs=g.motifs.filter(function(x){return x!==m[0]});else g.motifs.push(m[0]);render()}},m[1])}))));
+    if(C==="question"&&g.note===-1)parts.push(h("p",{class:"small muted",style:"margin:10px 0 0"},"Une erreur dans la correction ? Utilise plutôt « Signaler une erreur » sous la question : un relecteur la vérifiera."));
+    parts.push(ta);if(g.err)parts.push(h("div",{class:"err",role:"alert"},g.err));
+    body=h("div",{class:"mb"},parts);
+    foot=[h("button",{class:"btn",onclick:avClose},"Annuler"),h("button",{class:"btn salmon",disabled:g.busy,onclick:avSend},g.busy?"Envoi…":"Envoyer")]}
+  return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget&&!(g&&g.busy))avClose()}},h("div",{class:"modal",role:"dialog","aria-modal":"true","aria-label":title},h("div",{class:"mh"},title),body,h("div",{class:"mf"},foot)))}
+function avScale(v,on){return h("div",{class:"av-scale",role:"group","aria-label":"Note de 0 à 10"},h("div",{class:"av-nums"},[0,1,2,3,4,5,6,7,8,9,10].map(function(n){return h("button",{"aria-pressed":String(v===n),onclick:function(){on(n)}},String(n))})),
+  h("div",{class:"av-ends"},h("span",{},"Pas du tout"),h("span",{},"Certainement")))}
+/* Ligne « utile ? » sous une fiche ou une question. */
+function avRow(cible,ref,version){if(!sbSes()||!ref)return null;ref=String(ref);var a=SB.avis[avKey(cible,ref)],n=a&&a.note;
+  return h("div",{class:"av"},h("span",{class:"av-l"},cible==="fiche"?"Cette fiche t'a été utile ?":"Cette question est bien faite ?"),
+    h("button",{class:"av-t","aria-pressed":String(n===1),"aria-label":"Oui",disabled:a&&a.busy||null,onclick:function(){avThumb(cible,ref,version,1)}},"👍"),
+    h("button",{class:"av-t neg","aria-pressed":String(n===-1),"aria-label":"Non",disabled:a&&a.busy||null,onclick:function(){avThumb(cible,ref,version,-1)}},"👎"),
+    n!=null&&!a.busy?h("button",{class:"t-link av-c",onclick:function(){avOpen(cible,ref,version)}},a.commentaire?"Modifier mon commentaire":"Merci ! Ajouter un commentaire"):null)}
+function avFiche(id){if(!sbSes())return null;avLoad("fiche",[id]);return h("section",{class:"av-box"},avRow("fiche",id))}
+/* Sondage de la bêta : une fois, après trois séances ; « Plus tard » le repousse d'une semaine. */
+function avSondage(){if(!sbSes())return null;var k=avKey("sondage",AV_SONDAGE);avLoad("sondage",[AV_SONDAGE]);if(AV.asked[k]!==2||SB.avis[k])return null;
+  if(recentSeances(3).length<3)return null;var later=LS.get("edn-sondage-plus-tard");if(later&&daysUntil(later)>-7)return null;
+  return h("section",{class:"t-card av-sond"},h("div",{class:"t-eyebrow"},"Bêta · 10 secondes"),h("b",{},"Recommanderais-tu Thalamus à un ami qui prépare les EDN ?"),
+    avScale(null,function(n){SB.avis[k]={note:n,busy:true};avSave({cible:"sondage",ref:AV_SONDAGE,note:n,motifs:[],commentaire:""}).then(function(){S.avis={cible:"sondage",ref:AV_SONDAGE,note:n,motifs:[],txt:"",busy:false,err:""};render()},function(e){delete SB.avis[k];toast(avErr(e));render()});render()}),
+    h("button",{class:"t-link",onclick:function(){LS.set("edn-sondage-plus-tard",today());render()}},"Plus tard"))}
 
 /* --- Écran « Mon compte » --- */
 function sbLoadMine(){if(SB.mineState||!sbSes())return;SB.mineState="loading";
@@ -4837,6 +4916,7 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
       sec.append(h("div",{class:"t-cont"},picto(id,"lg",26),h("div",{class:"t-cont-t"},h("b",{class:"tt"},tTitre(id)),h("div",{class:"meta"},"Item "+id+" · ",h("b",{},pl.next.lab),bank?" · "+plural(nq,"question"):"",(pl.next.relire?" · relecture et série":"")," · ",whenTxt(pl.next.due)),ladderT(id,pl)),
         h("div",{class:"t-cont-a"},h("a",{class:"t-link",href:"#fiche/"+id},"Ouvrir la fiche"),bank?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){tStepLaunch(id)}},"Faire le QCM"):h("button",{class:"t-btn sm",onclick:function(){tRelu(id)}},"Relecture faite"))))});
     root.append(sec)}
+  add(root,avSondage());
   /* Accès secondaires */
   function tile(href,ico,t,sub){return h("a",{class:"t-tile",href:href},svg(ico),h("span",{class:"grow"},h("b",{},t),h("small",{},sub)),chev())}
   var appSub=due.length&&nx?"Nouvel item : "+clip(tTitre(nx),70):"Synapse sur l'item de ton choix";
@@ -5035,7 +5115,7 @@ function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:
     tMenuItems().map(function(m){return h("a",{href:"#"+m[0],"aria-current":r.tab===m[0]?"page":null,onclick:function(){S.sheet=false}},icon(m[2]||m[0],20),h("span",{},m[1]))}),
     [h("div",{class:"tmenu-sep"}),h("div",{class:"tmenu-foot"},h("button",{onclick:function(){S.sheet=false;sbLogout()}},"Me déconnecter"))]))}}
 function renderFoot(){var f=document.getElementById("foot");if(!f)return;f.replaceChildren();var m=dataMode();
-  add(f,[h("a",{href:"#guide"},"Guide"),h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room")])}
+  add(f,[h("a",{href:"#guide"},"Guide"),sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room")])}
 
 
 /* ---------- Logo du jour (29/11) : un hommage par jour à un événement de santé, relié à un item.
