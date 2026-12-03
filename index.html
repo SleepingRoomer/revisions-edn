@@ -1006,6 +1006,22 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .syn-mark{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink)}
 .syn-link{font-weight:600;color:var(--accent);text-decoration:none;align-self:center}.syn-link:hover{text-decoration:underline}
 .syn-page .land-band .syn-logo{margin-bottom:4px}
+.syn-ex{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.syn-ex-c{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:12px}
+.syn-ex-h{display:flex;align-items:center;gap:10px}.syn-ex-h b{font-size:16px}
+.syn-ex-b{display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
+.syn-ex-obj{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}.syn-ex-obj code{font-size:12px;color:var(--ink-3)}
+.syn-ex-rang{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bar);color:var(--bar-ink)}
+.syn-ex-l{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px}
+.syn-ex-q{margin:0;font-weight:600}
+.syn-ex-p{display:flex;flex-direction:column;gap:6px}
+.syn-ex-o{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:10px}
+.syn-ex-o.on{border-color:var(--bar)}.syn-ex-o.ok{background:var(--ok-soft);border-color:transparent}.syn-ex-o.ko{background:var(--bad-soft);border-color:transparent}
+.syn-ex-box{flex:0 0 18px;height:18px;border-radius:4px;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.syn-ex-o.on .syn-ex-box{background:var(--bar);border-color:var(--bar);color:var(--bar-ink)}.syn-ex-o.ok .syn-ex-box{border-color:var(--ok-bar);color:var(--ok-bar)}.syn-ex-o.ko .syn-ex-box{border-color:var(--bad-bar);color:var(--bad-bar)}
+.syn-ex-btn{align-self:flex-end;font-size:13px;font-weight:700;padding:7px 14px;border-radius:10px;background:var(--salmon);color:var(--salmon-ink)}
+.syn-ex-rev{font-size:13px;font-weight:600;color:var(--accent)}
+@media (max-width:900px){.syn-ex{grid-template-columns:1fr;max-width:520px;margin:0 auto;width:100%}}
 .syn-whys{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .syn-why{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
 .syn-why h3{margin:0;font-size:17px}.syn-why p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.5}
@@ -4245,6 +4261,19 @@ var APPR_Q_OBJ=2,APPR_Q_SEC=4;
 function synLogo(px,light){var d=h("span",{class:"syn-logo"+(light?" light":""),"aria-hidden":"true"});
   d.innerHTML='<svg viewBox="0 0 64 48" width="'+Math.round((px||28)*4/3)+'" height="'+(px||28)+'"><path d="M3 24h9" class="sl-ax"/><circle cx="20" cy="24" r="9" class="sl-pre"/><circle cx="35" cy="17.5" r="2.4" class="sl-dot"/><circle cx="38.5" cy="24" r="2.8" class="sl-dot"/><circle cx="35" cy="30.5" r="2.4" class="sl-dot"/><path d="M45 13a11 11 0 0 1 0 22" class="sl-post"/><path d="M56 24h6" class="sl-ax2"/></svg>';return d}
 function synMark(px,light){return h("span",{class:"syn-mark"},synLogo(px,light),h("span",{},"Synapse"))}
+/* Exemple de la page Synapse : bloc, question et correction réels (fiche 161, question 161-0073). */
+function synExemple(){var props=[["A","ECBU avant tout traitement",false,"Dans la cystite simple, la BU seule suffit."],["B","fosfomycine-trométamol en dose unique",true,"C'est le traitement de première intention."],["C","fluoroquinolone si les symptômes sont intenses",false,"Les fluoroquinolones sont à bannir dans la cystite."],["D","pivmécillinam en deuxième intention",true,"C'est le traitement de deuxième intention."],["E","ECBU de contrôle après guérison",false,"Aucun ECBU de contrôle n'est nécessaire."]];
+  var coche={B:1,D:1};
+  function step(n,t,body){return h("article",{class:"syn-ex-c"},h("div",{class:"syn-ex-h"},h("span",{class:"syn-n"},String(n)),h("b",{},t)),body)}
+  var bloc=h("div",{class:"syn-ex-b"},h("div",{class:"syn-ex-obj"},h("span",{class:"syn-ex-rang"},"Rang A"),h("span",{},"Connaître le traitement des cystites aiguës simples, dont le suivi et la prévention des récidives"),h("code",{},"OIC-161-10")),
+    h("ol",{class:"syn-ex-l"},h("li",{},h("b",{},"Fosfomycine-trométamol"),", dose unique"),h("li",{},h("b",{},"Pivmécillinam")),h("li",{},"Si impossible : ",h("b",{},"ECBU"),", pour guider le choix")),
+    h("ul",{class:"syn-ex-l"},h("li",{},h("b",{},"Fluoroquinolones à bannir"),", jamais pour une cystite"),h("li",{},"Guérison en ",h("b",{},"72 h maximum")," ; sinon ECBU ou diagnostic à revoir"),h("li",{},"Pas d'ECBU de contrôle")),
+    h("span",{class:"syn-ex-btn"},"Passer aux questions ›"));
+  var q=h("div",{class:"syn-ex-b"},h("p",{class:"syn-ex-q"},"Une femme de 23 ans, sans antécédent, a depuis deux jours des brûlures mictionnelles et une pollakiurie. Elle est apyrétique, sans douleur lombaire. Quels principes de traitement et de suivi retiens-tu ?"),
+    h("div",{class:"syn-ex-p"},props.map(function(p){return h("div",{class:"syn-ex-o"+(coche[p[0]]?" on":"")},h("span",{class:"syn-ex-box"},coche[p[0]]?"✓":""),h("span",{},p[0]+". "+p[1]))})),h("span",{class:"syn-ex-btn"},"Valider"));
+  var c=h("div",{class:"syn-ex-b"},h("div",{class:"syn-ex-p"},props.map(function(p){return h("div",{class:"syn-ex-o "+(p[2]?"ok":"ko")},h("span",{class:"syn-ex-box"},p[2]?"✓":"✕"),h("span",{},h("b",{},p[0]+". "+(p[2]?"Vrai. ":"Faux. ")),p[3]))})),
+    h("span",{class:"syn-ex-rev"},"Revoir le bloc de cours ›"));
+  return h("div",{class:"syn-ex"},step(1,"Tu lis le bloc",bloc),step(2,"Tu réponds, sans le cours",q),step(3,"La correction, tout de suite",c))}
 function synapseView(){var co=!!sbSes();
   var go=co?h("a",{class:"t-btn light",href:"#entrainement/apprendre"},"Lancer Synapse"):h("a",{class:"t-btn light",href:"#today",onclick:function(){setTimeout(landLogin,80)}},"Créer mon compte");
   function why(k,t,p){return h("article",{class:"syn-why"},h("span",{class:"syn-why-k"},k),h("h3",{},t),h("p",{},p))}
@@ -4253,14 +4282,16 @@ function synapseView(){var co=!!sbSes();
     h("section",{class:"land-band"},synLogo(88,true),h("div",{class:"t-eyebrow"},"La façon d'apprendre de Thalamus"),h("h1",{},"Synapse"),
       h("p",{class:"land-lead"},"Lis un bloc. Réponds. Passe au suivant. Une façon d'apprendre un item où tu ne relis jamais sans te tester."),
       h("div",{class:"land-go"},go,h("a",{class:"t-btn line",href:"#essai"},"Essayer des questions"))),
-    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Le principe"),h("h2",{},"Un objectif à la fois."),
-      h("p",{},"Chaque fiche est découpée selon les objectifs officiels de l'item. Synapse te fait traverser l'item bloc par bloc : tu lis quelques lignes, puis tu réponds tout de suite à leurs questions, sans le cours sous les yeux.")),synExplain(true)),
+    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Le principe"),h("h2",{},"Un objectif de connaissance à la fois."),
+      h("p",{},"Le programme des EDN fixe, pour chaque item, des objectifs de connaissance de rang A ou B. Chaque fiche Thalamus est découpée selon ces objectifs : Synapse te fait traverser l'item objectif par objectif. Tu lis le bloc qui traite l'objectif, puis tu réponds tout de suite à ses questions, sans le cours sous les yeux.")),synExplain(true)),
+    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Un exemple"),h("h2",{},"Item 161, infections urinaires."),
+      h("p",{},"Voici un passage de Synapse sur un objectif de rang A de l'item 161. Tu lis le bloc, tu réponds, tu vois la correction, puis tu passes à l'objectif suivant.")),synExemple()),
     h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"La méthode"),h("h2",{},"Pourquoi ça marche."),
       h("p",{},"Synapse s'appuie sur des principes bien établis en sciences de l'apprentissage.")),
       h("div",{class:"syn-whys"},
         why("Se tester","Retrouver vaut mieux que relire","Chercher la réponse dans ta mémoire consolide l'information bien plus qu'une relecture, qui donne une illusion de maîtrise. Ici, chaque bloc lu est aussitôt mis à l'épreuve."),
         why("Corriger","L'erreur corrigée tout de suite","Chaque proposition est expliquée dès ta réponse, et le bloc de cours reste à portée de main : une erreur ne s'installe pas."),
-        why("Découper","Des bouchées, pas un chapitre","Un objectif à la fois, quelques lignes puis 1 à 4 questions. Ton attention ne décroche pas, et tu sais toujours où tu en es."),
+        why("Découper","Des bouchées, pas un chapitre","Un objectif de connaissance à la fois, quelques lignes puis 1 à 4 questions. Ton attention ne décroche pas, et tu sais toujours où tu en es."),
         why("Espacer","Ce que tu rates revient","Les objectifs ratés ou fragiles reviennent dans tes séances suivantes, et tes révisions espacées reprennent l'item ensuite."))),
     h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"À ta façon"),h("h2",{},"Deux façons de suivre Synapse."),
       h("p",{},"Les questions sont les mêmes. Seul le moment où tu lis change.")),
@@ -4271,7 +4302,7 @@ function synapseView(){var co=!!sbSes();
       h("p",{},"Tu peux lancer Synapse sur le seul rang A, attendu de tous les étudiants, ou sur tout l'item.")),
       h("div",{class:"land-go",style:"justify-content:center"},co?h("a",{class:"t-btn",href:"#entrainement/apprendre"},"Choisir un item"):h("a",{class:"t-btn",href:"#today",onclick:function(){setTimeout(landLogin,80)}},"Créer mon compte"),h("a",{class:"t-btn ghost",href:"#fiche-essai"},"Lire une fiche"))))}
 function synExplain(compact){var steps=[
-  ["bloc","Lis un bloc","Un seul objectif, quelques lignes de la fiche."],
+  ["bloc","Lis un bloc","Un seul objectif de connaissance : les quelques lignes de la fiche qui le traitent."],
   ["q","Réponds sans le cours","Le bloc disparaît : 1 à 4 questions sur ce que tu viens de lire."],
   ["ok","Correction immédiate","Chaque proposition expliquée, le bloc à portée de main pour vérifier."],
   ["next","Bloc suivant","Jusqu'au bout de l'item. Ce que tu rates revient dans tes séances."]];
@@ -4283,7 +4314,7 @@ function synExplain(compact){var steps=[
   var ol=h("ol",{class:"syn-steps"},steps.map(function(x,i){return h("li",{},ill(x[0]),h("span",{class:"syn-n"},String(i+1)),h("b",{},x[1]),h("span",{class:"syn-t"},x[2]))}));
   if(compact===true)return h("div",{class:"syn compact"},ol);
   return h("div",{class:"syn"+(compact==="land"?" land":"")},h("div",{class:compact==="land"?"land-head":"syn-head"},synMark(34),h("div",{class:"t-eyebrow"},"La façon d'apprendre de Thalamus"),h("h2",{},"Un bloc, ses questions, et ça s'ancre."),
-    h("p",{},"La fiche est découpée par objectif. Tu lis un bloc, tu réponds aussitôt sans le cours sous les yeux, puis tu passes au suivant. Te tester juste après avoir lu fixe mieux qu'une relecture, et des blocs courts gardent ton attention.")),ol,
+    h("p",{},"La fiche est découpée par objectif de connaissance, ceux du programme officiel. Tu lis le bloc d'un objectif, tu réponds aussitôt sans le cours sous les yeux, puis tu passes à l'objectif suivant. Te tester juste après avoir lu fixe mieux qu'une relecture, et des blocs courts gardent ton attention.")),ol,
     h("p",{class:"syn-alt"},h("b",{},"Tu préfères lire toute la fiche d'abord ? "),"Aucun souci : les mêmes questions t'attendent en bas de chaque fiche."),h("a",{class:"syn-link",href:"#synapse"},"Découvrir la méthode Synapse ›"))}
 function synEnd(id){var ok=apprReady(id);var pa=null,pt=null;if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
@@ -4336,7 +4367,7 @@ function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprRe
   if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
   function opt(P,onlyA,lab){return h("button",{class:onlyA?"t-btn":"t-btn ghost",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA)}},lab,P?" · "+plural(P.etapes.length,"bloc")+", "+plural(nq(P),"question"):"")}
-  return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")),
+  return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif de connaissance. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")),
       !ok?h("p",{class:"small muted"},"Préparation…"):pt&&pt.sans?h("p",{class:"small muted"},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null),
     h("div",{class:"row wrapok",style:"gap:10px"},opt(pa,true,"Rang A"),opt(pt,false,"Tout l'item"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
 function apprOpen(id){S.apprPick=String(id);go("#fiche/"+encodeURIComponent(id))}
@@ -4469,7 +4500,7 @@ function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="a
     return h("a",{class:"t-row",href:"#correction/"+encodeURIComponent(r.id)},h("span",{class:"t-row-t"},seanceName(r),h("small",{},relDay(r.date)+" · "+plural(r.max,"question"))),h("span",{class:"t-score"},sur20(r.points,r.max)),chev())})));
   root.append(h("p",{class:"small muted"},h("a",{href:"#seance"},"Régler la séance du jour en détail"),"  (mode, rang, format, items)"));
   return root}
-function itemPickView(appr){var root=h("div",{class:"t-stack"});root.append(appr?tHead("Synapse","Choisis l'item : pour chaque objectif, tu lis le bloc de la fiche qui le traite, puis tu réponds à ses questions.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")):tHead("Sur un item","Choisis l'item : la plateforme pose ses questions, les objectifs les plus fragiles d'abord.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")));
+function itemPickView(appr){var root=h("div",{class:"t-stack"});root.append(appr?tHead("Synapse","Choisis l'item : pour chaque objectif de connaissance, tu lis le bloc de la fiche qui le traite, puis tu réponds à ses questions.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")):tHead("Sur un item","Choisis l'item : la plateforme pose ses questions, les objectifs les plus fragiles d'abord.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")));
   if(appr)root.append(synExplain());if(BQ.state!=="on"||!PROG)return root.append(loadingCard()),root;var ids=progIds().filter(function(id){return tBank(id)&&(!appr||tHasFiche(id))});var st={};startedIds().forEach(function(k){st[k]=1});ids.sort(function(a,b){return (st[b]?1:0)-(st[a]?1:0)||a-b});
   var list=h("section",{class:"t-card"});function paint(){list.replaceChildren();var q=fold(S.pickQ||"").trim();var sel=ids.filter(function(id){return specOk(id)&&(!q||id===q||fold(id+" "+tTitre(id)+" "+tSpec(id)).indexOf(q)>=0)});
     list.append(h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},(S.spec?S.spec+" · ":"")+plural(sel.length,"item")+" avec des questions")));
