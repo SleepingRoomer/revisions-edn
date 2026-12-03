@@ -4219,6 +4219,7 @@ var AV_MOTIFS={fiche:[["erreur","Une erreur"],["incomplet","Il manque quelque ch
   question:[["mal_redigee","Mal rédigée"],["pas_clair","Énoncé ou correction pas clair"],["trop_facile","Trop facile"],["trop_dure","Trop dure"],["hors_programme","Hors programme"],["autre","Autre"]],
   site:[["bug","Un bug"],["idee","Une idée"],["autre","Une remarque"]]};
 var AV_SONDAGE="beta-1";
+var AV_APP=[["app_oui","Oui, sûrement"],["app_peutetre","Peut-être"],["app_non","Non, le site me suffit"]];
 if(!SB.avis)SB.avis={};var AV={asked:{}};
 function avKey(c,r){return c+"/"+r}
 function avLoad(cible,refs){if(!sbSes())return;refs=uniq(refs.map(String)).filter(function(r){return !AV.asked[avKey(cible,r)]});if(!refs.length)return;refs.forEach(function(r){AV.asked[avKey(cible,r)]=1});
@@ -4243,7 +4244,7 @@ function avSend(){var g=S.avis;if(!g||g.busy)return;
   if(g.cible==="site"&&!(g.txt||"").trim()){g.err="Écris ton message.";render();return}
   if(g.cible!=="site"&&g.note==null){g.err="Choisis une note.";render();return}
   g.busy=true;g.err="";render();
-  avSave({cible:g.cible,ref:g.ref,version:g.version,note:g.cible==="site"?null:g.note,motifs:g.cible==="site"||g.note===-1?g.motifs:[],commentaire:g.txt,page:g.page}).then(function(){S.avis={done:true,cible:g.cible};render()},function(e){g.busy=false;g.err=avErr(e);render()})}
+  avSave({cible:g.cible,ref:g.ref,version:g.version,note:g.cible==="site"?null:g.note,motifs:g.cible==="site"||g.note===-1||g.cible==="sondage"?g.motifs:[],commentaire:g.txt,page:g.page}).then(function(){S.avis={done:true,cible:g.cible};render()},function(e){g.busy=false;g.err=avErr(e);render()})}
 function avModal(){var g=S.avis,body,foot,title;
   if(g.need){title="Un compte est nécessaire";body=h("div",{class:"mb"},"Pour donner ton avis, connecte-toi : c'est gratuit et sans mot de passe.");
     foot=[h("button",{class:"btn",onclick:avClose},"Plus tard"),h("button",{class:"btn salmon",onclick:function(){S.avis=null;go("#compte")}},"Me connecter")]}
@@ -4254,7 +4255,8 @@ function avModal(){var g=S.avis,body,foot,title;
     var parts=[];
     if(C==="fiche"||C==="question")parts.push(h("div",{class:"av-q"},h("span",{},C==="fiche"?"Cette fiche t'a été utile ?":"Cette question est bien faite ?"),
       [[1,"👍 Oui"],[-1,"👎 Non"]].map(function(x){return h("button",{class:"av-t"+(x[0]<0?" neg":""),"aria-pressed":String(g.note===x[0]),onclick:function(){g.note=x[0];render()}},x[1])})));
-    if(C==="sondage")parts.push(h("p",{style:"margin:0 0 10px"},"Recommanderais-tu Thalamus à un ami qui prépare les EDN ?"),avScale(g.note,function(n){g.note=n;render()}));
+    if(C==="sondage")parts.push(h("p",{style:"margin:0 0 10px"},"Recommanderais-tu Thalamus à un ami qui prépare les EDN ?"),avScale(g.note,function(n){g.note=n;render()}),
+      h("p",{style:"margin:16px 0 8px"},"Utiliserais-tu Thalamus en application sur ton téléphone ?"),h("div",{class:"chips",role:"group","aria-label":"Application mobile"},AV_APP.map(function(m){var on=g.motifs.indexOf(m[0])>=0;return h("button",{class:"chip","aria-pressed":String(on),onclick:function(){g.motifs=on?[]:[m[0]];render()}},m[1])})));
     var M=AV_MOTIFS[C];if(M&&(C==="site"||g.note===-1))parts.push(h("div",{style:"margin-top:12px"},h("div",{class:"small muted",style:"margin-bottom:6px"},C==="site"?"C'est plutôt :":"Qu'est-ce qui ne va pas ? (plusieurs choix possibles)"),
       h("div",{class:"chips",role:"group"},M.map(function(m){var on=g.motifs.indexOf(m[0])>=0;return h("button",{class:"chip","aria-pressed":String(on),onclick:function(){if(C==="site")g.motifs=[m[0]];else if(on)g.motifs=g.motifs.filter(function(x){return x!==m[0]});else g.motifs.push(m[0]);render()}},m[1])}))));
     if(C==="question"&&g.note===-1)parts.push(h("p",{class:"small muted",style:"margin:10px 0 0"},"Une erreur dans la correction ? Utilise plutôt « Signaler une erreur » sous la question : un relecteur la vérifiera."));
@@ -4467,9 +4469,10 @@ function rtLoad(force){if(RT.state==="loading"||(RT.state&&!force))return;RT.sta
     sbApi("/rest/v1/avis_synthese?select=*&cible=eq.fiche&or=(contre.gt.0,commentaires.gt.0)"+f+"&order="+(RT.etat==="fait"?"suivi_maj.desc":"contre.desc,commentaires.desc,pour.asc")+"&limit=60"),
     sbApi("/rest/v1/avis_synthese?select=*&cible=eq.question&or=(contre.gt.0,commentaires.gt.0)"+f+"&order="+(RT.etat==="fait"?"suivi_maj.desc":"contre.desc,commentaires.desc")+"&limit=60"),
     sbApi("/rest/v1/avis_messages?select=*"+f+"&order="+(RT.etat==="fait"?"suivi_maj.desc":"created_at.desc")+"&limit=100"),
-    sbApi("/rest/v1/avis?select=id,user_id,note,commentaire,created_at&cible=eq.sondage&commentaire=not.is.null&order=created_at.desc&limit=60")]).then(function(r){
+    sbApi("/rest/v1/avis?select=id,user_id,note,commentaire,created_at&cible=eq.sondage&commentaire=not.is.null&order=created_at.desc&limit=60"),
+    sbApi("/rest/v1/avis?select=motifs&cible=eq.sondage&limit=5000")]).then(function(r){
     RT.tot={};(r[0]||[]).forEach(function(x){RT.tot[x.cible]=x});RT.av={};(r[1]||[]).forEach(function(x){RT.av[x.cible]=x});
-    RT.fiches=r[2]||[];RT.questions=r[3]||[];RT.site=r[4]||[];RT.sond=r[5]||[];
+    RT.fiches=r[2]||[];RT.questions=r[3]||[];RT.site=r[4]||[];RT.sond=r[5]||[];RT.app={};(r[6]||[]).forEach(function(x){(x.motifs||[]).forEach(function(m){if(/^app_/.test(m))RT.app[m]=(RT.app[m]||0)+1})});
     var all=RT.fiches.concat(RT.questions,RT.site),ids=uniq(RT.site.concat(RT.sond).map(function(x){return x.user_id}).concat(all.map(function(x){return x.traite_par})).filter(function(id){return id&&!RV.pseudos[id]})),items=uniq(RT.questions.map(function(x){return x.ref.split("-")[0]}));
     return Promise.all([ids.length?sbApi("/rest/v1/profils?select=user_id,pseudo&user_id="+sbIn(ids)).then(function(p){(p||[]).forEach(function(x){RV.pseudos[x.user_id]=x.pseudo})},function(){}):null,
       items.length?sbBank().then(function(){return bqLoad(items)}).catch(function(){}):null])}).then(function(){RT.state="ok";sbPaint()},function(e){RT.state="err";RT.err=sbMsg(e);sbPaint()})}
@@ -4547,8 +4550,12 @@ function rtView(){rtLoad();var box=h("div",{class:"rt"});
   var rep=So.repartition||{},mx=Math.max.apply(null,[1].concat(Object.keys(rep).map(function(k){return rep[k]})));
   box.append(h("section",{class:"card pad rt-sec"},h("h2",{},"Sondage de la bêta"),h("p",{class:"small muted"},"« Recommanderais-tu Thalamus à un ami qui prépare les EDN ? » NPS = % de 9-10 moins % de 0-6."),
     So.total?h("div",{class:"rt-dist",role:"img","aria-label":"Répartition des notes"},[0,1,2,3,4,5,6,7,8,9,10].map(function(n){var v=rep[String(n)]||0;return h("div",{class:"rt-bar"+(n>=9?" pro":n<=6?" det":"")},h("span",{class:"v"},v?String(v):""),h("i",{style:"height:"+Math.round(v/mx*100)+"%"}),h("span",{class:"n"},String(n)))})):null,
+    rtApp(),
     RT.sond.length?RT.sond.map(function(x){return h("div",{class:"rvs"},h("div",{class:"small muted"},x.note+"/10 · "+rtWho(x)+" · "+relDay(x.created_at)),h("div",{style:"white-space:pre-wrap;margin-top:4px"},x.commentaire))}):h("p",{class:"small muted"},"Pas encore de commentaire.")));
   return box}
+function rtApp(){var A=RT.app||{},t=AV_APP.reduce(function(s,m){return s+(A[m[0]]||0)},0);
+  return h("div",{style:"margin:14px 0"},h("div",{class:"small muted",style:"margin-bottom:6px"},"« Utiliserais-tu Thalamus en application sur ton téléphone ? »"+(t?" · "+plural(t,"réponse"):"")),
+    t?h("div",{class:"chips"},AV_APP.map(function(m){var v=A[m[0]]||0;return h("span",{class:"chip"},m[1]+" : "+v+" ("+Math.round(v/t*100)+" %)")})):h("p",{class:"small muted",style:"margin:0"},"Pas encore de réponse."))}
 function sbNudge(){if(dataMode()!=="local"||sbSes()||!Object.keys(S.mem).length||LS.get("edn-sb-nudge"))return null;
   return h("div",{class:"notice row wrapok",style:"margin-bottom:14px"},h("div",{class:"grow"},h("b",{},"Mets tes révisions à l'abri. "),"Un compte gratuit garde une copie de ta progression dans la banque de questions."),h("a",{class:"btn sm navy",href:"#compte"},"Créer mon compte"),h("button",{class:"btn sm ghost",onclick:function(){LS.set("edn-sb-nudge",1);render()}},"Plus tard"))}
 
