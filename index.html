@@ -1000,6 +1000,21 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .xappr-rev .xcours{max-width:1100px}
 @media(max-width:640px){.xcours .fsec{padding:14px 14px 8px;border:0;border-radius:0;margin:0 -16px}}.xappr-rev{margin:14px 0 4px}.xappr-rev .fsec{margin-top:10px}
 .t-appr p{margin:6px 0 0}
+.syn-logo{display:inline-flex}.syn-logo svg{display:block}
+.syn-logo .sl-pre{fill:var(--picto-ink)}.syn-logo .sl-ax{stroke:var(--picto-ink);stroke-width:4;stroke-linecap:round}.syn-logo .sl-post{fill:none;stroke:var(--picto-ink);stroke-width:4.5;stroke-linecap:round}.syn-logo .sl-ax2{stroke:var(--picto-ink);stroke-width:4;stroke-linecap:round}.syn-logo .sl-dot{fill:var(--salmon)}
+.syn-logo.light .sl-pre{fill:#fff}.syn-logo.light .sl-ax,.syn-logo.light .sl-ax2,.syn-logo.light .sl-post{stroke:#fff}
+.syn-mark{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink)}
+.syn-link{font-weight:600;color:var(--accent);text-decoration:none;align-self:center}.syn-link:hover{text-decoration:underline}
+.syn-page .land-band .syn-logo{margin-bottom:4px}
+.syn-whys{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.syn-why{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.syn-why h3{margin:0;font-size:17px}.syn-why p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.5}
+.syn-why-k{align-self:flex-start;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--salmon-soft);color:var(--ink)}
+.syn-ways{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:0 auto;width:100%}
+.syn-way{padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.syn-way h3{margin:0 0 6px;font-size:19px}.syn-way p{margin:0 0 12px;color:var(--ink-2)}.syn-way ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:900px){.syn-whys{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.syn-whys,.syn-ways{grid-template-columns:1fr}}
 .syn{display:flex;flex-direction:column;gap:18px}
 .syn-head h2{margin:6px 0 8px}.syn-head p{margin:0;color:var(--ink-2);max-width:720px}
 .syn-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -1848,7 +1863,7 @@ function render(){var r=route();var exam=r.tab==="epreuve"||r.tab==="correction"
   if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();glInit();var app=document.getElementById("app");var view;
   if(r.tab==="essai")view=essaiRoute(r.arg);
   else if(r.tab==="fiche-essai")view=essaiFicheView();
-  else if(r.tab==="guide")view=guideView();
+  else if(r.tab==="guide")view=guideView(); else if(r.tab==="synapse")view=synapseView();
   else if(!sbSes()||sbNeedProfil())view=authView();
   else if(S.dbState==="loading")view=h("div",{class:"empty"},GH.cfg?"Chargement de tes données depuis GitHub…":"Chargement…");
   else if(S.dbState==="off")view=offView();
@@ -4226,6 +4241,35 @@ function tStepLaunch(id){var pl=tPlan(id);if(!pl||!pl.next)return;tLaunch({items
 var APPR_Q_OBJ=2,APPR_Q_SEC=4;
 /* ---------- Synapse (03/12) : la façon d'apprendre de Thalamus. Un bloc de cours (un objectif), ses questions sans le cours,
    la correction tout de suite, puis le bloc suivant. Variante : lire toute la fiche, puis les mêmes questions (carte en bas de la fiche). ---------- */
+/* Logo Synapse : une terminaison (le bloc de cours) et un récepteur (la question), reliés par trois influx. */
+function synLogo(px,light){var d=h("span",{class:"syn-logo"+(light?" light":""),"aria-hidden":"true"});
+  d.innerHTML='<svg viewBox="0 0 64 48" width="'+Math.round((px||28)*4/3)+'" height="'+(px||28)+'"><path d="M3 24h9" class="sl-ax"/><circle cx="20" cy="24" r="9" class="sl-pre"/><circle cx="35" cy="17.5" r="2.4" class="sl-dot"/><circle cx="38.5" cy="24" r="2.8" class="sl-dot"/><circle cx="35" cy="30.5" r="2.4" class="sl-dot"/><path d="M45 13a11 11 0 0 1 0 22" class="sl-post"/><path d="M56 24h6" class="sl-ax2"/></svg>';return d}
+function synMark(px,light){return h("span",{class:"syn-mark"},synLogo(px,light),h("span",{},"Synapse"))}
+function synapseView(){var co=!!sbSes();
+  var go=co?h("a",{class:"t-btn light",href:"#entrainement/apprendre"},"Lancer Synapse"):h("a",{class:"t-btn light",href:"#today",onclick:function(){setTimeout(landLogin,80)}},"Créer mon compte");
+  function why(k,t,p){return h("article",{class:"syn-why"},h("span",{class:"syn-why-k"},k),h("h3",{},t),h("p",{},p))}
+  function way(t,p,steps){return h("article",{class:"syn-way"},h("h3",{},t),h("p",{},p),h("ol",{},steps.map(function(x){return h("li",{},x)})))}
+  return h("div",{class:"land syn-page"},
+    h("section",{class:"land-band"},synLogo(88,true),h("div",{class:"t-eyebrow"},"La façon d'apprendre de Thalamus"),h("h1",{},"Synapse"),
+      h("p",{class:"land-lead"},"Lis un bloc. Réponds. Passe au suivant. Une façon d'apprendre un item où tu ne relis jamais sans te tester."),
+      h("div",{class:"land-go"},go,h("a",{class:"t-btn line",href:"#essai"},"Essayer des questions"))),
+    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Le principe"),h("h2",{},"Un objectif à la fois."),
+      h("p",{},"Chaque fiche est découpée selon les objectifs officiels de l'item. Synapse te fait traverser l'item bloc par bloc : tu lis quelques lignes, puis tu réponds tout de suite à leurs questions, sans le cours sous les yeux.")),synExplain(true)),
+    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"La méthode"),h("h2",{},"Pourquoi ça marche."),
+      h("p",{},"Synapse s'appuie sur des principes bien établis en sciences de l'apprentissage.")),
+      h("div",{class:"syn-whys"},
+        why("Se tester","Retrouver vaut mieux que relire","Chercher la réponse dans ta mémoire consolide l'information bien plus qu'une relecture, qui donne une illusion de maîtrise. Ici, chaque bloc lu est aussitôt mis à l'épreuve."),
+        why("Corriger","L'erreur corrigée tout de suite","Chaque proposition est expliquée dès ta réponse, et le bloc de cours reste à portée de main : une erreur ne s'installe pas."),
+        why("Découper","Des bouchées, pas un chapitre","Un objectif à la fois, quelques lignes puis 1 à 4 questions. Ton attention ne décroche pas, et tu sais toujours où tu en es."),
+        why("Espacer","Ce que tu rates revient","Les objectifs ratés ou fragiles reviennent dans tes séances suivantes, et tes révisions espacées reprennent l'item ensuite."))),
+    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"À ta façon"),h("h2",{},"Deux façons de suivre Synapse."),
+      h("p",{},"Les questions sont les mêmes. Seul le moment où tu lis change.")),
+      h("div",{class:"syn-ways"},
+        way("Bloc par bloc","Pour découvrir un item, ou si ta concentration aime les formats courts.",["Lance Synapse sur un item, rang A ou tout l'item.","Lis le bloc affiché, puis « Passer aux questions ».","Réponds, lis la correction, passe au bloc suivant."]),
+        way("Fiche entière, puis QCM","Si tu préfères avoir une vue d'ensemble avant de te tester.",["Lis la fiche de haut en bas, à ton rythme.","En bas de la fiche : « Fiche lue ? Passe aux questions ».","Les questions suivent l'ordre de la fiche ; le bloc concerné est dans la correction."]))),
+    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"En pratique"),h("h2",{},"Rang A d'abord, si tu veux."),
+      h("p",{},"Tu peux lancer Synapse sur le seul rang A, attendu de tous les étudiants, ou sur tout l'item.")),
+      h("div",{class:"land-go",style:"justify-content:center"},co?h("a",{class:"t-btn",href:"#entrainement/apprendre"},"Choisir un item"):h("a",{class:"t-btn",href:"#today",onclick:function(){setTimeout(landLogin,80)}},"Créer mon compte"),h("a",{class:"t-btn ghost",href:"#fiche-essai"},"Lire une fiche"))))}
 function synExplain(compact){var steps=[
   ["bloc","Lis un bloc","Un seul objectif, quelques lignes de la fiche."],
   ["q","Réponds sans le cours","Le bloc disparaît : 1 à 4 questions sur ce que tu viens de lire."],
@@ -4238,13 +4282,13 @@ function synExplain(compact){var steps=[
   function ill(k){var d=h("span",{class:"syn-ill","aria-hidden":"true"});d.innerHTML='<svg viewBox="0 0 80 56" width="80" height="56">'+I[k]+'</svg>';return d}
   var ol=h("ol",{class:"syn-steps"},steps.map(function(x,i){return h("li",{},ill(x[0]),h("span",{class:"syn-n"},String(i+1)),h("b",{},x[1]),h("span",{class:"syn-t"},x[2]))}));
   if(compact===true)return h("div",{class:"syn compact"},ol);
-  return h("div",{class:"syn"+(compact==="land"?" land":"")},h("div",{class:compact==="land"?"land-head":"syn-head"},h("div",{class:"t-eyebrow"},"Synapse, la façon d'apprendre de Thalamus"),h("h2",{},"Un bloc, ses questions, et ça s'ancre."),
+  return h("div",{class:"syn"+(compact==="land"?" land":"")},h("div",{class:compact==="land"?"land-head":"syn-head"},synMark(34),h("div",{class:"t-eyebrow"},"La façon d'apprendre de Thalamus"),h("h2",{},"Un bloc, ses questions, et ça s'ancre."),
     h("p",{},"La fiche est découpée par objectif. Tu lis un bloc, tu réponds aussitôt sans le cours sous les yeux, puis tu passes au suivant. Te tester juste après avoir lu fixe mieux qu'une relecture, et des blocs courts gardent ton attention.")),ol,
-    h("p",{class:"syn-alt"},h("b",{},"Tu préfères lire toute la fiche d'abord ? "),"Aucun souci : les mêmes questions t'attendent en bas de chaque fiche."))}
+    h("p",{class:"syn-alt"},h("b",{},"Tu préfères lire toute la fiche d'abord ? "),"Aucun souci : les mêmes questions t'attendent en bas de chaque fiche."),h("a",{class:"syn-link",href:"#synapse"},"Découvrir la méthode Synapse ›"))}
 function synEnd(id){var ok=apprReady(id);var pa=null,pt=null;if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
   function b(P,onlyA,lab){return h("button",{class:onlyA?"t-btn":"t-btn ghost",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA,"fiche")}},lab,P&&P.etapes.length?" · "+plural(nq(P),"question"):"")}
-  return h("div",{class:"t-todo t-appr syn-end",id:"fs-synapse"},h("div",{class:"grow"},h("div",{class:"t-eyebrow"},"Synapse"),h("b",{},"Fiche lue ? Passe aux questions"),
+  return h("div",{class:"t-todo t-appr syn-end",id:"fs-synapse"},h("div",{class:"grow"},synMark(22),h("b",{},"Fiche lue ? Passe aux questions"),
     h("p",{},"Les questions de chaque objectif, dans l'ordre de la fiche, avec la correction tout de suite. En cas de doute, le bloc de cours est dans la correction.")),
     h("div",{class:"row wrapok",style:"gap:10px"},b(pa,true,"Rang A"),b(pt,false,"Tout l'item")))}
 function apprFiche(id){var fid=ficheOf(id)||String(id);return {fid:fid,f:S.fiches[fid]||FL.files[fid]||null}}
@@ -4292,7 +4336,7 @@ function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprRe
   if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
   function opt(P,onlyA,lab){return h("button",{class:onlyA?"t-btn":"t-btn ghost",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA)}},lab,P?" · "+plural(P.etapes.length,"bloc")+", "+plural(nq(P),"question"):"")}
-  return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true)),
+  return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")),
       !ok?h("p",{class:"small muted"},"Préparation…"):pt&&pt.sans?h("p",{class:"small muted"},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null),
     h("div",{class:"row wrapok",style:"gap:10px"},opt(pa,true,"Rang A"),opt(pt,false,"Tout l'item"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
 function apprOpen(id){S.apprPick=String(id);go("#fiche/"+encodeURIComponent(id))}
