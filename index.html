@@ -1553,8 +1553,8 @@ function bqRand(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var 
 /* Compose la séance à partir des fichiers chargés : des dossiers (tirés en entier, placés à la fin : un par séance, deux à partir de 30 questions), puis une question par objectif,
    en préférant une question jamais vue, sinon la plus anciennement vue. Si la liste est courte, complète avec d'autres dossiers puis des questions jamais vues. */
 /* Réserves (champ usage des questions, 01/12) : « apprentissage » (3 questions par objectif, mode apprentissage) et « entrainement » (séries au format EDN).
-   Une question sans usage sert partout. Les modes d'entraînement écartent la réserve d'apprentissage ; le mode apprentissage prend tout, sa réserve d'abord. */
-function bqUsage(mode){return mode==="apprentissage"?{exclure:null,prefere:"apprentissage"}:{exclure:"apprentissage",prefere:null}}
+   Une question sans usage sert partout. Les modes d'entraînement écartent la réserve d'apprentissage et prennent leur réserve d'abord (03/12) ; le mode apprentissage prend tout, sa réserve d'abord. */
+function bqUsage(mode){return mode==="apprentissage"?{exclure:null,prefere:"apprentissage"}:{exclure:"apprentissage",prefere:"entrainement"}}
 function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={},doss=[],hors=[],byId={},keep=opt.keep||null,dmode=opt.dossiers||"auto",U=bqUsage(opt.mode);
   Object.keys(files).forEach(function(it){var f=files[it];(f.questions||[]).forEach(function(q){if(q.retiree)return;byId[q.id]=q;if(q.dossier||(keep&&!keep(q))||(U.exclure&&q.usage===U.exclure))return;
       if(q.objectif)(byObj[q.objectif.code]=byObj[q.objectif.code]||[]).push(q);else hors.push(q)});
