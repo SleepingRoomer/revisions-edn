@@ -1405,6 +1405,7 @@ body.fiche-full .fr-toc{top:18px;max-height:calc(100vh - 36px)}
 .fc-g.bad{border-color:var(--bad-bar)}.fc-g.mid{border-color:var(--mid)}.fc-g.ok{border-color:var(--ok-bar)}.fc-g.easy{border-color:var(--accent)}
 .fc-g:hover{background:var(--surface-2)}
 .fc-show{grid-column:1/-1;justify-self:center;gap:10px}
+.fc-cloud{margin:0;padding:0 20px 10px}
 .fc-how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .fc-crow{gap:12px}.fc-crow .linkb{flex:none}
 @media (max-width:520px){.fc-grades{grid-template-columns:1fr 1fr}.fc-card{padding:18px}.fc-g kbd{display:none}}
@@ -3715,7 +3716,7 @@ function guideView(){function P(){return h.apply(null,["p",{}].concat([].slice.c
     P("La restauration remplace les données de l'appareil par celles du fichier : fais-la toujours depuis la sauvegarde la plus récente.")]],
   ["faq","Questions fréquentes",[h("dl",{class:"gfaq"},
     h("dt",{},"C'est payant ?"),h("dd",{},"Non. Le site est gratuit, et les versions gratuites des IA suffisent pour préparer les séries."),
-    h("dt",{},"Qui peut voir mes données ?"),h("dd",{},"Sans compte, personne, pas même l'auteur du site : elles restent dans ton navigateur. Seule la consigne que tu colles toi-même dans une IA en sort. Si tu crées un compte, une copie de ta progression dans la banque de questions, de tes réglages, de tes flashcards personnelles et de ton pseudo est gardée sur le serveur de la plateforme ; tes fiches, tes séries et les paquets Anki importés n'y vont pas."),
+    h("dt",{},"Qui peut voir mes données ?"),h("dd",{},"Sans compte, personne, pas même l'auteur du site : elles restent dans ton navigateur. Seule la consigne que tu colles toi-même dans une IA en sort. Si tu crées un compte, une copie de ta progression dans la banque de questions, de tes réglages, de tes flashcards personnelles et de ton pseudo est gardée sur le serveur de la plateforme ; et, dans un espace privé, des paquets Anki que tu importes (avec leurs images) ; tes fiches et tes séries n'y vont pas."),
     h("dt",{},"Je veux utiliser le site sur mon téléphone et mon ordinateur."),h("dd",{},"Passe de l'un à l'autre avec une sauvegarde, ou utilise l'option GitHub ci-dessous, qui synchronise automatiquement."),
     h("dt",{},"Le site ne trouve pas les propositions de ma série."),h("dd",{},"Chaque proposition doit commencer par sa lettre et [V] ou [F], comme « A. [V] … ». Demande à l'IA : « Réécris la série en respectant exactement le format de la consigne »."),
     h("dt",{},"Après J30 ?"),h("dd",{},"Dans Fiches › « Modifier la fiche », « Programmer une série de plus » ajoute une série quand tu veux revenir sur un item. La consigne cible alors les objectifs que tu as ratés."))]],
@@ -3867,7 +3868,7 @@ function sbProfilForm(){var f=SB.pf,neuf=!SB.profil;sbFac();var y=new Date().get
 function sbSyncOn(){return !!sbSes()&&!!SB.profil&&dataMode()==="local"&&!LDB.mem}
 function sbSt(){var s=LS.get("edn-sb-sync"),uid=SB.ses?SB.ses.uid:"";if(!s||s.uid!==uid)s={uid:uid,last:"",init:false};s.dirty=s.dirty||{};s.srv=s.srv||{};s.hold=s.hold||{};return s}
 function sbPut(s){LS.set("edn-sb-sync",s)}
-function sbSynced(p){var c=p.split("/")[0];if(SB_SYNC.indexOf(c)<0)return false;if(c==="cartes"||c==="paquets")return /^(cartes\/perso__\d+|paquets\/perso)$/.test(p);return c!=="carnet"||/^carnet\/banque__q[A-Za-z0-9._-]+$/.test(p)}
+function sbSynced(p){var c=p.split("/")[0];if(SB_SYNC.indexOf(c)<0)return false;if(c==="cartes")return /^cartes\/perso__\d+$/.test(p);return c!=="carnet"||/^carnet\/banque__q[A-Za-z0-9._-]+$/.test(p)}
 /* Appelé à chaque écriture sur l'appareil. */
 function sbTouch(p){if(SB.applying||!sbSes()||!sbSynced(p))return;var s=sbSt();s.dirty[p]=new Date().toISOString();sbPut(s);sbSoon()}
 function sbMarkAll(){if(!sbSes())return;var s=sbSt(),now=new Date().toISOString();Object.keys(LDB.cache).forEach(function(p){if(sbSynced(p))s.dirty[p]=now});sbPut(s)}
@@ -3916,7 +3917,7 @@ function sbPush(){var ps=Object.keys(sbSt().dirty),chain=Promise.resolve(),first
   ps.forEach(function(p){chain=chain.then(function(){return sbPushOne(p)}).catch(function(e){if(e.status===0||e.status===401)throw e;first=first||e})});
   return chain.then(function(){if(first)throw first;var z=sbSt();z.init=true;sbPut(z)})}
 function sbSync(){if(!sbSyncOn())return Promise.resolve();if(SB.sync.run)return SB.sync.run;SB.sync.state="run";renderFoot();
-  SB.sync.run=sbPull().then(sbPush).then(function(){SB.sync.state="ok";SB.sync.err="";SB.sync.at=new Date()},function(e){SB.sync.state="err";SB.sync.err=/Espace de synchronisation plein|Trop de documents|trop volumineux/.test((e&&e.message)||"")?"espace du compte plein":sbMsg(e)}).then(function(){SB.sync.run=null;sbPaint();
+  SB.sync.run=sbPull().then(sbPush).then(function(){SB.sync.state="ok";SB.sync.err="";SB.sync.at=new Date();fcCloudSoon()},function(e){SB.sync.state="err";SB.sync.err=/Espace de synchronisation plein|Trop de documents|trop volumineux/.test((e&&e.message)||"")?"espace du compte plein":sbMsg(e)}).then(function(){SB.sync.run=null;sbPaint();
     if(SB.sync.state==="ok"&&sbSes()&&Object.keys(sbSt().dirty).length)sbSoon()});
   return SB.sync.run}
 function sbSyncText(){if(!sbSes())return "";if(!SB.profil)return "Compte : profil à compléter";if(dataMode()!=="local")return "Compte : "+SB.profil.pseudo;var y=SB.sync;
@@ -4211,7 +4212,7 @@ function fcDueToday(){var c=fcCounts(fcAll());return c.due+Math.min(c.nw,Math.ma
 function fcNewLimit(){var n=+LS.get("edn-fc-neuf");return n>=0&&LS.get("edn-fc-neuf")!=null?n:20}
 function fcNewToday(){var d=LS.get("edn-fc-jour");return d&&d.d===fsDayStart(Date.now())?d.n:0}
 function fcNewInc(){var k=fsDayStart(Date.now());var d=LS.get("edn-fc-jour");LS.set("edn-fc-jour",{d:k,n:(d&&d.d===k?d.n:0)+1})}
-function fcSave(docId){var d=FC.docs[docId];d.maj=new Date().toISOString();
+function fcSave(docId){var d=FC.docs[docId];d.maj=new Date().toISOString();fcCloudDirty(docId.split("__")[0]);
   return S.db.doc("cartes/"+docId).set(d).catch(function(e){toast("La carte n'a pas été enregistrée ("+((e&&e.message)||"erreur")+").")})}
 function fcEnsurePaq(pid,meta){if(FC.paq[pid])return Promise.resolve();var p=Object.assign({nom:pid==="perso"?"Mes cartes":"Paquet",source:pid==="perso"?"perso":"anki",cree:new Date().toISOString()},meta||{});FC.paq[pid]=p;return S.db.doc("paquets/"+pid).set(p)}
 function fcSize(o){return JSON.stringify(o).length}
@@ -4227,12 +4228,13 @@ function fcPut(c){var x=FC.idx[c.id];if(!x)return Promise.resolve();c.maj=new Da
 function fcDel(id){var x=FC.idx[id];if(!x)return Promise.resolve();return fcPut({id:id,del:1,g:x.c.g})}
 function fcDelPaq(pid){var chain=Promise.resolve();Object.keys(FC.docs).filter(function(k){return k.split("__")[0]===pid}).forEach(function(k){delete FC.docs[k];chain=chain.then(function(){return S.db.doc("cartes/"+k).delete()})});
   Object.keys(FC.med).filter(function(k){return k.split("__")[0]===pid}).forEach(function(k){delete FC.med[k];chain=chain.then(function(){return S.db.doc("medias/"+k).delete()})});
-  delete FC.paq[pid];fcIndex();return chain.then(function(){return S.db.doc("paquets/"+pid).delete()})}
+  delete FC.paq[pid];fcIndex();var z=fcCst();delete z.dirty[pid];delete z.got[pid];delete z.med[pid];fcCput(z);
+  return chain.then(function(){return S.db.doc("paquets/"+pid).delete()}).then(function(){return fcCloudDelete(pid)})}
 /* Synchronisation : deux appareils peuvent modifier le même lot ; chaque carte garde sa version la plus récente. */
 function fcMerge(a,b){var m={},ord=[];[a,b].forEach(function(d){((d&&d.cartes)||[]).forEach(function(c){var y=m[c.id];if(!y){ord.push(c.id);m[c.id]=c}else if((c.maj||"")>(y.maj||""))m[c.id]=c})});
   var hi=((a&&a.maj)||"")>=((b&&b.maj)||"")?a:b;return Object.assign({},hi,{cartes:ord.map(function(k){return m[k]})})}
 function fcWire(db){
-  db.collection("paquets").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});FC.paq=m;fcIndex();fcRerender()},function(){});
+  db.collection("paquets").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});FC.paq=m;fcIndex();fcRerender();fcCloudSoon()},function(){});
   db.collection("cartes").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});FC.docs=m;FC.got=true;fcIndex();fcRerender()},function(){FC.got=true;render()});
   db.collection("medias").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});FC.med=m;FC.medCache=null},function(){})}
 function fcRerender(){if(document.querySelector(".fc-modal"))return;var r=route();if(r.tab==="cartes"||r.tab==="entrainement"||r.tab==="fiche")rerender()}
@@ -4366,6 +4368,7 @@ function fcView(arg){if(arg==="revoir")return fcRevView();if(arg&&arg.indexOf("p
     h("p",{},tc.tot?[tc.due?plural(tc.due,"carte")+" à revoir":"Aucune carte à revoir",nwOk?" et "+plural(nwOk,"nouvelle")+".":"."].join(""):"Fais tes premières cartes depuis une fiche, ou importe un paquet Anki."),
     h("div",{class:"t-hero-go"},h("button",{class:"t-btn light",disabled:!nToday,onclick:function(){fcRevStart("tout")}},"Réviser")))));
   var ids=fcPaqIds();if(ids.length){var sec=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Tes paquets")));
+    if(ids.some(function(p){return p!=="perso"}))sec.append(h("p",{class:"small muted fc-cloud"},fcCloudText()));
     ids.forEach(function(pid){var c=fcCounts(all.filter(function(x){return x.pid===pid}));var p=FC.paq[pid];
       sec.append(h("div",{class:"t-row fc-prow"},h("span",{class:"t-picto"},tIcon("cartes",24)),h("a",{class:"t-row-t",href:"#cartes/paquet/"+encodeURIComponent(pid)},fcPaqName(pid),h("small",{},[plural(c.tot,"carte"),c.due?c.due+" à revoir":null,c.nw?plural(c.nw,"nouvelle"):null,pid==="perso"?null:p.source==="texte"?"fichier texte":"Anki"].filter(Boolean).join(" · "))),
         h("button",{class:"t-btn sm",disabled:!(c.due||c.nw),onclick:function(){fcRevStart("p:"+pid)}},"Réviser")))});root.append(sec)}
@@ -4373,7 +4376,7 @@ function fcView(arg){if(arg==="revoir")return fcRevView();if(arg&&arg.indexOf("p
   root.append(h("section",{class:"t-card pad t-stack",style:"gap:10px"},h("span",{class:"t-eyebrow"},"Faire tes cartes depuis une fiche"),
     h("ol",{class:"fc-how"},h("li",{},"Ouvre une fiche, puis « Flashcards » dans la barre au-dessus du texte."),h("li",{},"Touche un bloc : il devient le verso, avec le titre de la partie au recto. Un titre emporte toute la sous-partie."),
       h("li",{},"Ou sélectionne un passage, puis « Flashcard » dans la barre qui apparaît : il devient le trou d'une carte à trous.")),
-    h("p",{class:"small muted",style:"margin:0"},"Tes cartes vont dans « Mes cartes », copiées dans ton compte. Les paquets importés restent sur cet appareil, et dans ta sauvegarde.")));
+    h("p",{class:"small muted",style:"margin:0"},"Tes cartes vont dans « Mes cartes », copiées dans ton compte avec ta progression.")));
   var inp=h("input",{class:"cin",type:"number",min:"0",max:"200",inputmode:"numeric",style:"width:80px","aria-label":"Nouvelles cartes par jour",onchange:function(e){var n=Math.max(0,Math.min(200,Math.round(+e.target.value||0)));LS.set("edn-fc-neuf",n);render()}});inp.value=String(fcNewLimit());
   root.append(h("section",{class:"t-card pad row wrapok",style:"gap:12px;align-items:center"},h("div",{class:"grow"},h("b",{},"Nouvelles cartes par jour"),h("div",{class:"small muted"},"Au-delà, les nouvelles attendent le lendemain. Les cartes à revoir, elles, ne sont jamais limitées.")),inp));
   return root}
@@ -4471,6 +4474,61 @@ function fcCommit(nom){var I=FC.imp;if(!I||!I.prev)return;var P=I.prev,pid="a"+D
     return c2.then(function(){return fcAdd(pid,P.cards.map(function(c){return Object.assign({},c)}),{nom:nom,source:I.src||"anki"})})}).then(function(){
     var skip=P.img.length-Object.keys(med).length;FC.imp=null;toast("Paquet « "+nom+" » importé : "+plural(P.cards.length,"carte")+(skip>0?" ("+plural(skip,"image")+" non reprise"+(skip>1?"s":"")+")":"")+".");go("#cartes/paquet/"+pid)},
     function(e){console.error(e);FC.imp={err:"L'import a échoué ("+((e&&e.message)||"erreur")+"). Rien n'a été perdu : réessaie, ou exporte un paquet plus petit."};render()})}
+
+/* --- Paquets importés dans l'espace privé du compte (Supabase Storage, compartiment « etudiants », dossier <uid>/flashcards/<paquet>/) ---
+   cartes-<i>.json : les cartes et leur progression (lots de 8 Mo au plus) ; medias-<i>.json : les images, comme les documents medias/ de l'appareil.
+   paquets/<id> (copié dans le compte comme les autres documents) porte cloud (date de la dernière copie), cf (nombre de fichiers de cartes), med (de médias) :
+   un autre appareil voit qu'une copie plus récente existe, la télécharge et la fusionne carte par carte avec la sienne.
+   État dans le navigateur (« edn-fc-cloud ») : paquets modifiés ici et pas encore copiés, dernière copie connue de chaque paquet, médias déjà envoyés. */
+var FC_BUCKET="etudiants";FC.cloud={state:"",err:"",at:null,timer:null,run:null};
+function fcCst(){var s=LS.get("edn-fc-cloud"),uid=SB.ses?SB.ses.uid:"";if(!s||s.uid!==uid)s={uid:uid};s.dirty=s.dirty||{};s.got=s.got||{};s.med=s.med||{};return s}
+function fcCput(s){LS.set("edn-fc-cloud",s)}
+function fcCloudDirty(pid){if(pid==="perso"||!sbSes())return;var s=fcCst();s.dirty[pid]=new Date().toISOString();fcCput(s);fcCloudSoon()}
+function fcCloudSoon(){if(!sbSyncOn())return;if(FC.cloud.timer)clearTimeout(FC.cloud.timer);FC.cloud.timer=setTimeout(function(){FC.cloud.timer=null;fcCloudSync()},8000)}
+function fcObj(pid,f){return SB.ses.uid+"/flashcards/"+pid+"/"+f}
+function fcSt(method,path,body){return sbToken().then(function(t){var hd={apikey:SB_KEY,Authorization:"Bearer "+t};if(body!==undefined){hd["Content-Type"]="application/json";if(method==="POST")hd["x-upsert"]="true"}
+  var url=SB_URL+"/storage/v1/object/"+(method==="GET"?"authenticated/":method==="LIST"?"list/":"")+FC_BUCKET+(path?"/"+path:"");
+  return fetch(url,{method:method==="LIST"?"POST":method,headers:hd,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"}).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+    if(r.ok)return j;if(method==="GET"&&(r.status===404||(j&&(String(j.statusCode)==="404"||/not.?found/i.test(j.error||j.message||"")))))return null;
+    throw sbErr(r.status,j&&{message:j.message||j.error})})},function(){throw sbErr(0,{message:"réseau indisponible"})})})}
+function fcLocalOf(pid){var out=[];Object.keys(FC.docs).filter(function(k){return k.split("__")[0]===pid}).sort(function(a,b){return (+a.split("__")[1])-(+b.split("__")[1])}).forEach(function(k){out=out.concat(FC.docs[k].cartes||[])});return out}
+/* Réécrit les lots d'un paquet sur l'appareil, sans le marquer modifié. */
+function fcWriteLocal(pid,cards){var old=Object.keys(FC.docs).filter(function(k){return k.split("__")[0]===pid}),docs=[],cur={paquet:pid,cartes:[]},size=50,now=new Date().toISOString();
+  cards.forEach(function(c){var z=fcSize(c);if(size+z>FC_LOT&&cur.cartes.length){docs.push(cur);cur={paquet:pid,cartes:[]};size=50}cur.cartes.push(c);size+=z});if(cur.cartes.length)docs.push(cur);
+  var chain=Promise.resolve();old.forEach(function(k){delete FC.docs[k]});docs.forEach(function(d,i){d.maj=now;FC.docs[pid+"__"+i]=d});fcIndex();
+  old.filter(function(k){return +k.split("__")[1]>=docs.length}).forEach(function(k){chain=chain.then(function(){return S.db.doc("cartes/"+k).delete()})});
+  docs.forEach(function(d,i){chain=chain.then(function(){return S.db.doc("cartes/"+pid+"__"+i).set(d)})});return chain}
+function fcSplit(cards){var out=[],cur=[],size=0;cards.forEach(function(c){var z=fcSize(c)+1;if(size+z>8e6&&cur.length){out.push(cur);cur=[];size=0}cur.push(c);size+=z});if(cur.length||!out.length)out.push(cur);return out}
+function fcCloudPaq(pid){var p=FC.paq[pid],s=fcCst(),stamp=s.dirty[pid],local=fcLocalOf(pid),chain=Promise.resolve(),merged=null;
+  var remote=!!(p.cloud&&p.cloud!==s.got[pid]);if(!remote&&!stamp&&(p.cloud||!local.length))return chain;
+  if(remote){var parts=[];for(var i=0;i<(p.cf||1);i++)(function(i){chain=chain.then(function(){return fcSt("GET",fcObj(pid,"cartes-"+i+".json")).then(function(j){parts.push(j)})})})(i);
+    chain=chain.then(function(){var rc=[];parts.forEach(function(j){rc=rc.concat((j&&j.cartes)||[])});merged=fcMerge({cartes:local},{cartes:rc}).cartes;
+      var changed=merged.length!==local.length||merged.some(function(c,i){return c!==local[i]});return changed?fcWriteLocal(pid,merged):null});
+    var nm=+p.med||0,haveMed=Object.keys(FC.med).some(function(k){return k.split("__")[0]===pid});
+    if(nm&&!haveMed)for(var m=0;m<nm;m++)(function(m){chain=chain.then(function(){return fcSt("GET",fcObj(pid,"medias-"+m+".json")).then(function(j){if(!j||!j.m)return;FC.med[pid+"__"+m]={m:j.m};FC.medCache=null;return S.db.doc("medias/"+pid+"__"+m).set({m:j.m})})})})(m);
+    if(nm&&!haveMed)chain=chain.then(function(){var z=fcCst();z.med[pid]=1;fcCput(z)})}
+  /* Rien de modifié ici depuis la dernière copie : on note seulement la version reçue. Sinon (modifications locales, ou paquet jamais copié) : envoi. */
+  return chain.then(function(){var cards=merged||local;
+    if(!stamp&&p.cloud){var z=fcCst();z.got[pid]=p.cloud;fcCput(z);return}
+    var parts=fcSplit(cards),up=Promise.resolve();parts.forEach(function(cs,i){up=up.then(function(){return fcSt("POST",fcObj(pid,"cartes-"+i+".json"),{v:1,paquet:pid,cartes:cs})})});
+    var mk=Object.keys(FC.med).filter(function(k){return k.split("__")[0]===pid}).sort();
+    if(!fcCst().med[pid])mk.forEach(function(k,i){up=up.then(function(){return fcSt("POST",fcObj(pid,"medias-"+i+".json"),FC.med[k])})});
+    return up.then(function(){var now=new Date().toISOString(),q=Object.assign({},FC.paq[pid]||p,{cloud:now,cf:parts.length,med:mk.length,maj:now});FC.paq[pid]=q;
+      var z=fcCst();z.got[pid]=now;z.med[pid]=1;if(z.dirty[pid]===stamp)delete z.dirty[pid];fcCput(z);return S.db.doc("paquets/"+pid).set(q)})})}
+/* Paquets supprimés sur un autre appareil : leurs cartes et leurs images sont retirées de celui-ci. */
+function fcOrphans(){if(FC.imp&&FC.imp.busy)return Promise.resolve();var chain=Promise.resolve();
+  Object.keys(FC.docs).forEach(function(k){var p=k.split("__")[0];if(p!=="perso"&&!FC.paq[p]){delete FC.docs[k];chain=chain.then(function(){return S.db.doc("cartes/"+k).delete()})}});
+  Object.keys(FC.med).forEach(function(k){if(!FC.paq[k.split("__")[0]]){delete FC.med[k];FC.medCache=null;chain=chain.then(function(){return S.db.doc("medias/"+k).delete()})}});
+  return chain.then(fcIndex)}
+function fcCloudSync(){if(!sbSyncOn()||!FC.got||!S.db)return Promise.resolve();if(FC.cloud.run)return FC.cloud.run;FC.cloud.state="run";
+  var chain=fcOrphans();Object.keys(FC.paq).filter(function(p){return p!=="perso"}).forEach(function(pid){chain=chain.then(function(){if(FC.paq[pid])return fcCloudPaq(pid)})});
+  FC.cloud.run=chain.then(function(){FC.cloud.state="ok";FC.cloud.err="";FC.cloud.at=new Date()},function(e){console.error(e);FC.cloud.state="err";FC.cloud.err=/row-level|quota|413|too large/i.test((e&&e.message)||"")||e.status===413?"espace du compte plein":sbMsg(e)})
+    .then(function(){FC.cloud.run=null;fcRerender()});return FC.cloud.run}
+function fcCloudDelete(pid){if(!sbSyncOn())return Promise.resolve();var pre=SB.ses.uid+"/flashcards/"+pid+"/";
+  return fcSt("LIST","",{prefix:pre,limit:1000}).then(function(l){var names=(l||[]).map(function(x){return pre+x.name});return names.length?fcSt("DELETE","",{prefixes:names}):null}).catch(function(e){console.error(e)})}
+function fcCloudText(){if(!sbSes())return "Les paquets importés restent sur cet appareil : crée un compte pour les retrouver partout.";var c=FC.cloud,n=Object.keys(fcCst().dirty).length;
+  if(c.state==="run")return "Copie des paquets importés dans ton compte…";if(c.state==="err")return "Copie des paquets importés en attente ("+c.err+").";
+  if(n)return plural(n,"paquet")+" à copier dans ton compte.";return c.at?"Paquets importés à l'abri dans ton compte à "+c.at.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+".":"Tes paquets importés sont copiés dans ton compte, avec leurs images."}
 
 /* ---------- Branchement des données ---------- */
 function failSub(name){return function(){S.got[name]=true;render()}}
