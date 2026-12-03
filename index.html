@@ -815,6 +815,32 @@ mark.hl.noted::after{content:"✎";font-size:.72em;vertical-align:super;margin-l
 .fed{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;min-height:180px}
 .fobj{display:flex;flex-direction:column;gap:6px;margin-top:8px;font-size:13.5px}
 .fsec code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12.5px}
+/* Avant-première (03/12) */
+.soon-join{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start;width:100%;max-width:1000px;margin:0 auto;scroll-margin-top:84px}
+.soon-col{display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:84px}
+.soon-col>.auth-card{margin:0;box-shadow:0 18px 48px -24px rgba(22,33,58,.28)}
+.soon-h h2{margin:0;font-size:28px;line-height:1.15}.soon-h p{margin:6px 0 0;color:var(--ink-2);font-size:16px;line-height:1.5}
+.soon-f{display:flex;flex-direction:column;gap:6px}.soon-f .auth-lab{margin-top:0}
+.soon-form select{width:100%;box-sizing:border-box;min-height:52px;padding:0 12px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);font:16px var(--font)}
+.soon-form select:focus{outline:2px solid var(--bar);outline-offset:1px}
+.soon-case{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.auth-card .soon-case input{width:20px;height:20px;min-height:0;padding:0;margin:2px 0 0;flex:none;accent-color:var(--bar)}
+.soon-aide{font-size:13px;color:var(--ink-3);font-weight:400;margin:0}
+.soon-req{color:var(--bad)}
+.soon-beta{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:14px;background:var(--surface-2)}
+.auth-card input.soon-piege{position:absolute;left:-5000px;width:1px;height:1px;min-height:0;opacity:0}
+.soon-done h3{margin:0;font-size:22px}
+.auth-ok{margin:0;padding:10px 14px;border-radius:12px;background:var(--ok-soft);color:var(--ok);font-size:14px;line-height:1.45}
+.auth-card input.auth-acces{text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.land-try .soon-login{color:inherit;font-weight:600}
+.ck-new h2{margin:0 0 6px}.ck-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.7fr) minmax(0,1fr);gap:12px;margin:12px 0}
+.ck-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.ck-grid input{min-height:42px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:15px var(--font)}
+.ck-last{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);display:flex;flex-direction:column;gap:8px}
+.ck-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ck-code{font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.ck-act{white-space:nowrap}.ck-act .linkb+.linkb{margin-left:12px}
+@media (max-width:860px){.soon-join{grid-template-columns:1fr}.ck-grid{grid-template-columns:1fr}}
 @media print{mark.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fsec-act,.fa-tb,.fa-pop{display:none!important}}
 .fsec{font-size:calc(15.5px*var(--tz,1))}.fsec h2{font-size:calc(19px*var(--tz,1))}.fsec h3{font-size:calc(15.5px*var(--tz,1))}.ftable table{font-size:calc(14.5px*var(--tz,1))}
 .xenonce,.xbloc p,.xtcs p{font-size:calc(15px*var(--tz,1))}.xprops .pb{font-size:calc(1em*var(--tz,1))}.xctx p{font-size:calc(1em*var(--tz,1))}
@@ -1978,7 +2004,8 @@ function nameLines(){var n=(S.name||"").trim();if(!n)return h("div",{},"Candidat
 function render(){var r=route();var exam=r.tab==="epreuve"||r.tab==="correction"||r.tab==="essai";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null}if(FA.tb||FA.pop)faClose();
   if(!exam&&S.exam&&(!S.exam.finished||S.exam.savedAll()))S.exam=null;
   if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();glInit();var app=document.getElementById("app");var view;
-  if(r.tab==="essai")view=essaiRoute(r.arg);
+  if(!sbSes()){if(r.tab==="code")accesFromLink(r.arg);view=authView()}
+  else if(r.tab==="essai")view=essaiRoute(r.arg);
   else if(r.tab==="fiche-essai")view=essaiFicheView();
   else if(r.tab==="guide")view=guideView(); else if(r.tab==="synapse")view=synapseView();
   else if(!sbSes()||sbNeedProfil())view=authView();
@@ -2021,17 +2048,23 @@ function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();var c
         h("button",{class:"auth-go",disabled:P.busy,onclick:sbSaveProfil},P.busy?"Enregistrement…":"C'est parti"),
         h("p",{class:"auth-note"},"Connecté avec "+(s.email||"ton adresse")+". ",h("button",{class:"linkb",onclick:sbLogout},"Changer de compte")))}}
   else if(f.sent){var ci=h("input",{type:"text",inputmode:"numeric",autocomplete:"one-time-code",maxlength:"10",class:"auth-code",placeholder:"00000000","aria-label":"Code reçu par mail",oninput:function(e){f.code=e.target.value.replace(/\D/g,"");e.target.value=f.code;if(f.code.length===OTP_LEN&&!f.busy)sbVerify()},onkeydown:function(e){if(e.key==="Enter")sbVerify()}});ci.value=f.code||"";
-    ap(card,h("h2",{},"Regarde tes mails"),h("p",{class:"auth-note"},"Un code à "+OTP_LEN+" chiffres vient de partir à ",h("b",{},f.sent),". Saisis-le ici, ou ouvre le lien du mail sur cet appareil."),ci,
+    ap(card,h("h2",{},"Regarde tes mails"),h("p",{class:"auth-note"},"Un code à "+OTP_LEN+" chiffres vient de partir à ",h("b",{},f.sent),". Saisis-le ici. Pense à regarder tes indésirables."),ci,
       f.err?h("div",{class:"err",role:"alert"},f.err):null,
       h("button",{class:"auth-go",disabled:f.busy,onclick:sbVerify},f.busy?"Vérification…":"Valider"),
       h("p",{class:"auth-note"},"Rien reçu ? Regarde dans les indésirables, ou ",h("button",{class:"linkb",onclick:function(){f.email=f.sent;f.sent="";f.err="";render()}},"change d'adresse"),"."));
     setTimeout(function(){if(document.activeElement===document.body)ci.focus()},30)}
-  else{var su=f.mode!=="login";var ei=h("input",{type:"email",autocomplete:"email",spellcheck:"false",placeholder:"ton.adresse@exemple.fr","aria-label":"Ton adresse mail",oninput:function(e){f.email=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbSend()}});ei.value=f.email||"";
+  else{var su=f.mode!=="login";
     var tab=function(m,t){return h("button",{type:"button",role:"tab","aria-selected":String(f.mode===m),onclick:function(){f.mode=m;f.err="";render()}},t)};
-    ap(card,h("div",{class:"auth-tabs",role:"tablist","aria-label":"Compte"},tab("signup","Créer un compte"),tab("login","Me connecter")),
-      h("label",{class:"auth-lab"},"Ton adresse mail"),ei,f.err?h("div",{class:"err",role:"alert"},f.err):null,
-      h("button",{class:"auth-go",disabled:f.busy,onclick:sbSend},f.busy?"Envoi…":su?"Créer mon compte":"Me connecter"),
-      h("p",{class:"auth-note"},"Pas de mot de passe : tu reçois un code par mail."))}
+    var tabs=h("div",{class:"auth-tabs",role:"tablist","aria-label":"Compte"},tab("signup","Créer un compte"),tab("login","Me connecter"));
+    if(su&&!f.accesOk){var ki=h("input",{type:"text",class:"auth-acces",autocomplete:"off",spellcheck:"false",autocapitalize:"characters",maxlength:"40",placeholder:"THAL-XXXX-XXXX","aria-label":"Ton code d'accès",oninput:function(e){f.acces=e.target.value},onkeydown:function(e){if(e.key==="Enter")accesCheck()}});ki.value=f.acces||"";
+      ap(card,tabs,h("label",{class:"auth-lab"},"Ton code d'accès"),ki,f.err?h("div",{class:"err",role:"alert"},f.err):null,
+        h("button",{class:"auth-go",disabled:f.busy,onclick:accesCheck},f.busy?"Vérification…":"Valider mon code"),
+        h("p",{class:"auth-note"},"Thalamus est en avant-première : il faut un code d'accès pour créer un compte. Pas de code ? Demande ta place, on te prévient."))}
+    else{var ei=h("input",{type:"email",autocomplete:"email",spellcheck:"false",placeholder:"ton.adresse@exemple.fr","aria-label":"Ton adresse mail",oninput:function(e){f.email=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbSend()}});ei.value=f.email||"";
+      ap(card,tabs,su?h("p",{class:"auth-ok"},"Code d'accès ",h("b",{},f.acces)," validé. ",h("button",{class:"linkb",type:"button",onclick:function(){f.accesOk=false;f.err="";render()}},"Changer")):null,
+        h("label",{class:"auth-lab"},"Ton adresse mail"),ei,f.err?h("div",{class:"err",role:"alert"},f.err):null,
+        h("button",{class:"auth-go",disabled:f.busy,onclick:sbSend},f.busy?"Envoi…":su?"Créer mon compte":"Me connecter"),
+        h("p",{class:"auth-note"},"Pas de mot de passe : tu reçois un code par mail."))}}
   if(s)return h("div",{class:"auth"},h("h1",{},"Bienvenue sur Thalamus."),card);
   return landView(card)}
 /* ---------- Accueil sans compte : présentation de Thalamus et essai sur un item (29/11) ---------- */
@@ -2040,23 +2073,26 @@ function demoLoad(){if(DEMO.state==="loading"||DEMO.state==="ok")return;DEMO.sta
   function get(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
   get(FL.base+DEMO.item+".json").then(function(f){DEMO.fiche=f;DEMO.state="ok";if(route().tab==="fiche-essai")render()},function(){DEMO.state="err";if(route().tab==="fiche-essai")render()})}
 /* Sur la page publique, la fiche d'essai ne cite pas ses sources de travail entre parenthèses. */
-function landLogin(){SB.form.mode="login";SB.form.err="";render();setTimeout(function(){var c=document.querySelector(".land .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
+function landLogin(){SB.form.mode="login";SB.form.err="";render();setTimeout(function(){var c=document.querySelector("#compte .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
 function landGo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
-function landSignup(){SB.form.mode="signup";SB.form.err="";render();setTimeout(function(){var c=document.querySelector(".land .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
+function landSignup(){SB.form.mode="signup";SB.form.err="";render();setTimeout(function(){var c=document.querySelector("#compte .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
 function landView(card){
   var step=function(j,t,p){return h("li",{},h("span",{class:"land-j"},j),h("b",{},t),h("p",{},p))};
   var space=function(ill,t,p){return h("article",{class:"t-space"},svg(ill),h("div",{class:"t-space-b"},h("h3",{},t),h("p",{},p)))};
-  return h("div",{class:"land"},
-    h("section",{class:"land-band",id:"essai"},
+  return h("div",{class:"land soon"},
+    h("section",{class:"land-band"},
       h("div",{class:"t-eyebrow"},"Un projet Sleeping Room"),
-      h("h1",{},"Prépare tes EDN autrement."),
-      h("p",{class:"land-lead"},"Une fiche et des questions pour chaque item, qui reviennent au bon moment."),
-      h("div",{class:"land-go"},h("a",{class:"t-btn light",href:"#essai"},"Essayer les questions"),h("a",{class:"t-btn line",href:"#fiche-essai"},"Lire une fiche")),
-      h("p",{class:"land-try"},"Sans compte, rien n'est enregistré.")),
+      h("h1",{},"Thalamus arrive bientôt."),
+      h("p",{class:"land-lead"},"Une fiche et des questions pour chaque item des EDN, qui reviennent au bon moment. La bêta ouvre en avant-première, sur invitation."),
+      h("div",{class:"land-go"},h("button",{class:"t-btn light",type:"button",onclick:function(){landGo("place")}},"Demander ma place"),h("button",{class:"t-btn line",type:"button",onclick:landCode},"J'ai un code d'accès")),
+      h("p",{class:"land-try"},"Déjà un compte ? ",h("button",{class:"linkb soon-login",type:"button",onclick:landLogin},"Me connecter"))),
     h("div",{class:"land-prevs"},
-      h("a",{class:"land-prev",href:"#fiche-essai"},h("div",{class:"land-prev-l"},h("b",{},"Une fiche"),h("span",{},"Item 161 · Infections urinaires")),h("div",{class:"land-prev-f"},h("img",{src:"accueil/apercu-fiche.webp",alt:"Aperçu d'une fiche de Thalamus",loading:"eager"}),h("span",{class:"t-btn"},"Lire la fiche ›"))),
-      h("a",{class:"land-prev",href:"#essai/1"},h("div",{class:"land-prev-l"},h("b",{},"Une question corrigée"),h("span",{},"QRM · correction immédiate")),h("div",{class:"land-prev-f"},h("img",{src:"accueil/apercu-qcm.webp",alt:"Aperçu de l'écran d'épreuve de Thalamus",loading:"eager"}),h("span",{class:"t-btn"},"Essayer les 9 questions ›")))),
-    h("ul",{class:"land-nums land-nums-big"},h("li",{},h("b",{class:"g"},"0 €"),"gratuit"),h("li",{},h("b",{},"367"),"items"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),h("li",{},h("b",{},"9"),"formats de question à essayer")),
+      h("div",{class:"land-prev"},h("div",{class:"land-prev-l"},h("b",{},"Une fiche"),h("span",{},"Item 161 · Infections urinaires")),h("div",{class:"land-prev-f"},h("img",{src:"accueil/apercu-fiche.webp",alt:"Aperçu d'une fiche de Thalamus",loading:"eager"}))),
+      h("div",{class:"land-prev"},h("div",{class:"land-prev-l"},h("b",{},"Une question corrigée"),h("span",{},"QRM · correction immédiate")),h("div",{class:"land-prev-f"},h("img",{src:"accueil/apercu-qcm.webp",alt:"Aperçu de l'écran d'épreuve de Thalamus",loading:"eager"})))),
+    h("section",{class:"soon-join",id:"place"},
+      h("div",{class:"soon-col"},h("div",{class:"soon-h"},h("h2",{},"Pas encore de code ?"),h("p",{},"Inscris-toi à la Lettre et demande ta place dans la bêta.")),soonForm()),
+      h("div",{class:"soon-col",id:"compte"},h("div",{class:"soon-h"},h("h2",{},"Tu as un code d'accès ?"),h("p",{},"Crée ton compte en avant-première. Une adresse mail suffit.")),card)),
+    h("ul",{class:"land-nums land-nums-big"},h("li",{},h("b",{class:"g"},"0 €"),"gratuit"),h("li",{},h("b",{},"367"),"items"),h("li",{},h("b",{},"4 872"),"objectifs officiels"),h("li",{},h("b",{},"9"),"formats de question")),
     h("div",{class:"land-what"},
       h("article",{},h("div",{class:"land-what-h"},h("span",{class:"t-picto"},icon("fiches",22)),h("h2",{},"Dans une fiche")),
         h("ul",{},h("li",{},"Les objectifs officiels de l'item, rang A et rang B signalés"),h("li",{},"Définitions, diagnostic, examens et traitement, en listes et en tableaux"),h("li",{},"Les pièges classiques et un encadré « À retenir »"),h("li",{},"Le raisonnement de l'item, pour relier les notions entre elles")),
@@ -2064,30 +2100,16 @@ function landView(card){
       h("article",{},h("div",{class:"land-what-h"},h("span",{class:"t-picto"},icon("qcm",22)),h("h2",{},"Dans les questions")),
         h("ul",{},h("li",{},"Tous les formats des EDN : QRU, QRM, QRP, QROC, TCS, zones à pointer, dossiers progressifs et KFP"),h("li",{},"Chaque question vise un objectif officiel, de rang A ou B"),h("li",{},"Une explication pour chaque proposition, puis le contexte et le raisonnement"),h("li",{},"La notation des épreuves, avec la note validante de rang A")),
         h("p",{},h("b",{},"Sources. "),"Les mêmes que les fiches. Chaque question passe un vérificateur automatique avant d'entrer dans la banque, et tu peux signaler une erreur en un clic."))),
-    h("section",{class:"land-join",id:"compte"},
-      h("div",{class:"land-head"},h("h2",{},"Crée ton compte."),h("p",{},"Une adresse mail suffit. Tu reçois un code, et tes révisions te suivent sur tous tes appareils.")),
-      h("div",{class:"land-card"},card)),
     h("section",{class:"land-sec"},
       h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Thalamus"),h("h2",{},"Tout le programme, au même endroit.")),
       h("div",{class:"t-spaces land-spaces"},
         space(ILL_APP,"Des fiches","Une fiche par item, rattachée aux objectifs officiels de l'arrêté de 2023. Tu peux n'afficher que le rang A."),
         space(ILL_ENT,"Un entraînement au format des EDN","QRU, QRM, QRP, QROC, zones à pointer, dossiers progressifs et KFP. Chaque série est notée comme aux épreuves, avec la note validante de rang A."),
         space(ILL_REV,"Un suivi de tes erreurs","Tes erreurs reviennent dans les séries suivantes. Tu vois où tu en es pour chaque objectif, et ta révision du jour est prête chaque matin."))),
-    h("section",{class:"land-sec"},
-      h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Le programme officiel"),h("h2",{},"Chaque question vise un objectif du programme."),h("p",{},"Le programme des EDN fixe pour chaque item des objectifs de connaissance. Thalamus part de ces objectifs pour écrire les fiches, puis les questions.")),
-      h("ol",{class:"land-chain"},
-        h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"1"),h("b",{},"L'objectif officiel")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("code",{},"OIC-161-10"),rangTag("A")),h("p",{},"Connaître le traitement des cystites aiguës simples, dont le suivi et la prévention des récidives."))),
-        h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"2"),h("b",{},"La section de la fiche")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("span",{class:"small muted"},"Item 161 · Traitement de la cystite aiguë simple")),h("p",{},"En premier choix, fosfomycine-trométamol en dose unique, puis pivmécillinam. Jamais de fluoroquinolone."))),
-        h("li",{},h("div",{class:"land-chain-h"},h("span",{class:"land-j"},"3"),h("b",{},"La question")),h("div",{class:"land-chain-c"},h("div",{class:"land-chain-tags"},h("span",{class:"tag"},"QRU"),rangTag("A")),h("p",{},"Une femme de 27 ans présente une cystite aiguë simple. Quel traitement prescris-tu en première intention ?"),
-          h("button",{class:"linkb",type:"button",onclick:function(){S.exam=null;go("#essai/"+Math.max(0,ESSAI.qids.indexOf("161-0019")))}},"Répondre à cette question")))),
-      h("div",{class:"land-points"},
-        h("div",{},h("b",{},"4 872 objectifs, 367 items"),h("p",{},"Tous ceux de l'arrêté du 24 juillet 2023. Les 2 717 objectifs de rang A, attendus de tous les étudiants, passent en premier.")),
-        h("div",{},h("b",{},"Les ressources de référence"),h("p",{},"Les fiches sont rédigées d'après les référentiels des collèges d'enseignants et les ressources nationales du programme. Les sources de chaque fiche sont indiquées.")),
-        h("div",{},h("b",{},"Ton suivi, objectif par objectif"),h("p",{},"Comme chaque question vise un objectif, tu vois ce que tu maîtrises et ce qu'il te reste à revoir. Une erreur se signale en un clic.")))),
     h("section",{class:"land-free"},
       h("div",{class:"land-free-big"},"0 €"),
       h("div",{class:"land-free-t"},h("h2",{},"Gratuit, pour tous les étudiants."),
-        h("p",{},"Thalamus est un projet de Sleeping Room, une initiative à but non lucratif pensée par des étudiants, pour des étudiants. Tu as accès à tout, dès la création de ton compte."),
+        h("p",{},"Thalamus est un projet de Sleeping Room, une initiative à but non lucratif pensée par des étudiants, pour des étudiants. Tu auras accès à tout, dès la création de ton compte."),
         h("ul",{},h("li",{},"Toutes les fiches et toutes les questions"),h("li",{},"Aucun abonnement, aucune publicité"),h("li",{},"Aucune carte bancaire demandée")))),
     h("section",{class:"land-sec"},synExplain("land")),
     h("section",{class:"land-sec"},
@@ -2098,10 +2120,61 @@ function landView(card){
         step("J30","Fais le point","Une série qui reprend tous les objectifs, sans relire avant."),
         step("Ensuite","Garde le rythme","Les séries s'espacent quand tu réussis et reviennent vite quand tu bloques."))),
     h("section",{class:"land-end"},
-      h("h2",{},"Prêt à commencer ?"),
-      h("p",{},"Crée ton compte en une minute, et ta révision du jour t'attend chaque matin."),
-      h("button",{class:"t-btn light",type:"button",onclick:landSignup},"Créer mon compte"),
+      h("h2",{},"Envie d'en être ?"),
+      h("p",{},"Les places de la bêta sont limitées. Demande la tienne : on te prévient dans tous les cas."),
+      h("button",{class:"t-btn light",type:"button",onclick:function(){landGo("place")}},"Demander ma place"),
       h("p",{class:"land-small"},"Un projet Sleeping Room.")))}
+/* ---------- Avant-première (03/12) : inscription à la Lettre et à la bêta (même envoi Brevo que sleepingroom.org/lettre), et accès par code ---------- */
+var BREVO_ACTION="https://918a6761.sibforms.com/serve/MUIFAA6N9omTo11LhLM8hCli29t0gt1RLPc5-1Pzq3VlK_nnZlVYKEpW6AKNEtEWwASyu3JQQpDptUwmPQ2S_aTmk_gNhUGVHiYmCiNOe0C7p-N8CchR2r0QrldKSry9IVN5WgcVWQg1bbu7BT5gbgmIvSCFhf6hCEuyV_w_WRrpyKlxt5HqNP0k_R1zr_kkcfZGGdWPQwk55EmE6g==";
+var SOON_ANNEES=["PASS/LAS", "DFGSM2 (P2)", "DFGSM3 (D1)", "DFASM1 (D2)", "DFASM2 (D3)", "DFASM3 (D4)", "Autre"],SOON_FACS=["Aix-Marseille", "Amiens", "Angers", "Antilles", "Besançon", "Bordeaux", "Brest", "Caen", "Clermont-Ferrand", "Dijon", "Grenoble", "La Réunion", "Lille (Université de Lille)", "Lille (Université catholique)", "Limoges", "Lyon Est", "Lyon Sud", "Montpellier-Nîmes", "Nancy", "Nantes", "Nice", "Paris Cité", "Paris-Est Créteil", "Paris-Saclay", "Poitiers", "Reims", "Rennes", "Rouen", "Saint-Étienne", "Sorbonne Paris Nord", "Sorbonne Université", "Strasbourg", "Toulouse", "Tours", "Versailles Saint-Quentin", "Autre"];
+var SOON={email:"",prenom:"",lettre:false,beta:true,annee:"",anneeAutre:"",fac:"",facAutre:"",piege:"",busy:false,err:"",ok:""};
+function landCode(){SB.form.mode="signup";SB.form.err="";render();setTimeout(function(){var c=document.querySelector("#compte .auth-card");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})}},30)}
+/* Lien d'invitation #code/THAL-XXXX-XXXX : préremplit le code et le vérifie. */
+function accesFromLink(arg){var c=String(arg||"").trim().toUpperCase(),f=SB.form;if(!c||f.lien===c)return;f.lien=c;f.mode="signup";f.acces=c;f.accesOk=false;f.err="";
+  setTimeout(function(){accesCheck();var el=document.getElementById("compte");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},0)}
+function accesCheck(){var f=SB.form,c=String(f.acces||"").toUpperCase().replace(/\s+/g,"");f.acces=c;
+  if(!/^[A-Z0-9-]{6,40}$/.test(c)){f.err="Écris le code reçu, par exemple THAL-AB12-CD34.";render();return}
+  f.busy=true;f.err="";render();
+  sbRaw("/rest/v1/rpc/code_acces_valide",{method:"POST",body:{p_code:c}}).then(function(ok){f.busy=false;if(ok===true){f.accesOk=true;f.err=""}else f.err="Ce code n'est pas valable : il a déjà servi, a expiré ou comporte une erreur.";render();
+      if(ok===true)setTimeout(function(){var i=document.querySelector("#compte .auth-card input[type=email]");if(i)i.focus({preventScroll:true})},30)},
+    function(e){f.busy=false;f.err="La vérification a échoué ("+sbMsg(e)+").";render()})}
+function soonF(lab,ctl,o){o=o||{};return h("div",{class:"soon-f"},h("label",{class:"auth-lab",for:ctl.id},lab,o.req?h("span",{class:"soon-req"}," *"):o.aide?h("span",{class:"soon-aide"}," ("+o.aide+")"):null),ctl)}
+function soonTxt(id,val,set,attrs){var i=h("input",Object.assign({type:"text",id:id,maxlength:"60",oninput:function(e){set(e.target.value)}},attrs||{}));i.value=val||"";return i}
+function soonSel(id,opts,val,set){var x=h("select",{id:id,onchange:function(e){set(e.target.value);render()}},h("option",{value:""},"Choisir…"),opts.map(function(o){return h("option",{value:o},o)}));x.value=val||"";return x}
+function soonCase(id,val,set,txt,aide){var c=h("input",{type:"checkbox",id:id,onchange:function(e){set(e.target.checked);render()}});c.checked=!!val;return h("div",{class:"soon-case"},c,h("label",{for:id},txt,aide?h("span",{class:"soon-aide",style:"display:block"},aide):null))}
+function soonForm(){var F=SOON;
+  if(F.ok)return h("div",{class:"auth-card soon-done",role:"status"},h("h3",{},"C'est noté !"),
+    h("p",{class:"auth-note"},"Un e-mail de confirmation vient de partir à ",h("b",{},F.ok),". Clique sur le lien qu'il contient pour valider ton inscription"+(F.beta?" et ta demande de place dans la bêta":"")+". Pense à regarder tes indésirables."),
+    F.beta?h("p",{class:"auth-note"},"On te prévient dans tous les cas, dès qu'une place s'ouvre."):null,
+    h("button",{class:"linkb",type:"button",onclick:function(){F.ok="";render()}},"Inscrire une autre adresse"));
+  return h("form",{class:"auth-card soon-form",novalidate:"novalidate",onsubmit:function(e){e.preventDefault();soonSend()}},
+    soonF("Adresse e-mail",soonTxt("soon-email",F.email,function(v){F.email=v},{type:"email",maxlength:"120",autocomplete:"email",spellcheck:"false",placeholder:"ton.adresse@exemple.fr"}),{req:true}),
+    soonF("Prénom ou pseudo",soonTxt("soon-prenom",F.prenom,function(v){F.prenom=v},{autocomplete:"given-name"}),{aide:"facultatif"}),
+    soonCase("soon-lettre",F.lettre,function(v){F.lettre=v},["Je veux recevoir la Lettre de Sleeping Room.",h("span",{class:"soon-req"}," *")]),
+    soonCase("soon-beta",F.beta,function(v){F.beta=v},"Je veux tester Thalamus pendant la bêta.","Places limitées. On te prévient dans tous les cas."),
+    F.beta?h("div",{class:"soon-beta"},
+      soonF("Année d'études",soonSel("soon-annee",SOON_ANNEES,F.annee,function(v){F.annee=v}),{req:true}),
+      F.annee==="Autre"?soonF("Précise",soonTxt("soon-annee-autre",F.anneeAutre,function(v){F.anneeAutre=v},{placeholder:"Ex. : interne, autre filière"}),{aide:"facultatif"}):null,
+      soonF("Faculté",soonSel("soon-fac",SOON_FACS,F.fac,function(v){F.fac=v}),{req:true}),
+      F.fac==="Autre"?soonF("Précise",soonTxt("soon-fac-autre",F.facAutre,function(v){F.facAutre=v},{placeholder:"Ex. : faculté à l'étranger"}),{aide:"facultatif"}):null,
+      h("p",{class:"soon-aide"},"Ton année et ta faculté servent seulement à composer la bêta.")):null,
+    soonTxt("soon-piege",F.piege,function(v){F.piege=v},{class:"soon-piege",tabindex:"-1",autocomplete:"off","aria-hidden":"true"}),
+    F.err?h("div",{class:"err",role:"alert"},F.err):null,
+    h("button",{class:"auth-go",type:"submit",disabled:F.busy},F.busy?"Envoi…":F.beta?"Demander ma place":"M'inscrire à la Lettre"),
+    h("p",{class:"auth-note"},"Un e-mail de confirmation va arriver. Tu pourras te désinscrire en un clic depuis chaque Lettre."))}
+function soonSend(){var F=SOON,em=String(F.email||"").trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){F.err="Écris une adresse e-mail valide.";render();return}
+  if(!F.lettre){F.err="Coche la case de la Lettre : c'est par elle qu'on te prévient.";render();return}
+  if(F.beta&&(!F.annee||!F.fac)){F.err="Pour la bêta, indique ton année et ta faculté.";render();return}
+  var d=new FormData();d.set("EMAIL",em);if(String(F.prenom||"").trim())d.set("FIRSTNAME",F.prenom.trim());d.set("OPT_IN","1");
+  if(F.beta){d.set("BETA_THALAMUS","1");d.set("ANNEE",F.annee==="Autre"&&F.anneeAutre.trim()?"Autre : "+F.anneeAutre.trim():F.annee);d.set("FACULTE",F.fac==="Autre"&&F.facAutre.trim()?"Autre : "+F.facAutre.trim():F.fac)}
+  d.set("email_address_check",F.piege||"");d.set("locale","fr");d.set("html_type","simple");
+  F.busy=true;F.err="";render();
+  function ok(){F.busy=false;F.ok=em;F.email="";F.prenom="";F.annee="";F.anneeAutre="";F.fac="";F.facAutre="";render()}
+  function ko(){F.busy=false;F.err="L'inscription n'a pas abouti. Réessaie dans un instant, ou écris-nous à contact@sleepingroom.org.";render()}
+  fetch(BREVO_ACTION,{method:"POST",body:d}).then(function(r){return r.json().then(function(j){return j},function(){return {success:r.ok}})}).then(function(j){j&&j.success?ok():ko()},
+    /* Réponse illisible depuis notre site : la demande est quand même partie, sauf hors connexion. */
+    function(){navigator.onLine===false?ko():ok()})}
 function demoFicheBody(){var f=DEMO.fiche,it={id:DEMO.item,objectifs:[]},used={},X={byPath:{},found:{}},A=DEMO.onlyA;
   function hasA(s){return s.rang==="A"||s.type==="retenir"||(s.blocs||[]).some(function(b){return b.type==="h3"&&b.rang==="A"})}
   var secs=(f.sections||[]).filter(function(s){return s.blocs&&s.blocs.length&&s.type!=="sources"&&s.type!=="complement"&&(!A||hasA(s))});
@@ -3924,8 +3997,9 @@ function sbStart(again){if(SB.started&&!again)return;SB.started=true;
   sbLoadProfil().then(function(){if(SB.profil){sbSync();sbApi("/rest/v1/relecteurs?select=user_id").then(function(r){SB.relecteur=!!(r&&r.length);if(SB.relecteur)sbPaint()},function(){})}})}
 function sbSend(){var f=SB.form,em=(f.email||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){f.err="Écris une adresse mail valide.";render();return}
   f.busy=true;f.err="";render();
-  sbRaw("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:{email:em,create_user:f.mode!=="login"}}).then(function(){f.busy=false;f.sent=em;f.code="";f.at=Date.now();render()},
-    function(e){f.busy=false;if(f.mode==="login"&&(e.code==="otp_disabled"||/signups? not allowed/i.test(e.message))){f.err="Aucun compte avec cette adresse. Crée ton compte pour commencer.";f.mode="signup";render();return}f.err=/not authorized/i.test(e.message)||e.code==="email_address_not_authorized"?"Les inscriptions ne sont pas encore ouvertes à cette adresse.":/rate limit/i.test(e.message)||e.status===429?"Trop de demandes pour l'instant : attends quelques minutes avant de réessayer.":"L'envoi a échoué ("+sbMsg(e)+").";render()})}
+  sbRaw("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:f.mode!=="login"?{email:em,create_user:true,data:{code_acces:f.acces||""}}:{email:em,create_user:false}}).then(function(){f.busy=false;f.sent=em;f.code="";f.at=Date.now();render()},
+    function(e){f.busy=false;if(f.mode==="login"&&(e.code==="otp_disabled"||/signups? not allowed/i.test(e.message))){f.err="Aucun compte avec cette adresse. Pour créer un compte, il te faut un code d'accès.";f.mode="signup";render();return}
+      if(f.mode!=="login"&&(e.status===500||/database error/i.test(e.message||""))){f.accesOk=false;f.err="Ce code d'accès n'est plus valable : il a déjà servi, a expiré ou a été désactivé.";render();return}f.err=/not authorized/i.test(e.message)||e.code==="email_address_not_authorized"?"Les inscriptions ne sont pas encore ouvertes à cette adresse.":/rate limit/i.test(e.message)||e.status===429?"Trop de demandes pour l'instant : attends quelques minutes avant de réessayer.":"L'envoi a échoué ("+sbMsg(e)+").";render()})}
 function sbVerify(){var f=SB.form,code=(f.code||"").replace(/\D/g,"");if(code.length<6||code.length>10){f.err="Le code comporte "+OTP_LEN+" chiffres.";render();return}
   f.busy=true;f.err="";render();
   sbRaw("/auth/v1/verify",{method:"POST",body:{type:"email",email:f.sent,token:code}}).then(function(j){sbSetSes(j);SB.form={email:"",code:"",sent:"",busy:false,err:"",at:0,mode:SB.form.mode};SB.profil=null;LS.del("edn-sb-profil");SB.profilState="";afterLogin()},
@@ -4143,8 +4217,8 @@ function sbKept(){return h("ul",{class:"glist",style:"margin:10px 0 0"},h("li",{
 function sbLoginCard(){var f=SB.form;
   if(f.sent){var ci=h("input",{type:"text",inputmode:"numeric",autocomplete:"one-time-code",maxlength:"10",placeholder:"Code à "+OTP_LEN+" chiffres","aria-label":"Code reçu par mail",oninput:function(e){f.code=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbVerify()}});ci.value=f.code||"";
     return h("div",{class:"card pad setup"},h("h2",{style:"margin-top:0"},"Regarde tes mails"),
-      h("p",{style:"margin:0"},"Un mail vient de partir à ",h("b",{},f.sent),". Ouvre le lien qu'il contient ",h("b",{},"sur cet appareil, dans ce navigateur"),", pour retrouver tes données."),
-      h("label",{},"Le mail contient un code à "+OTP_LEN+" chiffres ? Saisis-le ici"),h("div",{class:"row wrapok"},ci,h("button",{class:"btn navy",disabled:f.busy,onclick:sbVerify},f.busy?"Vérification…":"Valider")),
+      h("p",{style:"margin:0"},"Un code à "+OTP_LEN+" chiffres vient de partir à ",h("b",{},f.sent),". Saisis-le ici, dans ce navigateur, pour retrouver tes données. Pense à regarder tes indésirables."),
+      h("label",{},"Code reçu par mail"),h("div",{class:"row wrapok"},ci,h("button",{class:"btn navy",disabled:f.busy,onclick:sbVerify},f.busy?"Vérification…":"Valider")),
       f.err?h("div",{class:"err",role:"alert"},f.err):null,
       h("p",{class:"small muted",style:"margin:14px 0 0"},"Rien reçu ? Regarde dans les indésirables, puis ",h("button",{class:"btn sm ghost",onclick:function(){f.email=f.sent;f.sent="";f.err="";render()}},"renvoyer le mail ou changer d'adresse"),"."))}
   var ei=h("input",{type:"email",autocomplete:"email",spellcheck:"false",placeholder:"ton.adresse@exemple.fr","aria-label":"Adresse mail",oninput:function(e){f.email=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbSend()}});ei.value=f.email||"";
@@ -4209,7 +4283,53 @@ function rvLoad(force){if(RV.state==="loading"||(RV.state&&!force))return;RV.sta
     var ids=uniq(RV.rows.map(function(x){return x.user_id}).filter(function(id){return id&&!RV.pseudos[id]})),items=uniq(RV.rows.map(function(x){return x.item}));
     return Promise.all([ids.length?sbApi("/rest/v1/profils?select=user_id,pseudo&user_id="+sbIn(ids)).then(function(p){(p||[]).forEach(function(x){RV.pseudos[x.user_id]=x.pseudo})},function(){}):null,
       sbBank().then(function(){return bqLoad(items)}).catch(function(){})])}).then(function(){RV.state="ok";sbPaint()},function(e){RV.state="err";RV.err=sbMsg(e);sbPaint()})}
-function rvTab(t){if(RV.tab===t)return;RV.tab=t;RV.rows=[];if(t==="avis")rtLoad();else rvLoad(true);render()}
+function rvTab(t){if(RV.tab===t)return;RV.tab=t;RV.rows=[];if(t==="avis")rtLoad();else if(t==="codes")ckLoad(true);else rvLoad(true);render()}
+/* ---------- Codes d'accès en avant-première (03/12) : création, suivi et désactivation par les relecteurs ---------- */
+var CK={state:"",rows:[],uses:[],pseudos:{},err:"",form:{note:"",max:"1",exp:""},busy:false,ferr:"",last:null,copied:""};
+function ckLoad(force){if(CK.state==="loading"||(CK.state==="ok"&&!force))return;CK.state="loading";
+  Promise.all([sbApi("/rest/v1/codes_acces?select=code,note,max_utilisations,utilisations,actif,expire_le,created_at&order=created_at.desc"),sbApi("/rest/v1/codes_utilisations?select=user_id,code,utilise_le&order=utilise_le.desc")]).then(function(x){
+    CK.rows=x[0]||[];CK.uses=x[1]||[];var ids=CK.uses.map(function(u){return u.user_id}).filter(function(id){return !(id in CK.pseudos)});
+    return ids.length?sbApi("/rest/v1/profils?select=user_id,pseudo&user_id=in.("+ids.join(",")+")").then(function(p){(p||[]).forEach(function(r){CK.pseudos[r.user_id]=r.pseudo})}):null}).then(function(){CK.state="ok";sbPaint()},function(e){CK.state="err";CK.err=sbMsg(e);sbPaint()})}
+function ckLien(c){return location.origin+location.pathname+"#code/"+encodeURIComponent(c)}
+function ckInvit(r){return "Tu es invité·e en avant-première sur Thalamus, la plateforme gratuite de Sleeping Room pour préparer les EDN. Crée ton compte ici : "+ckLien(r.code)+" (ton code d'accès : "+r.code+")."}
+function ckCopy(t,key){function done(){CK.copied=key;render();setTimeout(function(){if(CK.copied===key){CK.copied="";render()}},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt("Copie ce texte :",t)});else prompt("Copie ce texte :",t)}
+function ckEtat(r){if(!r.actif)return ["Désactivé","bad"];if(r.expire_le&&new Date(r.expire_le)<new Date())return ["Expiré","mid"];if(r.utilisations>=r.max_utilisations)return ["Épuisé","mid"];return ["Actif","ok"]}
+function ckCreate(){var F=CK.form,n=parseInt(F.max,10);if(!(n>=1&&n<=1000)){CK.ferr="Indique un nombre d'utilisations entre 1 et 1000.";render();return}
+  var body={note:String(F.note||"").trim().slice(0,120),max_utilisations:n};if(F.exp)body.expire_le=new Date(F.exp+"T23:59:59").toISOString();
+  CK.busy=true;CK.ferr="";render();
+  sbApi("/rest/v1/codes_acces",{method:"POST",body:body,prefer:"return=representation"}).then(function(r){CK.busy=false;CK.last=(r&&r[0])||null;CK.form={note:"",max:"1",exp:""};if(CK.last)CK.rows=[CK.last].concat(CK.rows);render()},
+    function(e){CK.busy=false;CK.ferr="Création impossible ("+sbMsg(e)+").";render()})}
+function ckToggle(r){var v=!r.actif;if(!v&&!confirm("Désactiver le code "+r.code+" ? Plus personne ne pourra s'inscrire avec. Les comptes déjà créés le restent."))return;
+  sbApi("/rest/v1/codes_acces?code=eq."+encodeURIComponent(r.code),{method:"PATCH",body:{actif:v},prefer:"return=minimal"}).then(function(){r.actif=v;render()},function(e){alert("Modification impossible ("+sbMsg(e)+").")})}
+function ckShare(r){var k=r.code;return h("div",{class:"ck-share"},h("code",{class:"ck-code"},r.code),
+  h("button",{class:"btn sm",type:"button",onclick:function(){ckCopy(ckLien(k),"l"+k)}},CK.copied==="l"+k?"Lien copié ✓":"Copier le lien"),
+  h("button",{class:"btn sm",type:"button",onclick:function(){ckCopy(ckInvit(r),"m"+k)}},CK.copied==="m"+k?"Message copié ✓":"Copier un message d'invitation"))}
+function ckView(){ckLoad();var F=CK.form,box=h("div",{class:"ck-box"});
+  var note=h("input",{type:"text",maxlength:"120",placeholder:"Ex. : Léa (Lyon Est), groupe D4 Nantes",oninput:function(e){F.note=e.target.value}});note.value=F.note;
+  var max=h("input",{type:"number",min:"1",max:"1000",inputmode:"numeric",oninput:function(e){F.max=e.target.value}});max.value=F.max;
+  var exp=h("input",{type:"date",oninput:function(e){F.exp=e.target.value}});exp.value=F.exp;
+  box.append(h("div",{class:"card pad ck-new"},h("h2",{},"Créer un code"),
+    h("p",{class:"small muted"},"Un code par personne (1 utilisation), ou un code de groupe à plusieurs utilisations. Il est tiré au hasard, et tu peux le désactiver à tout moment. Seules les inscriptions avec un code valable créent un compte ; les comptes existants gardent leur accès."),
+    h("div",{class:"ck-grid"},h("label",{},h("span",{},"Pour qui"),note),h("label",{},h("span",{},"Utilisations"),max),h("label",{},h("span",{},"Expire le (facultatif)"),exp)),
+    CK.ferr?h("div",{class:"err",role:"alert"},CK.ferr):null,
+    h("div",{},h("button",{class:"btn navy",type:"button",disabled:CK.busy,onclick:ckCreate},CK.busy?"Création…":"Créer le code")),
+    CK.last?h("div",{class:"ck-last"},h("b",{},"Code créé"+(CK.last.note?" pour "+CK.last.note:"")+" : "),ckShare(CK.last)):null));
+  if(CK.state==="err")return box.append(h("div",{class:"card pad",style:"margin-top:12px"},"Les codes n'ont pas pu être chargés ("+CK.err+").")),box;
+  if(CK.state!=="ok")return box.append(h("div",{class:"empty"},"Chargement des codes…")),box;
+  var by={};CK.uses.forEach(function(u){(by[u.code]=by[u.code]||[]).push(CK.pseudos[u.user_id]||"Pseudo à choisir")});
+  var tot=CK.rows.reduce(function(a,r){return a+r.utilisations},0);
+  box.append(h("p",{class:"small muted",style:"margin:18px 0 8px"},plural(CK.rows.length,"code")+" · "+plural(tot,"inscription")+" avec un code"));
+  if(!CK.rows.length)return box.append(h("div",{class:"card pad"},"Aucun code pour l'instant. Crée le premier ci-dessus.")),box;
+  box.append(h("div",{class:"card tablewrap"},h("table",{class:"grid ck-table"},h("thead",{},h("tr",{},h("th",{},"Code"),h("th",{},"Pour qui"),h("th",{},"Utilisations"),h("th",{},"État"),h("th",{},"Inscrits"),h("th",{},""))),
+    h("tbody",{},CK.rows.map(function(r){var e=ckEtat(r),k=r.code;return h("tr",{},
+      h("td",{},h("code",{class:"ck-code"},r.code)),h("td",{},r.note||h("span",{class:"muted"},"—"),r.expire_le?h("div",{class:"small muted"},"Expire le "+rvDate(r.expire_le)):null),
+      h("td",{},r.utilisations+" / "+r.max_utilisations),h("td",{},h("span",{class:"tag "+e[1]},e[0])),
+      h("td",{class:"small"},(by[k]||[]).join(", ")||h("span",{class:"muted"},"—")),
+      h("td",{class:"ck-act"},h("button",{class:"linkb",type:"button",onclick:function(){ckCopy(ckLien(k),"l"+k)}},CK.copied==="l"+k?"Copié ✓":"Lien"),
+        h("button",{class:"linkb",type:"button",onclick:function(){ckCopy(ckInvit(r),"m"+k)}},CK.copied==="m"+k?"Copié ✓":"Message"),
+        h("button",{class:"linkb",type:"button",onclick:function(){ckToggle(r)}},r.actif?"Désactiver":"Réactiver")))})))));
+  return box}
 function rvDate(s){return s?fdate(String(s).slice(0,10),{day:"numeric",month:"long",year:"numeric"}):""}
 function rvQuestion(qid){var Q=bqFind(qid);if(!Q)return h("p",{class:"small muted",style:"margin:10px 0 0"},"Question introuvable dans la banque publiée.");
   var f=BQ.files[bqFileOf(qid)]||{},d=Q.dossier&&(f.dossiers||[]).filter(function(y){return y.id===Q.dossier})[0],box=h("div",{class:"rvq"}),T=Q.tcs;
@@ -4254,11 +4374,12 @@ function rvCard(g){var Q=bqFind(g.qid),o=Q&&Q.objectif,ix=BQ.index&&BQ.index.ite
 function rvView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Relecture"));
   if(!sbSes()||!SB.profil)return root.append(h("div",{class:"card pad"},"Connecte-toi à ton compte pour accéder à la relecture. ",h("a",{href:"#compte"},"Mon compte"))),root;
   if(!SB.relecteur)return root.append(h("div",{class:"card pad"},"Cet écran est réservé aux relecteurs. Si tu viens d'être nommé relecteur, recharge la page. ",h("a",{href:"#compte"},"Retour à mon compte"))),root;
-  if(RV.tab!=="avis")rvLoad();
-  root.append(h("p",{class:"lead"},RV.tab==="avis"?"Les avis des étudiants sur les fiches, les questions et le site, et le sondage de la bêta.":"Les signalements des étudiants, regroupés par question. « Corrigée dans la banque » se choisit une fois la correction publiée ; tant qu'un signalement reste à examiner, la question est affichée comme signalée."),
-    h("div",{class:"row wrapok",style:"gap:10px"},h("div",{class:"seg",role:"radiogroup","aria-label":"Signalements affichés"},[["ouvert","À examiner"],["traite","Traités"],["avis","Retours"]].map(function(t){return h("button",{type:"button",role:"radio","aria-checked":String(RV.tab===t[0]),onclick:function(){rvTab(t[0])}},t[1])})),
-      h("button",{class:"btn sm ghost",disabled:RV.tab==="avis"?RT.state==="loading":RV.state==="loading",onclick:function(){if(RV.tab==="avis")rtLoad(true);else rvLoad(true);render()}},"Actualiser")));
+  if(RV.tab!=="avis"&&RV.tab!=="codes")rvLoad();
+  root.append(h("p",{class:"lead"},RV.tab==="codes"?"Les codes qui ouvrent l'inscription en avant-première. Envoie le lien d'invitation : le code se remplit tout seul.":RV.tab==="avis"?"Les avis des étudiants sur les fiches, les questions et le site, et le sondage de la bêta.":"Les signalements des étudiants, regroupés par question. « Corrigée dans la banque » se choisit une fois la correction publiée ; tant qu'un signalement reste à examiner, la question est affichée comme signalée."),
+    h("div",{class:"row wrapok",style:"gap:10px"},h("div",{class:"seg",role:"radiogroup","aria-label":"Signalements affichés"},[["ouvert","À examiner"],["traite","Traités"],["avis","Retours"],["codes","Codes d'accès"]].map(function(t){return h("button",{type:"button",role:"radio","aria-checked":String(RV.tab===t[0]),onclick:function(){rvTab(t[0])}},t[1])})),
+      h("button",{class:"btn sm ghost",disabled:RV.tab==="avis"?RT.state==="loading":RV.tab==="codes"?CK.state==="loading":RV.state==="loading",onclick:function(){if(RV.tab==="avis")rtLoad(true);else if(RV.tab==="codes")ckLoad(true);else rvLoad(true);render()}},"Actualiser")));
   if(RV.tab==="avis")return root.append(rtView()),root;
+  if(RV.tab==="codes")return root.append(ckView()),root;
   if(RV.state==="err")return root.append(h("div",{class:"card pad",style:"margin-top:12px"},"Les signalements n'ont pas pu être chargés ("+RV.err+").")),root;
   if(RV.state!=="ok")return root.append(loadingCard()),root;
   var gs=[],by={};RV.rows.forEach(function(x){var k=x.question_id+"@"+x.version;if(!by[k]){by[k]={k:k,qid:x.question_id,v:x.version,item:x.item,rows:[],f:RV.form[k]||(RV.form[k]={txt:"",busy:false,err:""})};gs.push(by[k])}by[k].rows.push(x)});
