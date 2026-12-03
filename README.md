@@ -3,11 +3,10 @@
 Plateforme gratuite de révision pour les EDN : fiches par item, séries au format des épreuves dématérialisées (QRU, QRM, QRP, QROC, TCS, zones à pointer, dossiers progressifs, KFP) programmées à J1, J7 et J30, notation du CNG et note validante de rang A, carnet d'erreurs, suivi par objectif de connaissance.
 
 **Site : https://sleepingroomer.github.io/revisions-edn/**
-**Guide pour les étudiants : https://sleepingroomer.github.io/revisions-edn/#guide**
 
 ## Pour un étudiant
 
-Rien à installer, compte facultatif : on ouvre le lien et on clique sur « Commencer ». Le guide intégré au site explique tout, pas à pas.
+Rien à installer, compte facultatif : on ouvre le lien et on clique sur « Commencer ».
 
 - **Fiches** : on choisit un item (1 à 367) ; son titre et ses objectifs de connaissance officiels se remplissent depuis le programme (`programme.json`, tiré de l'arrêté du 24 juillet 2023). On y relie sa propre fiche (Google Docs, Notion, PDF…).
 - **Fiches de la plateforme** : des fiches rédigées pour le site (`fiches/index.json` et `fiches/<item>.json`) apparaissent dans l'onglet Fiches et sa recherche, et se lisent sans rien importer.

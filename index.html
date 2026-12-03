@@ -535,7 +535,7 @@ a.ls:hover i{transform:scale(1.15)}
 .xkeys b{display:block;font-size:13px;color:var(--ink);line-height:1.4;margin-bottom:2px}
 kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4px;background:var(--surface-2);font:700 11.5px/18px var(--exam-font);text-align:center;color:var(--ink)}
 
-/* ---------- accueil, formulaires, préparation, guide ---------- */
+/* ---------- accueil, formulaires, préparation ---------- */
 .welcome{max-width:860px}
 .wel-grid{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-top:24px}
 .wel-main .cin{flex:1 1 200px;padding:11px 14px}
@@ -565,15 +565,7 @@ ol.plain{margin:0;padding-left:20px;line-height:1.7}
 .plist{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6}.plist.bad{color:var(--bad)}
 .pprev{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:420px;overflow:auto}
 .pq{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
-.guide{max-width:760px}
-.gtoc{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.gtoc a{font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid var(--line-strong);text-decoration:none;color:var(--ink-2);background:var(--surface)}
-.gtoc a:hover{border-color:var(--accent);color:var(--accent)}
-.gsec{scroll-margin-top:80px}.gsec h2{margin-top:40px;font-size:20px}
-.gsec p{margin:0 0 12px;line-height:1.65;max-width:70ch}
-.gsteps,.glist{margin:0 0 14px;padding-left:22px;line-height:1.65}.gsteps li,.glist li{margin:4px 0}
-.gnote{margin:0 0 14px;padding:12px 16px;border-left:4px solid var(--salmon);background:var(--surface);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14.5px;line-height:1.6}
-.gfaq dt{font-weight:700;margin-top:14px}.gfaq dd{margin:4px 0 0;line-height:1.6;color:var(--ink-2)}
+.glist{margin:0 0 14px;padding-left:22px;line-height:1.65}.glist li{margin:4px 0}
 .foot a{font-weight:700;font-size:12.5px;text-decoration:none}
 @media (max-width:860px){.wel-grid,.howto{grid-template-columns:1fr}}
 @media (max-width:560px){.fform .r2{grid-template-columns:1fr}.pstep{gap:12px}.pstep .pn{width:26px;height:26px;font-size:13px}.evform>div{width:100%!important}}
@@ -1563,10 +1555,10 @@ var OTP_LEN=8;/* longueur du code mail réglée dans Supabase (Auth > Email OTP 
 
 (function(){
 "use strict";
-var NAV=[["Réviser",[["today","Aujourd'hui"],["qcm","QCM"],["carnet","Carnet d'erreurs"]]],["Progresser",[["suivi","Suivi"],["fiches","Fiches"],["colleges","Collèges"]]],["Organiser",[["planning","Planning"],["outils","Mes outils"],["compte","Mon compte"],["guide","Guide"]]]];
-var NAV_OFF=[["Pour commencer",[["today","Accueil"],["guide","Guide"]]]];
+var NAV=[["Réviser",[["today","Aujourd'hui"],["qcm","QCM"],["carnet","Carnet d'erreurs"]]],["Progresser",[["suivi","Suivi"],["fiches","Fiches"],["colleges","Collèges"]]],["Organiser",[["planning","Planning"],["outils","Mes outils"],["compte","Mon compte"]]]];
+var NAV_OFF=[["Pour commencer",[["today","Accueil"]]]];
 var BNAV=[["today","Aujourd'hui"],["qcm","QCM"],["carnet","Carnet"],["suivi","Suivi"],["more","Plus"]];
-var MORE=[["compte","Mon compte"],["fiches","Fiches"],["colleges","Collèges"],["planning","Planning"],["outils","Mes outils"],["guide","Guide"]];
+var MORE=[["compte","Mon compte"],["fiches","Fiches"],["colleges","Collèges"],["planning","Planning"],["outils","Mes outils"]];
 function navOn(k){return !(k==="carnet"||k==="suivi"||k==="colleges"||k==="planning")||tool(k)}
 var ICONS={today:'<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4M8.8 15l2.2 2.2 4.4-4.4"/>',
   qcm:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7.5 9l1.8 1.8 3-3M7.5 15.5l1.8 1.8 3-3M14.5 9.5h2.5M14.5 16h2.5"/>',
@@ -1575,7 +1567,6 @@ var ICONS={today:'<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="
   fiches:'<path d="M6.5 2.8h7.5l4.5 4.5v13a.9.9 0 0 1-.9.9H6.5a.9.9 0 0 1-.9-.9V3.7a.9.9 0 0 1 .9-.9z"/><path d="M13.8 2.8v4.7h4.7M8.8 12.5h6.5M8.8 16.5h6.5"/>',
   colleges:'<path d="M4.5 4.5h4v15.5h-4zM10 4.5h4v15.5h-4z"/><path d="M15.4 5.6l3.8-1 3.6 14.8-3.8 1z"/>',
   planning:'<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/>',
-  guide:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17.2v.1"/>',
   outils:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   compte:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>',
   more:'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>'};
@@ -2041,13 +2032,13 @@ function renderShellAncien(){var r=route();var cur={correction:tool("suivi")?"su
 function initials(){var n=(S.name||(SB.profil&&SB.profil.pseudo)||"").trim();if(!n)return "?";var p=n.split(/\s+/);return (p[0][0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase()}
 function nameLines(){var n=(S.name||"").trim();if(!n)return h("div",{},"Candidat");var p=n.split(/\s+/);return h("div",{},p[0],p.length>1?h("br"):null,p.slice(1).join(" "))}
 
-function render(){var r=route();var exam=r.tab==="epreuve"||r.tab==="correction"||r.tab==="essai"||r.tab==="essai-synapse";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null}if(FA.tb||FA.pop)faClose();
+function render(){var r=route();if(r.tab==="guide"){location.replace("#today");return}var exam=r.tab==="epreuve"||r.tab==="correction"||r.tab==="essai"||r.tab==="essai-synapse";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null}if(FA.tb||FA.pop)faClose();
   if(!exam&&S.exam&&(!S.exam.finished||S.exam.savedAll()))S.exam=null;
   if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();glInit();var app=document.getElementById("app");var view;
   if(r.tab==="essai")view=essaiRoute(r.arg);
   else if(r.tab==="essai-synapse")view=synEssaiRoute();
   else if(r.tab==="fiche-essai")view=essaiFicheView();
-  else if(r.tab==="guide")view=guideView(); else if(r.tab==="synapse")view=synapseView();
+  else if(r.tab==="synapse")view=synapseView();
   else if(!sbSes()){if(r.tab==="code")accesFromLink(r.arg);view=authView()}
   else if(!sbSes()||sbNeedProfil())view=authView();
   else if(S.dbState==="loading")view=h("div",{class:"empty"},GH.cfg?"Chargement de tes données depuis GitHub…":"Chargement…");
@@ -2343,7 +2334,7 @@ function todayView(){var t=today();var root=h("div",{},ownerNote());
       ["Relis, puis fais les QCM","À J1 et J7, relis ta fiche puis fais sa série de QCM (préparée en deux minutes avec l'IA de ton choix). À partir de J30, plus de relecture : une série plus longue reprend toute la fiche."],
       ["Fais l'épreuve","Au format des épreuves dématérialisées, chronométrée et notée selon les règles officielles. Tes erreurs vont dans le carnet."]].map(function(x,i){
         return h("div",{class:"card pad howto-s"},h("span",{class:"pn"},String(i+1)),h("h3",{},x[0]),h("p",{class:"small muted"},x[1]))})),
-    h("div",{class:"row wrapok",style:"margin-top:20px;gap:10px"},h("a",{class:"btn salmon lg",href:"#nouvelle"},"Ajouter ma première fiche"),h("a",{class:"btn ghost",href:"#guide"},"Lire le guide"),
+    h("div",{class:"row wrapok",style:"margin-top:20px;gap:10px"},h("a",{class:"btn salmon lg",href:"#nouvelle"},"Ajouter ma première fiche"),
       dataMode()==="local"&&!(S.planning&&S.planning.events&&S.planning.events.length)?h("a",{class:"btn ghost",href:"#planning"},"Ajouter la date de mon prochain examen"):null),
     bqCard()?h("div",{style:"margin-top:22px"},bqCard()):null),root;
   var ser=allSeries().sort(bySerieOrder);var prog=todayProg();var st=steps(prog);
@@ -3905,67 +3896,6 @@ function prepView(sid){if(waiting())return loadingCard();var s=S.series[sid];
       ta,stat,prev,h("div",{class:"row wrapok",style:"justify-content:flex-end;margin-top:14px"},save)))));
   setTimeout(upd,0);return root}
 
-/* ---------- Guide ---------- */
-function guideView(){function P(){return h.apply(null,["p",{}].concat([].slice.call(arguments)))}function OL(a){return h("ol",{class:"gsteps"},a.map(function(x){return h("li",{},x)}))}function UL(a){return h("ul",{class:"glist"},a.map(function(x){return h("li",{},x)}))}
-  function B(t){return h("b",{},t)}
-  var SEC=[
-  ["principe","En deux mots",[P("Thalamus t'aide à appliquer la révision espacée sur tout le programme. Pour chaque item, tu fais ta fiche (J0), puis le site te fait revenir dessus en deux temps. À ",B("J1 et J7"),", tu relis ta fiche puis tu fais une série de QCM. À partir de ",B("J30"),", plus de relecture passive : chaque série reprend toute la fiche, une question au moins par objectif de connaissance, et sa correction te rappelle ce qu'il faut retenir. Les séries suivent le format des épreuves dématérialisées (QRU, QRM, QRP, QROC, TCS, dossiers progressifs, KFP) et sont notées selon les règles officielles."),
-    P("Tes erreurs vont dans un carnet que tu révises à part, et l'onglet Suivi te montre où tu en es, objectif par objectif."),
-    P("C'est gratuit, et le compte est facultatif : sans compte, ",B("tes données restent dans ton navigateur"),", personne d'autre n'y a accès.")]],
-  ["commencer","Commencer",[OL(["Ouvre le site, écris ton prénom et appuie sur « Commencer ».","Utilise toujours le même navigateur sur le même appareil : tes données sont rangées dans ce navigateur.",
-      "Sur téléphone, tu peux l'ajouter à ton écran d'accueil comme une appli : sur iPhone, Safari › bouton Partager › « Sur l'écran d'accueil » ; sur Android, Chrome › menu ⋮ › « Ajouter à l'écran d'accueil »."]),
-    h("div",{class:"gnote"},B("Sur iPhone, "),"l'icône de l'écran d'accueil peut garder ses données à part de Safari. Choisis l'un ou l'autre dès le début, ou passe tes données de l'un à l'autre avec une sauvegarde (voir plus bas).")]],
-  ["fiche","Ajouter une fiche",[OL(["Onglet Fiches › « Ajouter une fiche ».","Tape le numéro de l'item (de 1 à 367) : son titre et ses objectifs de connaissance officiels se remplissent tout seuls.",
-      "Colle le lien vers ta fiche si elle est en ligne (Google Docs, Notion, PDF dans ton Drive…). Fiche papier ? Prends-la en photo et range-la dans ton Drive, ou laisse le lien vide.",
-      "Indique le jour où tu as fait la fiche, puis « Ajouter la fiche » : les relectures de J1 et J7 et les séries J1, J7 et J30 sont programmées."]),
-    P("Le site ne fournit pas de fiches : chacun travaille sur les siennes. Les faire fait partie de l'apprentissage, et les collèges et fiches d'objectifs sont protégés par le droit d'auteur.")]],
-  ["lire","Lire une fiche sur le site",[P("Quand une fiche a été mise en forme pour le site, « Ouvrir la fiche » l'affiche ici plutôt que dans Google Docs : sommaire, tableaux lisibles sur téléphone, iconographies à leur place dans le texte. Chaque section rappelle où tu en es sur ses objectifs (acquis, fragile, à revoir) et signale tes erreurs aux QCM. « Rang A seulement » ne garde que l'indispensable. La version Google Docs reste accessible depuis la fiche."),
-    UL([[B("Plein écran")," : la fiche occupe toute la fenêtre, sans le menu. Échap pour en sortir."],
-      [B("Surligner")," : sélectionne un passage, puis choisis une couleur. Clique sur un surlignage pour changer sa couleur ou le retirer."],
-      [B("Commenter")," : sélectionne un passage puis « Commenter », ou « Ajouter une note » en haut d'une section. Un passage commenté porte un petit crayon."],
-      [B("Modifier")," : « Modifier » en haut d'une section ouvre son texte ; tu peux le corriger, ajouter un tableau ou une liste, ou créer une section. Tes surlignages suivent le passage tant que ses mots restent dans la section."]])]],
-  ["outils","Choisir ses outils",[P("La page ",B("Mes outils")," règle la plateforme à ta main. Trois profils pour démarrer (« L'essentiel », « Comme aux EDN », « Tout »), puis chaque outil s'active ou se masque d'un geste : carnet d'erreurs, suivi, annotation des fiches, collèges, planning. Un petit schéma montre ce que chacun ajoute à l'écran. Masquer un outil n'efface rien ; les images des fiches et des questions, elles, restent toujours affichées."),
-    P("Tu y règles aussi ta méthode (les jours de tes séries, la relecture de la fiche, le temps par question) et ton confort de lecture (taille du texte, lecture facilitée, thème clair ou sombre).")]],
-  ["icono","Les iconographies",[P("Aux EDN, une trentaine de questions par an s'appuient sur une image, et certains objectifs de connaissance sont eux-mêmes des images à savoir reconnaître (rubrique « contenu multimédia » du programme : photographie d'un purpura, radiographie d'une fracture…). Sur chaque fiche, l'encadré ",B("Iconographies")," liste ces images attendues et te laisse les ajouter."),
-    P("Certaines fiches ont déjà leurs images, placées dans la section de leur objectif. Elles sont libres de droits (domaine public ou licence Creative Commons) : leur auteur, leur licence et un lien vers l'original figurent sous chacune. Les images que tu ajoutes s'affichent à côté."),
-    OL(["Onglet Fiches › sur la fiche, « Ajouter une image » (ou « Ajouter » en face d'une image attendue).","Colle l'adresse de l'image, ou choisis un fichier (capture d'écran, photo du collège).","Relie-la à son objectif et écris une légende : ce qu'il faut voir, en une ou deux phrases."]),
-    P(B("Me tester")," fait défiler les images de la fiche sans leur légende : tu décris, puis tu vérifies. Les séries de QCM s'en servent aussi : la consigne liste tes images, l'IA écrit des questions qui s'appuient dessus, et l'image s'affiche avec la question (clique pour l'agrandir). Sa légende n'apparaît qu'à la correction."),
-    P(B("Zones à pointer. "),"Aux EDN, la QZP demande de placer un pointeur sur l'image (un trait de fracture, une lésion, une structure). Pour en avoir dans tes séries : ouvre une image de la fiche, « Zones à pointer », trace un rectangle autour de ce qu'il faudra montrer et nomme-le. La consigne des séries proposera alors des QZP sur cette image ; un pointeur posé dans le rectangle compte juste."),
-    h("div",{class:"gnote"},B("Droits d'auteur. "),"Les images des collèges et des fiches d'objectifs sont protégées : elles restent dans tes données personnelles, le site n'en fournit pas.")]],
-  ["journee","Ta journée de révision",[P("La page ",B("Aujourd'hui")," liste les fiches à revoir, avec le compte à rebours jusqu'à ton prochain examen (ajoute tes dates dans l'onglet Planning). Pour chaque fiche :"),
-    OL(["À J1 et J7 : ouvre ta fiche et relis-la, puis coche « Fiche relue ». À partir de J30, pas de relecture : passe directement aux QCM.","Prépare la série de QCM si ce n'est pas déjà fait (voir la partie suivante).","Fais la série seule, ou toutes celles du jour d'un coup avec « Commencer l'épreuve ». Une série à partir de J30 compte une question par objectif de la fiche, entre 12 et 30 questions."]),
-    P("Sous chaque item, une frise montre ses révisions : un point par série, vert à 80 % et plus, orange de 60 à 79 %, rouge en dessous ; cerclé de rose quand c'est à faire. Un clic sur un point coloré ouvre la correction.")]],
-  ["ia","Préparer une série avec une IA",[P("Le site écrit pour toi la consigne complète : objectifs de l'item, composition de la série, règles d'écriture des épreuves et format de réponse. Tu la donnes à l'IA que tu utilises déjà, même en version gratuite : ChatGPT, Le Chat (Mistral), Gemini, Claude…"),
-    OL(["Sur la fiche ou la page Aujourd'hui, choisis « Préparer la série », puis « Copier la consigne ».","Ouvre une nouvelle conversation dans ton IA.","Joins ta fiche (PDF, photo, export du document) ou colle son texte. Sans fiche, l'IA s'appuie sur ses connaissances, avec plus de risque d'erreur.",
-      "Colle la consigne et envoie. Si la réponse s'arrête avant la fin, écris « continue ».","Copie toute la réponse (et sa suite) et colle-la dans le site.","Le site vérifie la série et t'indique ce qui manque. Pour corriger, demande-le à l'IA (« la question 4 n'a pas de proposition vraie, corrige-la ») ou modifie le texte directement.","« Enregistrer la série » : elle est prête."]),
-    h("div",{class:"gnote"},B("Garde un œil critique. "),"Le site vérifie la forme de la série, pas la justesse médicale. Relis les corrections, surtout les chiffres, les seuils et les doses, et compare-les à ta fiche. Si une série te semble fausse, prépare-la de nouveau : « Remplacer la série »."),
-    h("div",{class:"gnote"},B("Secret médical. "),"Ne colle jamais dans une IA d'informations sur un patient réel (nom, dossier, compte rendu).")]],
-  ["epreuve","Faire l'épreuve",[UL([[B("Conditions EDN")," : chronométré (1 min 30 par question), correction à la fin."],[B("Entraînement")," : la correction s'affiche après chaque question."],
-      "Dans un dossier progressif, une question validée ne se modifie plus, comme le jour de l'épreuve.","En QROC, si ta réponse veut dire la même chose que la réponse attendue, tu peux retenir la note toi-même après la correction.",
-      "Sur ordinateur : touches A à E pour cocher, Entrée pour valider, flèches pour changer de question."]),
-    P("La notation suit les règles officielles : QRM par discordances, QRU tout ou rien, QRP au nombre de bonnes réponses trouvées. La ",B("note validante")," ne compte que les questions de rang A en QRU, QRP et QROC, sur 20 ; le seuil est de 14/20.")]],
-  ["carnet","Le carnet d'erreurs",[P("Après une épreuve, ajoute au carnet les questions ratées (toutes d'un coup, ou une par une depuis la correction), ou seulement une proposition piège avec « Garder la proposition ». Tu peux aussi y mettre un item entier à reprendre, avec ta note."),
-    P("Le carnet se révise depuis son onglet : les questions en mini-épreuve, les propositions une par une (vraie ou fausse ?). Marque-les « maîtrisées » quand c'est acquis. Sur chaque fiche, l'encadré « À relire dans ta fiche » regroupe tes erreurs par notion.")]],
-  ["suivi","Suivre tes progrès",[P("L'onglet ",B("Suivi")," montre ton score moyen, ta note validante, tes scores en rang A et en rang B, l'évolution de tes scores, tes résultats par type de question et ta régularité. Plus bas, chaque objectif de connaissance est marqué « acquis », « fragile », « à revoir » ou « non testé ».")]],
-  ["sauvegarde","Sauvegarder, changer d'appareil",[P("Tes données ne sont enregistrées que dans ce navigateur. Si tu effaces les données de navigation, changes de téléphone ou utilises un autre navigateur, tu ne les retrouveras qu'avec une sauvegarde. Le site te le rappelle après une semaine sans sauvegarde."),
-    OL(["En bas de page (sur téléphone : onglet Plus), choisis « Sauvegarder dans un fichier ». Un fichier revisions-edn-sauvegarde-….json est téléchargé.","Pour passer sur un autre appareil, envoie-toi ce fichier (mail, Drive, AirDrop…).","Sur l'autre appareil, ouvre le site et choisis « Reprendre une sauvegarde » (ou « Restaurer une sauvegarde » en bas de page)."]),
-    P("La restauration remplace les données de l'appareil par celles du fichier : fais-la toujours depuis la sauvegarde la plus récente.")]],
-  ["faq","Questions fréquentes",[h("dl",{class:"gfaq"},
-    h("dt",{},"C'est payant ?"),h("dd",{},"Non. Le site est gratuit, et les versions gratuites des IA suffisent pour préparer les séries."),
-    h("dt",{},"Qui peut voir mes données ?"),h("dd",{},"Sans compte, personne, pas même l'auteur du site : elles restent dans ton navigateur. Seule la consigne que tu colles toi-même dans une IA en sort. Si tu crées un compte, une copie de ta progression dans la banque de questions, de tes réglages, de tes flashcards personnelles et de ton pseudo est gardée sur le serveur de la plateforme ; tes fiches, tes séries et les paquets Anki importés n'y vont pas."),
-    h("dt",{},"Je veux utiliser le site sur mon téléphone et mon ordinateur."),h("dd",{},"Passe de l'un à l'autre avec une sauvegarde, ou utilise l'option GitHub ci-dessous, qui synchronise automatiquement."),
-    h("dt",{},"Le site ne trouve pas les propositions de ma série."),h("dd",{},"Chaque proposition doit commencer par sa lettre et [V] ou [F], comme « A. [V] … ». Demande à l'IA : « Réécris la série en respectant exactement le format de la consigne »."),
-    h("dt",{},"Après J30 ?"),h("dd",{},"Dans Fiches › « Modifier la fiche », « Programmer une série de plus » ajoute une série quand tu veux revenir sur un item. La consigne cible alors les objectifs que tu as ratés."))]],
-  ["compte","Mettre mes révisions à l'abri",[P("Un compte gratuit garde une copie de ta progression dans la banque de questions, de tes réglages et des questions de la banque rangées dans ton carnet. Tu le crées depuis « Mon compte », dans le menu, avec ton adresse mail : pas de mot de passe, tu reçois un lien de connexion. Tu choisis ensuite un pseudo, seul nom visible des autres étudiants."),
-    P("Tes fiches, tes séries personnelles et leurs résultats restent sur ton appareil : pour ceux-là, la sauvegarde dans un fichier reste nécessaire."),
-    P("Le compte sert aussi à ",B("signaler une erreur")," : sous la correction de chaque question de la banque, « Signaler une erreur » prévient les relecteurs, et « Elle me paraît juste » confirme une question que tu as vérifiée. Le niveau de confiance affiché tient compte de ces retours.")]],
-  ["github","Option avancée : synchroniser avec GitHub",[P("Si tu as un compte GitHub, tes données peuvent être rangées dans un dépôt privé qui t'appartient : elles se synchronisent alors toutes seules entre tes appareils. Sur l'écran d'accueil du site, ouvre « Option avancée » et suis les étapes (créer un dépôt privé, puis une clé d'accès limitée à ce dépôt).")]]];
-  var root=h("div",{class:"guide"},h("div",{class:"hdate"},"Guide"),h("h1",{class:"bartitle"},"Bien démarrer avec Thalamus"),h("p",{class:"lead"},"Tout ce qu'il faut savoir pour réviser avec la plateforme, en dix minutes de lecture."),
-    h("nav",{class:"gtoc","aria-label":"Sommaire"},SEC.map(function(x){return h("a",{href:"#guide",onclick:function(ev){ev.preventDefault();var el=document.getElementById("g-"+x[0]);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},x[1])})));
-  SEC.forEach(function(x){root.append(h("section",{class:"gsec",id:"g-"+x[0]},h("h2",{},x[1]),x[2]))});
-  root.append(h("div",{class:"row wrapok",style:"margin-top:28px;gap:10px"},S.dbState==="on"?h("a",{class:"btn salmon lg",href:Object.keys(S.items).length?"#today":"#nouvelle"},Object.keys(S.items).length?"Retour à Aujourd'hui":"Ajouter ma première fiche"):h("a",{class:"btn salmon lg",href:"#today"},"Commencer")));
-  return root}
-
 /* ---------- Stockage sur l'appareil (IndexedDB) ----------
    Même interface que le stockage GitHub : un document JSON par chemin « collection/id ».
    Tout est chargé en mémoire au démarrage, chaque écriture est enregistrée aussitôt dans le navigateur. */
@@ -4575,8 +4505,7 @@ function setupView(){var root=h("div",{class:"welcome"});
     h("div",{class:"card pad"},h("h2",{style:"margin-top:0"},"Reprendre une sauvegarde"),h("p",{class:"small muted",style:"margin:0 0 14px"},"Tu as déjà utilisé le site sur un autre appareil ? Choisis ton fichier de sauvegarde."),
       h("button",{class:"btn",onclick:importData},"Choisir le fichier"),
       h("h2",{style:"margin-top:22px"},"J'ai déjà un compte"),h("p",{class:"small muted",style:"margin:0 0 14px"},"Retrouve ta progression dans la banque de questions avec ton adresse mail."),
-      h("button",{class:"btn",onclick:function(){LS.set("edn-local",{debut:new Date().toISOString()});location.hash="#compte";startLocal()}},"Me connecter"))),
-    h("p",{style:"margin:18px 0 0"},h("a",{href:"#guide"},"Lire le guide avant de commencer")));
+      h("button",{class:"btn",onclick:function(){LS.set("edn-local",{debut:new Date().toISOString()});location.hash="#compte";startLocal()}},"Me connecter"))));
   var card=h("details",{class:"card pad gh-adv",open:!!SETUP.err||!!ghCfg()||null},h("summary",{},h("b",{},"Tu synchronisais déjà tes données avec GitHub ?"),h("div",{class:"small muted"},"Pour retrouver tes données sur plusieurs appareils sans fichier. Demande un compte GitHub et une clé d'accès.")));
   var fo=h("input",{type:"text",autocomplete:"username",spellcheck:"false",placeholder:"ton-pseudo",oninput:function(e){SETUP.owner=e.target.value.trim()}});fo.value=SETUP.owner;
   var fr=h("input",{type:"text",spellcheck:"false",placeholder:"revisions-edn-data",oninput:function(e){SETUP.repo=e.target.value.trim()}});fr.value=SETUP.repo;
@@ -4604,7 +4533,7 @@ function dataActions(){var m=dataMode();if(m==="local")return [h("button",{oncli
   if(m==="github")return [h("button",{disabled:!!GH.syncing,onclick:syncNow},"Synchroniser"),h("button",{onclick:exportData},"Sauvegarder dans un fichier"),h("button",{onclick:disconnect},"Changer de dépôt")];return []}
 function renderFootAncien(){var f=document.getElementById("foot");if(!f)return;f.replaceChildren();var m=dataMode();if(!m)return;
   var w=document.getElementById("who");if(w){var sm=w.querySelector(".small");if(sm)sm.textContent=syncText()}
-  add(f,[h("span",{},m==="local"?"Données enregistrées sur cet appareil":"Données : "+GH.cfg.owner+"/"+GH.cfg.repo),h("span",{},m==="local"?capital(backupText()):syncText()),sbSes()?h("span",{},sbSyncText()):null,dataActions(),h("a",{href:"#guide"},"Guide")])}
+  add(f,[h("span",{},m==="local"?"Données enregistrées sur cet appareil":"Données : "+GH.cfg.owner+"/"+GH.cfg.repo),h("span",{},m==="local"?capital(backupText()):syncText()),sbSes()?h("span",{},sbSyncText()):null,dataActions()])}
 
 /* ---------- Flashcards (3 décembre 2026) ----------
    paquets/<id> : {nom, source:"perso"|"anki"|"texte", cree, maj}. Le paquet « perso » (Mes cartes) est créé à la première carte.
@@ -5250,7 +5179,7 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
   function tile(href,ico,t,sub){return h("a",{class:"t-tile",href:href},svg(ico),h("span",{class:"grow"},h("b",{},t),h("small",{},sub)),chev())}
   var appSub=due.length&&nx?"Nouvel item : "+clip(tTitre(nx),70):"Synapse sur l'item de ton choix";
   root.append(h("div",{class:"t-tiles"},tile("#entrainement/apprendre",ICO_APP,"Apprendre",appSub),tile("#entrainement",ICO_ENT,"S'entraîner","Séance libre, item précis ou épreuve blanche")));
-  if(!st.length)root.append(h("p",{class:"small muted"},"Thalamus couvre les "+(progIds().length||EDN_ITEMS)+" items du programme. Chaque fiche lue programme ses révisions à J1, J7 et J30. ",h("a",{href:"#guide"},"Lire le guide")));
+  if(!st.length)root.append(h("p",{class:"small muted"},"Thalamus couvre les "+(progIds().length||EDN_ITEMS)+" items du programme. Chaque fiche lue programme ses révisions à J1, J7 et J30."));
   return root}
 
 /* ---- Filtre par spécialité (29/11), commun à Fiches et aux listes d'items de l'entraînement : S.spec ---- */
@@ -5466,7 +5395,7 @@ var TNAV=[["today","Accueil","home"],["fiches","Fiches","fiches"],["entrainement
 ICONS.home='<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>';
 ICONS.rythme='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 ICONS.erreurs='<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>';
-function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[],[["guide","Guide"]])}
+function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
 function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",preparer:"entrainement",carnet:"entrainement",cartes:"entrainement",rythme:"suivi"}[r.tab]||r.tab;
   var off=S.dbState!=="on"||!sbSes()||sbNeedProfil();document.body.classList.toggle("no-data",off);
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
@@ -5479,7 +5408,7 @@ function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:
     tMenuItems().map(function(m){return h("a",{href:"#"+m[0],"aria-current":r.tab===m[0]?"page":null,onclick:function(){S.sheet=false}},icon(m[2]||m[0],20),h("span",{},m[1]))}),
     [h("div",{class:"tmenu-sep"}),h("div",{class:"tmenu-foot"},h("button",{onclick:function(){S.sheet=false;sbLogout()}},"Me déconnecter"))]))}}
 function renderFoot(){var f=document.getElementById("foot");if(!f)return;f.replaceChildren();var m=dataMode();
-  add(f,[h("a",{href:"#guide"},"Guide"),sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room")])}
+  add(f,[sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room")])}
 
 
 /* ---------- Logo du jour (29/11) : un hommage par jour à un événement de santé, relié à un item.
