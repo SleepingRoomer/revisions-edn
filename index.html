@@ -4514,7 +4514,7 @@ function rtRow(c,x){var k=avKey(c,x.ref),open=!!RT.open[k],tot=x.pour+x.contre;
     h("button",{class:"btn sm ghost","aria-expanded":String(open),onclick:function(){RT.open[k]=!open;render()}},open?"Fermer":"Ouvrir"+(x.commentaires?" ("+plural(x.commentaires,"commentaire")+")":"")))}
 function rtMsg(x){var k=avKey("site",x.ref),open=!!RT.open[k];
   return h("div",{class:"rt-row"},h("div",{class:"rt-l"},h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},(x.motifs||[]).map(function(m){return h("span",{class:"tag"+(m==="bug"?" bad":m==="idee"?" ok":"")},rtLab("site",m))}),
-      h("span",{class:"small muted"},rtWho(x)+" · "+relDay(x.created_at)+(x.page?" · depuis ":"")),x.page?h("a",{class:"small",href:x.page},x.page):null),
+      h("span",{class:"small muted"},rtWho(x)+" · "+relDay(x.created_at)+(x.page?" · depuis ":"")),x.page?(/^#/.test(x.page)?h("a",{class:"small",href:x.page},x.page):h("span",{class:"small"},x.page)):null),
     h("div",{style:"white-space:pre-wrap;margin-top:4px"},x.commentaire||""),rtSuivi(x),open?h("div",{class:"rt-det"},rtActs("site",x)):null),
     h("button",{class:"btn sm ghost","aria-expanded":String(open),onclick:function(){RT.open[k]=!open;render()}},open?"Fermer":"Traiter"))}
 /* Avancement du traitement : barre globale (traités, écartés, en cours, à traiter) et détail par type. */
