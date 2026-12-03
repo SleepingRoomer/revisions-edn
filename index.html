@@ -963,6 +963,24 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .t-ladder>span.cur{font-weight:700;color:var(--ink)}.t-ladder>span.cur i{border:3px solid var(--bar)}
 .t-ladder>span i.ok{background:var(--st-ok);border-color:var(--st-ok)}.t-ladder>span i.mid{background:var(--st-mid);border-color:var(--st-mid)}.t-ladder>span i.bad{background:var(--late);border-color:var(--late)}.t-ladder>span i.done{background:var(--bar);border-color:var(--bar)}
 .t-ladder>em{width:28px;height:2px;background:var(--line);margin-top:7px}
+.t-home-h{gap:12px;margin-bottom:4px}
+.t-stats{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;color:var(--ink-2);text-decoration:none;font-size:15px}
+.t-stats b{color:var(--ink);font-weight:700;font-size:18px}.t-stats .go{font-weight:600;color:var(--ink)}
+.t-next{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--bar);color:#fff;border-radius:24px;overflow:hidden}
+.t-next-b{padding:32px;display:flex;flex-direction:column;gap:10px}
+.t-next h2{margin:0;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:inherit}
+.t-next p{margin:0;font-size:16px;line-height:1.5;color:#dbe8f8;max-width:560px}
+.t-next .t-eyebrow{color:#a9b6cc}
+.t-next h2.long{font-size:24px}
+.t-next .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:12px}
+.t-next .t-link{color:#fff}
+.t-next>svg{display:block;width:100%;height:100%}
+.t-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.t-tile{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-decoration:none}
+.t-tile:hover{border-color:var(--line-strong)}
+.t-tile>svg{flex:none;width:44px;height:44px;padding:11px;border-radius:12px;background:var(--surface-2);box-sizing:border-box}
+.t-tile .grow{flex:1;min-width:0}.t-tile b{display:block;font-size:17px;font-weight:600}.t-tile small{display:block;font-size:14px;color:var(--ink-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:720px){.t-next{grid-template-columns:1fr}.t-next>svg{display:none}.t-next-b{padding:24px}.t-next h2{font-size:24px}.t-tiles{grid-template-columns:minmax(0,1fr)}.t-next h2.long{font-size:20px}.t-stats{gap:4px 16px;font-size:14px}.t-stats b{font-size:16px}}
 .t-marks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding:20px 24px;border-radius:18px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:15px}
 .t-marks b{font-weight:700;font-size:20px}
 .t-marks .go{margin-left:auto;font-weight:600}
@@ -4679,10 +4697,10 @@ function synapseView(){var co=!!sbSes();
     h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"À ta façon"),h("h2",{},"Deux façons de suivre Synapse."),
       h("p",{},"Les questions sont les mêmes. Seul le moment où tu lis change.")),
       h("div",{class:"syn-ways"},
-        way("Bloc par bloc","Pour découvrir un item, ou si ta concentration aime les formats courts.",["Lance Synapse sur un item, rang A ou tout l'item.","Lis le bloc affiché, puis « Passer aux questions ».","Réponds, lis la correction, passe au bloc suivant."]),
+        way("Bloc par bloc","Pour découvrir un item, ou si ta concentration aime les formats courts.",["Lance Synapse sur un item, rangs A et B.","Lis le bloc affiché, puis « Passer aux questions ».","Réponds, lis la correction, passe au bloc suivant."]),
         way("Fiche entière, puis QCM","Si tu préfères avoir une vue d'ensemble avant de te tester.",["Lis la fiche de haut en bas, à ton rythme.","En bas de la fiche : « Fiche lue ? Passe aux questions ».","Les questions suivent l'ordre de la fiche ; le bloc concerné est dans la correction."]))),
-    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"En pratique"),h("h2",{},"Rang A d'abord, si tu veux."),
-      h("p",{},"Tu peux lancer Synapse sur le seul rang A, attendu de tous les étudiants, ou sur tout l'item.")),
+    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"En pratique"),h("h2",{},"Tout l'item, rangs A et B."),
+      h("p",{},"Les EDN interrogent les deux rangs : Synapse parcourt donc tout l'item. Si le temps presse, tu peux le lancer sur le seul rang A.")),
       h("div",{class:"land-go",style:"justify-content:center"},co?h("a",{class:"t-btn",href:"#entrainement/apprendre"},"Choisir un item"):h("a",{class:"t-btn",href:"#today",onclick:function(){setTimeout(landLogin,80)}},"Créer mon compte"),h("a",{class:"t-btn ghost",href:"#fiche-essai"},"Lire une fiche"))))}
 function synExplain(compact){var steps=[
   ["bloc","Lis un bloc","Un seul objectif de connaissance : les quelques lignes de la fiche qui le traitent."],
@@ -4701,10 +4719,10 @@ function synExplain(compact){var steps=[
     h("p",{class:"syn-alt"},h("b",{},"Tu préfères lire toute la fiche d'abord ? "),"Aucun souci : les mêmes questions t'attendent en bas de chaque fiche."),h("a",{class:"syn-link",href:"#synapse"},"Découvrir la méthode Synapse ›"))}
 function synEnd(id){var ok=apprReady(id);var pa=null,pt=null;if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
-  function b(P,onlyA,lab){return h("button",{class:onlyA?"t-btn":"t-btn ghost",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA,"fiche")}},lab,P&&P.etapes.length?" · "+plural(nq(P),"question"):"")}
+  function b(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA,"fiche")}},lab,P&&P.etapes.length?" · "+plural(nq(P),"question"):"")}
   return h("div",{class:"t-todo t-appr syn-end",id:"fs-synapse"},h("div",{class:"grow"},synMark(22),h("b",{},"Fiche lue ? Passe aux questions"),
     h("p",{},"Les questions de chaque objectif, dans l'ordre de la fiche, avec la correction tout de suite. En cas de doute, le bloc de cours est dans la correction.")),
-    h("div",{class:"row wrapok",style:"gap:10px"},b(pa,true,"Rang A"),b(pt,false,"Tout l'item")))}
+    h("div",{class:"row wrapok",style:"gap:14px"},b(pt,false,"Rangs A et B"),b(pa,true,"Rang A seulement")))}
 function apprFiche(id){var fid=ficheOf(id)||String(id);return {fid:fid,f:S.fiches[fid]||FL.files[fid]||null}}
 function apprPlan(id,f,onlyA){id=String(id);var bank=BQ.files[id],ix=tBank(id);if(!bank||!f)return {etapes:[],sans:0};
   var by={};(bank.questions||[]).forEach(function(q){if(q.retiree||q.dossier||!q.objectif||!q.objectif.code||q.usage==="entrainement")return;(by[q.objectif.code]=by[q.objectif.code]||[]).push(q)});
@@ -4749,10 +4767,10 @@ function apprRevoir(ex,k){return h("details",{class:"cdet xappr-rev"},h("summary
 function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprReady(id);var pa=null,pt=null;
   if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
-  function opt(P,onlyA,lab){return h("button",{class:onlyA?"t-btn":"t-btn ghost",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA)}},lab,P?" · "+plural(P.etapes.length,"bloc")+", "+plural(nq(P),"question"):"")}
+  function opt(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA)}},lab,P?" · "+plural(nq(P),"question"):"")}
   return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif de connaissance. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")),
       !ok?h("p",{class:"small muted"},"Préparation…"):pt&&pt.sans?h("p",{class:"small muted"},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null),
-    h("div",{class:"row wrapok",style:"gap:10px"},opt(pa,true,"Rang A"),opt(pt,false,"Tout l'item"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
+    h("div",{class:"row wrapok",style:"gap:10px"},opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seulement"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
 function apprOpen(id){S.apprPick=String(id);go("#fiche/"+encodeURIComponent(id))}
 function tItemLaunch(id){tLaunch({items:[id],taille:prefs().seance.taille,mode:"intensif",titre:"Item "+id+" · entraînement"})}
 function poolIds(){var s=startedIds().filter(function(it){return BQ.index&&BQ.index.items[it]});return s.length?s:(BQ.index?Object.keys(BQ.index.items):[])}
@@ -4781,28 +4799,49 @@ var ILL_ENT='<svg viewBox="0 0 240 140" aria-hidden="true" style="background:#FC
 function nextToLearn(){var st={};startedIds().forEach(function(k){st[k]=1});var ids=progIds();for(var i=0;i<ids.length;i++){var id=ids[i];if(!st[id]&&ficheOf(id))return id}return null}
 function space(o){return h("section",{class:"t-space"+(o.navy?" navy":"")},svg(o.ill),h("div",{class:"t-space-b"},h("div",{class:"t-eyebrow"},o.eb),h("h2",{},o.t),h("p",{},o.p),o.btn))}
 function rangA(ids){var tot=0,ok=0;if(BQ.state!=="on")return null;var os=objectiveStats();ids.forEach(function(it){var e=BQ.index.items[it];if(!e)return;Object.keys(e.objectifs||{}).forEach(function(c){if(e.objectifs[c].rang!=="A")return;tot++;var s=bqState(S.mem,c);if((s&&s[2]>=80)||(!s&&os[c]&&os[c].last>=1))ok++})});return tot?ok/tot:null}
+/* Accueil connecté (03/12) : une seule « prochaine étape » mise en avant (révisions du jour, sinon Synapse sur le prochain item),
+   la liste des révisions du jour, puis deux accès secondaires. La progression tient en une ligne sous le bonjour. */
+var ICO_APP='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg>';
+var ICO_ENT='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l2 2 3-3M7 15h.01M12 15h5M14 10h3"/></svg>';
 function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.state==="loading")return root.append(tHead("Bonjour."),loadingCard()),root;
-  var fn=firstName();root.append(h("header",{class:"t-head",style:"margin-bottom:4px"},h("h1",{class:"t-h1"},fn?"Bonjour "+fn+".":"Bonjour."),h("p",{class:"t-lead"},"Trois espaces. Commence par celui que tu veux.")));
+  var fn=firstName(),nx=nextToLearn(),sans=rythmeMode()==="sans",due=sans?[]:dueIds(),st=startedIds(),ra=rangA(st),nj=daysUntil(ednDate());
+  var mins=Math.max(5,Math.round(due.reduce(function(t,id){return t+tNbQ(id)},0)*secPerQ()/60/5)*5);
+  var nxt=null;if(!due.length&&!sans){st.forEach(function(id){var pl=tPlan(id);if(pl&&pl.next&&(!nxt||pl.next.due<nxt))nxt=pl.next.due})}
+  var head=h("header",{class:"t-head t-home-h"},h("h1",{class:"t-h1"},fn?"Bonjour "+fn+".":"Bonjour."));
+  if(st.length)head.append(h("a",{class:"t-stats",href:"#suivi","aria-label":"Voir mon suivi"},
+    h("span",{},h("b",{},String(st.length)),(st.length>1?" items":" item")+" sur "+(progIds().length||EDN_ITEMS)),
+    ra!=null?h("span",{},h("b",{},pct(ra))," du rang A acquis"):null,nj>0?h("span",{},h("b",{},String(nj))," jours avant les EDN"):null,h("span",{class:"go"},"Mon suivi ›")));
+  else head.append(h("p",{class:"t-lead"},"Bienvenue sur Thalamus. Voici par où commencer."));
+  root.append(head);
   var sv=seanceEnCours();if(sv)root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Séance en cours. "),(sv.titre||"Séance")+" · "+plural(sv.qids.length,"question")),
     h("button",{class:"t-link",onclick:function(){if(!confirm("Abandonner cette séance ? Les réponses déjà données ne seront pas enregistrées."))return;LS.del("edn-seance");LS.del(examKey(["__seance"]));S.seanceSerie=null;render()}},"Abandonner"),h("a",{class:"t-btn sm",href:"#epreuve/__seance"},"Reprendre")));
   if(needBackup())root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Pense à sauvegarder tes données. "),"Elles ne sont enregistrées que dans ce navigateur ("+backupText()+")."),h("button",{class:"t-btn sm",onclick:exportData},"Sauvegarder")));
   add(root,sbNudge());
-  var nx=nextToLearn(),due=dueIds(),sans=rythmeMode()==="sans";var mins=Math.max(5,Math.round(due.reduce(function(t,id){return t+tNbQ(id)},0)*secPerQ()/60/5)*5);
-  var nxt=null;if(!due.length&&!sans){startedIds().forEach(function(id){var pl=tPlan(id);if(pl&&pl.next&&(!nxt||pl.next.due<nxt))nxt=pl.next.due})}
-  root.append(h("div",{class:"t-spaces"+(due.length?" compact":"")},
-    space({ill:ILL_APP,eb:nx?"1 nouvelle fiche":"Programme parcouru",t:"Apprendre",p:nx?"Découvre un nouvel item : "+clip(tTitre(nx),90).replace(/…$/,"")+(tTitre(nx).length>90?"…":"."):"Tu as ouvert toutes les fiches disponibles.",btn:nx?(tBank(nx)?h("div",{class:"row wrapok",style:"gap:12px"},h("a",{class:"t-btn",href:"#entrainement/apprendre"},"Synapse"),h("a",{class:"t-link",href:"#fiche/"+nx},"Lire la fiche")):h("a",{class:"t-btn",href:"#fiche/"+nx},"Lire la fiche")):h("a",{class:"t-btn",href:"#fiches"},"Voir les fiches")}),
-    space({navy:true,ill:ILL_REV,eb:sans?"Sans rythme":due.length?plural(due.length,"item")+" aujourd'hui":"Rien aujourd'hui",t:"Réviser",
-      p:sans?"Aucune échéance : reprends les fiches que tu veux.":due.length?"Leurs étapes "+uniq(due.map(function(id){return tPlan(id).next.lab})).slice(0,3).join(", ")+" tombent aujourd'hui. Environ "+mins+" minutes.":nxt?"Prochaine étape "+(daysUntil(nxt)===1?"demain":"le "+fdate(nxt,{day:"numeric",month:"long"}))+".":"Lis une première fiche : ses révisions se programment toutes seules.",
-      btn:sans?h("a",{class:"t-btn light",href:"#fiches/encours"},"Mes fiches en cours"):due.length?h("button",{class:"t-btn light",disabled:BQ.busy,onclick:function(){tGo(due[0])}},"Réviser"):h("a",{class:"t-btn light",href:"#fiches/encours"},"Mes fiches en cours")}),
-    space({ill:ILL_ENT,eb:"À la carte",t:"S'entraîner",p:"Une séance libre, un item précis ou une épreuve blanche.",btn:h("a",{class:"t-btn",href:"#entrainement"},"S'entraîner")})));
-  if(due.length){var done=0;var sec=h("section",{class:"t-card",id:"reviser"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Continuer tes révisions · "+plural(due.length,"fiche")+" aujourd'hui")));
+  /* La prochaine étape */
+  var H;
+  if(due.length){var d0=due[0],pl0=tPlan(d0);
+    H={ill:ILL_REV,eb:"Ta prochaine étape · "+(due.length>1?plural(due.length,"révision")+" aujourd'hui":"révision du jour"),
+      t:due.length>1?"Tes révisions du jour":tTitre(d0),
+      p:due.length>1?"Étapes "+uniq(due.map(function(id){return tPlan(id).next.lab})).slice(0,3).join(", ")+" sur "+plural(due.length,"item")+". Environ "+mins+" minutes. On commence par la plus ancienne.":"Item "+d0+" · étape "+pl0.next.lab+(pl0.next.relire?" : relis la fiche, puis fais la série.":" : fais la série, sans relire.")+" Environ "+mins+" minutes.",
+      acts:[h("button",{class:"t-btn light",disabled:BQ.busy,onclick:function(){tGo(d0)}},"Commencer")]}}
+  else if(nx){var bk=!!tBank(nx);
+    H={ill:ILL_APP,eb:"Ta prochaine étape · nouvel item",t:clip(tTitre(nx),100),
+      p:"Item "+nx+(tSpec(nx)?" · "+tSpec(nx):"")+". "+(bk?"Avec Synapse : un bloc de cours, puis ses questions, sur les rangs A et B.":"Lis la fiche : ses révisions se programment toutes seules."),
+      acts:bk?[h("button",{class:"t-btn light",disabled:BQ.busy,onclick:function(){apprLaunch(nx,false)}},"Lancer Synapse"),h("a",{class:"t-link",href:"#fiche/"+nx},"Lire la fiche d'abord")]:[h("a",{class:"t-btn light",href:"#fiche/"+nx},"Lire la fiche")]}}
+  else H={ill:ILL_ENT,eb:"Tout est à jour",t:"Rien de prévu aujourd'hui",p:nxt?"Prochaine révision "+(daysUntil(nxt)===1?"demain":"le "+fdate(nxt,{day:"numeric",month:"long"}))+". En attendant, une séance libre entretient ce que tu sais.":"Tu as ouvert toutes les fiches disponibles. Une séance libre entretient ce que tu sais.",
+    acts:[h("a",{class:"t-btn light",href:"#entrainement"},"S'entraîner")]};
+  root.append(h("section",{class:"t-next"},h("div",{class:"t-next-b"},h("div",{class:"t-eyebrow"},H.eb),h("h2",{class:H.t.length>60?"long":null},H.t),h("p",{},H.p),h("div",{class:"acts"},H.acts)),svg(H.ill)));
+  /* Révisions du jour, en détail */
+  if(due.length>1){var sec=h("section",{class:"t-card",id:"reviser"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Au programme aujourd'hui · "+plural(due.length,"fiche"))));
     due.forEach(function(id){var pl=tPlan(id),nq=tNbQ(id,pl);var bank=!!tBank(id);
       sec.append(h("div",{class:"t-cont"},picto(id,"lg",26),h("div",{class:"t-cont-t"},h("b",{class:"tt"},tTitre(id)),h("div",{class:"meta"},"Item "+id+" · ",h("b",{},pl.next.lab),bank?" · "+plural(nq,"question"):"",(pl.next.relire?" · relecture et série":"")," · ",whenTxt(pl.next.due)),ladderT(id,pl)),
         h("div",{class:"t-cont-a"},h("a",{class:"t-link",href:"#fiche/"+id},"Ouvrir la fiche"),bank?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){tStepLaunch(id)}},"Faire le QCM"):h("button",{class:"t-btn sm",onclick:function(){tRelu(id)}},"Relecture faite"))))});
     root.append(sec)}
-  var st=startedIds(),ra=rangA(st),nj=daysUntil(ednDate());
-  if(st.length)root.append(h("a",{class:"t-marks",href:"#suivi"},h("span",{},h("b",{},String(st.length)),(st.length>1?" items":" item")+" sur "+(progIds().length||EDN_ITEMS)),ra!=null?h("span",{},h("b",{},pct(ra))," du rang A acquis"):null,nj>0?h("span",{},h("b",{},String(nj))," jours avant les EDN"):null,h("span",{class:"go"},"Voir mon suivi")));
-  else root.append(h("p",{class:"small muted"},"Thalamus propose les "+(progIds().length||EDN_ITEMS)+" items du programme. Lis une fiche : ses révisions à J1, J7 et J30 se programment toutes seules. ",h("a",{href:"#guide"},"Lire le guide")));
+  /* Accès secondaires */
+  function tile(href,ico,t,sub){return h("a",{class:"t-tile",href:href},svg(ico),h("span",{class:"grow"},h("b",{},t),h("small",{},sub)),chev())}
+  var appSub=due.length&&nx?"Nouvel item : "+clip(tTitre(nx),70):"Synapse sur l'item de ton choix";
+  root.append(h("div",{class:"t-tiles"},tile("#entrainement/apprendre",ICO_APP,"Apprendre",appSub),tile("#entrainement",ICO_ENT,"S'entraîner","Séance libre, item précis ou épreuve blanche")));
+  if(!st.length)root.append(h("p",{class:"small muted"},"Thalamus couvre les "+(progIds().length||EDN_ITEMS)+" items du programme. Chaque fiche lue programme ses révisions à J1, J7 et J30. ",h("a",{href:"#guide"},"Lire le guide")));
   return root}
 
 /* ---- Filtre par spécialité (29/11), commun à Fiches et aux listes d'items de l'entraînement : S.spec ---- */
