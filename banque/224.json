@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "224-D01",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale M. L., 54 ans, comptable, venu pour un certificat médical. Il fume un paquet par jour, boit de l'alcool quotidiennement et pèse 88 kg pour 1,74 m. Il n'a pas d'antécédent médical ni de traitement. Après repos, avec un brassard adapté, la moyenne des deux dernières mesures est de 168/102 mmHg. Les chiffres étaient déjà élevés le mois précédent. Le reste de l'examen est normal.",
+   "questions": [
+    "224-0120",
+    "224-0121",
+    "224-0122",
+    "224-0123",
+    "224-0124"
+   ],
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "224-D02",
+   "type": "DP",
+   "enonce": "M. R., 52 ans, vous est adressé en consultation spécialisée pour une HTA évoluant depuis 6 ans. Malgré une hygiène de vie adaptée et une trithérapie par ARA2, inhibiteur calcique et diurétique thiazidique aux posologies maximales tolérées, sa pression artérielle reste à 168/102 mmHg en consultation. L'automesure donne une moyenne de 158/96 mmHg. La bonne prise du traitement a été vérifiée. Il ne consomme ni alcool, ni toxique, ni autre médicament.",
+   "questions": [
+    "224-0125",
+    "224-0126",
+    "224-0127",
+    "224-0128"
+   ],
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "224-D03",
+   "type": "KFP",
+   "enonce": "Aux urgences, vous prenez en charge M. B., 46 ans, hypertendu ayant interrompu son traitement, pour des céphalées et une baisse de la vision. La pression artérielle est à 228/136 mmHg. Le fond d'œil montre des hémorragies rétiniennes, des nodules cotonneux et un œdème papillaire. La créatininémie, normale il y a deux mois, est à 260 µmol/L. L'examen neurologique ne retrouve pas de déficit focal.",
+   "questions": [
+    "224-0129",
+    "224-0130",
+    "224-0131"
+   ],
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "224-D04",
+   "type": "TCS",
+   "enonce": "Vous suivez en médecine générale Mme D., 83 ans, autonome, vivant à domicile. Son HTA est traitée par un inhibiteur calcique dihydropyridine seul, correctement pris. La pression artérielle est à 166/86 mmHg en consultation et à 158/84 mmHg en automesure. Les consultations précédentes ne retrouvaient pas d'hypotension orthostatique. La kaliémie et la créatininémie sont normales. Elle n'a pas de cardiopathie connue.",
+   "questions": [
+    "224-0132",
+    "224-0133",
+    "224-0134"
+   ],
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "224-0001",
@@ -3322,7 +3382,7 @@
    "propositions": [
     {
      "l": "A",
-     "t": "patient assis ou allongé au repos depuis au moins cinq minutes",
+     "t": "repos d'au moins cinq minutes",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le repos d'au moins 5 minutes est requis."
@@ -3336,14 +3396,14 @@
     },
     {
      "l": "C",
-     "t": "tensiomètre électronique validé avec brassard adapté au bras",
+     "t": "tensiomètre validé et brassard adapté",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'appareil validé, de préférence électronique, avec brassard adapté."
     },
     {
      "l": "D",
-     "t": "première mesure aux deux bras avec choix du bras le plus élevé",
+     "t": "première mesure aux deux bras",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Si la différence de PAS dépasse 10 mmHg, on mesure au bras le plus élevé."
@@ -3370,7 +3430,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3589,14 +3648,14 @@
      "t": "ancien SCORE",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il ne prédisait que la mortalité cardiovasculaire."
+     "exp": "Faux. Le risque se calcule aujourd'hui avec SCORE2 ou, après 70 ans, SCORE2-OP."
     },
     {
      "l": "B",
      "t": "SCORE2-Diabetes",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il concerne le diabète de type 2."
+     "exp": "Faux. Le patient n'est pas diabétique ; la grille du sujet âgé est SCORE2-OP."
     },
     {
      "l": "C",
@@ -3627,7 +3686,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3953,42 +4011,42 @@
   },
   {
    "id": "224-0067",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Un patient diabétique de 60 ans a une HTA à 150/95 mmHg. Vous évaluez le risque de complications. De quoi dépend-il ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "chiffres tensionnels uniquement, indépendamment de toute autre donnée clinique",
+     "t": "chiffres tensionnels",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. D'autres éléments entrent en jeu, dont diabète et organes cibles."
     },
     {
      "l": "B",
-     "t": "présence de symptômes cliniques d'HTA au moment de la consultation",
+     "t": "symptômes d'HTA",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L'HTA est le plus souvent asymptomatique."
     },
     {
      "l": "C",
-     "t": "chiffres tensionnels, atteinte des organes cibles et risque cardiovasculaire global",
+     "t": "chiffres de PA, organes cibles et risque cardiovasculaire global",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le risque dépend de ces éléments, et d'une maladie cardiovasculaire préexistante ou pathologie à haut risque."
     },
     {
      "l": "D",
-     "t": "ancienneté de l'HTA seule, quels que soient les chiffres de pression",
+     "t": "ancienneté de l'HTA",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Les chiffres de PA comptent."
     },
     {
      "l": "E",
-     "t": "âge du patient exclusivement, sans tenir compte du terrain associé",
+     "t": "âge du patient",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Le risque dépend de plusieurs facteurs."
@@ -4007,15 +4065,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "224-apprentissage",
     "n": 21,
     "redacteur": "claude-sonnet-5.5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "224-0068",
@@ -4118,7 +4183,7 @@
      "t": "sténose athéromateuse de l'artère rénale",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle survient sur terrain athéromateux."
+     "exp": "Faux. L'association HTA et hypokaliémie oriente d'abord vers un hyperaldostéronisme."
     },
     {
      "l": "E",
@@ -4142,7 +4207,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -5427,7 +5491,7 @@
      "t": "inhibiteur calcique dihydropyridine",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Pas de contre-indication dans le tableau."
+     "exp": "Faux. Ses contre-indications sont relatives : tachyarythmie, insuffisance cardiaque non contrôlée."
     },
     {
      "l": "E",
@@ -5451,7 +5515,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -5971,7 +6034,7 @@
      "t": "antihypertenseur par voie sublinguale immédiatement",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ce n'est pas recommandé."
+     "exp": "Faux. L'imagerie cérébrale doit précéder toute baisse de la PA, qui se fait ensuite par voie intraveineuse."
     }
    ],
    "n_attendu": 0,
@@ -5988,7 +6051,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -6977,6 +7039,1221 @@
     "serie": "224-apprentissage",
     "n": 69,
     "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "224-0116",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine générale un homme de 48 ans, cadre commercial, fumeur, sans traitement. La pression artérielle, mesurée dans de bonnes conditions, est à 132/84 mmHg, comme lors de la consultation précédente. Il vous apporte son automesure : la moyenne de 18 mesures est à 144/91 mmHg. Quel est son profil tensionnel ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "normotension",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La normotension suppose des mesures normales en consultation et en ambulatoire, or l'automesure dépasse 135/85 mmHg."
+    },
+    {
+     "l": "B",
+     "t": "HTA blouse blanche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HTA blouse blanche associe une mesure élevée en consultation et une mesure ambulatoire normale, soit la situation inverse."
+    },
+    {
+     "l": "C",
+     "t": "HTA masquée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La mesure de consultation est sous 140/90 mmHg alors que l'automesure atteint ou dépasse 135/85 mmHg."
+    },
+    {
+     "l": "D",
+     "t": "HTA vraie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HTA vraie nécessite des chiffres élevés à la fois en consultation et en ambulatoire."
+    },
+    {
+     "l": "E",
+     "t": "HTA résistante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HTA résistante désigne une HTA non contrôlée malgré une trithérapie, alors que ce patient n'est pas traité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-04",
+    "rang": "A",
+    "libelle": "Savoir mesurer la pression artérielle"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les seuils d'HTA sont de 140/90 mmHg en consultation et de 135/85 mmHg en automesure. Le croisement des deux mesures définit quatre profils : normotension, HTA masquée, HTA blouse blanche et HTA vraie.",
+   "raisonnement": "Il faut appliquer à chaque mesure son propre seuil. Le piège est de s'arrêter aux chiffres normaux de consultation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0117",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous voyez en consultation une fillette de 6 ans pour son examen annuel. Elle n'a pas d'antécédent particulier et sa croissance est régulière. Vous allez mesurer sa pression artérielle. Quelles modalités retenez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "enfant allongé, au calme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La mesure se fait chez un enfant au calme et allongé."
+    },
+    {
+     "l": "B",
+     "t": "mesure au bras gauche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mesure se fait au bras droit, car en cas de coarctation aortique la pression brachiale gauche est faussement abaissée."
+    },
+    {
+     "l": "C",
+     "t": "mesure au bras droit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bras droit évite de sous-estimer la pression en cas de coarctation aortique."
+    },
+    {
+     "l": "D",
+     "t": "brassard le plus large disponible",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le brassard doit être adapté, couvrant environ les deux tiers de la hauteur du bras ; un brassard trop grand sous-estime la pression."
+    },
+    {
+     "l": "E",
+     "t": "tensiomètre validé chez l'enfant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'appareil doit être validé chez l'enfant (technique auscultatoire)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-22",
+    "rang": "A",
+    "libelle": "Connaître les modalités de mesure de la pression artérielle chez l'enfant"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après 3 ans, la pression artérielle est mesurée une fois par an. La mesure se fait chez l'enfant allongé et au calme, au bras droit, avec un appareil validé et un brassard adapté.",
+   "raisonnement": "Le côté et la taille du brassard sont les deux pièges : une erreur sur l'un ou l'autre peut faire méconnaître une HTA.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0118",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un homme de 71 ans pour une HTA confirmée, à 172/98 mmHg. L'ECG de repos montre un bloc auriculo-ventriculaire du 2e degré. Il n'a ni asthme ni signe d'insuffisance cardiaque. La kaliémie et la fonction rénale sont normales. Quels sont les 2 traitements formellement contre-indiqués chez ce patient ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bêtabloquant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bloc auriculo-ventriculaire du 2e ou 3e degré est une contre-indication absolue des bêtabloquants."
+    },
+    {
+     "l": "B",
+     "t": "inhibiteur calcique dihydropyridine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ses contre-indications sont relatives (tachyarythmie, insuffisance cardiaque non contrôlée) et ne comprennent pas le bloc auriculo-ventriculaire."
+    },
+    {
+     "l": "C",
+     "t": "vérapamil",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cet inhibiteur calcique non dihydropyridine est contre-indiqué en cas de bloc auriculo-ventriculaire du 2e ou 3e degré."
+    },
+    {
+     "l": "D",
+     "t": "inhibiteur de l'enzyme de conversion",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ses contre-indications absolues sont la grossesse et l'antécédent d'œdème angioneurotique sous cette classe."
+    },
+    {
+     "l": "E",
+     "t": "antagoniste du récepteur de l'angiotensine 2",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sa contre-indication absolue est la grossesse."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-224-15",
+    "rang": "A",
+    "libelle": "Connaître les principaux effets indésirables et contre-indications des traitements anti-hypertenseurs"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les bêtabloquants et les inhibiteurs calciques non dihydropyridines (vérapamil, diltiazem) ralentissent le cœur. Ils sont contre-indiqués en cas de bloc auriculo-ventriculaire du 2e ou 3e degré.",
+   "raisonnement": "La donnée discriminante est l'ECG. Il faut distinguer les deux familles d'inhibiteurs calciques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0119",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": null,
+   "enonce": "Parmi les éléments suivants, observés chez des adultes hypertendus, quels sont les 5 qui font rechercher une HTA secondaire ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge de 32 ans au diagnostic",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une HTA avant 40 ans est un signe d'orientation."
+    },
+    {
+     "l": "B",
+     "t": "âge de 63 ans au diagnostic",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'apparition avant 40 ans qui oriente ; la prévalence de l'HTA augmente avec l'âge."
+    },
+    {
+     "l": "C",
+     "t": "surcharge pondérale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un facteur environnemental aggravant de l'HTA essentielle."
+    },
+    {
+     "l": "D",
+     "t": "pression d'emblée à 194/116 mmHg",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une HTA d'emblée sévère, à partir de 180/110 mmHg, fait rechercher une cause."
+    },
+    {
+     "l": "E",
+     "t": "pression d'emblée à 152/94 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une HTA légère, sous le seuil de sévérité de 180/110 mmHg."
+    },
+    {
+     "l": "F",
+     "t": "kaliémie à 3,0 mmol/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'association d'une HTA et d'une hypokaliémie fait évoquer un hyperaldostéronisme."
+    },
+    {
+     "l": "G",
+     "t": "kaliémie à 4,2 mmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette kaliémie n'est pas abaissée et n'oriente pas vers une cause."
+    },
+    {
+     "l": "H",
+     "t": "tabagisme actif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il intervient dans le risque cardiovasculaire et justifie un sevrage, sans orienter vers une HTA secondaire."
+    },
+    {
+     "l": "I",
+     "t": "nodule surrénalien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait évoquer un hyperaldostéronisme primaire, un phéochromocytome ou un syndrome de Cushing."
+    },
+    {
+     "l": "J",
+     "t": "sédentarité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un facteur environnemental aggravant."
+    },
+    {
+     "l": "K",
+     "t": "HTA résistante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La résistance au traitement est une situation évocatrice d'HTA secondaire."
+    },
+    {
+     "l": "L",
+     "t": "effet blouse blanche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il correspond à une élévation limitée à la consultation et se confirme par mesure ambulatoire."
+    }
+   ],
+   "n_attendu": 5,
+   "objectif": {
+    "code": "OIC-224-08",
+    "rang": "A",
+    "libelle": "Connaître les signes d'orientation en faveur d'une HTA secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Environ 10 % des HTA de l'adulte sont secondaires. Les orientations principales sont l'âge inférieur à 40 ans, une HTA sévère d'emblée, une hypokaliémie, un nodule surrénalien et une HTA résistante.",
+   "raisonnement": "Il faut séparer les signes orientant vers une cause des facteurs aggravants et des facteurs de risque cardiovasculaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0120",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "224-D01",
+   "enonce": "Vous souhaitez confirmer l'HTA hors du cabinet par automesure, avec un appareil électronique validé au bras. Quel protocole prescrivez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "1 mesure matin et soir, pendant 3 jours de suite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce protocole ne donne que 6 mesures ; il en faut 3 à chaque moment."
+    },
+    {
+     "l": "B",
+     "t": "3 mesures le matin uniquement, pendant 3 jours de suite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il manque les 3 mesures du soir, et seules 9 valeurs seraient obtenues."
+    },
+    {
+     "l": "C",
+     "t": "3 mesures matin et soir, sur une seule journée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le recueil doit durer 3 jours de suite ; une journée ne donne que 6 mesures."
+    },
+    {
+     "l": "D",
+     "t": "3 mesures matin et soir, pendant 3 jours de suite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la règle des 3, qui fournit au moins 18 mesures."
+    },
+    {
+     "l": "E",
+     "t": "3 mesures à midi et le soir, pendant 3 jours de suite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les mesures se font le matin, avant le petit-déjeuner et les médicaments, et le soir avant le coucher."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-04",
+    "rang": "A",
+    "libelle": "Savoir mesurer la pression artérielle"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'automesure suit la règle des 3 : 3 mesures le matin, 3 le soir, 3 jours de suite, à quelques minutes d'intervalle. Le patient est assis, au repos, l'avant-bras posé sur une table. Le seuil d'HTA est de 135/85 mmHg.",
+   "raisonnement": "Les propositions ne diffèrent que par le nombre, le moment ou la durée. La moyenne doit porter sur au moins 18 mesures.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0121",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "224-D01",
+   "enonce": "La moyenne de 18 automesures est à 158/98 mmHg : l'HTA est confirmée. Parmi les examens suivants, lesquels font partie du bilan paraclinique initial minimal ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "kaliémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle oriente vers une HTA secondaire si elle est basse et sert de référence avant traitement."
+    },
+    {
+     "l": "B",
+     "t": "métanéphrines urinaires des 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce dosage est réservé à une suspicion de phéochromocytome."
+    },
+    {
+     "l": "C",
+     "t": "rapport protéinurie/créatininurie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche une atteinte rénale."
+    },
+    {
+     "l": "D",
+     "t": "écho-Doppler des artères rénales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est demandé devant une suspicion de sténose de l'artère rénale."
+    },
+    {
+     "l": "E",
+     "t": "ECG de repos",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche un retentissement cardiaque et sert de référence pour le suivi."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-06",
+    "rang": "A",
+    "libelle": "Connaître les examens complémentaires de première intention"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan minimal comprend natrémie et kaliémie, créatininémie avec débit de filtration estimé, glycémie à jeun, bilan lipidique à jeun, protéinurie rapportée à la créatininurie et ECG de repos.",
+   "raisonnement": "Les examens orientés vers une cause secondaire ne sont pas systématiques. Aucun signe d'orientation n'est présent ici.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0122",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "224-D01",
+   "enonce": "Avant de débuter le traitement, vous programmez un temps dédié pour explorer les représentations de M. L., l'informer loyalement, fixer les objectifs et décider avec lui d'un plan de soins personnalisé. Comment nomme-t-on cette consultation ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "consultation d'annonce",
+     "consultation d’annonce",
+     "consultation d annonce",
+     "la consultation d'annonce",
+     "une consultation d'annonce",
+     "d'annonce",
+     "annonce"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-224-13",
+    "rang": "A",
+    "libelle": "Connaître les objectifs de la consultation d'annonce"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une consultation d'annonce est nécessaire après la découverte d'une HTA. Elle explore le vécu du patient, l'informe, fixe les objectifs et recherche une décision médicale partagée pour favoriser l'adhésion.",
+   "raisonnement": "La description reprend les objectifs de ce temps qui suit la découverte de l'HTA.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0123",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "224-D01",
+   "enonce": "La consultation d'annonce a eu lieu et le bilan initial est normal. La pression artérielle en consultation est à 166/102 mmHg. M. L. n'a ni cardiopathie ni trouble du rythme. Outre les modifications du mode de vie, quelle stratégie proposez-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bithérapie à faible dose associant IEC et inhibiteur calcique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À partir de 160/100 mmHg, le traitement est débuté d'emblée, par une bithérapie à faible dose en une prise quotidienne."
+    },
+    {
+     "l": "B",
+     "t": "bithérapie à faible dose associant IEC et ARA2",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IEC et l'ARA2 sont des alternatives l'un de l'autre : on en choisit un, associé à un inhibiteur calcique ou à un thiazidique."
+    },
+    {
+     "l": "C",
+     "t": "bithérapie à faible dose associant bêtabloquant et thiazidique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bêtabloquant n'entre dans le traitement qu'en cas d'indication spécifique, absente ici."
+    },
+    {
+     "l": "D",
+     "t": "trithérapie associant IEC, inhibiteur calcique et thiazidique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La trithérapie correspond à l'étape suivante, si l'objectif n'est pas atteint."
+    },
+    {
+     "l": "E",
+     "t": "mesures hygiéno-diététiques seules pendant 3 à 6 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce délai concerne l'HTA légère à risque cardiovasculaire faible, et non une pression à partir de 160/100 mmHg."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-14",
+    "rang": "A",
+    "libelle": "Connaître la stratégie du traitement médicamenteux de l'HTA (voir item 330)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les médicaments sont débutés d'emblée si la pression atteint 160/100 mmHg ou si le risque cardiovasculaire est élevé. La première étape est une bithérapie à faible dose parmi IEC ou ARA2, inhibiteur calcique et thiazidique ou apparenté.",
+   "raisonnement": "Le niveau tensionnel suffit à trancher le moment d'introduction, quel que soit le risque. Il reste à choisir une association autorisée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0124",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "224-D01",
+   "enonce": "Vous revoyez M. L. un an plus tard. Le traitement est bien toléré et l'objectif tensionnel est atteint depuis plusieurs mois. Il n'a ni diabète, ni dyslipidémie, ni insuffisance rénale, ni cardiopathie, ni symptôme. Quel suivi planifiez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "consultation tous les 3 à 6 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le rythme après les 6 premiers mois lorsque l'objectif est atteint."
+    },
+    {
+     "l": "B",
+     "t": "créatininémie et protéinurie tous les 1 à 2 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la fréquence de la surveillance rénale."
+    },
+    {
+     "l": "C",
+     "t": "glycémie à jeun et bilan lipidique tous les 3 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cette fréquence s'applique en l'absence de diabète et de dyslipidémie."
+    },
+    {
+     "l": "D",
+     "t": "ECG à chaque consultation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ECG est répété tous les 3 à 5 ans, plus souvent en cas de symptômes ou de cardiopathie."
+    },
+    {
+     "l": "E",
+     "t": "arrêt du traitement après un an de contrôle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Lorsque l'objectif est atteint, le traitement est poursuivi."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-19",
+    "rang": "B",
+    "libelle": "Connaître le plan de soins à long terme et les modalités de suivi d'un patient atteint d'HTA"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les consultations sont mensuelles pendant les 6 premiers mois, puis espacées de 3 à 6 mois si l'objectif est atteint. La surveillance paraclinique porte sur le rein, la glycémie, les lipides et l'ECG, à des rythmes différents.",
+   "raisonnement": "Chaque examen a sa propre périodicité. Un bon contrôle n'autorise pas l'arrêt du traitement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0125",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "224-D02",
+   "enonce": "Comment qualifiez-vous cette HTA ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "HTA résistante",
+     "hypertension artérielle résistante",
+     "hypertension résistante",
+     "une HTA résistante",
+     "résistante"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-224-12",
+    "rang": "B",
+    "libelle": "Connaître la définition d'une HTA résistante"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'HTA résistante est une HTA non contrôlée malgré une hygiène de vie adaptée et une trithérapie à doses optimales comprenant un diurétique thiazidique. Elle constitue aussi un signe d'orientation vers une HTA secondaire.",
+   "raisonnement": "La non-maîtrise est confirmée hors du cabinet, avec une trithérapie à doses maximales, une hygiène de vie adaptée et une bonne adhésion. La pression reste sous le seuil de l'HTA sévère.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0126",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "224-D02",
+   "enonce": "Le diagnostic d'HTA résistante est retenu. En reprenant son dossier, vous notez une kaliémie à 3,1 mmol/L avant tout traitement antihypertenseur. Il rapporte des épisodes de faiblesse musculaire. Quelle cause évoquez-vous en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "phéochromocytome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est évoqué devant des sueurs, des céphalées et des palpitations."
+    },
+    {
+     "l": "B",
+     "t": "syndrome d'apnées du sommeil",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un facteur de résistance, mais il n'explique pas ici l'hypokaliémie."
+    },
+    {
+     "l": "C",
+     "t": "hyperaldostéronisme primaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypokaliémie associée à l'HTA et la faiblesse musculaire orientent vers cette cause."
+    },
+    {
+     "l": "D",
+     "t": "sténose de l'artère rénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une cause d'HTA secondaire, mais l'association hypokaliémie et faiblesse musculaire oriente d'abord vers l'hyperaldostéronisme."
+    },
+    {
+     "l": "E",
+     "t": "syndrome de Cushing",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun signe de Cushing n'est rapporté ; le tableau oriente vers un hyperaldostéronisme."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-08",
+    "rang": "A",
+    "libelle": "Connaître les signes d'orientation en faveur d'une HTA secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une HTA avec hypokaliémie, on évoque un hyperaldostéronisme. L'interrogatoire recherche des antécédents d'hypokaliémie, des épisodes de faiblesse musculaire ou de tétanie.",
+   "raisonnement": "L'hypokaliémie précède tout traitement : elle ne peut pas être attribuée au diurétique thiazidique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0127",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "224-D02",
+   "enonce": "Vous suspectez un hyperaldostéronisme primaire. Quels sont les 2 examens adaptés à cette orientation ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rénine et aldostérone en condition standardisée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'exploration hormonale de l'hyperaldostéronisme primaire."
+    },
+    {
+     "l": "B",
+     "t": "métanéphrines et normétanéphrines libres plasmatiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles explorent un phéochromocytome ou un paragangliome."
+    },
+    {
+     "l": "C",
+     "t": "cortisol libre urinaire des 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il explore un syndrome de Cushing."
+    },
+    {
+     "l": "D",
+     "t": "aldostéronurie des 24 heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie de l'exploration de l'hyperaldostéronisme primaire."
+    },
+    {
+     "l": "E",
+     "t": "test de freinage minute",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est utilisé devant une suspicion de syndrome de Cushing."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-224-10",
+    "rang": "B",
+    "libelle": "Connaître la démarche diagnostique en cas de suspicion d'HTA secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les examens sont choisis selon l'orientation clinique, avec le recours à un spécialiste. L'hyperaldostéronisme primaire s'explore par la rénine et l'aldostérone en condition standardisée et par l'aldostéronurie des 24 heures.",
+   "raisonnement": "Chaque dosage proposé correspond à une cause endocrinienne différente : il faut les apparier correctement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0128",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "224-D02",
+   "enonce": "L'hyperaldostéronisme primaire est confirmé et un traitement par spironolactone est débuté. Quels effets indésirables de ce médicament recherchez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "toux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La toux est un effet indésirable des inhibiteurs de l'enzyme de conversion."
+    },
+    {
+     "l": "B",
+     "t": "hyperkaliémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un effet indésirable fréquent, qui impose de surveiller la kaliémie."
+    },
+    {
+     "l": "C",
+     "t": "bradycardie sinusale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est liée aux bêtabloquants et aux inhibiteurs calciques non dihydropyridines."
+    },
+    {
+     "l": "D",
+     "t": "gynécomastie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un effet indésirable caractéristique de la spironolactone."
+    },
+    {
+     "l": "E",
+     "t": "hyperglycémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie des effets des diurétiques thiazidiques."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-15",
+    "rang": "A",
+    "libelle": "Connaître les principaux effets indésirables et contre-indications des traitements anti-hypertenseurs"
+   },
+   "hors_objectifs": null,
+   "contexte": "La spironolactone est un antagoniste des récepteurs minéralocorticoïdes. Ses effets fréquents sont l'hyperkaliémie, la gynécomastie et la dysménorrhée.",
+   "raisonnement": "Les distracteurs sont des effets réels d'autres antihypertenseurs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0129",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "224-D03",
+   "enonce": "Quelle forme particulière d'urgence hypertensive diagnostiquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "HTA maligne",
+     "hypertension artérielle maligne",
+     "hypertension maligne",
+     "une HTA maligne",
+     "maligne"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-224-11",
+    "rang": "A",
+    "libelle": "Reconnaître une urgence hypertensive et une HTA maligne"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'HTA maligne est une forme d'urgence hypertensive avec atteinte artériolaire sévère. Elle associe une HTA sévère à un retentissement ischémique : rétinopathie, encéphalopathie, insuffisance rénale rapidement progressive ou hypertrophie ventriculaire gauche marquée.",
+   "raisonnement": "La pression très élevée, la rétinopathie avec œdème papillaire et l'insuffisance rénale d'installation rapide signent cette forme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0130",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "224-D03",
+   "enonce": "Le diagnostic d'HTA maligne est retenu. Quels sont les 5 éléments de votre prise en charge à ce stade ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hospitalisation en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Toute urgence hypertensive est hospitalisée."
+    },
+    {
+     "l": "B",
+     "t": "retour à domicile avec consultation rapide",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette conduite concerne la crise hypertensive, sans souffrance viscérale."
+    },
+    {
+     "l": "C",
+     "t": "antihypertenseur intraveineux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La pression est abaissée progressivement par voie intraveineuse."
+    },
+    {
+     "l": "D",
+     "t": "normalisation immédiate de la pression",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La baisse de la pression doit être progressive."
+    },
+    {
+     "l": "E",
+     "t": "perfusion de sérum salé isotonique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La réhydratation par sérum salé isotonique fait partie du traitement de l'HTA maligne."
+    },
+    {
+     "l": "F",
+     "t": "restriction hydrosodée stricte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'HTA maligne appelle au contraire une réhydratation par sérum salé isotonique."
+    },
+    {
+     "l": "G",
+     "t": "introduction d'un IEC ou ARA2",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est recommandée dans l'HTA maligne."
+    },
+    {
+     "l": "H",
+     "t": "automesure tensionnelle sur 3 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle sert à confirmer une HTA hors urgence et retarderait la prise en charge."
+    },
+    {
+     "l": "I",
+     "t": "MAPA des 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La confirmation ambulatoire n'a pas sa place devant une souffrance viscérale."
+    },
+    {
+     "l": "J",
+     "t": "surveillance rapprochée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est nécessaire pendant la baisse tensionnelle."
+    },
+    {
+     "l": "K",
+     "t": "mise au calme comme seul traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mise au calme s'inscrit dans la prise en charge de la crise hypertensive."
+    },
+    {
+     "l": "L",
+     "t": "angioplastie des artères rénales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune sténose n'est documentée ; l'angioplastie se discute dans des situations précises de sténose."
+    }
+   ],
+   "n_attendu": 5,
+   "objectif": {
+    "code": "OIC-224-18",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge d'une urgence hypertensive"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'urgence hypertensive impose une hospitalisation, une baisse progressive de la pression par antihypertenseurs intraveineux et une surveillance rapprochée. Dans l'HTA maligne s'ajoutent la réhydratation par sérum salé isotonique et un IEC ou un ARA2.",
+   "raisonnement": "Il faut écarter les mesures de la crise hypertensive, les examens de confirmation et les gestes sans indication démontrée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0131",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "224-D03",
+   "enonce": "Quelques heures après le début du traitement, M. B. présente brutalement une hémiparésie droite. La pression artérielle est à 196/114 mmHg. Quelle est votre priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "intensification immédiate du traitement antihypertenseur intraveineux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Devant un déficit focal, on ne baisse pas davantage la pression avant l'imagerie cérébrale."
+    },
+    {
+     "l": "B",
+     "t": "baisse rapide de la pression sous 130/80 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La baisse rapide est à proscrire et l'imagerie doit précéder toute baisse."
+    },
+    {
+     "l": "C",
+     "t": "imagerie cérébrale avant de poursuivre la baisse tensionnelle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'imagerie est attendue pour ne pas méconnaître un accident vasculaire cérébral."
+    },
+    {
+     "l": "D",
+     "t": "relais par une bithérapie orale à faible dose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce schéma concerne l'HTA chronique et non une urgence avec déficit neurologique."
+    },
+    {
+     "l": "E",
+     "t": "poursuite de la baisse avec imagerie différée à 48 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'imagerie cérébrale doit être obtenue avant de baisser la pression."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-224-18",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge d'une urgence hypertensive"
+   },
+   "hors_objectifs": null,
+   "contexte": "La baisse progressive de la pression par voie intraveineuse connaît une exception : le déficit neurologique focal. Il faut alors attendre l'imagerie cérébrale avant de baisser la pression.",
+   "raisonnement": "La donnée nouvelle change la priorité : le chiffre tensionnel ne doit pas conduire à agir avant l'imagerie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0132",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "224-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "ajouter un ARA2",
+    "information": "le rapport protéinurie/créatininurie révèle une protéinurie",
+    "echelle": "traitement",
+    "panel": [
+     0,
+     0,
+     1,
+     6,
+     13
+    ]
+   },
+   "objectif": {
+    "code": "OIC-224-16",
+    "rang": "B",
+    "libelle": "Connaître les situations cliniques particulières pouvant orienter le choix du traitement anti-hypertenseur"
+   },
+   "hors_objectifs": null,
+   "contexte": "En cas de protéinurie ou d'insuffisance rénale, les IEC et les ARA2 sont les molécules préférentielles. Après 80 ans, la limite est de 3 antihypertenseurs.",
+   "raisonnement": "La pression reste au-dessus de l'objectif sous une seule molécule. La découverte d'une protéinurie renforce nettement l'intérêt d'un ARA2.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0133",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "224-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "ajouter un ARA2",
+    "information": "elle a un asthme connu de longue date",
+    "echelle": "traitement",
+    "panel": [
+     0,
+     1,
+     17,
+     2,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-224-15",
+    "rang": "A",
+    "libelle": "Connaître les principaux effets indésirables et contre-indications des traitements anti-hypertenseurs"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'asthme est une contre-indication absolue des bêtabloquants. Les contre-indications des ARA2 sont la grossesse et, de façon relative, l'hyperkaliémie supérieure à 5,5 mmol/L et l'absence de contraception efficace chez la femme en âge de procréer.",
+   "raisonnement": "L'information concerne une autre classe que celle envisagée : elle ne modifie pas l'indication de l'ARA2.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "224-0134",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "224-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "ajouter un second antihypertenseur",
+    "information": "ce jour, la PAS chute de 30 mmHg à 1 et 3 minutes debout, avec des vertiges",
+    "echelle": "traitement",
+    "panel": [
+     14,
+     5,
+     1,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-224-17",
+    "rang": "A",
+    "libelle": "Connaître les particularités du traitement anti-hypertenseur du sujet âgé de plus de 80 ans"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après 80 ans, l'objectif tensionnel est adapté à la tolérance, sans hypotension orthostatique. Une baisse de la PAS d'au moins 20 mmHg au passage debout définit cette hypotension.",
+   "raisonnement": "Une chute symptomatique de 30 mmHg traduit une mauvaise tolérance. Renforcer le traitement devient nettement moins indiqué, malgré des chiffres au-dessus de l'objectif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "224-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

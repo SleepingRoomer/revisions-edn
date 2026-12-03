@@ -69,6 +69,65 @@
     "serie": "218-J30",
     "bloc": "KFP1"
    }
+  },
+  {
+   "id": "218-D04",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine interne M. L., 64 ans, adressé par son rhumatologue avant une corticothérapie pour une polyarthrite rhumatoïde. Les PNE sont à 900/mm³. Sur les hémogrammes des dix dernières années, ils oscillent entre 600 et 1 300/mm³. Il a travaillé trois ans en Asie il y a vingt-cinq ans. Il décrit des épisodes de diarrhée, sans prurit anal ni anneaux dans les selles. Il n'a débuté aucun médicament récemment.",
+   "questions": [
+    "218-0102",
+    "218-0103",
+    "218-0104",
+    "218-0105",
+    "218-0106"
+   ],
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "218-D05",
+   "type": "DP",
+   "enonce": "Vous prenez en charge aux urgences Mme R., 56 ans, pour une fièvre à 39 °C et une éruption évoluant depuis trois jours. Elle prend de l'allopurinol depuis quatre semaines et n'a jamais voyagé en zone tropicale. L'examen retrouve une érythrodermie, un œdème du visage et des adénopathies cervicales et axillaires. Les PNE sont à 2 600/mm³, alors que l'hémogramme réalisé deux mois auparavant était normal. Les transaminases sont à six fois la normale.",
+   "questions": [
+    "218-0107",
+    "218-0108",
+    "218-0109",
+    "218-0110"
+   ],
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "218-D06",
+   "type": "KFP",
+   "enonce": "Vous recevez aux urgences M. D., 47 ans, pour une dyspnée, une douleur thoracique et une fièvre. Un asthme sévère est apparu il y a quatre ans, accompagné d'une polypose nasosinusienne. Il tolère l'aspirine. Depuis un mois, il a maigri et ne parvient plus à relever le pied gauche. Les PNE sont à 5 200/mm³ et la CRP est élevée. Il n'a débuté aucun nouveau médicament.",
+   "questions": [
+    "218-0111",
+    "218-0112",
+    "218-0113"
+   ],
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "218-D07",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation de médecine générale M. T., 34 ans, suivi pour une rhinite allergique. Un bilan réalisé pour une fatigue retrouve des PNE à 900/mm³, confirmés sur un second hémogramme. Il n'a débuté aucun médicament récemment. L'examen clinique est sans particularité.",
+   "questions": [
+    "218-0114",
+    "218-0115",
+    "218-0116"
+   ],
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "bloc": "TCS1"
+   }
   }
  ],
  "questions": [
@@ -3507,14 +3566,14 @@
   },
   {
    "id": "218-0054",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous recevez en consultation un homme de 52 ans dont un premier hémogramme systématique retrouve 8,0 G/L de leucocytes dont 0,8 G/L de polynucléaires éosinophiles, sans symptôme particulier. Quelle démarche immédiate permet d'affirmer cette éosinophilie ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "dosage isolé du pourcentage",
+     "t": "interprétation du pourcentage isolé",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Seul le nombre absolu compte et jamais le pourcentage, et la persistance doit être vérifiée sur un second hémogramme."
@@ -3561,15 +3620,22 @@
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "218-apprentissage",
     "n": 2,
     "redacteur": "Gemini 4 Neon"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "218-0055",
@@ -3687,7 +3753,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous prenez en charge un patient de 58 ans présentant un lymphome de Hodgkin compliqué d'une éosinophilie réactionnelle à 4,5 G/L. Quelle cytokine, la plus spécifique de la lignée éosinophile, stimule la production médullaire de ces cellules ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3707,14 +3772,13 @@
     "libelle": "Connaître le rôle délétère de l'excès d'éosinophiles"
    },
    "hors_objectifs": null,
-   "contexte": "Les polynucléaires éosinophiles sont produits dans la moelle osseuse sous l'effet de l'interleukine 5 (cytokine la plus spécifique de la lignée), de l'interleukine 3 et de facteurs de croissance. Une sécrétion tumorale ou lymphocytaire T d'interleukine 5 explique de nombreuses éosinophilies réactionnelles majeures.",
+   "contexte": "Les polynucléaires éosinophiles sont produits dans la moelle osseuse sous l'effet de l'interleukine 5 (cytokine la plus spécifique de la lignée), de l'interleukine 3 et d'un facteur de croissance. Les cancers et hémopathies donnent une éosinophilie réactionnelle par production tumorale d'interleukine 5 ; le SHE lymphoïde est lié à un clone T sécrétant de l'interleukine 5.",
    "raisonnement": "L'interleukine 5 est la cytokine clé de l'éosinopoïèse, impliquée aussi bien dans les éosinophilies réactionnelles paranéoplasiques que dans le syndrome hyperéosinophilique lymphoïde.",
    "remarque": "",
    "src": [
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -4716,14 +4780,13 @@
     "libelle": "Savoir identifier un syndrome hyperéosinophilique"
    },
    "hors_objectifs": null,
-   "contexte": "Dans la démarche diagnostique d'une éosinophilie, les causes fréquentes (helminthoses, atopie, médicaments, cancers, VIH) doivent être recherchées en premier. L'exploration médullaire et le diagnostic de syndrome hyperéosinophilique ne s'envisagent qu'après un bilan négatif et une évolution d'au moins 6 mois.",
+   "contexte": "Dans la démarche diagnostique d'une éosinophilie, les causes fréquentes (helminthoses, atopie, médicaments, cancers, VIH) doivent être recherchées en premier ; l'exploration médullaire ne vient qu'après un bilan négatif. Le syndrome hyperéosinophilique suppose une hyperéosinophilie supérieure à 1 500/mm³, inexpliquée après exclusion des causes connues, depuis au moins 6 mois.",
    "raisonnement": "Le piège est de poser un diagnostic de SHE trop précocement ou de prescrire des corticoïdes avant d'avoir écarté une parasitose tropicale.",
    "remarque": "",
    "src": [
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -5726,7 +5789,7 @@
      "t": "maladie de Kimura",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La maladie de Kimura est une maladie d'organe cutanée rare qui n'est pas l'étiologie prioritaire devant une adénopathie sus-claviculaire avec prurit et syndrome inflammatoire."
+     "exp": "Faux. La maladie de Kimura est une maladie d'organe à expression cutanée, qui n'explique pas une adénopathie avec prurit et syndrome inflammatoire."
     },
     {
      "l": "B",
@@ -5747,7 +5810,7 @@
      "t": "lymphome de Hodgkin",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le lymphome de Hodgkin est une cause classique d'éosinophilie non parasitaire, typiquement associée à un prurit, un syndrome inflammatoire et des adénopathies."
+     "exp": "Vrai. Le lymphome de Hodgkin, avec prurit, donne une éosinophilie réactionnelle ; un syndrome inflammatoire doit faire évoquer un cancer ou une hémopathie."
     },
     {
      "l": "E",
@@ -5771,7 +5834,6 @@
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -6215,6 +6277,1216 @@
     "serie": "218-apprentissage",
     "n": 45,
     "redacteur": "Gemini 4 Neon"
+   }
+  },
+  {
+   "id": "218-0098",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Parmi les résultats d'hémogramme suivants, chacun confirmé sur un second prélèvement, lequel correspond à une éosinophilie modérée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "leucocytes à 4 G/L dont 10 % d'éosinophiles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le nombre absolu est de 0,4 G/L, soit 400/mm³ : il n'y a pas d'éosinophilie, malgré un pourcentage élevé."
+    },
+    {
+     "l": "B",
+     "t": "leucocytes à 10 G/L dont 8 % d'éosinophiles",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le nombre absolu est de 0,8 G/L, soit 800/mm³, compris entre 500 et 1 500/mm³."
+    },
+    {
+     "l": "C",
+     "t": "leucocytes à 20 G/L dont 12 % d'éosinophiles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le nombre absolu est de 2,4 G/L, soit plus de 1 500/mm³ : il s'agit d'une éosinophilie majeure."
+    },
+    {
+     "l": "D",
+     "t": "leucocytes à 3 G/L dont 15 % d'éosinophiles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le nombre absolu est de 0,45 G/L, soit 450/mm³, sous le seuil de 500/mm³."
+    },
+    {
+     "l": "E",
+     "t": "leucocytes à 16 G/L dont 11 % d'éosinophiles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le nombre absolu est de 1,76 G/L, soit plus de 1 500/mm³ : l'éosinophilie est majeure."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de l'éosinophilie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'éosinophilie est définie par un nombre de polynucléaires éosinophiles supérieur à 500/mm³, persistant sur plusieurs hémogrammes. Elle est modérée entre 500 et 1 500/mm³ et majeure au-delà.",
+   "raisonnement": "Il faut multiplier le nombre de leucocytes par le pourcentage d'éosinophiles. Le piège est de juger sur le pourcentage, qui n'a aucune valeur diagnostique.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0099",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de pneumologie une femme de 41 ans, asthmatique, suivie en ORL pour une polypose nasosinusienne. Elle a présenté une crise d'asthme sévère deux heures après la prise d'ibuprofène pour des céphalées. Les PNE sont à 800/mm³. Elle n'a ni altération de l'état général ni infiltrat pulmonaire. Quel syndrome évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "syndrome de Fernand Widal",
+     "le syndrome de Fernand Widal",
+     "Fernand Widal",
+     "syndrome de Widal",
+     "le syndrome de Widal",
+     "Widal"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-218-06",
+    "rang": "B",
+    "libelle": "Connaître les pathologies à évoquer face à une éosinophilie dans un contexte d'asthme"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une éosinophilie associée à un asthme, on évoque le syndrome de Fernand Widal, la GEPA, l'aspergillose bronchopulmonaire allergique, le syndrome de Löffler et la maladie de Carrington. Le syndrome de Fernand Widal associe polypose nasosinusienne, asthme et intolérance à l'aspirine et aux AINS.",
+   "raisonnement": "La crise déclenchée par un AINS chez une patiente asthmatique avec polypose complète la triade. L'absence d'altération de l'état général et d'infiltrat n'oriente pas vers une vascularite.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0100",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les parasitoses suivantes, lesquelles sont responsables d'une éosinophilie sanguine ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "toxocarose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une helminthose, cause d'éosinophilie forte chez un patient n'ayant pas voyagé."
+    },
+    {
+     "l": "B",
+     "t": "giardiose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'un protozoaire intraluminal, qui ne donne pas d'éosinophilie."
+    },
+    {
+     "l": "C",
+     "t": "anguillulose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cette helminthose donne une éosinophilie oscillante qui peut persister des années."
+    },
+    {
+     "l": "D",
+     "t": "amœbose intestinale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'amœbose est due à un protozoaire intraluminal, qui n'entraîne pas d'éosinophilie."
+    },
+    {
+     "l": "E",
+     "t": "paludisme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le paludisme ne donne pas d'éosinophilie, même après un séjour tropical."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-03",
+    "rang": "A",
+    "libelle": "Savoir que parmi les parasitoses ce sont essentiellement les helminthoses qui en sont responsables"
+   },
+   "hors_objectifs": null,
+   "contexte": "Parmi les parasites, ce sont les helminthes qui provoquent une éosinophilie, surtout en phase d'invasion et de migration tissulaire. Les protozoaires intraluminaux, la toxoplasmose et le paludisme n'en donnent pas.",
+   "raisonnement": "Il suffit de classer chaque agent en helminthe ou protozoaire. Le piège est de retenir une parasitose digestive ou tropicale sur le seul contexte.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0101",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": null,
+   "enonce": "Vous suivez en médecine interne un homme de 52 ans ayant des PNE à 4 500/mm³ depuis huit mois. Le bilan des causes connues est négatif. Quels sont les 4 éléments qui orienteraient vers une forme clonale ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "splénomégalie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La splénomégalie est un argument en faveur d'une forme clonale."
+    },
+    {
+     "l": "B",
+     "t": "élévation de la CRP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un syndrome inflammatoire fait chercher une maladie de système, un cancer ou une hémopathie, mais ne constitue pas un argument de clonalité."
+    },
+    {
+     "l": "C",
+     "t": "vitamine B12 élevée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'élévation de la vitamine B12 fait partie des arguments de clonalité."
+    },
+    {
+     "l": "D",
+     "t": "rhinite allergique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle oriente vers une atopie, qui donne une éosinophilie en général inférieure à 1 000/mm³."
+    },
+    {
+     "l": "E",
+     "t": "thrombose veineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un retentissement possible de toute éosinophilie, quelle que soit sa cause."
+    },
+    {
+     "l": "F",
+     "t": "tryptase élevée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'élévation de la tryptase est un argument en faveur d'une forme clonale."
+    },
+    {
+     "l": "G",
+     "t": "évolution depuis plus de six mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette durée entre dans la définition du syndrome hyperéosinophilique, sans préjuger de la clonalité."
+    },
+    {
+     "l": "H",
+     "t": "polypose nasosinusienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle oriente vers un syndrome de Fernand Widal ou une GEPA dans un contexte d'asthme."
+    },
+    {
+     "l": "I",
+     "t": "corticorésistance",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une absence de réponse aux corticoïdes oriente vers une forme clonale."
+    },
+    {
+     "l": "J",
+     "t": "prurit anal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il évoque une oxyurose, surtout chez l'enfant."
+    },
+    {
+     "l": "K",
+     "t": "intolérance aux anti-inflammatoires non stéroïdiens",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du syndrome de Fernand Widal."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-218-05",
+    "rang": "B",
+    "libelle": "Savoir évoquer le diagnostic d'éosinophilie clonale"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un syndrome hyperéosinophilique est une éosinophilie supérieure à 1 500/mm³, inexpliquée depuis au moins six mois après exclusion des causes connues. Les arguments de clonalité sont la splénomégalie, l'élévation de la vitamine B12 et/ou de la tryptase et la corticorésistance.",
+   "raisonnement": "Il faut distinguer ce qui définit le syndrome hyperéosinophilique, ce qui traduit son retentissement et ce qui oriente vers un clone. Seule cette dernière catégorie est demandée.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0102",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "218-D04",
+   "enonce": "Quelle parasitose est la plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "toxocarose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'observe sans voyage et n'explique pas ici le lien avec le séjour ancien et l'évolution oscillante sur des années."
+    },
+    {
+     "l": "B",
+     "t": "oxyurose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle donne une éosinophilie modérée avec prurit anal, absent chez ce patient."
+    },
+    {
+     "l": "C",
+     "t": "anguillulose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une éosinophilie oscillante persistant des années, des troubles digestifs et un séjour tropical même ancien sont évocateurs."
+    },
+    {
+     "l": "D",
+     "t": "giardiose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce protozoaire intraluminal peut concerner le tube digestif mais ne donne pas d'éosinophilie."
+    },
+    {
+     "l": "E",
+     "t": "taeniasis",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'accompagne de dyspepsie et d'anneaux dans les selles, après consommation de bœuf cru."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-03",
+    "rang": "A",
+    "libelle": "Savoir que parmi les parasitoses ce sont essentiellement les helminthoses qui en sont responsables"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'anguillulose, due à Strongyloides stercoralis, donne une éosinophilie oscillante qui persiste des années par auto-infestation. Tout séjour ancien en zone d'endémie doit être pris en compte.",
+   "raisonnement": "L'ancienneté du séjour ne doit pas faire écarter une parasitose. La diarrhée ne suffit pas à retenir une parasitose digestive qui ne donne pas d'éosinophilie.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0103",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "218-D04",
+   "enonce": "Vous évoquez une anguillulose. Quels examens demandez-vous pour rechercher spécifiquement ce parasite ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sérologie de l'anguillulose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La sérologie de l'anguillulose fait partie des sérologies parasitaires les plus contributives."
+    },
+    {
+     "l": "B",
+     "t": "scotch-test anal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il sert à la recherche de l'oxyure."
+    },
+    {
+     "l": "C",
+     "t": "examen des selles avec technique de concentration spécifique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La recherche de l'anguillule dans les selles nécessite une technique de concentration spécifique."
+    },
+    {
+     "l": "D",
+     "t": "examen parasitologique des urines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est destiné à la recherche de Schistosoma haematobium."
+    },
+    {
+     "l": "E",
+     "t": "biopsie musculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est utile en cas de suspicion de trichinellose, avec fièvre, œdèmes et myalgies."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-15",
+    "rang": "B",
+    "libelle": "Connaître les examens paracliniques de première intention à demander en cas d'éosinophilie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic des parasitoses repose sur les sérologies et les examens parasitologiques adaptés au parasite recherché. L'anguillule impose une technique de concentration spécifique sur les selles.",
+   "raisonnement": "Chaque proposition correspond à la recherche d'un parasite précis. Seules la sérologie dédiée et la technique spécifique sur les selles visent l'anguillule.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0104",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "218-D04",
+   "enonce": "M. L. s'étonne qu'un parasite acquis il y a vingt-cinq ans puisse encore être en cause. Quel mécanisme explique cette persistance ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "auto-infestation",
+     "l'auto-infestation",
+     "autoinfestation",
+     "auto infestation",
+     "l'autoinfestation"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-218-12",
+    "rang": "B",
+    "libelle": "Connaître les principales étiologies parasitaires des éosinophilies chez un patient ayant séjourné en zone tropicale/hors France métropolitaine"
+   },
+   "hors_objectifs": null,
+   "contexte": "Strongyloides stercoralis peut se maintenir chez son hôte pendant des années grâce à l'auto-infestation. L'éosinophilie est alors oscillante et persistante.",
+   "raisonnement": "La question porte sur le cycle du parasite chez l'hôte et non sur une nouvelle contamination. Aucun nouveau séjour n'est nécessaire pour expliquer la persistance.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0105",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "218-D04",
+   "enonce": "La sérologie et les examens des selles sont en cours. Le rhumatologue souhaite débuter rapidement la corticothérapie. Quelle stratégie proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "corticothérapie immédiate, antiparasitaire si les résultats sont positifs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La corticothérapie expose à une anguillulose maligne : le traitement antiparasitaire doit la précéder sans dépendre des résultats."
+    },
+    {
+     "l": "B",
+     "t": "corticothérapie à faible dose avec surveillance des éosinophiles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les corticoïdes sont contre-indiqués en cas d'helminthose, et la surveillance des PNE ne protège pas de l'hyperinfestation."
+    },
+    {
+     "l": "C",
+     "t": "traitement antiparasitaire avant toute corticothérapie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est systématique avant des corticoïdes chez un patient ayant séjourné en zone tropicale."
+    },
+    {
+     "l": "D",
+     "t": "corticothérapie immédiate, antiparasitaire en cas de hausse des éosinophiles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Attendre une modification de l'hémogramme expose à la forme maligne ; l'antiparasitaire est donné au préalable."
+    },
+    {
+     "l": "E",
+     "t": "corticothérapie première, antiparasitaire à son arrêt",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ordre est inverse : le traitement antiparasitaire précède les corticoïdes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-09",
+    "rang": "A",
+    "libelle": "Identifier les situations d'urgence en présence d'une éosinophilie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les corticoïdes sont contre-indiqués en cas d'helminthose en raison du risque d'hyperinfestation. Chez tout patient ayant séjourné en zone tropicale, un traitement antiparasitaire précède systématiquement la corticothérapie.",
+   "raisonnement": "Le danger est l'anguillulose maligne sous corticoïdes. L'urgence rhumatologique ne doit pas faire inverser l'ordre des traitements.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0106",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "218-D04",
+   "enonce": "Cette éosinophilie étant chronique, vous recherchez une fibrose endomyocardique. Quels sont les 2 examens à réaliser ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "radiographie thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle participe à l'évaluation de la gravité, mais le bilan de la fibrose endomyocardique repose sur l'ECG et l'échocardiographie."
+    },
+    {
+     "l": "B",
+     "t": "électrocardiogramme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ECG fait partie du bilan du retentissement cardiaque."
+    },
+    {
+     "l": "C",
+     "t": "dosage des CK",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il appartient au bilan de première intention mais ne constitue pas le bilan de la fibrose endomyocardique."
+    },
+    {
+     "l": "D",
+     "t": "échocardiographie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche l'atteinte endomyocardique, responsable d'une cardiomyopathie restrictive."
+    },
+    {
+     "l": "E",
+     "t": "scanner thoraco-abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il sert à l'enquête étiologique, notamment à la recherche d'un cancer ou d'une hémopathie."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-218-08",
+    "rang": "B",
+    "libelle": "Connaître les principaux retentissements viscéraux d'une éosinophilie chronique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La fibrose endomyocardique est la complication la plus redoutée de l'éosinophilie. Cette cardiomyopathie restrictive est souvent irréversible et mortelle ; son bilan comprend un ECG et une échocardiographie.",
+   "raisonnement": "Le retentissement se recherche dans toute éosinophilie chronique, même modérée. Il faut distinguer les examens du retentissement cardiaque de ceux de l'enquête étiologique.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0107",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "218-D05",
+   "enonce": "Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome de Sézary",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il associe érythrodermie et adénopathies, mais le tableau fébrile aigu avec œdème du visage et atteinte hépatique après un médicament évoque une autre cause."
+    },
+    {
+     "l": "B",
+     "t": "granulomatose éosinophilique avec polyangéite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient sur un asthme sévère d'apparition tardive avec polypose, non rapporté ici, et le tableau suit l'introduction d'un médicament à risque."
+    },
+    {
+     "l": "C",
+     "t": "DRESS",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Éruption, œdème du visage, fièvre, adénopathies, éosinophilie supérieure à 1 500/mm³ et atteinte hépatique surviennent quatre semaines après l'introduction d'allopurinol."
+    },
+    {
+     "l": "D",
+     "t": "syndrome d'invasion larvaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun élément d'exposition parasitaire n'est présent, et le tableau suit l'introduction d'un médicament à risque."
+    },
+    {
+     "l": "E",
+     "t": "lymphome de Hodgkin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il associe volontiers prurit, adénopathies et éosinophilie, mais n'explique pas cette érythrodermie aiguë avec œdème du visage après un médicament."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-10",
+    "rang": "A",
+    "libelle": "Identifier un syndrome d'hypersensibilité médicamenteuse sévère"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le DRESS associe une éruption, un œdème du visage, de la fièvre, des adénopathies, une éosinophilie et une atteinte viscérale. Il survient 2 à 8 semaines après l'introduction du médicament, l'allopurinol étant l'un des plus fréquemment en cause.",
+   "raisonnement": "La chronologie médicamenteuse et l'hémogramme antérieur normal orientent le diagnostic. L'érythrodermie avec adénopathies ne doit pas suffire à retenir une hémopathie.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0108",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "218-D05",
+   "enonce": "Le diagnostic de DRESS est retenu. Quelles mesures prenez-vous en urgence ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "arrêt immédiat de l'allopurinol",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'éviction du médicament responsable change la conduite immédiate."
+    },
+    {
+     "l": "B",
+     "t": "réduction de moitié de la posologie d'allopurinol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le médicament doit être arrêté et non diminué."
+    },
+    {
+     "l": "C",
+     "t": "dosage de la créatinine et du TP",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils recherchent une atteinte rénale et évaluent la gravité de l'atteinte hépatique."
+    },
+    {
+     "l": "D",
+     "t": "réalisation d'un électrocardiogramme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le DRESS peut atteindre le cœur, et l'ECG participe à l'évaluation de la gravité."
+    },
+    {
+     "l": "E",
+     "t": "poursuite de l'allopurinol jusqu'aux résultats d'une biopsie cutanée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'éviction du médicament ne doit pas être différée dans l'attente d'un examen."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-10",
+    "rang": "A",
+    "libelle": "Identifier un syndrome d'hypersensibilité médicamenteuse sévère"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le DRESS est une urgence en raison de ses atteintes viscérales : hépatite parfois fulminante, néphropathie interstitielle, atteintes pulmonaire, cardiaque ou méningée. Le médicament en cause doit être arrêté.",
+   "raisonnement": "Deux actions vont de pair : supprimer le médicament et rechercher les atteintes d'organe. Toute poursuite, même à dose réduite, est à écarter.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0109",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "218-D05",
+   "enonce": "L'allopurinol a été arrêté. Dix jours plus tard, l'éruption a presque disparu, les PNE sont à 1 800/mm³ et les transaminases à trois fois la normale. Comment organisez-vous la surveillance de la créatinine, des transaminases et du TP ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "chaque semaine jusqu'à disparition de l'éruption",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La surveillance ne s'arrête pas avec les signes cutanés mais à la disparition de l'éosinophilie."
+    },
+    {
+     "l": "B",
+     "t": "chaque mois jusqu'à disparition de l'éosinophilie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le terme est exact mais le rythme est hebdomadaire."
+    },
+    {
+     "l": "C",
+     "t": "chaque semaine jusqu'à disparition de l'éosinophilie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le rythme et la durée de surveillance recommandés, même si l'éruption est bénigne."
+    },
+    {
+     "l": "D",
+     "t": "chaque mois jusqu'à disparition de l'éruption",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La surveillance est hebdomadaire et se poursuit jusqu'à disparition de l'éosinophilie."
+    },
+    {
+     "l": "E",
+     "t": "un contrôle unique six semaines après l'arrêt",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un contrôle isolé ne suffit pas : la surveillance est répétée chaque semaine."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-10",
+    "rang": "A",
+    "libelle": "Identifier un syndrome d'hypersensibilité médicamenteuse sévère"
+   },
+   "hors_objectifs": null,
+   "contexte": "Au cours d'un DRESS, la créatinine, les transaminases et le TP sont surveillés chaque semaine jusqu'à disparition de l'éosinophilie. Cette règle s'applique même si l'éruption est bénigne.",
+   "raisonnement": "Les propositions diffèrent par le rythme et par le critère d'arrêt. L'amélioration cutanée est un faux repère.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0110",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "218-D05",
+   "enonce": "Trois mois plus tard, Mme R. va bien. La créatinine, les transaminases et le TP sont normaux. Les PNE ont diminué progressivement mais restent à 700/mm³. Que retenez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "évolution compatible avec une origine médicamenteuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La disparition de l'éosinophilie après arrêt du médicament peut prendre plusieurs mois."
+    },
+    {
+     "l": "B",
+     "t": "poursuite du contrôle de l'hémogramme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'éosinophilie persiste et la surveillance se poursuit jusqu'à sa disparition."
+    },
+    {
+     "l": "C",
+     "t": "reprise de l'allopurinol pour prouver sa responsabilité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La preuve est rétrospective, fondée sur la disparition après arrêt ; la réexposition expose à une récidive plus rapide."
+    },
+    {
+     "l": "D",
+     "t": "diagnostic de syndrome hyperéosinophilique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il suppose une éosinophilie supérieure à 1 500/mm³, inexpliquée depuis au moins six mois."
+    },
+    {
+     "l": "E",
+     "t": "indication d'un myélogramme avec caryotype",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'exploration médullaire est réservée aux éosinophilies restant inexpliquées après un bilan négatif, ce qui n'est pas le cas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-218-04",
+    "rang": "A",
+    "libelle": "Connaître et savoir identifier les causes classiques d'éosinophilie (atopie, parasitoses, iatrogènes, cancer)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La preuve de l'origine médicamenteuse d'une éosinophilie est rétrospective : elle disparaît après l'arrêt du produit, parfois en plusieurs mois. En cas de réexposition, le délai d'apparition d'un DRESS est plus court.",
+   "raisonnement": "La décroissance progressive avec un bilan viscéral normal est rassurante. Une normalisation incomplète à trois mois ne justifie pas de remettre en cause le diagnostic.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0111",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "218-D06",
+   "enonce": "Quel diagnostic devez-vous évoquer en priorité ? (réponse attendue en un à cinq mots)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "GEPA",
+     "la GEPA",
+     "granulomatose éosinophilique avec polyangéite",
+     "granulomatose éosinophilique avec polyangéïte",
+     "syndrome de Churg-Strauss",
+     "syndrome de Churg et Strauss",
+     "Churg-Strauss",
+     "Churg Strauss"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-218-09",
+    "rang": "A",
+    "libelle": "Identifier les situations d'urgence en présence d'une éosinophilie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La GEPA associe un asthme sévère d'apparition tardive, une polypose et des infiltrats pulmonaires, puis une vascularite avec altération de l'état général, fièvre, mononévrite et atteinte cardiaque. C'est une cause d'éosinophilie à identifier vite.",
+   "raisonnement": "L'asthme tardif avec polypose devient très évocateur lorsque s'ajoutent des signes généraux, une atteinte d'un nerf et une douleur thoracique. La tolérance de l'aspirine écarte le syndrome de Fernand Widal.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0112",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "218-D06",
+   "enonce": "Vous suspectez une granulomatose éosinophilique avec polyangéite. Quels sont les 4 examens indispensables en urgence pour rechercher une atteinte viscérale grave ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "électrocardiogramme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche une atteinte cardiaque, notamment une myocardite."
+    },
+    {
+     "l": "B",
+     "t": "prick-tests cutanés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils prouvent une sensibilisation allergique et n'évaluent pas la gravité."
+    },
+    {
+     "l": "C",
+     "t": "échocardiographie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle évalue le retentissement cardiaque."
+    },
+    {
+     "l": "D",
+     "t": "scotch-test anal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il recherche l'oxyure, sans rapport avec la situation."
+    },
+    {
+     "l": "E",
+     "t": "radiographie thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche une atteinte pulmonaire, dont une hémorragie intra-alvéolaire."
+    },
+    {
+     "l": "F",
+     "t": "myélogramme avec caryotype",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il relève d'un centre spécialisé en cas d'éosinophilie restant inexpliquée."
+    },
+    {
+     "l": "G",
+     "t": "créatininémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche une atteinte rénale, en particulier une glomérulonéphrite rapidement progressive."
+    },
+    {
+     "l": "H",
+     "t": "IgE anti-Aspergillus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles servent au diagnostic d'aspergillose bronchopulmonaire allergique et non à l'évaluation de la gravité."
+    },
+    {
+     "l": "I",
+     "t": "vitamine B12",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Son élévation est un argument de clonalité, sans intérêt pour rechercher une atteinte d'organe."
+    },
+    {
+     "l": "J",
+     "t": "sérologie de toxocarose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève de l'enquête étiologique et non de l'évaluation urgente des organes."
+    },
+    {
+     "l": "K",
+     "t": "frottis à la recherche de microfilaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est indiqué après un séjour tropical et n'évalue pas la gravité."
+    },
+    {
+     "l": "L",
+     "t": "biopsie musculaire à la recherche de trichines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle concerne la suspicion de trichinellose."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-218-09",
+    "rang": "A",
+    "libelle": "Identifier les situations d'urgence en présence d'une éosinophilie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les urgences de la GEPA sont la myocardite, l'hémorragie intra-alvéolaire et la glomérulonéphrite rapidement progressive. Leur recherche passe par l'exploration du cœur, du poumon et du rein.",
+   "raisonnement": "La question porte sur la gravité et non sur la cause. Il faut explorer chaque organe menacé (cœur, poumon, rein) et écarter les examens étiologiques.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0113",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "218-D06",
+   "enonce": "Les ANCA reviennent négatifs. L'échocardiographie est en faveur d'une myocardite. Quelles sont les 2 propositions à retenir ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "abandon de l'hypothèse de GEPA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les ANCA anti-MPO sont inconstants : leur négativité n'élimine pas la maladie."
+    },
+    {
+     "l": "B",
+     "t": "maintien de l'hypothèse de GEPA",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le tableau clinique reste évocateur et les ANCA sont inconstants."
+    },
+    {
+     "l": "C",
+     "t": "diagnostic de pneumonie chronique à éosinophiles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La maladie de Carrington n'explique pas ici la vascularite avec atteintes nerveuse et cardiaque."
+    },
+    {
+     "l": "D",
+     "t": "prise en charge en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La myocardite au cours d'une GEPA est une situation d'urgence."
+    },
+    {
+     "l": "E",
+     "t": "nouveau dosage des ANCA avant toute décision",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Attendre un résultat inconstant retarderait la prise en charge d'une atteinte cardiaque grave."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-218-09",
+    "rang": "A",
+    "libelle": "Identifier les situations d'urgence en présence d'une éosinophilie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les ANCA anti-MPO sont inconstants au cours de la GEPA. La myocardite fait partie des atteintes qui imposent une identification et une prise en charge rapides.",
+   "raisonnement": "Un examen négatif mais inconstant ne renverse pas un faisceau clinique fort. La gravité se juge sur l'atteinte d'organe.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0114",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "218-D07",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une atopie comme seule cause de l'éosinophilie",
+    "information": "Un nouvel hémogramme montre des PNE à 2 400/mm³.",
+    "echelle": "diagnostic",
+    "panel": [
+     16,
+     3,
+     1,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-218-04",
+    "rang": "A",
+    "libelle": "Connaître et savoir identifier les causes classiques d'éosinophilie (atopie, parasitoses, iatrogènes, cancer)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'atopie donne une éosinophilie modérée, fluctuante, inférieure à 1 000/mm³. Au-delà de 1 500/mm³, une autre cause doit être recherchée.",
+   "raisonnement": "Un chiffre à 2 400/mm³ dépasse largement ce que l'atopie explique. L'hypothèse d'une atopie seule devient fortement improbable.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0115",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "218-D07",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une distomatose à Fasciola hepatica",
+    "information": "Il consomme régulièrement du cresson.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     1,
+     13,
+     6
+    ]
+   },
+   "objectif": {
+    "code": "OIC-218-11",
+    "rang": "B",
+    "libelle": "Connaître les principales étiologies parasitaires des éosinophilies chez un patient n'ayant pas séjourné hors France métropolitaine"
+   },
+   "hors_objectifs": null,
+   "contexte": "La distomatose à Fasciola hepatica est liée à la consommation de cresson. Une angiocholite fébrile avec éosinophilie est très évocatrice.",
+   "raisonnement": "L'exposition alimentaire augmente la probabilité de l'hypothèse. L'absence d'angiocholite fébrile limite l'ampleur du changement.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "218-0116",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "218-D07",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander une sérologie de toxocarose",
+    "information": "Il n'a jamais séjourné hors de France métropolitaine.",
+    "echelle": "examen",
+    "panel": [
+     0,
+     1,
+     15,
+     3,
+     1
+    ]
+   },
+   "objectif": {
+    "code": "OIC-218-15",
+    "rang": "B",
+    "libelle": "Connaître les examens paracliniques de première intention à demander en cas d'éosinophilie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les sérologies de toxocarose et de distomatose font partie du bilan de première intention de toute éosinophilie, même sans voyage ; les examens tropicaux ne s'ajoutent qu'après un séjour.",
+   "raisonnement": "L'absence de séjour hors métropole ne retire rien à l'intérêt de cette sérologie. L'information modifie le choix des examens tropicaux, pas celui-ci.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "218-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

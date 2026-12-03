@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "231-D01",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences un homme de 78 ans, hypertendu, après une syncope survenue à son domicile alors qu'il lisait. Il ne prend aucun médicament bradycardisant. Il est conscient, avec une pression artérielle à 142/80 mmHg. L'ECG montre un rythme sinusal à 70/min, un PR à 180 ms, des QRS à 140 ms avec un aspect rsR' en V1, un axe à −60°, un aspect qR en D1 et aVL et rS en D2, D3 et aVF.",
+   "questions": [
+    "231-0145",
+    "231-0146",
+    "231-0147",
+    "231-0148",
+    "231-0149"
+   ],
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "231-D02",
+   "type": "DP",
+   "enonce": "Une étudiante de 24 ans se présente aux urgences pour des palpitations apparues brutalement il y a 40 minutes, pendant un cours. Elle a déjà eu des épisodes semblables, qui s'arrêtaient tout aussi brusquement. Elle est consciente, sans douleur thoracique, avec une pression artérielle à 115/70 mmHg. L'ECG montre une tachycardie parfaitement régulière à 200/min, à QRS fins.",
+   "questions": [
+    "231-0150",
+    "231-0151",
+    "231-0152",
+    "231-0153"
+   ],
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "231-D03",
+   "type": "KFP",
+   "enonce": "Un homme de 64 ans, ayant fait un infarctus du myocarde il y a trois ans, est amené aux urgences pour des palpitations avec malaise depuis 20 minutes. Il est conscient, couvert de sueurs, avec une pression artérielle à 75/45 mmHg. Le pouls est perçu. L'ECG montre une tachycardie régulière à 190/min, à QRS larges.",
+   "questions": [
+    "231-0154",
+    "231-0155",
+    "231-0156"
+   ],
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "231-D04",
+   "type": "TCS",
+   "enonce": "Un homme de 34 ans, sans antécédent, consulte aux urgences pour une douleur thoracique évoluant depuis six heures. Sa pression artérielle est à 125/75 mmHg et sa fréquence cardiaque à 92/min. L'ECG montre un sus-décalage du segment ST, dont vous poursuivez l'analyse.",
+   "questions": [
+    "231-0157",
+    "231-0158",
+    "231-0159"
+   ],
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "231-0001",
@@ -6167,7 +6227,7 @@
   },
   {
    "id": "231-0104",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous recevez en consultation un homme de 22 ans pour des crises de palpitations à début et fin brusques. L'ECG de crise montre une tachycardie régulière à 200/min à QRS fins, avec une onde P' rétrograde négative en D2, D3 et aVF située à 100 ms du QRS. Une réentrée sur voie accessoire est retenue. Quel est le sens de circulation de l'influx dans le circuit ? (une seule réponse exacte)",
@@ -6199,6 +6259,13 @@
      "statut": "faux",
      "ok": false,
      "exp": "Faux. C'est le circuit du flutter commun, qui n'emprunte pas le NAV et ne donne pas de tachycardie jonctionnelle."
+    },
+    {
+     "l": "E",
+     "t": "circuit autour d'une cicatrice ventriculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le mécanisme principal de la tachycardie ventriculaire post-infarctus ; ce circuit n'emprunte pas le NAV."
     }
    ],
    "n_attendu": 0,
@@ -6214,15 +6281,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "231-apprentissage",
     "n": 48,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "231-0105",
@@ -6547,28 +6621,28 @@
      "t": "bloc sino-atrial",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les extrasystoles ventriculaires ne déclenchent pas de bloc sino-atrial."
+     "exp": "Faux. La seule arythmie citée comme déclenchée par une ESV « R sur T » est la torsade de pointes."
     },
     {
      "l": "C",
      "t": "bloc atrioventriculaire complet",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Une ESV « R sur T » ne déclenche pas de bloc atrioventriculaire."
+     "exp": "Faux. La seule arythmie citée comme déclenchée par une ESV « R sur T » est la torsade de pointes."
     },
     {
      "l": "D",
      "t": "flutter atrial",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le flutter est une arythmie atriale, qui n'est pas déclenchée par une ESV « R sur T »."
+     "exp": "Faux. La seule arythmie citée comme déclenchée par une ESV « R sur T » est la torsade de pointes."
     },
     {
      "l": "E",
      "t": "tachycardie jonctionnelle",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La tachycardie jonctionnelle est une réentrée empruntant le NAV, qui n'est pas déclenchée par une ESV « R sur T »."
+     "exp": "Faux. La seule arythmie citée comme déclenchée par une ESV « R sur T » est la torsade de pointes."
     }
    ],
    "n_attendu": 0,
@@ -6585,7 +6659,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -7738,7 +7811,7 @@
   },
   {
    "id": "231-0130",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous prenez en charge un homme de 58 ans pour une douleur thoracique aiguë. L'ECG 12 dérivations montre de grandes ondes R exclusives et un sous-décalage de ST de V1 à V3, sans sus-décalage ailleurs. Quelles dérivations enregistrez-vous en urgence pour confirmer le territoire en cause ? (une seule réponse exacte)",
@@ -7770,6 +7843,13 @@
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Il est différé et ne sert pas à confirmer un SCA en urgence."
+    },
+    {
+     "l": "E",
+     "t": "ECG 12 dérivations répété",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ECG 12 dérivations est trompeur dans l'IDM postérieur isolé ; seules V7-V9 explorent le territoire postérieur."
     }
    ],
    "n_attendu": 0,
@@ -7785,15 +7865,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "231-apprentissage",
     "n": 74,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "231-0131",
@@ -7804,14 +7891,14 @@
    "propositions": [
     {
      "l": "A",
-     "t": "attente de la troponine avant tout avis",
+     "t": "dosage de la troponine avant tout avis",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L'avis cardiologique est rapide, sans attendre la troponine."
     },
     {
      "l": "B",
-     "t": "avis cardiologique rapide sans attendre la troponine",
+     "t": "avis cardiologique rapide",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Douleur thoracique persistante avec BBG fait évoquer un IDM antérieur ; l'avis est rapide, sans attendre la troponine."
@@ -7852,7 +7939,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -8123,14 +8209,14 @@
      "t": "oreillette et ventricule en séquence",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Une stimulation séquentielle montre aussi un spike ventriculaire avant le QRS."
+     "exp": "Faux. Une stimulation séquentielle stimule aussi le ventricule, avec des QRS larges ; ici le QRS est fin."
     },
     {
      "l": "D",
      "t": "ventricule gauche par une veine coronaire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Toute stimulation ventriculaire fait apparaître un spike devant le QRS, absent ici."
+     "exp": "Faux. Une stimulation ventriculaire donne des QRS larges ; ici le QRS est fin."
     },
     {
      "l": "E",
@@ -8154,7 +8240,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -8397,6 +8482,1223 @@
    "origine": {
     "serie": "231-apprentissage",
     "n": 84,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0141",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un homme de 68 ans, sans antécédent de chirurgie cardiaque ni d'ablation, consulte pour des palpitations. L'ECG montre une tachycardie régulière à 150/min à QRS fins. L'activité atriale, à 300/min, ne revient pas à la ligne isoélectrique ; elle est négative en D2, D3 et aVF et positive en V1. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "flutter atrial commun",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une activité atriale à environ 300/min, sans retour à la ligne isoélectrique, négative en inférieur et positive en V1, avec conduction 2/1, définit le flutter commun."
+    },
+    {
+     "l": "B",
+     "t": "flutter atrial atypique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les flutters atypiques ont des morphologies différentes du flutter commun et surviennent surtout après chirurgie cardiaque ou ablation de fibrillation atriale."
+    },
+    {
+     "l": "C",
+     "t": "tachycardie atriale focale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tachycardie atriale focale comporte un retour à la ligne isoélectrique entre deux ondes P'."
+    },
+    {
+     "l": "D",
+     "t": "tachycardie jonctionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tachycardie jonctionnelle a un rapport entre activité atriale et ventriculaire égal à 1, alors qu'il est ici de 2 pour 1."
+    },
+    {
+     "l": "E",
+     "t": "fibrillation atriale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibrillation atriale donne un rythme irrégulier avec une trémulation de la ligne de base."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-15",
+    "rang": "A",
+    "libelle": "Identifier les flutters atriaux"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le flutter commun est un circuit de l'oreillette droite autour de l'anneau tricuspide, en sens antihoraire. L'activité atriale est d'environ 300/min, avec des ondes F en dents de scie. La conduction est souvent 2/1, soit environ 150/min aux ventricules.",
+   "raisonnement": "Une tachycardie régulière à 150/min doit faire rechercher une activité atriale à 300/min. L'absence de retour à la ligne isoélectrique écarte la tachycardie atriale, et les polarités désignent la forme commune.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0142",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 72 ans consulte aux urgences pour une grande faiblesse. Le laboratoire vous appelle : sa kaliémie est à 7,1 mmol/L. Vous faites réaliser un ECG. Quelles sont les 2 anomalies attendues avec ce trouble ionique ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ondes T amples, pointues et symétriques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'anomalie de repolarisation caractéristique de l'hyperkaliémie."
+    },
+    {
+     "l": "B",
+     "t": "élargissement des complexes QRS",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hyperkaliémie altère la conduction, avec allongement du PR et élargissement des QRS."
+    },
+    {
+     "l": "C",
+     "t": "onde U après l'onde T",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'onde U est un signe d'hypokaliémie."
+    },
+    {
+     "l": "D",
+     "t": "sous-décalage diffus du segment ST",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le sous-décalage du segment ST est décrit dans l'hypokaliémie."
+    },
+    {
+     "l": "E",
+     "t": "raccourcissement de l'intervalle PR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperkaliémie allonge l'intervalle PR."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-231-22",
+    "rang": "A",
+    "libelle": "Identifier les dyskaliémies"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hyperkaliémie donne des ondes T amples, pointues et symétriques, un PR allongé et des QRS élargis. Elle peut aussi entraîner un bloc atrioventriculaire, une dysfonction sinusale ou une tachycardie ventriculaire.",
+   "raisonnement": "Le piège est de confondre avec l'hypokaliémie, qui associe ondes T plates ou négatives, sous-décalage du ST, onde U et QT allongé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0143",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous interprétez l'ECG de bilan d'une femme de 30 ans, asymptomatique, à l'examen clinique normal. En D1, l'onde P et le complexe QRS sont négatifs. Quelle cause devez-vous évoquer en premier ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "inversion des électrodes",
+     "une inversion des électrodes",
+     "inversion d'électrodes",
+     "inversion des electrodes",
+     "inversion d'electrodes",
+     "inversion électrodes"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-231-02",
+    "rang": "A",
+    "libelle": "Connaître les modalités d'interprétation d'un ECG normal"
+   },
+   "hors_objectifs": null,
+   "contexte": "En rythme sinusal normal, l'onde P est positive en D1, D2 et dans les dérivations inférieures. Une dérivation D1 entièrement négative (P et QRS) doit d'abord faire penser à une erreur technique de réalisation.",
+   "raisonnement": "Chez une patiente asymptomatique, la négativité simultanée de P et de QRS en D1 doit faire vérifier la réalisation de l'ECG avant toute interprétation pathologique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0144",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Une femme de 52 ans, traitée par un psychotrope, consulte pour des lipothymies. Sa fréquence cardiaque est à 65/min. L'ECG montre un QTc à 510 ms. Parmi les anomalies ioniques suivantes, lesquelles recherchez-vous comme cause d'allongement du QT ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hypokaliémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypokaliémie allonge le QT et favorise les torsades de pointes."
+    },
+    {
+     "l": "B",
+     "t": "hypocalcémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypocalcémie fait partie des causes ioniques de QT long."
+    },
+    {
+     "l": "C",
+     "t": "hypomagnésémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypomagnésémie fait partie des causes ioniques de QT long."
+    },
+    {
+     "l": "D",
+     "t": "hyperkaliémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperkaliémie donne des ondes T pointues, un PR long et des QRS élargis ; c'est l'hypokaliémie qui allonge le QT."
+    },
+    {
+     "l": "E",
+     "t": "hypercalcémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hypercalcémie est un signe de gravité à reconnaître, mais la cause calcique de QT long est l'hypocalcémie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-23",
+    "rang": "A",
+    "libelle": "Identifier l'allongement du QT"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le QTc est allongé au-delà de 440 ms. Ses causes sont médicamenteuses, ioniques (hypokaliémie, hypocalcémie, hypomagnésémie), liées à une bradycardie extrême ou congénitales.",
+   "raisonnement": "Devant un QT long, il faut vérifier les médicaments et le ionogramme. Les trois anomalies ioniques en cause sont des déficits.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0145",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "231-D01",
+   "enonce": "Quelles anomalies de conduction identifiez-vous sur cet ECG ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bloc de branche droit complet",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les QRS dépassent 120 ms avec un aspect rsR' en V1."
+    },
+    {
+     "l": "B",
+     "t": "hémibloc antérieur gauche",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'axe est dévié à gauche au-delà de −45°, avec qR en D1 et aVL et rS en inférieur."
+    },
+    {
+     "l": "C",
+     "t": "hémibloc postérieur gauche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hémibloc postérieur gauche dévie l'axe à droite au-delà de +100°."
+    },
+    {
+     "l": "D",
+     "t": "bloc de branche gauche complet",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bloc de branche gauche donne un aspect négatif QS ou rS en V1."
+    },
+    {
+     "l": "E",
+     "t": "bloc atrioventriculaire du premier degré",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le PR à 180 ms est normal ; ce bloc suppose un PR supérieur à 200 ms."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-07",
+    "rang": "A",
+    "libelle": "Identifier les blocs complets de branche, hémiblocs et blocs bifasciculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bloc de branche se définit par la durée du QRS et l'hémibloc par l'axe. L'association d'un bloc de branche droit et d'un hémibloc constitue un bloc bifasciculaire.",
+   "raisonnement": "Il faut lire successivement le PR, la durée du QRS, l'aspect en V1 puis l'axe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0146",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "231-D01",
+   "enonce": "Vous retenez un bloc bifasciculaire associant un bloc de branche droit complet et un hémibloc antérieur gauche. Le patient ne présente plus de symptôme. Quelle est votre conduite à tenir ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hospitalisation en cardiologie avec télémétrie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une syncope associée à un bloc bifasciculaire impose cette hospitalisation."
+    },
+    {
+     "l": "B",
+     "t": "retour à domicile avec Holter ECG de 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La syncope sur bloc bifasciculaire fait craindre un bloc atrioventriculaire complet et ne permet pas une exploration ambulatoire."
+    },
+    {
+     "l": "C",
+     "t": "retour à domicile avec enregistreur externe d'événements",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient doit être surveillé à l'hôpital par télémétrie."
+    },
+    {
+     "l": "D",
+     "t": "retour à domicile après pose d'un moniteur implantable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un enregistrement différé au domicile expose au risque de bloc complet ; l'hospitalisation avec télémétrie est requise."
+    },
+    {
+     "l": "E",
+     "t": "retour à domicile avec consultation cardiologique à un mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette situation relève d'une hospitalisation immédiate en cardiologie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-07",
+    "rang": "A",
+    "libelle": "Identifier les blocs complets de branche, hémiblocs et blocs bifasciculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bloc bifasciculaire expose à la défaillance de la dernière branche, avec bloc atrioventriculaire complet infrahissien. Une syncope dans ce contexte impose une hospitalisation en cardiologie avec télémétrie.",
+   "raisonnement": "La disparition des symptômes ne rassure pas : la syncope peut traduire un bloc paroxystique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0147",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "231-D01",
+   "enonce": "Le patient est hospitalisé sous télémétrie. La deuxième nuit, le tracé montre des ondes P régulières à 72/min et un PR constant à 180 ms, puis une onde P non suivie d'un QRS, sans modification préalable du PR. La conduction reprend ensuite. Quel est le diagnostic précis ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "bloc atrioventriculaire du deuxième degré Mobitz 2",
+     "bloc atrioventriculaire Mobitz 2",
+     "bloc auriculoventriculaire Mobitz 2",
+     "BAV 2 Mobitz 2",
+     "BAV Mobitz 2",
+     "BAV du 2e degré Mobitz 2",
+     "bloc atrioventriculaire Mobitz II",
+     "BAV 2 Mobitz II",
+     "bloc atrio-ventriculaire 2 Mobitz 2",
+     "Mobitz 2",
+     "Mobitz II"
+    ],
+    "acceptables": [
+     "bloc atrioventriculaire du deuxième degré",
+     "BAV du 2e degré",
+     "BAV 2"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-231-09",
+    "rang": "A",
+    "libelle": "Identifier les blocs atrioventriculaires en rythme sinusal"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bloc atrioventriculaire du deuxième degré Mobitz 2 correspond à une onde P bloquée sans allongement progressif préalable du PR. Son siège est infranodal.",
+   "raisonnement": "Le PR constant avant l'onde P bloquée écarte le Mobitz 1. Une seule onde P est bloquée, ce qui exclut un bloc 2/1 ou complet.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0148",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "231-D01",
+   "enonce": "Le diagnostic de bloc atrioventriculaire du deuxième degré Mobitz 2 est retenu. Le patient est asymptomatique au moment de l'épisode. Quelles sont les 3 propositions exactes concernant ce bloc et sa prise en charge ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "siège infranodal du bloc",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le Mobitz 2 est de siège hissien ou infrahissien."
+    },
+    {
+     "l": "B",
+     "t": "indication d'un stimulateur cardiaque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les blocs infrahissiens comme le Mobitz 2 justifient une stimulation, même asymptomatiques ; ce patient a de plus fait une syncope."
+    },
+    {
+     "l": "C",
+     "t": "poursuite du monitorage continu",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La syncope de cause rythmique suspectée et le risque de bloc complet imposent le scope."
+    },
+    {
+     "l": "D",
+     "t": "siège nodal du bloc",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le siège nodal est habituel dans le Mobitz 1."
+    },
+    {
+     "l": "E",
+     "t": "amélioration attendue à l'effort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'effort aggrave un bloc infranodal et améliore un bloc nodal."
+    },
+    {
+     "l": "F",
+     "t": "hypertonie vagale bénigne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un Mobitz 2 avec bloc bifasciculaire et syncope traduit une atteinte du tissu de conduction à risque."
+    },
+    {
+     "l": "G",
+     "t": "manœuvre de Valsalva",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les manœuvres vagales ralentissent la conduction et servent à l'analyse des tachycardies, non des bradycardies de ce type."
+    },
+    {
+     "l": "H",
+     "t": "injection d'adénosine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'adénosine bloque transitoirement le nœud atrioventriculaire et n'a pas de place dans un bloc de conduction."
+    },
+    {
+     "l": "I",
+     "t": "cardioversion électrique externe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle traite une tachycardie mal tolérée, pas un bloc atrioventriculaire."
+    },
+    {
+     "l": "J",
+     "t": "retour à domicile",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le risque de bloc complet impose de maintenir l'hospitalisation."
+    },
+    {
+     "l": "K",
+     "t": "massage sino-carotidien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette manœuvre vagale n'a pas d'intérêt ici et freine la conduction."
+    },
+    {
+     "l": "L",
+     "t": "dysfonction sinusale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les ondes P sont régulières et de fréquence normale : le trouble est atrioventriculaire."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-231-09",
+    "rang": "A",
+    "libelle": "Identifier les blocs atrioventriculaires en rythme sinusal"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le Mobitz 2 est un bloc infranodal qui peut évoluer vers un bloc complet. Les blocs atrioventriculaires infrahissiens relèvent d'un stimulateur, même asymptomatiques.",
+   "raisonnement": "L'absence de symptôme lors de l'épisode ne change pas la décision. Il faut identifier le siège, surveiller en continu et poser l'indication de stimulation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0149",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "231-D01",
+   "enonce": "Un stimulateur est implanté, avec une sonde dans l'oreillette droite et une sonde dans le ventricule droit, en mode unipolaire, sans resynchronisation. Sur l'ECG de contrôle, l'activité sinusale est détectée et le ventricule est stimulé après le délai atrioventriculaire. Quels aspects attendez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "spike précédant les QRS stimulés",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'artéfact de stimulation précède le QRS et il est bien visible en mode unipolaire."
+    },
+    {
+     "l": "B",
+     "t": "élargissement des QRS stimulés",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La stimulation du ventricule droit donne des QRS larges."
+    },
+    {
+     "l": "C",
+     "t": "aspect de retard gauche",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La stimulation du ventricule droit donne un aspect de type bloc de branche gauche."
+    },
+    {
+     "l": "D",
+     "t": "aspect de retard droit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le ventricule droit étant activé en premier, l'aspect est celui d'un retard gauche."
+    },
+    {
+     "l": "E",
+     "t": "spike précédant les ondes P",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'activité atriale est ici spontanée et détectée : l'oreillette n'est pas stimulée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-27",
+    "rang": "B",
+    "libelle": "Identifier la présence d'un électroentraînement atrial, ventriculaire ou séquentiel"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un stimulateur ne stimule que si le rythme propre est inférieur à la fréquence programmée. Dans le bloc atrioventriculaire, il détecte l'oreillette et stimule le ventricule, avec un QRS large de type bloc de branche gauche. Cette stimulation masque les signes de syndrome coronaire aigu.",
+   "raisonnement": "Il faut distinguer l'étage détecté de l'étage stimulé : seul le ventricule reçoit ici un spike.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0150",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "231-D02",
+   "enonce": "Vous suspectez une tachycardie jonctionnelle et analysez l'activité atriale sur le tracé. Quels sont les 2 éléments en faveur de ce diagnostic ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rapport entre ondes atriales et QRS égal à 1",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tachycardie jonctionnelle a un rapport atrioventriculaire égal à 1."
+    },
+    {
+     "l": "B",
+     "t": "ondes P' négatives en inférieur après le QRS",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'activation atriale est rétrograde."
+    },
+    {
+     "l": "C",
+     "t": "ondes P positives en inférieur avant le QRS",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect correspond à une onde P sinusale."
+    },
+    {
+     "l": "D",
+     "t": "ondes F sans retour à la ligne isoélectrique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect définit le flutter atrial."
+    },
+    {
+     "l": "E",
+     "t": "trémulation irrégulière de la ligne de base",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle caractérise la fibrillation atriale, dont le rythme est irrégulier."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-231-16",
+    "rang": "A",
+    "libelle": "Identifier les tachycardies jonctionnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tachycardie jonctionnelle est régulière, à début et fin brusques. Le rapport atrioventriculaire est de 1 et les ondes P' sont rétrogrades, collées au QRS ou à distance.",
+   "raisonnement": "La polarité des ondes atriales en inférieur et leur rapport avec les QRS départagent les tachycardies à QRS fins.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0151",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "231-D02",
+   "enonce": "La tachycardie persiste et reste bien tolérée. La patiente signale un asthme. Elle n'a pas d'athérome connu et l'auscultation carotidienne ne retrouve pas de souffle. Que pouvez-vous proposer pour réduire l'épisode ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "manœuvre de Valsalva",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cette manœuvre vagale bloque transitoirement la conduction nodale et peut arrêter la tachycardie."
+    },
+    {
+     "l": "B",
+     "t": "massage sino-carotidien unilatéral",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est possible en l'absence d'athérome et de souffle carotidien."
+    },
+    {
+     "l": "C",
+     "t": "ingestion d'un grand verre d'eau froide",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une des manœuvres vagales utilisables."
+    },
+    {
+     "l": "D",
+     "t": "compression des globes oculaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La compression oculaire est abandonnée en raison du risque de décollement de rétine."
+    },
+    {
+     "l": "E",
+     "t": "adénosine intraveineuse en flash",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'asthme la contre-indique en raison du risque de bronchospasme."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-17",
+    "rang": "B",
+    "libelle": "Connaître l'intérêt des manœuvres vagales dans les troubles du rythme"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les manœuvres vagales ralentissent ou bloquent la conduction dans le nœud atrioventriculaire et réduisent les tachycardies jonctionnelles. L'adénosine est utilisée en cas d'échec, sauf asthme, hypotension ou fibrillation atriale préexcitée.",
+   "raisonnement": "Chaque geste doit être confronté au terrain : ici l'asthme écarte l'adénosine, tandis que le massage carotidien reste autorisé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0152",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "231-D02",
+   "enonce": "La manœuvre de Valsalva interrompt la tachycardie. L'ECG en rythme sinusal montre un PR à 100 ms et un empâtement du pied du QRS. Le QTc est normal. Quel diagnostic retenez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome de Wolff-Parkinson-White",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il associe une préexcitation (PR court et onde delta) à des symptômes."
+    },
+    {
+     "l": "B",
+     "t": "préexcitation ventriculaire sans syndrome de Wolff-Parkinson-White",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La patiente a des palpitations et des tachycardies : la préexcitation est symptomatique."
+    },
+    {
+     "l": "C",
+     "t": "voie accessoire cachée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une voie cachée ne conduit que de façon rétrograde et ne donne pas de préexcitation en rythme sinusal."
+    },
+    {
+     "l": "D",
+     "t": "dualité nodale sans voie accessoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dualité nodale n'explique ni le PR court avec empâtement initial du QRS ni la préexcitation."
+    },
+    {
+     "l": "E",
+     "t": "bloc de branche gauche incomplet",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un bloc de branche incomplet n'entraîne pas de PR court ni d'onde delta."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-26",
+    "rang": "B",
+    "libelle": "Identifier le Wolff-parkinson-White"
+   },
+   "hors_objectifs": null,
+   "contexte": "La préexcitation associe en rythme sinusal un PR inférieur à 120 ms et une onde delta, par conduction antérograde dans un faisceau de Kent. On parle de syndrome de Wolff-Parkinson-White lorsqu'elle s'accompagne de symptômes.",
+   "raisonnement": "L'empâtement du pied du QRS est l'onde delta. La présence de symptômes fait passer de la préexcitation au syndrome.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0153",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "231-D02",
+   "enonce": "Le syndrome de Wolff-Parkinson-White est retenu. Quelques mois plus tard, la patiente revient pour un malaise avec palpitations. L'ECG montre une tachycardie irrégulière, très rapide, à QRS larges dont la largeur varie d'un complexe à l'autre. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "fibrillation atriale préexcitée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une tachycardie irrégulière, très rapide, à QRS larges variables « en accordéon » sur voie accessoire définit le super-Wolff."
+    },
+    {
+     "l": "B",
+     "t": "fibrillation atriale avec bloc de branche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle donne une tachycardie irrégulière à QRS larges, mais la voie accessoire connue et la largeur variable des QRS désignent la préexcitation."
+    },
+    {
+     "l": "C",
+     "t": "tachycardie jonctionnelle antidromique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle a des QRS larges mais elle est régulière."
+    },
+    {
+     "l": "D",
+     "t": "tachycardie jonctionnelle orthodromique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est régulière et à QRS fins."
+    },
+    {
+     "l": "E",
+     "t": "flutter atrial avec conduction 1/1",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le flutter 1/1 ne donne pas cette irrégularité avec des QRS de largeur variable."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-26",
+    "rang": "B",
+    "libelle": "Identifier le Wolff-parkinson-White"
+   },
+   "hors_objectifs": null,
+   "contexte": "Lorsqu'une voie accessoire à conduction antérograde rapide est exposée à une fibrillation atriale, les ventricules ne sont plus protégés par le filtre nodal. Il existe un risque de fibrillation ventriculaire et de mort subite. L'adénosine est contre-indiquée.",
+   "raisonnement": "L'irrégularité oriente vers une fibrillation atriale ; les QRS larges et changeants chez une patiente porteuse d'une voie accessoire signent la préexcitation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0154",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "231-D03",
+   "enonce": "Quel diagnostic devez-vous retenir jusqu'à preuve du contraire ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "tachycardie ventriculaire",
+     "une tachycardie ventriculaire",
+     "TV",
+     "tachycardie ventriculaire soutenue",
+     "tachycardie ventriculaire monomorphe",
+     "tachycardie ventriculaire mal tolérée"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-231-19",
+    "rang": "A",
+    "libelle": "Identifier la tachycardie ventriculaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Toute tachycardie à QRS larges est une tachycardie ventriculaire jusqu'à preuve du contraire. Son mécanisme le plus fréquent est une réentrée autour d'une cicatrice d'infarctus.",
+   "raisonnement": "L'antécédent d'infarctus renforce l'hypothèse. Une origine supraventriculaire avec bloc de branche ne doit pas être retenue par défaut.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0155",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "231-D03",
+   "enonce": "Vous retenez une tachycardie ventriculaire. La pression artérielle est maintenant à 70/40 mmHg, le patient reste conscient et le pouls est perçu. Quel traitement mettez-vous en œuvre en urgence ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cardioversion électrique externe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une tachycardie régulière mal tolérée impose une cardioversion électrique."
+    },
+    {
+     "l": "B",
+     "t": "adénosine intraveineuse en flash",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'a aucun effet sur une tachycardie ventriculaire et l'hypotension la contre-indique."
+    },
+    {
+     "l": "C",
+     "t": "massage sino-carotidien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les manœuvres vagales sont sans effet sur une tachycardie ventriculaire et retarderaient le traitement."
+    },
+    {
+     "l": "D",
+     "t": "vérapamil intraveineux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le vérapamil agit en ralentissant le nœud atrioventriculaire ; la mauvaise tolérance impose une cardioversion."
+    },
+    {
+     "l": "E",
+     "t": "massage cardiaque externe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient est conscient avec un pouls : il n'est pas en arrêt cardiaque à ce stade."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-231-03",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité de l'ECG"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tachycardie ventriculaire expose à la fibrillation ventriculaire puis à l'asystolie. Une tachycardie régulière mal tolérée relève d'une cardioversion électrique externe.",
+   "raisonnement": "La tolérance hémodynamique prime sur les manœuvres diagnostiques. L'hypotension impose le traitement électrique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0156",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "231-D03",
+   "enonce": "La cardioversion rétablit un rythme sinusal. Vous relisez à distance les tracés longs enregistrés pendant la tachycardie pour étayer le diagnostic de tachycardie ventriculaire. Quels sont les 4 éléments en faveur de ce diagnostic ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dissociation atrioventriculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Avec moins d'ondes P que de QRS, elle est pathognomonique."
+    },
+    {
+     "l": "B",
+     "t": "complexes de capture",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un QRS fin conduit par une onde P est pathognomonique."
+    },
+    {
+     "l": "C",
+     "t": "complexes de fusion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ces complexes de largeur intermédiaire sont pathognomoniques."
+    },
+    {
+     "l": "D",
+     "t": "concordance négative des précordiales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des aspects QS sur toutes les précordiales sont en faveur d'une origine ventriculaire."
+    },
+    {
+     "l": "E",
+     "t": "plus d'ondes P que de QRS",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dissociation de la tachycardie ventriculaire comporte moins d'ondes P que de QRS."
+    },
+    {
+     "l": "F",
+     "t": "rapport atrioventriculaire égal à 1 avec P' rétrogrades",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect est celui décrit dans les tachycardies jonctionnelles et n'est pas un argument pour une origine ventriculaire."
+    },
+    {
+     "l": "G",
+     "t": "arrêt par manœuvre vagale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les manœuvres vagales sont sans effet sur une tachycardie ventriculaire."
+    },
+    {
+     "l": "H",
+     "t": "ralentissement sous adénosine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'adénosine n'a aucun effet sur une tachycardie ventriculaire."
+    },
+    {
+     "l": "I",
+     "t": "ondes F en dents de scie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles caractérisent le flutter atrial."
+    },
+    {
+     "l": "J",
+     "t": "trémulation de la ligne de base",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle caractérise la fibrillation atriale."
+    },
+    {
+     "l": "K",
+     "t": "aspect typique de bloc de branche habituel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est au contraire un QRS ne ressemblant pas à un bloc de branche habituel qui plaide pour la tachycardie ventriculaire."
+    },
+    {
+     "l": "L",
+     "t": "onde delta en rythme sinusal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle indique une préexcitation, autre cause de tachycardie à QRS larges d'origine supraventriculaire."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-231-19",
+    "rang": "A",
+    "libelle": "Identifier la tachycardie ventriculaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "La dissociation atrioventriculaire et les complexes de capture ou de fusion sont pathognomoniques. Des QRS de plus de 160 ms, une onde R exclusive en aVR et une concordance des précordiales sont aussi en faveur.",
+   "raisonnement": "Il faut chercher sur des tracés longs les signes d'indépendance entre oreillettes et ventricules, puis les arguments morphologiques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0157",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "231-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une péricardite aiguë",
+    "information": "L'ECG montre un sous-décalage diffus du segment PQ.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     1,
+     5,
+     14
+    ]
+   },
+   "objectif": {
+    "code": "OIC-231-24",
+    "rang": "B",
+    "libelle": "Identifier les péricardites aiguës"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite aiguë à un stade précoce donne un sus-décalage de ST concave, diffus, sans miroir ni onde Q, avec un sous-décalage diffus de PQ. Dans le syndrome coronaire aigu, le segment PQ est normal.",
+   "raisonnement": "Le sous-décalage diffus de PQ est un argument fort pour la péricardite : l'hypothèse devient nettement plus probable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0158",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "231-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une péricardite aiguë",
+    "information": "Il existe un sous-décalage de ST en miroir dans les dérivations opposées.",
+    "echelle": "diagnostic",
+    "panel": [
+     15,
+     4,
+     1,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-231-25",
+    "rang": "A",
+    "libelle": "Identifier la maladie coronaire et syndromes coronaires aigus"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le sus-décalage du syndrome coronaire aigu est convexe, systématisé à un territoire et accompagné d'un miroir. Celui de la péricardite est diffus et sans miroir.",
+   "raisonnement": "La présence d'un miroir va fortement contre la péricardite et doit faire envisager en urgence un syndrome coronaire aigu avec sus-décalage de ST.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "231-0159",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "231-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une péricardite aiguë",
+    "information": "L'amplitude des QRS est normale dans les dérivations périphériques.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     3,
+     16,
+     1,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-231-24",
+    "rang": "B",
+    "libelle": "Identifier les péricardites aiguës"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un microvoltage dans les dérivations périphériques peut accompagner une péricardite avec épanchement, mais il est inconstant.",
+   "raisonnement": "L'absence d'un signe inconstant, lié à l'épanchement, ne modifie pas la probabilité de péricardite.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "231-entrainement-claude",
+    "n": 19,
     "redacteur": "claude-sonnet-5-5"
    }
   }

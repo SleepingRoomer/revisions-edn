@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "226-D01",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences Mme L., 72 ans, pour une dyspnée et une douleur basithoracique droite apparues brutalement ce matin. Elle vit avec son conjoint. Elle n'a pas d'antécédent thrombo-embolique, hémorragique, cancéreux, cardiaque ou respiratoire, et n'a eu récemment ni chirurgie, ni immobilisation, ni voyage. Elle ne prend aucun traitement. La pression artérielle est à 134/78 mmHg, la fréquence cardiaque à 104/min, la SpO2 à 93 % et la température à 37,2 °C. L'auscultation est normale.",
+   "questions": [
+    "226-0095",
+    "226-0096",
+    "226-0097",
+    "226-0098",
+    "226-0099"
+   ],
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "226-D02",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences de la maternité Mme B., 31 ans, enceinte à 28 semaines d'aménorrhée, pour une dyspnée et une douleur latérothoracique gauche évoluant depuis 24 heures. Elle n'a pas d'antécédent particulier et ne prend aucun anticoagulant. La pression artérielle est à 118/70 mmHg, la fréquence cardiaque à 108/min, la SpO2 à 95 % et la température à 37 °C. L'auscultation pulmonaire est normale. Vous suspectez une embolie pulmonaire.",
+   "questions": [
+    "226-0100",
+    "226-0101",
+    "226-0102",
+    "226-0103"
+   ],
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "226-D03",
+   "type": "KFP",
+   "enonce": "Vous prenez en charge au déchocage M. R., 64 ans, pour une syncope suivie d'une dyspnée intense. Une fracture de la fibula droite est traitée par plâtre depuis trois semaines. La pression artérielle est à 75/45 mmHg, la fréquence cardiaque à 128/min en rythme sinusal et la SpO2 à 86 %. Il est apyrétique, sans saignement. Les veines jugulaires sont turgescentes et l'auscultation pulmonaire est normale.",
+   "questions": [
+    "226-0104",
+    "226-0105",
+    "226-0106"
+   ],
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "226-D04",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation de médecine générale M. D., 55 ans, pour une douleur spontanée du mollet droit apparue il y a deux jours. Il existe un œdème modéré de ce mollet. Il est apyrétique et ne rapporte ni traumatisme, ni dyspnée, ni douleur thoracique. Il n'a pas d'antécédent thrombo-embolique ni de cancer connu.",
+   "questions": [
+    "226-0107",
+    "226-0108",
+    "226-0109"
+   ],
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "226-0001",
@@ -2280,19 +2340,20 @@
   },
   {
    "id": "226-0038",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Un patient en embolie pulmonaire confirmée a une pression artérielle systolique à 80 mmHg depuis 30 minutes, sans sepsis, arythmie ni hypovolémie. Comment qualifie-t-on cette embolie pulmonaire ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "embolie pulmonaire à haut risque",
      "embolie pulmonaire grave",
+     "embolie pulmonaire à risque élevé",
      "EP à haut risque",
      "EP grave",
-     "haut risque"
+     "haut risque",
+     "risque élevé"
     ],
     "acceptables": [],
     "numerique": false
@@ -2309,15 +2370,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "226-apprentissage",
     "n": 2,
     "redacteur": "claude-sonnet-5.5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "226-0039",
@@ -2655,7 +2723,7 @@
      "t": "trouble de diffusion",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Mécanisme associé mais mineur."
+     "exp": "Faux. Mécanisme associé, non principal."
     },
     {
      "l": "E",
@@ -2679,7 +2747,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2825,7 +2892,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Une femme de 40 ans consulte pour dyspnée brutale et tachypnée. La radiographie thoracique est normale et l'ECG montre une tachycardie sinusale. Quelle est l'étape suivante de la démarche diagnostique ? (une seule réponse exacte)",
+   "enonce": "Une femme de 40 ans consulte pour dyspnée brutale et tachypnée ; elle est hémodynamiquement stable. La radiographie thoracique est normale et l'ECG montre une tachycardie sinusale. Quelle est l'étape suivante de la démarche diagnostique ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -2877,7 +2944,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3609,7 +3675,7 @@
   },
   {
    "id": "226-0060",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Quel résultat de scintigraphie de ventilation-perfusion permet de confirmer une embolie pulmonaire ? (une seule réponse exacte)",
@@ -3641,6 +3707,13 @@
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Elle élimine l'EP."
+    },
+    {
+     "l": "E",
+     "t": "tomoscintigraphie négative",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une tomoscintigraphie négative exclut l'EP."
     }
    ],
    "n_attendu": 0,
@@ -3656,15 +3729,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "226-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5.5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "226-0061",
@@ -3817,7 +3897,7 @@
      "t": "faible",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. SPESI = 0 sans retentissement cardiaque."
+     "exp": "Faux. Le risque faible suppose un sPESI = 0 sans retentissement cardiaque."
     },
     {
      "l": "C",
@@ -3831,7 +3911,7 @@
      "t": "intermédiaire-faible",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. SPESI ≥ 1 avec dysfonction VD ou troponine, ou aucune des deux."
+     "exp": "Faux. Il suppose une seule des deux anomalies, ou aucune."
     }
    ],
    "n_attendu": 0,
@@ -3848,7 +3928,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -4206,14 +4285,13 @@
     "libelle": "Connaître les indications et contre-indications de la compression élastique (TVP des membres inférieurs)"
    },
    "hors_objectifs": null,
-   "contexte": "Compression de classe 3 dans la TVP ; elle réduit l'œdème et la douleur et le syndrome post-thrombotique ; au minimum 6 mois ; contre-indiquée si IPS < 0,60.",
+   "contexte": "Compression de classe 3 dans la TVP ; elle réduit l'œdème et la douleur et permettrait de réduire le syndrome post-thrombotique ; au minimum 6 mois ; contre-indiquée si IPS < 0,60 ; proposée aussi dans la TVS.",
    "raisonnement": "Pas de compression sans thrombose veineuse.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -5098,7 +5176,7 @@
   },
   {
    "id": "226-0084",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Quelle est la fréquence approximative de l'hypertension pulmonaire post-embolique après une embolie pulmonaire ? (une seule réponse exacte)",
@@ -5130,6 +5208,13 @@
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Complication rare."
+    },
+    {
+     "l": "E",
+     "t": "30 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la fréquence de la maladie thrombo-embolique chronique sans HTP."
     }
    ],
    "n_attendu": 0,
@@ -5145,15 +5230,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "226-apprentissage",
     "n": 48,
     "redacteur": "claude-sonnet-5.5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "226-0085",
@@ -5371,7 +5463,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Un patient de 60 ans a une thrombose veineuse superficielle de la jambe de 7 cm, à 5 cm de la jonction saphéno-fémorale, sans TVP associée. Quel traitement prescrivez-vous ? (une seule réponse exacte)",
+   "enonce": "Un patient de 60 ans a une thrombose de la grande veine saphène à la cuisse, longue de 7 cm, à 5 cm de la jonction saphéno-fémorale, sans TVP associée. Quel traitement prescrivez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -5417,7 +5509,7 @@
    },
    "hors_objectifs": null,
    "contexte": "TVS de membre inférieur isolée > 5 cm, à > 3 cm de la jonction saphéno-fémorale : compression élastique + fondaparinux 2,5 mg prophylactique pendant 6 semaines (45 jours).",
-   "raisonnement": "Distance à la jonction : au-delà de 3 cm, dose prophylactique.",
+   "raisonnement": "Plus de 5 cm de long et plus de 3 cm de la jonction : dose prophylactique.",
    "remarque": "",
    "src": [
     "S1"
@@ -5460,7 +5552,7 @@
      "t": "surveillance simple sans traitement",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le risque de TVP associée impose un traitement."
+     "exp": "Faux. Une extrémité proche du réseau profond relève du traitement d'une TVP à dose curative."
     },
     {
      "l": "D",
@@ -5501,6 +5593,1229 @@
     "serie": "226-apprentissage",
     "n": 54,
     "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "226-0091",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous voyez en consultation Mme A., 24 ans, chez qui une thrombose veineuse profonde proximale gauche vient d'être diagnostiquée. Un traitement par rivaroxaban est débuté. Elle utilise une pilule œstroprogestative et en est au dixième jour de sa plaquette. Quelle conduite proposez-vous pour sa contraception ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "arrêt immédiat de la pilule sans relais contraceptif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'arrêt n'est pas urgent et un relais par une contraception non thrombogène doit être assuré."
+    },
+    {
+     "l": "B",
+     "t": "poursuite de la pilule jusqu'à la fin de l'anticoagulation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Après une MTEV, toute contraception contenant des œstrogènes est contre-indiquée ; la plaquette en cours est terminée puis relayée."
+    },
+    {
+     "l": "C",
+     "t": "fin de la plaquette puis relais par une contraception sans œstrogènes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'arrêt se fait sans urgence, en finissant la plaquette, avec un relais par une contraception non thrombogène."
+    },
+    {
+     "l": "D",
+     "t": "fin de la plaquette puis relais par un autre œstroprogestatif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Tous les contraceptifs contenant des œstrogènes sont contre-indiqués après une MTEV."
+    },
+    {
+     "l": "E",
+     "t": "reprise de la même pilule après l'arrêt de l'anticoagulant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antécédent de MTEV contre-indique ensuite toute contraception œstrogénique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-12",
+    "rang": "A",
+    "libelle": "Connaître les contraceptions contre-indiquées en cas de MTEV (TVP, EP)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après une MTEV, toute contraception contenant des œstrogènes est contre-indiquée. Les alternatives sont la pilule microprogestative, le dispositif intra-utérin (au lévonorgestrel ou au cuivre) et l'implant. Lorsque la thrombose survient sous pilule œstroprogestative, l'arrêt n'est pas urgent.",
+   "raisonnement": "Deux notions sont à associer : la contre-indication définitive des œstrogènes et l'absence d'urgence à interrompre la plaquette. Le piège est d'arrêter brutalement la pilule sans assurer de relais contraceptif.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0092",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "M. P., 58 ans, consulte deux ans après une thrombose veineuse ilio-fémorale gauche correctement traitée. Il décrit des douleurs et un œdème de la jambe gauche. Vous observez des varices et une dermite ocre. Quel score permet d'évaluer la sévérité de la complication présentée ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "Villalta",
+     "score de Villalta",
+     "le score de Villalta"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-226-16",
+    "rang": "B",
+    "libelle": "Savoir évoquer les complications à long terme de la MTEV (syndrome post-thrombotique, HTAP)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome post-thrombotique touche 20 à 50 % des thromboses veineuses profondes malgré un traitement bien conduit, avec un risque maximal après une thrombose ilio-fémorale. Il associe douleurs, varices, œdème, dermite ocre et ulcères. Sa sévérité est évaluée par le score de Villalta.",
+   "raisonnement": "Il faut d'abord reconnaître un syndrome post-thrombotique devant ces signes veineux chroniques après une thrombose ilio-fémorale, puis citer son score de sévérité. Les scores de Wells et de Genève servent à la probabilité clinique et non à l'évaluation des séquelles.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0093",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les situations suivantes, survenues dans les trois derniers mois, lesquelles constituent un facteur de risque transitoire majeur de maladie thrombo-embolique veineuse ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "fracture de jambe traitée par plâtre",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La fracture d'un membre inférieur avec immobilisation plâtrée est un facteur transitoire majeur."
+    },
+    {
+     "l": "B",
+     "t": "vol en avion de 8 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un voyage prolongé, avec plus de 6 heures d'avion, est un facteur transitoire mineur."
+    },
+    {
+     "l": "C",
+     "t": "immobilisation de 5 jours pour sepsis",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une immobilisation médicale de plus de 3 jours est un facteur transitoire majeur."
+    },
+    {
+     "l": "D",
+     "t": "chirurgie sous anesthésie générale de 20 minutes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une chirurgie sous anesthésie générale de moins de 30 minutes est un facteur mineur ; elle devient majeure au-delà de 30 minutes."
+    },
+    {
+     "l": "E",
+     "t": "post-partum",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le post-partum fait partie des facteurs transitoires majeurs gynéco-obstétricaux."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-02",
+    "rang": "A",
+    "libelle": "Connaître les situations qui favorisent la maladie thromboembolique veineuse (MTEV) : circonstances de survenue, facteurs favorisants temporaires et persistants"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les facteurs majeurs transitoires comprennent la chirurgie sous anesthésie générale de plus de 30 minutes, la fracture d'un membre inférieur, l'immobilisation médicale de plus de 3 jours, la contraception œstroprogestative, la grossesse, le post-partum et le traitement hormonal de la ménopause. Le caractère majeur et transitoire ou persistant oriente la durée du traitement.",
+   "raisonnement": "Il faut vérifier les seuils de durée : 30 minutes pour la chirurgie, 3 jours pour l'immobilisation médicale. Le voyage en avion, souvent surestimé, reste un facteur mineur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0094",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Mme T., 61 ans, porteuse de varices, présente depuis trois jours un cordon induré et inflammatoire de la jambe droite. L'écho-Doppler montre une thrombose superficielle de la grande veine saphène, longue de 8 cm, située à 12 cm de la jonction saphéno-fémorale, sans thrombose profonde. La fonction rénale est normale. Quels sont les 2 traitements à instaurer ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "compression élastique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La compression élastique fait partie du traitement d'une thrombose veineuse superficielle de membre inférieur."
+    },
+    {
+     "l": "B",
+     "t": "fondaparinux à dose curative pendant 3 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dose curative est réservée à l'extrémité proche du réseau profond ou à l'extension profonde ; ici la dose est prophylactique."
+    },
+    {
+     "l": "C",
+     "t": "fondaparinux à dose prophylactique pendant 45 jours",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une thrombose superficielle isolée de plus de 5 cm, à plus de 3 cm de la jonction, relève du fondaparinux prophylactique pendant 6 semaines."
+    },
+    {
+     "l": "D",
+     "t": "traitement chirurgical des varices en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement des varices se discute à distance de l'épisode."
+    },
+    {
+     "l": "E",
+     "t": "alitement strict pendant une semaine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'alitement favorise la stase veineuse et n'est pas indiqué, même dans la thrombose profonde non compliquée."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-226-18",
+    "rang": "B",
+    "libelle": "Connaître les principes de la prise en charge une thrombose veineuse superficielle"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic de thrombose veineuse superficielle est clinique, mais l'écho-Doppler est indispensable pour mesurer son extension et exclure une thrombose profonde associée. Une thrombose isolée de plus de 5 cm, à plus de 3 cm de la jonction saphéno-fémorale, est traitée par compression et fondaparinux à dose prophylactique pendant 6 semaines.",
+   "raisonnement": "La longueur (8 cm) et la distance à la jonction (12 cm), sans atteinte profonde, orientent vers la dose prophylactique. La présence de varices ne justifie pas un geste immédiat sur celles-ci.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil",
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0095",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "226-D01",
+   "enonce": "Vous suspectez une embolie pulmonaire et estimez la probabilité clinique intermédiaire. Quels examens demandez-vous à ce stade ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dosage des D-dimères",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Lorsque la probabilité clinique n'est pas forte, les D-dimères sont dosés avant toute imagerie."
+    },
+    {
+     "l": "B",
+     "t": "gaz du sang artériels",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils ne sont pas recommandés, car ni sensibles ni spécifiques."
+    },
+    {
+     "l": "C",
+     "t": "radiographie thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle permet d'éliminer des diagnostics différentiels comme une pneumonie ou un pneumothorax."
+    },
+    {
+     "l": "D",
+     "t": "angioscanner thoracique d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'imagerie d'emblée est réservée à la probabilité forte ; ici elle dépend du résultat des D-dimères."
+    },
+    {
+     "l": "E",
+     "t": "électrocardiogramme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il aide à éliminer un infarctus ou une péricardite et recherche des signes droits de sévérité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-04",
+    "rang": "A",
+    "libelle": "Connaître les modalités du diagnostic d'une MTEV (TVP, EP) : signes cliniques, stratégie diagnostique incluant les scores, signes paracliniques, principaux diagnostics différentiels"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic d'embolie pulmonaire suit trois étapes : suspicion, probabilité clinique, puis examen paraclinique. La radiographie et l'ECG sont peu sensibles et peu spécifiques mais servent aux diagnostics différentiels. Les gaz du sang ne sont pas recommandés.",
+   "raisonnement": "La probabilité intermédiaire, donc non forte, impose de commencer par les D-dimères. Le piège est de demander l'angioscanner sans attendre ou des gaz du sang devant la désaturation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0096",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "226-D01",
+   "enonce": "La radiographie thoracique est normale et l'ECG montre une tachycardie sinusale. Les D-dimères sont à 950 µg/L. La clairance de la créatinine est à 68 mL/min et il n'y a pas d'allergie aux produits de contraste iodés. Quelle est votre interprétation et la suite à donner ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "résultat négatif au seuil ajusté à l'âge, arrêt des explorations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. À 72 ans le seuil est de 720 µg/L ; une valeur de 950 µg/L le dépasse."
+    },
+    {
+     "l": "B",
+     "t": "résultat positif, embolie pulmonaire confirmée sans imagerie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les D-dimères ne sont pas spécifiques et ne confirment jamais à eux seuls le diagnostic."
+    },
+    {
+     "l": "C",
+     "t": "résultat positif, nouveau dosage des D-dimères le lendemain",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Des D-dimères positifs conduisent directement à l'imagerie."
+    },
+    {
+     "l": "D",
+     "t": "résultat positif, réalisation d'un angioscanner thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La valeur dépasse le seuil de 720 µg/L et l'angioscanner, sans contre-indication ici, est l'examen de référence."
+    },
+    {
+     "l": "E",
+     "t": "résultat ininterprétable après 70 ans, scintigraphie d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les D-dimères restent utiles chez le sujet âgé à probabilité non forte, avec un seuil ajusté à l'âge."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-06",
+    "rang": "A",
+    "libelle": "Connaître les indications de dosage des D-dimères (TVP, EP) et la notion de seuil d'ajustement à l'âge dans l'EP"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans l'embolie pulmonaire non grave à probabilité non forte, le seuil d'exclusion est de 500 µg/L avant 50 ans, puis de l'âge multiplié par 10 à partir de 50 ans. Un résultat au-dessus du seuil impose une imagerie. L'angioscanner thoracique est l'examen de référence.",
+   "raisonnement": "Le seuil se calcule : 72 × 10 = 720 µg/L. Le résultat est donc positif, et l'absence d'insuffisance rénale sévère et d'allergie iodée autorise l'angioscanner.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0097",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "226-D01",
+   "enonce": "L'angioscanner confirme une embolie pulmonaire segmentaire droite, avec un rapport VD/VG à 0,7 et sans hypokinésie du ventricule droit. La troponine est normale. L'écho-Doppler retrouve une thrombose poplitée droite peu symptomatique. Les constantes sont inchangées et le contexte psychosocial est favorable. Quelle prise en charge proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hospitalisation en soins intensifs et héparine de bas poids moléculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette prise en charge concerne le risque intermédiaire-élevé, avec dysfonction du VD et troponine positive."
+    },
+    {
+     "l": "B",
+     "t": "hospitalisation en réanimation et fibrinolyse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibrinolyse d'emblée est réservée à l'embolie pulmonaire à haut risque, avec état de choc."
+    },
+    {
+     "l": "C",
+     "t": "prise en charge ambulatoire et rivaroxaban ou apixaban",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le sPESI est à 0 sans retentissement cardiaque : le risque est faible et un anticoagulant oral direct est le traitement de première intention."
+    },
+    {
+     "l": "D",
+     "t": "prise en charge ambulatoire et warfarine sans héparine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La warfarine doit être débutée en relais d'un traitement injectable poursuivi au moins 5 jours."
+    },
+    {
+     "l": "E",
+     "t": "hospitalisation en médecine et héparine non fractionnée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'héparine non fractionnée est réservée à l'embolie grave ou à une clairance inférieure à 15 mL/min, et le risque faible permet l'ambulatoire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-09",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité d'une EP et savoir reconnaître les patients pouvant être pris en charge en ambulatoire en cas d'EP"
+   },
+   "hors_objectifs": null,
+   "contexte": "Hors choc, la gravité repose sur le score sPESI, la dysfonction du ventricule droit et la troponine. Un sPESI à 0 sans retentissement cardiaque définit le risque faible, qui permet une hospitalisation courte de moins de 24 heures ou une filière de soins ambulatoire.",
+   "raisonnement": "Le sPESI est nul : âge de 72 ans, SpO2 à 93 %, pression systolique à 134 mmHg, fréquence à 104/min, aucun cancer ni insuffisance chronique. La thrombose poplitée associée n'impose pas l'hospitalisation dans ce contexte.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0098",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "226-D01",
+   "enonce": "L'embolie pulmonaire est considérée comme non provoquée et le traitement par anticoagulant oral direct est poursuivi. Mme L. ne décrit aucun symptôme d'orientation et n'a pas d'antécédent familial de cancer colique. Vous organisez la recherche d'un cancer. Quels sont les 5 éléments à retenir ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "examen clinique approfondi avec touchers pelviens",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'interrogatoire et l'examen clinique approfondis sont la base du bilan."
+    },
+    {
+     "l": "B",
+     "t": "scanner abdomino-pelvien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun examen supplémentaire n'est indiqué sans orientation clinique."
+    },
+    {
+     "l": "C",
+     "t": "hémogramme et bilan hépatique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils font partie de la biologie de routine recommandée."
+    },
+    {
+     "l": "D",
+     "t": "TEP-scanner",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bilan reste limité et sans examen supplémentaire en l'absence de point d'appel."
+    },
+    {
+     "l": "E",
+     "t": "calcémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La calcémie fait partie de la biologie de routine."
+    },
+    {
+     "l": "F",
+     "t": "marqueurs tumoraux digestifs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils ne font pas partie du bilan limité en l'absence d'orientation clinique."
+    },
+    {
+     "l": "G",
+     "t": "mise à jour des dépistages recommandés",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les dépistages recommandés, comme la mammographie et le frottis, sont actualisés."
+    },
+    {
+     "l": "H",
+     "t": "coloscopie sans point d'appel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La coloscopie est envisagée en cas d'histoire familiale, absente ici."
+    },
+    {
+     "l": "I",
+     "t": "endoscopie œsogastroduodénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas indiquée sans orientation clinique."
+    },
+    {
+     "l": "J",
+     "t": "électrophorèse des protéines sériques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie de la biologie de routine."
+    },
+    {
+     "l": "K",
+     "t": "nouvelle radiographie thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La radiographie n'est demandée dans ce bilan qu'en l'absence d'angioscanner au diagnostic."
+    },
+    {
+     "l": "L",
+     "t": "IRM cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune imagerie supplémentaire n'est justifiée sans signe d'appel."
+    }
+   ],
+   "n_attendu": 5,
+   "objectif": {
+    "code": "OIC-226-15",
+    "rang": "B",
+    "libelle": "Savoir porter l'indication d'une recherche de cancer en cas de MTEV (TVP, EP)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une MTEV, en pratique non provoquée, la recherche de cancer reste limitée : examen clinique approfondi, mise à jour des dépistages, hémogramme, bilan hépatique, calcémie et électrophorèse des protéines sériques. Un bilan gynécologique chez la femme et le PSA chez l'homme sont légitimes.",
+   "raisonnement": "Le piège est de multiplier les examens d'imagerie ou d'endoscopie, coûteux et sans impact pronostique en l'absence de point d'appel.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0099",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "226-D01",
+   "enonce": "Vous revoyez Mme L. six mois plus tard, avant d'envisager l'arrêt du traitement anticoagulant. Elle a été observante mais signale une dyspnée d'effort persistante. Quels sont les 2 examens à réaliser en premier lieu ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cathétérisme cardiaque droit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il sert à confirmer une hypertension pulmonaire après les examens de dépistage."
+    },
+    {
+     "l": "B",
+     "t": "échographie cardiaque couplée au Doppler",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une dyspnée persistante après au moins 3 mois de traitement fait dépister en premier lieu une hypertension pulmonaire post-embolique par cet examen."
+    },
+    {
+     "l": "C",
+     "t": "scintigraphie de ventilation-perfusion",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réalisée secondairement, si la probabilité d'hypertension pulmonaire est intermédiaire ou élevée."
+    },
+    {
+     "l": "D",
+     "t": "écho-Doppler veineux des membres inférieurs",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un contrôle est systématique en fin de traitement pour connaître les séquelles."
+    },
+    {
+     "l": "E",
+     "t": "dosage des D-dimères",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont ininterprétables sous anticoagulant à dose curative."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-226-17",
+    "rang": "B",
+    "libelle": "Connaître la complication à dépister avant d'arrêter un traitement anticoagulant pour EP"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avant d'arrêter l'anticoagulant d'une embolie pulmonaire, il faut rechercher une dyspnée. Si elle persiste après au moins 3 mois de traitement, une échographie cardiaque couplée au Doppler dépiste une hypertension pulmonaire post-embolique. Un écho-Doppler veineux de contrôle sert de référence en cas de douleur ultérieure.",
+   "raisonnement": "Il faut distinguer les examens de première ligne de ceux de confirmation. La scintigraphie et le cathétérisme droit ne viennent qu'après l'échographie cardiaque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0100",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "226-D02",
+   "enonce": "Le score de Genève indique une probabilité clinique intermédiaire et les D-dimères reviennent positifs. Quel examen d'imagerie réalisez-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "angioscanner thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Pendant la grossesse, il n'est envisagé qu'après un écho-Doppler veineux négatif."
+    },
+    {
+     "l": "B",
+     "t": "scintigraphie de perfusion pulmonaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle vient après un écho-Doppler veineux négatif, si elle est disponible."
+    },
+    {
+     "l": "C",
+     "t": "échographie cardiaque trans-thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle sert au diagnostic de l'embolie à haut risque, or la patiente est stable."
+    },
+    {
+     "l": "D",
+     "t": "écho-Doppler veineux des membres inférieurs",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen de première intention chez la femme enceinte dont les D-dimères sont positifs."
+    },
+    {
+     "l": "E",
+     "t": "scintigraphie de ventilation-perfusion",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'imagerie pulmonaire n'est pas la première étape chez la femme enceinte."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-04",
+    "rang": "A",
+    "libelle": "Connaître les modalités du diagnostic d'une MTEV (TVP, EP) : signes cliniques, stratégie diagnostique incluant les scores, signes paracliniques, principaux diagnostics différentiels"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pendant la grossesse, le score de Genève est validé et les D-dimères sont dosés si la probabilité n'est pas forte. S'ils sont positifs, on commence par un écho-Doppler veineux. S'il est négatif, on réalise une scintigraphie de perfusion ou un angioscanner.",
+   "raisonnement": "L'écho-Doppler, non irradiant, peut suffire à retenir le diagnostic s'il montre une thrombose proximale. L'absence de signes aux membres inférieurs ne dispense pas de le réaliser.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0101",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "226-D02",
+   "enonce": "L'écho-Doppler montre une incompressibilité de la veine fémorale gauche. L'index de pression systolique à la cheville est à 1,1, les plaquettes et la fonction rénale sont normales. Quelles propositions retenez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "embolie pulmonaire retenue sans autre imagerie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une thrombose proximale associée à une suspicion clinique d'embolie pulmonaire suffit à retenir le diagnostic."
+    },
+    {
+     "l": "B",
+     "t": "héparine de bas poids moléculaire à dose curative",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est en pratique le traitement utilisé pendant toute la grossesse."
+    },
+    {
+     "l": "C",
+     "t": "anticoagulant oral direct à dose curative",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les anticoagulants oraux directs sont contre-indiqués pendant la grossesse."
+    },
+    {
+     "l": "D",
+     "t": "compression élastique de classe 3",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est indiquée en cas de thrombose profonde des membres inférieurs, même associée à une embolie, et l'index de pression ne la contre-indique pas."
+    },
+    {
+     "l": "E",
+     "t": "relais précoce par warfarine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Seules les héparines sont utilisables pendant toute la grossesse."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-10",
+    "rang": "A",
+    "libelle": "Connaître les principes de traitement d'une TVP/EP non grave à la phase initiale (voir item 330)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une thrombose veineuse proximale chez un patient suspect d'embolie pulmonaire permet de retenir celle-ci. Pendant la grossesse, le traitement repose sur l'héparine de bas poids moléculaire. La compression de classe 3 est contre-indiquée seulement si l'index de pression à la cheville est inférieur à 0,60.",
+   "raisonnement": "La veine fémorale est un segment proximal : il n'y a pas lieu d'irradier la patiente pour confirmer. La grossesse exclut les anticoagulants oraux.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0102",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "226-D02",
+   "enonce": "Le traitement par héparine de bas poids moléculaire, débuté à 28 semaines d'aménorrhée, est bien toléré. Mme B. accouche à 39 semaines d'aménorrhée. Pendant quelle durée minimale après l'accouchement l'anticoagulation doit-elle être poursuivie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "6 semaines",
+     "six semaines",
+     "6 semaines après l'accouchement",
+     "6 semaines de post-partum",
+     "les 6 premières semaines du post-partum",
+     "6"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-226-14",
+    "rang": "B",
+    "libelle": "Savoir déterminer la durée du traitement anticoagulant (TVP proximale et EP)"
+   },
+   "hors_objectifs": null,
+   "contexte": "En cas de MTEV pendant la grossesse, le traitement dure au moins 3 mois et inclut obligatoirement les 6 premières semaines du post-partum. Cette période est à haut risque de thrombose.",
+   "raisonnement": "La durée minimale de 3 mois ne suffit pas à elle seule : il faut aussi couvrir toute la période à haut risque qui suit l'accouchement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0103",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "226-D02",
+   "enonce": "Après l'accouchement, Mme B. souhaite allaiter. Parmi les anticoagulants suivants, lesquels pouvez-vous lui proposer ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rivaroxaban",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les anticoagulants oraux directs sont contre-indiqués pendant l'allaitement."
+    },
+    {
+     "l": "B",
+     "t": "héparine de bas poids moléculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est utilisable pendant l'allaitement."
+    },
+    {
+     "l": "C",
+     "t": "apixaban",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Comme les autres anticoagulants oraux directs, il est contre-indiqué pendant l'allaitement."
+    },
+    {
+     "l": "D",
+     "t": "warfarine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La warfarine est possible pendant l'allaitement."
+    },
+    {
+     "l": "E",
+     "t": "fluindione",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antivitamine K retenue pendant l'allaitement est la warfarine, et la fluindione ne doit pas être initiée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-10",
+    "rang": "A",
+    "libelle": "Connaître les principes de traitement d'une TVP/EP non grave à la phase initiale (voir item 330)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pendant l'allaitement, les anticoagulants utilisables sont les héparines de bas poids moléculaire et la warfarine. Les anticoagulants oraux directs sont contre-indiqués pendant la grossesse et l'allaitement.",
+   "raisonnement": "L'accouchement ne lève pas la contre-indication des anticoagulants oraux directs si la patiente allaite. Parmi les antivitamines K, seule la warfarine est retenue.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0104",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "226-D03",
+   "enonce": "Quel diagnostic, en précisant son niveau de gravité, évoquez-vous en priorité ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "embolie pulmonaire à haut risque",
+     "embolie pulmonaire a haut risque",
+     "une embolie pulmonaire à haut risque",
+     "embolie pulmonaire grave",
+     "une embolie pulmonaire grave",
+     "embolie pulmonaire à risque élevé",
+     "EP à haut risque",
+     "EP grave",
+     "EP à risque élevé"
+    ],
+    "acceptables": [
+     "embolie pulmonaire",
+     "une embolie pulmonaire",
+     "EP"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-226-05",
+    "rang": "A",
+    "libelle": "Savoir identifier et connaître la démarche diagnostique en cas d'EP à haut risque"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'embolie pulmonaire à haut risque est définie par une pression artérielle systolique inférieure à 90 mmHg, ou une chute d'au moins 40 mmHg pendant plus de 15 minutes, sans autre cause. Sa mortalité dépasse 25 %.",
+   "raisonnement": "La fracture plâtrée est un facteur transitoire majeur, et la syncope avec dyspnée, turgescence jugulaire et auscultation normale oriente vers une embolie pulmonaire. La pression systolique à 75 mmHg la classe à haut risque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0105",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "226-D03",
+   "enonce": "Vous suspectez une embolie pulmonaire à haut risque, avec une probabilité clinique forte. Le patient n'est pas transportable au scanner. Quels sont les 5 éléments à mettre en œuvre immédiatement ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "échographie cardiaque trans-thoracique au lit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen diagnostique du patient en choc non transportable."
+    },
+    {
+     "l": "B",
+     "t": "dosage des D-dimères",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils n'ont aucune place dans l'embolie pulmonaire à haut risque."
+    },
+    {
+     "l": "C",
+     "t": "admission en réanimation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'embolie à haut risque relève de la réanimation ou des soins intensifs."
+    },
+    {
+     "l": "D",
+     "t": "gaz du sang artériels",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils ne sont pas recommandés et la ponction artérielle est dangereuse en cas de thrombolyse."
+    },
+    {
+     "l": "E",
+     "t": "héparine non fractionnée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'anticoagulant de l'embolie grave, débuté sans attendre quand la probabilité est forte."
+    },
+    {
+     "l": "F",
+     "t": "scintigraphie de ventilation-perfusion",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas adaptée à un patient en choc non transportable."
+    },
+    {
+     "l": "G",
+     "t": "oxygénothérapie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'oxygène, voire la ventilation, fait partie des mesures associées."
+    },
+    {
+     "l": "H",
+     "t": "anticoagulant oral direct",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'instabilité hémodynamique contre-indique les anticoagulants oraux directs."
+    },
+    {
+     "l": "I",
+     "t": "correction de l'état de choc",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une mesure associée indispensable devant la défaillance hémodynamique."
+    },
+    {
+     "l": "J",
+     "t": "filtre cave temporaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé à la contre-indication formelle aux anticoagulants ou à la récidive sous traitement bien conduit."
+    },
+    {
+     "l": "K",
+     "t": "embolectomie chirurgicale d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée à l'échec ou à la contre-indication absolue de la thrombolyse."
+    },
+    {
+     "l": "L",
+     "t": "lever précoce",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le choc impose un repos strict."
+    }
+   ],
+   "n_attendu": 5,
+   "objectif": {
+    "code": "OIC-226-05",
+    "rang": "A",
+    "libelle": "Savoir identifier et connaître la démarche diagnostique en cas d'EP à haut risque"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'embolie pulmonaire à haut risque est une urgence vitale. Chez un patient intransportable, l'échographie cardiaque au lit recherche une dilatation du ventricule droit et un septum paradoxal. La prise en charge associe réanimation, héparine non fractionnée, oxygène, correction du choc et repos strict, avec fibrinolyse en l'absence de contre-indication absolue.",
+   "raisonnement": "Il faut mener de front le diagnostic au lit et le traitement de la défaillance, sans examens inutiles ou retardants. Les traitements des formes stables et les recours de seconde intention sont à écarter.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0106",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "226-D03",
+   "enonce": "L'échographie cardiaque montre une dilatation du ventricule droit et un septum paradoxal. Une fibrinolyse est administrée avec l'héparine non fractionnée. Le choc persiste malgré ce traitement. Quelle option thérapeutique proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mise en place d'un filtre cave",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il ne lève pas l'obstruction artérielle pulmonaire et a d'autres indications."
+    },
+    {
+     "l": "B",
+     "t": "relais de l'héparine par apixaban",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les anticoagulants oraux directs sont contre-indiqués en cas d'instabilité hémodynamique."
+    },
+    {
+     "l": "C",
+     "t": "embolectomie chirurgicale ou percutanée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'échec de la thrombolyse conduit à une embolectomie en centre expert."
+    },
+    {
+     "l": "D",
+     "t": "relais de l'héparine par une héparine de bas poids moléculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'héparine non fractionnée est maintenue jusqu'à stabilisation."
+    },
+    {
+     "l": "E",
+     "t": "arrêt de toute anticoagulation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'anticoagulation à dose curative est poursuivie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-226-10",
+    "rang": "A",
+    "libelle": "Connaître les principes de traitement d'une TVP/EP non grave à la phase initiale (voir item 330)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement de l'embolie pulmonaire à haut risque repose sur la fibrinolyse et l'héparine non fractionnée. En cas d'échec ou de contre-indication absolue à la thrombolyse, une embolectomie chirurgicale ou percutanée est réalisée dans un centre expert.",
+   "raisonnement": "La persistance du choc signe l'échec de la fibrinolyse : il faut désobstruer par un autre moyen, tout en gardant l'héparine non fractionnée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0107",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "226-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une thrombose veineuse profonde du membre inférieur droit",
+    "information": "Il a été alité 5 jours, il y a deux semaines, pour une infection.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     0,
+     12,
+     8
+    ]
+   },
+   "objectif": {
+    "code": "OIC-226-04",
+    "rang": "A",
+    "libelle": "Connaître les modalités du diagnostic d'une MTEV (TVP, EP) : signes cliniques, stratégie diagnostique incluant les scores, signes paracliniques, principaux diagnostics différentiels"
+   },
+   "hors_objectifs": null,
+   "contexte": "La suspicion de thrombose veineuse profonde repose sur la clinique et les facteurs de risque, intégrés dans une probabilité clinique. Un alitement de plus de 3 jours compte dans le score de Wells et l'immobilisation médicale de plus de 3 jours est un facteur transitoire majeur.",
+   "raisonnement": "Un alitement récent de 5 jours augmente la probabilité de thrombose. Il ne suffit pas à affirmer le diagnostic, qui demande une confirmation paraclinique : l'hypothèse devient plus probable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0108",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "226-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander un dosage des D-dimères",
+    "information": "Un confrère a débuté hier un anticoagulant à dose curative, toujours en cours.",
+    "echelle": "examen",
+    "panel": [
+     17,
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-226-06",
+    "rang": "A",
+    "libelle": "Connaître les indications de dosage des D-dimères (TVP, EP) et la notion de seuil d'ajustement à l'âge dans l'EP"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les D-dimères servent à exclure une thrombose lorsque la probabilité clinique n'est pas forte. Chez un patient sous anticoagulant à dose curative, leur résultat est ininterprétable.",
+   "raisonnement": "La prise d'un anticoagulant curatif retire toute valeur au dosage : l'examen devient nettement inutile, quelle que soit la probabilité clinique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "226-0109",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "226-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une thrombose veineuse profonde du membre inférieur droit",
+    "information": "Il fume un paquet de cigarettes par jour depuis 30 ans.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     17,
+     3,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-226-02",
+    "rang": "A",
+    "libelle": "Connaître les situations qui favorisent la maladie thromboembolique veineuse (MTEV) : circonstances de survenue, facteurs favorisants temporaires et persistants"
+   },
+   "hors_objectifs": null,
+   "contexte": "La MTEV est multifactorielle. Le tabac et les dyslipidémies ne sont pas des facteurs de risque de maladie thrombo-embolique veineuse.",
+   "raisonnement": "Le tabagisme est un facteur de risque cardiovasculaire souvent attribué à tort à la thrombose veineuse. Il ne modifie pas la probabilité de l'hypothèse.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "226-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
