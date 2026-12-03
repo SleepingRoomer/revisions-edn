@@ -994,6 +994,14 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .av-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:4px}
 .av-sond{display:flex;flex-direction:column;gap:6px;padding:20px 24px}.av-sond>b{font-size:17px}.av-sond>.t-link{align-self:flex-start}
 .foot-av{font-size:inherit}
+.rt-filt{margin-top:16px}
+.rt-suivi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px}.rt-note{flex-basis:100%;font-size:14px;color:var(--ink-2);border-left:3px solid var(--line-strong);padding-left:10px;white-space:pre-wrap}
+.rt-acts{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.rt-av-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}.rt-av-h b{font-size:16px}
+.rt-prog{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--surface-2);margin:10px 0}
+.rt-prog i,.rt-leg i{display:block}.rt-prog .traite,.rt-leg .traite{background:var(--ok-bar)}.rt-prog .ecarte,.rt-leg .ecarte{background:var(--ink-3)}.rt-prog .en_cours,.rt-leg .en_cours{background:#5f7fc0}.rt-prog .a_traiter,.rt-leg .a_traiter{background:var(--line-strong)}
+.rt-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}.rt-leg span{display:inline-flex;align-items:center;gap:6px}.rt-leg i{width:10px;height:10px;border-radius:3px}.rt-leg .bad-t{color:var(--bad);font-weight:600}
+.rt-av-l{margin-top:12px;display:flex;flex-direction:column;gap:4px}.rt-av-r{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;align-items:center;gap:10px;font-size:14px}.rt-av-r .rt-prog{height:8px;margin:0}.rt-av-r .small{text-align:right}
 .rt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
 .rt-kpi{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .rt-kpi b{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.rt-kpi small{font-size:13px;color:var(--ink-2)}
@@ -4252,18 +4260,29 @@ function rvView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Rele
   else{if(RV.tab==="ouvert")gs.sort(function(a,b){return b.rows.length-a.rows.length});add(root,gs.map(rvCard))}
   return root}
 /* --- Retours des étudiants (03/12), onglet « Retours » de la relecture : synthèses calculées par Supabase (vues avis_totaux,
-   avis_synthese) et derniers messages. Lecture seule ; les règles RLS de « avis » réservent l'ensemble aux relecteurs. --- */
-var RT={state:"",err:"",tot:{},fiches:[],questions:[],site:[],sond:[],open:{},com:{},motif:""};
-function rtLoad(force){if(RT.state==="loading"||(RT.state&&!force))return;RT.state="loading";RT.err="";RT.com={};
-  Promise.all([sbApi("/rest/v1/avis_totaux?select=*"),
-    sbApi("/rest/v1/avis_synthese?select=*&cible=eq.fiche&order=contre.desc,commentaires.desc,pour.asc&limit=60"),
-    sbApi("/rest/v1/avis_synthese?select=*&cible=eq.question&contre=gt.0&order=contre.desc,commentaires.desc&limit=60"),
-    sbApi("/rest/v1/avis?select=id,user_id,motifs,commentaire,page,created_at&cible=eq.site&order=created_at.desc&limit=100"),
+   avis_synthese, avis_messages, avis_avancement) et suivi du traitement (table avis_suivi : un état par fiche, question ou message).
+   Les règles RLS réservent l'ensemble aux relecteurs. --- */
+var RT={state:"",err:"",tot:{},av:{},fiches:[],questions:[],site:[],sond:[],open:{},com:{},motif:"",etat:"a_traiter",form:{},busy:{}};
+var RT_ETATS=[["a_traiter","À traiter"],["en_cours","En cours"],["fait","Traités"]];
+var RT_STATUTS={a_traiter:["À traiter","hl"],en_cours:["En cours","mid"],traite:["Traité","ok"],ecarte:["Écarté",""]};
+function rtFiltre(){return RT.etat==="fait"?"in.(traite,ecarte)":"eq."+RT.etat}
+function rtLoad(force){if(RT.state==="loading"||(RT.state&&!force))return;RT.state="loading";RT.err="";RT.com={};var f="&etat="+rtFiltre();
+  Promise.all([sbApi("/rest/v1/avis_totaux?select=*"),sbApi("/rest/v1/avis_avancement?select=*"),
+    sbApi("/rest/v1/avis_synthese?select=*&cible=eq.fiche&or=(contre.gt.0,commentaires.gt.0)"+f+"&order="+(RT.etat==="fait"?"suivi_maj.desc":"contre.desc,commentaires.desc,pour.asc")+"&limit=60"),
+    sbApi("/rest/v1/avis_synthese?select=*&cible=eq.question&or=(contre.gt.0,commentaires.gt.0)"+f+"&order="+(RT.etat==="fait"?"suivi_maj.desc":"contre.desc,commentaires.desc")+"&limit=60"),
+    sbApi("/rest/v1/avis_messages?select=*"+f+"&order="+(RT.etat==="fait"?"suivi_maj.desc":"created_at.desc")+"&limit=100"),
     sbApi("/rest/v1/avis?select=id,user_id,note,commentaire,created_at&cible=eq.sondage&commentaire=not.is.null&order=created_at.desc&limit=60")]).then(function(r){
-    RT.tot={};(r[0]||[]).forEach(function(x){RT.tot[x.cible]=x});RT.fiches=r[1]||[];RT.questions=r[2]||[];RT.site=r[3]||[];RT.sond=r[4]||[];
-    var ids=uniq(RT.site.concat(RT.sond).map(function(x){return x.user_id}).filter(function(id){return id&&!RV.pseudos[id]})),items=uniq(RT.questions.map(function(x){return x.ref.split("-")[0]}));
+    RT.tot={};(r[0]||[]).forEach(function(x){RT.tot[x.cible]=x});RT.av={};(r[1]||[]).forEach(function(x){RT.av[x.cible]=x});
+    RT.fiches=r[2]||[];RT.questions=r[3]||[];RT.site=r[4]||[];RT.sond=r[5]||[];
+    var all=RT.fiches.concat(RT.questions,RT.site),ids=uniq(RT.site.concat(RT.sond).map(function(x){return x.user_id}).concat(all.map(function(x){return x.traite_par})).filter(function(id){return id&&!RV.pseudos[id]})),items=uniq(RT.questions.map(function(x){return x.ref.split("-")[0]}));
     return Promise.all([ids.length?sbApi("/rest/v1/profils?select=user_id,pseudo&user_id="+sbIn(ids)).then(function(p){(p||[]).forEach(function(x){RV.pseudos[x.user_id]=x.pseudo})},function(){}):null,
       items.length?sbBank().then(function(){return bqLoad(items)}).catch(function(){}):null])}).then(function(){RT.state="ok";sbPaint()},function(e){RT.state="err";RT.err=sbMsg(e);sbPaint()})}
+function rtEtat(t){if(RT.etat===t)return;RT.etat=t;RT.open={};rtLoad(true);render()}
+/* Change l'état de traitement d'une cible (fiche, question ou message), avec la note interne en cours de saisie. */
+function rtSet(c,ref,statut,x){var k=avKey(c,ref);if(RT.busy[k])return;RT.busy[k]=true;render();var fm=RT.form[k];var note=fm!=null?fm:(x&&x.note_interne)||"";
+  sbApi("/rest/v1/avis_suivi?on_conflict=cible,ref",{method:"POST",body:{cible:c,ref:String(ref),statut:statut,note:note.trim().slice(0,2000)||null},prefer:"resolution=merge-duplicates,return=minimal"}).then(function(){
+    delete RT.busy[k];delete RT.form[k];toast(statut==="a_traiter"?"Remis à traiter.":statut==="en_cours"?"Pris en charge.":statut==="traite"?"Marqué comme traité.":"Écarté.");rtLoad(true);render()},
+    function(e){delete RT.busy[k];toast("Le changement n'a pas été enregistré ("+sbMsg(e)+").");render()})}
 function rtComments(c,ref){var k=avKey(c,ref);if(RT.com[k])return;RT.com[k]={state:"loading",rows:[]};
   sbApi("/rest/v1/avis?select=user_id,note,motifs,commentaire,updated_at&cible=eq."+c+"&ref=eq."+encodeURIComponent(ref)+"&commentaire=not.is.null&order=updated_at.desc&limit=50").then(function(r){
     var ids=uniq((r||[]).map(function(x){return x.user_id}).filter(function(id){return id&&!RV.pseudos[id]}));
@@ -4278,36 +4297,61 @@ function rtComList(c,ref){var k=avKey(c,ref),C=RT.com[k];rtComments(c,ref);
   if(!C||C.state==="loading")return h("p",{class:"small muted"},"Chargement…");if(C.state==="err")return h("p",{class:"small muted"},"Les commentaires n'ont pas pu être chargés ("+C.err+").");
   if(!C.rows.length)return h("p",{class:"small muted"},"Pas de commentaire écrit.");
   return C.rows.map(function(x){return h("div",{class:"rvs"},h("div",{class:"small muted"},(x.note===1?"👍 ":x.note===-1?"👎 ":"")+rtWho(x)+" · "+relDay(x.updated_at)+((x.motifs||[]).length?" · "+x.motifs.map(function(m){return rtLab(c,m)}).join(", "):"")),h("div",{style:"white-space:pre-wrap;margin-top:4px"},x.commentaire))})}
+/* État de traitement d'une cible : étiquette, qui et quand, note interne, nouveaux avis depuis. */
+function rtSuivi(x){var st=x.statut||"a_traiter",t=RT_STATUTS[st]||RT_STATUTS.a_traiter;if(st==="a_traiter"&&!x.note_interne&&!x.rouvert)return null;
+  return h("div",{class:"rt-suivi"},h("span",{class:"tag "+t[1]},t[0]),x.rouvert?h("span",{class:"tag bad"},"Nouveaux avis depuis"):null,
+    x.suivi_maj?h("span",{class:"small muted"},(x.traite_par?(RV.pseudos[x.traite_par]||"un relecteur"):"un relecteur")+" · "+relDay(x.suivi_maj).toLowerCase()):null,
+    x.note_interne?h("div",{class:"rt-note"},x.note_interne):null)}
+function rtActs(c,x){var k=avKey(c,x.ref),st=x.etat||"a_traiter",b=!!RT.busy[k];
+  function bt(lab,s,cl){return h("button",{class:"btn sm"+(cl?" "+cl:""),disabled:b,onclick:function(){rtSet(c,x.ref,s,x)}},lab)}
+  var acts=st==="a_traiter"?[bt("Prendre en charge","en_cours"),bt("Traité","traite","navy"),bt("Écarter","ecarte","ghost")]:st==="en_cours"?[bt("Traité","traite","navy"),bt("Écarter","ecarte","ghost"),bt("Remettre à traiter","a_traiter","ghost")]:[bt("Rouvrir","a_traiter","ghost")];
+  var v=RT.form[k]!=null?RT.form[k]:x.note_interne||"";
+  var ta=h("textarea",{class:"cin",rows:"2",maxlength:"2000",style:"width:100%;resize:vertical",placeholder:"Note interne : ce qui a été fait, ou pourquoi c'est écarté. Visible des seuls relecteurs.","aria-label":"Note interne",oninput:function(e){RT.form[k]=e.target.value}});ta.value=v;
+  return h("div",{class:"rt-acts"},ta,h("div",{class:"row wrapok",style:"gap:8px;margin-top:8px"},acts))}
 function rtRow(c,x){var k=avKey(c,x.ref),open=!!RT.open[k],tot=x.pour+x.contre;
   var title=c==="fiche"?h("a",{href:"#fiche/"+encodeURIComponent(x.ref)},"Item "+x.ref+" · "+(tTitre(x.ref)||"")):h("span",{},h("code",{},x.ref)," · Item "+x.ref.split("-")[0]+" · "+clip(tTitre(x.ref.split("-")[0])||"",60));
-  var det=open?h("div",{class:"rt-det"},c==="question"?h("details",{},h("summary",{},"La question et sa correction"),rvQuestion(x.ref)):null,rtComList(c,x.ref)):null;
-  return h("div",{class:"rt-row"},h("div",{class:"rt-l"},h("div",{class:"rt-t"},title),h("div",{class:"small muted"},"👍 "+x.pour+" · 👎 "+x.contre+" · "+rtPct(x.pour,tot)+" positifs · dernier avis "+relDay(x.dernier).toLowerCase()),rtMotifs(c,x.motifs),det),
-    h("button",{class:"btn sm ghost","aria-expanded":String(open),onclick:function(){RT.open[k]=!open;render()}},open?"Masquer":x.commentaires?"Commentaires ("+x.commentaires+")":c==="question"?"Voir la question":"Détails"))}
+  var det=open?h("div",{class:"rt-det"},c==="question"?h("details",{},h("summary",{},"La question et sa correction"),rvQuestion(x.ref)):null,rtComList(c,x.ref),rtActs(c,x)):null;
+  return h("div",{class:"rt-row"},h("div",{class:"rt-l"},h("div",{class:"rt-t"},title),h("div",{class:"small muted"},"👍 "+x.pour+" · 👎 "+x.contre+" · "+rtPct(x.pour,tot)+" positifs · dernier avis "+relDay(x.dernier).toLowerCase()),rtMotifs(c,x.motifs),rtSuivi(x),det),
+    h("button",{class:"btn sm ghost","aria-expanded":String(open),onclick:function(){RT.open[k]=!open;render()}},open?"Fermer":"Ouvrir"+(x.commentaires?" ("+plural(x.commentaires,"commentaire")+")":"")))}
+function rtMsg(x){var k=avKey("site",x.ref),open=!!RT.open[k];
+  return h("div",{class:"rt-row"},h("div",{class:"rt-l"},h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},(x.motifs||[]).map(function(m){return h("span",{class:"tag"+(m==="bug"?" bad":m==="idee"?" ok":"")},rtLab("site",m))}),
+      h("span",{class:"small muted"},rtWho(x)+" · "+relDay(x.created_at)+(x.page?" · depuis ":"")),x.page?h("a",{class:"small",href:x.page},x.page):null),
+    h("div",{style:"white-space:pre-wrap;margin-top:4px"},x.commentaire||""),rtSuivi(x),open?h("div",{class:"rt-det"},rtActs("site",x)):null),
+    h("button",{class:"btn sm ghost","aria-expanded":String(open),onclick:function(){RT.open[k]=!open;render()}},open?"Fermer":"Traiter"))}
+/* Avancement du traitement : barre globale (traités, écartés, en cours, à traiter) et détail par type. */
+function rtAvancement(){var A=RT.av,L=[["fiche","Fiches"],["question","Questions"],["site","Messages"]];var T={total:0,a_traiter:0,en_cours:0,traite:0,ecarte:0,rouverts:0};
+  L.forEach(function(l){var a=A[l[0]];if(a)Object.keys(T).forEach(function(k){T[k]+=a[k]||0})});
+  if(!T.total)return h("section",{class:"card pad rt-sec"},h("h2",{},"Avancement"),h("p",{class:"small muted"},"Aucune remontée à traiter pour l'instant : elles apparaîtront ici dès le premier 👎, commentaire ou message."));
+  function bar(a){var t=a.total||1;return h("div",{class:"rt-prog",role:"img","aria-label":(a.traite+a.ecarte)+" sur "+a.total+" traités"},[["traite",a.traite],["ecarte",a.ecarte],["en_cours",a.en_cours],["a_traiter",a.a_traiter]].map(function(s){return s[1]?h("i",{class:s[0],style:"width:"+(s[1]/t*100)+"%"}):null}))}
+  var done=T.traite+T.ecarte;
+  return h("section",{class:"card pad rt-sec"},h("div",{class:"rt-av-h"},h("h2",{},"Avancement"),h("b",{},done+" / "+T.total+" traitées · "+rtPct(done,T.total))),bar(T),
+    h("div",{class:"rt-leg"},[["traite","Traitées",T.traite],["ecarte","Écartées",T.ecarte],["en_cours","En cours",T.en_cours],["a_traiter","À traiter",T.a_traiter]].map(function(s){return h("span",{},h("i",{class:s[0]}),s[1]+" "+s[2])}),T.rouverts?h("span",{class:"bad-t"},plural(T.rouverts,"remontée")+" rouverte"+(T.rouverts>1?"s":"")+" par de nouveaux avis"):null),
+    h("div",{class:"rt-av-l"},L.map(function(l){var a=A[l[0]];if(!a||!a.total)return null;return h("div",{class:"rt-av-r"},h("span",{},l[1]),bar(a),h("span",{class:"small muted"},(a.traite+a.ecarte)+" / "+a.total))})))}
 function rtView(){rtLoad();var box=h("div",{class:"rt"});
   if(RT.state==="err")return box.append(h("div",{class:"card pad",style:"margin-top:12px"},"Les retours n'ont pas pu être chargés ("+RT.err+").")),box;
   if(RT.state!=="ok")return box.append(loadingCard()),box;
   var T=RT.tot,F=T.fiche||{total:0,pour:0,commentaires:0},Qs=T.question||{total:0,pour:0,commentaires:0},So=T.sondage||{total:0},Si=T.site||{total:0};
   var nps=So.total?Math.round((So.promoteurs-So.detracteurs)/So.total*100):null;
-  var bugs=RT.site.filter(function(x){return (x.motifs||[]).indexOf("bug")>=0}).length,idees=RT.site.filter(function(x){return (x.motifs||[]).indexOf("idee")>=0}).length;
   box.append(h("div",{class:"rt-kpis"},
     rtKpi("Sondage de la bêta",nps==null?"–":(nps>0?"+":"")+nps,So.total?"NPS · moyenne "+String(So.moyenne).replace(".",",")+"/10 · "+plural(So.total,"réponse"):"Pas encore de réponse"),
-    rtKpi("Fiches",rtPct(F.pour,F.total),F.total?"utiles · "+F.total+" avis"+", "+plural(F.commentaires,"commentaire"):"Pas encore d'avis"),
-    rtKpi("Questions",rtPct(Qs.pour,Qs.total),Qs.total?"bien faites · "+Qs.total+" avis"+", "+plural(Qs.commentaires,"commentaire"):"Pas encore d'avis"),
-    rtKpi("Messages",String(Si.total||0),Si.total?plural(bugs,"bug")+", "+plural(idees,"idée")+" (100 derniers)":"Pas encore de message")));
-  var fl=RT.fiches.filter(function(x){return x.contre>0||x.commentaires>0});
-  box.append(h("section",{class:"card pad rt-sec"},h("h2",{},"Fiches à revoir"),h("p",{class:"small muted"},"Les fiches qui ont reçu un 👎 ou un commentaire, les plus critiquées d'abord."),
-    fl.length?fl.map(function(x){return rtRow("fiche",x)}):h("p",{class:"small muted"},"Aucune pour l'instant.")));
-  box.append(h("section",{class:"card pad rt-sec"},h("h2",{},"Questions à revoir"),h("p",{class:"small muted"},"Les questions jugées mal faites. Une erreur de fond se traite plutôt dans « À examiner », par un signalement."),
-    RT.questions.length?RT.questions.map(function(x){return rtRow("question",x)}):h("p",{class:"small muted"},"Aucune pour l'instant.")));
+    rtKpi("Fiches",rtPct(F.pour,F.total),F.total?"utiles · "+F.total+" avis, "+plural(F.commentaires,"commentaire"):"Pas encore d'avis"),
+    rtKpi("Questions",rtPct(Qs.pour,Qs.total),Qs.total?"bien faites · "+Qs.total+" avis, "+plural(Qs.commentaires,"commentaire"):"Pas encore d'avis"),
+    rtKpi("Messages",String(Si.total||0),Si.total?"sur le site":"Pas encore de message")),rtAvancement());
+  var A=RT.av;function n(e){return ["fiche","question","site"].reduce(function(t,c){var a=A[c]||{};return t+(e==="fait"?(a.traite||0)+(a.ecarte||0):(a[e]||0))},0)}
+  box.append(h("div",{class:"rt-filt"},h("div",{class:"seg",role:"radiogroup","aria-label":"Remontées affichées"},RT_ETATS.map(function(t){return h("button",{type:"button",role:"radio","aria-checked":String(RT.etat===t[0]),onclick:function(){rtEtat(t[0])}},t[1]+" ("+n(t[0])+")")}))));
+  var vide=RT.etat==="a_traiter"?"Rien à traiter.":RT.etat==="en_cours"?"Rien en cours.":"Rien de traité pour l'instant.";
+  box.append(h("section",{class:"card pad rt-sec"},h("h2",{},"Fiches"),h("p",{class:"small muted"},"Les fiches qui ont reçu un 👎 ou un commentaire"+(RT.etat==="a_traiter"?", les plus critiquées d'abord.":".")),
+    RT.fiches.length?RT.fiches.map(function(x){return rtRow("fiche",x)}):h("p",{class:"small muted"},vide)));
+  box.append(h("section",{class:"card pad rt-sec"},h("h2",{},"Questions"),h("p",{class:"small muted"},"Les questions jugées mal faites. Une erreur de fond se traite plutôt dans « À examiner », par un signalement."),
+    RT.questions.length?RT.questions.map(function(x){return rtRow("question",x)}):h("p",{class:"small muted"},vide)));
+  var M=RT.motif,sl=RT.site.filter(function(x){return !M||(x.motifs||[]).indexOf(M)>=0});
+  box.append(h("section",{class:"card pad rt-sec"},h("h2",{},"Messages sur le site"),
+    h("div",{class:"chips",role:"group","aria-label":"Type de message"},[["","Tous"]].concat(AV_MOTIFS.site).map(function(m){return h("button",{class:"chip","aria-pressed":String(M===m[0]),onclick:function(){RT.motif=m[0];render()}},m[1])})),
+    sl.length?sl.map(rtMsg):h("p",{class:"small muted"},vide)));
   var rep=So.repartition||{},mx=Math.max.apply(null,[1].concat(Object.keys(rep).map(function(k){return rep[k]})));
   box.append(h("section",{class:"card pad rt-sec"},h("h2",{},"Sondage de la bêta"),h("p",{class:"small muted"},"« Recommanderais-tu Thalamus à un ami qui prépare les EDN ? » NPS = % de 9-10 moins % de 0-6."),
     So.total?h("div",{class:"rt-dist",role:"img","aria-label":"Répartition des notes"},[0,1,2,3,4,5,6,7,8,9,10].map(function(n){var v=rep[String(n)]||0;return h("div",{class:"rt-bar"+(n>=9?" pro":n<=6?" det":"")},h("span",{class:"v"},v?String(v):""),h("i",{style:"height:"+Math.round(v/mx*100)+"%"}),h("span",{class:"n"},String(n)))})):null,
     RT.sond.length?RT.sond.map(function(x){return h("div",{class:"rvs"},h("div",{class:"small muted"},x.note+"/10 · "+rtWho(x)+" · "+relDay(x.created_at)),h("div",{style:"white-space:pre-wrap;margin-top:4px"},x.commentaire))}):h("p",{class:"small muted"},"Pas encore de commentaire.")));
-  var M=RT.motif,sl=RT.site.filter(function(x){return !M||(x.motifs||[]).indexOf(M)>=0});
-  box.append(h("section",{class:"card pad rt-sec"},h("h2",{},"Messages sur le site"),
-    h("div",{class:"chips",role:"group","aria-label":"Type de message"},[["","Tous"]].concat(AV_MOTIFS.site).map(function(m){return h("button",{class:"chip","aria-pressed":String(M===m[0]),onclick:function(){RT.motif=m[0];render()}},m[1])})),
-    sl.length?sl.map(function(x){return h("div",{class:"rvs"},h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},(x.motifs||[]).map(function(m){return h("span",{class:"tag"+(m==="bug"?" bad":m==="idee"?" ok":"")},rtLab("site",m))}),
-      h("span",{class:"small muted"},rtWho(x)+" · "+relDay(x.created_at)+(x.page?" · depuis ":"")),x.page?h("a",{class:"small",href:x.page},x.page):null),h("div",{style:"white-space:pre-wrap;margin-top:4px"},x.commentaire||""))}):h("p",{class:"small muted"},"Aucun message.")));
   return box}
 function sbNudge(){if(dataMode()!=="local"||sbSes()||!Object.keys(S.mem).length||LS.get("edn-sb-nudge"))return null;
   return h("div",{class:"notice row wrapok",style:"margin-bottom:14px"},h("div",{class:"grow"},h("b",{},"Mets tes révisions à l'abri. "),"Un compte gratuit garde une copie de ta progression dans la banque de questions."),h("a",{class:"btn sm navy",href:"#compte"},"Créer mon compte"),h("button",{class:"btn sm ghost",onclick:function(){LS.set("edn-sb-nudge",1);render()}},"Plus tard"))}
