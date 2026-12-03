@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "202-D01",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de rhumatologie Mme L., 46 ans, aide-soignante, suivie pour une maladie inflammatoire chronique qui reste active malgré son traitement actuel. Vous envisagez un traitement de fond biologique bloquant l'interleukine 6. Elle est hypertendue, fume 10 cigarettes par jour et n'a pas d'allergie connue. Son dernier contrôle dentaire remonte à quatre ans. L'examen clinique ne retrouve pas de fièvre et l'auscultation pulmonaire est normale.",
+   "questions": [
+    "202-0052",
+    "202-0053",
+    "202-0054",
+    "202-0055",
+    "202-0056"
+   ],
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "202-D02",
+   "type": "DP",
+   "enonce": "Vous suivez dans le service d'hématologie M. R., 34 ans, traité pour une leucémie aiguë actuellement en rémission. Une allogreffe de cellules souches hématopoïétiques est envisagée. Il n'a pas d'autre antécédent notable, travaille comme électricien et vit en couple. Il a un frère et deux sœurs, tous en bonne santé, qui acceptent de réaliser un typage HLA.",
+   "questions": [
+    "202-0057",
+    "202-0058",
+    "202-0059",
+    "202-0060"
+   ],
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "202-D03",
+   "type": "KFP",
+   "enonce": "Vous recevez en consultation d'hématologie M. D., 67 ans, atteint d'un lymphome B CD20 positif, avant un premier traitement par rituximab. Le bilan montre : antigène HBs négatif, anticorps anti-HBc positifs, anticorps anti-HBs positifs, sérologies VHC et VIH négatives, test de relargage d'interféron gamma négatif, radiographie thoracique et transaminases normales.",
+   "questions": [
+    "202-0061",
+    "202-0062",
+    "202-0063"
+   ],
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "202-D04",
+   "type": "TCS",
+   "enonce": "Vous êtes interne en hématologie. Mme P., 55 ans, atteinte d'un myélome, a reçu une perfusion de CAR-T cells anti-BCMA après une chimiothérapie lymphodéplétive. Elle est toujours hospitalisée. L'infirmière vous appelle pour une fièvre à 38,9 °C. La pression artérielle est à 122/74 mmHg, la fréquence cardiaque à 96 par minute, la saturation à 97 % en air ambiant et la conscience est normale.",
+   "questions": [
+    "202-0064",
+    "202-0065",
+    "202-0066"
+   ],
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "202-0001",
@@ -2127,31 +2187,31 @@
   },
   {
    "id": "202-0035",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous recevez un homme de 60 ans traité par un biomédicament bloquant l'interleukine-6 (IL-6) qui présente une toux fébrile et un foyer de crépitants à l'auscultation pulmonaire. Le bilan biologique montre une CRP strictement normale. Quelle explication retenez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "le blocage de l'IL-6 rend la CRP non interprétable",
+     "t": "CRP parfois non interprétable sous blocage de l'IL-6",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. En cas de blocage de l'IL-6, la CRP est parfois absente ou non interprétable, même au cours d'une infection avérée."
     },
     {
      "l": "B",
-     "t": "la normalité de la CRP écarte une pneumopathie bactérienne",
+     "t": "pneumopathie bactérienne écartée par la CRP normale",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Sous anti-IL-6, une CRP normale n'élimine jamais une infection bactérienne."
+     "exp": "Faux. Sous anti-IL-6, une CRP normale n'élimine pas une infection."
     },
     {
      "l": "C",
-     "t": "le traitement anti-IL-6 est inefficace chez ce patient",
+     "t": "inefficacité du traitement anti-IL-6",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'absence d'élévation de la CRP traduit au contraire l'effet pharmacologique du blocage de l'IL-6."
+     "exp": "Faux. Sous blocage de l'IL-6, la CRP est parfois non interprétable ; sa normalité ne renseigne pas sur l'efficacité du traitement."
     },
     {
      "l": "D",
@@ -2181,22 +2241,29 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "202-apprentissage",
     "n": 15,
     "redacteur": "Gemini 4 Neon"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "202-0036",
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Parmi les examens suivants, lesquels font partie du bilan préthérapeutique avant l'initiation d'un traitement de fond biologique ou ciblé ? (une ou plusieurs réponses exactes)",
+   "enonce": "Parmi les éléments suivants, lesquels font partie du bilan avant l'initiation d'un traitement de fond biologique ou ciblé ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2248,7 +2315,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2912,6 +2978,1222 @@
     "serie": "202-apprentissage",
     "n": 27,
     "redacteur": "Gemini 4 Neon"
+   }
+  },
+  {
+   "id": "202-0048",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation d'hématologie un homme de 58 ans atteint d'un lymphome B diffus à grandes cellules réfractaire. Un traitement par CAR-T cells anti-CD19 lui est proposé. Selon le vocabulaire préféré en référence à la réglementation européenne, dans quelle catégorie classez-vous ce traitement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biomédicament",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le terme de biomédicament désigne les protéines thérapeutiques : anticorps monoclonaux, immunoglobulines, cytokines recombinantes."
+    },
+    {
+     "l": "B",
+     "t": "vaccin génétique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un vaccin génétique fait synthétiser des antigènes in vivo, ce qui n'est pas le principe des CAR-T cells."
+    },
+    {
+     "l": "C",
+     "t": "médicament vivant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La thérapie cellulaire et la thérapie génique ex vivo, dont les CAR-T cells, sont désignées comme des médicaments vivants."
+    },
+    {
+     "l": "D",
+     "t": "thérapie génique in vivo",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les lymphocytes T sont génétiquement modifiés hors de l'organisme puis réadministrés : il s'agit d'une thérapie génique ex vivo."
+    },
+    {
+     "l": "E",
+     "t": "petite molécule ciblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les petites molécules sont des molécules de synthèse qui inhibent des voies de signalisation, et non des cellules."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-01",
+    "rang": "A",
+    "libelle": "Connaître la notion de thérapie ciblée"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les protéines thérapeutiques sont appelées biomédicaments. La thérapie cellulaire et la thérapie génique ex vivo sont appelées médicaments vivants. Les CAR-T cells sont des lymphocytes T modifiés pour exprimer un récepteur chimérique reconnaissant un antigène tumoral.",
+   "raisonnement": "Il faut identifier la nature du produit administré : des cellules modifiées, et non une protéine ou une molécule de synthèse. Le piège est de ranger les CAR-T parmi les biomédicaments parce qu'ils ciblent un antigène.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0049",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les traitements suivants, lesquels appartiennent à la famille des thérapies moléculaires ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "anticorps monoclonaux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les anticorps monoclonaux agissent sur une molécule cible et font partie des thérapies moléculaires."
+    },
+    {
+     "l": "B",
+     "t": "CAR-T cells",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les CAR-T cells relèvent des thérapies cellulaires et géniques ex vivo."
+    },
+    {
+     "l": "C",
+     "t": "immunoglobulines polyclonales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les immunoglobulines polyclonales sont classées parmi les thérapies moléculaires."
+    },
+    {
+     "l": "D",
+     "t": "vaccins à ARN de synthèse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils appartiennent aux vaccins génétiques, qui font synthétiser des antigènes in vivo."
+    },
+    {
+     "l": "E",
+     "t": "inhibiteurs de Janus kinases",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les petites molécules ciblant des voies de signalisation, dont les JAK, sont des thérapies moléculaires."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-02",
+    "rang": "A",
+    "libelle": "Connaître les traitements de fond : synthétiques, biologiques, ciblés"
+   },
+   "hors_objectifs": null,
+   "contexte": "Trois grandes familles sont distinguées : les thérapies moléculaires, les thérapies cellulaires et géniques ex vivo, et les vaccins génétiques avec les autres thérapies géniques in vivo. Les thérapies moléculaires regroupent immunoglobulines, anticorps monoclonaux, interleukines, chimiokines et petites molécules.",
+   "raisonnement": "Il faut se demander si le produit est une molécule, une cellule modifiée ou un matériel génétique agissant in vivo. Les petites molécules de synthèse sont bien des thérapies moléculaires, au même titre que les protéines.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0050",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 57 ans, en bon état général, est suivi pour un myélome multiple chimiosensible. Une autogreffe de cellules souches hématopoïétiques est proposée en consolidation. Son épouse vous interroge sur le principe de ce traitement. Quels sont les 2 éléments qui caractérisent cette greffe ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "effet antitumoral du greffon contre la tumeur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet effet immunologique est propre à l'allogreffe ; dans l'autogreffe, les cellules viennent du patient."
+    },
+    {
+     "l": "B",
+     "t": "reconstitution de l'hématopoïèse après chimiothérapie intensive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'autogreffe est un support de reconstitution de l'hématopoïèse après un conditionnement induisant une aplasie."
+    },
+    {
+     "l": "C",
+     "t": "risque de maladie du greffon contre l'hôte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'autogreffe n'apporte pas de lymphocytes T étrangers et ne donne pas de GVH."
+    },
+    {
+     "l": "D",
+     "t": "effet antitumoral porté par la chimiothérapie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'effet antitumoral vient de la chimiothérapie de conditionnement seule."
+    },
+    {
+     "l": "E",
+     "t": "traitement immunosuppresseur après la réinjection",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les immunosuppresseurs sont nécessaires après une allogreffe, pas après une autogreffe."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-202-08",
+    "rang": "B",
+    "libelle": "Connaître les principes généraux de l'autogreffe de cellules souches hématopoïétiques (CSH)"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'autogreffe consiste à prélever les cellules souches du patient en rémission, puis à les réinjecter après une chimiothérapie de conditionnement. Elle n'est pas curative en elle-même. Elle ne comporte ni GVH ni immunosuppresseurs.",
+   "raisonnement": "L'origine des cellules permet de trancher : provenant du patient, elles n'exercent pas d'effet allogénique. Les propositions fausses décrivent toutes l'allogreffe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0051",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un homme de 51 ans est adressé en consultation d'hématologie pour une leucémie myéloïde chronique récemment diagnostiquée. Vous débutez un traitement oral par imatinib. Quelle protéine anormale est la cible de ce traitement ? (réponse attendue en un à cinq mots)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "BCR::ABL1",
+     "BCR-ABL1",
+     "BCR ABL1",
+     "BCR/ABL1",
+     "BCR-ABL",
+     "protéine BCR::ABL1",
+     "la protéine BCR::ABL1",
+     "tyrosine kinase BCR::ABL1",
+     "kinase BCR::ABL1"
+    ],
+    "acceptables": [
+     "tyrosine kinase",
+     "une tyrosine kinase"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-202-03",
+    "rang": "B",
+    "libelle": "Connaître les mécanismes d'action des biomédicaments et traitements ciblés"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'imatinib est un inhibiteur de tyrosine kinase qui bloque la fixation de l'ATP sur sa cible. Il a transformé le pronostic de la leucémie myéloïde chronique. Des mutations de la cible entraînent des résistances, traitées par des inhibiteurs de 2e ou 3e génération.",
+   "raisonnement": "La question porte sur la cible moléculaire précise et non sur la classe pharmacologique. La réponse la plus précise est la protéine de fusion propre à cette leucémie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0052",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "202-D01",
+   "enonce": "Vous organisez le bilan préthérapeutique. Quels sont les 4 examens complémentaires destinés à rechercher spécifiquement une infection latente ou active ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "créatininémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle fait partie du bilan préthérapeutique mais évalue la fonction rénale."
+    },
+    {
+     "l": "B",
+     "t": "radiographie thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La radiographie pulmonaire participe à la recherche d'une tuberculose active ou latente."
+    },
+    {
+     "l": "C",
+     "t": "bilan lipidique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est utile avant le traitement mais ne recherche pas d'infection."
+    },
+    {
+     "l": "D",
+     "t": "test de relargage d'interféron gamma",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il dépiste une infection tuberculeuse, notamment latente."
+    },
+    {
+     "l": "E",
+     "t": "typage HLA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le typage HLA sert à la recherche d'un donneur en vue d'une allogreffe."
+    },
+    {
+     "l": "F",
+     "t": "sérologies des hépatites B et C",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les sérologies VHB et VHC font partie du dépistage des infections avant traitement."
+    },
+    {
+     "l": "G",
+     "t": "électrophorèse des protides sériques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle établit l'état de référence des gammaglobulines et ne recherche pas une infection."
+    },
+    {
+     "l": "H",
+     "t": "test de grossesse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réalisé dans certains cas mais ne recherche pas d'infection."
+    },
+    {
+     "l": "I",
+     "t": "sérologie VIH",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La sérologie VIH fait partie du bilan infectieux préthérapeutique."
+    },
+    {
+     "l": "J",
+     "t": "dosage sérique du biomédicament",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il peut servir au cours du suivi, notamment devant une inefficacité, et non avant le début du traitement."
+    },
+    {
+     "l": "K",
+     "t": "quantification des cellules CD34 positives",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle sert à quantifier les cellules souches hématopoïétiques avant une greffe."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-202-06",
+    "rang": "B",
+    "libelle": "Connaître les modalités de prescription du bilan précédent l'initiation d'un traitement ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan préthérapeutique évalue l'activité de la maladie, les comorbidités et traitements, le statut vaccinal et les contre-indications. La recherche d'infections repose sur l'interrogatoire, l'examen clinique, la radiographie pulmonaire, les sérologies VHB, VHC, VIH et le test de relargage d'interféron gamma.",
+   "raisonnement": "Plusieurs examens proposés appartiennent bien au bilan préthérapeutique mais répondent à un autre objectif. Il faut ne garder que ceux qui recherchent un agent infectieux.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0053",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "202-D01",
+   "enonce": "Le test de relargage d'interféron gamma revient positif. La radiographie thoracique est normale et il n'existe aucun argument pour une tuberculose active. Quelle est votre conduite ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "isoniazide et vitamine B6 pendant 9 mois, biothérapie après la fin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas nécessaire d'attendre la fin de l'antibiothérapie : le traitement de fond débute 1 mois après son début."
+    },
+    {
+     "l": "B",
+     "t": "isoniazide et vitamine B6 pendant 9 mois, biothérapie 1 mois après le début",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le schéma de la tuberculose latente avant un traitement de fond biologique."
+    },
+    {
+     "l": "C",
+     "t": "isoniazide et vitamine B6 pendant 3 mois, biothérapie 1 mois après le début",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La durée de l'isoniazide associé à la vitamine B6 est de 9 mois."
+    },
+    {
+     "l": "D",
+     "t": "isoniazide et vitamine B6 pendant 9 mois, biothérapie débutée le même jour",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement de fond ne débute qu'1 mois après le début de l'antibiothérapie."
+    },
+    {
+     "l": "E",
+     "t": "surveillance radiologique sans antibiothérapie, biothérapie débutée immédiatement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une tuberculose latente doit être traitée avant le début de la biothérapie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-04",
+    "rang": "A",
+    "libelle": "Identifier une infection sous traitement de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un test IGRA positif sans tuberculose active définit une tuberculose latente. Elle est traitée par isoniazide et vitamine B6 pendant 9 mois. Le traitement de fond peut être débuté 1 mois après le début de l'antibiothérapie.",
+   "raisonnement": "La radiographie normale et l'absence d'argument clinique orientent vers une forme latente. Le piège porte sur le point de départ du délai d'un mois : le début de l'antibiothérapie, et non sa fin.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0054",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "202-D01",
+   "enonce": "L'isoniazide a été débuté, puis le biomédicament anti-interleukine 6 un mois plus tard. Quatre mois après, Mme L. consulte pour une toux et une température à 37,9 °C. La CRP est à 4 mg/L. Quels éléments retenez-vous dans votre prise en charge ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "élimination d'une infection devant la CRP basse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le blocage de l'interleukine 6 peut supprimer l'élévation de la CRP : une valeur basse n'élimine pas une infection."
+    },
+    {
+     "l": "B",
+     "t": "examen clinique attentif aux signes peu intenses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez l'immunodéprimé, les signes d'infection peuvent être atténués."
+    },
+    {
+     "l": "C",
+     "t": "examens microbiologiques adaptés aux germes suspectés",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils font partie de l'évaluation de toute suspicion d'infection sous traitement de fond."
+    },
+    {
+     "l": "D",
+     "t": "réévaluation à la prochaine consultation programmée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Toute suspicion d'infection sous traitement de fond biologique impose une évaluation rapide."
+    },
+    {
+     "l": "E",
+     "t": "imagerie thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'imagerie est adaptée au site suspecté, ici pulmonaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-04",
+    "rang": "A",
+    "libelle": "Identifier une infection sous traitement de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Toute suspicion d'infection sous traitement de fond biologique ou ciblé impose une évaluation rapide : examen clinique, biologie, examens microbiologiques et imagerie adaptés. Les signes et les paramètres inflammatoires peuvent manquer, en particulier sous anti-interleukine 6.",
+   "raisonnement": "La fébricule et la CRP basse paraissent rassurantes mais sont trompeuses sur ce terrain. Il faut rechercher activement l'infection.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0055",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "202-D01",
+   "enonce": "L'épisode respiratoire a guéri et le biomédicament a été repris. Six mois plus tard, Mme L. présente un zona thoracique apparu la veille. Quelle est votre conduite ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "antiviral rapide à dose de l'immunodéprimé et poursuite du biomédicament",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le zona est une infection cutanée sévère qui impose la suspension du traitement de fond tant que l'infection persiste."
+    },
+    {
+     "l": "B",
+     "t": "antiviral rapide à dose de l'immunocompétent et suspension du biomédicament",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dose de l'antiviral doit être celle préconisée chez l'immunodéprimé."
+    },
+    {
+     "l": "C",
+     "t": "suspension du biomédicament et antiviral en l'absence d'amélioration",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antiviral doit être débuté très rapidement, sans attendre l'évolution."
+    },
+    {
+     "l": "D",
+     "t": "antiviral rapide à dose de l'immunodéprimé et suspension du biomédicament",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le zona impose un antiviral très rapide à la dose de l'immunodéprimé et la suspension tant que l'infection persiste."
+    },
+    {
+     "l": "E",
+     "t": "antiviral rapide à dose de l'immunodéprimé et arrêt définitif du biomédicament",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La suspension dure tant que l'infection persiste ; l'arrêt n'est pas définitif."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-04",
+    "rang": "A",
+    "libelle": "Identifier une infection sous traitement de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les infections cutanées banales, dont l'herpès génital ou oro-facial non compliqué, n'imposent pas d'interrompre le traitement de fond. La varicelle et le zona sont des infections cutanées sévères. Elles imposent un antiviral très rapide et la suspension du traitement tant qu'elles persistent.",
+   "raisonnement": "Il ne faut pas assimiler le zona à un herpès non compliqué. Trois variables sont à vérifier : le délai de l'antiviral, sa dose et le sort du biomédicament.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0056",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "202-D01",
+   "enonce": "Le zona a guéri et le traitement a été repris, avec une bonne réponse. Un an plus tard, des signes cliniques et d'imagerie d'activité de la maladie réapparaissent, sans signe d'infection. Un dosage sérique du biomédicament est disponible. Quelles sont les 2 démarches à réaliser avant de modifier le traitement ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "évaluation de l'observance",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'observance doit être vérifiée devant toute perte d'efficacité."
+    },
+    {
+     "l": "B",
+     "t": "espacement des administrations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'espacement se discute en cas de réponse complète prolongée ou d'effet indésirable ; une inefficacité conduit au contraire à rapprocher les prises."
+    },
+    {
+     "l": "C",
+     "t": "dosage sérique du biomédicament",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il permet dans certains cas d'identifier un sous-dosage expliquant la perte d'efficacité."
+    },
+    {
+     "l": "D",
+     "t": "diminution de la posologie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Devant une insuffisance d'efficacité, on envisage plutôt une augmentation de posologie."
+    },
+    {
+     "l": "E",
+     "t": "arrêt de tout traitement de fond",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La maladie est active : on adapte, associe ou remplace le traitement de fond."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-202-07",
+    "rang": "B",
+    "libelle": "Connaître les situations (chirurgie, voyage grossesse) nécessitant un ajustement des traitements de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "La réapparition de signes d'activité sous traitement définit une insuffisance d'efficacité. Il faut évaluer l'observance et, dans certains cas, doser le médicament. Les ajustements possibles sont l'augmentation de posologie, le rapprochement des prises, l'association ou le remplacement.",
+   "raisonnement": "Une perte d'efficacité est souvent liée à une mauvaise observance ou à un sous-dosage avant d'être un échec du médicament. On vérifie ces deux points avant de changer le traitement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0057",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "202-D02",
+   "enonce": "M. R. vous demande quelles sont les chances de trouver un donneur dans sa fratrie. Pour chacun de ses frère et sœurs pris séparément, quelle est la probabilité d'être géno-identique avec lui ? (réponse attendue en un à cinq mots)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "25 %",
+     "25%",
+     "25",
+     "25 pour cent",
+     "1/4",
+     "un quart",
+     "une chance sur quatre",
+     "1 chance sur 4",
+     "1 sur 4"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-202-09",
+    "rang": "B",
+    "libelle": "Connaître les principes généraux de l'allogreffe de CSH"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les gènes HLA sont transmis en bloc. Chaque frère ou sœur a ainsi 25 % de chance d'être géno-identique au patient. En l'absence de donneur apparenté compatible, d'autres sources de greffon existent.",
+   "raisonnement": "La question porte sur la probabilité individuelle pour un membre de la fratrie et non sur la probabilité cumulée pour les trois.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0058",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "202-D02",
+   "enonce": "Aucun membre de la fratrie n'est géno-identique. Un donneur non apparenté compatible est identifié sur le fichier international. Quels sont les objectifs du conditionnement qui précédera la greffe ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "éradication des cellules malignes résiduelles",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'un des objectifs du conditionnement par chimiothérapie et/ou radiothérapie."
+    },
+    {
+     "l": "B",
+     "t": "mobilisation des cellules souches du receveur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mobilisation par G-CSF concerne ici le donneur, pour recueillir le greffon."
+    },
+    {
+     "l": "C",
+     "t": "prévention du rejet du greffon",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le conditionnement évite le rejet aigu par les lymphocytes du receveur."
+    },
+    {
+     "l": "D",
+     "t": "élimination des lymphocytes T du greffon",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le conditionnement agit sur le receveur avant l'injection ; les lymphocytes T du greffon portent l'effet contre la leucémie."
+    },
+    {
+     "l": "E",
+     "t": "recolonisation de l'hématopoïèse par le greffon",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le conditionnement permet aux cellules souches du donneur de recoloniser l'hématopoïèse."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-09",
+    "rang": "B",
+    "libelle": "Connaître les principes généraux de l'allogreffe de CSH"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le conditionnement de l'allogreffe induit une aplasie profonde. Il vise à éradiquer les cellules malignes résiduelles, à éviter le rejet du greffon et à permettre la recolonisation de l'hématopoïèse. L'effet antitumoral est aussi, et surtout, immunologique.",
+   "raisonnement": "Il faut distinguer ce qui concerne le receveur de ce qui concerne le donneur ou le greffon. Le conditionnement s'adresse au receveur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0059",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "202-D02",
+   "enonce": "L'allogreffe est réalisée et la prise de greffe est obtenue. À J25, M. R. présente un érythème maculopapuleux, une diarrhée abondante avec douleurs abdominales et un ictère cholestatique. Son poids est stable, le foie n'est ni augmenté de volume ni douloureux et l'hémogramme reste satisfaisant. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "maladie veino-occlusive hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle associe ictère, hépatomégalie douloureuse et prise de poids, absentes ici."
+    },
+    {
+     "l": "B",
+     "t": "maladie du greffon contre l'hôte chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. À J25, une atteinte cutanée, hépatique et digestive de ce type correspond à la forme aiguë ; la forme chronique est tardive."
+    },
+    {
+     "l": "C",
+     "t": "rejet aigu du greffon",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rejet est dû aux lymphocytes du receveur contre le greffon ; la prise de greffe est ici maintenue et il n'explique pas cette triade."
+    },
+    {
+     "l": "D",
+     "t": "mucite liée au conditionnement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une mucite peut donner une diarrhée mais n'explique ni l'érythème maculopapuleux ni la cholestase."
+    },
+    {
+     "l": "E",
+     "t": "maladie du greffon contre l'hôte aiguë",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte de la peau, du foie et du tube digestif avant J100 est caractéristique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-09",
+    "rang": "B",
+    "libelle": "Connaître les principes généraux de l'allogreffe de CSH"
+   },
+   "hors_objectifs": null,
+   "contexte": "La GVH aiguë survient classiquement avant J100 et touche la peau, le foie et le tube digestif. Elle est due à l'alloréactivation des lymphocytes T du greffon. Elle est traitée par corticoïdes.",
+   "raisonnement": "L'association des trois atteintes et le délai orientent le diagnostic. L'ictère peut faire évoquer une maladie veino-occlusive, mais le poids stable et le foie normal à l'examen vont contre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0060",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "202-D02",
+   "enonce": "La maladie du greffon contre l'hôte aiguë a été contrôlée. Vous revoyez M. R. deux ans après la greffe. Son conditionnement comportait une irradiation corporelle totale. Parmi les complications suivantes, lesquelles recherchez-vous au titre des complications tardives ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cataracte",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une complication tardive très fréquente, touchant 80 % des patients après irradiation corporelle totale."
+    },
+    {
+     "l": "B",
+     "t": "maladie veino-occlusive hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une complication précoce, avant J100, même si l'irradiation corporelle totale en est un facteur de risque."
+    },
+    {
+     "l": "C",
+     "t": "carcinomes cutanés",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les carcinomes basocellulaires et épidermoïdes font partie des complications néoplasiques tardives."
+    },
+    {
+     "l": "D",
+     "t": "cystite hémorragique due à l'acroléine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Liée au cyclophosphamide, elle est une complication précoce."
+    },
+    {
+     "l": "E",
+     "t": "syndrome métabolique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie des complications tardives, avec le risque cardiovasculaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-09",
+    "rang": "B",
+    "libelle": "Connaître les principes généraux de l'allogreffe de CSH"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le suivi après allogreffe se poursuit à vie. Les complications tardives comprennent la GVH chronique, les infections, les cancers secondaires, le risque cardiovasculaire et métabolique, la cataracte, l'infertilité et les séquelles psychologiques.",
+   "raisonnement": "Il faut classer chaque complication selon son délai, avant ou après J100. La maladie veino-occlusive et la cystite hémorragique appartiennent à la phase précoce.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0061",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "202-D03",
+   "enonce": "Compte tenu de ce profil sérologique, quelle complication potentiellement mortelle redoutez-vous sous rituximab ? (réponse attendue en un à cinq mots)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "réactivation du VHB",
+     "réactivation VHB",
+     "réactivation du virus de l'hépatite B",
+     "réactivation de l'hépatite B",
+     "la réactivation du VHB",
+     "une réactivation du VHB",
+     "reactivation du VHB",
+     "réactivation d'une hépatite B"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-202-04",
+    "rang": "A",
+    "libelle": "Identifier une infection sous traitement de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un profil anti-HBc positif, isolé ou avec des anticorps anti-HBs, correspond à une hépatite B ancienne. Un traitement anti-CD20 expose alors à une réactivation du virus, potentiellement mortelle.",
+   "raisonnement": "L'antigène HBs négatif et les anticorps anti-HBs positifs ne doivent pas rassurer. La présence des anticorps anti-HBc signe un contact ancien avec le virus.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0062",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "202-D03",
+   "enonce": "Le risque de réactivation du VHB est identifié. Compte tenu de ce risque et de la cible du rituximab, quels sont les 4 éléments à intégrer à votre prise en charge ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "avis hépatologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le traitement antiviral préemptif est décidé sur avis hépatologique."
+    },
+    {
+     "l": "B",
+     "t": "contre-indication définitive du rituximab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une hépatite B ancienne impose un antiviral préemptif, pas le renoncement au rituximab."
+    },
+    {
+     "l": "C",
+     "t": "antiviral préemptif par entécavir",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il prévient la réactivation chez un patient porteur d'anticorps anti-HBc."
+    },
+    {
+     "l": "D",
+     "t": "antiviral différé jusqu'à l'élévation des transaminases",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antiviral est préemptif : il n'attend pas les signes de réactivation."
+    },
+    {
+     "l": "E",
+     "t": "isoniazide et vitamine B6",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce traitement concerne la tuberculose latente ; le test de relargage d'interféron gamma est ici négatif."
+    },
+    {
+     "l": "F",
+     "t": "électrophorèse des protides sériques initiale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle donne l'état de référence des gammaglobulines avant un traitement ciblant les lymphocytes B."
+    },
+    {
+     "l": "G",
+     "t": "typage HLA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il sert à la recherche d'un donneur avant une allogreffe."
+    },
+    {
+     "l": "H",
+     "t": "mobilisation par G-CSF",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle sert au recueil de cellules souches hématopoïétiques."
+    },
+    {
+     "l": "I",
+     "t": "surveillance des IgG sériques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le rituximab expose à une hypogammaglobulinémie."
+    },
+    {
+     "l": "J",
+     "t": "immunoglobulines anti-CD38",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'anti-CD38 daratumumab est un traitement du myélome, sans rôle dans la prévention de la réactivation."
+    },
+    {
+     "l": "K",
+     "t": "report du rituximab de 9 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun délai de ce type n'est requis ; 9 mois correspond à la durée du traitement d'une tuberculose latente."
+    },
+    {
+     "l": "L",
+     "t": "conditionnement par chimiothérapie lymphodéplétive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il précède la perfusion de CAR-T cells."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-202-06",
+    "rang": "B",
+    "libelle": "Connaître les modalités de prescription du bilan précédent l'initiation d'un traitement ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le rituximab entraîne une lymphopénie B et une hypogammaglobulinémie. En cas d'hépatite B ancienne, un antiviral préemptif est prescrit sur avis hépatologique. L'électrophorèse des protides sert de référence et les IgG sériques sont ensuite surveillées.",
+   "raisonnement": "Il faut associer la prévention virale à la surveillance de l'immunité humorale. Les propositions relatives aux greffes, aux CAR-T ou à la tuberculose ne concernent pas ce patient.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0063",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "202-D03",
+   "enonce": "L'entécavir a été débuté. Au cours de la toute première perfusion de rituximab, M. D., jusque-là apyrétique et asymptomatique, présente une fièvre, un rash et une hypotension. Après la prise en charge immédiate, que retenez-vous pour ce traitement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "allergie au rituximab, contre-indication définitive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette réaction à la première perfusion n'est pas une allergie et ne contre-indique pas la suite."
+    },
+    {
+     "l": "B",
+     "t": "réaction de première perfusion, poursuite avec débit réduit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La réaction à la première perfusion conduit à réduire le débit, sans contre-indiquer le traitement."
+    },
+    {
+     "l": "C",
+     "t": "réactivation du VHB, arrêt définitif du rituximab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une réaction survenant pendant la première perfusion ne correspond pas à une réactivation virale."
+    },
+    {
+     "l": "D",
+     "t": "réaction de première perfusion, poursuite avec débit augmenté",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la réduction du débit qui est recommandée."
+    },
+    {
+     "l": "E",
+     "t": "infection bactérienne, suspension jusqu'à résolution complète",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'apparition pendant la première perfusion chez un patient jusque-là apyrétique évoque une réaction liée à la perfusion."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-202-05",
+    "rang": "B",
+    "libelle": "Connaître les modalités de surveillance d'un patient traité par traitement de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une fièvre, un rash ou une hypotension lors de la première perfusion de rituximab ne traduisent pas une allergie. La suite du traitement n'est pas contre-indiquée. Le débit de la première perfusion est réduit.",
+   "raisonnement": "La chronologie, pendant la première perfusion, est l'élément déterminant. Le piège est de conclure à une allergie et de priver le patient d'un traitement efficace.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0064",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "202-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "un syndrome de relargage cytokinique",
+    "information": "La perfusion des CAR-T cells a eu lieu il y a 3 jours.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     1,
+     6,
+     13
+    ]
+   },
+   "objectif": {
+    "code": "OIC-202-05",
+    "rang": "B",
+    "libelle": "Connaître les modalités de surveillance d'un patient traité par traitement de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome de relargage cytokinique est une complication des CAR-T cells qui débute par une fièvre et peut évoluer vers une défaillance multiviscérale. Il survient surtout entre J1 et J7. Il est d'autant plus grave qu'il est précoce.",
+   "raisonnement": "Une fièvre survenant à J3 se situe dans la période habituelle de ce syndrome, ce qui renforce nettement l'hypothèse. Cela n'écarte pas pour autant une infection, qui doit être recherchée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0065",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "202-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une neurotoxicité des CAR-T cells",
+    "information": "Son écriture est devenue illisible depuis ce matin.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     0,
+     3,
+     17
+    ]
+   },
+   "objectif": {
+    "code": "OIC-202-05",
+    "rang": "B",
+    "libelle": "Connaître les modalités de surveillance d'un patient traité par traitement de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "La neurotoxicité des CAR-T cells peut débuter par des céphalées ou un tremblement. Elle peut comporter une dysarthrie, une dysgraphie, une paralysie, des convulsions ou un œdème cérébral.",
+   "raisonnement": "Une altération récente de l'écriture correspond à une dysgraphie, signe évocateur de cette neurotoxicité. L'hypothèse devient nettement plus probable.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "202-0066",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "202-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander des examens microbiologiques",
+    "information": "L'examen clinique complet ne retrouve aucun foyer infectieux.",
+    "echelle": "examen",
+    "panel": [
+     0,
+     2,
+     15,
+     3,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-202-04",
+    "rang": "A",
+    "libelle": "Identifier une infection sous traitement de fond biologique ou ciblé"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les CAR-T cells exposent aux infections, notamment par hypogammaglobulinémie. Chez le patient immunodéprimé, les signes d'infection peuvent être peu intenses. Les examens microbiologiques sont adaptés aux germes suspectés.",
+   "raisonnement": "L'absence de foyer clinique n'écarte pas une infection sur ce terrain. L'utilité des prélèvements reste donc pratiquement inchangée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "202-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
