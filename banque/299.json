@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "299",
  "titre": "Tumeurs intracrâniennes",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -53,6 +53,22 @@
    "origine": {
     "serie": "299-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "299-D04",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale un homme de 61 ans, fumeur (40 paquets-années), pour des céphalées inhabituelles évoluant depuis trois semaines. Elles sont maximales au réveil, mal calmées par le paracétamol et cèdent après des vomissements en jet. Depuis quatre jours, il décrit une vision double horizontale. Il a perdu 6 kg en deux mois. Sa pression artérielle est à 135/80 mmHg, il est apyrétique et son examen neurologique ne retrouve aucun déficit moteur.",
+   "questions": [
+    "299-0060",
+    "299-0061",
+    "299-0062",
+    "299-0063",
+    "299-0064"
+   ],
+   "origine": {
+    "serie": "299-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -3658,6 +3674,388 @@
    "origine": {
     "serie": "299-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "299-0060",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "299-D04",
+   "enonce": "À l'examen, vous constatez une limitation de l'abduction de l'œil droit avec un strabisme convergent. Quel syndrome évoquez-vous en premier ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome cérébelleux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le syndrome cérébelleux associe ataxie et vertiges, sans céphalées matinales ni vomissements en jet."
+    },
+    {
+     "l": "B",
+     "t": "syndrome frontal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il se manifeste par des troubles du comportement ou cognitifs, absents ici."
+    },
+    {
+     "l": "C",
+     "t": "hypertension intracrânienne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Céphalées matinales soulagées par les vomissements en jet et paralysie du VI (diplopie horizontale, strabisme convergent) forment le tableau d'HTIC."
+    },
+    {
+     "l": "D",
+     "t": "hémorragie intra-tumorale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hémorragie intra-tumorale donne un tableau brutal ; l'évolution est ici progressive sur trois semaines."
+    },
+    {
+     "l": "E",
+     "t": "insuffisance hypophysaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève d'une tumeur de la région sellaire et se traduit par des signes endocriniens, absents ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-299-05",
+    "rang": "A",
+    "libelle": "Connaître les principaux tableaux cliniques devant faire évoquer une tumeur intracrânienne"
+   },
+   "hors_objectifs": null,
+   "contexte": "La paralysie du VI (abducens) provoque un strabisme convergent et une diplopie horizontale. Elle est sans valeur localisatrice : le nerf, long et fin, est sensible à la pression. Elle s'intègre au tableau d'HTIC avec les céphalées matinales et les vomissements en jet.",
+   "raisonnement": "Regrouper les éléments : rythme des céphalées, soulagement par les vomissements, atteinte du VI. Le caractère progressif écarte le tableau brutal d'une hémorragie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "299-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "299-0061",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "299-D04",
+   "enonce": "Vous suspectez une hypertension intracrânienne d'origine tumorale et adressez le patient aux urgences. Quel examen d'imagerie y est réalisé en première intention pour le diagnostic positif ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner cérébral sans et avec injection",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen accessible en urgence, qui permet le diagnostic positif et le diagnostic différentiel, comme un hématome intracérébral."
+    },
+    {
+     "l": "B",
+     "t": "scanner cérébral sans injection seul",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence d'injection prive de l'analyse de la prise de contraste, nécessaire à la caractérisation de la lésion."
+    },
+    {
+     "l": "C",
+     "t": "IRM médullaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est indiquée qu'en cas de risque de dissémination dans le LCS, pas pour le diagnostic initial."
+    },
+    {
+     "l": "D",
+     "t": "TEP-scanner au 18F-FDG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il intervient éventuellement pour la recherche d'un primitif, pas pour le diagnostic positif en urgence."
+    },
+    {
+     "l": "E",
+     "t": "angiographie cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie de la stratégie initiale devant une suspicion de tumeur intracrânienne."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-299-08",
+    "rang": "A",
+    "libelle": "Savoir évoquer une hypertension intracrânienne (HTIC) et une épilepsie chez un patient porteur d'une tumeur intra-cérébrale"
+   },
+   "hors_objectifs": null,
+   "contexte": "En urgence, le scanner cérébral sans et avec injection est l'examen de première intention. L'IRM, examen de référence, intervient ensuite pour caractériser la tumeur, ses conséquences et planifier le geste.",
+   "raisonnement": "Distinguer le temps de l'urgence (scanner, accessible) du temps étiologique (IRM). Le scanner sans injection seul est le piège : il est valable pour une hémorragie, pas pour caractériser une tumeur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "299-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "299-0062",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "299-D04",
+   "enonce": "Le scanner cérébral réalisé en urgence montre trois lésions arrondies cortico-sous-corticales, avec un rehaussement périphérique et un œdème péri-lésionnel important, sans hydrocéphalie. Le patient est hospitalisé. Vous évoquez des métastases cérébrales. Quels sont les 4 éléments à réaliser pour rechercher le cancer primitif ? (4 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "radiothérapie pan-encéphalique immédiate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un traitement, pas un temps de recherche du primitif ; il n'est envisagé qu'après preuve histologique."
+    },
+    {
+     "l": "B",
+     "t": "examen cutané complet",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il recherche un mélanome, cancer à fort tropisme neurologique."
+    },
+    {
+     "l": "C",
+     "t": "ponction lombaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne recherche pas de primitif et n'a pas sa place devant des lésions avec effet de masse."
+    },
+    {
+     "l": "D",
+     "t": "auscultation pulmonaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le poumon est le primitif le plus fréquent, d'autant que le patient est fumeur."
+    },
+    {
+     "l": "E",
+     "t": "mammographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée à la femme dans la recherche du primitif."
+    },
+    {
+     "l": "F",
+     "t": "scanner thoraco-abdomino-pelvien injecté",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'imagerie de référence du bilan d'extension à la recherche du primitif et d'autres métastases."
+    },
+    {
+     "l": "G",
+     "t": "électroencéphalogramme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il explore l'épilepsie, pas le cancer primitif."
+    },
+    {
+     "l": "H",
+     "t": "biopsie stéréotaxique de la lésion cérébrale d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. On biopsie de préférence le primitif ou une métastase extracrânienne ; la lésion cérébrale n'est biopsiée qu'à défaut."
+    },
+    {
+     "l": "I",
+     "t": "palpation des aires ganglionnaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La recherche d'adénopathies fait partie de l'examen clinique du bilan d'extension."
+    },
+    {
+     "l": "J",
+     "t": "IRM médullaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux tumeurs primitives à risque de dissémination dans le LCS, non à la recherche d'un cancer extracrânien."
+    },
+    {
+     "l": "K",
+     "t": "dosage de l'alpha-fœtoprotéine et de l'hCG",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce dosage sanguin et dans le LCR est réservé au germinome."
+    },
+    {
+     "l": "L",
+     "t": "angiographie cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne contribue pas à la recherche d'un cancer primitif."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-299-07",
+    "rang": "A",
+    "libelle": "Décrire la recherche systématique de cancer primitif à effectuer devant une métastase cérébrale"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une métastase cérébrale, on cherche le cancer primitif et d'autres métastases extra-encéphaliques : examen cutané, auscultation pulmonaire, palpation mammaire, adénopathies, puis scanner thoraco-abdomino-pelvien injecté ± TEP-FDG, et mammographie chez la femme. La preuve histologique se fait de préférence sur le primitif ou une métastase extracrânienne.",
+   "raisonnement": "Associer examen clinique complet et scanner thoraco-abdomino-pelvien injecté. Écarter les traitements prématurés, la biopsie cérébrale d'emblée et l'examen propre à l'autre sexe ou à une autre tumeur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "299-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "299-0063",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "299-D04",
+   "enonce": "Le lendemain, le patient devient somnolent (score de Glasgow à 13). L'IRM confirme les métastases et montre un œdème péri-tumoral majeur, sans hydrocéphalie ni saignement. Quel traitement débutez-vous en urgence ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "dérivation ventriculaire externe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dérivation du LCS traite une hydrocéphalie obstructive, absente ici."
+    },
+    {
+     "l": "B",
+     "t": "ventriculocisternostomie endoscopique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle traite aussi une hydrocéphalie obstructive."
+    },
+    {
+     "l": "C",
+     "t": "ponction lombaire évacuatrice",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est contre-indiquée en cas d'obstacle à l'écoulement du LCS et n'agit pas sur un œdème vasogénique."
+    },
+    {
+     "l": "D",
+     "t": "exérèse chirurgicale en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La chirurgie de résection s'adresse à une tumeur volumineuse ou hémorragique ; ici le mécanisme est l'œdème, avec plusieurs lésions."
+    },
+    {
+     "l": "E",
+     "t": "corticothérapie par voie intraveineuse à forte dose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les corticoïdes agissent rapidement sur l'œdème vasogénique, avant une décroissance vers la dose minimale efficace."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-299-09",
+    "rang": "B",
+    "libelle": "Connaître les principes de la prise en charge de l'HTIC et de l'épilepsie chez un patient porteur d'une tumeur intra-cérébrale."
+   },
+   "hors_objectifs": null,
+   "contexte": "L'HTIC est une urgence thérapeutique et le traitement dépend du mécanisme : œdème vasogénique (corticoïdes, mannitol), tumeur volumineuse ou hémorragique (chirurgie), hydrocéphalie obstructive (dérivation du LCS, ponction lombaire contre-indiquée). L'action des corticoïdes est rapide mais limitée dans le temps.",
+   "raisonnement": "Identifier le mécanisme grâce à l'imagerie : œdème sans hydrocéphalie ni saignement donne les corticoïdes. Ne pas appliquer un geste neurochirurgical ou une ponction lombaire à un mécanisme qui n'est pas en cause.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil",
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "299-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "299-0064",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "299-D04",
+   "enonce": "Le scanner thoraco-abdomino-pelvien montre une masse du lobe supérieur droit avec des adénopathies médiastinales. La biopsie de la masse pulmonaire est préférée à celle d'une lésion cérébrale. L'origine pulmonaire est confirmée. Quelles analyses demandez-vous sur la pièce pour orienter le traitement ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "TTF1",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ce marqueur est recherché sur la pièce lorsqu'on suspecte une origine pulmonaire."
+    },
+    {
+     "l": "B",
+     "t": "BRAF",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La recherche de la mutation BRAF concerne le mélanome."
+    },
+    {
+     "l": "C",
+     "t": "EGFR",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'EGFR, comme ALK et ROS1, est analysé pour le cancer du poumon."
+    },
+    {
+     "l": "D",
+     "t": "récepteurs aux œstrogènes et à la progestérone",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les récepteurs hormonaux se recherchent pour une origine mammaire."
+    },
+    {
+     "l": "E",
+     "t": "statut HER2",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. HER2 est analysé pour une origine mammaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-299-07",
+    "rang": "A",
+    "libelle": "Décrire la recherche systématique de cancer primitif à effectuer devant une métastase cérébrale"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour une métastase sans primitif connu, on analyse la pièce selon l'origine suspectée : RE, RP et HER2 pour le sein ; TTF1, EGFR, ALK et ROS1 pour le poumon ; BRAF pour le mélanome. Ces résultats permettent de choisir les thérapies ciblées.",
+   "raisonnement": "Associer chaque marqueur à son organe d'origine. Tous les distracteurs sont de vrais marqueurs, mais d'un autre cancer que celui du patient.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "299-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

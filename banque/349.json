@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "349",
  "titre": "Infection aiguë des parties molles (abcès, panaris, phlegmon des gaines)",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -187,8 +187,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 52 ans pour une plaque rouge, chaude et douloureuse de la face latérale de la cuisse, évoluant depuis 5 jours. Au centre, vous palpez une zone fluctuante. Il n'a aucune atteinte de la main. Quelle infection des parties molles, pouvant siéger à tout niveau du corps, évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous recevez un homme de 52 ans pour une plaque rouge, chaude et douloureuse de la face latérale de la cuisse, évoluant depuis 5 jours. Au centre, vous palpez une zone fluctuante. Quel est le diagnostic ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -216,7 +215,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -351,7 +349,7 @@
      "t": "diffusion du pus sans limite nette",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'abcès est localisé, cloisonné ; une diffusion sans limite évoque plutôt une cellulite."
+     "exp": "Faux. L'abcès est une accumulation localisée de pus, dans une cavité créée par l'infection."
     },
     {
      "l": "C",
@@ -389,7 +387,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -400,22 +397,21 @@
   },
   {
    "id": "349-0007",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Quel est le germe le plus fréquemment responsable des infections aiguës des parties molles de la main ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Quelle est la bactérie la plus souvent responsable des infections aiguës des parties molles de la main ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "Staphylococcus aureus",
+     "S. aureus",
      "staphylocoque doré",
-     "staphylocoque aureus",
-     "S. aureus"
+     "le staphylocoque doré",
+     "staphylocoque dore",
+     "Staphylocoque aureus"
     ],
-    "acceptables": [
-     "staphylocoque"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -424,21 +420,28 @@
     "libelle": "Connaître la bactérie la plus souvent responsable"
    },
    "hors_objectifs": null,
-   "contexte": "Le germe le plus souvent isolé dans les infections aiguës des parties molles de la main est Staphylococcus aureus. Il est en cause dans environ 60 % des cas.",
-   "raisonnement": "Réponse de cours : le staphylocoque doré domine largement, devant les autres bactéries.",
+   "contexte": "Les principales infections aiguës des parties molles de la main sont l'abcès, le panaris et le phlegmon des gaines. Une seule bactérie domine leur épidémiologie, avec environ 60 % des cas. L'inoculation directe est le mode de contamination le plus fréquent.",
+   "raisonnement": "Il faut citer l'espèce précise et non une famille de bactéries. Le piège est de répondre par le streptocoque, qui n'est pas le germe principal.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-apprentissage",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "349-0008",
@@ -501,10 +504,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "349-apprentissage",
+    "serie": "349-apprentissage-retiree",
     "n": 8,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "349-0009",
@@ -567,10 +571,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "349-apprentissage",
+    "serie": "349-apprentissage-retiree",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "349-0010",
@@ -751,7 +756,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quel est le mode d'inoculation le plus fréquent des infections aiguës des parties molles de la main ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -759,11 +763,7 @@
      "directe",
      "contamination directe"
     ],
-    "acceptables": [
-     "plaie",
-     "par une plaie",
-     "traumatisme"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -779,7 +779,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -790,7 +789,7 @@
   },
   {
    "id": "349-0014",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un menuisier de 44 ans pour un panaris pulpaire du majeur. Il rapporte une écharde de bois enfoncée dans la pulpe quatre jours auparavant. Parmi les circonstances suivantes, lesquelles réalisent une inoculation directe ? (une ou plusieurs réponses exactes)",
@@ -814,7 +813,7 @@
      "t": "ensemencement par voie sanguine",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. C'est le mode hématogène, plus rare."
+     "exp": "Faux. C'est le mode hématogène, possible mais moins fréquent que l'inoculation directe."
     },
     {
      "l": "D",
@@ -825,10 +824,10 @@
     },
     {
      "l": "E",
-     "t": "passage du germe par le sang",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Cela décrit à nouveau la voie hématogène."
+     "t": "morsure",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La morsure fait partie des circonstances d'inoculation directe."
     }
    ],
    "n_attendu": 0,
@@ -844,15 +843,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-apprentissage",
     "n": 14,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "349-0015",
@@ -1190,7 +1196,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Un homme de 29 ans consulte pour une douleur, une rougeur, une chaleur et un œdème de la pulpe de l'index évoluant depuis 48 heures. Il dort normalement, sans réveil nocturne, et ne présente pas de zone circonscrite. À quelle phase évolutive correspond ce tableau ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1199,9 +1204,7 @@
      "phase phlegmasique",
      "phlegmasique"
     ],
-    "acceptables": [
-     "phase d'invasion"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -1217,7 +1220,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2541,23 +2543,20 @@
   },
   {
    "id": "349-0041",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous recevez une aide-soignante de 35 ans pour un panaris péri-unguéal du pouce survenu après une petite plaie. Quel est le germe le plus souvent en cause dans ces infections ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "Staphylococcus aureus",
      "staphylocoque doré",
      "staphylocoque aureus",
-     "Staphylococcus aureus (60 %)",
      "S. aureus"
     ],
     "acceptables": [
-     "staphylocoque",
-     "staphylocoque doré sensible"
+     "staphylocoque"
     ],
     "numerique": false
    },
@@ -2573,15 +2572,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-entrainement-claude",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "349-0042",
@@ -3291,7 +3297,6 @@
    "type": "QROC",
    "dossier": "349-D03",
    "enonce": "Quel est le diagnostic ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3302,11 +3307,7 @@
      "abcès profond de la main",
      "abcès de la paume"
     ],
-    "acceptables": [
-     "phase collectée",
-     "cellulite collectée",
-     "infection de la paume"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -3322,7 +3323,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -3454,7 +3454,6 @@
    "type": "QROC",
    "dossier": "349-D03",
    "enonce": "M. G. s'est blessé avec un clou lors de son travail sur le chantier. Quelle démarche administrative doit être engagée concernant l'origine de l'infection ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3463,10 +3462,7 @@
      "déclaration d'accident du travail",
      "déclaration de l'accident du travail"
     ],
-    "acceptables": [
-     "déclaration administrative",
-     "arrêt de travail"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -3482,7 +3478,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -3614,6 +3609,172 @@
    "origine": {
     "serie": "349-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "349-0058",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez aux urgences un homme de 46 ans, menuisier, pour un index chaud, œdématié et en crochet, trois jours après une piqûre par une pointe métallique. Vous suspectez un phlegmon des gaines. Après le germe le plus fréquent, quelle bactérie vient au deuxième rang dans cette infection ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "entérocoque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est cité parmi les germes parfois associés dans le panaris et le phlegmon des espaces celluleux, et non au deuxième rang du phlegmon des gaines."
+    },
+    {
+     "l": "B",
+     "t": "Pasteurella multocida",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce germe est attendu après une morsure, alors que la porte d'entrée est ici une piqûre par un objet métallique."
+    },
+    {
+     "l": "C",
+     "t": "streptocoque bêta-hémolytique du groupe A",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Streptococcus pyogenes est la deuxième bactérie du phlegmon des gaines, et les associations de germes sont fréquentes."
+    },
+    {
+     "l": "D",
+     "t": "bactérie anaérobie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les anaérobies sont parfois associés dans le panaris et le phlegmon des espaces celluleux, sans occuper le deuxième rang du phlegmon des gaines."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-349-03",
+    "rang": "A",
+    "libelle": "Connaître la bactérie la plus souvent responsable"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le phlegmon des gaines est l'infection de la gaine dans laquelle coulissent les tendons fléchisseurs. Sa bactériologie associe un germe dominant, puis Streptococcus pyogenes, avec de fréquentes associations. L'antibiothérapie, d'abord probabiliste, est ensuite adaptée aux prélèvements chirurgicaux.",
+   "raisonnement": "La question porte sur le deuxième germe du phlegmon des gaines. Il faut le distinguer des germes seulement associés dans les infections des espaces celluleux et de celui des morsures.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "349-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "349-0059",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Une femme de 63 ans consulte en médecine générale pour une main rouge, chaude et douloureuse. Son chat l'a mordue la veille au soir, il y a 18 heures. Quelles caractéristiques s'appliquent à la bactérie le plus souvent en cause dans cette situation ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cocci à Gram positif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le germe le plus fréquent après une morsure de chat est Pasteurella multocida, qui est un bacille à Gram négatif."
+    },
+    {
+     "l": "B",
+     "t": "bacille à Gram négatif",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pasteurella multocida, germe le plus fréquent après une morsure de chat ou de chien, est un bacille à Gram négatif."
+    },
+    {
+     "l": "C",
+     "t": "résistance à l'amoxicilline",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Pasteurella multocida est sensible à l'amoxicilline."
+    },
+    {
+     "l": "D",
+     "t": "bacille à Gram positif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit bien d'un bacille, mais Pasteurella multocida est à Gram négatif."
+    },
+    {
+     "l": "E",
+     "t": "sensibilité à l'amoxicilline",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pasteurella multocida est sensible à l'amoxicilline."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-349-03",
+    "rang": "A",
+    "libelle": "Connaître la bactérie la plus souvent responsable"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les infections après morsure, animale ou humaine, sont le plus souvent polymicrobiennes. Après une morsure de chat ou de chien, le germe le plus fréquent est Pasteurella multocida. L'infection est rapide, dans les 24 heures suivant l'inoculation.",
+   "raisonnement": "Le piège est d'appliquer à une morsure le germe habituel des infections de la main. La morsure de chat et le délai inférieur à 24 heures orientent vers Pasteurella multocida, dont il faut connaître la coloration de Gram et la sensibilité à l'amoxicilline.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "349-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "349-0060",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un diabétique de 58 ans a une infection de la main non contrôlée malgré une chirurgie et une antibiothérapie. Quelle issue rare, mais à connaître, est à redouter ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "amputation",
+     "amputation du doigt",
+     "amputation de la main"
+    ],
+    "acceptables": [
+     "perte du doigt"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-349-08",
+    "rang": "A",
+    "libelle": "Connaître les complications les plus fréquentes"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une infection non contrôlée peut conduire à l'amputation. Les autres issues rares sont la nécrose tendineuse, la raideur séquellaire et la dystrophie unguéale.",
+   "raisonnement": "L'issue la plus grave, quand l'infection ne cède pas, est la perte de tout ou partie du doigt ou de la main.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "349-apprentissage",
+    "n": 24,
     "redacteur": "claude-sonnet-5-5"
    }
   }

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "223",
  "titre": "Dyslipidémies",
- "maj": "2026-12-01",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1230,6 +1230,1794 @@
    "origine": {
     "serie": "223-V1",
     "n": 20
+   }
+  },
+  {
+   "id": "223-0021",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous utilisez SCORE2 chez un patient de 55 ans sans antécédent cardiovasculaire. Quel risque cette équation estime-t-elle ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "risque à dix ans d'ischémie coronarienne ou d'AVC, mortel ou non",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. SCORE2 estime à 10 ans les événements coronariens ou AVC, mortels ou non mortels."
+    },
+    {
+     "l": "B",
+     "t": "risque à dix ans de décès cardiovasculaire uniquement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. SCORE2 inclut aussi les événements non mortels."
+    },
+    {
+     "l": "C",
+     "t": "risque à vie d'infarctus du myocarde mortel ou non",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'horizon du score est de 10 ans, pas la vie entière."
+    },
+    {
+     "l": "D",
+     "t": "risque à cinq ans d'événement coronarien non mortel exclusivement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'horizon est de 10 ans et les événements mortels sont inclus."
+    },
+    {
+     "l": "E",
+     "t": "risque à dix ans d'insuffisance cardiaque et de fibrillation atriale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le score concerne l'ischémie coronarienne et l'AVC."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-01",
+    "rang": "A",
+    "libelle": "Connaître l'évaluation du risque cardiovasculaire global"
+   },
+   "hors_objectifs": null,
+   "contexte": "SCORE2 (40 à 69 ans) et SCORE2-OP (≥ 70 ans) estiment le risque à 10 ans d'ischémie coronarienne ou d'AVC, mortels ou non. Les paramètres sont cholestérol non-HDL, tabagisme, pression artérielle systolique, âge et sexe.",
+   "raisonnement": "Retenir l'horizon (10 ans) et le type d'événements (coronaires et AVC, mortels ou non).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0022",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les patients suivants, pour lesquels faut-il recourir à une autre approche que SCORE2 pour estimer le risque cardiovasculaire ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "insuffisant rénal chronique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'insuffisance rénale chronique exclut SCORE2."
+    },
+    {
+     "l": "B",
+     "t": "fumeur de 55 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tabagisme est un paramètre du score, non une exclusion."
+    },
+    {
+     "l": "C",
+     "t": "hypertendu de 62 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans autre exclusion, le score s'applique entre 40 et 69 ans."
+    },
+    {
+     "l": "D",
+     "t": "hypercholestérolémie familiale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle exclut SCORE2 ; le patient est d'emblée à risque élevé."
+    },
+    {
+     "l": "E",
+     "t": "diabétique de type 2",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diabète fait partie des situations où SCORE2 ne s'utilise pas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-01",
+    "rang": "A",
+    "libelle": "Connaître l'évaluation du risque cardiovasculaire global"
+   },
+   "hors_objectifs": null,
+   "contexte": "SCORE2 ne s'utilise pas en cas de diabète, d'insuffisance rénale chronique, d'hypercholestérolémie familiale ou de pathologie athéromateuse avérée. Des tableaux dédiés existent pour ces situations.",
+   "raisonnement": "Chercher d'abord les exclusions : un facteur de risque comme le tabac ou l'HTA n'empêche pas le calcul.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0023",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un homme de 45 ans, ex-fumeur ayant arrêté il y a 2 ans, a une HTA traitée, un père ayant fait un infarctus à 50 ans et un HDL-c à 0,52 g/L. SCORE2 n'est pas utilisé. Quel est son niveau de risque par sommation des facteurs ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "élevé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Trois facteurs : tabac arrêté depuis moins de 3 ans, HTA, antécédent familial précoce."
+    },
+    {
+     "l": "B",
+     "t": "faible",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le niveau faible correspond à 0 ou 1 facteur."
+    },
+    {
+     "l": "C",
+     "t": "modéré",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le niveau modéré correspond à 2 facteurs."
+    },
+    {
+     "l": "D",
+     "t": "très élevé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé à la prévention secondaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-01",
+    "rang": "A",
+    "libelle": "Connaître l'évaluation du risque cardiovasculaire global"
+   },
+   "hors_objectifs": null,
+   "contexte": "La sommation compte l'âge (≥ 50 ans chez l'homme, ≥ 60 chez la femme), l'antécédent familial précoce, le tabagisme actuel ou arrêté depuis moins de 3 ans, l'HTA et le HDL-c ≤ 0,40 g/L. 0-1 : faible, 2 : modéré, ≥ 3 : élevé.",
+   "raisonnement": "Piège : un tabagisme sevré depuis moins de 3 ans compte encore ; à 45 ans l'âge ne compte pas et un HDL-c à 0,52 g/L n'est pas bas.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0024",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel nom donne-t-on à la dyslipidémie caractérisée par une augmentation conjointe du LDL-cholestérol et des triglycérides ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "hyperlipidémie mixte"
+    ],
+    "acceptables": [
+     "dyslipidémie mixte"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-223-02",
+    "rang": "A",
+    "libelle": "Connaître les trois grands types de dyslipidémies"
+   },
+   "hors_objectifs": null,
+   "contexte": "Il existe trois types : hypercholestérolémie pure (LDL-c isolé), hypertriglycéridémie pure, hyperlipidémie mixte (LDL-c et triglycérides élevés conjointement).",
+   "raisonnement": "Associer chaque anomalie biologique à son type.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0025",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez une femme de 40 ans, asymptomatique. Son bilan à jeun montre : cholestérol total 2,90 g/L, HDL-c 0,45 g/L, triglycérides 0,90 g/L. Quel type de dyslipidémie présente-t-elle ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hypercholestérolémie pure",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. LDL-c calculé à 2,27 g/L (2,90 − 0,45 − 0,18) avec triglycérides normaux."
+    },
+    {
+     "l": "B",
+     "t": "hyperlipidémie mixte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les triglycérides ne sont pas élevés."
+    },
+    {
+     "l": "C",
+     "t": "hyperchylomicronémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle correspond à une hypertriglycéridémie sévère."
+    },
+    {
+     "l": "D",
+     "t": "dyslipidémie du syndrome métabolique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle associe triglycérides élevés et HDL-c bas."
+    },
+    {
+     "l": "E",
+     "t": "hypertriglycéridémie pure",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les triglycérides sont inférieurs à 1,50 g/L."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-02",
+    "rang": "A",
+    "libelle": "Connaître les trois grands types de dyslipidémies"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hypercholestérolémie pure est une augmentation isolée du LDL-c. Le LDL-c se calcule par LDL-c = CT − HDL-c − TG/5 (g/L).",
+   "raisonnement": "Calculer le LDL-c puis regarder si les triglycérides sont normaux.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0026",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un patient a une hyperlipidémie mixte d'origine génétique. Parmi les entités suivantes, lesquelles sont des hyperlipidémies mixtes primaires ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hyperchylomicronémie familiale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une hypertriglycéridémie pure."
+    },
+    {
+     "l": "B",
+     "t": "dysbêtalipoprotéinémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le type III associe élévation harmonieuse du cholestérol et des triglycérides."
+    },
+    {
+     "l": "C",
+     "t": "hypertriglycéridémie endogène",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une hypertriglycéridémie pure par excès de VLDL."
+    },
+    {
+     "l": "D",
+     "t": "hyperlipidémie combinée familiale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est la forme mixte la plus fréquente."
+    },
+    {
+     "l": "E",
+     "t": "hypercholestérolémie polygénique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une hypercholestérolémie pure."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-02",
+    "rang": "A",
+    "libelle": "Connaître les trois grands types de dyslipidémies"
+   },
+   "hors_objectifs": null,
+   "contexte": "Hyperlipidémies mixtes : hyperlipidémie combinée familiale (IIb surtout) et dysbêtalipoprotéinémie (III). Les hypercholestérolémies pures sont de type IIa ; les hypertriglycéridémies pures sont de type I, IV ou V.",
+   "raisonnement": "Classer chaque forme primaire selon l'anomalie lipidique et non selon son caractère génétique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0027",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle fraction lipidique est directement causale dans la formation de la plaque d'athérome ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "chylomicrons",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils transportent les lipides alimentaires et ne sont pas le facteur causal de la plaque."
+    },
+    {
+     "l": "B",
+     "t": "LDL-cholestérol",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La plaque se forme à partir de macrophages enrichis en LDL-cholestérol."
+    },
+    {
+     "l": "C",
+     "t": "HDL-cholestérol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le HDL-c bas est un marqueur de risque probablement non causal."
+    },
+    {
+     "l": "D",
+     "t": "triglycérides",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le lien avec l'athérosclérose est probable mais de niveau de preuve inférieur."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-03",
+    "rang": "B",
+    "libelle": "Connaître les relations entre dyslipidémies et athérosclérose"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le LDL-c est directement causal : dysfonction endothéliale, dépôt de LDL dans l'intima, oxydation, captation par les macrophages et formation de cellules spumeuses. Baisser le LDL-c réduit les accidents cardiovasculaires.",
+   "raisonnement": "La causalité n'est démontrée que pour le LDL-c.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0028",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous expliquez à un patient comment se forme la plaque d'athérome. Quels sont les 2 mécanismes impliqués dans la formation de la plaque ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "oxydation et inflammation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles contribuent de façon importante à la formation de la plaque."
+    },
+    {
+     "l": "B",
+     "t": "dépôt de HDL dans l'intima",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le HDL assure le retour du cholestérol vers le foie."
+    },
+    {
+     "l": "C",
+     "t": "hydrolyse des triglycérides par la lipoprotéine lipase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le rôle de l'enzyme sur chylomicrons et VLDL, non un mécanisme de la plaque."
+    },
+    {
+     "l": "D",
+     "t": "captation du LDL-cholestérol par les macrophages",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les cellules spumeuses proviennent de macrophages chargés de LDL oxydé."
+    },
+    {
+     "l": "E",
+     "t": "excès de chylomicrons intestinaux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont impliqués dans l'hypertriglycéridémie, non dans la plaque."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-223-03",
+    "rang": "B",
+    "libelle": "Connaître les relations entre dyslipidémies et athérosclérose"
+   },
+   "hors_objectifs": null,
+   "contexte": "La séquence est : dysfonction endothéliale, dépôt de LDL dans l'intima, oxydation, captation par les macrophages (récepteurs scavenger) puis cellules spumeuses.",
+   "raisonnement": "Chercher les termes LDL, oxydation et inflammation ; écarter HDL et chylomicrons.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0029",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un patient de 50 ans a un HDL-c bas à 0,30 g/L et un LDL-c normal. Le HDL-c est-il une cible thérapeutique ? (réponse oui ou non)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "non"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-223-03",
+    "rang": "B",
+    "libelle": "Connaître les relations entre dyslipidémies et athérosclérose"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le HDL-c bas est un marqueur de risque puissant mais probablement non causal ; le HDL-c n'est plus une cible thérapeutique.",
+   "raisonnement": "Ne pas confondre marqueur de risque et cible thérapeutique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0030",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "À partir de quel âge, en années, est-il conseillé de dépister une dyslipidémie chez un homme sans facteur de risque ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "40 ans",
+     "quarante ans",
+     "40",
+     "quarante"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-223-04",
+    "rang": "A",
+    "libelle": "Savoir quand dépister une dyslipidémie ?"
+   },
+   "hors_objectifs": null,
+   "contexte": "En l'absence de facteur de risque, le dépistage est conseillé dès 40 ans chez l'homme et dès 50 ans chez la femme (ou ménopausée).",
+   "raisonnement": "Seuils : 40 ans chez l'homme, 50 ans chez la femme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0031",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Chez quels patients le dépistage d'une dyslipidémie est-il impératif ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "antécédent d'AVC ischémique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La prévention secondaire impose le dépistage."
+    },
+    {
+     "l": "B",
+     "t": "hypertendu de 45 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'HTA est un facteur de risque cardiovasculaire imposant le dépistage."
+    },
+    {
+     "l": "C",
+     "t": "femme de 30 ans sans facteur de risque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est conseillée qu'à partir de 50 ans, ou à la mise sous contraception hormonale."
+    },
+    {
+     "l": "D",
+     "t": "homme de 35 ans sans facteur de risque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le dépistage n'est conseillé qu'à partir de 40 ans."
+    },
+    {
+     "l": "E",
+     "t": "patient traité par rétinoïdes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les médicaments modifiant le métabolisme lipidique imposent le dépistage."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-04",
+    "rang": "A",
+    "libelle": "Savoir quand dépister une dyslipidémie ?"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dépistage impératif : prévention secondaire, facteurs de risque cardiovasculaire (antécédent familial précoce, tabac, HTA, diabète, IRC), médicaments modifiant le métabolisme lipidique. Conseillé sans facteur de risque : homme dès 40 ans, femme dès 50 ans.",
+   "raisonnement": "Distinguer dépistage impératif (terrain ou médicament) et conseillé (âge seul).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0032",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Une femme de 28 ans, sans antécédent ni facteur de risque, vous demande une contraception orale œstroprogestative. Que faites-vous concernant le bilan lipidique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bilan lipidique avant la mise en place de la contraception hormonale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le dépistage est conseillé chez toute femme lors de la mise en place d'une contraception hormonale."
+    },
+    {
+     "l": "B",
+     "t": "absence de bilan en l'absence de facteur de risque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La contraception hormonale est une indication au dépistage."
+    },
+    {
+     "l": "C",
+     "t": "bilan lipidique contrôlé chaque mois sous contraception orale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune surveillance mensuelle n'est recommandée."
+    },
+    {
+     "l": "D",
+     "t": "bilan lipidique reporté jusqu'à la ménopause ou cinquante ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge de 50 ans ne s'applique pas ici car la contraception hormonale déclenche le dépistage."
+    },
+    {
+     "l": "E",
+     "t": "bilan lipidique différé jusqu'à l'âge de quarante ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil de 40 ans concerne l'homme sans facteur de risque."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-04",
+    "rang": "A",
+    "libelle": "Savoir quand dépister une dyslipidémie ?"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le dépistage est conseillé chez toute femme lors de la mise en place d'une contraception hormonale. Les œstroprogestatifs peuvent élever les triglycérides.",
+   "raisonnement": "Piège : se baser sur l'âge (50 ans) alors que la contraception hormonale est une indication propre.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0033",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Au-delà de quelle valeur de triglycérides à jeun, en g/L, parle-t-on d'hypertriglycéridémie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "1,50 g/L",
+     "1,5 g/L",
+     "1,50",
+     "1,5",
+     "1,5 gramme par litre"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-223-05",
+    "rang": "A",
+    "libelle": "Connaître le diagnostic positif et la classification des dyslipidémies"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hypertriglycéridémie est définie par des triglycérides à jeun supérieurs à 1,50 g/L (1,7 mmol/L), sur sérum prélevé après 12 heures de jeûne.",
+   "raisonnement": "Retenir 1,50 g/L à jeun.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0034",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un patient de 50 ans, à jeun depuis 12 heures, a des triglycérides à 3,8 g/L. Le laboratoire doit rendre son LDL-cholestérol. Quelle est la conduite ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "interprétation du seul cholestérol total sans dosage du LDL-cholestérol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le LDL-cholestérol doit être dosé directement."
+    },
+    {
+     "l": "B",
+     "t": "nouveau bilan après un repas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bilan doit être fait à jeun de 12 heures."
+    },
+    {
+     "l": "C",
+     "t": "calcul du LDL-cholestérol par la formule de Friedewald sur ce bilan",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est valable que si les triglycérides sont inférieurs à 3,4 g/L."
+    },
+    {
+     "l": "D",
+     "t": "calcul du LDL-cholestérol en divisant les triglycérides par deux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le diviseur 2,19 s'applique aux mmol/L et reste invalide au-delà du seuil."
+    },
+    {
+     "l": "E",
+     "t": "dosage direct du LDL-cholestérol",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au-dessus de 3,4 g/L, la formule de Friedewald n'est pas valide."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-05",
+    "rang": "A",
+    "libelle": "Connaître le diagnostic positif et la classification des dyslipidémies"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'exploration d'une anomalie lipidique comporte cholestérol total, triglycérides, HDL-c et LDL-c calculé si TG < 3,4 g/L (3,8 mmol/L), sinon dosé directement.",
+   "raisonnement": "Piège : Friedewald invalide si les triglycérides atteignent ou dépassent 3,4 g/L.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0035",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un homme de 38 ans a un LDL-c à 2,8 g/L et des xanthomes des tendons d'Achille. Une hypercholestérolémie familiale hétérozygote est suspectée. Quelles caractéristiques s'appliquent à cette forme ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sérum lactescent",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il caractérise les hypertriglycéridémies, type V."
+    },
+    {
+     "l": "B",
+     "t": "hérédité polygénique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La forme familiale est monogénique ; la polygénique est une autre entité."
+    },
+    {
+     "l": "C",
+     "t": "sérum limpide",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les hypercholestérolémies pures sont de phénotype IIa avec sérum limpide."
+    },
+    {
+     "l": "D",
+     "t": "LDL-c entre 1,90 et 4 g/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Tel est l'intervalle de la forme hétérozygote."
+    },
+    {
+     "l": "E",
+     "t": "mutation du récepteur du LDL, cause la plus fréquente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le gène du récepteur du LDL est en cause dans environ 80 % des cas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-05",
+    "rang": "A",
+    "libelle": "Connaître le diagnostic positif et la classification des dyslipidémies"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hypercholestérolémie familiale hétérozygote est monogénique (récepteur LDL ≈ 80 %, apoB100, PCSK9), avec LDL-c de 1,90 à 4 g/L, accidents cardiovasculaires précoces et xanthomes tendineux. L'homozygote dépasse 4 g/L.",
+   "raisonnement": "Associer hypercholestérolémie pure, phénotype IIa et sérum limpide.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0036",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel signe cutané des paupières, ayant une valeur évocatrice avant 60 ans, peut accompagner une hypercholestérolémie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "xanthélasma",
+     "le xanthélasma",
+     "xanthelasma"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-223-06",
+    "rang": "A",
+    "libelle": "Connaître les manifestations cliniques des dyslipidémies : xanthelasma"
+   },
+   "hors_objectifs": null,
+   "contexte": "Xanthélasma et arc cornéen ont une valeur évocatrice avant 60 ans ; les xanthomes tendineux touchent extenseurs des doigts et tendons d'Achille.",
+   "raisonnement": "Le xanthélasma est palpébral ; l'arc cornéen est oculaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0037",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un homme de 35 ans, sans symptôme, présente des nodules indolores sur les tendons d'Achille et un arc cornéen. Son père a eu un infarctus à 48 ans. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hypertriglycéridémie endogène",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne donne pas de xanthome."
+    },
+    {
+     "l": "B",
+     "t": "hypercholestérolémie familiale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Xanthomes tendineux, arc cornéen et antécédent précoce évoquent une hypercholestérolémie familiale."
+    },
+    {
+     "l": "C",
+     "t": "hyperchylomicronémie familiale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle expose à la pancréatite et à la xanthomatose éruptive."
+    },
+    {
+     "l": "D",
+     "t": "hyperlipidémie combinée familiale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne donne jamais de xanthome."
+    },
+    {
+     "l": "E",
+     "t": "hypothyroïdie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun signe d'hypothyroïdie ; xanthomes tendineux et antécédent familial précoce orientent vers une forme familiale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-06",
+    "rang": "A",
+    "libelle": "Connaître les manifestations cliniques des dyslipidémies : xanthelasma"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans l'hypercholestérolémie sévère (surtout familiale), on trouve xanthomes tendineux (extenseurs des doigts, tendons d'Achille), xanthélasma et arc cornéen. Les complications sont l'athérome.",
+   "raisonnement": "Les xanthomes tendineux orientent vers une hypercholestérolémie familiale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0038",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un patient de 45 ans, obèse, présente des triglycérides à 14 g/L. Quels sont les 2 signes cliniques ou du fond d'œil que vous recherchez ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "xanthélasma",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il évoque l'hypercholestérolémie."
+    },
+    {
+     "l": "B",
+     "t": "lipémie rétinienne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle se voit au fond d'œil dans l'hypertriglycéridémie sévère."
+    },
+    {
+     "l": "C",
+     "t": "xanthomes des tendons d'Achille",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont caractéristiques de l'hypercholestérolémie."
+    },
+    {
+     "l": "D",
+     "t": "arc cornéen",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il évoque l'hypercholestérolémie."
+    },
+    {
+     "l": "E",
+     "t": "xanthomatose éruptive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est un signe de l'hypertriglycéridémie sévère."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-223-06",
+    "rang": "A",
+    "libelle": "Connaître les manifestations cliniques des dyslipidémies : xanthelasma"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hypertriglycéridémie sévère se manifeste par une xanthomatose éruptive, une lipémie rétinienne et un syndrome hyperchylomicronémique (hépatomégalie stéatosique, douleurs abdominales). Risque de pancréatite aiguë au-delà de 10 g/L.",
+   "raisonnement": "Les signes tendineux et cornéens concernent le cholestérol ; les signes éruptifs et rétiniens concernent les triglycérides.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0039",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Quelle cause secondaire entraîne une hypercholestérolémie avec élévation du LDL-c et du HDL-c ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "traitement œstroprogestatif",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il élève les triglycérides avec HDL-c conservé."
+    },
+    {
+     "l": "B",
+     "t": "corticothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle élève les triglycérides."
+    },
+    {
+     "l": "C",
+     "t": "insuffisance rénale chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle élève les triglycérides."
+    },
+    {
+     "l": "D",
+     "t": "hypothyroïdie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle donne une hypercholestérolémie avec LDL-c et HDL-c élevés."
+    },
+    {
+     "l": "E",
+     "t": "hypercorticisme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il donne des triglycérides élevés et un HDL-c bas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-07",
+    "rang": "A",
+    "libelle": "Connaître les principales causes d'hyperlipidémies secondaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les causes secondaires sont les endocrinopathies (hypothyroïdie, hypercorticisme), les maladies rénales, la cholestase et les médicaments.",
+   "raisonnement": "Hypothyroïdie = hypercholestérolémie ; la plupart des autres causes élèvent surtout les triglycérides.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0040",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un patient transplanté rénal présente une hypercholestérolémie. Quels sont les 2 types de médicaments qui élèvent le cholestérol ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ciclosporine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle élève le cholestérol et interagit avec les statines."
+    },
+    {
+     "l": "B",
+     "t": "antirétroviraux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils élèvent surtout les triglycérides."
+    },
+    {
+     "l": "C",
+     "t": "inhibiteurs de mTOR",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils élèvent LDL-c et triglycérides."
+    },
+    {
+     "l": "D",
+     "t": "rétinoïdes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils élèvent les triglycérides."
+    },
+    {
+     "l": "E",
+     "t": "corticoïdes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils élèvent les triglycérides."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-223-07",
+    "rang": "A",
+    "libelle": "Connaître les principales causes d'hyperlipidémies secondaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Parmi les médicaments : corticoïdes, œstroprogestatifs, rétinoïdes, antirétroviraux et neuroleptiques élèvent les triglycérides ; les inhibiteurs de mTOR élèvent LDL-c et triglycérides ; la ciclosporine élève le cholestérol.",
+   "raisonnement": "Retenir quelles molécules touchent le cholestérol : ciclosporine et inhibiteurs de mTOR.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0041",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Une femme de 58 ans consulte pour asthénie et frilosité. Son LDL-c est à 2,2 g/L avec une TSH très élevée. Quelle est la prise en charge initiale ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "traitement de l'hypothyroïdie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le traitement est celui de la cause ; un hypolipémiant est inutile, voire dangereux."
+    },
+    {
+     "l": "B",
+     "t": "statine à forte dose d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Risque de myopathie en cas d'hypothyroïdie."
+    },
+    {
+     "l": "C",
+     "t": "anti-PCSK9",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé aux formes sévères."
+    },
+    {
+     "l": "D",
+     "t": "ézétimibe seul",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement de la cause est prioritaire."
+    },
+    {
+     "l": "E",
+     "t": "fibrate d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas indiqué avant le traitement de la cause."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-07",
+    "rang": "A",
+    "libelle": "Connaître les principales causes d'hyperlipidémies secondaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans une dyslipidémie secondaire, on traite la cause. Une statine chez un hypothyroïdien expose à la myopathie sans corriger le problème.",
+   "raisonnement": "Traiter la cause d'abord ; le piège est la prescription immédiate d'une statine.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0042",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel dosage biologique prescrivez-vous pour rechercher une hypothyroïdie devant une hypercholestérolémie ? (réponse attendue en un à cinq mots)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "TSH",
+     "thyréostimuline",
+     "dosage de la TSH"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-223-08",
+    "rang": "B",
+    "libelle": "Savoir quel bilan biologique prescrire à la recherche d'une dyslipidémie secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan d'une dyslipidémie secondaire comprend TSH (hypothyroïdie), créatininémie (insuffisance rénale), protéinurie à la bandelette (syndrome néphrotique) et phosphatases alcalines (cholestase).",
+   "raisonnement": "Associer chaque cause à l'examen qui la recherche.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0043",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un patient de 40 ans consulte pour des œdèmes des membres inférieurs. Son bilan lipidique montre un cholestérol total et des triglycérides élevés. Quel examen recherche en priorité un syndrome néphrotique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "phosphatases alcalines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles recherchent une cholestase."
+    },
+    {
+     "l": "B",
+     "t": "TSH",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle recherche une hypothyroïdie."
+    },
+    {
+     "l": "C",
+     "t": "dosage des CPK",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas un examen étiologique de dyslipidémie secondaire."
+    },
+    {
+     "l": "D",
+     "t": "créatininémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle recherche une insuffisance rénale, non la protéinurie."
+    },
+    {
+     "l": "E",
+     "t": "protéinurie à la bandelette urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche syndrome néphrotique ou glomérulopathie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-08",
+    "rang": "B",
+    "libelle": "Savoir quel bilan biologique prescrire à la recherche d'une dyslipidémie secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan d'une dyslipidémie secondaire est guidé par le contexte clinique : TSH, créatininémie, bandelette urinaire et phosphatases alcalines.",
+   "raisonnement": "Œdèmes et dyslipidémie mixte orientent vers la protéinurie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0044",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les associations examen-cause suivantes, lesquelles sont exactes dans le bilan d'une dyslipidémie secondaire ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "phosphatases alcalines et cholestase",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les phosphatases alcalines recherchent une cholestase."
+    },
+    {
+     "l": "B",
+     "t": "TSH et hypothyroïdie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La TSH recherche une hypothyroïdie."
+    },
+    {
+     "l": "C",
+     "t": "TSH et syndrome néphrotique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le syndrome néphrotique se recherche par la protéinurie."
+    },
+    {
+     "l": "D",
+     "t": "bandelette urinaire et cholestase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cholestase se recherche par les phosphatases alcalines."
+    },
+    {
+     "l": "E",
+     "t": "créatininémie et insuffisance rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La créatininémie recherche une insuffisance rénale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-08",
+    "rang": "B",
+    "libelle": "Savoir quel bilan biologique prescrire à la recherche d'une dyslipidémie secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan associe TSH, créatininémie, protéinurie à la bandelette urinaire et phosphatases alcalines. Il est guidé par le contexte clinique.",
+   "raisonnement": "Faire correspondre chaque organe au bon examen.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0045",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un patient de 55 ans, sans antécédent, doit être traité pour une hypercholestérolémie. Parmi les propositions suivantes sur la stratégie médicamenteuse, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "résine en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est un traitement de seconde ligne et élève les triglycérides."
+    },
+    {
+     "l": "B",
+     "t": "fibrate en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le fibrate concerne les hypertriglycéridémies."
+    },
+    {
+     "l": "C",
+     "t": "anti-PCSK9 en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils sont réservés aux formes sévères."
+    },
+    {
+     "l": "D",
+     "t": "statine en première intention",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La statine est le traitement de première intention."
+    },
+    {
+     "l": "E",
+     "t": "ézétimibe en cas d'intolérance aux statines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ézétimibe est prescrit en cas d'intolérance."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement des dyslipidémies (voir item 330)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Hypercholestérolémie : statine en première intention ; ajout d'ézétimibe, voire cholestyramine, si l'objectif n'est pas atteint à dose maximale tolérée ; ézétimibe en cas d'intolérance ; anti-PCSK9 pour les formes sévères.",
+   "raisonnement": "Respecter l'ordre : statine, puis ézétimibe, puis anti-PCSK9 pour les formes sévères.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 25,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0046",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un patient de 60 ans, victime d'un infarctus du myocarde il y a une semaine, est sous statine. Quel est son objectif de LDL-cholestérol ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "inférieur à 0,55 g/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En prévention secondaire, risque très élevé : LDL-c < 0,55 g/L."
+    },
+    {
+     "l": "B",
+     "t": "inférieur à 1,35 g/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'objectif de l'enfant atteint d'hypercholestérolémie familiale."
+    },
+    {
+     "l": "C",
+     "t": "inférieur à 1,00 g/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'objectif du risque modéré ou faible."
+    },
+    {
+     "l": "D",
+     "t": "inférieur à 1,90 g/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'objectif du risque faible dans l'ancienne recommandation."
+    },
+    {
+     "l": "E",
+     "t": "inférieur à 0,70 g/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'objectif du risque élevé."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement des dyslipidémies (voir item 330)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Objectifs de LDL-c : très élevé < 0,55 g/L ; élevé < 0,70 g/L ; modéré ou faible < 1,00 g/L. La prévention secondaire est un risque très élevé.",
+   "raisonnement": "Prévention secondaire donc risque très élevé donc 0,55 g/L.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 26,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0047",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un patient de 62 ans débute une statine pour une hypercholestérolémie en prévention primaire. Quels sont les 2 éléments de la surveillance biologique recommandée ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "glycémie à jeun trimestrielle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'existe pas de surveillance glycémique trimestrielle recommandée ici."
+    },
+    {
+     "l": "B",
+     "t": "bilan lipidique à 2-3 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'efficacité est évaluée par un bilan lipidique à 2-3 mois puis annuel."
+    },
+    {
+     "l": "C",
+     "t": "créatininémie mensuelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune surveillance mensuelle de la créatininémie n'est recommandée sous statine."
+    },
+    {
+     "l": "D",
+     "t": "CPK annuelles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les CPK ne sont dosées qu'en cas de myalgies ou de situation à risque."
+    },
+    {
+     "l": "E",
+     "t": "transaminases avant et dans les 3 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tolérance biologique repose sur les transaminases avant et dans les 3 mois."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-223-09",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement des dyslipidémies (voir item 330)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Surveillance sous hypolipémiant : bilan lipidique à 2-3 mois puis annuel, recherche de myalgies, transaminases avant et dans les 3 mois (puis à 1 an), CPK seulement si myalgies.",
+   "raisonnement": "Piège : les CPK ne se dosent pas systématiquement ; seulement en cas de myalgies.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0048",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Dans la prise en charge d'une hypercholestérolémie, les acides gras saturés doivent représenter moins de quel pourcentage de l'apport calorique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "10 %",
+     "10 pour cent",
+     "dix pour cent",
+     "10",
+     "10%"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-223-10",
+    "rang": "A",
+    "libelle": "Connaître les règles hygiéno-diététiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les graisses doivent représenter moins de 35 % de l'apport calorique et les acides gras saturés moins de 10 %.",
+   "raisonnement": "Ne pas confondre le seuil des graisses totales (35 %) et celui des acides gras saturés (10 %).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 28,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0049",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un patient de 50 ans en surpoids a une hypertriglycéridémie modérée à 3 g/L. Quelles mesures hygiéno-diététiques lui conseillez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "réduction pondérale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La perte de poids est une mesure majeure."
+    },
+    {
+     "l": "B",
+     "t": "augmentation des graisses saturées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les graisses saturées doivent rester inférieures à 10 % de l'apport calorique."
+    },
+    {
+     "l": "C",
+     "t": "réduction ou suppression de l'alcool",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'alcool élève les triglycérides ; un test d'éviction d'une semaine est utile."
+    },
+    {
+     "l": "D",
+     "t": "réduction des sucres simples",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il faut réduire les glucides, surtout les sucres simples."
+    },
+    {
+     "l": "E",
+     "t": "régime strict à vingt grammes de graisses par jour",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est réservé à l'hypertriglycéridémie sévère."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-10",
+    "rang": "A",
+    "libelle": "Connaître les règles hygiéno-diététiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Hypertriglycéridémie modérée : réduction pondérale, réduction voire suppression de l'alcool, réduction des glucides surtout simples, activité physique.",
+   "raisonnement": "Le régime hypolipidique strict est pour la forme sévère, pas pour la forme modérée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 29,
+    "redacteur": "claude-sonnet-5.5"
+   }
+  },
+  {
+   "id": "223-0050",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un patient de 40 ans a des triglycérides à 35 g/L avec douleurs abdominales. Quelle mesure nutritionnelle est mise en œuvre en urgence ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "régime méditerranéen libre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les graisses doivent être très limitées en forme sévère."
+    },
+    {
+     "l": "B",
+     "t": "graisses à 35 % des calories",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce seuil concerne l'hypercholestérolémie."
+    },
+    {
+     "l": "C",
+     "t": "réduction isolée des glucides",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est insuffisante en cas d'urgence nutritionnelle."
+    },
+    {
+     "l": "D",
+     "t": "éviction de l'alcool d'une semaine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce test concerne l'hypertriglycéridémie modérée."
+    },
+    {
+     "l": "E",
+     "t": "diète hydrique transitoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au-delà de 30 g/L, c'est une urgence nutritionnelle avec diète hydrique transitoire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-223-10",
+    "rang": "A",
+    "libelle": "Connaître les règles hygiéno-diététiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans l'hypertriglycéridémie sévère (hyperchylomicronémie) : régime hypolipidique (< 20 g de graisses/j), huile de triglycérides à chaînes moyennes, équipe spécialisée ; si TG > 30 g/L, urgence nutritionnelle avec diète hydrique transitoire.",
+   "raisonnement": "Le seuil de 30 g/L fait passer du régime à la diète hydrique transitoire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "223-apprentissage",
+    "n": 30,
+    "redacteur": "claude-sonnet-5.5"
    }
   }
  ]

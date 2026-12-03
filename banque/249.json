@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "249",
  "titre": "Modifications thérapeutiques du mode de vie (alimentation et activité physique) chez l'adulte et l'enfant",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -55,6 +55,20 @@
    "origine": {
     "serie": "249-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "249-D04",
+   "type": "KFP",
+   "enonce": "Vous êtes médecin généraliste. Vous recevez Mlle K., 19 ans, étudiante, IMC à 22 kg/m², qui vous demande un régime hypocalorique strict. Elle a perdu 6 kg en quatre mois à la suite de régimes successifs. Elle décrit des épisodes au cours desquels elle ingère en quelques minutes une très grande quantité de nourriture, jusqu'à des douleurs épigastriques, avec perte de contrôle, honte et angoisse. Elle les cache à sa famille.",
+   "questions": [
+    "249-0052",
+    "249-0053",
+    "249-0054"
+   ],
+   "origine": {
+    "serie": "249-entrainement-claude",
+    "bloc": "KFP1"
    }
   }
  ],
@@ -3174,6 +3188,208 @@
    "origine": {
     "serie": "249-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "249-0052",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "249-D04",
+   "enonce": "Comment nomme-t-on les épisodes décrits par la patiente ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "accès boulimique",
+     "accès boulimiques",
+     "crise de boulimie",
+     "crises de boulimie",
+     "crise boulimique",
+     "crises boulimiques"
+    ],
+    "acceptables": [
+     "boulimie",
+     "perte de contrôle alimentaire"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-249-01",
+    "rang": "A",
+    "libelle": "Savoir évaluer le comportement alimentaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'accès boulimique est l'ingestion d'une grande quantité de nourriture, arrêtée par des épigastralgies ou des vomissements, avec perte de contrôle, angoisse et honte. Il est souvent caché à l'entourage.",
+   "raisonnement": "Le facteur limitant est la contenance gastrique, avec perte de contrôle et honte. C'est le premier signe d'alerte d'un trouble du comportement alimentaire, qui impose d'évaluer avant de prescrire un régime.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "249-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "249-0053",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "249-D04",
+   "enonce": "Avant de répondre à sa demande de régime, quels sont les 4 éléments à mettre en œuvre ou à rechercher ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prescription immédiate d'un régime hypocalorique strict",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Conseiller sans évaluer expose à l'échec, et une restriction chez une patiente présentant un trouble du comportement alimentaire aggrave le trouble."
+    },
+    {
+     "l": "B",
+     "t": "recherche d'une restriction cognitive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La limitation volontaire de l'alimentation pour perdre du poids est à rechercher avant toute prescription de régime."
+    },
+    {
+     "l": "C",
+     "t": "objectif de perte de 5 à 10 % du poids en 3 à 6 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet objectif concerne l'obésité ; ici l'IMC est normal et l'évaluation est prioritaire."
+    },
+    {
+     "l": "D",
+     "t": "recherche d'un déclenchement émotionnel des prises",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le déclenchement émotionnel fait partie des freins à éliminer avant de conseiller."
+    },
+    {
+     "l": "E",
+     "t": "programme d'activité physique intensive d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'activité physique vient parfois dans un second temps, après un soutien psychosocial, et pas d'emblée de façon intensive."
+    },
+    {
+     "l": "F",
+     "t": "interdiction des aliments hypercaloriques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune interdiction n'est recommandée ; elle entretient la restriction et la culpabilité."
+    },
+    {
+     "l": "G",
+     "t": "évaluation de la qualité, de la quantité et de la répartition des prises",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'évaluation concerne les prises pendant et hors repas, avec carnet alimentaire ou rappel des 24 heures."
+    },
+    {
+     "l": "H",
+     "t": "consigne de sauter un repas après chaque accès",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il ne faut pas sauter de repas ; cela entretient le cycle restriction-perte de contrôle."
+    },
+    {
+     "l": "I",
+     "t": "objectif de poids imposé avec consignes strictes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La posture injonctive freine ou bloque la motivation ; elle doit être remplacée par une posture éducative."
+    },
+    {
+     "l": "J",
+     "t": "recherche d'une impulsivité avec perte de contrôle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'impulsivité alimentaire traduisant une perte de contrôle, voire un trouble du comportement alimentaire, est à rechercher."
+    },
+    {
+     "l": "K",
+     "t": "recherche d'une cause endocrinienne d'obésité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La recherche d'une cause secondaire concerne l'obésité, absente ici (IMC à 22)."
+    },
+    {
+     "l": "L",
+     "t": "réduction des apports adaptée à la dépense énergétique de repos",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette prescription concerne l'obésité et vient après l'évaluation, pas avant."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-249-01",
+    "rang": "A",
+    "libelle": "Savoir évaluer le comportement alimentaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Avant toute préconisation alimentaire, il faut évaluer qualité, quantité et répartition des prises, et rechercher les freins : restriction excessive, déclenchement émotionnel, impulsivité avec perte de contrôle, trouble de l'humeur, trouble du comportement alimentaire.",
+   "raisonnement": "Ici la sécurité de la patiente est en jeu : évaluer avant de prescrire. Les distracteurs sont des prescriptions restrictives ou injonctives, ou des mesures propres à l'obésité.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "249-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "249-0054",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "249-D04",
+   "enonce": "Vous souhaitez reconstituer, au cours de l'entretien, tout ce qu'elle a consommé la veille, pendant et hors repas. Quel outil d'évaluation utilisez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "rappel des 24 heures",
+     "rappel de 24 heures",
+     "rappel alimentaire des 24 heures",
+     "rappel des vingt-quatre heures"
+    ],
+    "acceptables": [
+     "enquête alimentaire"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-249-01",
+    "rang": "A",
+    "libelle": "Savoir évaluer le comportement alimentaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les outils d'évaluation du comportement alimentaire sont le carnet alimentaire, le rappel des 24 heures et le questionnaire de fréquence de consommation.",
+   "raisonnement": "Le rappel des 24 heures est rétrospectif et réalisé en entretien, alors que le carnet est tenu au fil des jours et que le questionnaire de fréquence estime les consommations habituelles.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "249-entrainement-claude",
+    "n": 16,
     "redacteur": "claude-sonnet-5-5"
    }
   }

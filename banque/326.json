@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "326",
  "titre": "Cadre réglementaire de la prescription thérapeutique et recommandations pour le bon usage",
- "maj": "2026-12-01",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -850,6 +850,1247 @@
    "origine": {
     "serie": "326-V1",
     "n": 13
+   }
+  },
+  {
+   "id": "326-0014",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous prescrivez un traitement par stupéfiant à un patient douloureux suivi en consultation. Quels sont les 2 éléments obligatoires de cette ordonnance ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ordonnance sécurisée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les stupéfiants se prescrivent sur ordonnance sécurisée."
+    },
+    {
+     "l": "B",
+     "t": "dosage et nombre de prises en toutes lettres",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pour un stupéfiant, le dosage, les unités par prise et le nombre de prises sont écrits en toutes lettres."
+    },
+    {
+     "l": "C",
+     "t": "ordonnance bizone",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le support bizone concerne les affections de longue durée, pas les stupéfiants."
+    },
+    {
+     "l": "D",
+     "t": "mention « prescription hors AMM »",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette mention n'est exigée que pour une prescription hors AMM, ce qui n'est pas le cas d'un stupéfiant en soi."
+    },
+    {
+     "l": "E",
+     "t": "mention « à renouveler 3 fois »",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le renouvellement des stupéfiants est interdit, la durée est limitée à 28 jours au maximum."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-326-01",
+    "rang": "A",
+    "libelle": "Connaître les différents cadres juridiques de prescription"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les stupéfiants imposent une ordonnance sécurisée, avec dosage, unités par prise et nombre de prises en toutes lettres. La durée est limitée à 28 jours au maximum (14 ou 7 selon le produit). Renouvellement et chevauchement sont interdits.",
+   "raisonnement": "Associez chaque support à sa situation : bizone pour l'ALD, sécurisée pour les stupéfiants, d'exception pour les médicaments chers. Écartez ce qui est propre à la liste II (renouvellement par défaut) ou au hors AMM.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0015",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin généraliste. Un patient vous consulte avec une ordonnance rédigée à l'hôpital il y a un mois pour un médicament à prescription initiale hospitalière, traitement à poursuivre au long cours. Il vous demande de poursuivre la prescription. Quelle est la règle applicable à la suite de ce traitement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "renouvellement en ville",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pour la prescription initiale hospitalière, seule la première ordonnance est hospitalière ; le renouvellement se fait en ville."
+    },
+    {
+     "l": "B",
+     "t": "nouvelle ordonnance hospitalière à chaque fois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Seule la première ordonnance est hospitalière ; le renouvellement a lieu en ville."
+    },
+    {
+     "l": "C",
+     "t": "renouvellement interdit en ville",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prescription initiale hospitalière autorise précisément le renouvellement en ville."
+    },
+    {
+     "l": "D",
+     "t": "délivrance et administration à l'hôpital",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la règle du médicament réservé à l'usage hospitalier, différent de la prescription initiale hospitalière."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-01",
+    "rang": "A",
+    "libelle": "Connaître les différents cadres juridiques de prescription"
+   },
+   "hors_objectifs": null,
+   "contexte": "Parmi les prescriptions restreintes : réservé à l'usage hospitalier (tout se passe à l'hôpital), prescription hospitalière (prescrit à l'hôpital, délivrable en ville), prescription initiale hospitalière (première ordonnance hospitalière, renouvellement en ville), réservé à certains spécialistes, surveillance particulière.",
+   "raisonnement": "Ne confondez pas la prescription initiale hospitalière avec la réserve hospitalière. Seule cette dernière impose tout à l'hôpital.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0016",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous prescrivez en médecine générale un traitement chronique, conditionné en boîtes d'un mois, à un patient de 62 ans stable depuis plusieurs années, sans situation particulière. Quelles règles de durée s'appliquent ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "durée de traitement prescrite de 1 an maximum",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Hors cas particuliers, la durée de traitement prescrite est de 1 an au maximum."
+    },
+    {
+     "l": "B",
+     "t": "délivrance par périodes de 4 semaines ou 30 jours",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La délivrance se fait par période de 4 semaines ou 30 jours selon le conditionnement."
+    },
+    {
+     "l": "C",
+     "t": "présentation en pharmacie dans les 3 mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Passé 3 mois après la date de prescription, l'ordonnance est caduque."
+    },
+    {
+     "l": "D",
+     "t": "délivrance de 3 mois d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La délivrance sur 3 mois est limitée aux grands conditionnements (supérieurs à 1 mois), ce qui n'est pas le cas ici."
+    },
+    {
+     "l": "E",
+     "t": "durée de traitement prescrite de 6 mois maximum",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La durée maximale prescrite est de 1 an."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-01",
+    "rang": "A",
+    "libelle": "Connaître les différents cadres juridiques de prescription"
+   },
+   "hors_objectifs": null,
+   "contexte": "Durée prescrite : 1 an maximum. Délivrance : 4 semaines ou 30 jours selon le conditionnement, jusqu'à 3 mois pour un grand conditionnement. Ordonnance caduque si non présentée dans les 3 mois suivant la prescription.",
+   "raisonnement": "Les trois durées de 1 an, 1 mois et 3 mois ne portent pas sur le même objet : prescription, délivrance, présentation. Le conditionnement d'un mois exclut la délivrance sur 3 mois.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0017",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quelle étude, randomisée, en cross-over et en dose unique, est exigée dans le dossier d'AMM allégée d'un générique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "étude de bioéquivalence",
+     "bioéquivalence",
+     "etude de bioequivalence",
+     "bioequivalence"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-326-02",
+    "rang": "A",
+    "libelle": "Savoir expliquer la prescription d'un médicament générique ou d'un biosimilaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le générique bénéficie d'une AMM allégée : dossier pharmaceutique et étude de bioéquivalence. L'IC 90 % de la moyenne géométrique des Cmax et de l'ASC doit être contenu dans 80–125 % de ceux du princeps (90–111 % si marge thérapeutique étroite).",
+   "raisonnement": "Le biosimilaire exige des données cliniques comparatives et l'immunogénicité ; le générique repose sur la seule bioéquivalence pharmacocinétique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0018",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un enfant de 5 ans pour lequel vous prescrivez un princeps en sirop. Les génériques du groupe n'existent qu'en comprimés, inadaptés à son âge. Vous souhaitez que le pharmacien ne substitue pas le traitement. Que faites-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "mention « non substituable » justifiée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un enfant de moins de 6 ans sans forme galénique adaptée est l'un des 3 cas de refus de substitution, avec justification médicale obligatoire."
+    },
+    {
+     "l": "B",
+     "t": "prescription en nom de marque seul",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La DCI est obligatoire ; le nom de marque peut s'ajouter mais ne bloque pas la substitution."
+    },
+    {
+     "l": "C",
+     "t": "mention « prescription hors AMM »",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette mention concerne le hors AMM, pas le refus de substitution."
+    },
+    {
+     "l": "D",
+     "t": "ordonnance sécurisée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce support concerne les stupéfiants et n'empêche pas la substitution."
+    },
+    {
+     "l": "E",
+     "t": "demande d'accord préalable au pharmacien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le refus de substitution passe par la mention « non substituable » avec justification médicale, non par un accord du pharmacien."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-02",
+    "rang": "A",
+    "libelle": "Savoir expliquer la prescription d'un médicament générique ou d'un biosimilaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "La substitution par le pharmacien est autorisée en l'absence de mention « non substituable ». Cette mention exige une justification médicale et n'est possible que dans 3 situations : enfant de moins de 6 ans sans forme adaptée, contre-indication à un excipient à effet notoire, marge thérapeutique étroite chez un patient équilibré.",
+   "raisonnement": "Identifiez lequel des 3 cas correspond à la situation, puis choisissez la mention. Écartez les mentions qui relèvent d'autres règles de prescription.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0019",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous suivez un patient de 55 ans traité depuis un an par un anti-TNF biologique de référence pour une polyarthrite rhumatoïde, bien contrôlée. Vous décidez de le remplacer par un biosimilaire. Quelles conditions doivent être respectées ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "recueil du consentement du patient",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'interchangeabilité exige d'informer le patient et de recueillir son consentement."
+    },
+    {
+     "l": "B",
+     "t": "traçabilité du changement dans le dossier",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le changement doit être tracé dans le dossier."
+    },
+    {
+     "l": "C",
+     "t": "surveillance appropriée du patient",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une surveillance appropriée accompagne le changement."
+    },
+    {
+     "l": "D",
+     "t": "changement réservé à l'initiation du traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'interchangeabilité est possible à tout moment du traitement, à l'initiative du prescripteur."
+    },
+    {
+     "l": "E",
+     "t": "accord préalable du pharmacien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'interchangeabilité relève de l'initiative du prescripteur, pas d'un accord du pharmacien."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-02",
+    "rang": "A",
+    "libelle": "Savoir expliquer la prescription d'un médicament générique ou d'un biosimilaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un biosimilaire n'est pas une copie exacte du biologique de référence. L'interchangeabilité se fait à l'initiative du prescripteur, à tout moment, avec information, consentement, traçabilité et surveillance. Le pharmacien ne substitue que pour une liste fixée par arrêté.",
+   "raisonnement": "Ne transposez pas au biosimilaire les règles du générique (substitution libre par le pharmacien au sein du groupe). Le prescripteur garde la main.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0020",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Dans l'évaluation d'un médicament par la Commission de la transparence de la HAS, quel élément l'ASMR détermine-t-elle ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "le prix du médicament",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ASMR éclaire la négociation du prix par le CEPS."
+    },
+    {
+     "l": "B",
+     "t": "le taux de remboursement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux de remboursement découle du SMR."
+    },
+    {
+     "l": "C",
+     "t": "l'octroi de l'AMM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'AMM est octroyée par l'ANSM sur le rapport bénéfice/risque ; SMR et ASMR sont évalués après l'AMM."
+    },
+    {
+     "l": "D",
+     "t": "la durée de validité de l'AMM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'AMM initiale est valable 5 ans, indépendamment de l'ASMR."
+    },
+    {
+     "l": "E",
+     "t": "les conditions de prescription",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles relèvent de l'ANSM."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-03",
+    "rang": "B",
+    "libelle": "Connaître la signification des indices de bénéfice clinique et d'intérêt thérapeutique : service médical rendu (SMR), amélioration du service médical rendu (ASMR)"
+   },
+   "hors_objectifs": null,
+   "contexte": "SMR et ASMR sont évalués par la Commission de la transparence après l'AMM, si l'industriel demande l'inscription au remboursement. À retenir : SMR → taux de remboursement ; ASMR → prix.",
+   "raisonnement": "Ne pas inverser SMR et ASMR. Le SMR répond à la question du remboursement, l'ASMR à celle du progrès thérapeutique donc du prix.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0021",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous prescrivez à un patient sans affection de longue durée un médicament dont le SMR est évalué comme modéré. Quel est son taux de remboursement ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "30 %",
+     "30%",
+     "30 pour cent",
+     "30"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-326-03",
+    "rang": "B",
+    "libelle": "Connaître la signification des indices de bénéfice clinique et d'intérêt thérapeutique : service médical rendu (SMR), amélioration du service médical rendu (ASMR)"
+   },
+   "hors_objectifs": null,
+   "contexte": "SMR important : 65 % (voire 100 % : cancer, VIH, ALD) ; modéré : 30 % ; faible : 15 % ; insuffisant : non remboursé.",
+   "raisonnement": "Retenez les 4 niveaux de SMR et leurs taux : 65, 30, 15, 0 %.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0022",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Vous lisez l'avis de la Commission de la transparence sur un nouveau médicament destiné à une maladie chronique fréquente. L'avis conclut à un SMR important et à une ASMR de niveau V. Quelles sont les 2 affirmations exactes ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "inscription au remboursement conditionnée à une économie de coût",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Avec une ASMR V (absence de progrès), l'inscription n'est possible que s'il y a une économie dans le coût du traitement."
+    },
+    {
+     "l": "B",
+     "t": "possibilité d'un prix supérieur à celui des comparateurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette possibilité est réservée à l'ASMR I (progrès majeur)."
+    },
+    {
+     "l": "C",
+     "t": "taux de remboursement fixé par l'ASMR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le taux de remboursement dépend du SMR."
+    },
+    {
+     "l": "D",
+     "t": "ASMR évaluée avant l'AMM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. SMR et ASMR sont évalués après l'AMM, sur demande d'inscription."
+    },
+    {
+     "l": "E",
+     "t": "ASMR appréciée par rapport aux comparateurs disponibles",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ASMR mesure le progrès par rapport aux traitements disponibles et dépend donc du comparateur."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-326-03",
+    "rang": "B",
+    "libelle": "Connaître la signification des indices de bénéfice clinique et d'intérêt thérapeutique : service médical rendu (SMR), amélioration du service médical rendu (ASMR)"
+   },
+   "hors_objectifs": null,
+   "contexte": "ASMR en 5 niveaux : I majeur, II important, III modéré, IV mineur, V absent. L'ASMR V n'est remboursable que s'il y a économie. L'ASMR dépend du comparateur et influence le prix négocié par le CEPS.",
+   "raisonnement": "Un SMR important ne rattrape pas une ASMR V : le taux et le prix se jugent séparément. Repérez ce qui relève du prix (ASMR) et ce qui relève du taux (SMR).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0023",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Parmi les missions suivantes du pharmacien, quelles sont les 2 qui relèvent de l'analyse pharmaceutique, distincte du contrôle de validité de l'ordonnance ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "détection des interactions",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Détecter les interactions fait partie de l'analyse pharmaceutique."
+    },
+    {
+     "l": "B",
+     "t": "refus de dispensation motivé par l'intérêt du patient",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le pharmacien peut refuser la dispensation si l'intérêt de la santé du patient l'exige."
+    },
+    {
+     "l": "C",
+     "t": "contrôle de la date de l'ordonnance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cela relève de la validité de l'ordonnance."
+    },
+    {
+     "l": "D",
+     "t": "contrôle du type d'ordonnance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le type adapté (simple, sécurisée, bizone, d'exception) relève de la validité de l'ordonnance."
+    },
+    {
+     "l": "E",
+     "t": "contrôle de la qualification du prescripteur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La qualification du prescripteur (prescription restreinte) relève de la validité de l'ordonnance."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-326-04",
+    "rang": "B",
+    "libelle": "Connaître le rôle des professionnels impliqués dans l'exécution d'une prescription et leurs responsabilités légales et économiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "La dispensation associe délivrance, analyse pharmaceutique, préparation éventuelle des doses, information et conseils. Le pharmacien contrôle la validité de l'ordonnance, puis fait l'analyse pharmaceutique.",
+   "raisonnement": "Séparez les contrôles formels (date, type, qualification, posologie, examens) de l'analyse pharmaceutique (interactions, choix de la molécule, refus éventuel).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0024",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin dans un service d'hospitalisation. Une infirmière relève une posologie qui lui paraît excessive sur une prescription écrite, datée et signée par un de vos collègues. Quelle conduite doit-elle adopter en premier ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vérification auprès de l'auteur de la prescription",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas de doute, l'infirmier vérifie auprès de l'auteur de la prescription ou d'un autre médecin (R4312-42)."
+    },
+    {
+     "l": "B",
+     "t": "administration de la posologie prescrite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infirmier applique la prescription mais doit d'abord lever son doute."
+    },
+    {
+     "l": "C",
+     "t": "administration d'une posologie réduite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infirmier ne modifie pas la prescription de sa propre initiative."
+    },
+    {
+     "l": "D",
+     "t": "retranscription corrigée de la prescription",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infirmier n'est pas l'auteur de la prescription et ne la corrige pas."
+    },
+    {
+     "l": "E",
+     "t": "arrêt de l'administration sans avis médical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La démarche prévue est la vérification auprès d'un médecin ; l'attitude préservant au mieux la santé n'est adoptée qu'en cas de vérification impossible avec risque manifeste et imminent."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-04",
+    "rang": "B",
+    "libelle": "Connaître le rôle des professionnels impliqués dans l'exécution d'une prescription et leurs responsabilités légales et économiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Selon R4312-42, l'infirmier applique et respecte la prescription écrite, datée et signée, demande un complément d'information si besoin et, en cas de doute, vérifie auprès de l'auteur ou d'un autre médecin.",
+   "raisonnement": "Le doute se résout par une vérification médicale, jamais par une modification personnelle de la prescription.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0025",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un patient subit un préjudice après une erreur de posologie figurant sur une ordonnance de ville, non détectée par le pharmacien qui a délivré le traitement. Quelles responsabilités peuvent être engagées ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "responsabilité du prescripteur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'erreur de posologie engage la responsabilité du prescripteur."
+    },
+    {
+     "l": "B",
+     "t": "responsabilité du pharmacien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'exécution d'une prescription engage aussi les acteurs en aval, ici le pharmacien qui n'a pas détecté l'erreur."
+    },
+    {
+     "l": "C",
+     "t": "responsabilité civile",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La responsabilité civile vise la réparation du préjudice, ici en ville."
+    },
+    {
+     "l": "D",
+     "t": "responsabilité du seul prescripteur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les responsabilités du prescripteur et du pharmacien ou de l'infirmier peuvent être simultanées."
+    },
+    {
+     "l": "E",
+     "t": "responsabilité pénale réservée au secteur public",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La responsabilité pénale sanctionne une infraction, dans le secteur privé comme public."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-04",
+    "rang": "B",
+    "libelle": "Connaître le rôle des professionnels impliqués dans l'exécution d'une prescription et leurs responsabilités légales et économiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Trois types de responsabilité : civile ou administrative (réparation du préjudice, ville ou hôpital), pénale (infraction, secteur privé ou public) et disciplinaire (Ordre professionnel). L'exécution d'une prescription engage les acteurs en aval, pas seulement le prescripteur.",
+   "raisonnement": "Le piège est de croire le prescripteur seul responsable. Les responsabilités se cumulent le long de la chaîne prescripteur, pharmacien, infirmier.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0026",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les indices de mesure du bénéfice d'un traitement, lesquels sont des indices relatifs ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "risque relatif",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le risque relatif (r1/r0) est un indice relatif, caractéristique du traitement."
+    },
+    {
+     "l": "B",
+     "t": "odds ratio",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'odds ratio (ad/bc) est relatif et estime bien le risque relatif si l'événement est inférieur à 10 %."
+    },
+    {
+     "l": "C",
+     "t": "hazard ratio",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le hazard ratio, issu du modèle de Cox, est relatif et tient compte du temps jusqu'à l'événement."
+    },
+    {
+     "l": "D",
+     "t": "différence de risque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La différence de risque (r1 – r0) est absolue et dépend du risque de base."
+    },
+    {
+     "l": "E",
+     "t": "nombre de sujets à traiter",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le nombre de sujets à traiter (1/|DR|) est un indice absolu."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-05",
+    "rang": "A",
+    "libelle": "Connaître le rapport bénéfice / risque et bénéfice net à partir des informations disponibles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Indices relatifs : RR, RRR, OR, HR. Indices absolus : différence de risque et nombre de sujets à traiter. Le relatif est une caractéristique du traitement, l'absolu une caractéristique de la situation.",
+   "raisonnement": "Les indices absolus se calculent à partir du risque de base du patient, les relatifs non.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0027",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous lisez l'article d'un essai contrôlé chez des patients à haut risque cardiovasculaire. L'événement étudié survient chez 10 % des patients du groupe contrôle et chez 6 % des patients du groupe traité. Quel est le nombre de sujets à traiter pour éviter un événement ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "25",
+     "25 patients",
+     "25 sujets"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-326-05",
+    "rang": "A",
+    "libelle": "Connaître le rapport bénéfice / risque et bénéfice net à partir des informations disponibles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le nombre de sujets à traiter est un indice absolu « pragmatique » : 1/|DR|, la différence de risque étant r1 – r0.",
+   "raisonnement": "DR = 6 % – 10 % = – 4 %, soit 0,04 en valeur absolue ; le nombre de sujets à traiter vaut 1/0,04 = 25.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0028",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez une patiente de 80 ans en fibrillation atriale, avec un CHA2DS2-VASc à 5 et un HAS-BLED à 3. Sans traitement, son risque est de 3,2 % par an d'AVC et d'environ 2 % par an d'hémorragie spontanée. Sous AVK, son risque d'AVC est de 2,0 % par an (risque relatif 0,64) et celui d'hémorragie majeure de 5,8 % par an. Que concluez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bénéfice net défavorable sous AVK",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le risque cumulé sous AVK (7,8 % par an) dépasse celui sans traitement (5,2 % par an)."
+    },
+    {
+     "l": "B",
+     "t": "risque cumulé sous AVK supérieur au risque sans traitement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Sous AVK : 2,0 + 5,8 = 7,8 % par an ; sans traitement : 3,2 + 2 = 5,2 % par an."
+    },
+    {
+     "l": "C",
+     "t": "introduction de l'AVK justifiée par le risque relatif d'AVC",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un indice relatif ne suffit pas : le bénéfice net compare les risques absolus totaux."
+    },
+    {
+     "l": "D",
+     "t": "bénéfice net favorable sous AVK",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bilan global est défavorable sous AVK."
+    },
+    {
+     "l": "E",
+     "t": "décision fondée sur le seul critère d'efficacité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bénéfice net combine le critère d'efficacité et le critère de tolérance le plus pertinent."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-05",
+    "rang": "A",
+    "libelle": "Connaître le rapport bénéfice / risque et bénéfice net à partir des informations disponibles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bénéfice net est un bilan combinant efficacité et tolérance. On estime le risque sans traitement par des scores validés, puis sous traitement, et on compare les sommes. Dans cet exemple, la décision est de ne pas introduire l'AVK.",
+   "raisonnement": "Le piège est de s'arrêter à la réduction du risque d'AVC. Additionnez les événements défavorables de chaque option : 5,2 % contre 7,8 % par an.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0029",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Le développement professionnel continu est une obligation pour tout médecin inscrit à l'Ordre. Sur quelle durée, en années, cette obligation est-elle satisfaite ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "3 ans",
+     "trois ans",
+     "3"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-326-06",
+    "rang": "B",
+    "libelle": "Connaître la définition du développement professionnel continu sur le médicament : apprécier la source et la fiabilité des informations"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le développement professionnel continu vise le maintien et l'actualisation des connaissances et des compétences et l'amélioration des pratiques (L4021-1 CSP). L'obligation est satisfaite sur 3 ans, avec des méthodes validées par la HAS et des organismes enregistrés auprès de l'ANDPC.",
+   "raisonnement": "Retenir le chiffre : 3 ans, et non la durée de 5 ans de la déclaration d'intérêts.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0030",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous participez à une action de développement professionnel continu portant sur un nouveau traitement. Vous cherchez à apprécier la fiabilité de l'information présentée. Quel élément est un critère de fiabilité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "liens d'intérêts de l'intervenant déclarés en début de présentation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les intervenants doivent déclarer leurs liens en début de présentation."
+    },
+    {
+     "l": "B",
+     "t": "support de présentation promotionnel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les supports doivent être sans promotion."
+    },
+    {
+     "l": "C",
+     "t": "intervenant salarié de la firme commercialisant le produit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un emploi dans une firme est une incompatibilité avec l'engagement d'indépendance des formateurs."
+    },
+    {
+     "l": "D",
+     "t": "financement de la formation non communiqué",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Auteurs, liens d'intérêts et financements doivent être affichés."
+    },
+    {
+     "l": "E",
+     "t": "références bibliographiques non identifiées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les supports doivent présenter des références identifiées."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-06",
+    "rang": "B",
+    "libelle": "Connaître la définition du développement professionnel continu sur le médicament : apprécier la source et la fiabilité des informations"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une information fiable provient de programmes indépendants des industriels, avec supports sans promotion, références identifiées, auteurs, liens d'intérêts et financements affichés, et déclaration des liens en début de présentation.",
+   "raisonnement": "Cherchez la transparence : liens et financements affichés, absence de promotion, références identifiables.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0031",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous êtes médecin hospitalier et complétez votre déclaration publique d'intérêts avant d'intervenir comme formateur. Vous avez réalisé un travail de conseil rémunéré pour une firme pharmaceutique il y a 3 ans. Quelles sont les règles de cette déclaration ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "liens directs avec les entreprises de produits de santé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les liens directs sont à déclarer."
+    },
+    {
+     "l": "B",
+     "t": "liens indirects avec les entreprises de produits de santé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les liens directs ou indirects sont concernés."
+    },
+    {
+     "l": "C",
+     "t": "liens des 5 dernières années",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Sont déclarés les liens actuels et ceux des 5 dernières années, donc ce conseil d'il y a 3 ans."
+    },
+    {
+     "l": "D",
+     "t": "liens limités à l'année en cours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La déclaration couvre les liens actuels et ceux des 5 dernières années."
+    },
+    {
+     "l": "E",
+     "t": "déclaration non publique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La déclaration publique d'intérêts est actualisée et publique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-06",
+    "rang": "B",
+    "libelle": "Connaître la définition du développement professionnel continu sur le médicament : apprécier la source et la fiabilité des informations"
+   },
+   "hors_objectifs": null,
+   "contexte": "La déclaration publique d'intérêts porte sur les liens directs ou indirects avec les entreprises de produits de santé, actuels et des 5 dernières années. Elle est actualisée, publique, obligatoire depuis la loi du 1er juillet 1998 (L. 5323-4 CSP). Omission ou mensonge : amende de 30 000 €.",
+   "raisonnement": "Le lien datant de 3 ans reste dans la fenêtre de 5 ans. Ne réduisez pas la déclaration aux seuls liens du moment.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0032",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Dans la démarche de prescription, avec qui l'objectif thérapeutique est-il défini ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "le patient",
+     "avec le patient",
+     "patient"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-326-07",
+    "rang": "B",
+    "libelle": "Tenir compte de la situation individuelle du patient pour ajuster le rapport bénéfice/risque en vue de la prescription"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'objectif thérapeutique est défini avec le patient, sur des critères objectifs : amélioration mesurable ou perçue pour un traitement curatif, diminution du risque d'événement pour un traitement préventif.",
+   "raisonnement": "L'objectif est concerté, non imposé par le seul prescripteur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0033",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation un patient de 68 ans pour lequel vous devez choisir entre deux médicaments, tous deux avec AMM dans l'indication et de niveau de preuve égal. Quel critère départage ces deux médicaments ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "recul d'utilisation le plus important",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À niveau de preuve égal, on choisit le médicament avec le plus grand recul d'utilisation."
+    },
+    {
+     "l": "B",
+     "t": "commercialisation la plus récente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'inverse : le plus grand recul d'utilisation prime."
+    },
+    {
+     "l": "C",
+     "t": "taux de remboursement le plus élevé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le choix repose sur le niveau de preuve puis le recul, pas sur le taux de remboursement."
+    },
+    {
+     "l": "D",
+     "t": "prix le plus bas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le critère de départage est le recul d'utilisation."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-07",
+    "rang": "B",
+    "libelle": "Tenir compte de la situation individuelle du patient pour ajuster le rapport bénéfice/risque en vue de la prescription"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le choix du traitement s'appuie sur une AMM dans une indication précise (hors AMM exceptionnel), le plus fort niveau de preuve puis, à niveau égal, le plus grand recul d'utilisation, après évaluation pré-thérapeutique, objectif et bénéfice/risque individuel.",
+   "raisonnement": "Appliquez l'ordre des critères : AMM, niveau de preuve, puis recul. La nouveauté n'est pas un argument.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "326-0034",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous voyez en consultation un patient de 88 ans, insuffisant rénal et polymédiqué, pour lequel vous évaluez le bénéfice/risque d'un nouveau traitement. Sur quelles données vous appuyez-vous principalement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "données des phases III et IV replacées dans son sous-groupe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bénéfice/risque individuel s'appuie surtout sur les phases III et IV, replacées dans le sous-groupe du patient."
+    },
+    {
+     "l": "B",
+     "t": "données de phase I chez le volontaire sain",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce sont les données des phases III et IV qui sont utilisées principalement."
+    },
+    {
+     "l": "C",
+     "t": "évaluation initiale de l'AMM non réévaluée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bénéfice/risque est évolutif et réévalué fréquemment."
+    },
+    {
+     "l": "D",
+     "t": "moyenne populationnelle sans sous-groupe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bénéfice/risque est replacé dans le sous-groupe auquel appartient le patient."
+    },
+    {
+     "l": "E",
+     "t": "avis du CEPS sur le prix",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le CEPS fixe le prix et n'estime pas le bénéfice/risque individuel."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-326-07",
+    "rang": "B",
+    "libelle": "Tenir compte de la situation individuelle du patient pour ajuster le rapport bénéfice/risque en vue de la prescription"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bénéfice/risque individuel repose sur les données de la science, surtout des phases III et IV, est évolutif et réévalué fréquemment. Il est replacé dans le sous-groupe du patient. Les patients très âgés ou insuffisants rénaux sont souvent exclus des essais.",
+   "raisonnement": "Le piège est d'appliquer un bénéfice/risque populationnel figé à un patient atypique. Il faut individualiser et réévaluer.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "326-apprentissage",
+    "n": 21,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

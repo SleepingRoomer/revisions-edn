@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "275",
  "titre": "Splénomégalie",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1445,8 +1445,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous palpez l'hypochondre gauche d'un patient en décubitus dorsal, jambes semi-fléchies. Afin de ne pas méconnaître une rate géante atteignant la fosse iliaque ou dépassant l'ombilic, de quelle région anatomique commencez-vous la palpation en remontant ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous palpez l'hypochondre gauche d'un patient en décubitus dorsal, jambes semi-fléchies. Afin de ne pas méconnaître une rate géante, de quelle région anatomique commencez-vous la palpation en remontant ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1471,7 +1470,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2120,8 +2118,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous suivez un homme de 58 ans, éthylique chronique, qui présente une splénomégalie avec ascite. Une électrophorèse des protéines sériques est réalisée et évoque une cirrhose. Quelle anomalie y recherchez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous suivez un homme de 58 ans, éthylique chronique, qui présente une splénomégalie avec ascite. Quelle anomalie de l'électrophorèse des protéines sériques évoque une cirrhose ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2146,7 +2143,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2263,21 +2259,21 @@
   },
   {
    "id": "275-0036",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous suivez un homme de 63 ans pour une splénomégalie de 6 cm avec adénopathies inguinales et hyperlymphocytose chronique. Un interne propose de compléter le bilan par une imagerie. Quel examen est réservé au bilan des lymphomes et n'est pas recommandé au diagnostic d'une splénomégalie ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "ASP",
+     "t": "radiographie de l'abdomen sans préparation",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L'ASP est inutile mais n'est pas un examen réservé au bilan des lymphomes."
     },
     {
      "l": "B",
-     "t": "TEP",
+     "t": "tomographie par émission de positons",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. La TEP n'est pas recommandée au diagnostic et reste réservée au bilan des lymphomes."
@@ -2317,15 +2313,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "275-apprentissage",
     "n": 18,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "275-0037",
@@ -2365,10 +2368,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "275-apprentissage",
+    "serie": "275-apprentissage-retiree",
     "n": 19,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "275-0038",
@@ -2433,10 +2437,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "275-apprentissage",
+    "serie": "275-apprentissage-retiree",
     "n": 20,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "275-0039",
@@ -2499,10 +2504,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "275-apprentissage",
+    "serie": "275-apprentissage-retiree",
     "n": 21,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "275-0040",
@@ -2596,14 +2602,14 @@
      "t": "thalassémie",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Hémoglobinopathie donnant une hémolyse chronique, mais sans sphérocytes ni CCMH élevée dans ce tableau."
+     "exp": "Faux. Hémoglobinopathie cause d'hémolyse chronique, mais l'association père splénectomisé, sphérocytes, TDA négatif et lithiase vésiculaire désigne la sphérocytose héréditaire."
     },
     {
      "l": "D",
      "t": "déficit en pyruvate kinase",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Cause d'hémolyse héréditaire, mais ne s'accompagne pas de sphérocytes."
+     "exp": "Faux. Cause d'hémolyse héréditaire, mais les sphérocytes et le contexte familial désignent la sphérocytose héréditaire."
     },
     {
      "l": "E",
@@ -2621,13 +2627,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les hémolyses chroniques héréditaires corpusculaires comprennent les hémoglobinopathies, la sphérocytose héréditaire et les déficits enzymatiques (G6PD, pyruvate kinase). Elles donnent ictère, anémie régénérative (réticulocytes ≥ 120 G/L), haptoglobine basse, bilirubine libre et LDH élevées.",
-   "raisonnement": "Terrain familial, sphérocytes, TDA négatif et lithiase vésiculaire orientent vers la sphérocytose héréditaire (confirmée par le test EMA). L'AHAI a un TDA positif et ne se transmet pas dans la famille.",
+   "raisonnement": "Terrain familial, sphérocytes, TDA négatif et lithiase vésiculaire orientent vers la sphérocytose héréditaire (confirmée par le test EMA). Le TDA négatif écarte l'AHAI.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3131,7 +3136,7 @@
      "t": "myélome multiple",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le myélome est l'exception parmi les hémopathies : il n'y a pas de splénomégalie."
+     "exp": "Faux. Le myélome est l'exception parmi les hémopathies lymphoïdes B : pas de splénomégalie."
     },
     {
      "l": "C",
@@ -3169,7 +3174,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -3180,16 +3184,16 @@
   },
   {
    "id": "275-0051",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Un homme de 38 ans, splénectomisé il y a six mois, vous interroge sur le risque infectieux lié à l'absence de rate. Quel est le germe le plus souvent responsable des infections invasives graves dans cette situation ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "pneumocoque",
-     "le pneumocoque"
+     "le pneumocoque",
+     "Streptococcus pneumoniae"
     ],
     "acceptables": [],
     "numerique": false
@@ -3206,15 +3210,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "275-entrainement-claude",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "275-0052",
@@ -3548,7 +3559,7 @@
      "t": "accumulation cellulaire d'un lymphome",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Rien n'évoque une hémopathie lymphoïde : pas de pic monoclonal, d'adénopathie ni de cellules anormales."
+     "exp": "Faux. Rien n'oriente vers une hémopathie lymphoïde ; le bloc bêta-gamma et les signes d'hypertension portale orientent vers une cirrhose."
     },
     {
      "l": "C",
@@ -3562,7 +3573,7 @@
      "t": "séquestration des globules rouges d'une hémolyse chronique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'anémie n'est pas régénérative et il n'y a pas de marqueurs d'hémolyse."
+     "exp": "Faux. Rien n'oriente vers une hémolyse ; le bloc bêta-gamma, le TP bas et les signes d'hypertension portale orientent vers une cirrhose."
     },
     {
      "l": "E",
@@ -3586,7 +3597,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -3729,17 +3739,17 @@
   },
   {
    "id": "275-0059",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": "275-D02",
    "enonce": "Le frottis sanguin montre des sphérocytes, le test direct à l'antiglobuline est négatif et l'échographie abdominale montre une lithiase vésiculaire. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "sphérocytose héréditaire",
      "la sphérocytose héréditaire",
-     "maladie de Minkowski-Chauffard"
+     "maladie de Minkowski-Chauffard",
+     "Minkowski-Chauffard"
     ],
     "acceptables": [
      "sphérocytose"
@@ -3752,21 +3762,28 @@
     "libelle": "Connaître les principales causes de splénomégalie (dont infections et hémopathies)"
    },
    "hors_objectifs": null,
-   "contexte": "Les hémolyses chroniques héréditaires corpusculaires comprennent la sphérocytose héréditaire (Minkowski-Chauffard), les hémoglobinopathies, les déficits enzymatiques. Elle associe ictère intermittent, splénomégalie, sphérocytes, CCMH élevée et lithiase vésiculaire.",
+   "contexte": "Les hémolyses chroniques héréditaires corpusculaires comprennent la sphérocytose héréditaire (Minkowski-Chauffard), les hémoglobinopathies et les déficits enzymatiques. Ictère intermittent, splénomégalie, père splénectomisé, sphérocytes, TDA négatif et lithiase vésiculaire conduisent à la sphérocytose héréditaire.",
    "raisonnement": "Hémolyse chronique avec TDA négatif (donc pas d'anémie hémolytique auto-immune), antécédent familial de splénectomie, sphérocytes et lithiase vésiculaire : sphérocytose héréditaire.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "275-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "275-0060",
@@ -3818,14 +3835,13 @@
     "libelle": "Connaître les principales causes de splénomégalie (dont infections et hémopathies)"
    },
    "hors_objectifs": null,
-   "contexte": "Cas clinique de la source : homme de 22 ans, ictère intermittent, splénomégalie, père splénectomisé, Hb 88 g/L, CCMH 36, réticulocytes 352 G/L, sphérocytes, TDA négatif, lithiase vésiculaire. Le diagnostic de sphérocytose héréditaire est confirmé par le test EMA.",
+   "contexte": "Homme de 22 ans, ictère intermittent, splénomégalie, père splénectomisé, Hb 88 g/L, CCMH 36, réticulocytes 352 G/L, sphérocytes, TDA négatif, lithiase vésiculaire : le diagnostic de sphérocytose héréditaire est confirmé par le test EMA.",
    "raisonnement": "Le test direct à l'antiglobuline sert à exclure une cause auto-immune ; il ne confirme pas la maladie. Les examens invasifs sont inutiles.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -4216,7 +4232,6 @@
    "type": "TCS",
    "dossier": "275-D04",
    "enonce": "",
-   "propositions": [],
    "n_attendu": 0,
    "tcs": {
     "hypothese": "demander une échographie abdominale pour confirmer la splénomégalie",
@@ -4237,18 +4252,179 @@
    },
    "hors_objectifs": null,
    "contexte": "L'imagerie n'est pas indispensable au diagnostic positif de splénomégalie : elle est utile en cas de doute clinique (obésité, ascite). L'échographie reste ensuite l'examen de choix pour l'orientation étiologique.",
-   "raisonnement": "Les caractères sémiologiques sont nets (mobilité respiratoire, bord crénelé, absence de contact lombaire) chez un patient mince : l'imagerie n'est plus utile pour confirmer la splénomégalie. L'échographie garde cependant un intérêt pour l'orientation étiologique, ce qui limite l'ampleur du changement.",
+   "raisonnement": "Chez un patient mince sans ascite, les caractères sémiologiques nets (mobilité respiratoire, bord crénelé, absence de contact lombaire) affirment la splénomégalie : l'échographie n'est pas nécessaire pour la confirmer.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "usage": "entrainement",
+   "cree": "2026-12-02",
+   "origine": {
+    "serie": "275-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "275-0068",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous analysez une coupe de tomodensitométrie abdominale chez un patient ayant une splénomégalie. Quelle modification de la forme de la rate est attendue ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "accentuation de sa concavité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La concavité de la rate ne s'accentue pas, elle disparaît en cas de splénomégalie."
+    },
+    {
+     "l": "B",
+     "t": "perte de sa concavité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tomodensitométrie montre une perte de la concavité de la rate augmentée de taille."
+    },
+    {
+     "l": "C",
+     "t": "perte de sa convexité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la concavité de la rate qui disparaît, et non sa convexité."
+    },
+    {
+     "l": "D",
+     "t": "apparition d'une seconde concavité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La splénomégalie se traduit au contraire par la perte de la concavité de la rate."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-275-07",
+    "rang": "B",
+    "libelle": "Coupe de tomodensitométrie abdominale avec splénomégalie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La splénomégalie correspond à une rate augmentée de taille. La tomodensitométrie montre alors une perte de la concavité de la rate. Elle permet aussi d'apprécier la densité et l'homogénéité du parenchyme, ainsi que des adénopathies ou des masses associées.",
+   "raisonnement": "Il faut associer l'augmentation de taille à un changement de forme : la rate perd sa concavité. Le piège est d'inverser concavité et convexité.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
    "prio": [],
-   "usage": "entrainement",
-   "cree": "2026-12-02",
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
    "origine": {
-    "serie": "275-entrainement-claude",
+    "serie": "275-apprentissage",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "275-0069",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un homme de 63 ans, suivi pour un lymphome non hodgkinien, bénéficie d'une tomodensitométrie abdominale. La coupe montre une rate volumineuse, dont le parenchyme comporte des plages hypodenses triangulaires et périphériques. Quel est le diagnostic de ces lésions spléniques ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "infarctus splénique",
+     "infarctus spléniques",
+     "un infarctus splénique",
+     "des infarctus spléniques",
+     "infarctus splenique",
+     "infarctus spleniques",
+     "infarctus de la rate",
+     "infarctus"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-275-07",
+    "rang": "B",
+    "libelle": "Coupe de tomodensitométrie abdominale avec splénomégalie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un infarctus splénique survient sur une grosse rate. En tomodensitométrie, il apparaît sous forme de plages hypodenses triangulaires périphériques. Il rend alors l'aspect de la rate hétérogène.",
+   "raisonnement": "La forme triangulaire, la situation périphérique et l'hypodensité, sur une rate volumineuse, désignent l'infarctus. Le lymphome est ici le terrain, et non la description de la lésion demandée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "275-apprentissage",
+    "n": 20,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "275-0070",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 58 ans, amaigrie et asthénique. La tomodensitométrie abdominale montre une rate volumineuse ayant perdu sa concavité, au parenchyme hétérogène parsemé de multiples nodules, avec des adénopathies profondes. Quelle est l'étiologie la plus évocatrice ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "leucémie lymphoïde chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est l'exemple type d'une grosse rate d'aspect homogène, et non multinodulaire."
+    },
+    {
+     "l": "B",
+     "t": "myélome",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le myélome ne donne pas de splénomégalie, bien qu'il appartienne aux hémopathies lymphoïdes B."
+    },
+    {
+     "l": "C",
+     "t": "drépanocytose de l'adulte",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle entraîne chez l'adulte une asplénie fonctionnelle par infarctus répétés, sans splénomégalie."
+    },
+    {
+     "l": "D",
+     "t": "lymphome de haut grade",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est l'exemple type d'une splénomégalie hétérogène multinodulaire, et des adénopathies profondes peuvent être visibles en tomodensitométrie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-275-07",
+    "rang": "B",
+    "libelle": "Coupe de tomodensitométrie abdominale avec splénomégalie"
+   },
+   "hors_objectifs": null,
+   "contexte": "En tomodensitométrie, une grosse rate peut avoir trois aspects : homogène, hétérogène par infarctus, ou hétérogène multinodulaire. La leucémie lymphoïde chronique illustre l'aspect homogène. Le lymphome de haut grade illustre l'aspect multinodulaire.",
+   "raisonnement": "L'élément discriminant est le caractère multinodulaire du parenchyme. Les adénopathies orientent vers une hémopathie lymphoïde sans suffire à choisir : le piège est de retenir la leucémie lymphoïde chronique, dont la rate est typiquement homogène.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "275-apprentissage",
+    "n": 21,
     "redacteur": "claude-sonnet-5-5"
    }
   }

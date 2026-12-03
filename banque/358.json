@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "358",
  "titre": "Pancréatite aiguë",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -53,6 +53,22 @@
    "origine": {
     "serie": "358-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "358-D04",
+   "type": "DP",
+   "enonce": "Vous accueillez aux urgences une femme de 68 ans, IMC 31 kg/m², qui consulte pour une douleur épigastrique très intense, d'installation rapide depuis 6 heures, irradiant dans le dos, avec des vomissements. Elle est installée en chien de fusil. Elle a bénéficié d'une chirurgie bariatrique il y a 8 mois et consomme peu d'alcool. Température 37,8 °C, fréquence cardiaque 108/min, pression artérielle 125/70 mmHg. L'ECG est normal.",
+   "questions": [
+    "358-0091",
+    "358-0092",
+    "358-0093",
+    "358-0094",
+    "358-0095"
+   ],
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -5557,6 +5573,391 @@
    "origine": {
     "serie": "358-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0091",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "358-D04",
+   "enonce": "La lipasémie est à 9 fois la normale. Les ASAT sont à 14 N et les ALAT à 16 N ; la bilirubine totale est modérément élevée et le volume globulaire moyen est normal. Le diagnostic de pancréatite aiguë est retenu. Quelle est l'étiologie la plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cause tumorale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tumeur est la première cause à évoquer après 50 ans seulement si ni alcool ni lithiase ; ici le profil biologique oriente vers une lithiase."
+    },
+    {
+     "l": "B",
+     "t": "lithiase biliaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Femme de plus de 50 ans, variations pondérales après chirurgie bariatrique, pic précoce de transaminases avec cholestase : tous ces éléments orientent vers une origine biliaire."
+    },
+    {
+     "l": "C",
+     "t": "consommation d'alcool",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La pancréatite alcoolique touche surtout l'homme de 40–50 ans, avec macrocytose et GGT élevées préexistantes ; le VGM est normal ici."
+    },
+    {
+     "l": "D",
+     "t": "hypertriglycéridémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est retenue que si les triglycérides dépassent 10 mmol/L ; rien ne l'évoque dans cette vignette."
+    },
+    {
+     "l": "E",
+     "t": "cause médicamenteuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun médicament n'est en cause dans la vignette et cette cause, d'imputabilité difficile, n'est évoquée qu'après les causes principales."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-10",
+    "rang": "A",
+    "libelle": "Savoir identifier les deux principales causes de pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Alcool et lithiase biliaire représentent chacune environ 40 % des pancréatites aiguës. La forme biliaire touche surtout la femme de plus de 50 ans, avec surpoids ou variations pondérales (chirurgie bariatrique). Elle s'accompagne d'un pic précoce de transaminases, parfois supérieur à 10 N, avec ou sans cholestase.",
+   "raisonnement": "Réunir terrain (femme, 68 ans, amaigrissement après chirurgie bariatrique) et biologie transitoire (ASAT et ALAT élevées, VGM normal). Le piège est la cause tumorale après 50 ans, qui ne vient qu'en l'absence d'alcool et de lithiase.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0092",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "358-D04",
+   "enonce": "À l'examen complet, la pression artérielle est à 82/45 mmHg avec des marbrures des genoux, la SpO2 à 88 % en air ambiant, la fréquence respiratoire à 30/min. La patiente est confuse. La diurèse est de 100 mL sur les 12 dernières heures et la créatininémie à 210 µmol/L. Parmi les éléments suivants, lesquels constituent une défaillance d'organe ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "obésité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'obésité est un facteur de risque indépendant de gravité, relevant du terrain ; ce n'est pas une défaillance d'organe."
+    },
+    {
+     "l": "B",
+     "t": "état de choc",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypotension avec marbrures traduit un état de choc, une des défaillances d'organes de la pancréatite aiguë."
+    },
+    {
+     "l": "C",
+     "t": "lipasémie à 9 N",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lipasémie fait le diagnostic ; son taux n'est pas corrélé à la gravité et n'a aucune valeur pronostique."
+    },
+    {
+     "l": "D",
+     "t": "insuffisance rénale aiguë oligurique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'oligoanurie avec élévation de la créatininémie correspond à une insuffisance rénale aiguë, fonctionnelle ou organique."
+    },
+    {
+     "l": "E",
+     "t": "trouble de la conscience",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La confusion est une défaillance neurologique, au même titre que les troubles de la conscience."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-02",
+    "rang": "A",
+    "libelle": "Savoir identifier les situations de gravité immédiate de la pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "À l'admission, il faut rechercher les signes de choc, l'hypoxie et l'oligurie. Les défaillances d'organes sont l'état de choc, les troubles de la conscience, l'insuffisance rénale aiguë, la détresse respiratoire aiguë ou SDRA et la CIVD. Le terrain (obésité) est un facteur de gravité, pas une défaillance.",
+   "raisonnement": "Distinguer ce qui relève de la défaillance d'organe (choc, rein, conscience, poumon, coagulation) de ce qui relève du terrain ou du diagnostic. Le taux de lipase est un piège classique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0093",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "358-D04",
+   "enonce": "Vous concluez à une pancréatite aiguë biliaire avec défaillances d'organes (choc, insuffisance rénale aiguë, détresse respiratoire, confusion). Il n'y a pas de signe d'angiocholite. Quels sont les 5 éléments de prise en charge à mettre en œuvre à ce stade ? (5 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "scanner abdomino-pelvien injecté immédiat",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Réalisé trop tôt, le scanner sous-estime la gravité ; il est fait vers 72 h après le début de la douleur."
+    },
+    {
+     "l": "B",
+     "t": "transfert en réanimation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une ou plusieurs défaillances d'organes imposent l'orientation en réanimation."
+    },
+    {
+     "l": "C",
+     "t": "CPRE avec sphinctérotomie en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CPRE en urgence (< 24 h) n'est indiquée qu'en cas d'angiocholite associée ; elle est ici absente."
+    },
+    {
+     "l": "D",
+     "t": "remplissage par Ringer lactate",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la forme sévère, le remplissage par cristalloïdes (Ringer lactate) est adapté et guidé par la clinique."
+    },
+    {
+     "l": "E",
+     "t": "antibioprophylaxie à large spectre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas d'antibioprophylaxie de l'infection de nécrose dans la pancréatite sévère."
+    },
+    {
+     "l": "F",
+     "t": "analgésie par morphiniques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les morphiniques sont l'antalgique de choix dans la pancréatite aiguë, y compris sévère."
+    },
+    {
+     "l": "G",
+     "t": "hospitalisation en unité de soins intensifs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les soins intensifs concernent les critères de gravité sans défaillance d'organe ; en présence de défaillances, c'est la réanimation."
+    },
+    {
+     "l": "H",
+     "t": "nutrition entérale précoce",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la forme sévère, la nutrition artificielle précoce, entérale de préférence, réduit la mortalité."
+    },
+    {
+     "l": "I",
+     "t": "cholécystectomie en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la forme sévère, la cholécystectomie est différée (souvent 3 à 6 semaines) selon l'état clinique."
+    },
+    {
+     "l": "J",
+     "t": "échographie abdominale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'échographie est systématique, en urgence (< 48 h), à visée étiologique (lithiase vésiculaire, dilatation de la voie biliaire principale)."
+    },
+    {
+     "l": "K",
+     "t": "hospitalisation conventionnelle avec surveillance quotidienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette orientation ne convient qu'en l'absence de critère de gravité ; la forme sévère exige une surveillance pluriquotidienne."
+    },
+    {
+     "l": "L",
+     "t": "nutrition parentérale exclusive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La voie entérale est préférée dans la forme sévère."
+    }
+   ],
+   "n_attendu": 5,
+   "objectif": {
+    "code": "OIC-358-12",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge symptomatique : nutrition des pancréatites, analgésie multimodale, principes de réanimation hydroélectrolytique, indication de transfert en réanimation ou surveillance continue"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement symptomatique dépend de la sévérité. Dans la forme sévère : réanimation en cas de défaillance, remplissage par cristalloïdes (Ringer lactate), morphiniques, nutrition entérale précoce, pas d'antibioprophylaxie. L'échographie étiologique est systématique en urgence.",
+   "raisonnement": "Trier ce qui est utile maintenant (orientation, réanimation hydrique, analgésie, nutrition, échographie précoce) de ce qui est prématuré (scanner, cholécystectomie) ou non indiqué (CPRE sans angiocholite, antibioprophylaxie).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0094",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "358-D04",
+   "enonce": "À la 72e heure, la patiente est toujours en réanimation. Le scanner abdomino-pelvien injecté, réalisé après dosage de la créatininémie, montre une nécrose pancréatique estimée à 40 % et deux collections péripancréatiques. Quel est le score CTSI et son interprétation ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "4 sur 10, pancréatite modérément sévère",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce score ne compte qu'une seule des deux composantes ; les deux collections et la nécrose de 40 % totalisent plus."
+    },
+    {
+     "l": "B",
+     "t": "6 sur 10, pancréatite modérément sévère",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une nécrose de 30 à 50 % vaut 4 points et deux collections 4 points : le total dépasse 6."
+    },
+    {
+     "l": "C",
+     "t": "8 sur 10, pancréatite grave",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Deux collections péripancréatiques = 4 points, nécrose de 30 à 50 % = 4 points, soit 8/10 : 7 à 10 correspond à une forme grave."
+    },
+    {
+     "l": "D",
+     "t": "10 sur 10, pancréatite grave",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le maximum n'est atteint qu'avec une nécrose supérieure à 50 % (6 points) associée à l'inflammation maximale (4 points)."
+    },
+    {
+     "l": "E",
+     "t": "3 sur 10, pancréatite peu sévère",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un score de 0 à 3 est peu sévère, mais ici la nécrose et les collections donnent un score nettement supérieur."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-358-08",
+    "rang": "B",
+    "libelle": "Connaître les éléments de gravité d'une pancréatite aiguë"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le scanner à 72 h évalue la gravité avec le score CTSI, sur 10 : inflammation pancréatique (0 à 4) plus nécrose (0 à 6). Un score de 0–3 est peu sévère, 4–6 modérément sévère, 7–10 grave. Un CTSI supérieur ou égal à 4 signe une pancréatite sévère.",
+   "raisonnement": "Additionner les deux composantes : ≥ 2 collections = 4 points ; nécrose de 30 à 50 % = 4 points. Le total place la patiente dans la catégorie grave.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "358-0095",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "358-D04",
+   "enonce": "Au 21e jour, la patiente, toujours hospitalisée, présente une fièvre à 39,2 °C, une majoration de la CRP et une nouvelle défaillance d'organe. Les prélèvements multisites (ECBU, écouvillon de cathéter, prélèvement pulmonaire) sont négatifs. Le scanner montre des bulles d'air dans les coulées de nécrose. Le diagnostic d'infection de nécrose est retenu. Quelles sont les 2 mesures à mettre en œuvre ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "nécrosectomie chirurgicale d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La nécrosectomie chirurgicale n'est qu'un dernier recours, en cas d'échec des autres mesures."
+    },
+    {
+     "l": "B",
+     "t": "ponction-drainage de la coulée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas de suspicion ou de preuve d'infection, la ponction-drainage (percutanée radioguidée ou endoscopique) documente la bactériologie et traite."
+    },
+    {
+     "l": "C",
+     "t": "embolisation artérielle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'embolisation traite un pseudo-anévrisme rompu, complication vasculaire, et non l'infection de nécrose."
+    },
+    {
+     "l": "D",
+     "t": "antibiothérapie adaptée à la ponction et aux hémocultures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La nécrose infectée relève d'une antibiothérapie adaptée aux prélèvements de la ponction et aux hémocultures."
+    },
+    {
+     "l": "E",
+     "t": "CPRE avec sphinctérotomie en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CPRE en urgence est réservée à l'angiocholite associée à une pancréatite biliaire."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-358-14",
+    "rang": "B",
+    "libelle": "Connaître la prise en charge des complications : connaître les principes de prise en charge d'une coulée de nécrose"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'infection de nécrose survient 2 à 4 semaines après le début de l'hospitalisation, par translocation bactérienne digestive. Elle se manifeste par fièvre, SRIS, majoration de la CRP et parfois bulles d'air au scanner. La prise en charge associe ponction-drainage et antibiothérapie adaptée ; la nécrosectomie chirurgicale est un dernier recours.",
+   "raisonnement": "Le tableau (J21, fièvre, bulles d'air) impose de documenter et traiter : ponction-drainage puis antibiotiques adaptés. Les gestes chirurgicaux, vasculaires ou biliaires ne sont pas la réponse initiale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "358-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

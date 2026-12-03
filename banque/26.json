@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "26",
  "titre": "Douleur abdominale aiguë chez une femme enceinte",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -54,6 +54,22 @@
    "origine": {
     "serie": "26-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "26-D04",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences obstétricales Mme A, 31 ans, primipare, enceinte de 35 SA. Elle consulte pour une douleur épigastrique intense, en barre, apparue il y a 6 heures, associée à des nausées. Sa grossesse est suivie pour une HTA gravidique découverte il y a 3 semaines. Elle perçoit normalement les mouvements de son enfant. À l'examen : PA 165/105 mmHg, fréquence cardiaque 92/min, température 37,2 °C, utérus souple, pas de métrorragie, bruits du cœur fœtal présents.",
+   "questions": [
+    "26-0038",
+    "26-0039",
+    "26-0040",
+    "26-0041",
+    "26-0042"
+   ],
+   "origine": {
+    "serie": "26-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -2395,6 +2411,312 @@
    "origine": {
     "serie": "26-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "26-0038",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "26-D04",
+   "enonce": "Le rythme cardiaque fœtal est normal. Quel diagnostic évoquez-vous en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "HELLP syndrome",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une barre épigastrique dans un contexte d'HTA gravidique fait penser au HELLP syndrome, avec un utérus souple et un rythme cardiaque fœtal normal."
+    },
+    {
+     "l": "B",
+     "t": "hématome rétroplacentaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est le premier réflexe aux 2e et 3e trimestres, mais ici l'utérus est souple, il n'y a pas de métrorragie et le rythme cardiaque fœtal est normal."
+    },
+    {
+     "l": "C",
+     "t": "rupture utérine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient sur utérus cicatriciel, surtout pendant le travail, avec anomalies du rythme cardiaque fœtal et douleur brutale ; ce n'est pas le cas."
+    },
+    {
+     "l": "D",
+     "t": "reflux gastro-œsophagien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Gastrite et reflux peuvent être confondus avec un HELLP, mais devant une barre épigastrique avec HTA, il faut penser au HELLP avant eux."
+    },
+    {
+     "l": "E",
+     "t": "menace d'accouchement prématuré",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle suppose des contractions régulières et douloureuses avec modification du col, absentes ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-026-01",
+    "rang": "B",
+    "libelle": "Connaître les étiologies devant une douleur abdominale aiguë chez la femme enceinte (hématome rétro-placentaire, HELLP syndrome, rupture utérine, chorioamniotite)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le HELLP syndrome complique 4 à 10 % des prééclampsies et survient dans un contexte vasculaire (HTA gravidique, prééclampsie). Il se manifeste par une douleur épigastrique en barre ou de l'hypocondre droit.",
+   "raisonnement": "Aux 2e et 3e trimestres, l'hématome rétroplacentaire est le premier diagnostic à éliminer, mais l'utérus souple, l'absence de saignement et le rythme cardiaque fœtal normal l'écartent ici. Devant une barre épigastrique avec HTA, penser HELLP avant gastrite ou reflux.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "26-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "26-0039",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "26-D04",
+   "enonce": "Vous suspectez un HELLP syndrome et demandez un bilan biologique en urgence. Quels examens prescrivez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ASAT et ALAT",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La cytolyse (ASAT/ALAT > 70 UI/L) est un critère du HELLP syndrome."
+    },
+    {
+     "l": "B",
+     "t": "dosage de l'haptoglobine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une haptoglobine effondrée traduit l'hémolyse."
+    },
+    {
+     "l": "C",
+     "t": "numération des plaquettes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La thrombopénie < 100 000/mm³ est un critère du HELLP syndrome."
+    },
+    {
+     "l": "D",
+     "t": "amylasémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Pendant la grossesse, on dose la lipasémie seule, pas l'amylasémie, et ce n'est pas l'orientation ici."
+    },
+    {
+     "l": "E",
+     "t": "hémocultures avec recherche de Listeria",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles sont indiquées si la température dépasse 38 °C ; la patiente est apyrétique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-026-01",
+    "rang": "B",
+    "libelle": "Connaître les étiologies devant une douleur abdominale aiguë chez la femme enceinte (hématome rétro-placentaire, HELLP syndrome, rupture utérine, chorioamniotite)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic de HELLP est biologique : hémolyse (anémie, haptoglobine effondrée, LDH > 600 UI/L, schizocytes), cytolyse (ASAT/ALAT > 70 UI/L) et thrombopénie < 100 000/mm³.",
+   "raisonnement": "Choisir les examens qui explorent les trois composantes du HELLP. Les examens de l'orientation infectieuse ou pancréatique ne sont pas justifiés ici.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "26-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "26-0040",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "26-D04",
+   "enonce": "Le bilan montre : plaquettes 82 000/mm³, LDH 820 UI/L, ASAT 140 UI/L, ALAT 110 UI/L, haptoglobine effondrée, schizocytes présents, bilirubine normale. Quelle est votre interprétation ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "HELLP syndrome complet",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. LDH > 600 UI/L, haptoglobine effondrée et schizocytes (hémolyse), ASAT/ALAT > 70 UI/L et plaquettes < 100 000/mm³ : les trois composantes sont réunies."
+    },
+    {
+     "l": "B",
+     "t": "HELLP syndrome sans hémolyse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hémolyse est présente : LDH > 600 UI/L, haptoglobine effondrée, schizocytes."
+    },
+    {
+     "l": "C",
+     "t": "HELLP syndrome exclu par la bilirubine normale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperbilirubinémie est inconstante et n'est pas un critère nécessaire."
+    },
+    {
+     "l": "D",
+     "t": "cytolyse hépatique isolée de la prééclampsie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cytolyse s'associe ici à une hémolyse et à une thrombopénie."
+    },
+    {
+     "l": "E",
+     "t": "hémolyse isolée sans thrombopénie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les plaquettes sont à 82 000/mm³, inférieures à 100 000/mm³."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-026-01",
+    "rang": "B",
+    "libelle": "Connaître les étiologies devant une douleur abdominale aiguë chez la femme enceinte (hématome rétro-placentaire, HELLP syndrome, rupture utérine, chorioamniotite)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les critères biologiques du HELLP syndrome sont : LDH > 600 UI/L, haptoglobine effondrée, schizocytes, ASAT/ALAT > 70 UI/L et plaquettes < 100 000/mm³. L'hyperbilirubinémie est inconstante.",
+   "raisonnement": "Comparer chaque valeur au seuil de la définition. Le détail de la bilirubine normale est un piège : elle n'entre pas dans les critères.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "26-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "26-0041",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "26-D04",
+   "enonce": "Le diagnostic de HELLP syndrome est retenu. Quelques heures plus tard, la douleur de l'hypocondre droit s'aggrave brutalement. Quelle complication hépatique redoutez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "hématome sous-capsulaire du foie",
+     "hématome sous-capsulaire hépatique",
+     "hématome sous capsulaire du foie"
+    ],
+    "acceptables": [
+     "hématome du foie",
+     "hématome hépatique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-026-01",
+    "rang": "B",
+    "libelle": "Connaître les étiologies devant une douleur abdominale aiguë chez la femme enceinte (hématome rétro-placentaire, HELLP syndrome, rupture utérine, chorioamniotite)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La complication hépatique du HELLP syndrome est l'hématome sous-capsulaire du foie. Il doit être évoqué devant une aggravation de la douleur de l'hypocondre droit.",
+   "raisonnement": "Identifier la complication propre au HELLP syndrome : hépatique, sous la capsule.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "26-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "26-0042",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "26-D04",
+   "enonce": "La patiente a accouché et l'évolution est favorable. Vous la revoyez au deuxième jour du post-partum pour l'informer sur sa maladie. Concernant le HELLP syndrome, quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "complication de 4 à 10 % des prééclampsies",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le HELLP syndrome complique 4 à 10 % des prééclampsies."
+    },
+    {
+     "l": "B",
+     "t": "survenue en post-partum dans 25 à 30 % des cas",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il peut survenir après l'accouchement, dans 25 à 30 % des cas."
+    },
+    {
+     "l": "C",
+     "t": "survenue limitée à la période anténatale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le post-partum représente 25 à 30 % des cas."
+    },
+    {
+     "l": "D",
+     "t": "complication de 40 % des prééclampsies",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le chiffre exact est de 4 à 10 % des prééclampsies."
+    },
+    {
+     "l": "E",
+     "t": "tableau inaugural sans contexte vasculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le HELLP syndrome est parfois inaugural, sans contexte vasculaire préalable."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-026-01",
+    "rang": "B",
+    "libelle": "Connaître les étiologies devant une douleur abdominale aiguë chez la femme enceinte (hématome rétro-placentaire, HELLP syndrome, rupture utérine, chorioamniotite)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le HELLP syndrome survient dans un contexte vasculaire (HTA gravidique, prééclampsie, RCIU), complique 4 à 10 % des prééclampsies, survient en post-partum dans 25 à 30 % des cas et est parfois inaugural.",
+   "raisonnement": "Attention aux seuils décalés (40 % au lieu de 4 à 10 %) et à l'idée que la maladie disparaît à l'accouchement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "26-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

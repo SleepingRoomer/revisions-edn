@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "309",
  "titre": "Tumeurs du poumon, primitives et secondaires",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -53,6 +53,22 @@
    "origine": {
     "serie": "309-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "309-D04",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation un homme de 64 ans, ancien fumeur (25 paquets-années, sevré depuis 12 ans), pour une toux persistante depuis deux mois et un amaigrissement de 6 kg. Il est autonome et travaille encore. Vous prescrivez une radiographie de thorax de face. Le compte rendu décrit une volumineuse opacité arrondie, polylobée, du champ pulmonaire inférieur gauche, qui n'efface pas le bord gauche du cœur.",
+   "questions": [
+    "309-0067",
+    "309-0068",
+    "309-0069",
+    "309-0070",
+    "309-0071"
+   ],
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -4169,6 +4185,365 @@
    "origine": {
     "serie": "309-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0067",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "309-D04",
+   "enonce": "Que signifie, sur ce cliché, l'absence d'effacement du bord gauche du cœur par l'opacité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "lésion non au contact du bord du cœur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le signe de la silhouette : la lésion n'est pas au contact du bord du cœur, ce qui concorde avec sa situation lobaire inférieure."
+    },
+    {
+     "l": "B",
+     "t": "lésion au contact du bord gauche du cœur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une lésion au contact du bord du cœur l'efface ; ici le bord reste visible."
+    },
+    {
+     "l": "C",
+     "t": "envahissement du péricarde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence d'effacement du bord cardiaque ne traduit pas une atteinte péricardique."
+    },
+    {
+     "l": "D",
+     "t": "origine médiastinale de l'opacité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'opacité du champ pulmonaire inférieur avec bord cardiaque conservé concorde avec une lésion lobaire inférieure."
+    },
+    {
+     "l": "E",
+     "t": "paralysie phrénique gauche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La paralysie phrénique se traduit par une ascension de coupole, pas par la conservation du bord du cœur."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-08",
+    "rang": "A",
+    "libelle": "Radiographie de face d'un adénocarcinome pulmonaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une opacité arrondie ou polylobée d'un champ pulmonaire inférieur évoque un adénocarcinome périphérique. Le signe de la silhouette permet de situer la lésion par rapport aux structures voisines : si le bord du cœur reste visible, la lésion n'est pas à son contact.",
+   "raisonnement": "Il faut interpréter le signe en termes de rapports anatomiques : bord conservé donc lésion non au contact du bord du cœur, cohérent avec un lobe inférieur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0068",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "309-D04",
+   "enonce": "Le scanner thoracique injecté confirme une masse du lobe inférieur gauche en contact avec la paroi thoracique. Aucun prélèvement n'a encore été réalisé. Quels sont les 3 éléments à réaliser à ce stade pour prouver le diagnostic et classer la maladie ? (3 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ponction transpariétale sous scanner",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pour une lésion périphérique, la ponction transpariétale sous guidage scanner donne la preuve histologique avec une sensibilité d'environ 90 %."
+    },
+    {
+     "l": "B",
+     "t": "IRM cérébrale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'imagerie cérébrale est indispensable dans le bilan d'extension, l'IRM étant préférée."
+    },
+    {
+     "l": "C",
+     "t": "TDM abdominale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche des métastases sous-diaphragmatiques, notamment hépatiques et surrénaliennes."
+    },
+    {
+     "l": "D",
+     "t": "fibroscopie bronchique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibroscopie est normale dans les tumeurs périphériques et convient aux lésions proximales."
+    },
+    {
+     "l": "E",
+     "t": "dosage des marqueurs tumoraux sériques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun marqueur tumoral sérique n'est utile, ni pour le diagnostic, ni pour le pronostic, ni pour le suivi."
+    },
+    {
+     "l": "F",
+     "t": "cytologie de l'expectoration",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cytologie de l'expectoration n'est pas indiquée ; la preuve exigée est histologique."
+    },
+    {
+     "l": "G",
+     "t": "TEP-TDM au 18-FDG en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TEP-TDM n'est jamais une imagerie de première intention ; elle se discute plus tard si la maladie est localisée et qu'un traitement local est envisagé."
+    },
+    {
+     "l": "H",
+     "t": "lobectomie inférieure gauche d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La stratégie dépend du type histologique, de l'extension et de l'opérabilité ; une chirurgie sans preuve ni bilan n'est pas indiquée."
+    },
+    {
+     "l": "I",
+     "t": "chimiothérapie à base de platine d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement ne se décide qu'après la preuve histologique, le bilan et la discussion en RCP."
+    },
+    {
+     "l": "J",
+     "t": "radiographie de thorax de profil",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La radiographie ne participe ni au diagnostic ni au bilan d'extension."
+    },
+    {
+     "l": "K",
+     "t": "thoracoscopie diagnostique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux lésions non accessibles ou à l'échec des méthodes moins invasives."
+    },
+    {
+     "l": "L",
+     "t": "TDM cérébrale sans injection",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une TDM cérébrale sans injection n'a pas de valeur ; à défaut d'IRM, il faut une TDM injectée."
+    }
+   ],
+   "n_attendu": 3,
+   "objectif": {
+    "code": "OIC-309-10",
+    "rang": "A",
+    "libelle": "Connaître les principales investigations à visée diagnostique d'un cancer bronchique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic exige une preuve histologique et un classement de l'extension. Le scanner thoracique guide le prélèvement. Une lésion périphérique se prouve par ponction transpariétale sous scanner, la bronchoscopie convenant aux lésions proximales.",
+   "raisonnement": "Choisir le geste le moins invasif adapté à la localisation, puis compléter l'extension (cerveau, abdomen). Piège : fibroscopie pour une lésion périphérique, marqueurs tumoraux, TEP-TDM d'emblée ou traitement avant la preuve.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0069",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "309-D04",
+   "enonce": "La ponction transpariétale sous scanner a été réalisée sans complication. L'examen anatomopathologique conclut à un adénocarcinome, TTF1 positif. Quelles analyses sont indiquées sur le prélèvement ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "PD-L1 en immunohistochimie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le PD-L1 se recherche pour tout carcinome non à petites cellules : il prédit la réponse à l'immunothérapie."
+    },
+    {
+     "l": "B",
+     "t": "recherche de mutation activatrice d'EGFR",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La recherche d'altérations moléculaires est obligatoire dans les carcinomes non épidermoïdes, dont l'adénocarcinome."
+    },
+    {
+     "l": "C",
+     "t": "recherche de réarrangement ALK",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. ALK fait partie des altérations ciblables recherchées dans l'adénocarcinome, avec ROS1 et RET."
+    },
+    {
+     "l": "D",
+     "t": "recherche sanguine de mutation constitutionnelle d'EGFR",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les altérations d'EGFR sont somatiques : elles se cherchent sur le tissu tumoral et non sur un prélèvement sanguin à visée héréditaire."
+    },
+    {
+     "l": "E",
+     "t": "dosage sérique d'un marqueur tumoral",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun marqueur tumoral sérique n'est indiqué dans le cancer bronchique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-10",
+    "rang": "A",
+    "libelle": "Connaître les principales investigations à visée diagnostique d'un cancer bronchique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les analyses pré-thérapeutiques portent sur un prélèvement de bonne qualité, fixé au formol. Le PD-L1 est demandé pour tout carcinome non à petites cellules. Les altérations moléculaires (EGFR, ALK, ROS1, RET…) sont recherchées dans les carcinomes non épidermoïdes.",
+   "raisonnement": "Ces biomarqueurs décident du traitement systémique. Piège : croire que les mutations tumorales sont héréditaires ou doser un marqueur sérique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0070",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "309-D04",
+   "enonce": "L'IRM cérébrale montre deux métastases sus-tentorielles. La TDM abdominale ne retrouve pas d'autre localisation. Quel est le stade de la maladie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "stade IV",
+     "IV",
+     "stade 4",
+     "stade métastatique",
+     "métastatique",
+     "maladie métastatique"
+    ],
+    "acceptables": [
+     "M1",
+     "disséminé",
+     "stade avancé"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-309-05",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique devant une tumeur du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le stade TNM classe la maladie : les stades I et II sont localisés, le stade III localement avancé et le stade IV métastatique. Toute métastase à distance (M) fait classer la maladie en stade IV, qui relève d'un traitement systémique exclusif.",
+   "raisonnement": "Une atteinte cérébrale à distance définit une maladie métastatique, quelle que soit la taille de la tumeur primitive.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "309-0071",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "309-D04",
+   "enonce": "Le bilan moléculaire retrouve une mutation activatrice d'EGFR ; le PD-L1 est exprimé par 60 % des cellules tumorales. Le patient est autonome (PS OMS 1). Après décision en RCP, quel traitement de première intention proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "inhibiteur de tyrosine kinase ciblant EGFR",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans un stade IV, une altération ciblable fait choisir en premier une thérapie ciblée par inhibiteur de tyrosine kinase."
+    },
+    {
+     "l": "B",
+     "t": "immunothérapie seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le PD-L1 à 50 % ou plus oriente vers l'immunothérapie seule uniquement en l'absence d'altération ciblable."
+    },
+    {
+     "l": "C",
+     "t": "chimio-immunothérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'adresse aux patients sans altération ciblable ayant un PD-L1 inférieur à 50 %."
+    },
+    {
+     "l": "D",
+     "t": "doublet de platine seul",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La chimiothérapie à base de platine seule est réservée aux patients non éligibles à l'immunothérapie."
+    },
+    {
+     "l": "E",
+     "t": "radiochimiothérapie concomitante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le traitement de principe du stade III et non d'un stade métastatique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-309-11",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge d'une tumeur du poumon primitive ou secondaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans les carcinomes non à petites cellules de stade IV, le traitement est systémique exclusif. Une altération ciblable (EGFR, ALK, ROS1, RET…) fait donner un inhibiteur de tyrosine kinase. Sinon, un PD-L1 de 50 % ou plus fait proposer l'immunothérapie seule, et un PD-L1 inférieur à 50 % une chimio-immunothérapie.",
+   "raisonnement": "L'altération moléculaire prime sur le PD-L1. Le chiffre de 60 % est le piège qui conduirait à l'immunothérapie seule.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "309-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

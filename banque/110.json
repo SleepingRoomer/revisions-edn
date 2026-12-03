@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "110",
  "titre": "Troubles du sommeil de l'enfant et de l'adulte",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -54,6 +54,22 @@
    "origine": {
     "serie": "110-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "110-D04",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale Mme L., 44 ans, enseignante, qui se plaint de mal dormir. Elle se couche à 22 h 30, met plus d'une heure à s'endormir et se réveille deux à trois fois par nuit, avant le lever à 6 h 30. Dans la journée, elle est fatiguée, irritable et a du mal à se concentrer. Ces troubles sont présents presque toutes les nuits depuis 5 mois, après un changement de poste. Elle boit quatre cafés par jour, dont un en fin d'après-midi. Sa chambre est calme et sombre.",
+   "questions": [
+    "110-0126",
+    "110-0127",
+    "110-0128",
+    "110-0129",
+    "110-0130"
+   ],
+   "origine": {
+    "serie": "110-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -7623,6 +7639,385 @@
    "origine": {
     "serie": "110-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "110-0126",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "110-D04",
+   "enonce": "Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "insomnie aiguë d'ajustement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'insomnie aiguë dure moins de 3 mois ; ici les troubles durent depuis 5 mois, malgré un facteur déclenchant (changement de poste)."
+    },
+    {
+     "l": "B",
+     "t": "insomnie chronique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Difficultés d'endormissement et éveils, presque toutes les nuits depuis plus de 3 mois, en conditions adéquates, avec retentissement diurne."
+    },
+    {
+     "l": "C",
+     "t": "retard de phase du rythme circadien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il associe coucher et lever tardifs avec un sommeil normal si l'horaire est libre ; ici elle se couche tôt et dort mal."
+    },
+    {
+     "l": "D",
+     "t": "court dormeur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le court dormeur n'a aucune conséquence diurne, alors qu'ici existent fatigue, irritabilité et troubles de la concentration."
+    },
+    {
+     "l": "E",
+     "t": "dette chronique de sommeil",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dette de sommeil résulte d'une opportunité de dormir insuffisante ; ici elle passe 8 heures au lit dans une chambre adaptée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-110-05",
+    "rang": "A",
+    "libelle": "Connaître les principales étiologies de troubles du sommeil"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'insomnie chronique est définie par une plainte de sommeil malgré des conditions adéquates, avec retentissement diurne, au moins 3 nuits par semaine depuis au moins 3 mois. En dessous de 3 mois, on parle d'insomnie aiguë.",
+   "raisonnement": "Il faut vérifier la durée (5 mois), l'opportunité de dormir (8 heures au lit) et le retentissement diurne. Le piège est le facteur déclenchant récent, qui évoque à tort une insomnie aiguë.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "110-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "110-0127",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "110-D04",
+   "enonce": "Le diagnostic d'insomnie chronique est retenu. Mme L. n'a pas d'antécédent notable. Quels sont les 4 éléments à rechercher ou à réaliser à ce stade de la prise en charge ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "polysomnographie systématique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La polysomnographie n'est pas systématique dans l'insomnie : elle n'est demandée qu'en cas de comorbidité suspectée ou de mauvaise perception du sommeil."
+    },
+    {
+     "l": "B",
+     "t": "agenda du sommeil sur 2 semaines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'agenda du sommeil, tenu au moins 2 semaines, est essentiel au diagnostic et au suivi."
+    },
+    {
+     "l": "C",
+     "t": "électroencéphalogramme de veille",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le diagnostic d'insomnie est clinique ; aucun examen électrophysiologique de routine n'est indiqué."
+    },
+    {
+     "l": "D",
+     "t": "recherche d'une dépression ou d'une anxiété",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dépression et anxiété sont les principales comorbidités psychiatriques de l'insomnie et doivent être recherchées."
+    },
+    {
+     "l": "E",
+     "t": "tests itératifs de latence d'endormissement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils servent au diagnostic des hypersomnies centrales, pas à explorer une insomnie."
+    },
+    {
+     "l": "F",
+     "t": "consommation d'alcool, de tabac et de psychotropes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'interrogatoire recherche alcool, tabac, cannabis, psychotropes et autres médicaments, qui entretiennent ou déclenchent l'insomnie."
+    },
+    {
+     "l": "G",
+     "t": "IRM cérébrale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune imagerie cérébrale n'est indiquée dans le bilan d'une insomnie sans signe d'appel."
+    },
+    {
+     "l": "H",
+     "t": "polygraphie ventilatoire nocturne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La polygraphie n'est jamais indiquée dans l'insomnie ; en cas de suspicion de comorbidité, c'est la polysomnographie qui est discutée."
+    },
+    {
+     "l": "I",
+     "t": "symptômes évocateurs d'apnées ou de jambes sans repos",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'interrogatoire recherche les symptômes d'autres troubles du sommeil, notamment apnées et syndrome des jambes sans repos."
+    },
+    {
+     "l": "J",
+     "t": "échelle d'Epworth pour dépister un syndrome d'apnées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'échelle d'Epworth quantifie la somnolence mais n'est pas un outil de dépistage du syndrome d'apnées du sommeil."
+    },
+    {
+     "l": "K",
+     "t": "scanner des voies aériennes supérieures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'imagerie des voies aériennes supérieures est généralement inutile."
+    },
+    {
+     "l": "L",
+     "t": "prescription d'un hypnotique d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un hypnotique n'est pas recommandé en première intention dans l'insomnie chronique."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-110-09",
+    "rang": "A",
+    "libelle": "Connaître le bilan et la conduite à tenir devant une insomnie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic d'insomnie est clinique. Le bilan comprend l'interrogatoire (type, horaires, retentissement, substances, comorbidités, symptômes d'autres troubles) et l'agenda du sommeil sur au moins 2 semaines. La polysomnographie est réservée aux comorbidités suspectées.",
+   "raisonnement": "On choisit les éléments cliniques simples du bilan initial et on écarte les examens instrumentaux ou d'imagerie sans signe d'appel. Le piège est la polysomnographie ou la polygraphie systématique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "110-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "110-0128",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "110-D04",
+   "enonce": "L'agenda du sommeil confirme le diagnostic et le bilan ne retrouve ni comorbidité ni cause médicamenteuse. Mme L. vous demande un somnifère pour dormir « comme avant ». Que proposez-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "zolpidem pendant 28 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les Z-drugs exposent à tolérance, sevrage et mésusage ; un hypnotique n'est pas recommandé en première intention dans l'insomnie chronique."
+    },
+    {
+     "l": "B",
+     "t": "benzodiazépine pendant 4 semaines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les benzodiazépines sont à éviter autant que possible (tolérance, sevrage, somnolence résiduelle) et ne sont pas indiquées dans l'insomnie chronique."
+    },
+    {
+     "l": "C",
+     "t": "doxylamine au long cours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les antihistaminiques H1 donnent une somnolence résiduelle et des effets atropiniques ; ils ne sont pas le traitement de référence."
+    },
+    {
+     "l": "D",
+     "t": "mélatonine à libération prolongée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mélatonine n'est pas le traitement de première intention ; sa forme LP a une AMM après 55 ans pour l'insomnie de maintien."
+    },
+    {
+     "l": "E",
+     "t": "thérapie cognitivo-comportementale de l'insomnie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La TCC, associée à l'hygiène du sommeil, est la référence de l'insomnie chronique, avec une efficacité maintenue à long terme."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-110-09",
+    "rang": "A",
+    "libelle": "Connaître le bilan et la conduite à tenir devant une insomnie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La TCC de l'insomnie est le traitement de référence de l'insomnie chronique de l'adulte et de l'enfant : efficacité comparable aux hypnotiques à court terme et maintenue à long terme. Les hypnotiques sont réservés à l'insomnie aiguë, au maximum 4 semaines.",
+   "raisonnement": "Insomnie chronique sans comorbidité : traitement non médicamenteux. Le piège est de céder à la demande de somnifère de la patiente.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "110-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "110-0129",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "110-D04",
+   "enonce": "Vous lui expliquez les règles d'hygiène du sommeil. L'agenda tenu pendant 2 semaines montre qu'elle se lève à 10 h le week-end et qu'elle reste au lit éveillée lors des réveils nocturnes. Parmi les conseils suivants, lesquels sont adaptés ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "verre d'alcool le soir pour faciliter l'endormissement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'alcool facilite l'endormissement mais augmente les réveils ; il est à éviter le soir."
+    },
+    {
+     "l": "B",
+     "t": "heure de lever régulière, week-end compris",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des horaires réguliers de lever et de coucher, week-end compris, sont la règle générale ; le rattrapage du week-end entretient le trouble."
+    },
+    {
+     "l": "C",
+     "t": "arrêt de la caféine en fin d'après-midi",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La caféine est un excitant à éviter en seconde partie de journée, au plus tard dans les heures précédant le coucher."
+    },
+    {
+     "l": "D",
+     "t": "maintien au lit en cas d'éveil nocturne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. En cas d'éveil, il faut se lever pour une activité calme à faible lumière plutôt que rester au lit sans dormir."
+    },
+    {
+     "l": "E",
+     "t": "exposition à la lumière naturelle le matin",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une lumière suffisante, si possible naturelle, surtout le matin, aide à synchroniser l'horloge circadienne."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-110-10",
+    "rang": "A",
+    "libelle": "Connaître les principales règles d'hygiène pour lutter contre l'insomnie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les règles d'hygiène du sommeil sont la prévention des troubles et le socle du traitement de l'insomnie : horaires réguliers, lumière le matin, pas d'excitants ni d'alcool le soir, lit réservé au sommeil, se lever en cas d'éveil prolongé.",
+   "raisonnement": "On confronte l'agenda (lever tardif le week-end, reste au lit éveillée) aux règles : régularité des horaires et se lever en cas d'éveil. Le piège est l'alcool, qui facilite l'endormissement mais fragmente le sommeil.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "110-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "110-0130",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "110-D04",
+   "enonce": "Mme L. accepte une thérapie cognitivo-comportementale de l'insomnie et vous interroge sur ses modalités et son efficacité. Quelles sont les 2 informations exactes que vous lui donnez ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "efficacité inférieure aux hypnotiques à court terme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'efficacité de la TCC est comparable à celle des hypnotiques à court terme."
+    },
+    {
+     "l": "B",
+     "t": "5 à 8 séances de 45 à 60 minutes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La TCC comprend 5 à 8 séances de 45 à 60 minutes, avec un suivi par agenda du sommeil."
+    },
+    {
+     "l": "C",
+     "t": "hypnotique associé pendant toute la durée de la thérapie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La TCC permet au contraire le sevrage des hypnotiques ; un hypnotique n'est pas recommandé en première intention."
+    },
+    {
+     "l": "D",
+     "t": "suivi par polysomnographie à chaque séance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le suivi repose sur l'agenda du sommeil, pas sur la polysomnographie."
+    },
+    {
+     "l": "E",
+     "t": "efficacité maintenue à long terme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'efficacité de la TCC se maintient à long terme, ce qui la distingue des hypnotiques."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-110-09",
+    "rang": "A",
+    "libelle": "Connaître le bilan et la conduite à tenir devant une insomnie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La TCC de l'insomnie comprend un volet éducatif, comportemental (restriction du temps passé au lit, contrôle du stimulus) et cognitif (restructuration, relaxation). Elle comporte 5 à 8 séances de 45 à 60 minutes avec suivi par agenda.",
+   "raisonnement": "Il faut retenir deux faits : la durée et le rythme des séances, et le maintien de l'effet à long terme. Le piège est de croire que la TCC est moins efficace que le médicament ou qu'elle exige un hypnotique associé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "110-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

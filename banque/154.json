@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "154",
  "titre": "Infections bronchopulmonaires communautaires de l'adulte et de l'enfant",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -54,6 +54,22 @@
    "origine": {
     "serie": "154-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "154-D04",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale Mme L., 74 ans, hypertendue et diabétique de type 2 traitée par metformine, vivant seule à son domicile. Elle consulte pour une fièvre à 38,9 °C, une toux avec expectoration purulente et une dyspnée d'effort apparues progressivement depuis 3 jours. Elle ne se plaint pas de douleur thoracique. À l'examen : fréquence respiratoire 24/min, SpO2 94 % en air ambiant, pression artérielle 130/75 mmHg, fréquence cardiaque 98/min, râles crépitants de la base pulmonaire droite.",
+   "questions": [
+    "154-0101",
+    "154-0102",
+    "154-0103",
+    "154-0104",
+    "154-0105"
+   ],
+   "origine": {
+    "serie": "154-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -6306,6 +6322,312 @@
    "origine": {
     "serie": "154-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "154-0101",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "154-D04",
+   "enonce": "Vous suspectez une pneumonie aiguë communautaire. Quel examen complémentaire demandez-vous en première intention pour confirmer le diagnostic ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "radiographie de thorax de face",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une imagerie de confirmation est systématique dans la PAC au diagnostic : radiographie de face (ou échographie thoracique par un opérateur formé). Elle recherche aussi les complications initiales."
+    },
+    {
+     "l": "B",
+     "t": "scanner thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner n'est pas un examen de première intention dans la PAC ; il est réservé aux radiographies insuffisantes, aux complications et aux terrains particuliers."
+    },
+    {
+     "l": "C",
+     "t": "hémocultures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les hémocultures concernent l'hospitalisation ; elles ne confirment pas le diagnostic de pneumonie."
+    },
+    {
+     "l": "D",
+     "t": "examen cytobactériologique des crachats",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas réalisé en ambulatoire sans gravité, où aucun examen microbiologique n'est indiqué."
+    },
+    {
+     "l": "E",
+     "t": "dosage de la procalcitonine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune biologie n'est indiquée en ambulatoire, et un dosage ne confirme pas le diagnostic."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-154-07",
+    "rang": "A",
+    "libelle": "Connaître les indications à la réalisation d'une radio de thorax chez l'adulte et chez l'enfant"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans la PAC, la radiographie de thorax est systématique au diagnostic : elle participe au diagnostic positif et recherche épanchement, abcès ou obstacle. L'aspect typique est une opacité alvéolaire systématisée avec bronchogramme aérien, ou des opacités infiltratives non systématisées.",
+   "raisonnement": "Le tableau (fièvre, expectoration purulente, crépitants en foyer) évoque une PAC : on la confirme par l'imagerie, sans biologie ni microbiologie à ce stade en ville.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "154-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "154-0102",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "154-D04",
+   "enonce": "La radiographie de thorax de face montre une opacité alvéolaire systématisée de la base droite, avec bronchogramme aérien. Le bord droit du cœur reste parfaitement visible. Quelles sont les interprétations exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome alvéolaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bronchogramme aérien est le signe d'un syndrome alvéolaire."
+    },
+    {
+     "l": "B",
+     "t": "condensation du lobe inférieur droit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une opacité basale droite dont le bord du cœur reste visible correspond au lobe inférieur droit."
+    },
+    {
+     "l": "C",
+     "t": "condensation du lobe moyen",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une atteinte du lobe moyen efface le bord droit du cœur, ce qui n'est pas le cas ici."
+    },
+    {
+     "l": "D",
+     "t": "condensation de la lingula",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lingula est à gauche et efface le bord gauche du cœur."
+    },
+    {
+     "l": "E",
+     "t": "syndrome interstitiel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'opacité est alvéolaire, avec bronchogramme aérien, et non une atteinte interstitielle."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-154-11",
+    "rang": "A",
+    "libelle": "Radiographie de thorax avec pneumopathie franche lobaire aiguë (PFLA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "La PFLA se présente comme une opacité alvéolaire systématisée avec bronchogramme aérien. Signe de la silhouette : bord droit du cœur effacé = lobe moyen ; opacité basale droite avec bord du cœur visible = lobe inférieur droit ; bord gauche du cœur effacé = lingula.",
+   "raisonnement": "Deux temps : reconnaître le syndrome alvéolaire (bronchogramme aérien), puis localiser avec le signe de la silhouette. Le bord du cœur visible exclut le lobe moyen.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "154-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "154-0103",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "154-D04",
+   "enonce": "Lors de l'examen, vous constatez que Mme L. est désorientée dans le temps, ce qui n'est pas habituel d'après sa fille. Sa fréquence respiratoire est de 24/min et sa pression artérielle de 130/75 mmHg. Quels sont les 2 critères du score CRB65 présents chez cette patiente ? (2 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "confusion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La désorientation nouvelle est le critère C du CRB65."
+    },
+    {
+     "l": "B",
+     "t": "âge physiologique supérieur à 65 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Mme L. a 74 ans, ce qui remplit le critère d'âge."
+    },
+    {
+     "l": "C",
+     "t": "fréquence respiratoire supérieure à 30/min",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sa fréquence respiratoire est de 24/min, sous le seuil de 30/min."
+    },
+    {
+     "l": "D",
+     "t": "pression artérielle systolique inférieure à 90 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est à 130 mmHg."
+    },
+    {
+     "l": "E",
+     "t": "pression artérielle diastolique inférieure ou égale à 60 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est à 75 mmHg."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-154-06",
+    "rang": "A",
+    "libelle": "Savoir rechercher et reconnaître les signes de gravité cliniques et paracliniques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le CRB65 est un score purement clinique : Confusion, Respiration (FR > 30/min), Blood pressure (PAS < 90 ou PAD ≤ 60 mmHg), âge physiologique > 65 ans. Avec 0 critère, le maintien à domicile est possible ; avec au moins 1 critère, une évaluation hospitalière est nécessaire.",
+   "raisonnement": "Reprendre chaque critère avec ses seuils exacts. La fréquence respiratoire de 24/min est élevée mais n'atteint pas le seuil du score. Le score est ici à 2 : hospitalisation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "154-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "154-0104",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "154-D04",
+   "enonce": "Le CRB65 est à 2. Vous hospitalisez Mme L. en médecine, sans signe de gravité ni allergie. Le diagnostic de pneumonie aiguë communautaire est retenu. Quelle antibiothérapie probabiliste prescrivez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "amoxicilline-acide clavulanique IV",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez un sujet âgé ou avec comorbidité hospitalisé en conventionnel, la première intention est l'amoxicilline-acide clavulanique IV."
+    },
+    {
+     "l": "B",
+     "t": "pristinamycine PO",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La pristinamycine est une alternative ambulatoire, pas le traitement de première intention d'un sujet âgé hospitalisé."
+    },
+    {
+     "l": "C",
+     "t": "céfuroxime-axétil PO",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les céphalosporines orales ont une activité insuffisante sur le pneumocoque et ne doivent pas être utilisées."
+    },
+    {
+     "l": "D",
+     "t": "lévofloxacine IV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les fluoroquinolones sont à éviter en première intention (sauf légionellose ou allergie)."
+    },
+    {
+     "l": "E",
+     "t": "ceftriaxone IV + macrolide IV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette association est réservée aux soins intensifs et à la réanimation."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-154-13",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de première intention des infections respiratoires basses chez l'adulte et l'enfant"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'antibiothérapie des PAC est urgente, probabiliste, et couvre toujours le pneumocoque. Hospitalisation conventionnelle d'un sujet âgé ou avec comorbidité : amoxicilline-acide clavulanique IV. Réanimation : C3G IV + macrolide IV ou C3G + lévofloxacine. À éviter : fluoroquinolones en première intention, céphalosporines orales, cyclines, cotrimoxazole.",
+   "raisonnement": "Terrain (âge, diabète) puis lieu de soins déterminent le choix. Éliminer les molécules à activité insuffisante sur le pneumocoque, puis celles réservées à la réanimation ou aux alternatives.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "154-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "154-0105",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "154-D04",
+   "enonce": "Sous traitement, Mme L. est apyrétique depuis le deuxième jour. À J3, sa fréquence cardiaque est à 88/min, sa fréquence respiratoire à 20/min, sa pression artérielle systolique à 125 mmHg et sa SpO2 à 97 % en air ambiant. La pneumonie est non compliquée. Quelle est la durée maximale de l'antibiothérapie, en jours ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "7 jours",
+     "sept jours",
+     "7",
+     "7 jours au maximum"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-154-13",
+    "rang": "A",
+    "libelle": "Connaître les principes du traitement de première intention des infections respiratoires basses chez l'adulte et l'enfant"
+   },
+   "hors_objectifs": null,
+   "contexte": "La durée de l'antibiothérapie d'une PAC non compliquée est de 5 jours, voire 3 jours si les critères de stabilité clinique sont atteints précocement. Elle ne dépasse pas 7 jours. Une pneumonie abcédée justifie 3 à 6 semaines.",
+   "raisonnement": "La question porte sur le plafond de durée : 7 jours pour une PAC non compliquée. La durée habituelle est plus courte (5 jours, voire 3) lorsque la stabilité clinique est précoce.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "154-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }
