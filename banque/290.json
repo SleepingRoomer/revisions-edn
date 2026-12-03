@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "290",
  "titre": "Épidémiologie, facteurs de risque, prévention et dépistage des cancers",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -55,6 +55,20 @@
    "origine": {
     "serie": "290-entrainement-claude",
     "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "290-D04",
+   "type": "TCS",
+   "enonce": "Vous recevez en consultation de médecine générale M. B., 66 ans, retraité, qui souhaite un dosage du PSA « pour être tranquille » après l'annonce d'un cancer de la prostate chez un voisin. Il n'a aucun symptôme urinaire et son toucher rectal est normal.",
+   "questions": [
+    "290-0157",
+    "290-0158",
+    "290-0159"
+   ],
+   "origine": {
+    "serie": "290-entrainement-claude",
+    "bloc": "TCS1"
    }
   }
  ],
@@ -4303,14 +4317,13 @@
     "libelle": "Connaître l'incidence et la prévalence et la mortalité des cancers de la prostate"
    },
    "hors_objectifs": null,
-   "contexte": "Le dépistage du cancer de la prostate par PSA n'est pas recommandé (Assurance maladie, INCa, Collège de la médecine générale) du fait de l'avance au diagnostic sans réduction de la mortalité spécifique. Il reste très pratiqué, ce qui rend l'incidence dépendante du dosage du PSA et difficile à prévoir.",
+   "contexte": "Le dépistage du cancer de la prostate par PSA n'est pas recommandé (Assurance maladie, INCa) du fait de l'avance au diagnostic sans réduction de la mortalité spécifique. Il reste très pratiqué, ce qui rend l'incidence dépendante du dosage du PSA et difficile à prévoir.",
    "raisonnement": "Un dépistage doit réduire la mortalité spécifique. Pour la prostate, les arguments sont l'avance au diagnostic et l'absence de bénéfice sur la mortalité, non la rareté du cancer.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -4528,10 +4541,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "290-apprentissage",
+    "serie": "290-apprentissage-retiree",
     "n": 22,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "290-0076",
@@ -4594,10 +4608,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "290-apprentissage",
+    "serie": "290-apprentissage-retiree",
     "n": 23,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "290-0077",
@@ -4660,10 +4675,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "290-apprentissage",
+    "serie": "290-apprentissage-retiree",
     "n": 24,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "290-0078",
@@ -5187,13 +5203,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les inégalités sociales de santé sont un facteur de risque de cancer : elles agissent sur l'exposition aux autres facteurs et sur le parcours de soins, ce qui souligne les interactions entre facteurs de risque.",
-   "raisonnement": "Les facteurs se hiérarchisent aussi par leurs interactions : le contexte social module l'exposition (tabac, alcool) et l'accès aux soins. Éviter de les classer comme simples facteurs de confusion.",
+   "raisonnement": "Les facteurs se hiérarchisent aussi par leurs interactions : le contexte social module l'exposition (tabac, alcool) et l'accès aux soins. Éviter d'en faire un facteur génétique ou un simple biais.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -5207,8 +5222,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Quel gène est en cause dans la polypose adénomateuse familiale ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Quel gène est en cause dans la polypose adénomateuse familiale ? (réponse attendue : nom du gène)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -5231,7 +5245,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -5252,7 +5265,7 @@
      "t": "cancer de l'endomètre",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'endomètre est la localisation extracolique la plus typique du syndrome de Lynch."
+     "exp": "Vrai. L'endomètre fait partie des cancers du syndrome de Lynch, avec le côlon-rectum."
     },
     {
      "l": "B",
@@ -5297,7 +5310,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -6324,7 +6336,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous êtes médecin du travail et recevez un homme de 63 ans, ancien ouvrier du bâtiment exposé à l'amiante pendant 20 ans. Il a toujours vécu en centre-ville et son père est décédé d'un cancer du poumon. Il est en surpoids et ne pratique aucun sport. Quels éléments de son histoire sont des facteurs de risque de cancer bronchique ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes médecin du travail et recevez un homme de 63 ans, ancien ouvrier du bâtiment exposé à l'amiante pendant 20 ans. Il a toujours vécu dans un centre-ville exposé à la pollution de l'air extérieur et son père est décédé d'un cancer du poumon. Il est en surpoids et ne pratique aucun sport. Quels éléments de son histoire sont des facteurs de risque de cancer bronchique ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -6376,7 +6388,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -6861,7 +6872,7 @@
   },
   {
    "id": "290-0115",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous recevez une femme de 22 ans qui consulte pour des lésions végétantes vulvaires évocatrices de condylomes. Quels types d'HPV sont habituellement en cause dans ces lésions ? (une seule réponse exacte)",
@@ -6896,10 +6907,10 @@
     },
     {
      "l": "E",
-     "t": "HPV 58",
+     "t": "HPV 18 et 45",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ce type n'est pas celui des condylomes, qui sont dus à HPV 6 et 11."
+     "exp": "Faux. Les condylomes sont dus à HPV 6 et 11 ; HPV 18 fait partie des types les plus oncogènes."
     }
    ],
    "n_attendu": 0,
@@ -6915,15 +6926,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "290-apprentissage",
     "n": 62,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "290-0116",
@@ -6944,7 +6962,7 @@
      "t": "cancer de l'oropharynx",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les HPV oncogènes sont impliqués dans les cancers de l'oropharynx, dont un quart des cas survient chez l'homme."
+     "exp": "Vrai. Les HPV oncogènes sont impliqués dans les cancers de l'oropharynx."
     },
     {
      "l": "C",
@@ -6982,7 +7000,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -7399,7 +7416,7 @@
      "t": "biais d'évolutivité",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il correspond à la détection préférentielle de cancers lents de meilleur pronostic par un dépistage périodique, alors que cancers rapides surviennent entre deux tests."
+     "exp": "Faux. Il correspond à la détection préférentielle, par un dépistage périodique, des cancers lents de meilleur pronostic, les cancers rapides survenant entre deux tests."
     },
     {
      "l": "C",
@@ -7437,7 +7454,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -8083,11 +8099,10 @@
   },
   {
    "id": "290-0135",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Quel test est recommandé, à la place de la cytologie, pour le dépistage du cancer du col de l'utérus chez une femme asymptomatique de 30 à 65 ans ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Quel test est recommandé, à la place de la cytologie, pour le dépistage du cancer du col de l'utérus chez une femme asymptomatique de 30 à 65 ans ? (réponse attendue en un à cinq mots)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -8095,7 +8110,8 @@
      "test HPV à haut risque",
      "test HPV",
      "recherche des HPV à haut risque",
-     "test HPV haut risque"
+     "test HPV haut risque",
+     "test de recherche des papillomavirus humains à haut risque"
     ],
     "acceptables": [],
     "numerique": false
@@ -8112,15 +8128,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "290-apprentissage",
     "n": 82,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "290-0136",
@@ -8225,7 +8248,7 @@
     },
     {
      "l": "E",
-     "t": "femme hystérectomisée pour un fibrome",
+     "t": "femme ayant eu une hystérectomie totale pour un fibrome",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Une hystérectomie totale pour une raison autre qu'une pathologie cervicale exclut du dépistage."
@@ -8245,7 +8268,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -9336,6 +9358,330 @@
    "origine": {
     "serie": "290-entrainement-claude",
     "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "290-0154",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "En France métropolitaine, selon les estimations de 2017, quelles propositions situent correctement le cancer du poumon ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "première cause de décès par cancer chez l'homme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est en tête de la mortalité par cancer chez l'homme, avec environ 21 000 décès."
+    },
+    {
+     "l": "B",
+     "t": "premier cancer en incidence chez l'homme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le premier cancer de l'homme en incidence est celui de la prostate, le poumon arrivant au deuxième rang."
+    },
+    {
+     "l": "C",
+     "t": "troisième cancer en incidence chez la femme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Avec environ 17 000 nouveaux cas, il se place après le cancer du sein et le cancer colorectal."
+    },
+    {
+     "l": "D",
+     "t": "première cause de décès par cancer chez la femme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est la deuxième cause de décès par cancer chez la femme, derrière le cancer du sein."
+    },
+    {
+     "l": "E",
+     "t": "première cause de décès par cancer tous sexes confondus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Avec environ 31 000 décès, il devance le cancer colorectal."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-290-08",
+    "rang": "A",
+    "libelle": "Connaître l'incidence et la prévalence et la mortalité des cancers du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "En 2017, le cancer du poumon représentait environ 49 500 nouveaux cas, dont 32 500 chez l'homme et 17 000 chez la femme. Il était responsable d'environ 31 000 décès, dont 21 000 chez l'homme et 10 000 chez la femme.",
+   "raisonnement": "Il faut distinguer le rang en incidence du rang en mortalité, puis raisonner sexe par sexe. Le piège est de confondre le cancer le plus fréquent avec le plus meurtrier, en particulier chez l'homme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "290-apprentissage",
+    "n": 22,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "290-0155",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de médecine générale une femme de 52 ans, enseignante, fumeuse depuis l'âge de 20 ans et sans symptôme. Une de ses amies vient d'apprendre qu'elle a un cancer du poumon. Elle vous interroge sur l'évolution de ce cancer en France et sur son pronostic. Quelles informations sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "incidence en forte hausse chez l'homme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l'homme, l'incidence est en lente baisse, d'environ 0,5 % par an."
+    },
+    {
+     "l": "B",
+     "t": "incidence en forte hausse chez la femme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'incidence féminine augmente fortement, d'environ 4,3 % par an."
+    },
+    {
+     "l": "C",
+     "t": "mortalité en baisse chez la femme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mortalité par cancer du poumon ne baisse pas chez la femme, contrairement à la tendance générale de la mortalité par cancer."
+    },
+    {
+     "l": "D",
+     "t": "survie à cinq ans d'environ 20 %",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La survie à cinq ans est d'environ 20 %, ce qui traduit un pronostic sombre."
+    },
+    {
+     "l": "E",
+     "t": "survie à cinq ans d'environ 63 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce chiffre correspond à la survie à cinq ans du cancer colorectal ; celle du cancer du poumon est d'environ 20 %."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-290-08",
+    "rang": "A",
+    "libelle": "Connaître l'incidence et la prévalence et la mortalité des cancers du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'évolution du cancer du poumon diffère selon le sexe : l'incidence baisse lentement chez l'homme et augmente fortement chez la femme. La survie à cinq ans reste faible, de l'ordre de 20 %.",
+   "raisonnement": "La patiente est une femme, mais les propositions demandent de comparer les tendances des deux sexes. La baisse générale de la mortalité par cancer ne s'applique pas au poumon chez la femme.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "290-apprentissage",
+    "n": 23,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "290-0156",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes interne en santé publique et préparez un exposé sur le cancer du poumon en France à partir des estimations de 2017. Quel effectif correspond à la prévalence de ce cancer ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "environ 17 000 personnes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit du nombre de nouveaux cas annuels chez la femme, donc d'une donnée d'incidence."
+    },
+    {
+     "l": "B",
+     "t": "environ 31 000 personnes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit du nombre annuel de décès par cancer du poumon, donc d'une donnée de mortalité."
+    },
+    {
+     "l": "C",
+     "t": "environ 49 500 personnes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit du nombre de nouveaux cas annuels tous sexes confondus, donc de l'incidence."
+    },
+    {
+     "l": "D",
+     "t": "environ 170 000 personnes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Environ 170 000 personnes vivantes avaient eu un diagnostic de cancer du poumon en 2017."
+    },
+    {
+     "l": "E",
+     "t": "environ 2,1 millions de personnes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit du nombre annuel de nouveaux cas dans le monde, et non de la prévalence en France."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-290-08",
+    "rang": "A",
+    "libelle": "Connaître l'incidence et la prévalence et la mortalité des cancers du poumon"
+   },
+   "hors_objectifs": null,
+   "contexte": "En cancérologie, la prévalence désigne les personnes vivantes ayant eu un diagnostic de cancer à un moment de leur vie, guéries ou non. Pour le poumon, elle était d'environ 170 000 en 2017. Elle reste modeste au regard de l'incidence du fait d'une survie faible.",
+   "raisonnement": "La prévalence compte des personnes vivantes, quelle que soit l'année du diagnostic. Il faut l'isoler des nouveaux cas annuels (incidence) et des décès annuels (mortalité), et ne pas confondre les données françaises et mondiales.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "290-apprentissage",
+    "n": 24,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "290-0157",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "290-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander un dosage du PSA de dépistage",
+    "information": "Son père a eu un cancer de la prostate diagnostiqué à 78 ans.",
+    "echelle": "examen",
+    "panel": [
+     1,
+     5,
+     9,
+     4,
+     1
+    ]
+   },
+   "objectif": {
+    "code": "OIC-290-06",
+    "rang": "A",
+    "libelle": "Connaître l'incidence et la prévalence et la mortalité des cancers de la prostate"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le dépistage du cancer de la prostate par PSA n'est pas recommandé, même chez les sujets à risque, du fait de l'avance au diagnostic sans réduction de la mortalité spécifique. Un antécédent familial est un facteur de risque démontré (RR 2 à 3,5 si un apparenté du 1er degré est atteint).",
+   "raisonnement": "Le père a été atteint à 78 ans : le risque est un peu plus élevé, mais la source précise que le dosage du PSA n'est pas recommandé même chez les sujets à risque. L'information ne rend donc pas l'examen plus utile ; l'effet est nul ou très faible.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "290-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "290-0158",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "290-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "délivrer une information éclairée sur le surdiagnostic et le surtraitement",
+    "information": "Il maintient sa demande de dosage du PSA malgré vos premières explications.",
+    "echelle": "traitement",
+    "panel": [
+     0,
+     0,
+     2,
+     6,
+     12
+    ]
+   },
+   "objectif": {
+    "code": "OIC-290-24",
+    "rang": "A",
+    "libelle": "Connaître la définition du dépistage des cancers, les modalités et les principes"
+   },
+   "hors_objectifs": null,
+   "contexte": "Si un homme demande un dosage du PSA, il faut lui donner une information éclairée préalable sur toute la démarche, notamment sur le surdiagnostic et le surtraitement.",
+   "raisonnement": "La demande maintenue correspond à la situation prévue par les recommandations : si un homme demande un dosage du PSA, une information éclairée préalable sur le surdiagnostic et le surtraitement est nécessaire. L'hypothèse est donc fortement renforcée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "290-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "290-0159",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "290-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "demander un dosage du PSA de dépistage",
+    "information": "Il a une insuffisance cardiaque sévère avec une espérance de vie très limitée.",
+    "echelle": "examen",
+    "panel": [
+     13,
+     5,
+     2,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-290-20",
+    "rang": "A",
+    "libelle": "Niveaux de prévention : connaître la définition et les principes de prévention primaire, secondaire et tertiaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "La prévention quaternaire protège les patients du risque de surmédicalisation : il ne faut pas proposer de dépistage quand l'espérance de vie est trop courte du fait des comorbidités. Le PSA n'est en outre pas recommandé en dépistage.",
+   "raisonnement": "Une insuffisance cardiaque avec espérance de vie très limitée exclut tout bénéfice attendu du dépistage et expose au surdiagnostic et au surtraitement. L'examen devient nettement moins utile.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "290-entrainement-claude",
+    "n": 19,
     "redacteur": "claude-sonnet-5-5"
    }
   }

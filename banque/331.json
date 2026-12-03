@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "331",
  "titre": "Arrêt cardio-circulatoire",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -53,6 +53,22 @@
    "origine": {
     "serie": "331-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "331-D04",
+   "type": "DP",
+   "enonce": "Vous êtes médecin généraliste dans votre cabinet. Un homme de 62 ans, hypertendu et fumeur, venu pour le renouvellement de son traitement, s'effondre brutalement dans votre salle d'attente. Votre secrétaire est présente. Vous le trouvez allongé au sol, immobile, et vous l'appelez à voix haute sans obtenir de réponse.",
+   "questions": [
+    "331-0089",
+    "331-0090",
+    "331-0091",
+    "331-0092",
+    "331-0093"
+   ],
+   "origine": {
+    "serie": "331-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -5475,6 +5491,315 @@
    "origine": {
     "serie": "331-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "331-0089",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "331-D04",
+   "enonce": "L'homme ne réagit pas à la stimulation. Vous vous approchez pour l'évaluer. Quels sont les 2 éléments qui permettent à un professionnel de poser le diagnostic d'arrêt cardio-circulatoire ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "inconscience",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'inconscience est le premier critère diagnostique, chez le profane comme chez le professionnel."
+    },
+    {
+     "l": "B",
+     "t": "absence de pouls carotidien ou fémoral",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le professionnel recherche l'absence de pouls carotidien ou fémoral chez l'adulte."
+    },
+    {
+     "l": "C",
+     "t": "absence de pouls huméral",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pouls huméral (brachial) ne se recherche que chez l'enfant de moins d'un an."
+    },
+    {
+     "l": "D",
+     "t": "mydriase bilatérale aréactive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce n'est pas un critère diagnostique : le diagnostic repose sur l'inconscience et l'absence de pouls."
+    },
+    {
+     "l": "E",
+     "t": "cyanose du visage",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Signe non spécifique qui ne définit pas l'arrêt et ne doit pas retarder les gestes."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-331-01",
+    "rang": "A",
+    "libelle": "Connaître la définition d'un arrêt cardio-circulatoire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour un professionnel, le diagnostic d'ACR associe inconscience et absence de pouls carotidien ou fémoral. Chez l'enfant, le pouls est huméral avant 1 an. Le diagnostic est clinique et rapide.",
+   "raisonnement": "Le piège est de choisir un pouls du mauvais site (huméral : nourrisson) ou un signe réel mais non spécifique (cyanose, mydriase). Retenez deux critères : inconscience et absence de pouls central.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "331-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "331-0090",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "331-D04",
+   "enonce": "Vous concluez à un arrêt cardio-circulatoire. Votre secrétaire appelle le SAMU et va chercher un défibrillateur. Quel geste débutez-vous immédiatement ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "massage cardiaque externe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le massage cardiaque doit être immédiat ; il ne s'interrompt que pour l'analyse et le choc."
+    },
+    {
+     "l": "B",
+     "t": "ventilation par bouche-à-bouche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l'adulte, la ventilation n'est pas prioritaire et ne précède pas le massage."
+    },
+    {
+     "l": "C",
+     "t": "électrocardiogramme 12 dérivations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucun examen ne doit retarder le massage cardiaque."
+    },
+    {
+     "l": "D",
+     "t": "pose d'une voie veineuse périphérique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La voie d'abord vient après le massage et l'analyse du rythme, jamais avant."
+    },
+    {
+     "l": "E",
+     "t": "injection d'adrénaline 1 mg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'adrénaline n'est donnée qu'après analyse du rythme : immédiatement si non choquable, après la 3e analyse si choquable."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-331-07",
+    "rang": "A",
+    "libelle": "Connaître l'algorithme universel de réanimation cardiopulmonaire de l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans l'algorithme adulte : reconnaître, alerter (secours et défibrillateur), masser immédiatement, analyser le rythme dès l'arrivée du défibrillateur. La ventilation n'est pas prioritaire. Le massage ne s'interrompt que pour l'analyse et le choc.",
+   "raisonnement": "Après l'alerte, le seul geste immédiat est le massage cardiaque : chaque minute sans flux aggrave le pronostic. Écarter les examens et les gestes médicamenteux prématurés.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "331-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "331-0091",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "331-D04",
+   "enonce": "Le SMUR arrive 10 minutes plus tard, le massage cardiaque ayant été poursuivi. Il branche le défibrillateur manuel : le scope montre une fibrillation ventriculaire à la première analyse. Quelles sont les mesures à réaliser à ce stade ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "choc électrique externe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La fibrillation ventriculaire est un rythme choquable : le choc électrique est le traitement."
+    },
+    {
+     "l": "B",
+     "t": "reprise immédiate du massage cardiaque après le choc",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le massage est repris sans délai après le choc ; il ne s'interrompt que pour l'analyse et le choc."
+    },
+    {
+     "l": "C",
+     "t": "adrénaline 1 mg par voie intraveineuse immédiate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans un rythme choquable, l'adrénaline est différée après la 3e analyse ; elle est immédiate seulement si le rythme est non choquable."
+    },
+    {
+     "l": "D",
+     "t": "amiodarone par voie intraveineuse immédiate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'amiodarone est donnée après la 3e analyse en cas de rythme choquable persistant."
+    },
+    {
+     "l": "E",
+     "t": "pose d'une voie intra-osseuse en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l'adulte, la voie veineuse périphérique est de première intention ; la voie intra-osseuse est de deuxième intention."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-331-07",
+    "rang": "A",
+    "libelle": "Connaître l'algorithme universel de réanimation cardiopulmonaire de l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le défibrillateur manuel est utilisé par l'opérateur qui choisit l'énergie et délivre le choc. La FV et la TV sans pouls sont choquables ; adrénaline et amiodarone ne viennent qu'après la 3e analyse en cas de rythme choquable.",
+   "raisonnement": "Rythme choquable : choc puis reprise du massage. Le piège est de donner d'emblée l'adrénaline, réservée aux rythmes non choquables, ou l'amiodarone trop tôt.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil",
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "331-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "331-0092",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "331-D04",
+   "enonce": "Après deux chocs et deux cycles de massage, la troisième analyse montre toujours une fibrillation ventriculaire. Un troisième choc est délivré. Une voie veineuse périphérique est en place. Quels traitements médicamenteux administrez-vous à ce stade ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "adrénaline 1 mg en bolus intraveineux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'adrénaline, vasopresseur de référence, est donnée après la 3e analyse en rythme choquable, puis 1 mg toutes les 3 à 5 min."
+    },
+    {
+     "l": "B",
+     "t": "amiodarone",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'amiodarone, anti-arythmique de référence, est donnée après la 3e analyse en cas de rythme choquable."
+    },
+    {
+     "l": "C",
+     "t": "adrénaline 10 µg/kg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette posologie est celle de l'enfant ; chez l'adulte on donne 1 mg."
+    },
+    {
+     "l": "D",
+     "t": "amiodarone 5 mg/kg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette posologie est pédiatrique (après le 3e choc de l'enfant) ; la dose adulte n'est pas ainsi définie."
+    },
+    {
+     "l": "E",
+     "t": "atropine 1 mg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement médicamenteux de la RCP repose sur l'adrénaline et l'amiodarone, non sur l'atropine."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-331-07",
+    "rang": "A",
+    "libelle": "Connaître l'algorithme universel de réanimation cardiopulmonaire de l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Adulte en rythme choquable : adrénaline différée et amiodarone après la 3e analyse. L'adrénaline se donne ensuite par bolus de 1 mg toutes les 3 à 5 min. En rythme non choquable, elle est immédiate. L'amiodarone ne concerne que les rythmes choquables.",
+   "raisonnement": "Reconnaître le moment (3e analyse) et l'adulte (1 mg, pas de dose pédiatrique en µg/kg ou mg/kg).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "331-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "331-0093",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "331-D04",
+   "enonce": "Un retour d'activité circulatoire spontanée est obtenu après le cinquième choc. Le syndrome coronaire aigu étant la cause la plus fréquente d'arrêt cardio-circulatoire extra-hospitalier, quel examen faut-il discuter dès la phase préhospitalière pour orienter le patient vers un centre capable de le réaliser ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "coronarographie",
+     "la coronarographie"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-331-12",
+    "rang": "B",
+    "libelle": "Connaître les modalités diagnostiques et de traitement étiologique de l'arrêt cardio-circulatoire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après un retour à une circulation spontanée, la recherche étiologique est prioritaire. Le syndrome coronaire aigu est la cause la plus fréquente d'ACC extra-hospitalier. L'indication de coronarographie est à évoquer dès le préhospitalier pour orienter vers un centre adapté.",
+   "raisonnement": "Chez un adulte coronarien probable avec rythme choquable, anticiper la coronarographie dès le préhospitalier est l'étape qui conditionne l'orientation du patient.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "331-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

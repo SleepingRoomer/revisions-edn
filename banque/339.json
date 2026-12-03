@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "339",
  "titre": "Syndromes coronariens aigus",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -54,6 +54,21 @@
    "origine": {
     "serie": "339-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "339-D04",
+   "type": "DP",
+   "enonce": "Vous êtes médecin aux urgences d'un centre hospitalier. Une femme de 63 ans, comptable, diabétique de type 2 et dyslipidémique, se présente seule pour une gêne épigastrique avec nausées et sueurs, apparue au repos il y a 2 heures et ayant duré 25 minutes. Elle est asymptomatique à son arrivée. Pression artérielle 145/85 mmHg, fréquence cardiaque 82/min, SpO2 98 % en air ambiant, examen clinique normal. Elle pèse 74 kg.",
+   "questions": [
+    "339-0052",
+    "339-0053",
+    "339-0054",
+    "339-0055"
+   ],
+   "origine": {
+    "serie": "339-entrainement-claude",
+    "bloc": "DP2"
    }
   }
  ],
@@ -3233,6 +3248,258 @@
    "origine": {
     "serie": "339-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "339-0052",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "339-D04",
+   "enonce": "Quel est l'examen à réaliser en premier, dans les 10 minutes suivant l'arrivée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ECG 18 dérivations",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Toute douleur thoracique ou suspicion de SCA, y compris atypique, impose un ECG sans délai, ici chez une patiente venue seule."
+    },
+    {
+     "l": "B",
+     "t": "dosage de troponine ultrasensible",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est utile ensuite dans la suspicion de ST− mais ne précède pas l'ECG, qui classe le SCA."
+    },
+    {
+     "l": "C",
+     "t": "échographie cardiaque transthoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est pas un examen de première intention et ne doit pas retarder la prise en charge."
+    },
+    {
+     "l": "D",
+     "t": "fibroscopie œso-gastro-duodénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La gêne épigastrique avec nausées et sueurs chez une diabétique doit faire évoquer un infarctus inférieur avant toute cause digestive."
+    },
+    {
+     "l": "E",
+     "t": "radiographie thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne permet pas de classer un SCA et n'est pas prioritaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-339-07",
+    "rang": "A",
+    "libelle": "Connaître les indications de l'électrocardiogramme (ECG) devant toute douleur thoracique ou suspicion de SCA ; connaître les indications et interpréter le dosage de troponine"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les présentations atypiques (douleur épigastrique avec nausées, malaise avec sueurs) sont plus fréquentes chez la femme, le sujet âgé et le diabétique. Toute douleur thoracique justifie un ECG 18 dérivations dans les 10 minutes.",
+   "raisonnement": "Le siège épigastrique est un détour vers le digestif : le terrain (femme, diabétique) doit faire penser à un SCA atypique. L'ECG précède tout.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "339-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "339-0053",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "339-D04",
+   "enonce": "L'ECG 18 dérivations est normal. La troponine ultrasensible à H0 est inférieure au seuil. Le dosage à H1 est supérieur au seuil. Quel est le diagnostic retenu ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "infarctus du myocarde sans sus-décalage du ST",
+     "infarctus sans sus-décalage du ST",
+     "infarctus du myocarde ST moins",
+     "infarctus du myocarde ST-",
+     "IDM ST-",
+     "IDM ST moins",
+     "IDM non ST+",
+     "infarctus du myocarde non ST+",
+     "NSTEMI"
+    ],
+    "acceptables": [
+     "SCA ST-",
+     "SCA ST moins",
+     "SCA non ST+",
+     "syndrome coronarien aigu sans sus-décalage du ST",
+     "infarctus du myocarde",
+     "infarctus"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-339-07",
+    "rang": "A",
+    "libelle": "Connaître les indications de l'électrocardiogramme (ECG) devant toute douleur thoracique ou suspicion de SCA ; connaître les indications et interpréter le dosage de troponine"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans une suspicion de SCA ST−, on dose la troponine ultrasensible à H0 puis à H1 ; une valeur positive à H1 ou une augmentation d'au moins 30 % pose le diagnostic. Un ECG normal ne supprime pas le diagnostic : il est normal dans plus de 30 % des cas de ST−.",
+   "raisonnement": "ECG sans sus-décalage persistant : le SCA est de type ST−. Troponine élevée : il s'agit d'un infarctus, non d'un angor instable (troponine normale).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "339-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "339-0054",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "339-D04",
+   "enonce": "La patiente reste indolore, hémodynamiquement stable, sans aucun signe de gravité. Quels traitements administrez-vous à ce stade, avant la coronarographie ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aspirine 250 mg IV",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans le ST−, l'aspirine IV est l'unique antiplaquettaire donné avant la coronarographie."
+    },
+    {
+     "l": "B",
+     "t": "énoxaparine 0,5 mg/kg IV",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un anticoagulant (héparine non fractionnée, énoxaparine IV ou fondaparinux) est associé à l'aspirine."
+    },
+    {
+     "l": "C",
+     "t": "ticagrélor 180 mg avant la coronarographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans le ST−, l'inhibiteur de P2Y12 est ajouté en salle, après visualisation des coronaires, pour limiter les saignements et ne pas gêner un pontage éventuel."
+    },
+    {
+     "l": "D",
+     "t": "ténectéplase IV",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibrinolyse est réservée au ST+ ; elle n'a pas de place dans le ST−."
+    },
+    {
+     "l": "E",
+     "t": "oxygénothérapie au masque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'oxygène n'est donné que si la SaO2 est inférieure à 90 %, ce qui n'est pas le cas (98 %)."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-339-11",
+    "rang": "A",
+    "libelle": "Connaître les principes et stratégie thérapeutiques depuis la prise en charge par le SAMU du SCA ST+, non ST+, de l'angor stable"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans le SCA ST− sans signe de gravité, on administre aspirine 250 mg IV seule et un anticoagulant. Le P2Y12 est ajouté en salle de cathétérisme, sans prétraitement. La coronarographie est ensuite réalisée dans les 24–48 h.",
+   "raisonnement": "Le ST− se distingue du ST+ par un seul antiplaquettaire avant la coronarographie. Les distracteurs appliquent le schéma du ST+ (bithérapie, fibrinolyse).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "339-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "339-0055",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "339-D04",
+   "enonce": "Une angioplastie avec stent de l'IVA a été réalisée le lendemain, sans complication. Vous préparez la sortie à 48 heures. Quelle durée d'arrêt de travail prescrivez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "1 à 2 semaines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'arrêt de travail après un SCA ST− non compliqué est de 1 à 2 semaines."
+    },
+    {
+     "l": "B",
+     "t": "1 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un mois correspond à l'arrêt après un SCA ST+."
+    },
+    {
+     "l": "C",
+     "t": "3 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette durée n'est pas retenue après un SCA ST− revascularisé sans complication."
+    },
+    {
+     "l": "D",
+     "t": "6 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Six mois correspond à la durée de double antiagrégation dans l'angor stable, non à l'arrêt de travail."
+    },
+    {
+     "l": "E",
+     "t": "aucun arrêt de travail",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un arrêt de travail est prescrit à la sortie, avec la réadaptation cardiaque et l'éducation."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-339-11",
+    "rang": "A",
+    "libelle": "Connaître les principes et stratégie thérapeutiques depuis la prise en charge par le SAMU du SCA ST+, non ST+, de l'angor stable"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement de sortie d'un SCA comprend aussi un arrêt de travail : 1 mois après un ST+, 1 à 2 semaines après un ST−. La patiente est prise en charge à 100 % et suivie par un cardiologue.",
+   "raisonnement": "Le piège est de confondre la durée du ST+ avec celle du ST−. Ici l'infarctus est sans sus-décalage et non compliqué.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "339-entrainement-claude",
+    "n": 13,
     "redacteur": "claude-sonnet-5-5"
    }
   }

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "302",
  "titre": "Tumeurs cutanées, épithéliales et mélaniques",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -53,6 +53,22 @@
    "origine": {
     "serie": "302-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "302-D04",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale M. Lucas P., 76 ans, ancien agriculteur à la retraite, de phototype II, hypertendu traité. Il consulte pour une lésion de l'oreille droite qui ne cicatrise pas depuis quatre mois. Il n'est pas immunodéprimé. Vous notez sur son cuir chevelu dégarni et sur le dos de ses mains de multiples taches rouges et rugueuses. Il vous demande ce qu'il a.",
+   "questions": [
+    "302-0091",
+    "302-0092",
+    "302-0093",
+    "302-0094",
+    "302-0095"
+   ],
+   "origine": {
+    "serie": "302-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -5622,6 +5638,313 @@
    "origine": {
     "serie": "302-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "302-0091",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "302-D04",
+   "enonce": "L'examen de l'oreille droite montre une tumeur de 2,5 cm, irrégulière, croûteuse, à bords inflammatoires, dont la base est indurée et le centre ulcéré. Elle est indolore et grandit progressivement. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "carcinome épidermoïde invasif",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une tumeur croûteuse, indurée, ulcérée, à bords inflammatoires, indolore et en croissance, sur peau photo-exposée avec kératoses actiniques, correspond à un carcinome épidermoïde invasif."
+    },
+    {
+     "l": "B",
+     "t": "carcinome basocellulaire nodulaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il se présente comme une papule ou un nodule translucide recouvert de télangiectasies, sans induration ni croûte épaisse."
+    },
+    {
+     "l": "C",
+     "t": "maladie de Bowen",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un carcinome in situ, en général unique, bien limité, squamo-croûteux et non induré."
+    },
+    {
+     "l": "D",
+     "t": "kératose actinique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle forme une tache rouge rugueuse ; l'induration et l'ulcération signent sa transformation en carcinome."
+    },
+    {
+     "l": "E",
+     "t": "mélanome achromique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'aspect croûteux, induré, à bords inflammatoires et le terrain de kératoses actiniques orientent vers un carcinome épidermoïde."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-302-05",
+    "rang": "A",
+    "libelle": "Connaître la présentation clinique et la démarche diagnostique devant un carcinome basocellulaire, épidermoïde"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome épidermoïde invasif est une tumeur irrégulière, croûteuse, à bords inflammatoires, à base indurée, devenant ulcéro-végétante. Il siège souvent sur peau photo-exposée et débute fréquemment sur une kératose actinique.",
+   "raisonnement": "Les mots clés sont induration, croûte, ulcération et terrain de kératoses actiniques. Le Bowen est le piège le plus tentant, mais il est in situ, non induré.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "302-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "302-0092",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "302-D04",
+   "enonce": "Le diagnostic de carcinome épidermoïde est fortement suspecté. Parmi les éléments suivants, lesquels réalisez-vous à ce stade ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biopsie de la tumeur avec examen anatomopathologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Devant une suspicion de carcinome, l'histologie est indispensable pour confirmer le diagnostic ; la biopsie est justifiée avant une chirurgie complexe."
+    },
+    {
+     "l": "B",
+     "t": "palpation des aires ganglionnaires de drainage",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le carcinome épidermoïde peut métastaser par voie lymphatique : on recherche une adénopathie dans le territoire de drainage."
+    },
+    {
+     "l": "C",
+     "t": "examen de tout le tégument",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. On recherche d'autres carcinomes ou un mélanome sur l'ensemble de la peau et des muqueuses."
+    },
+    {
+     "l": "D",
+     "t": "cryothérapie à l'azote liquide de la tumeur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La destruction physique sans histologie n'est pas adaptée à un carcinome suspecté ; elle concerne plutôt les verrues."
+    },
+    {
+     "l": "E",
+     "t": "dermoscopie seule pour confirmer le diagnostic",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La confirmation d'un carcinome repose sur l'examen anatomopathologique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-302-05",
+    "rang": "A",
+    "libelle": "Connaître la présentation clinique et la démarche diagnostique devant un carcinome basocellulaire, épidermoïde"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une suspicion de carcinome, on réalise une biopsie avec examen anatomopathologique. L'examen clinique recherche d'autres lésions sur tout le tégument et, pour le carcinome épidermoïde, une adénopathie du territoire de drainage.",
+   "raisonnement": "Confirmer par l'histologie, puis chercher une extension ganglionnaire et d'autres lésions. Les gestes destructeurs sans preuve histologique sont des pièges.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "302-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "302-0093",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "302-D04",
+   "enonce": "La biopsie confirme un carcinome épidermoïde invasif. Le patient vous interroge sur les nombreuses taches rouges et rugueuses du cuir chevelu et du dos des mains. Comment nomme-t-on ces lésions ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "kératoses actiniques",
+     "kératose actinique",
+     "kératoses séniles",
+     "kératose sénile"
+    ],
+    "acceptables": [
+     "lésions précancéreuses",
+     "lésions précancéreuses cutanées"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-302-05",
+    "rang": "A",
+    "libelle": "Connaître la présentation clinique et la démarche diagnostique devant un carcinome basocellulaire, épidermoïde"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les kératoses actiniques (ou séniles) sont des taches rouges, kératosiques et rugueuses, multiples sur les zones exposées (front, tempes, calvitie, oreilles, dos des mains). Elles constituent la lésion précancéreuse la plus fréquente du carcinome épidermoïde.",
+   "raisonnement": "Le terrain (sujet âgé, activité en plein air, zones exposées) et l'aspect rouge, rugueux et multiple orientent vers les kératoses actiniques. Il ne faut pas répondre maladie de Bowen, lésion unique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "302-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "302-0094",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "302-D04",
+   "enonce": "La palpation ne retrouve aucune adénopathie. La biopsie a confirmé un carcinome épidermoïde invasif de 2,5 cm de l'oreille. Quelle prise en charge proposez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "RCP puis exérèse chirurgicale avec marges de 5 à 10 mm",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le carcinome épidermoïde se traite par exérèse chirurgicale avec des marges de 5 à 10 mm. Sa taille et son siège à l'oreille imposent un passage en RCP."
+    },
+    {
+     "l": "B",
+     "t": "RCP puis exérèse chirurgicale avec marges de 1 à 2 cm",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ces marges sont celles d'un mélanome de Breslow intermédiaire ; pour un carcinome épidermoïde, elles sont de 5 à 10 mm."
+    },
+    {
+     "l": "C",
+     "t": "RCP puis exérèse chirurgicale avec marges de 4 à 10 mm",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les marges de 4 à 10 mm concernent le carcinome basocellulaire."
+    },
+    {
+     "l": "D",
+     "t": "exérèse-suture ambulatoire d'emblée sans RCP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un carcinome de mauvais pronostic (taille supérieure ou égale à 2 cm, siège à l'oreille) doit être discuté en RCP."
+    },
+    {
+     "l": "E",
+     "t": "cryothérapie à l'azote liquide après RCP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement de référence est chirurgical, avec examen anatomopathologique de la pièce."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-302-04",
+    "rang": "A",
+    "libelle": "Connaître les principes de la prise en charge globale des tumeurs cutanées"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le carcinome épidermoïde se traite par exérèse chirurgicale avec des marges de 5 à 10 mm selon les marqueurs pronostiques, et le carcinome basocellulaire avec des marges de 4 à 10 mm. Une RCP est indiquée en cas de carcinome de mauvais pronostic ou localement avancé.",
+   "raisonnement": "Deux variables à vérifier : l'indication de RCP (mauvais pronostic : taille et siège) et la marge propre au carcinome épidermoïde. Les distracteurs reprennent les marges du basocellulaire et du mélanome.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "302-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "302-0095",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "302-D04",
+   "enonce": "L'examen de la pièce opératoire conclut à une exérèse complète. Quels sont les 2 éléments de mauvais pronostic dans ce dossier ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "siège sur l'oreille",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La lèvre, l'oreille et la tempe sont des sièges de mauvais pronostic pour le carcinome épidermoïde."
+    },
+    {
+     "l": "B",
+     "t": "taille de 2,5 cm",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une taille supérieure ou égale à 2 cm est un facteur de mauvais pronostic."
+    },
+    {
+     "l": "C",
+     "t": "tumeur indolore",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le caractère indolore est habituel et ne constitue pas un critère pronostique."
+    },
+    {
+     "l": "D",
+     "t": "kératoses actiniques associées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles sont des lésions précancéreuses témoignant du terrain, mais ne figurent pas parmi les facteurs de mauvais pronostic."
+    },
+    {
+     "l": "E",
+     "t": "hypertension artérielle traitée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Seule l'immunodépression est un facteur de terrain péjoratif ; l'hypertension n'intervient pas."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-302-06",
+    "rang": "B",
+    "libelle": "Connaître le pronostic des carcinomes basocellulaires et épidermoïdes"
+   },
+   "hors_objectifs": null,
+   "contexte": "Facteurs de mauvais pronostic du carcinome épidermoïde : taille supérieure ou égale à 2 cm, siège sur la lèvre, l'oreille ou la tempe, faible différenciation, épaisseur importante, envahissement périnerveux, immunodépression, récidive, peau pathologique.",
+   "raisonnement": "Relire la vignette : taille et siège sont dans le dossier. Les distracteurs réemploient des détails réels (indolence, kératoses, hypertension) sans valeur pronostique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "302-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

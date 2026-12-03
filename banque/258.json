@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "258",
  "titre": "Élévation de la créatininémie",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -54,6 +54,21 @@
    "origine": {
     "serie": "258-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "258-D04",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale une femme de 45 ans pour des œdèmes des membres inférieurs apparus depuis 3 semaines et des urines foncées. Elle a un antécédent d'hématurie macroscopique à l'âge de 20 ans et ne prend aucun médicament. La pression artérielle est à 165/100 mmHg. Le bilan prescrit par le médecin du travail montre une créatininémie à 260 µmol/L.",
+   "questions": [
+    "258-0076",
+    "258-0077",
+    "258-0078",
+    "258-0079"
+   ],
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "bloc": "DP2"
    }
   }
  ],
@@ -4758,6 +4773,274 @@
    "origine": {
     "serie": "258-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0076",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "258-D04",
+   "enonce": "Quels éléments cliniques de cette situation sont en faveur d'une atteinte glomérulaire ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge de 45 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge ne permet pas d'identifier le compartiment atteint."
+    },
+    {
+     "l": "B",
+     "t": "hypertension artérielle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'HTA est un argument clinique d'une néphropathie glomérulaire, alors qu'elle est absente dans la nécrose tubulaire (IRA nue)."
+    },
+    {
+     "l": "C",
+     "t": "créatininémie à 260 µmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le niveau de créatininémie mesure la gravité, pas le compartiment atteint."
+    },
+    {
+     "l": "D",
+     "t": "œdèmes des membres inférieurs",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les œdèmes font partie des arguments cliniques d'une atteinte glomérulaire."
+    },
+    {
+     "l": "E",
+     "t": "antécédent d'hématurie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un antécédent de protéinurie ou d'hématurie oriente vers une néphropathie glomérulaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-11",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature parenchymateuse d'une élévation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une atteinte glomérulaire se manifeste par une HTA, des œdèmes et des antécédents de protéinurie ou d'hématurie. La nécrose tubulaire est au contraire une IRA nue, sans HTA ni anomalie urinaire.",
+   "raisonnement": "Distinguer les indices cliniques de compartiment des simples données de gravité ou de terrain.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0077",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "258-D04",
+   "enonce": "La bandelette urinaire montre des protéines à +++ et du sang à ++. Vous évoquez une néphropathie glomérulaire. Quels examens réalisez-vous en première intention ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "échographie rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle précise la taille, la symétrie et les contours des reins et écarte une hydronéphrose."
+    },
+    {
+     "l": "B",
+     "t": "biopsie rénale en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'indication de biopsie est posée avec le néphrologue, après le bilan de première intention."
+    },
+    {
+     "l": "C",
+     "t": "mesure du DFG par iohexol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les formules sont valables chez cette patiente ; la mesure du DFG n'est pas nécessaire."
+    },
+    {
+     "l": "D",
+     "t": "rapport protéinurie/créatininurie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il quantifie la protéinurie, sur échantillon ou par recueil des 24 heures."
+    },
+    {
+     "l": "E",
+     "t": "cytologie urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle objective l'hématurie et la leucocyturie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-12",
+    "rang": "B",
+    "libelle": "Connaître les examens complémentaires à réaliser devant une élévation de la créatininémie présumée d'origine parenchymateuse"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le bilan de première intention d'une origine parenchymateuse comprend des examens sanguins (électrophorèse des protéines, glycémie à jeun, ionogramme), urinaires (protéinurie, cytologie) et une échographie rénale. Le néphrologue indique la biopsie.",
+   "raisonnement": "Rester dans le bilan de première intention : quantifier la protéinurie, caractériser le sédiment, imager les reins. La biopsie vient après l'avis spécialisé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0078",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "258-D04",
+   "enonce": "Le bilan montre une protéinurie de 3,2 g/24 heures dont 80 % d'albumine, une hématurie avec cylindres hématiques et des reins de 12 cm sans dilatation des cavités. Quels sont les 2 éléments de ce bilan en faveur d'une atteinte glomérulaire ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "reins de 12 cm",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une taille normale oriente vers le caractère aigu, pas vers un compartiment."
+    },
+    {
+     "l": "B",
+     "t": "protéinurie composée à 80 % d'albumine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une protéinurie à plus de 50 % d'albumine est dite glomérulaire."
+    },
+    {
+     "l": "C",
+     "t": "créatininémie à 260 µmol/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle mesure la gravité mais n'identifie pas le compartiment."
+    },
+    {
+     "l": "D",
+     "t": "cylindres hématiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Hématurie et cylindres hématiques sont typiques d'une atteinte glomérulaire."
+    },
+    {
+     "l": "E",
+     "t": "absence de dilatation des cavités",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle exclut un obstacle, mais n'oriente pas vers l'atteinte glomérulaire."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-258-11",
+    "rang": "A",
+    "libelle": "Connaître les arguments en faveur de la nature parenchymateuse d'une élévation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une protéinurie glomérulaire comporte plus de 50 % d'albumine, de débit variable, avec hématurie et/ou cylindres hématiques. L'atteinte tubulo-interstitielle donne une protéinurie faible (< 1 g/j, < 50 % d'albumine) et une leucocyturie sans germes.",
+   "raisonnement": "Séparer les éléments qui désignent le glomérule (albumine, cylindres hématiques) des éléments généraux (taille des reins, créatininémie, absence d'obstacle).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "258-0079",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "258-D04",
+   "enonce": "La patiente est prise en charge par le néphrologue. Trois mois plus tard, son DFG estimé par la formule CKD-EPI est à 52 mL/min/1,73 m². Quelle est votre conclusion ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "débit de filtration glomérulaire normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le DFG normal se situe entre 90 et 120 mL/min/1,73 m²."
+    },
+    {
+     "l": "B",
+     "t": "insuffisance rénale légère non pathologique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette interprétation concerne un DFG entre 60 et 89 sans marqueur d'atteinte rénale persistant ; ici le DFG est inférieur à 60."
+    },
+    {
+     "l": "C",
+     "t": "insuffisance rénale fonctionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le caractère fonctionnel est un mécanisme d'IRA, et ne définit pas la chronicité ici."
+    },
+    {
+     "l": "D",
+     "t": "maladie rénale chronique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un DFG inférieur à 60 mL/min/1,73 m² suffit à définir une maladie rénale chronique, avec ou sans marqueur d'atteinte rénale."
+    },
+    {
+     "l": "E",
+     "t": "insuffisance rénale aiguë en cours de résolution",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un DFG anormal persistant à trois mois ne correspond pas à une IRA en résolution."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-258-02",
+    "rang": "A",
+    "libelle": "Connaître les formules d'estimation du débit de filtration glomérulaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le DFG normal est de 90 à 120 mL/min/1,73 m². Entre 60 et 89, il n'y a pas de maladie rénale chronique sans marqueur d'atteinte rénale persistant plus de 3 mois. Un DFG inférieur à 60 suffit à définir une maladie rénale chronique.",
+   "raisonnement": "Appliquer le seuil de 60 mL/min/1,73 m². Le piège est d'exiger un marqueur d'atteinte rénale : il n'est requis que pour un DFG entre 60 et 89.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "258-entrainement-claude",
+    "n": 13,
     "redacteur": "claude-sonnet-5-5"
    }
   }

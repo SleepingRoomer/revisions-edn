@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "240",
  "titre": "Hypoglycémie chez l'adulte et l'enfant",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -53,6 +53,22 @@
    "origine": {
     "serie": "240-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "240-D04",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine interne un homme de 42 ans, non diabétique connu, sans antécédent ni traitement, pour des malaises répétés depuis trois mois. Ils surviennent avant le petit-déjeuner ou lors d'un effort. Il décrit des sueurs, des tremblements, des palpitations, une anxiété, puis des difficultés d'élocution. Les épisodes cèdent en quelques minutes après un jus de fruit. L'examen clinique est normal et le poids est stable. La glycémie capillaire, mesurée à jeun en dehors des malaises, est à 0,92 g/L.",
+   "questions": [
+    "240-0050",
+    "240-0051",
+    "240-0052",
+    "240-0053",
+    "240-0054"
+   ],
+   "origine": {
+    "serie": "240-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -3091,6 +3107,338 @@
    "origine": {
     "serie": "240-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "240-0050",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "240-D04",
+   "enonce": "Parmi les signes décrits par le patient, lequel est un signe neuroglucopénique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sueurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les sueurs sont un signe neurovégétatif, lié à la libération de catécholamines."
+    },
+    {
+     "l": "B",
+     "t": "tremblements",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les tremblements sont des signes adrénergiques de contre-régulation."
+    },
+    {
+     "l": "C",
+     "t": "palpitations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les palpitations sont d'origine adrénergique, précoces et inconstantes."
+    },
+    {
+     "l": "D",
+     "t": "anxiété",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'anxiété fait partie des signes neurovégétatifs, peu spécifiques."
+    },
+    {
+     "l": "E",
+     "t": "difficultés d'élocution",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un trouble de l'élocution traduit le manque de glucose pour le cerveau ; ce signe spécifique impose la recherche d'une hypoglycémie organique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-240-03",
+    "rang": "B",
+    "libelle": "Connaître les signes cliniques de l'hypoglycémie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les signes neurovégétatifs (palpitations, anxiété, sueurs, tremblements) sont plus précoces mais inconstants et peu spécifiques. Les signes neuroglucopéniques (troubles de la conscience, de l'élocution, de la concentration, confusion, convulsions...) sont plus spécifiques et seuls retenus dans la triade de Whipple.",
+   "raisonnement": "Triez la liste selon le mécanisme : contre-régulation adrénergique d'un côté, souffrance cérébrale de l'autre. Un seul signe appartient à la seconde catégorie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "240-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "240-0051",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "240-D04",
+   "enonce": "Vous hospitalisez le patient pour documenter l'hypoglycémie. Quels prélèvements demandez-vous à l'équipe de réaliser lors du prochain malaise ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "glycémie veineuse pendant le malaise",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diagnostic hors diabète exige une glycémie veineuse prélevée au moment des symptômes."
+    },
+    {
+     "l": "B",
+     "t": "insulinémie pendant le malaise",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'insuline ne s'interprète que si elle est dosée pendant l'hypoglycémie, avant le resucrage si l'état le permet."
+    },
+    {
+     "l": "C",
+     "t": "peptide C pendant le malaise",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dosé avec l'insuline, il permet d'orienter l'étiologie."
+    },
+    {
+     "l": "D",
+     "t": "glycémie veineuse à jeun hors malaise",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une valeur mesurée à distance des symptômes ne documente pas l'hypoglycémie."
+    },
+    {
+     "l": "E",
+     "t": "glycémie capillaire seule au lecteur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La glycémie capillaire dépiste mais ne suffit pas au diagnostic chez le non-diabétique, et elle ne permet pas l'orientation étiologique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-240-06",
+    "rang": "A",
+    "libelle": "Connaître les principales étiologies d'hypoglycémie organique"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'idéal est un prélèvement veineux pendant l'hypoglycémie spontanée avec glycémie, insuline et peptide C. Si ce prélèvement n'a pas pu être fait, on envisage une épreuve de jeûne de 72 heures, après avoir éliminé une insuffisance surrénale.",
+   "raisonnement": "Le moment du prélèvement est la clé : tout se joue pendant le malaise, avant le resucrage si le patient le permet.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "240-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "240-0052",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "240-D04",
+   "enonce": "À 4 h du matin, l'infirmière vous appelle : le patient présente des difficultés d'élocution et des sueurs. Il est conscient, capable d'avaler, et la glycémie capillaire est à 0,40 g/L. Le prélèvement veineux vient d'être réalisé. Quel resucrage effectuez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "15 g de sucre, soit 3 morceaux, par voie orale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez l'adulte conscient qui peut avaler, le resucrage se fait par 15 g de sucre per os."
+    },
+    {
+     "l": "B",
+     "t": "30 g de sucre, soit 6 morceaux, par voie orale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dose recommandée est de 15 g, soit 3 morceaux."
+    },
+    {
+     "l": "C",
+     "t": "1 mg de glucagon par voie intramusculaire en injection unique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le glucagon est réservé au patient inconscient, en coma ou convulsant."
+    },
+    {
+     "l": "D",
+     "t": "G30 % par voie intraveineuse, à raison de 10 mL/20 kg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le G30 % intraveineux est destiné au patient inconscient quand le glucagon n'est pas disponible."
+    },
+    {
+     "l": "E",
+     "t": "G10 % par voie intraveineuse, à raison de 2 mL/kg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette posologie concerne le nouveau-né et le nourrisson inconscients, pas l'adulte conscient."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-240-07",
+    "rang": "A",
+    "libelle": "Planifier la prise en charge de l'hypoglycémie et connaître les mesures urgentes chez l'adulte et l'enfant"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le resucrage dépend de la conscience et de la capacité à avaler. Patient conscient : 15 g de sucre per os, par lui-même ou par un tiers. Patient inconscient ou convulsant : glucagon IM ou SC, ou G30 % IV si glucagon indisponible, puis relais par G10 %.",
+   "raisonnement": "Le patient parle et avale : la voie orale suffit. Les propositions parentérales sont des traitements de l'état d'inconscience.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "240-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "240-0053",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "240-D04",
+   "enonce": "Le prélèvement veineux réalisé pendant le malaise montre une glycémie à 0,38 g/L, une insuline élevée et un peptide C élevé. Les symptômes ont disparu après resucrage. Pourquoi le dosage du peptide C est-il utile pour l'orientation étiologique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "il est cosécrété avec l'insuline endogène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Sa présence reflète la sécrétion d'insuline par le pancréas et permet de la distinguer d'une insuline injectée."
+    },
+    {
+     "l": "B",
+     "t": "il est cosécrété avec le glucagon",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le peptide C accompagne l'insuline, non le glucagon."
+    },
+    {
+     "l": "C",
+     "t": "il est cosécrété avec le cortisol",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'a aucun lien avec la sécrétion de cortisol."
+    },
+    {
+     "l": "D",
+     "t": "il reflète l'insuline injectée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est bas en cas d'insuline exogène, car il n'est produit qu'avec l'insuline endogène."
+    },
+    {
+     "l": "E",
+     "t": "il reflète les réserves hépatiques de glycogène",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les réserves de glycogène se jugent par la réponse au glucagon, pas par le peptide C."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-240-06",
+    "rang": "A",
+    "libelle": "Connaître les principales étiologies d'hypoglycémie organique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le dosage simultané de glycémie, insuline et peptide C pendant l'hypoglycémie oriente l'étiologie. Le peptide C est cosécrété avec l'insuline endogène : il distingue l'insuline produite par le pancréas de l'insuline injectée.",
+   "raisonnement": "Retenez le mécanisme : même granule sécrétoire, donc peptide C élevé si l'insuline est endogène, bas si elle est exogène.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "240-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "240-0054",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "240-D04",
+   "enonce": "Le diagnostic d'hypoglycémie est retenu. Quelles sont les 2 étiologies compatibles avec ce profil biologique ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "insulinome",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une insuline et un peptide C élevés traduisent un hyperinsulinisme endogène, dont l'insulinome est la cause principale."
+    },
+    {
+     "l": "B",
+     "t": "prise cachée de sulfamide hypoglycémiant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un sulfamide stimule la sécrétion d'insuline endogène : le profil est identique à celui de l'insulinome."
+    },
+    {
+     "l": "C",
+     "t": "prise cachée d'insuline",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'insuline exogène donne une insuline élevée mais un peptide C bas."
+    },
+    {
+     "l": "D",
+     "t": "insuffisance surrénale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette cause non insulinique s'accompagne d'une insuline et d'un peptide C bas."
+    },
+    {
+     "l": "E",
+     "t": "alcoolisation aiguë",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'alcool donne une hypoglycémie non insulinique, avec insuline et peptide C bas."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-240-06",
+    "rang": "A",
+    "libelle": "Connaître les principales étiologies d'hypoglycémie organique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Insuline et peptide C élevés pendant l'hypoglycémie : hyperinsulinisme endogène (insulinome, prise cachée d'insulinosécrétagogue). Insuline élevée avec peptide C bas : insuline exogène. Les deux bas : cause non insulinique (alcool, insuffisance viscérale ou surrénale, dénutrition).",
+   "raisonnement": "Lisez le peptide C avant l'insuline. Piège : une insuline exogène non reconnue par la trousse donne un profil bas, mais ce n'est pas le cas ici.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "240-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

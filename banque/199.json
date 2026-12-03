@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "199",
  "titre": "Syndrome douloureux régional complexe (ex algodystrophie)",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -54,6 +54,21 @@
    "origine": {
     "serie": "199-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "199-D04",
+   "type": "DP",
+   "enonce": "Vous êtes médecin dans un service de médecine physique et de réadaptation. Vous prenez en charge un homme de 68 ans, hospitalisé depuis 6 semaines pour un accident vasculaire cérébral ischémique sylvien gauche responsable d'une hémiplégie droite. Depuis une semaine, il se plaint d'une douleur de l'épaule et de la main droites, de plus en plus intense, qui gêne les séances de rééducation. La main est gonflée et l'épaule est difficile à mobiliser. Il est apyrétique.",
+   "questions": [
+    "199-0053",
+    "199-0054",
+    "199-0055",
+    "199-0056"
+   ],
+   "origine": {
+    "serie": "199-entrainement-claude",
+    "bloc": "DP2"
    }
   }
  ],
@@ -3227,6 +3242,270 @@
    "origine": {
     "serie": "199-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "199-0053",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "199-D04",
+   "enonce": "Le bilan montre une CRP à 3 mg/L. Les radiographies comparatives des épaules et des mains sont normales. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome épaule-main",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est la forme du SDRC au membre supérieur, fréquente après hémiplégie, avec douleur, œdème de la main et enraidissement de l'épaule. Des radiographies normales ne l'éliminent pas."
+    },
+    {
+     "l": "B",
+     "t": "arthrite septique de l'épaule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient est apyrétique et la CRP est normale."
+    },
+    {
+     "l": "C",
+     "t": "fracture de l'extrémité supérieure de l'humérus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les radiographies comparatives sont normales, ce qui ne plaide pas pour une fracture méconnue."
+    },
+    {
+     "l": "D",
+     "t": "arthrite microcristalline du poignet",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle donne une CRP élevée et ne rend pas compte de l'atteinte conjointe de l'épaule et de la main après AVC."
+    },
+    {
+     "l": "E",
+     "t": "rhumatisme inflammatoire débutant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CRP normale et le contexte de survenue rapide après l'AVC plaident contre."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-199-03",
+    "rang": "A",
+    "libelle": "Connaître les facteurs favorisants"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome épaule-main est la forme topographique du SDRC au membre supérieur. Il est fréquent après une hémiplégie, avec une survenue rapide après l'AVC. Les neurologiques centraux (AVC, hémorragie méningée, tumeur cérébrale, sclérose en plaques) sont des facteurs favorisants.",
+   "raisonnement": "Le contexte (hémiplégie récente), l'association épaule-main, l'œdème et la biologie normale suffisent. La radiographie normale n'est pas un argument contre le SDRC.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "199-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "199-0054",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "199-D04",
+   "enonce": "Vous complétez l'examen clinique à la recherche d'éléments appuyant le diagnostic de SDRC. Lesquels sont en faveur de ce diagnostic ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "allodynie mécanique au frottement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'allodynie fait partie des signes sensoriels du SDRC."
+    },
+    {
+     "l": "B",
+     "t": "asymétrie de température cutanée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est un signe de la catégorie vasomotrice des critères de Budapest."
+    },
+    {
+     "l": "C",
+     "t": "hypersudation de la main",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les modifications de la sudation relèvent de la catégorie sudomotrice, avec l'œdème."
+    },
+    {
+     "l": "D",
+     "t": "fièvre à 39 °C",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le SDRC n'est pas fébrile ; une fièvre fait rechercher un autre diagnostic comme une arthrite infectieuse."
+    },
+    {
+     "l": "E",
+     "t": "déficit sensitif tronculaire du nerf médian",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La douleur du SDRC de type I est hors territoire nerveux systématisé ; un déficit tronculaire fait évoquer une lésion nerveuse."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-199-04",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique devant une suspicion de SDRC"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les signes du SDRC se répartissent en quatre catégories : sensorielle (hyperalgésie, allodynie), vasomotrice (asymétrie de température ou de couleur), sudomotrice et œdème, motrice et trophique (faiblesse, tremblement, dystonie, troubles des poils, ongles, peau).",
+   "raisonnement": "Il faut reconnaître les signes qui entrent dans les catégories de Budapest et écarter ceux qui orientent vers une infection ou une atteinte nerveuse systématisée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "199-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "199-0055",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "199-D04",
+   "enonce": "Le diagnostic de SDRC est retenu. L'allodynie mécanique gêne la rééducation malgré le paracétamol. Vous n'avez pas encore sollicité d'avis spécialisé. Quelles sont les 2 classes médicamenteuses à envisager ? (2 réponses attendues)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "antidépresseur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas d'allodynie ou d'hyperalgésie (sensibilisation centrale), on utilise les antidépresseurs comme dans les douleurs neuropathiques."
+    },
+    {
+     "l": "B",
+     "t": "antiépileptique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Même indication que les antidépresseurs, selon la logique des douleurs neuropathiques."
+    },
+    {
+     "l": "C",
+     "t": "anti-inflammatoire non stéroïdien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les AINS ne sont pas prescrits sans avis d'un rhumatologue, d'un rééducateur ou d'un algologue."
+    },
+    {
+     "l": "D",
+     "t": "corticoïde par voie générale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Même règle : pas de corticoïdes sans avis spécialisé."
+    },
+    {
+     "l": "E",
+     "t": "opioïde fort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les opioïdes forts sont réservés à un avis spécialisé ; seuls les opioïdes faibles sont proposés, avec réévaluation du mésusage."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-199-07",
+    "rang": "B",
+    "libelle": "Connaître les principes de prise en charge d'un SDRC"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les médicaments facilitent la rééducation : paracétamol et opioïdes faibles, puis antidépresseurs et antiépileptiques en cas d'allodynie ou d'hyperalgésie. Opioïdes forts, AINS et corticoïdes ne sont pas prescrits sans avis spécialisé.",
+   "raisonnement": "L'adaptation de l'antalgique au type de douleur est le point clé : allodynie signifie composante neuropathique. Les trois autres classes sont tentantes mais exigent un avis spécialisé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "199-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "199-0056",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "199-D04",
+   "enonce": "Huit mois plus tard, les douleurs persistent malgré une rééducation régulière. Le patient est anxieux et tient des propos catastrophistes sur l'avenir de sa main. Quelles prises en charge proposez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "avis en structure douleur chronique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La prise en charge devient pluridisciplinaire dès la chronicisation."
+    },
+    {
+     "l": "B",
+     "t": "consultation avec un psychologue clinicien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il replace la douleur dans l'histoire du patient, repère les éléments anxio-dépressifs et propose des techniques psychocorporelles."
+    },
+    {
+     "l": "C",
+     "t": "poursuite de la rééducation active",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle reste le pilier du traitement et prévient les rétractions."
+    },
+    {
+     "l": "D",
+     "t": "arrêt de la rééducation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sous-utilisation entretient le SDRC ; la rééducation doit continuer."
+    },
+    {
+     "l": "E",
+     "t": "stimulation médullaire immédiate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux formes sévères et réfractaires aux traitements conventionnels, après évaluation pluridisciplinaire en structure douleur chronique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-199-07",
+    "rang": "B",
+    "libelle": "Connaître les principes de prise en charge d'un SDRC"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'anxiété et le catastrophisme aggravent le pronostic et participent à la chronicisation. La prise en charge devient pluridisciplinaire, avec un psychologue clinicien. La stimulation médullaire est une option des SDRC sévères et réfractaires.",
+   "raisonnement": "Les facteurs psychologiques n'expliquent pas la maladie mais pèsent sur son évolution, d'où une prise en charge élargie sans abandonner la rééducation. La stimulation médullaire vient après l'évaluation pluridisciplinaire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "199-entrainement-claude",
+    "n": 13,
     "redacteur": "claude-sonnet-5-5"
    }
   }

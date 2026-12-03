@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "20",
  "titre": "La méthodologie de la recherche en santé",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -54,6 +54,22 @@
    "origine": {
     "serie": "20-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "20-D04",
+   "type": "DP",
+   "enonce": "Vous êtes neurologue dans un CHU. Vous souhaitez savoir si l'usage domestique d'un insecticide est associé à une maladie neurologique rare (environ 30 nouveaux cas par an dans votre région). L'usage de cet insecticide est fréquent dans la population générale. Vous disposez de peu de moyens et souhaitez une étude rapide et peu coûteuse. L'exposition sera recueillie par interrogatoire des participants.",
+   "questions": [
+    "20-0180",
+    "20-0181",
+    "20-0182",
+    "20-0183",
+    "20-0184"
+   ],
+   "origine": {
+    "serie": "20-entrainement-claude",
+    "bloc": "DP1"
    }
   }
  ],
@@ -10966,6 +10982,308 @@
    "origine": {
     "serie": "20-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "20-0180",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "20-D04",
+   "enonce": "Quel type d'étude choisissez-vous pour répondre à votre question ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "étude de cohorte prospective",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une cohorte est lourde et longue, peu adaptée à une maladie rare et à une étude rapide et peu coûteuse."
+    },
+    {
+     "l": "B",
+     "t": "étude de cohorte exposés/non-exposés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette cohorte est privilégiée quand l'exposition est rare ; ici l'exposition est fréquente et la maladie est rare."
+    },
+    {
+     "l": "C",
+     "t": "étude transversale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est surtout descriptive (prévalence) et, pour une maladie rare, ne recruterait que très peu de cas ; la chronologie exposition-maladie y est incertaine."
+    },
+    {
+     "l": "D",
+     "t": "étude cas-témoins",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Exclusivement analytique, elle sur-représente les cas, ce qui convient aux maladies rares, et elle est rapide et peu coûteuse."
+    },
+    {
+     "l": "E",
+     "t": "essai randomisé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il suppose d'attribuer l'exposition, éthiquement possible seulement pour tester un effet bénéfique, pas un facteur potentiellement nocif."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-020-18",
+    "rang": "A",
+    "libelle": "Principaux types d'études observationnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une étude cas-témoins sélectionne séparément des cas (malades) et des témoins (non malades) puis recueille l'exposition de façon rétrospective. Son atout est la maladie rare, avec un coût et une durée limités. La cohorte est lourde et longue.",
+   "raisonnement": "Les indices discriminants sont la maladie rare, l'exposition fréquente et le besoin d'une étude rapide et peu coûteuse. Le piège est de choisir la cohorte exposés/non-exposés, réservée aux expositions rares.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "20-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "20-0181",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "20-D04",
+   "enonce": "Vous retenez une étude cas-témoins et définissez la sélection des sujets. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cas incidents inclus au diagnostic",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les cas incidents, inclus au diagnostic, sont à préférer aux cas prévalents."
+    },
+    {
+     "l": "B",
+     "t": "témoins issus de la même population que les cas",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Tout témoin doit avoir pu être recruté comme cas s'il avait développé la maladie."
+    },
+    {
+     "l": "C",
+     "t": "cas prévalents à privilégier",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les cas prévalents permettent un recrutement plus rapide mais exposent au biais de survie sélective et aux habitudes modifiées ; les cas incidents sont préférables."
+    },
+    {
+     "l": "D",
+     "t": "sélection des témoins selon leur exposition",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les témoins sont sélectionnés en insu des expositions, sinon l'association serait faussée."
+    },
+    {
+     "l": "E",
+     "t": "plus de 5 témoins par cas pour gagner en puissance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Plusieurs témoins par cas augmentent la puissance, mais le gain est minime au-delà de 5 témoins par cas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-020-18",
+    "rang": "A",
+    "libelle": "Principaux types d'études observationnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "En cas-témoins, les cas incidents sont à préférer. Les témoins viennent de la même population que les cas ; appariement ou stratification sont possibles. Le gain de puissance devient minime au-delà de 5 témoins par cas.",
+   "raisonnement": "Chaque proposition repose sur une règle de sélection : population identique, insu de l'exposition, incident plutôt que prévalent. Le piège est de croire qu'un nombre élevé de témoins améliore beaucoup la puissance.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "20-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "20-0182",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "20-D04",
+   "enonce": "Le recueil est terminé. Parmi les 60 cas inclus, 30 ont utilisé l'insecticide. Parmi les 200 témoins, 40 l'ont utilisé. Quelle est la valeur de l'odds ratio ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "4",
+     "OR = 4"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-020-23",
+    "rang": "A",
+    "libelle": "Odds ratio, risque relatif : estimation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans un tableau de contingence (a, b / c, d), l'odds ratio est égal à ad/bc. En cas-témoins, c'est la seule mesure d'association estimable directement, car les effectifs de cas et de témoins sont fixés par l'investigateur.",
+   "raisonnement": "Cas exposés a = 30, témoins exposés b = 40, cas non exposés c = 30, témoins non exposés d = 160. OR = (30 × 160) / (40 × 30) = 4. Le piège est d'inverser lignes et colonnes ou de calculer un rapport de proportions.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "20-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "20-0183",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "20-D04",
+   "enonce": "L'odds ratio est de 4, avec un intervalle de confiance à 95 % de 2,2 à 7,4. Quelles interprétations sont exactes ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "association statistiquement significative",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'intervalle de confiance à 95 % de l'odds ratio n'inclut pas 1, valeur d'absence d'effet."
+    },
+    {
+     "l": "B",
+     "t": "risque relatif calculable à partir des effectifs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. En cas-témoins, les effectifs sont fixés : le risque relatif n'est pas calculable, l'odds ratio est la seule mesure."
+    },
+    {
+     "l": "C",
+     "t": "odds ratio proche du risque relatif car maladie rare",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'odds ratio approche le risque relatif quand l'événement est rare ; la maladie étudiée est rare."
+    },
+    {
+     "l": "D",
+     "t": "estimation de la prévalence de la maladie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ni la prévalence ni le risque relatif ne sont calculables en cas-témoins, car les effectifs de malades sont fixés."
+    },
+    {
+     "l": "E",
+     "t": "causalité démontrée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une association significative ne préjuge pas de la causalité ; une étude observationnelle n'en discute que la plausibilité."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-020-23",
+    "rang": "A",
+    "libelle": "Odds ratio, risque relatif : estimation"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un odds ratio est significatif si son IC95 % n'inclut pas 1. Il approche le RR si l'événement est rare ; il le surestime sinon. En cas-témoins, ni RR ni prévalence ne sont calculables.",
+   "raisonnement": "Lire d'abord l'IC par rapport à 1, puis se demander ce que le schéma permet de calculer. Le piège est de réclamer un risque relatif ou de conclure à la causalité à partir d'un cas-témoins.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "20-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "20-0184",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "20-D04",
+   "enonce": "Vous constatez que les cas, interrogés après le diagnostic, déclarent plus souvent l'usage de l'insecticide que les témoins, car ils cherchent une explication à leur maladie. Quel biais est à craindre en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "biais de sélection",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le biais de sélection concerne le mode de recrutement ou de suivi, pas la qualité du recueil de l'exposition."
+    },
+    {
+     "l": "B",
+     "t": "biais de classement non différentiel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une erreur identique dans les deux groupes rapprocherait l'association de 1 ; ici l'erreur dépend du statut malade ou non."
+    },
+    {
+     "l": "C",
+     "t": "biais de classement différentiel",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le biais de mémorisation est un biais de classement différentiel typique du cas-témoins : les cas se souviennent mieux de leurs expositions."
+    },
+    {
+     "l": "D",
+     "t": "confusion",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La confusion correspond à un tiers facteur lié à la fois à l'exposition et à la maladie, pas à une erreur de recueil."
+    },
+    {
+     "l": "E",
+     "t": "interaction",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'interaction est une variation de l'association selon le niveau d'un autre facteur, pas un biais."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-020-27",
+    "rang": "B",
+    "libelle": "Connaissances plus avancées sur les biais"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le biais de classement est une erreur de mesure de l'exposition ou du critère. Il est différentiel si le recueil diffère selon le groupe : mémorisation en cas-témoins. Il se prévient par un recueil standardisé, objectif et en insu ; il n'est pas corrigeable à l'analyse.",
+   "raisonnement": "Le recueil de l'exposition par interrogatoire après la maladie expose au biais de mémorisation. Le piège est de choisir le biais non différentiel, qui sous-estime l'association, alors que l'erreur dépend ici du groupe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "20-entrainement-claude",
+    "n": 9,
     "redacteur": "claude-sonnet-5-5"
    }
   }

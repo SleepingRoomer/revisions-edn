@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "184",
  "titre": "Accidents du travail et maladies professionnelles : définition et enjeux",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -55,6 +55,20 @@
    "origine": {
     "serie": "184-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "184-D04",
+   "type": "KFP",
+   "enonce": "Vous êtes médecin généraliste. M. D., 44 ans, cariste salarié d'un entrepôt, est suivi depuis 3 mois pour un accident du travail : fracture de la cheville droite lors de la chute de son chariot élévateur sur le site. Les soins sont terminés. Il garde une raideur définitive de la cheville, qui rend pénibles la station debout prolongée et le port de charges. Il vous demande d'écrire à son employeur pour décrire en détail son état de santé.",
+   "questions": [
+    "184-0052",
+    "184-0053",
+    "184-0054"
+   ],
+   "origine": {
+    "serie": "184-entrainement-claude",
+    "bloc": "KFP1"
    }
   }
  ],
@@ -3150,6 +3164,229 @@
    "origine": {
     "serie": "184-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "184-0052",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "184-D04",
+   "enonce": "Les séquelles de M. D. sont fixées et aucun traitement n'est plus nécessaire, sauf pour éviter une aggravation. Quel terme désigne cet état de la lésion sur le certificat médical final ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "consolidation",
+     "la consolidation",
+     "lésion consolidée",
+     "consolidé"
+    ],
+    "acceptables": [
+     "stabilisation des séquelles"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-184-06",
+    "rang": "A",
+    "libelle": "Connaître les différents types d'incapacité"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le certificat médical final conclut soit à la guérison, soit à la consolidation. La guérison suppose un retour à l'état antérieur sans séquelle. La consolidation correspond à une lésion fixée, permanente, et ouvre la fixation d'un taux d'incapacité permanente.",
+   "raisonnement": "Des séquelles définitives excluent la guérison : le terme attendu est celui qui déclenche l'évaluation de l'IP par le médecin-conseil.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "184-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "184-0053",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "184-D04",
+   "enonce": "La consolidation est retenue. Quels sont les 4 éléments de votre conduite à ce stade ? (4 réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "certificat médical final mentionnant la consolidation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À la fin des soins, le certificat médical final conclut à la consolidation et déclenche la fixation de l'IP."
+    },
+    {
+     "l": "B",
+     "t": "orientation vers le médecin du travail",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La reprise et l'adaptation du poste relèvent du médecin du travail, conseiller du salarié et de l'entreprise."
+    },
+    {
+     "l": "C",
+     "t": "transmission des informations par l'intermédiaire du patient",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le secret médical impose de faire passer les informations par le patient lui-même."
+    },
+    {
+     "l": "D",
+     "t": "information sur la fixation du taux d'IP par le médecin-conseil",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Seul le médecin-conseil de l'assurance maladie fixe le taux d'IP, après réception du certificat final."
+    },
+    {
+     "l": "E",
+     "t": "fixation du taux d'IP par vos soins",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le médecin traitant ne fixe pas l'IP, réservée au médecin-conseil."
+    },
+    {
+     "l": "F",
+     "t": "préconisation d'un aménagement du poste",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le médecin du travail est le seul habilité à préconiser l'adaptation du poste."
+    },
+    {
+     "l": "G",
+     "t": "courrier détaillé à l'employeur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le secret médical s'oppose à la transmission du détail médical à l'employeur."
+    },
+    {
+     "l": "H",
+     "t": "certificat avec ITT",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a pas de tiers ni de plainte ; l'ITT est une notion pénale."
+    },
+    {
+     "l": "I",
+     "t": "certificat de guérison",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La guérison suppose l'absence de séquelle, ce qui n'est pas le cas."
+    },
+    {
+     "l": "J",
+     "t": "déclaration de l'accident à la CPAM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette déclaration incombe à l'employeur et a été faite à l'occasion de l'accident."
+    },
+    {
+     "l": "K",
+     "t": "avis d'inaptitude au poste",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'aptitude est appréciée par le médecin du travail, pas par le médecin traitant."
+    },
+    {
+     "l": "L",
+     "t": "certificat de rechute",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'établit après guérison ou consolidation, en cas de reprise évolutive."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-184-07",
+    "rang": "A",
+    "libelle": "Connaître le rôle du médecin du travail et les modalités de communication avec le médecin du travail"
+   },
+   "hors_objectifs": null,
+   "contexte": "À la fin des soins, le certificat médical final conclut à la guérison ou à la consolidation. Le taux d'IP est ensuite fixé par le médecin-conseil. Le médecin du travail, exclusivement préventif, est seul à préconiser les adaptations de poste ; les échanges avec lui passent par le patient.",
+   "raisonnement": "Répartir les rôles : le généraliste clôt les soins et oriente, le médecin-conseil évalue, le médecin du travail adapte le poste. Écarter les actes qui appartiennent à un autre intervenant ou à un autre contexte.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "184-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "184-0054",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "184-D04",
+   "enonce": "Le médecin-conseil fixe un taux d'incapacité permanente de 8 % pour M. D. Quelle est la modalité de réparation de cette incapacité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "capital",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pour un taux inférieur à 10 %, l'indemnisation prend la forme d'un capital."
+    },
+    {
+     "l": "B",
+     "t": "rente à vie proportionnelle au salaire antérieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La rente à vie concerne un taux d'au moins 10 %."
+    },
+    {
+     "l": "C",
+     "t": "indemnités journalières à 80 % prolongées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les indemnités journalières couvrent la période d'arrêt, pas les séquelles permanentes."
+    },
+    {
+     "l": "D",
+     "t": "rente aux ayants droit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est versée au conjoint et aux enfants à charge en cas de décès."
+    },
+    {
+     "l": "E",
+     "t": "pension d'invalidité de la branche maladie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les séquelles d'un accident du travail reconnu sont réparées par la branche AT/MP, selon le taux d'IP."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-184-06",
+    "rang": "A",
+    "libelle": "Connaître les différents types d'incapacité"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'incapacité permanente s'exprime par un taux établi d'après un barème indicatif. Elle est indemnisée par un capital si le taux est inférieur à 10 %, par une rente à vie si le taux est d'au moins 10 %. Elle reste révisable en cas d'aggravation, de rechute ou d'amélioration.",
+   "raisonnement": "Le seuil de 10 % décide de la forme de la réparation. Ne pas confondre avec les indemnités journalières, versées pendant l'arrêt.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "184-entrainement-claude",
+    "n": 16,
     "redacteur": "claude-sonnet-5-5"
    }
   }

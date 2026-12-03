@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "9",
  "titre": "Introduction à l'éthique médicale",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -56,6 +56,20 @@
    "origine": {
     "serie": "9-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "9-D04",
+   "type": "KFP",
+   "enonce": "Vous êtes médecin urgentiste. M. K., 24 ans, est amené par les pompiers après une ingestion volontaire de médicaments, dans les suites d'une rupture sentimentale. Il est somnolent, hypotendu (80/45 mmHg) et l'ECG montre des troubles du rythme. Il refuse la perfusion et le transfert en réanimation, et demande à rentrer chez lui. Son père, joint par téléphone, ne se prononce pas.",
+   "questions": [
+    "9-0152",
+    "9-0153",
+    "9-0154"
+   ],
+   "origine": {
+    "serie": "9-entrainement-claude",
+    "bloc": "KFP1"
    }
   }
  ],
@@ -9193,6 +9207,230 @@
    "origine": {
     "serie": "9-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "9-0152",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "9-D04",
+   "enonce": "Quelle situation, associée à un trouble du discernement, justifie de soigner M. K. malgré son refus ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "urgence vitale",
+     "l'urgence vitale"
+    ],
+    "acceptables": [
+     "urgence",
+     "l'urgence"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-009-07",
+    "rang": "A",
+    "libelle": "Refus de soin"
+   },
+   "hors_objectifs": null,
+   "contexte": "En urgence vitale hors fin de vie, par exemple chez un suicidant, le consensus est de sauver la personne : urgence vitale et trouble du discernement. Le médecin ne peut se voir reprocher d'avoir soigné.",
+   "raisonnement": "Le refus d'un patient suicidant, somnolent et en défaillance hémodynamique, peut être un signe clinique de souffrance psychique. L'autonomie n'est pas un absolu.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "9-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "9-0153",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "9-D04",
+   "enonce": "Vous retenez une urgence vitale avec trouble du discernement. Quels sont les 4 éléments de votre conduite à tenir ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "soins vitaux débutés immédiatement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'urgence vitale avec trouble du discernement impose de sauver la personne."
+    },
+    {
+     "l": "B",
+     "t": "poursuite des explications pour convaincre le patient",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le médecin doit tout mettre en œuvre pour convaincre d'accepter les soins indispensables."
+    },
+    {
+     "l": "C",
+     "t": "inscription du refus et de la décision au dossier",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le refus est inscrit dans le dossier médical, et la décision doit être tracée."
+    },
+    {
+     "l": "D",
+     "t": "soins sans violence physique ni traumatisante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Agir contre l'avis exprimé suppose l'absence de violence physique ou traumatisante et le maintien de la dignité."
+    },
+    {
+     "l": "E",
+     "t": "attente de la réitération du refus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. En urgence vitale avec trouble du discernement, on ne diffère pas les soins."
+    },
+    {
+     "l": "F",
+     "t": "recours à la force physique pour imposer les soins",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La violence physique ou traumatisante est exclue."
+    },
+    {
+     "l": "G",
+     "t": "autorisation préalable du juge des tutelles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient majeur n'est pas protégé ; aucune autorisation judiciaire n'est requise pour sauver la personne."
+    },
+    {
+     "l": "H",
+     "t": "accord écrit du père avant tout soin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient est majeur ; l'accord d'un proche n'est pas exigé en urgence vitale."
+    },
+    {
+     "l": "I",
+     "t": "sortie contre avis médical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Laisser partir un patient en urgence vitale et sans discernement serait une faute."
+    },
+    {
+     "l": "J",
+     "t": "limitation des traitements actifs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il ne s'agit pas d'une situation de fin de vie."
+    },
+    {
+     "l": "K",
+     "t": "saisine préalable du procureur de la République",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune saisine préalable n'est requise avant des soins urgents."
+    },
+    {
+     "l": "L",
+     "t": "recueil de directives anticipées avant tout geste",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Même existantes, les directives anticipées sont écartables en urgence vitale, le temps d'une évaluation complète."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-009-07",
+    "rang": "A",
+    "libelle": "Refus de soin"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez un suicidant en urgence vitale, on soigne malgré le refus. Le refus peut être un signe clinique de souffrance. Le médecin doit continuer à convaincre, agir sans violence physique ou traumatisante, respecter la dignité et tracer.",
+   "raisonnement": "Retenir ce qui est impératif et immédiat : soins, dialogue, dignité, traçabilité. Écarter les démarches qui retardent (réitération, juge, procureur) ou transgressent (force).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "9-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "9-0154",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "9-D04",
+   "enonce": "M. K. est stabilisé et lucide. Il vous reproche d'avoir été soigné contre son avis. Parmi les éléments suivants, lesquels justifient votre décision ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "trouble du discernement lié à la crise suicidaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Urgence vitale et trouble du discernement fondent le consensus de sauver la personne."
+    },
+    {
+     "l": "B",
+     "t": "bénéfice attendu supérieur au risque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Agir contre l'avis exprimé suppose un bénéfice attendu favorable à la balance bénéfice/risque."
+    },
+    {
+     "l": "C",
+     "t": "risque vital en l'absence de soins",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'urgence vitale est la condition qui justifie de soigner."
+    },
+    {
+     "l": "D",
+     "t": "consentement présumé aux soins",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le patient a exprimé un refus ; la décision repose sur l'urgence vitale et le trouble du discernement, non sur un consentement présumé."
+    },
+    {
+     "l": "E",
+     "t": "accord du père obtenu par téléphone",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le père ne s'était pas prononcé et son accord n'est pas la justification."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-009-07",
+    "rang": "A",
+    "libelle": "Refus de soin"
+   },
+   "hors_objectifs": null,
+   "contexte": "En urgence vitale avec trouble du discernement, la bienfaisance reprend la main sur l'autonomie. Pour agir contre l'avis exprimé, il faut un bénéfice attendu, l'absence de violence traumatisante et le maintien de la dignité.",
+   "raisonnement": "Les justifications sont cliniques et éthiques (urgence, discernement, balance bénéfice/risque), pas l'avis d'un proche. Le consentement présumé concerne le don d'organes.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "9-entrainement-claude",
+    "n": 16,
     "redacteur": "claude-sonnet-5-5"
    }
   }

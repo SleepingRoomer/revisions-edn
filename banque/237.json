@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "237",
  "titre": "Palpitations",
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -39,6 +39,36 @@
    "origine": {
     "serie": "237-entrainement-claude",
     "bloc": "TCS1"
+   }
+  },
+  {
+   "id": "237-D03",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale une étudiante de 24 ans, sans antécédent, qui consulte pour des palpitations. Elle décrit depuis un an environ un épisode par mois : sensation de cœur très rapide et régulier, avec battements ressentis dans le cou, de début et de fin brutaux, durant 20 à 30 minutes, survenant au repos. Le dernier épisode date de la semaine dernière et s'est terminé par une envie d'uriner abondante. Elle n'a jamais eu de malaise ni de douleur thoracique. L'examen clinique et l'ECG de repos sont normaux.",
+   "questions": [
+    "237-0057",
+    "237-0058",
+    "237-0059",
+    "237-0060",
+    "237-0061"
+   ],
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "237-D04",
+   "type": "KFP",
+   "enonce": "Vous êtes médecin aux urgences. Un homme de 64 ans, aux antécédents d'infarctus du myocarde il y a six ans, est amené pour des palpitations de début brutal il y a une heure, avec une dyspnée au repos. Il n'a pas de douleur thoracique. La fréquence cardiaque est à 160/min, la pression artérielle à 118/74 mmHg et la saturation en oxygène à 96 % en air ambiant. L'ECG montre une tachycardie régulière à 160/min, à QRS larges.",
+   "questions": [
+    "237-0062",
+    "237-0063",
+    "237-0064"
+   ],
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "bloc": "KFP1"
    }
   }
  ],
@@ -3270,6 +3300,740 @@
    "origine": {
     "serie": "237-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0054",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous prenez en charge aux urgences un homme de 62 ans, aux antécédents d'infarctus du myocarde, pour des palpitations évoluant depuis 30 minutes. Il est conscient, sa pression artérielle est à 120/70 mmHg. L'ECG montre une tachycardie régulière à 170/min avec des QRS larges. Quel diagnostic retenez-vous jusqu'à preuve du contraire ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "tachycardie ventriculaire",
+     "une tachycardie ventriculaire",
+     "TV"
+    ],
+    "acceptables": [
+     "arythmie ventriculaire",
+     "tachycardie à QRS larges"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-02",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et diagnostiques ECG urgents"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une tachycardie régulière à QRS larges est une urgence absolue, avec risque d'arrêt cardio-respiratoire : il faut se préparer à réanimer. Les QRS larges font retenir par défaut une tachycardie ventriculaire, plus rarement une tachycardie supraventriculaire avec trouble de conduction.",
+   "raisonnement": "La bonne tolérance hémodynamique est un piège : elle n'écarte pas la TV. Avec une cardiopathie ischémique en plus, la TV est le diagnostic par défaut.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0055",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel enregistrement ECG constitue le seul moyen d'obtenir un diagnostic de certitude devant des palpitations ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "ECG percritique",
+     "électrocardiogramme percritique",
+     "ECG pendant les palpitations",
+     "ECG pendant la crise",
+     "ECG en crise",
+     "enregistrement percritique"
+    ],
+    "acceptables": [
+     "corrélation électroclinique",
+     "Holter ECG"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-03",
+    "rang": "A",
+    "libelle": "Connaître la notion de parallélisme électro-clinique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic de certitude repose sur la corrélation électroclinique : un tracé enregistré pendant les palpitations concordant avec les symptômes. L'ECG intercritique est le plus souvent normal et ne fait pas le diagnostic.",
+   "raisonnement": "Seul le tracé obtenu pendant les symptômes (percritique) affirme le mécanisme. Un tracé normal hors crise n'élimine rien.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-apprentissage",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0056",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous suivez un homme de 38 ans qui consulte pour la huitième fois en un an pour des palpitations, avec la crainte de mourir subitement. L'examen clinique, l'ECG, la NFS, l'ionogramme sanguin, la TSH et l'échocardiographie sont normaux. Un enregistrement ECG ambulatoire de 14 jours, pendant lequel il a ressenti plusieurs crises, ne montre que du rythme sinusal normal. Quel diagnostic retenez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "névrose cardiaque",
+     "la névrose cardiaque"
+    ],
+    "acceptables": [
+     "névrose d'angoisse",
+     "trouble anxieux",
+     "anxiété",
+     "attaque de panique",
+     "cause psychogène"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-09",
+    "rang": "B",
+    "libelle": "Identifier la névrose cardiaque"
+   },
+   "hors_objectifs": null,
+   "contexte": "La névrose cardiaque est un diagnostic d'élimination. Elle repose sur un ECG percritique strictement normal, souvent obtenu par un monitorage prolongé, après un bilan clinique et paraclinique entièrement normal. Elle s'accompagne d'une crainte irraisonnée de mort subite et peut être entretenue par les consultations répétées.",
+   "raisonnement": "Les symptômes ont été ressentis pendant l'enregistrement et le tracé est normal : la corrélation électroclinique est négative. Le bilan minimal est complet, on peut conclure. Il ne faut pas parler de spasmophilie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0057",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "237-D03",
+   "enonce": "Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "tachycardie jonctionnelle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une patiente jeune, au cœur sain, avec des crises de début et de fin brutaux, des battements cervicaux et une polyurie en fin de crise, évoque une tachycardie jonctionnelle."
+    },
+    {
+     "l": "B",
+     "t": "tachycardie sinusale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tachycardie sinusale a un début et une fin progressifs, ce qui n'est pas le cas ici."
+    },
+    {
+     "l": "C",
+     "t": "extrasystoles ventriculaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les extrasystoles donnent des à-coups ou des battements manquants, pas des crises soutenues de plusieurs minutes."
+    },
+    {
+     "l": "D",
+     "t": "tachycardie ventriculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient sur cardiopathie et expose à des signes de gravité ; une jeune femme sans antécédent et sans malaise correspond mal à ce tableau."
+    },
+    {
+     "l": "E",
+     "t": "fibrillation atriale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibrillation atriale est irrégulière, alors que la patiente décrit une tachycardie régulière."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-07",
+    "rang": "A",
+    "libelle": "Identifier les tachycardies jonctionnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tachycardie jonctionnelle (maladie de Bouveret) touche l'adolescent et l'adulte jeune à cœur sain. Elle se manifeste par des palpitations régulières, parfois des battements cervicaux, de début et de fin brutaux, avec une polyurie en fin de crise. Le mécanisme le plus fréquent est la réentrée intranodale.",
+   "raisonnement": "Le caractère brutal, la régularité, la polyurie finale et le terrain sain suffisent pour évoquer le diagnostic. Le piège est de retenir une tachycardie sinusale, de début et de fin progressifs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0058",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "237-D03",
+   "enonce": "Vous n'avez pas pu enregistrer de crise lors de la consultation. Quels examens prescrivez-vous à ce stade ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ECG ambulatoire de 7 à 21 jours",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les crises sont rares, environ une par mois, donc inférieures à une par semaine : un enregistrement prolongé est nécessaire pour obtenir un tracé percritique."
+    },
+    {
+     "l": "B",
+     "t": "échocardiographie transthoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est systématique pour rechercher une cardiopathie sous-jacente."
+    },
+    {
+     "l": "C",
+     "t": "dosage de la TSH",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La TSH fait partie de la biologie de première intention, avec la NFS et l'ionogramme, pour chercher une cause extracardiaque."
+    },
+    {
+     "l": "D",
+     "t": "Holter ECG de 24 à 96 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le Holter de 24 à 96 heures convient aux palpitations plus fréquentes qu'une fois par semaine."
+    },
+    {
+     "l": "E",
+     "t": "épreuve d'effort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux palpitations survenant à l'effort ou à la suspicion d'ischémie myocardique, ce qui n'est pas le cas ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-04",
+    "rang": "B",
+    "libelle": "Connaître les modalités de réalisation des examens complémentaires de la prise en charge initiale"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic de certitude repose sur l'ECG percritique. Le choix de l'enregistrement dépend de la fréquence des crises : Holter de 24 à 96 heures au-delà d'une crise par semaine, ECG ambulatoire de 7 à 21 jours en deçà. L'épreuve d'effort s'adresse aux palpitations d'effort.",
+   "raisonnement": "Il faut adapter la durée de l'enregistrement à la fréquence des crises, sans inverser les deux durées. Le bilan comprend aussi une échocardiographie et une biologie de première intention.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0059",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "237-D03",
+   "enonce": "Six semaines plus tard, la patiente se présente aux urgences en pleine crise. La fréquence cardiaque est à 170/min, la pression artérielle à 118/72 mmHg, sans aucun signe de gravité. L'ECG montre une tachycardie régulière à QRS fins avec des ondes P' négatives en inférieur, collées à la fin du QRS. Vous réalisez des manœuvres vagales. Quelle réponse confirme une tachycardie jonctionnelle ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "arrêt brutal de la tachycardie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bloc atrio-ventriculaire transitoire interrompt le circuit de réentrée et fait cesser brutalement une tachycardie jonctionnelle."
+    },
+    {
+     "l": "B",
+     "t": "ralentissement transitoire de la tachycardie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un ralentissement transitoire démasque l'activité atriale d'une fibrillation atriale, d'un flutter ou d'une tachycardie atriale."
+    },
+    {
+     "l": "C",
+     "t": "absence d'effet sur la tachycardie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence d'effet est en faveur d'une tachycardie ventriculaire."
+    },
+    {
+     "l": "D",
+     "t": "arrêt progressif de la tachycardie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'arrêt brutal qui signe une tachycardie jonctionnelle, par interruption du circuit."
+    },
+    {
+     "l": "E",
+     "t": "accélération de la tachycardie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les trois réponses attendues aux manœuvres vagales sont l'arrêt brutal, le ralentissement transitoire et l'absence d'effet."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-02",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et diagnostiques ECG urgents"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les manœuvres vagales et l'adénosine en flash créent un bloc atrio-ventriculaire transitoire. Devant une tachycardie régulière, elles sont un outil diagnostique et parfois thérapeutique : arrêt brutal pour une tachycardie jonctionnelle, ralentissement transitoire pour une arythmie atriale, aucun effet pour une tachycardie ventriculaire.",
+   "raisonnement": "Interpréter la réponse à la manœuvre selon trois profils. Le piège est de confondre ralentissement transitoire (arythmie atriale démasquée) et arrêt (jonctionnelle).",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0060",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "237-D03",
+   "enonce": "La crise a cédé après les manœuvres vagales. Le diagnostic de tachycardie jonctionnelle par réentrée intranodale est retenu. La patiente vous demande d'expliquer le mécanisme de ses crises. Quelle description du circuit est exacte ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "descente par la voie lente puis remontée par la voie rapide",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la réentrée intranodale, l'influx descend par la voie lente et remonte par la voie rapide, souvent après une extrasystole atriale bloquée dans la voie rapide."
+    },
+    {
+     "l": "B",
+     "t": "descente par la voie rapide puis remontée par la voie lente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le sens est inversé : la descente se fait par la voie lente et la remontée par la voie rapide."
+    },
+    {
+     "l": "C",
+     "t": "descente par le faisceau de His puis remontée par une voie accessoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce circuit décrit la tachycardie orthodromique du syndrome de Wolff-Parkinson-White, pas la réentrée intranodale."
+    },
+    {
+     "l": "D",
+     "t": "descente par une voie accessoire puis remontée par le faisceau de His",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce circuit correspond à la tachycardie antidromique sur voie accessoire, à QRS larges pré-excités."
+    },
+    {
+     "l": "E",
+     "t": "décharges répétées d'un foyer ectopique de l'oreillette droite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le mécanisme est une réentrée dans le nœud atrio-ventriculaire et non un foyer atrial ectopique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-07",
+    "rang": "A",
+    "libelle": "Identifier les tachycardies jonctionnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le nœud atrio-ventriculaire comporte deux voies : une voie rapide, antérieure et supérieure, à période réfractaire longue, et une voie lente, postérieure et inférieure, à période réfractaire plus courte. La réentrée utilise la voie lente en descente et la voie rapide en remontée.",
+   "raisonnement": "La question teste le sens du circuit. Les distracteurs réemploient des circuits réels (orthodromique, antidromique) ou inversent le sens.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0061",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "237-D03",
+   "enonce": "Quelques mois plus tard, les crises sont devenues plus fréquentes et gênent la vie professionnelle de la patiente. L'ECG de repos reste normal. Elle souhaite discuter des options. Quels sont les 4 éléments de la discussion sur la prise en charge ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "abstention thérapeutique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'abstention fait partie des options, selon la gêne ressentie."
+    },
+    {
+     "l": "B",
+     "t": "« pilule dans la poche »",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La prise d'un traitement ponctuel au moment de la crise est une option selon la gêne."
+    },
+    {
+     "l": "C",
+     "t": "ablation de la voie lente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ablation de la voie lente est le traitement de référence de la réentrée intranodale."
+    },
+    {
+     "l": "D",
+     "t": "information sur le risque de bloc auriculo-ventriculaire complet",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bloc auriculo-ventriculaire complet est la complication rare de l'ablation, dont la patiente doit être informée."
+    },
+    {
+     "l": "E",
+     "t": "ablation de la voie rapide",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La cible de l'ablation est la voie lente."
+    },
+    {
+     "l": "F",
+     "t": "implantation d'un défibrillateur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'a aucune indication dans une tachycardie jonctionnelle bien tolérée sur cœur sain."
+    },
+    {
+     "l": "G",
+     "t": "cardioversion électrique programmée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les crises sont bien tolérées et s'arrêtent par manœuvres vagales ; la cardioversion n'est pas une option de prise en charge de fond."
+    },
+    {
+     "l": "H",
+     "t": "ablation de la voie accessoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le mécanisme retenu est une réentrée intranodale et non une voie accessoire."
+    },
+    {
+     "l": "I",
+     "t": "implantation d'un stimulateur cardiaque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas indiqué ici ; le bloc auriculo-ventriculaire complet est au contraire une complication rare de l'ablation."
+    },
+    {
+     "l": "J",
+     "t": "pose d'un Holter implantable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il sert à enregistrer des symptômes très rares avec bilan négatif, alors que le diagnostic est déjà établi."
+    },
+    {
+     "l": "K",
+     "t": "amiodarone au long cours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle ne fait pas partie de la stratégie de prise en charge : les options sont l'abstention, le traitement ponctuel et l'ablation."
+    },
+    {
+     "l": "L",
+     "t": "épreuve d'effort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les crises surviennent au repos et le diagnostic est acquis : cet examen n'apporte rien à la décision thérapeutique."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-237-07",
+    "rang": "A",
+    "libelle": "Identifier les tachycardies jonctionnelles"
+   },
+   "hors_objectifs": null,
+   "contexte": "La prise en charge d'une tachycardie jonctionnelle dépend de la gêne : abstention, « pilule dans la poche » ou ablation. L'ablation de la voie lente est le traitement de référence de la réentrée intranodale, avec une complication rare, le bloc auriculo-ventriculaire complet.",
+   "raisonnement": "Retenir les trois options graduées selon la gêne, plus l'information sur la complication de l'ablation. Écarter les dispositifs implantables et les traitements réservés à d'autres arythmies.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0062",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "237-D04",
+   "enonce": "Quel diagnostic retenez-vous jusqu'à preuve du contraire ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "tachycardie ventriculaire",
+     "la tachycardie ventriculaire"
+    ],
+    "acceptables": [
+     "TV",
+     "tachycardie à QRS larges"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-237-02",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et diagnostiques ECG urgents"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une tachycardie régulière à QRS larges est une tachycardie ventriculaire jusqu'à preuve du contraire. Il s'agit d'une urgence absolue, avec risque d'arrêt cardio-respiratoire, même en cas de bonne tolérance apparente.",
+   "raisonnement": "Le terrain d'infarctus ancien, la dyspnée et l'ECG à QRS larges réguliers conduisent à ce diagnostic. Le piège serait de croire à une tachycardie supraventriculaire parce que la pression artérielle est conservée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0063",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "237-D04",
+   "enonce": "Quels sont les 4 éléments qui font la gravité de cette situation ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "antécédent d'infarctus du myocarde",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La cardiopathie ischémique est un terrain à risque, premier élément de gravité."
+    },
+    {
+     "l": "B",
+     "t": "dyspnée au repos",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La dyspnée traduit une insuffisance cardiaque, signe clinique de mauvaise tolérance."
+    },
+    {
+     "l": "C",
+     "t": "fréquence cardiaque à 160/min",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une fréquence supérieure à 150/min constitue un signe de gravité."
+    },
+    {
+     "l": "D",
+     "t": "tachycardie régulière à QRS larges",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cet aspect enregistré est celui d'une tachycardie ventriculaire, urgence absolue."
+    },
+    {
+     "l": "E",
+     "t": "âge de 64 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'âge n'est pas l'un des critères de gravité des palpitations."
+    },
+    {
+     "l": "F",
+     "t": "début brutal des palpitations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un début brutal décrit la crise et oriente vers une tachycardie jonctionnelle ; il ne signe pas la gravité."
+    },
+    {
+     "l": "G",
+     "t": "durée des symptômes d'une heure",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La durée fait partie de la description des crises mais n'est pas un critère de gravité."
+    },
+    {
+     "l": "H",
+     "t": "pression artérielle à 118/74 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La pression artérielle normale ne traduit pas de mauvaise tolérance hémodynamique ; c'est l'hypotension qui en serait un signe."
+    },
+    {
+     "l": "I",
+     "t": "saturation en oxygène à 96 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une saturation conservée n'est pas un signe de gravité."
+    },
+    {
+     "l": "J",
+     "t": "sexe masculin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le sexe n'est pas un critère de gravité."
+    },
+    {
+     "l": "K",
+     "t": "absence de douleur thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'angor est un signe de gravité ; son absence ne l'est pas."
+    },
+    {
+     "l": "L",
+     "t": "absence d'antécédent familial de mort subite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la présence d'une mort subite familiale avant 35 ans qui est alarmante ; son absence n'ajoute aucune gravité."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-237-02",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et diagnostiques ECG urgents"
+   },
+   "hors_objectifs": null,
+   "contexte": "La gravité repose sur trois éléments : le terrain, la mauvaise tolérance hémodynamique et la tachycardie ventriculaire enregistrée. Les signes cliniques de gravité comprennent les malaises, le bas débit, la dyspnée, l'angor et une fréquence supérieure à 150/min.",
+   "raisonnement": "Passer en revue terrain, tolérance et ECG. Seuls les éléments présents et reconnus comme alarmants comptent ; les chiffres normaux de la vignette sont des détails non discriminants.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "237-0064",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "237-D04",
+   "enonce": "Un interne vous demande dans quelles situations l'adénosine en flash, utilisée devant une tachycardie régulière, est contre-indiquée. Lesquelles ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "asthme sévère",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un asthme ou une BPCO sévère contre-indique l'adénosine."
+    },
+    {
+     "l": "B",
+     "t": "hypotension sévère",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une hypotension sévère fait partie des contre-indications."
+    },
+    {
+     "l": "C",
+     "t": "QT long",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un allongement de l'intervalle QT contre-indique l'adénosine."
+    },
+    {
+     "l": "D",
+     "t": "HTA non contrôlée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hypertension artérielle non contrôlée ne fait pas partie des contre-indications."
+    },
+    {
+     "l": "E",
+     "t": "bloc auriculo-ventriculaire du 3e degré appareillé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La contre-indication concerne les blocs des 2e et 3e degrés non appareillés ; un patient protégé par un stimulateur n'est pas concerné."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-237-02",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et diagnostiques ECG urgents"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'adénosine crée un bloc atrio-ventriculaire transitoire, utile en diagnostic et parfois en traitement des tachycardies régulières. Elle est contre-indiquée en cas d'asthme ou de BPCO sévère, d'hypotension sévère, de bloc des 2e et 3e degrés ou de dysfonction sinusale non appareillés, et de QT long.",
+   "raisonnement": "Retenir les quatre contre-indications et leurs qualificatifs (sévère, non appareillé). Le piège est l'HTA non contrôlée, absente de la liste, et le bloc appareillé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "237-entrainement-claude",
+    "n": 16,
     "redacteur": "claude-sonnet-5-5"
    }
   }
