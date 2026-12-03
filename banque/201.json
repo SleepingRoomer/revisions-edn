@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "201-D01",
+   "type": "DP",
+   "enonce": "Vous êtes interne dans un service de réanimation. M. D., 47 ans, sans antécédent notable, a été admis il y a deux jours après un accident ayant entraîné de graves lésions cérébrales. Il est intubé et ventilé, et sa pression artérielle est maintenue par le traitement. Ce matin, l'équipe constate une aggravation neurologique majeure. Sa compagne et sa sœur sont présentes dans le service et demandent des nouvelles.",
+   "questions": [
+    "201-0060",
+    "201-0061",
+    "201-0062",
+    "201-0063",
+    "201-0064"
+   ],
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "201-D02",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de néphrologie M. K., 41 ans, suivi pour une insuffisance rénale chronique. Son débit de filtration glomérulaire est à 13 ml/min et il n'est pas encore dialysé. Il travaille à temps plein et redoute la dialyse. Il vient accompagné de Mme L., 39 ans, avec qui il vit depuis 4 ans sans être marié. Elle se dit en bonne santé et souhaite lui donner un rein.",
+   "questions": [
+    "201-0065",
+    "201-0066",
+    "201-0067",
+    "201-0068"
+   ],
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "201-D03",
+   "type": "KFP",
+   "enonce": "Vous êtes néphrologue dans un service de transplantation. Mme R., 44 ans, dialysée depuis 3 ans pour une insuffisance rénale terminale, est inscrite sur la liste nationale d'attente. Elle a eu deux grossesses et a été transfusée. Un rein d'un donneur en état de mort encéphalique, de groupe ABO compatible, lui est proposé. Le typage HLA du donneur est disponible. Elle vient d'arriver dans le service.",
+   "questions": [
+    "201-0069",
+    "201-0070",
+    "201-0071"
+   ],
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "201-D04",
+   "type": "TCS",
+   "enonce": "Vous voyez en consultation de suivi M. B., 52 ans, greffé rénal depuis 18 mois, traité par tacrolimus, acide mycophénolique et corticoïdes. La fonction du greffon est stable, il n'y a pas de protéinurie et la pression artérielle est normale. Il n'a aucun antécédent de cancer cutané. Sa consommation de tabac n'a pas encore été précisée.",
+   "questions": [
+    "201-0072",
+    "201-0073",
+    "201-0074"
+   ],
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "201-0001",
@@ -2180,42 +2240,42 @@
   },
   {
    "id": "201-0036",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Un homme de 52 ans décède en état de mort encéphalique en réanimation. Il n'est pas inscrit au registre national des refus, mais son épouse vous indique qu'il avait exprimé oralement son opposition au don d'organes de son vivant. Quelle est la conduite réglementaire ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "faire signer aux proches un document officiel attestant le refus du défunt et ne pas prélever",
+     "t": "abandon du prélèvement et signature d'un document attestant le refus",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le refus peut être exprimé par inscription au RNR ou par témoignage oral ou écrit transmis aux proches, qui signent alors un document officiel attestant le refus du défunt."
     },
     {
      "l": "B",
-     "t": "procéder au prélèvement puisque le défunt n'est pas inscrit au registre national des refus",
+     "t": "prélèvement faute d'inscription au registre national des refus",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L'inscription au RNR n'est pas le seul moyen de s'opposer : un refus oral ou écrit rapporté par les proches doit être respecté."
     },
     {
      "l": "C",
-     "t": "saisir le président du tribunal judiciaire pour trancher",
+     "t": "saisine du président du tribunal judiciaire",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Le président du tribunal judiciaire intervient pour recueillir le consentement d'un donneur vivant, non pour un donneur décédé."
     },
     {
      "l": "D",
-     "t": "demander l'avis du comité donneurs vivants",
+     "t": "avis du comité donneurs vivants",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Le comité donneurs vivants n'intervient pas pour les donneurs décédés."
     },
     {
      "l": "E",
-     "t": "attendre un délai légal de 24 heures avant de réinterroger la famille",
+     "t": "nouvel entretien avec la famille après 24 heures",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Dès lors que les proches attestent par écrit du refus exprimé par le défunt de son vivant, le prélèvement n'a pas lieu."
@@ -2234,15 +2294,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "201-apprentissage",
     "n": 14,
     "redacteur": "Gemini 4 Neon"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "201-0037",
@@ -2779,14 +2846,14 @@
   },
   {
    "id": "201-0046",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous assurez le suivi d'un patient greffé rénal depuis 2 ans traité par tacrolimus, acide mycophénolique et prednisone. Quelles règles essentielles régissent la surveillance et l'utilisation de ce traitement immunosuppresseur ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "ne pas interrompre le traitement immunosuppresseur",
+     "t": "poursuite du traitement sans interruption",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le traitement immunosuppresseur ne doit jamais être arrêté car le rejet est inéluctable sans immunosuppression."
@@ -2833,15 +2900,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "201-apprentissage",
     "n": 24,
     "redacteur": "Gemini 4 Neon"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "201-0047",
@@ -2890,7 +2964,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Un homme de 49 ans est victime d'un arrêt cardiaque extrahospitalier réfractaire aux manœuvres de réanimation spécialisée et est orienté vers un protocole de prélèvement sur donneur décédé après arrêt circulatoire « non contrôlé ». À quelle catégorie de la classification de Maastricht correspond ce donneur ? (une seule réponse exacte)",
+   "enonce": "Un homme de 49 ans est victime d'un arrêt cardiaque extrahospitalier réfractaire aux manœuvres de réanimation spécialisée ; un prélèvement d'organes sur donneur décédé après arrêt circulatoire est envisagé. À quelle catégorie de la classification de Maastricht correspond ce donneur ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -2942,7 +3016,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3292,10 +3365,10 @@
     },
     {
      "l": "E",
-     "t": "prouver un lien de parenté biologique au premier degré",
+     "t": "prouver un lien de parenté avec le receveur",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Depuis les révisions de 2004 et 2011, le cercle des donneurs vivants n'est plus limité aux seuls apparentés du premier degré."
+     "exp": "Faux. Depuis 2011, un lien affectif étroit et stable d'au moins 2 ans suffit pour appartenir au cercle légal."
     }
    ],
    "n_attendu": 0,
@@ -3305,14 +3378,13 @@
     "libelle": "Connaître les modalités de prise en charge du donneur vivant"
    },
    "hors_objectifs": null,
-   "contexte": "Le cercle légal des donneurs vivants s'est élargi : apparentés du premier degré (1994), famille élargie et vie commune ≥ 2 ans (2004), lien affectif étroit et stable ≥ 2 ans et don croisé (2011). Le donneur vivant doit être majeur et bénéficie d'une évaluation médicale, d'un suivi annuel et d'une protection sociale.",
+   "contexte": "Le cercle légal des donneurs vivants s'est élargi : père, mère, fils, fille, frère, sœur (1994), famille élargie et vie commune ≥ 2 ans (2004), lien affectif étroit et stable ≥ 2 ans et don croisé (2011). Le donneur vivant doit être majeur et bénéficie d'une évaluation médicale, d'un suivi annuel et d'une protection sociale.",
    "raisonnement": "Retenir la durée minimale de 2 ans pour la vie commune ou le lien affectif étroit et stable, la condition de majorité et le suivi annuel post-don.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3385,6 +3457,1208 @@
     "serie": "201-apprentissage",
     "n": 33,
     "redacteur": "Gemini 4 Neon"
+   }
+  },
+  {
+   "id": "201-0056",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Parmi les greffons suivants, lesquels relèvent d'une greffe de tissus ou de cellules, et non d'une transplantation d'organe ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cornée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La cornée fait partie des tissus greffés."
+    },
+    {
+     "l": "B",
+     "t": "pancréas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le pancréas est un organe transplanté, souvent en association avec un rein."
+    },
+    {
+     "l": "C",
+     "t": "valves cardiaques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les valves cardiaques sont des tissus greffés, à distinguer du cœur qui est un organe."
+    },
+    {
+     "l": "D",
+     "t": "intestin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'intestin est un organe transplanté, indiqué dans l'insuffisance intestinale."
+    },
+    {
+     "l": "E",
+     "t": "cellules souches hématopoïétiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il s'agit d'une greffe de cellules."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-02",
+    "rang": "A",
+    "libelle": "Connaître la définition des tissus et organes transplantés"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les organes transplantés sont le rein, le foie, le cœur, le pancréas, les poumons et les intestins. Les tissus et cellules greffés comprennent les cellules souches hématopoïétiques, la cornée, les membranes amniotiques, les os, tendons, ligaments et ménisques, la peau, les valves cardiaques et les vaisseaux.",
+   "raisonnement": "Il faut séparer l'organe entier du tissu ou de la cellule. Le piège est de classer les valves cardiaques avec le cœur.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0057",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous êtes médecin au SAMU. Un homme de 48 ans s'effondre sur un trottoir devant témoins. Malgré une réanimation cardiopulmonaire prolongée, aucune activité cardiaque efficace ne reprend. Un prélèvement d'organes est envisagé après son transfert à l'hôpital. À quelle catégorie de donneur correspond cette situation ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "donneur en état de mort encéphalique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce donneur a une destruction irréversible de l'encéphale avec une circulation maintenue artificiellement, alors qu'il s'agit ici d'un arrêt cardiaque persistant."
+    },
+    {
+     "l": "B",
+     "t": "donneur après arrêt circulatoire, Maastricht II",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un arrêt cardiaque extrahospitalier correspond au donneur décédé après arrêt circulatoire non contrôlé, dit Maastricht II."
+    },
+    {
+     "l": "C",
+     "t": "donneur après arrêt circulatoire, Maastricht III",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Maastricht III désigne un arrêt circulatoire survenant en réanimation après une décision d'arrêt ou de limitation des thérapeutiques actives."
+    },
+    {
+     "l": "D",
+     "t": "donneur vivant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le donneur vivant est une personne majeure, informée et consentante, appartenant au cercle défini par la loi."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de donneurs potentiels"
+   },
+   "hors_objectifs": null,
+   "contexte": "Il existe trois catégories de donneurs : en état de mort encéphalique (la majorité), décédé après arrêt circulatoire, et vivant. Le prélèvement après arrêt circulatoire non contrôlé est autorisé en France depuis 2005, le contrôlé depuis 2014.",
+   "raisonnement": "Le lieu et les circonstances de l'arrêt cardiaque tranchent : hors de l'hôpital et sans décision préalable d'arrêt des traitements, il s'agit d'un arrêt non contrôlé.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0058",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation une femme de 36 ans, diabétique de type 1 depuis l'âge de 9 ans. Son débit de filtration glomérulaire est à 11 ml/min et elle n'est pas encore dialysée. Quelle transplantation combinée est habituellement envisagée dans cette situation ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "pancréas-rein",
+     "pancréas et rein",
+     "pancréas + rein",
+     "rein-pancréas",
+     "rein et pancréas",
+     "greffe pancréas-rein",
+     "greffe de pancréas et de rein",
+     "greffe rein-pancréas",
+     "transplantation pancréas-rein",
+     "transplantation rein-pancréas",
+     "pancreas-rein",
+     "pancreas et rein",
+     "greffe combinée pancréas-rein",
+     "greffe combinée pancréas + rein",
+     "greffe combinée rein-pancréas",
+     "transplantation combinée pancréas-rein"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-201-02",
+    "rang": "A",
+    "libelle": "Connaître la définition des tissus et organes transplantés"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'indication de transplantation rénale est l'insuffisance rénale terminale, avec un débit de filtration glomérulaire inférieur à 15 ml/min. La principale indication de la greffe de pancréas est le diabète de type 1, souvent sous forme d'une greffe combinée avec le rein.",
+   "raisonnement": "Deux défaillances coexistent : celle du rein (débit à 11 ml/min) et le diabète de type 1. La greffe combinée traite les deux.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0059",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 34 ans, greffé il y a 6 mois d'un rein provenant d'un donneur décédé, va bien. En consultation, il souhaite connaître le nom de la famille du donneur et lui verser une somme d'argent en remerciement. Quels sont les 2 principes de la loi de bioéthique qui s'y opposent ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "anonymat",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'anonymat entre le donneur et le receveur interdit de communiquer l'identité du donneur."
+    },
+    {
+     "l": "B",
+     "t": "consentement présumé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il concerne la volonté du défunt vis-à-vis du prélèvement, et non les relations entre le receveur et la famille."
+    },
+    {
+     "l": "C",
+     "t": "gratuité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le don ne donne lieu à aucune rémunération."
+    },
+    {
+     "l": "D",
+     "t": "équité d'attribution",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'équité est un critère de répartition des greffons, fondé notamment sur la durée d'attente."
+    },
+    {
+     "l": "E",
+     "t": "séparation des équipes médicales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle impose que les médecins constatant la mort soient distincts de ceux qui prélèvent ou greffent."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-201-05",
+    "rang": "A",
+    "libelle": "Connaître les grands principes de la loi de bio-éthique concernant le don d'organe"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les trois principes de la loi de bioéthique sur le don d'organes sont le consentement présumé, la gratuité et l'anonymat. L'anonymat s'applique entre le donneur et le receveur.",
+   "raisonnement": "La demande comporte deux volets, l'identité et l'argent, qui renvoient chacun à un principe. Les autres règles existent mais ne répondent pas à cette demande.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0060",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "201-D01",
+   "enonce": "Vous suspectez un état de mort encéphalique. Quels éléments cliniques font partie de ceux qui doivent être constatés pour l'affirmer ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "absence totale de conscience et d'activité motrice spontanée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le premier des critères cliniques, tous requis."
+    },
+    {
+     "l": "B",
+     "t": "abolition de tous les réflexes du tronc cérébral",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La disparition de la totalité des réflexes du tronc est exigée."
+    },
+    {
+     "l": "C",
+     "t": "abolition isolée du réflexe photomoteur des deux côtés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'abolition d'un seul réflexe ne suffit pas : tous les réflexes du tronc cérébral doivent être abolis."
+    },
+    {
+     "l": "D",
+     "t": "absence de ventilation spontanée à l'épreuve d'hypercapnie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence totale de ventilation spontanée doit être vérifiée par une épreuve d'hypercapnie."
+    },
+    {
+     "l": "E",
+     "t": "arrêt cardiaque et respiratoire persistant malgré la réanimation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette situation définit le donneur après arrêt circulatoire ; en mort encéphalique, la circulation est maintenue artificiellement."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-06",
+    "rang": "A",
+    "libelle": "Connaître la définition de la mort encéphalique"
+   },
+   "hors_objectifs": null,
+   "contexte": "La mort encéphalique est la destruction définitive et irréversible de l'encéphale. Elle se traduit par un coma profond aréactif, la disparition de tous les réflexes du tronc cérébral et l'absence de respiration spontanée.",
+   "raisonnement": "Les trois critères cliniques sont cumulatifs. Il ne faut pas les confondre avec les éléments propres à l'arrêt circulatoire.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0061",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "201-D01",
+   "enonce": "M. D. présente une absence totale de conscience et de motricité spontanée, une abolition de tous les réflexes du tronc cérébral et aucune ventilation spontanée à l'épreuve d'hypercapnie. Vous choisissez de confirmer le diagnostic par électroencéphalographie. Quel résultat est requis ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "un tracé nul et aréactif de 30 minutes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un seul enregistrement ne suffit pas : deux sont exigés."
+    },
+    {
+     "l": "B",
+     "t": "deux tracés nuls et aréactifs de 5 minutes, à 4 heures d'intervalle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chaque enregistrement doit durer 30 minutes ; les 5 minutes concernent l'ECG du donneur après arrêt circulatoire."
+    },
+    {
+     "l": "C",
+     "t": "deux tracés nuls et aréactifs de 30 minutes, à 1 heure d'intervalle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'intervalle requis entre les deux enregistrements est de 4 heures."
+    },
+    {
+     "l": "D",
+     "t": "deux tracés nuls et aréactifs de 30 minutes, à 4 heures d'intervalle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ce sont les modalités exigées pour la confirmation électroencéphalographique."
+    },
+    {
+     "l": "E",
+     "t": "deux tracés très ralentis mais réactifs, à 4 heures d'intervalle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les tracés doivent être nuls et aréactifs."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-07",
+    "rang": "B",
+    "libelle": "Connaître les critères de mort encéphalique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Aux critères cliniques s'ajoute une confirmation paraclinique : deux EEG nuls et aréactifs de 30 minutes à 4 heures d'intervalle, ou une angiographie cérébrale montrant l'arrêt de la circulation encéphalique. L'angioscanner cérébral est admis. Ces critères sont fixés par le décret du 2 décembre 1996.",
+   "raisonnement": "Trois variables sont à vérifier : le nombre de tracés, leur durée et l'intervalle qui les sépare.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0062",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "201-D01",
+   "enonce": "Les deux électroencéphalogrammes confirment la mort encéphalique et le procès-verbal de décès est signé. Un prélèvement d'organes est envisagé. Quel registre doit obligatoirement être interrogé avant toute procédure de prélèvement ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "registre national des refus",
+     "le registre national des refus",
+     "Registre National des Refus",
+     "registre national des refus (RNR)",
+     "RNR",
+     "le RNR"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-201-05",
+    "rang": "A",
+    "libelle": "Connaître les grands principes de la loi de bio-éthique concernant le don d'organe"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les personnes opposées au prélèvement peuvent inscrire leur refus de leur vivant sur un registre géré par l'Agence de la biomédecine. Ce registre est interrogé avant toute procédure de prélèvement.",
+   "raisonnement": "Le consentement est présumé : la première démarche est de rechercher une opposition enregistrée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0063",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "201-D01",
+   "enonce": "Le registre national des refus ne contient aucune inscription au nom de M. D. Sa compagne et sa sœur rapportent qu'il leur avait clairement dit, à plusieurs reprises, qu'il refusait tout prélèvement. La compagne ajoute qu'elle-même y serait favorable. Quelle est la conduite à tenir ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prélèvement au titre du consentement présumé, faute d'inscription au registre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'inscription au registre n'est pas le seul moyen de s'opposer : un témoignage oral transmis aux proches compte."
+    },
+    {
+     "l": "B",
+     "t": "prélèvement après accord écrit de la compagne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les proches témoignent de la volonté du défunt et ne donnent pas leur propre consentement."
+    },
+    {
+     "l": "C",
+     "t": "abandon du prélèvement, avec signature par les proches d'un document attestant le refus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le refus rapporté par les proches s'impose, et ceux qui le rapportent signent un document officiel."
+    },
+    {
+     "l": "D",
+     "t": "abandon du prélèvement seulement si un refus écrit de sa main est retrouvé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'opposition peut être exprimée par un témoignage oral ou écrit transmis aux proches."
+    },
+    {
+     "l": "E",
+     "t": "saisine du président du tribunal judiciaire pour trancher",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce magistrat intervient pour recueillir le consentement du donneur vivant."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-10",
+    "rang": "A",
+    "libelle": "Connaître les principes éthiques et légaux en matière de don d'organes"
+   },
+   "hors_objectifs": null,
+   "contexte": "Depuis le 1er janvier 2017, tout défunt en mort encéphalique est donneur par défaut, sauf inscription au registre national des refus ou témoignage oral ou écrit transmis aux proches. Si le médecin ignore la volonté du défunt, il recueille leur témoignage.",
+   "raisonnement": "Il faut distinguer la volonté du défunt, qui décide, de l'avis personnel d'un proche, qui n'a pas de valeur de consentement.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0064",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "201-D01",
+   "enonce": "Le prélèvement n'est pas réalisé. Le lendemain, un étudiant du service vous interroge sur les règles applicables au don à partir d'un donneur décédé. Lesquelles retenez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "consentement présumé en l'absence de refus exprimé de son vivant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Toute personne n'ayant pas fait connaître son refus est considérée comme donneur."
+    },
+    {
+     "l": "B",
+     "t": "séparation entre l'équipe constatant la mort et l'équipe de greffe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les médecins qui constatent la mort et ceux qui prélèvent ou greffent appartiennent à des équipes et services distincts."
+    },
+    {
+     "l": "C",
+     "t": "consentement propre des proches en l'absence de refus connu",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les proches rapportent la volonté du défunt et ne consentent pas à sa place."
+    },
+    {
+     "l": "D",
+     "t": "inscription préalable du défunt sur un registre des donneurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le registre national recense les refus, et aucune démarche n'est nécessaire pour être donneur."
+    },
+    {
+     "l": "E",
+     "t": "levée de l'anonymat à la demande de la famille du donneur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'anonymat entre le donneur et le receveur est un principe de la loi."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-10",
+    "rang": "A",
+    "libelle": "Connaître les principes éthiques et légaux en matière de don d'organes"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le don d'organes repose sur le consentement présumé, la gratuité et l'anonymat. La séparation des équipes qui constatent la mort et de celles qui prélèvent ou greffent protège le donneur.",
+   "raisonnement": "Deux confusions sont fréquentes : attribuer aux proches un pouvoir de consentement et imaginer un registre des donneurs.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0065",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "201-D02",
+   "enonce": "M. K. vous demande ce que lui apporterait une greffe à partir d'un donneur vivant, par rapport à un donneur décédé. Quels avantages pouvez-vous lui annoncer ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "greffe possible avant la dialyse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le don du vivant rend possible une greffe préemptive."
+    },
+    {
+     "l": "B",
+     "t": "meilleure survie du greffon à long terme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. À 10 ans, la survie du greffon rénal est d'environ 74 % avec un donneur vivant contre environ 58 % avec un donneur décédé."
+    },
+    {
+     "l": "C",
+     "t": "attente de la greffe réduite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le don du vivant réduit l'attente du receveur."
+    },
+    {
+     "l": "D",
+     "t": "absence de traitement immunosuppresseur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans immunosuppression, le rejet est inéluctable ; le don du vivant n'en dispense pas ici."
+    },
+    {
+     "l": "E",
+     "t": "suppression du suivi spécialisé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement augmente le risque d'infections et de tumeurs, ce qui impose un suivi spécialisé."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-11",
+    "rang": "A",
+    "libelle": "Connaître les modalités de prise en charge du donneur vivant"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le donneur vivant représente environ 15 % des greffes rénales. Il permet une greffe préemptive, réduit l'attente, améliore la survie du greffon et autorise une préparation spécifique du receveur.",
+   "raisonnement": "Les bénéfices portent sur le délai et les résultats, mais ne modifient pas la nécessité d'immunosuppression et de surveillance.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0066",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "201-D02",
+   "enonce": "Mme L. entre dans le cercle légal des donneurs et l'évaluation médicale ne retrouve aucune contre-indication. Elle demande quelles démarches la protègent avant le prélèvement. Quelles sont les 2 instances qui doivent respectivement autoriser le prélèvement et recueillir son consentement ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "comité donneurs vivants",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il autorise ou non le prélèvement et vérifie que la personne est libre de sa décision."
+    },
+    {
+     "l": "B",
+     "t": "registre national des refus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il recense les oppositions au prélèvement après la mort et n'autorise pas un don du vivant."
+    },
+    {
+     "l": "C",
+     "t": "président du tribunal judiciaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il vérifie que le consentement est libre et éclairé et que le don est conforme à la loi."
+    },
+    {
+     "l": "D",
+     "t": "Établissement français des greffes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Créé par la loi de 1994, il n'est pas l'instance qui autorise ou recueille le consentement d'un donneur vivant."
+    },
+    {
+     "l": "E",
+     "t": "gestionnaire de la liste nationale d'attente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La liste concerne l'inscription des receveurs et non le consentement du donneur."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-201-11",
+    "rang": "A",
+    "libelle": "Connaître les modalités de prise en charge du donneur vivant"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le donneur vivant est protégé par plusieurs étapes : évaluation médicale par l'équipe de greffe, autorisation par le comité donneurs vivants, vérification du consentement par le président du tribunal judiciaire, puis suivi annuel.",
+   "raisonnement": "La personne qui donne s'expose à un risque sans bénéfice médical personnel, d'où un double contrôle, par un comité et par un magistrat.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0067",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "201-D02",
+   "enonce": "Le bilan immunologique montre que Mme L. est de groupe sanguin A positif et M. K. de groupe O négatif. Concernant cette différence de groupes, quelle proposition est exacte ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "contre-indication définitive en raison de l'incompatibilité ABO",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les greffes ABO-incompatibles sont possibles dans certaines circonstances, surtout avec un donneur vivant."
+    },
+    {
+     "l": "B",
+     "t": "greffe envisageable après préparation spécifique du receveur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le don du vivant permet de préparer le receveur à une greffe ABO-incompatible."
+    },
+    {
+     "l": "C",
+     "t": "greffe envisageable après préparation spécifique de la donneuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La préparation porte sur le receveur et non sur le donneur."
+    },
+    {
+     "l": "D",
+     "t": "contre-indication liée à la différence de rhésus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rhésus n'est pas pris en compte en transplantation."
+    },
+    {
+     "l": "E",
+     "t": "greffe sans préparation si le typage HLA est compatible",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La compatibilité HLA ne supprime pas l'incompatibilité ABO, qui nécessite une préparation du receveur."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-11",
+    "rang": "A",
+    "libelle": "Connaître les modalités de prise en charge du donneur vivant"
+   },
+   "hors_objectifs": null,
+   "contexte": "La compatibilité ABO et HLA est recherchée, tandis que le rhésus est ignoré. Une greffe ABO-incompatible est possible dans certaines circonstances, après préparation du receveur.",
+   "raisonnement": "Ici le receveur de groupe O et la donneuse de groupe A sont ABO-incompatibles. La différence de rhésus est une donnée sans importance.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0068",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "201-D02",
+   "enonce": "La greffe a été réalisée avec succès après préparation de M. K. Trois semaines plus tard, Mme L. va bien. Quel suivi la loi prévoit-elle pour elle ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aucun suivi après la cicatrisation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un suivi du donneur vivant est prévu par la loi."
+    },
+    {
+     "l": "B",
+     "t": "suivi limité à la première année",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le suivi prévu est annuel et ne se limite pas à la première année."
+    },
+    {
+     "l": "C",
+     "t": "suivi annuel",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La loi de 2004 a instauré un suivi annuel des donneurs vivants."
+    },
+    {
+     "l": "D",
+     "t": "suivi tous les 5 ans",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rythme prévu est annuel."
+    },
+    {
+     "l": "E",
+     "t": "suivi uniquement en cas de symptôme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le suivi est organisé chaque année, indépendamment de la survenue de symptômes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-201-11",
+    "rang": "A",
+    "libelle": "Connaître les modalités de prise en charge du donneur vivant"
+   },
+   "hors_objectifs": null,
+   "contexte": "La loi de bioéthique de 2004 a instauré le suivi annuel des donneurs vivants. La loi de 2011 a prévu leur protection sociale.",
+   "raisonnement": "Le suivi est une mesure de protection légale, à rythme fixe.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0069",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "201-D03",
+   "enonce": "Quel examen immunologique devez-vous obtenir juste avant la greffe pour vérifier qu'elle n'est pas contre-indiquée ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "cross-match",
+     "crossmatch",
+     "cross match",
+     "le cross-match",
+     "un cross-match",
+     "épreuve de cross-match",
+     "test de cross-match"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-201-03",
+    "rang": "B",
+    "libelle": "Connaître les principales règles de compatibilité immunologique nécessaire pour envisager une transplantation d'organe : groupe sanguin et tissulaire (HLA)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cross-match met en présence les lymphocytes du donneur, le sérum du receveur et du complément. Une lyse définit un cross-match positif, qui contre-indique la greffe rénale.",
+   "raisonnement": "Cette patiente a été exposée à des événements immunisants. Le test réalisé juste avant la greffe recherche des anticorps cytotoxiques dirigés contre ce donneur précis.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0070",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "201-D03",
+   "enonce": "Le cross-match est négatif. Mme R. a des anticorps anti-HLA non dirigés contre ce donneur et son risque immunologique est jugé élevé. Aucune autre particularité ne justifie une alternative au schéma de référence. Quels sont les 4 immunosuppresseurs à retenir pour l'induction et l'entretien initial ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "anticorps polyclonaux anti-lymphocytaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cette induction déplétant les lymphocytes T est destinée aux receveurs à haut risque immunologique."
+    },
+    {
+     "l": "B",
+     "t": "basiliximab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet anticorps anti-CD25 n'est pas déplétant ; en cas de haut risque immunologique, les anticorps polyclonaux sont retenus."
+    },
+    {
+     "l": "C",
+     "t": "tacrolimus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'anticalcineurine préférée dans le schéma d'entretien de référence."
+    },
+    {
+     "l": "D",
+     "t": "ciclosporine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans le schéma de référence, le tacrolimus est préféré à la ciclosporine."
+    },
+    {
+     "l": "E",
+     "t": "acide mycophénolique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le mycophénolate est l'antimétabolite du schéma de référence."
+    },
+    {
+     "l": "F",
+     "t": "azathioprine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet antimétabolite ne fait pas partie du schéma d'entretien de référence."
+    },
+    {
+     "l": "G",
+     "t": "sirolimus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les inhibiteurs de mTOR sont une alternative, notamment pour limiter la néphrotoxicité des anticalcineurines."
+    },
+    {
+     "l": "H",
+     "t": "évérolimus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet inhibiteur de mTOR relève d'un schéma alternatif."
+    },
+    {
+     "l": "I",
+     "t": "bélatacept",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet inhibiteur de la costimulation est une alternative aux anticalcineurines, non retenue ici."
+    },
+    {
+     "l": "J",
+     "t": "corticoïdes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils complètent le schéma d'entretien de référence."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-201-08",
+    "rang": "B",
+    "libelle": "Connaître les principales classes d'immunosuppresseurs utilisés en transplantation d'organe"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'induction apporte une immunosuppression forte les premiers jours. L'entretien de référence associe une anticalcineurine (plutôt le tacrolimus), le mycophénolate et les corticoïdes.",
+   "raisonnement": "Le risque immunologique élevé oriente le choix de l'induction. L'absence de motif d'alternative impose le trio de référence.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0071",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "201-D03",
+   "enonce": "La greffe est réalisée sous anticorps polyclonaux puis tacrolimus, acide mycophénolique et corticoïdes. Le greffon fonctionne et vous préparez la sortie. Quels sont les 4 éléments à retenir pour sécuriser le traitement au long cours ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "poursuite du traitement sans interruption",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le traitement immunosuppresseur ne doit jamais être arrêté."
+    },
+    {
+     "l": "B",
+     "t": "arrêt après un an de fonction stable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une fonction stable n'autorise pas l'arrêt, car le rejet serait inéluctable sans immunosuppression."
+    },
+    {
+     "l": "C",
+     "t": "dosages sanguins du tacrolimus",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les molécules à marge thérapeutique étroite nécessitent un suivi des concentrations sanguines."
+    },
+    {
+     "l": "D",
+     "t": "dosages arrêtés après le sixième mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les dosages se poursuivent, mensuels de 7 à 12 mois puis tous les 1 à 4 mois."
+    },
+    {
+     "l": "E",
+     "t": "recherche d'interactions via le CYP3A4",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les inhibiteurs et inducteurs enzymatiques exposent à des interactions."
+    },
+    {
+     "l": "F",
+     "t": "automédication libre par inducteurs enzymatiques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les inducteurs enzymatiques interagissent avec le traitement par le CYP3A4."
+    },
+    {
+     "l": "G",
+     "t": "suivi spécialisé infectieux et tumoral",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le traitement augmente le risque de complications infectieuses et tumorales."
+    },
+    {
+     "l": "H",
+     "t": "surveillance différée de 48 heures si infection",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Tout tableau infectieux doit être expertisé sans délai."
+    },
+    {
+     "l": "I",
+     "t": "interruption spontanée en cas de fièvre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La patiente ne doit pas arrêter son traitement ; l'infection doit être expertisée sans délai."
+    },
+    {
+     "l": "J",
+     "t": "ajout de ciclosporine au tacrolimus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'entretien associe des familles différentes, et ces deux molécules sont des anticalcineurines."
+    },
+    {
+     "l": "K",
+     "t": "adaptation des doses sur la seule clinique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'adaptation s'appuie sur le suivi pharmacologique des concentrations sanguines."
+    },
+    {
+     "l": "L",
+     "t": "suivi biologique annuel dès la sortie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les contrôles ont lieu toutes les 1 à 2 semaines pendant les 4 à 6 premiers mois."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-201-08",
+    "rang": "B",
+    "libelle": "Connaître les principales classes d'immunosuppresseurs utilisés en transplantation d'organe"
+   },
+   "hors_objectifs": null,
+   "contexte": "La sécurité au long cours repose sur la poursuite continue du traitement, le suivi des concentrations, la prévention des interactions et un suivi spécialisé des risques infectieux et tumoraux.",
+   "raisonnement": "Il faut écarter toute proposition qui interrompt le traitement, espace trop la surveillance ou ignore les interactions.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0072",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "201-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "réaliser une biopsie du greffon",
+    "information": "une protéinurie est apparue et se confirme",
+    "echelle": "examen",
+    "panel": [
+     0,
+     0,
+     0,
+     3,
+     17
+    ]
+   },
+   "objectif": {
+    "code": "OIC-201-08",
+    "rang": "B",
+    "libelle": "Connaître les principales classes d'immunosuppresseurs utilisés en transplantation d'organe"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez le greffé rénal, la biopsie du greffon est indiquée en cas de dégradation inexpliquée de la fonction ou de protéinurie. La fonction stable et l'absence de protéinurie ne l'imposent pas au départ.",
+   "raisonnement": "L'apparition d'une protéinurie constitue à elle seule une indication de biopsie, même avec une fonction stable : l'examen devient nettement plus utile.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0073",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "201-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "prescrire un scanner thoracique à faible dose annuel",
+    "information": "il fume un paquet par jour depuis 25 ans",
+    "echelle": "examen",
+    "panel": [
+     0,
+     0,
+     0,
+     2,
+     18
+    ]
+   },
+   "objectif": {
+    "code": "OIC-201-08",
+    "rang": "B",
+    "libelle": "Connaître les principales classes d'immunosuppresseurs utilisés en transplantation d'organe"
+   },
+   "hors_objectifs": null,
+   "contexte": "La surveillance du greffé rénal comporte un scanner thoracique à faible dose annuel en cas de tabagisme. Le traitement immunosuppresseur augmente par ailleurs le risque de complications tumorales.",
+   "raisonnement": "La consommation de tabac était inconnue. Sa mise en évidence remplit la condition qui justifie cet examen, qui devient nettement plus utile.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "201-0074",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "201-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "examiner la peau tous les 3 à 6 mois plutôt qu'une fois par an",
+    "information": "son père est diabétique",
+    "echelle": "examen",
+    "panel": [
+     1,
+     1,
+     17,
+     1,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-201-08",
+    "rang": "B",
+    "libelle": "Connaître les principales classes d'immunosuppresseurs utilisés en transplantation d'organe"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'examen cutané du greffé rénal est annuel, et rapproché tous les 3 à 6 mois en cas d'antécédent de cancer cutané. L'antécédent familial est un facteur de risque de diabète après transplantation.",
+   "raisonnement": "L'information concerne le risque de diabète et non le risque cutané. Elle ne modifie pas l'utilité de rapprocher les examens de la peau.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "201-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
