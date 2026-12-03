@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thalamus</title>
-<meta name="description" content="Thalamus : les 367 items des EDN, une fiche et des questions pour chacun, révisés à J1, J7 et J30. Gratuit, sans installation.">
+<meta name="description" content="Les 367 items des EDN, une fiche et des questions pour chacun, avec des révisions qui reviennent au bon moment. Gratuit, par Sleeping Room.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thalamus">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://thalamusedn.fr/">
+<meta property="og:title" content="Thalamus · Une fiche et des questions pour chaque item des EDN">
+<meta property="og:description" content="Les 367 items des EDN, une fiche et des questions pour chacun, avec des révisions qui reviennent au bon moment. Gratuit, par Sleeping Room.">
+<meta property="og:image" content="https://thalamusedn.fr/accueil/partage.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thalamus : une fiche et des questions pour chaque item des EDN">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#213a73">
 <link rel="icon" href="data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 64 64' aria-hidden='true'%3E%3Cellipse cx='23' cy='32' rx='12.5' ry='20' transform='rotate(-14 23 32)' fill='%23213A73'/%3E%3Cellipse cx='41' cy='32' rx='12.5' ry='20' transform='rotate(14 41 32)' fill='%23A9B6CC'/%3E%3C/svg%3E">
 <link rel="preload" href="polices/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -850,6 +862,12 @@ mark.hl.noted::after{content:"✎";font-size:.72em;vertical-align:super;margin-l
 .soon-tr .soon-tr-syn{display:flex;align-items:center;min-height:44px}
 .soon-tr .soon-tr-go{margin-top:auto;padding-top:6px;color:var(--bar);font-weight:700}
 @media (max-width:860px){.soon-tries{grid-template-columns:1fr}}
+/* L'écran d'épreuve reste en couleurs claires : ses algorithmes aussi, même en thème sombre (03/12). */
+:root .exam .fa-n.s-diagnostic{background:#dbe8f8;border-color:#a9c2e6;color:#16213a}
+:root .exam .fa-n.s-action{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink)}
+:root .exam .fa-n.s-urgence{background:#fbe4e4;border-color:#a8322d;color:var(--ink)}
+:root .exam .fa-n.s-question{background:var(--surface);border-color:var(--bar);color:var(--ink)}
+:root .exam .fa-n.s-info{background:var(--surface);color:var(--ink-2)}
 @media print{mark.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fsec-act,.fa-tb,.fa-pop{display:none!important}}
 .fsec{font-size:calc(15.5px*var(--tz,1))}.fsec h2{font-size:calc(19px*var(--tz,1))}.fsec h3{font-size:calc(15.5px*var(--tz,1))}.ftable table{font-size:calc(14.5px*var(--tz,1))}
 .xenonce,.xbloc p,.xtcs p{font-size:calc(15px*var(--tz,1))}.xprops .pb{font-size:calc(1em*var(--tz,1))}.xctx p{font-size:calc(1em*var(--tz,1))}
@@ -2093,7 +2111,7 @@ function landView(card){
     h("section",{class:"land-band"},
       h("div",{class:"t-eyebrow"},"Un projet Sleeping Room"),
       h("h1",{},"Thalamus arrive bientôt."),
-      h("p",{class:"land-lead"},"Une fiche et des questions pour chaque item des EDN, qui reviennent au bon moment. La bêta ouvre en avant-première, sur invitation."),
+      h("p",{class:"land-lead"},"Pour chaque item des EDN, une fiche et des questions, avec des révisions qui reviennent au bon moment. La bêta ouvre en avant-première, sur invitation."),
       h("div",{class:"land-go"},h("button",{class:"t-btn light",type:"button",onclick:function(){landGo("place")}},"Demander ma place"),h("button",{class:"t-btn line",type:"button",onclick:landCode},"J'ai un code d'accès")),
       h("p",{class:"land-try"},"En attendant, ",h("button",{class:"linkb soon-login",type:"button",onclick:function(){landGo("essayer")}},"essaie Thalamus sans compte")," · Déjà un compte ? ",h("button",{class:"linkb soon-login",type:"button",onclick:landLogin},"Me connecter"))),
     h("div",{class:"land-prevs"},
@@ -2125,7 +2143,7 @@ function landView(card){
     h("section",{class:"land-free"},
       h("div",{class:"land-free-big"},"0 €"),
       h("div",{class:"land-free-t"},h("h2",{},"Gratuit, pour tous les étudiants."),
-        h("p",{},"Thalamus est un projet de Sleeping Room, une initiative à but non lucratif pensée par des étudiants, pour des étudiants. Tu auras accès à tout, dès la création de ton compte."),
+        h("p",{},"Thalamus est un projet de Sleeping Room, une initiative à but non lucratif menée par des étudiants. Tu auras accès à tout, dès la création de ton compte."),
         h("ul",{},h("li",{},"Toutes les fiches et toutes les questions"),h("li",{},"Aucun abonnement, aucune publicité"),h("li",{},"Aucune carte bancaire demandée")))),
     h("section",{class:"land-sec"},synExplain("land")),
     h("section",{class:"land-sec"},
@@ -5051,31 +5069,31 @@ function synapseView(){var co=!!sbSes();
   function way(t,p,steps){return h("article",{class:"syn-way"},h("h3",{},t),h("p",{},p),h("ol",{},steps.map(function(x){return h("li",{},x)})))}
   return h("div",{class:"land syn-page"},
     h("section",{class:"land-band"},synLogo(88,true),h("div",{class:"t-eyebrow"},"La façon d'apprendre de Thalamus"),h("h1",{},"Synapse"),
-      h("p",{class:"land-lead"},"Lis un bloc. Réponds. Passe au suivant. Une façon d'apprendre un item où tu ne relis jamais sans te tester."),
+      h("p",{class:"land-lead"},"Tu lis un court passage de la fiche, puis tu réponds à ses questions sans le cours sous les yeux. Et ainsi de suite jusqu'à la fin de l'item."),
       h("div",{class:"land-go"},go,h("a",{class:"t-btn line",href:"#essai"},"Essayer des questions"))),
     h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Le principe"),h("h2",{},"Un objectif de connaissance à la fois."),
-      h("p",{},"Le programme des EDN fixe, pour chaque item, des objectifs de connaissance de rang A ou B. Chaque fiche Thalamus est découpée selon ces objectifs : Synapse te fait traverser l'item objectif par objectif. Tu lis le bloc qui traite l'objectif, puis tu réponds tout de suite à ses questions, sans le cours sous les yeux.")),synExplain(true)),
+      h("p",{},"Le programme des EDN fixe, pour chaque item, des objectifs de connaissance de rang A ou B. Chaque fiche Thalamus est découpée selon ces objectifs : Synapse avance dans l'item objectif par objectif. Tu lis le bloc qui traite l'objectif, puis tu réponds tout de suite à ses questions, sans le cours sous les yeux.")),synExplain(true)),
     h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"Un exemple"),h("h2",{},"Item 161, infections urinaires."),
       h("p",{},"Voici un passage de Synapse sur un objectif de rang A de l'item 161. Tu lis le bloc, tu réponds, tu vois la correction, puis tu passes à l'objectif suivant.")),synExemple()),
-    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"La méthode"),h("h2",{},"Pourquoi ça marche."),
-      h("p",{},"Synapse s'appuie sur des principes bien établis en sciences de l'apprentissage.")),
+    h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"La méthode"),h("h2",{},"Pourquoi cette méthode ?"),
+      h("p",{},"Elle repose sur des résultats connus de la recherche sur la mémoire.")),
       h("div",{class:"syn-whys"},
-        why("Se tester","Retrouver vaut mieux que relire","Chercher la réponse dans ta mémoire consolide l'information bien plus qu'une relecture, qui donne une illusion de maîtrise. Ici, chaque bloc lu est aussitôt mis à l'épreuve."),
-        why("Corriger","L'erreur corrigée tout de suite","Chaque proposition est expliquée dès ta réponse, et le bloc de cours reste à portée de main : une erreur ne s'installe pas."),
-        why("Découper","Des bouchées, pas un chapitre","Un objectif de connaissance à la fois, quelques lignes puis 1 à 4 questions. Ton attention ne décroche pas, et tu sais toujours où tu en es."),
+        why("Se tester","Se tester plutôt que relire","Chercher la réponse dans ta mémoire t'aide bien plus à retenir qu'une relecture, qui donne l'impression de savoir. Ici, chaque bloc lu est suivi de questions."),
+        why("Corriger","L'erreur corrigée tout de suite","Chaque proposition est expliquée dès ta réponse, et tu peux rouvrir le bloc de cours : tu corriges une erreur avant de la retenir."),
+        why("Découper","Des passages courts","Un objectif de connaissance à la fois, quelques lignes puis 1 à 4 questions. C'est plus facile de rester concentré, et tu sais toujours où tu en es."),
         why("Espacer","Ce que tu rates revient","Les objectifs ratés ou fragiles reviennent dans tes séances suivantes, et tes révisions espacées reprennent l'item ensuite."))),
     h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"À ta façon"),h("h2",{},"Deux façons de suivre Synapse."),
       h("p",{},"Les questions sont les mêmes. Seul le moment où tu lis change.")),
       h("div",{class:"syn-ways"},
-        way("Bloc par bloc","Pour découvrir un item, ou si ta concentration aime les formats courts.",["Lance Synapse sur un item, rangs A et B.","Lis le bloc affiché, puis « Passer aux questions ».","Réponds, lis la correction, passe au bloc suivant."]),
+        way("Bloc par bloc","Pour découvrir un item, ou si tu préfères avancer par petites étapes.",["Lance Synapse sur un item, rangs A et B.","Lis le bloc affiché, puis « Passer aux questions ».","Réponds, lis la correction, passe au bloc suivant."]),
         way("Fiche entière, puis QCM","Si tu préfères avoir une vue d'ensemble avant de te tester.",["Lis la fiche de haut en bas, à ton rythme.","En bas de la fiche : « Fiche lue ? Passe aux questions ».","Les questions suivent l'ordre de la fiche ; le bloc concerné est dans la correction."]))),
     h("section",{class:"land-sec"},h("div",{class:"land-head"},h("div",{class:"t-eyebrow"},"En pratique"),h("h2",{},"Tout l'item, rangs A et B."),
       h("p",{},"Les EDN interrogent les deux rangs : Synapse parcourt donc tout l'item. Si le temps presse, tu peux le lancer sur le seul rang A.")),
       h("div",{class:"land-go",style:"justify-content:center"},co?h("a",{class:"t-btn",href:"#entrainement/apprendre"},"Choisir un item"):h("a",{class:"t-btn",href:"#essai-synapse"},"Essayer Synapse sans compte"),h("a",{class:"t-btn ghost",href:"#fiche-essai"},"Lire une fiche"))))}
 function synExplain(compact){var steps=[
   ["bloc","Lis un bloc","Un seul objectif de connaissance : les quelques lignes de la fiche qui le traitent."],
-  ["q","Réponds sans le cours","Le bloc disparaît : 1 à 4 questions sur ce que tu viens de lire."],
-  ["ok","Correction immédiate","Chaque proposition expliquée, le bloc à portée de main pour vérifier."],
+  ["q","Réponds sans le cours","Le bloc est masqué, et 1 à 4 questions portent sur ce que tu viens de lire."],
+  ["ok","Correction immédiate","Chaque proposition est expliquée, et tu peux rouvrir le bloc pour vérifier."],
   ["next","Bloc suivant","Jusqu'au bout de l'item. Ce que tu rates revient dans tes séances."]];
   var I={bloc:'<rect x="6" y="6" width="68" height="44" rx="6" class="s-card"/><rect x="14" y="15" width="34" height="5" rx="2.5" class="s-ink"/><rect x="14" y="26" width="52" height="4" rx="2" class="s-soft"/><rect x="14" y="35" width="44" height="4" rx="2" class="s-soft"/>',
     q:'<rect x="6" y="6" width="68" height="44" rx="6" class="s-card"/><rect x="14" y="14" width="9" height="9" rx="2" class="s-box"/><rect x="28" y="16" width="36" height="5" rx="2.5" class="s-soft"/><rect x="14" y="31" width="9" height="9" rx="2" class="s-box"/><rect x="28" y="33" width="30" height="5" rx="2.5" class="s-soft"/>',
@@ -5084,8 +5102,8 @@ function synExplain(compact){var steps=[
   function ill(k){var d=h("span",{class:"syn-ill","aria-hidden":"true"});d.innerHTML='<svg viewBox="0 0 80 56" width="80" height="56">'+I[k]+'</svg>';return d}
   var ol=h("ol",{class:"syn-steps"},steps.map(function(x,i){return h("li",{},ill(x[0]),h("span",{class:"syn-n"},String(i+1)),h("b",{},x[1]),h("span",{class:"syn-t"},x[2]))}));
   if(compact===true)return h("div",{class:"syn compact"},ol);
-  return h("div",{class:"syn"+(compact==="land"?" land":"")},h("div",{class:compact==="land"?"land-head":"syn-head"},synMark(34),h("div",{class:"t-eyebrow"},"La façon d'apprendre de Thalamus"),h("h2",{},"Un bloc, ses questions, et ça s'ancre."),
-    h("p",{},"La fiche est découpée par objectif de connaissance, ceux du programme officiel. Tu lis le bloc d'un objectif, tu réponds aussitôt sans le cours sous les yeux, puis tu passes à l'objectif suivant. Te tester juste après avoir lu fixe mieux qu'une relecture, et des blocs courts gardent ton attention.")),ol,
+  return h("div",{class:"syn"+(compact==="land"?" land":"")},h("div",{class:compact==="land"?"land-head":"syn-head"},synMark(34),h("div",{class:"t-eyebrow"},"La façon d'apprendre de Thalamus"),h("h2",{},"Tu lis un passage, puis tu réponds tout de suite."),
+    h("p",{},"La fiche est découpée par objectif de connaissance, ceux du programme officiel. Tu lis le bloc d'un objectif, tu réponds aussitôt sans le cours sous les yeux, puis tu passes à l'objectif suivant. Répondre juste après avoir lu aide plus à retenir que relire, et des passages courts sont plus faciles à suivre.")),ol,
     h("p",{class:"syn-alt"},h("b",{},"Tu préfères lire toute la fiche d'abord ? "),"Aucun souci : les mêmes questions t'attendent en bas de chaque fiche."),h("a",{class:"syn-link",href:"#synapse"},"Découvrir la méthode Synapse ›"))}
 function synEnd(id){var ok=apprReady(id);var pa=null,pt=null;if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
