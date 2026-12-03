@@ -694,10 +694,12 @@ ol.plain{margin:0;padding-left:20px;line-height:1.7}
 .fpg-card+.fpg-card{margin-left:12px}
 .fpg-n{font-size:12.5px;font-weight:700;color:var(--bad);text-transform:uppercase;letter-spacing:.04em}
 .fpg-card .fpg-t{max-width:560px}
-.fpg-card:not(.vu) .fpg-t b{color:transparent;background:var(--line);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.fpg-card:not(.vu) .fpg-t b *{visibility:hidden}
-.fpg-card.vu .fpg-t b{background:var(--ok-soft);color:var(--ink);border-radius:3px;padding:0 2px}
+.fpg-card:not(.vu) .fpg-t b.gap{display:inline-block;width:6.5em;max-width:100%;height:1.15em;vertical-align:-.2em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--line);border-radius:4px}
+.fpg-card:not(.vu) .fpg-t b.gap~b.gap{display:none}
+.fpg-card:not(.vu) .fpg-t b.gap *{visibility:hidden}
+.fpg-card.vu .fpg-t b.gap{background:var(--ok-soft);color:var(--ink);border-radius:3px;padding:0 2px}
 .fpg-card.vu{border-top-color:var(--ok-bar)}
+.fpg-card.ret{border-top-color:var(--line-strong)}.fpg-card.ret .fpg-n{color:var(--ink-3)}
 .fpg-card.vu>.fpg-btns{display:none}
 .fpg-btns{display:flex;gap:10px;justify-content:center}
 .fpg-card.vf .fpg-a{margin:0;font-weight:600;max-width:560px}
@@ -2784,7 +2786,15 @@ function markBlocs(blocs){var last=null;(blocs||[]).forEach(function(b){if(b.typ
 function ficheParcours(b,path,X){return h("ol",{class:"fparc"},(b.items||[]).map(function(x,i){return h("li",{},h("span",{class:"fparc-n","aria-hidden":"true"},String(i+1)),leaf("div",{class:"fparc-t"},x.t,path+"/"+i,false,X))}))}
 /* Pièges : une carte à la fois, qu'on fait défiler (glisser, flèches, clavier). Deux formats par carte :
    - « Vrai ou faux » si l'élément a vf:{a: affirmation, v: true|false, c?: correction} ; la correction par défaut est le texte du piège ;
-   - sinon « mot caché » : les passages en gras sont masqués jusqu'au toucher. */
+   - sinon « trou » : un seul passage caché, le passage en gras qui suit « : », « = » ou « → » (côté réponse), s'il fait au plus 60 signes
+     et la moitié du texte (pgGap) ; le gras des fiches sert à souligner, pas à faire des trous : sans passage de ce type, la carte est « à retenir ».
+   Le trou a une largeur fixe, pour ne pas souffler la longueur de la réponse. */
+function pgGap(t){var b=boldRanges(t,false),n=b.plain.length;
+  for(var k=0;k<b.R.length;k++){var r=b.R[k],w=r[1]-r[0];if(!r[0]||w>60||w>n/2)continue;
+    if(/[:=→⇒]$/.test(b.plain.slice(0,r[0]).replace(/\s+$/,"")))return r}return null}
+/* Marque comme trou les <b> du rendu qui tombent dans la plage r du texte (un passage peut être coupé en plusieurs <b> par un surlignage). */
+function pgMark(el,r){var off=0,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){var b=n.parentElement&&n.parentElement.closest("b");if(b&&el.contains(b)&&off>=r[0]&&off<r[1])b.classList.add("gap");off+=n.nodeValue.length}}
 function fichePieges(b,path,X){var cards=LS.get("edn-pieges-cartes",true)!==false;var items=b.items||[];
   var toggle=h("button",{class:"btn sm ghost",onclick:function(){LS.set("edn-pieges-cartes",!cards);render()}},cards?"Voir en liste":"Voir en cartes");
   if(!cards)return h("div",{class:"fpg"},h("div",{class:"fpg-bar"},h("span",{class:"grow"}),toggle),
@@ -2794,13 +2804,14 @@ function fichePieges(b,path,X){var cards=LS.get("edn-pieges-cartes",true)!==fals
   function upd(){count.textContent=(cur+1)+" / "+items.length;var k=Object.keys(res);var ok=k.filter(function(x){return res[x]}).length;
     score.textContent=k.length?ok+" juste"+(ok>1?"s":"")+" sur "+k.length:"";prev.disabled=cur===0;next.disabled=cur===items.length-1}
   function card(x,i){var vf=x.vf&&x.vf.a?x.vf:null;var c=h("div",{class:"fpg-card"+(vf?" vf":""),role:"group","aria-roledescription":"carte","aria-label":"Piège "+(i+1)+" sur "+items.length});
-    var head=h("div",{class:"fpg-n"},vf?"Vrai ou faux ?":"Piège "+(i+1)+" · retrouve le mot caché");
+    var gap=vf?null:pgGap(x.t);
+    var head=h("div",{class:"fpg-n"},vf?"Vrai ou faux ?":gap?"Piège "+(i+1)+" · trouve ce qui est caché":"Piège "+(i+1)+" · à retenir");
     if(vf){var corr=leaf("div",{class:"fpg-t"},x.vf.c||x.t,path+"/"+i+(x.vf.c?"/vf":""),false,x.vf.c?null:X);
       var verdict=h("div",{class:"fpg-verdict"});var back=h("div",{class:"fpg-back"},verdict,corr);
       var ans=function(rep){var good=rep===!!vf.v;res[i]=good;c.classList.add("vu",good?"ok":"ko");verdict.textContent=(good?"Bien vu. ":"Non. ")+"C'est "+(vf.v?"vrai":"faux")+".";upd()};
       c.append(head,h("p",{class:"fpg-a"},rich(vf.a)),h("div",{class:"fpg-btns"},h("button",{class:"btn sm navy",onclick:function(){ans(true)}},"Vrai"),h("button",{class:"btn sm navy",onclick:function(){ans(false)}},"Faux")),back);return c}
-    var hasB=/\*\*[^*]+\*\*/.test(x.t||"");if(!hasB)c.classList.add("vu");
-    c.append(head,leaf("div",{class:"fpg-t"},x.t,path+"/"+i,false,X),hasB?h("div",{class:"fpg-btns"},h("button",{class:"btn sm navy",onclick:function(){c.classList.add("vu")}},"Révéler")):null);return c}
+    var txt=leaf("div",{class:"fpg-t"},x.t,path+"/"+i,false,X);if(gap)pgMark(txt,gap);else c.classList.add("vu","ret");
+    c.append(head,txt);if(gap)c.append(h("div",{class:"fpg-btns"},h("button",{class:"btn sm navy",onclick:function(){c.classList.add("vu")}},"Révéler")));return c}
   var track=h("div",{class:"fpg-track",tabindex:"0","aria-label":"Pièges classiques, une carte à la fois"},items.map(card));
   function go(i){cur=Math.max(0,Math.min(items.length-1,i));track.scrollTo({left:track.clientWidth*cur,behavior:"smooth"});upd()}
   var prev=h("button",{class:"btn sm ghost fpg-arr","aria-label":"Piège précédent",onclick:function(){go(cur-1)}},"‹");
