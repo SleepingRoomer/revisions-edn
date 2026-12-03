@@ -1377,6 +1377,37 @@ body.fiche-full .fr-toc{top:18px;max-height:calc(100vh - 36px)}
 }
 @media (min-width:1200px){.fr-grid:not(.notoc){grid-template-columns:270px minmax(0,1fr)}}
 @media (min-width:901px) and (max-height:820px){.fr-toc{font-size:12.5px}.fr-toc a{padding:3px 8px}.fr-toc-t{margin-bottom:2px}}
+/* Flashcards */
+.fc-pickb{position:relative;border-radius:10px;outline:1.5px dashed transparent;outline-offset:4px;cursor:pointer;transition:outline-color .12s,background .12s}
+.fc-pickb:hover,.fc-pickb:focus-visible{outline-color:var(--accent);background:var(--salmon-soft)}
+.fc-pickl{position:absolute;top:-10px;right:0;font-size:12px;font-weight:700;color:var(--surface);background:var(--accent);border-radius:999px;padding:2px 9px;opacity:0;transition:opacity .12s;pointer-events:none}
+.fc-pickb:hover .fc-pickl,.fc-pickb:focus-visible .fc-pickl{opacity:1}
+@media (hover:none){.fc-pickb{outline-color:var(--line-strong)}.fc-pickl{opacity:1}}
+.fc-hint{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;margin:0 0 18px;border-radius:14px;background:var(--salmon-soft);font-size:14.5px}
+@media (max-width:720px){.fr-bar>.btn.fc-tg{display:inline-flex}}
+.fc-ed{max-width:620px}.fc-ed .mb{display:flex;flex-direction:column;gap:12px;max-height:70vh;overflow:auto}.fc-ed .mf{display:flex;justify-content:flex-end;gap:8px;padding:0 18px 16px}
+.fc-pane{display:flex;flex-direction:column;gap:10px}.fc-pane[hidden],.fc-lab[hidden]{display:none}
+.fc-prev{font-weight:400;font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:280px;overflow:auto;background:var(--surface-2)}
+.fc-lab{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13.5px}.fc-lab textarea,.fc-lab input{font-weight:400;font-size:15px;width:100%;box-sizing:border-box}
+.fc-err{color:var(--bad);font-size:14px}.fc-err:empty{display:none}
+.fc-count{display:flex;gap:16px;justify-content:center;font-size:14px;font-weight:700}.fc-count .n{color:var(--accent)}.fc-count .l{color:var(--mid)}.fc-count .r{color:var(--ok)}
+.fc-card{padding:22px 26px;min-height:220px;font-size:17px;line-height:1.55}
+.fc-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--ink-2);margin-bottom:14px}
+.fc-q{font-weight:600}.fc-q p,.fc-txt p{margin:0 0 .6em}.fc-sep{border:0;border-top:1px solid var(--line);margin:18px 0}
+.fc-html img{max-width:100%;height:auto;border-radius:6px}.fc-html table{border-collapse:collapse}.fc-html td,.fc-html th{border:1px solid var(--line);padding:4px 8px}
+.fc-hole{display:inline-block;padding:0 8px;border-radius:6px;background:var(--sky);color:var(--sky-ink);font-weight:700}
+.fc-ans{padding:0 4px;border-radius:4px;background:var(--salmon-soft);color:var(--salmon-ink);font-weight:700}
+.fc-extra{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px}
+.fc-fiche>*:first-child{margin-top:0}
+.fc-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fc-g{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);cursor:pointer;font:inherit;color:var(--ink)}
+.fc-g b{font-size:15px}.fc-g small{color:var(--ink-2);font-size:13px}.fc-g kbd,.fc-show kbd{font-size:11px;opacity:.6;font-family:inherit}
+.fc-g.bad{border-color:var(--bad-bar)}.fc-g.mid{border-color:var(--mid)}.fc-g.ok{border-color:var(--ok-bar)}.fc-g.easy{border-color:var(--accent)}
+.fc-g:hover{background:var(--surface-2)}
+.fc-show{grid-column:1/-1;justify-self:center;gap:10px}
+.fc-how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.fc-crow{gap:12px}.fc-crow .linkb{flex:none}
+@media (max-width:520px){.fc-grades{grid-template-columns:1fr 1fr}.fc-card{padding:18px}.fc-g kbd{display:none}}
 </style>
 </head>
 <body>
@@ -1898,6 +1929,7 @@ function render(){var r=route();var exam=r.tab==="epreuve"||r.tab==="correction"
   else if(r.tab==="planning")view=planningView();
   else if(r.tab==="colleges")view=collegesView();
   else if(r.tab==="carnet")view=carnetView();
+  else if(r.tab==="cartes")view=fcView(r.arg);
   else if(r.tab==="nouvelle")view=ficheFormView(r.arg);
   else if(r.tab==="preparer")view=prepView(r.arg);
   else view=homeView();
@@ -2835,7 +2867,8 @@ function selToolbar(id){if(FA.pop)return;var info=selInfo();if(FA.tb){FA.tb.remo
     faClose();annSave(id,list);if(note)setTimeout(function(){var el=document.querySelector('mark[data-a="'+a.id+'"]');if(el)annPop(a,el,true)},30)}
   var tb=h("div",{class:"fa-tb",role:"toolbar","aria-label":"Annoter la sélection",onmousedown:function(ev){ev.preventDefault()}},
     HLC.map(function(c){return h("button",{class:"fa-dot c-"+c[0],type:"button",title:"Surligner en "+c[1].toLowerCase(),"aria-label":"Surligner en "+c[1].toLowerCase(),onclick:function(){mk(c[0],false)}})}),
-    h("button",{class:"fa-btn",type:"button",onclick:function(){mk("j",true)}},"Commenter"));
+    h("button",{class:"fa-btn",type:"button",onclick:function(){mk("j",true)}},"Commenter"),
+    tool("flashcards")?h("button",{class:"fa-btn",type:"button",onclick:function(){try{window.getSelection().removeAllRanges()}catch(e){}faClose();fcFromSel(id,info)}},"Flashcard"):null);
   document.body.append(tb);FA.tb=tb;var w=tb.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,info.rect.left+info.rect.width/2-w/2));
   var y=info.rect.top-tb.offsetHeight-8;if(y<8)y=info.rect.bottom+8;tb.style.left=x+"px";tb.style.top=y+"px"}
 function annPop(a,anchor,isNew){faClose();var id=FA.ctx;if(!id)return;var cur=annList(id).filter(function(x){return x.id===a.id})[0]||a;var col=cur.c||"j";
@@ -2925,6 +2958,7 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
       h("div",{class:"chips",role:"group","aria-label":"Affichage"},h("button",{class:"chip","aria-pressed":String(!onlyA),onclick:function(){S.ficheA=false;render()}},"Toute la fiche"),h("button",{class:"chip","aria-pressed":String(onlyA),onclick:function(){S.ficheA=true;render()}},"Rang A seulement")),
       can&&(nHl||nNote)?h("span",{class:"small muted"},plural(nHl,"surlignage")+(nNote?" · "+plural(nNote,"commentaire"):"")):null,
       h("span",{class:"grow"}),
+      S.db&&tool("flashcards")?h("button",{class:"btn sm fc-tg"+(FC.pick?" navy":""),"aria-pressed":String(!!FC.pick),onclick:function(){FC.pick=!FC.pick;render()}},FC.pick?"Terminer les flashcards":"Flashcards"):null,
       h("button",{class:"btn sm"+(S.ficheFull?" navy":""),"aria-pressed":String(!!S.ficheFull),onclick:function(){S.ficheFull=!S.ficheFull;LS.set("edn-fiche-full",S.ficheFull);render()}},S.ficheFull?"Quitter le plein écran":"Plein écran"),
       h("button",{class:"btn sm",onclick:function(){window.print()}},"Imprimer")));
   function hasA(s){return s.rang==="A"||(s.objectifs||[]).some(function(c){var o=objOf(it,c);return o&&o.rang==="A"})||(s.blocs||[]).some(function(b){return b.type==="h3"&&b.rang==="A"})}
@@ -2933,7 +2967,9 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
   var toc=h("nav",{class:"fr-toc","aria-label":"Sommaire de la fiche"},h("div",{class:"fr-toc-t"},"Sommaire"),shown.map(function(s){var x=secStatus(s);
     return h("a",{href:"#fiche/"+encodeURIComponent(num),title:s.titre||"Introduction",onclick:function(ev){ev.preventDefault();var el=document.getElementById("fs-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},
       h("i",{class:"dot "+(x?x.k:"none"),title:x?x.t:""}),h("span",{},s.titre||"Introduction"),s.rang?h("small",{},s.rang):null)}));
-  var body=h("div",{class:"fr-body"});
+  var body=h("div",{class:"fr-body"});var fcOn=!!(FC.pick&&S.db&&tool("flashcards")&&!E);
+  if(fcOn){var fcN=fcAll().filter(function(x){return x.c.src&&x.c.src.f===String(id)}).length;body.append(h("div",{class:"fc-hint"},h("div",{class:"grow"},h("b",{},"Touche un bloc pour en faire une carte. "),"Un titre emporte toute sa sous-partie. Tu peux aussi sélectionner un passage, puis « Flashcard » : il devient le trou d'une carte à trous."),
+    fcN?h("button",{class:"btn sm navy",onclick:function(){fcRevStart("f:"+id)}},fcN>1?"Réviser les "+fcN+" cartes de cette fiche":"Réviser la carte de cette fiche"):null))}
   shown.forEach(function(s){if(E&&E.sec===s.id){body.append(secEditor(id,it,s,E));return}
     var x=secStatus(s);var open=0;(s.objectifs||[]).forEach(function(c){if(groups[c])open+=groups[c].open});
     var ics=iconosOf(it).filter(function(ic){return ic.objectif&&(s.objectifs||[]).indexOf(ic.objectif)>=0});
@@ -2943,7 +2979,8 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
         can&&!E?h("span",{class:"fsec-act"},h("button",{class:"linkb",onclick:function(ev){annPop({id:annNewId(),p:s.id,note:"",date:new Date().toISOString()},ev.currentTarget,true)}},"Ajouter une note"),
           h("button",{class:"linkb",onclick:function(){startEdit(id,s)}},"Modifier")):null));
     var skipB=false;var mixed=onlyA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;add(sec,ficheBloc(b,it,used,s.id+"/"+bi,X))});
+    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;var be=ficheBloc(b,it,used,s.id+"/"+bi,X);
+      if(be&&fcOn)be=h("div",{class:"fc-pickb",role:"button",tabindex:"0","aria-label":"Faire une flashcard de ce bloc",onclick:function(){if(!window.getSelection().isCollapsed)return;fcFromBloc(id,s,bi)},onkeydown:function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();fcFromBloc(id,s,bi)}}},be,h("span",{class:"fc-pickl","aria-hidden":"true"},b.type==="h3"?"+ Flashcard de la partie":"+ Flashcard"));add(sec,be)});
     var rest=ics.filter(function(ic){return !used[ic.id]});if(rest.length){rest.forEach(function(ic){used[ic.id]=1});add(sec,figures(rest.map(function(ic){return icoView(it,ic)}),true))}
     anns.filter(function(a){return a.s==null&&a.p===s.id}).forEach(function(a){X.found[a.id]=1;
       sec.append(h("div",{class:"fnote mine","data-note":a.id},h("div",{class:"row",style:"gap:8px;align-items:flex-start"},h("div",{class:"grow"},h("b",{},"Ma note"),h("p",{},a.note||"")),
@@ -2967,8 +3004,9 @@ var TOOLS=[["carnet","Carnet d'erreurs","Garder les questions et les proposition
   ["suivi","Suivi","Scores, note validante, état de chaque objectif de connaissance, historique des séries."],
   ["annot","Annoter et modifier les fiches","Surligner, commenter et corriger le texte d'une fiche lue sur le site."],
   ["colleges","Collèges","Ton avancement chapitre par chapitre dans les référentiels."],
-  ["planning","Planning","Dates d'examens, compte à rebours et échéances."]];
-var PROFILS=[["essentiel","L'essentiel","Les fiches et les QCM, rien d'autre.",[]],["edn","Comme aux EDN","Avec le carnet d'erreurs et le suivi.",["carnet","erreurs","suivi"]],["tout","Tout","Tous les outils.",TOOLS.map(function(t){return t[0]})]];
+  ["planning","Planning","Dates d'examens, compte à rebours et échéances."],
+  ["flashcards","Flashcards","Des cartes en répétition espacée : les tiennes, faites depuis les fiches, et tes paquets Anki."]];
+var PROFILS=[["essentiel","L'essentiel","Les fiches et les QCM, rien d'autre.",[]],["edn","Comme aux EDN","Avec le carnet d'erreurs et le suivi.",["carnet","erreurs","suivi","flashcards"]],["tout","Tout","Tous les outils.",TOOLS.map(function(t){return t[0]})]];
 var RYTHMES=[[[1,7,30],"J1 · J7 · J30"],[[1,3,7,14,30],"J1 · J3 · J7 · J14 · J30"],[[2,10,30],"J2 · J10 · J30"],[[1,7,30,90],"J1 · J7 · J30 · J90"]];
 /* Illustrations de « Mes outils » : petits schémas de ce que chaque réglage change à l'écran. */
 var ILL={
@@ -3677,7 +3715,7 @@ function guideView(){function P(){return h.apply(null,["p",{}].concat([].slice.c
     P("La restauration remplace les données de l'appareil par celles du fichier : fais-la toujours depuis la sauvegarde la plus récente.")]],
   ["faq","Questions fréquentes",[h("dl",{class:"gfaq"},
     h("dt",{},"C'est payant ?"),h("dd",{},"Non. Le site est gratuit, et les versions gratuites des IA suffisent pour préparer les séries."),
-    h("dt",{},"Qui peut voir mes données ?"),h("dd",{},"Sans compte, personne, pas même l'auteur du site : elles restent dans ton navigateur. Seule la consigne que tu colles toi-même dans une IA en sort. Si tu crées un compte, une copie de ta progression dans la banque de questions, de tes réglages et de ton pseudo est gardée sur le serveur de la plateforme ; tes fiches et tes séries n'y vont pas."),
+    h("dt",{},"Qui peut voir mes données ?"),h("dd",{},"Sans compte, personne, pas même l'auteur du site : elles restent dans ton navigateur. Seule la consigne que tu colles toi-même dans une IA en sort. Si tu crées un compte, une copie de ta progression dans la banque de questions, de tes réglages, de tes flashcards personnelles et de ton pseudo est gardée sur le serveur de la plateforme ; tes fiches, tes séries et les paquets Anki importés n'y vont pas."),
     h("dt",{},"Je veux utiliser le site sur mon téléphone et mon ordinateur."),h("dd",{},"Passe de l'un à l'autre avec une sauvegarde, ou utilise l'option GitHub ci-dessous, qui synchronise automatiquement."),
     h("dt",{},"Le site ne trouve pas les propositions de ma série."),h("dd",{},"Chaque proposition doit commencer par sa lettre et [V] ou [F], comme « A. [V] … ». Demande à l'IA : « Réécris la série en respectant exactement le format de la consigne »."),
     h("dt",{},"Après J30 ?"),h("dd",{},"Dans Fiches › « Modifier la fiche », « Programmer une série de plus » ajoute une série quand tu veux revenir sur un item. La consigne cible alors les objectifs que tu as ratés."))]],
@@ -3749,7 +3787,7 @@ function backupText(){var a=backupAge();return a==null?"jamais sauvegardé":a===
    Sans réseau ou sans compte, le site se comporte comme avant. */
 var SB_URL="https://kwfdvshewnjbnguhaodt.supabase.co",SB_KEY="sb_publishable_R4XLYx0koHMdSiKLtenw5w_cXUssK11";
 /* Collections copiées dans le compte (mode « sur cet appareil »). Le carnet : seulement les questions de la banque, par leur identifiant. */
-var SB_SYNC=["memoire","reglages","carnet","parcours"];
+var SB_SYNC=["memoire","reglages","carnet","parcours","cartes","paquets"];
 var SB_MOTIFS=[["reponse_fausse","La réponse ou une proposition est fausse"],["dose_seuil","Une dose ou un seuil est erroné"],["ambigu","L'énoncé ou une proposition est ambigu"],["obsolete","Ce n'est plus à jour"],["hors_programme","Hors programme ou mauvais rang"],["forme","Faute de forme (orthographe, tournure)"],["autre","Autre"]];
 var SB_STATUTS={ouvert:["En cours d'examen","mid"],corrige:["Corrigée, merci","ok"],rejete:["Non retenu","hl"]};
 var SB={ses:LS.get("edn-sb"),profil:LS.get("edn-sb-profil"),profilState:"",fac:null,relecteur:false,etat:{},sig:{},conf:{},seen:null,mine:null,mineState:"",
@@ -3829,7 +3867,7 @@ function sbProfilForm(){var f=SB.pf,neuf=!SB.profil;sbFac();var y=new Date().get
 function sbSyncOn(){return !!sbSes()&&!!SB.profil&&dataMode()==="local"&&!LDB.mem}
 function sbSt(){var s=LS.get("edn-sb-sync"),uid=SB.ses?SB.ses.uid:"";if(!s||s.uid!==uid)s={uid:uid,last:"",init:false};s.dirty=s.dirty||{};s.srv=s.srv||{};s.hold=s.hold||{};return s}
 function sbPut(s){LS.set("edn-sb-sync",s)}
-function sbSynced(p){var c=p.split("/")[0];if(SB_SYNC.indexOf(c)<0)return false;return c!=="carnet"||/^carnet\/banque__q[A-Za-z0-9._-]+$/.test(p)}
+function sbSynced(p){var c=p.split("/")[0];if(SB_SYNC.indexOf(c)<0)return false;if(c==="cartes"||c==="paquets")return /^(cartes\/perso__\d+|paquets\/perso)$/.test(p);return c!=="carnet"||/^carnet\/banque__q[A-Za-z0-9._-]+$/.test(p)}
 /* Appelé à chaque écriture sur l'appareil. */
 function sbTouch(p){if(SB.applying||!sbSes()||!sbSynced(p))return;var s=sbSt();s.dirty[p]=new Date().toISOString();sbPut(s);sbSoon()}
 function sbMarkAll(){if(!sbSes())return;var s=sbSt(),now=new Date().toISOString();Object.keys(LDB.cache).forEach(function(p){if(sbSynced(p))s.dirty[p]=now});sbPut(s)}
@@ -3861,7 +3899,7 @@ function sbPull(){var s=sbSt();if(!s.init){Object.keys(LDB.cache).forEach(functi
   return page(s.last).then(function(){var z=sbSt(),chain=Promise.resolve();
     got.forEach(function(r){var p=r.collection+"/"+r.doc_id;z.last=r.updated_at;if(!sbSynced(p))return;z.srv[p]=1;var loc=LDB.cache[p],st=z.dirty[p],newer=st!==undefined&&st!=="0"&&Date.parse(st)>Date.parse(r.updated_at);
       if(r.supprime){if(newer&&loc!==undefined)return;delete z.dirty[p];delete z.hold[p];if(loc!==undefined)chain=chain.then(function(){return sbLocalSet(p,undefined)});return}
-      if((r.collection==="memoire"||r.collection==="parcours")&&loc!==undefined&&st!==undefined){var m=r.collection==="memoire"?sbMemMerge(loc,r.data):sbParcMerge(loc,r.data);if(sbSame(m,r.data))delete z.dirty[p];else z.dirty[p]=new Date().toISOString();if(!sbSame(m,loc))chain=chain.then(function(){return sbLocalSet(p,m)});return}
+      if((r.collection==="memoire"||r.collection==="parcours"||r.collection==="cartes")&&loc!==undefined&&st!==undefined){var m=r.collection==="memoire"?sbMemMerge(loc,r.data):r.collection==="cartes"?fcMerge(loc,r.data):sbParcMerge(loc,r.data);if(sbSame(m,r.data))delete z.dirty[p];else z.dirty[p]=new Date().toISOString();if(!sbSame(m,loc))chain=chain.then(function(){return sbLocalSet(p,m)});return}
       if(newer)return;delete z.dirty[p];
       if(loc!==undefined&&sbSame(sbOut(p,loc),r.data))return;
       if(r.collection==="carnet"){z.hold[p]=r.data;return}
@@ -3940,7 +3978,7 @@ function bqMeta(Q){if(!Q||!Q._qid)return null;var f=BQ.files[Q._item]||{},k=sbKe
 /* --- Écran « Mon compte » --- */
 function sbLoadMine(){if(SB.mineState||!sbSes())return;SB.mineState="loading";
   sbApi("/rest/v1/signalements?select=id,question_id,version,motif,commentaire,statut,reponse,created_at&user_id=eq."+SB.ses.uid+"&order=created_at.desc&limit=100").then(function(r){SB.mine=r||[];SB.mineState="ok";sbPaint()},function(){SB.mineState="err";sbPaint()})}
-function sbKept(){return h("ul",{class:"glist",style:"margin:10px 0 0"},h("li",{},h("b",{},"Gardé dans ton compte : "),"ta progression dans la banque de questions (séances sur mesure), tes réglages, et les questions de la banque rangées dans ton carnet d'erreurs."),
+function sbKept(){return h("ul",{class:"glist",style:"margin:10px 0 0"},h("li",{},h("b",{},"Gardé dans ton compte : "),"ta progression dans la banque de questions (séances sur mesure), tes réglages, les questions de la banque rangées dans ton carnet d'erreurs, et tes flashcards personnelles (« Mes cartes »)."),
   h("li",{},h("b",{},"Reste sur cet appareil : "),"tes fiches, tes séries personnelles et leurs résultats, tes annotations. Pour ceux-là, continue à faire une sauvegarde dans un fichier."))}
 function sbLoginCard(){var f=SB.form;
   if(f.sent){var ci=h("input",{type:"text",inputmode:"numeric",autocomplete:"one-time-code",maxlength:"10",placeholder:"Code à "+OTP_LEN+" chiffres","aria-label":"Code reçu par mail",oninput:function(e){f.code=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbVerify()}});ci.value=f.code||"";
@@ -4116,10 +4154,328 @@ function renderFootAncien(){var f=document.getElementById("foot");if(!f)return;f
   var w=document.getElementById("who");if(w){var sm=w.querySelector(".small");if(sm)sm.textContent=syncText()}
   add(f,[h("span",{},m==="local"?"Données enregistrées sur cet appareil":"Données : "+GH.cfg.owner+"/"+GH.cfg.repo),h("span",{},m==="local"?capital(backupText()):syncText()),sbSes()?h("span",{},sbSyncText()):null,dataActions(),h("a",{href:"#guide"},"Guide")])}
 
+/* ---------- Flashcards (3 décembre 2026) ----------
+   paquets/<id> : {nom, source:"perso"|"anki"|"texte", cree, maj}. Le paquet « perso » (Mes cartes) est créé à la première carte.
+   cartes/<paquet>__<n> : lots de cartes de moins de 150 Ko, {paquet, cartes:[…], maj}.
+   Carte : {id, t:"b" (recto-verso) | "c" (à trous), r, v, x (texte à trous), k (numéro du trou), g (note commune des trous),
+     fmt:"f" (texte de fiche, blocs bl ou mini-syntaxe) | "t" (texte brut) | "h" (HTML importé, nettoyé à l'affichage),
+     src:{f:fiche, p:chemin, o:objectif}, cree, maj, s:{state,due,st,di,reps,lap,last,ivl}, del (carte supprimée, gardée pour la synchronisation)}.
+   medias/<paquet>__<n> : {m:{nom de fichier: image compressée en data URL}} (paquets importés).
+   Seul le paquet « perso » est copié dans le compte (4 Mo par étudiant) ; les paquets importés restent sur l'appareil et dans la sauvegarde.
+   Répétition : FSRS-5 (paramètres par défaut d'Anki), journée de révision commençant à 4 h comme dans Anki. */
+var FC={docs:{},paq:{},med:{},got:false,idx:{},rev:null,imp:null,pick:false,ver:0};
+ICONS.cartes='<rect x="3.5" y="7" width="13" height="13.5" rx="2.5"/><path d="M7.5 3.5h10.5a2.5 2.5 0 0 1 2.5 2.5v10"/><path d="M7 13.5h6M7 16.5h4"/>';
+var FC_LOT=150000,FC_MIN=6e4,FC_DAY=864e5;
+
+/* --- FSRS-5 --- */
+var FS_W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+var FS_DECAY=-0.5,FS_FACTOR=19/81,FS_RET=0.9;
+function fsR(t,s){return Math.pow(1+FS_FACTOR*t/s,FS_DECAY)}
+function fsIvl(s){return Math.min(36500,Math.max(1,Math.round(s/FS_FACTOR*(Math.pow(FS_RET,1/FS_DECAY)-1))))}
+function fsD0(g){return Math.min(10,Math.max(1,FS_W[4]-Math.exp(FS_W[5]*(g-1))+1))}
+function fsS0(g){return Math.max(0.1,FS_W[g-1])}
+function fsNextD(d,g){var d1=d-FS_W[6]*(g-3)*(10-d)/9;return Math.min(10,Math.max(1,FS_W[7]*fsD0(4)+(1-FS_W[7])*d1))}
+function fsRecall(d,s,r,g){return s*(1+Math.exp(FS_W[8])*(11-d)*Math.pow(s,-FS_W[9])*(Math.exp(FS_W[10]*(1-r))-1)*(g===2?FS_W[15]:1)*(g===4?FS_W[16]:1))}
+function fsForget(d,s,r){var sf=FS_W[11]*Math.pow(d,-FS_W[12])*(Math.pow(s+1,FS_W[13])-1)*Math.exp(FS_W[14]*(1-r));return Math.min(sf,s/Math.exp(FS_W[17]*FS_W[18]))}
+function fsShort(s,g){return s*Math.exp(FS_W[17]*(g-3+FS_W[18]))}
+function fsDayStart(t){var d=new Date(t);d.setHours(4,0,0,0);if(d.getTime()>t)d.setDate(d.getDate()-1);return d.getTime()}
+function fsEod(t){return fsDayStart(t)+FC_DAY}
+/* Les 4 suites possibles d'une carte (À revoir, Difficile, Correct, Facile). États : 0 nouvelle, 1 apprentissage, 2 révision, 3 réapprentissage. */
+function fsPlan(s0,now){var s=s0&&s0.state?s0:{state:0,reps:0,lap:0};var el=s.last?Math.max(0,(now-s.last)/FC_DAY):0;var same=s.last&&fsDayStart(s.last)===fsDayStart(now);
+  var out=[1,2,3,4].map(function(g){var n={state:s.state,reps:(s.reps||0)+1,lap:s.lap||0,last:now};
+    if(!s.state){n.di=fsD0(g);n.st=fsS0(g)}
+    else if(same){n.st=fsShort(s.st,g);n.di=fsNextD(s.di,g)}
+    else{var r=fsR(el,s.st);n.st=g===1?fsForget(s.di,s.st,r):fsRecall(s.di,s.st,r,g);n.di=fsNextD(s.di,g)}
+    n.st=Math.max(0.1,n.st);var learn=!s.state||s.state===1,rel=s.state===3;
+    if(g===1){if(s.state===2)n.lap++;n.state=learn?1:3;n.due=now+(learn?1:10)*FC_MIN}
+    else if(g===2&&(learn||rel)){n.state=learn?1:3;n.due=now+(learn?6:10)*FC_MIN}
+    else if(g===3&&!s.state){n.state=1;n.due=now+10*FC_MIN}
+    else{n.state=2;n.ivl=fsIvl(n.st)}
+    return n});
+  var H=out[1],G=out[2],E=out[3];
+  if(H.state===2&&G.state===2){H.ivl=Math.min(H.ivl,G.ivl);G.ivl=Math.max(G.ivl,H.ivl+1)}
+  if(G.state===2)E.ivl=Math.max(E.ivl,G.ivl+1);
+  out.forEach(function(n){if(n.state===2)n.due=fsDayStart(now)+n.ivl*FC_DAY});return out}
+function fcIvlTxt(ms){var m=ms/FC_MIN;if(m<1)return "< 1 min";if(m<60)return Math.round(m)+" min";var hh=m/60;if(hh<20)return Math.round(hh)+" h";var d=Math.max(1,Math.round(hh/24));
+  if(d<31)return d+" j";if(d<365)return String(Math.round(d/30.4*10)/10).replace(".",",")+" mois";var y=Math.round(d/365*10)/10;return String(y).replace(".",",")+" an"+(y>=2?"s":"")}
+
+/* --- Données --- */
+function fcId(p){return (p||"c")+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fcIndex(){var idx={};Object.keys(FC.docs).sort(function(a,b){var x=a.split("__"),y=b.split("__");return x[0]<y[0]?-1:x[0]>y[0]?1:(+x[1])-(+y[1])}).forEach(function(k){var d=FC.docs[k];
+    ((d&&d.cartes)||[]).forEach(function(c){if(c&&c.id)idx[c.id]={c:c,doc:k,pid:k.split("__")[0]}})});FC.idx=idx;FC.ver++}
+function fcAll(){var out=[];Object.keys(FC.idx).forEach(function(id){var x=FC.idx[id];if(!x.c.del&&FC.paq[x.pid])out.push(x)});return out}
+function fcPaqName(pid){var p=FC.paq[pid];return pid==="perso"?"Mes cartes":(p&&p.nom)||"Paquet"}
+function fcPaqIds(){return Object.keys(FC.paq).sort(function(a,b){if(a==="perso")return -1;if(b==="perso")return 1;return ((FC.paq[a].cree||"")<(FC.paq[b].cree||""))?-1:1})}
+function fcCounts(list){var now=Date.now(),eod=fsEod(now),r={tot:0,due:0,nw:0};list.forEach(function(x){r.tot++;var s=x.c.s;if(!s||!s.state)r.nw++;else if(s.due<=eod)r.due++});return r}
+function fcDueToday(){var c=fcCounts(fcAll());return c.due+Math.min(c.nw,Math.max(0,fcNewLimit()-fcNewToday()))}
+function fcNewLimit(){var n=+LS.get("edn-fc-neuf");return n>=0&&LS.get("edn-fc-neuf")!=null?n:20}
+function fcNewToday(){var d=LS.get("edn-fc-jour");return d&&d.d===fsDayStart(Date.now())?d.n:0}
+function fcNewInc(){var k=fsDayStart(Date.now());var d=LS.get("edn-fc-jour");LS.set("edn-fc-jour",{d:k,n:(d&&d.d===k?d.n:0)+1})}
+function fcSave(docId){var d=FC.docs[docId];d.maj=new Date().toISOString();
+  return S.db.doc("cartes/"+docId).set(d).catch(function(e){toast("La carte n'a pas été enregistrée ("+((e&&e.message)||"erreur")+").")})}
+function fcEnsurePaq(pid,meta){if(FC.paq[pid])return Promise.resolve();var p=Object.assign({nom:pid==="perso"?"Mes cartes":"Paquet",source:pid==="perso"?"perso":"anki",cree:new Date().toISOString()},meta||{});FC.paq[pid]=p;return S.db.doc("paquets/"+pid).set(p)}
+function fcSize(o){return JSON.stringify(o).length}
+/* Ajoute des cartes à un paquet, dans son dernier lot tant qu'il reste de la place. */
+function fcAdd(pid,cards,meta){var now=new Date().toISOString();cards.forEach(function(c){c.id=c.id||fcId();c.cree=c.cree||now;c.maj=now});
+  return fcEnsurePaq(pid,meta).then(function(){var ks=Object.keys(FC.docs).filter(function(k){return k.split("__")[0]===pid}).map(function(k){return +k.split("__")[1]});
+    var n=ks.length?Math.max.apply(null,ks):0,key=pid+"__"+n,cur=FC.docs[key]||{paquet:pid,cartes:[]},size=fcSize(cur),touched={};
+    cards.forEach(function(c){var z=fcSize(c);if(size+z>FC_LOT&&cur.cartes.length){n++;key=pid+"__"+n;cur={paquet:pid,cartes:[]};size=fcSize(cur)}FC.docs[key]=cur;cur.cartes.push(c);size+=z;touched[key]=1});
+    fcIndex();var chain=Promise.resolve();Object.keys(touched).forEach(function(k){chain=chain.then(function(){return fcSave(k)})});return chain})}
+function fcPut(c){var x=FC.idx[c.id];if(!x)return Promise.resolve();c.maj=new Date().toISOString();var d=FC.docs[x.doc];d.cartes=d.cartes.map(function(y){return y.id===c.id?c:y});
+  /* Les cartes supprimées depuis plus de 60 jours ne sont plus gardées. */
+  var old=new Date(Date.now()-60*FC_DAY).toISOString();d.cartes=d.cartes.filter(function(y){return !y.del||y.maj>old});fcIndex();return fcSave(x.doc)}
+function fcDel(id){var x=FC.idx[id];if(!x)return Promise.resolve();return fcPut({id:id,del:1,g:x.c.g})}
+function fcDelPaq(pid){var chain=Promise.resolve();Object.keys(FC.docs).filter(function(k){return k.split("__")[0]===pid}).forEach(function(k){delete FC.docs[k];chain=chain.then(function(){return S.db.doc("cartes/"+k).delete()})});
+  Object.keys(FC.med).filter(function(k){return k.split("__")[0]===pid}).forEach(function(k){delete FC.med[k];chain=chain.then(function(){return S.db.doc("medias/"+k).delete()})});
+  delete FC.paq[pid];fcIndex();return chain.then(function(){return S.db.doc("paquets/"+pid).delete()})}
+/* Synchronisation : deux appareils peuvent modifier le même lot ; chaque carte garde sa version la plus récente. */
+function fcMerge(a,b){var m={},ord=[];[a,b].forEach(function(d){((d&&d.cartes)||[]).forEach(function(c){var y=m[c.id];if(!y){ord.push(c.id);m[c.id]=c}else if((c.maj||"")>(y.maj||""))m[c.id]=c})});
+  var hi=((a&&a.maj)||"")>=((b&&b.maj)||"")?a:b;return Object.assign({},hi,{cartes:ord.map(function(k){return m[k]})})}
+function fcWire(db){
+  db.collection("paquets").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});FC.paq=m;fcIndex();fcRerender()},function(){});
+  db.collection("cartes").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});FC.docs=m;FC.got=true;fcIndex();fcRerender()},function(){FC.got=true;render()});
+  db.collection("medias").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});FC.med=m;FC.medCache=null},function(){})}
+function fcRerender(){if(document.querySelector(".fc-modal"))return;var r=route();if(r.tab==="cartes"||r.tab==="entrainement"||r.tab==="fiche")rerender()}
+function fcMedia(pid,name){if(!name)return null;if(!FC.medCache){var c={};Object.keys(FC.med).forEach(function(k){var p=k.split("__")[0],m=(FC.med[k]&&FC.med[k].m)||{};c[p]=c[p]||{};Object.keys(m).forEach(function(n){c[p][n]=m[n]})});FC.medCache=c}
+  var c2=FC.medCache[pid]||{};var u=c2[name];if(!u)try{u=c2[decodeURIComponent(name)]}catch(e){}return u&&/^data:image\/(png|jpeg|webp|gif);/.test(u)?u:null}
+
+/* --- Affichage d'une carte --- */
+var FC_TAGS={B:1,STRONG:1,I:1,EM:1,U:1,S:1,BR:1,DIV:1,P:1,SPAN:1,UL:1,OL:1,LI:1,TABLE:1,THEAD:1,TBODY:1,TR:1,TD:1,TH:1,SUB:1,SUP:1,IMG:1,HR:1,CODE:1,PRE:1,H1:1,H2:1,H3:1,H4:1,BLOCKQUOTE:1,FONT:1,MARK:1};
+/* HTML importé : seules quelques balises de mise en forme sont recréées, sans attributs (ni script, ni style, ni lien). */
+function fcHtml(html,pid){var doc=new DOMParser().parseFromString("<body>"+String(html||"").replace(/\[sound:[^\]]*\]/g,"")+"</body>","text/html");var box=h("div",{class:"fc-html"});
+  (function walk(src,dst){[].forEach.call(src.childNodes,function(n){if(n.nodeType===3){dst.append(n.nodeValue);return}if(n.nodeType!==1)return;var tg=n.tagName;
+    if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH|AUDIO|VIDEO|HEAD|TITLE|LINK|META)$/.test(tg))return;
+    if(!FC_TAGS[tg]){walk(n,dst);return}
+    if(tg==="IMG"){var u=fcMedia(pid,n.getAttribute("src"));if(u)dst.append(h("img",{src:u,alt:"",loading:"lazy"}));return}
+    var e=document.createElement(tg==="FONT"?"span":tg);var cl=n.getAttribute("class");if(cl==="fc-hole"||cl==="fc-ans")e.className=cl;
+    ["colspan","rowspan"].forEach(function(a){var v=n.getAttribute(a);if(v&&/^\d{1,2}$/.test(v))e.setAttribute(a,v)});walk(n,e);dst.append(e)})})(doc.body,box);return box}
+function fcText(t){return h("div",{class:"fc-txt"},String(t||"").split(/\n{2,}/).map(function(p){return h("p",{},p.split("\n").map(function(l,i){return i?[h("br"),l]:l}))}))}
+function fcFiche(c,blocs){var it=c.src&&c.src.f&&S.items[c.src.f]?Object.assign({id:c.src.f},S.items[c.src.f]):{id:(c.src&&c.src.f)||""};var X={byPath:{},found:{}};
+  return h("div",{class:"fc-fiche"},blocs.map(function(b,i){return ficheBloc(b,it,{},"fc/"+i,X)}))}
+function fcBody(c,t,isBack){if(c.fmt==="h")return fcHtml(t,FC.idx[c.id]?FC.idx[c.id].pid:"");
+  if(isBack&&c.fmt==="f")return fcFiche(c,c.bl||textToBlocs(t));if(c.fmt==="f")return h("div",{class:"fc-txt"},h("p",{},rich(t)));return fcText(t)}
+var FC_CLOZE=/\{\{c(\d+)::([\s\S]*?)(?:::([^}]*?))?\}\}/g;
+function fcCloze(c,back){var re=new RegExp(FC_CLOZE.source,"g");
+  if(c.fmt==="h"){var html=String(c.x||"").replace(re,function(m,n,a,hint){if(+n!==c.k)return a;return back?'<span class="fc-ans">'+a+'</span>':'<span class="fc-hole">['+(hint||"…")+']</span>'});return fcHtml(html,FC.idx[c.id]?FC.idx[c.id].pid:"")}
+  var out=[],last=0,m,x=String(c.x||"");while((m=re.exec(x))){out.push(x.slice(last,m.index));
+    out.push(+m[1]!==c.k?m[2]:back?h("span",{class:"fc-ans"},m[2]):h("span",{class:"fc-hole"},"["+(m[3]||"…")+"]"));last=re.lastIndex}
+  out.push(x.slice(last));return h("div",{class:"fc-txt"},h("p",{},out))}
+function fcFace(c,back){if(c.t==="c")return h("div",{class:"fc-face"},fcCloze(c,back),back&&c.v?h("div",{class:"fc-extra"},fcBody(c,c.v,true)):null);
+  return h("div",{class:"fc-face"},h("div",{class:"fc-q"},fcBody(c,c.r,false)),back?[h("hr",{class:"fc-sep"}),h("div",{class:"fc-a"},fcBody(c,c.v,true))]:null)}
+function fcPlain(c){var t=c.t==="c"?String(c.x||"").replace(new RegExp(FC_CLOZE.source,"g"),function(m,n,a){return +n===c.k?"[…]":a}):c.r||"";
+  if(c.fmt==="h"){try{var dd=new DOMParser().parseFromString(t,"text/html");[].forEach.call(dd.querySelectorAll("script,style,template"),function(z){z.remove()});t=dd.body.textContent}catch(e){}}return t.replace(/\*\*/g,"").replace(/\s+/g," ").trim()}
+
+/* --- Créer ou modifier une carte (fenêtre posée sur la page) --- */
+function fcClose(){var m=document.querySelector(".fc-modal");if(m)m.remove();render()}
+/* d : {t, r, v, x, bl, src, edit (carte modifiée), note (texte d'aide)} */
+function fcEditor(d){var old=document.querySelector(".fc-modal");if(old)old.remove();faClose();var t=d.t||"b";
+  var cloze=d.t==="c";var err=h("div",{class:"fc-err",role:"alert"});
+  var r=h("textarea",{class:"cnote",rows:"2",placeholder:"La question, ou le titre de la notion","aria-label":"Recto"});r.value=d.r||"";
+  var v=h("textarea",{class:"cnote",rows:"8","aria-label":"Verso",placeholder:"La réponse"});v.value=d.bl?secToText(d.bl):(d.v||"");var v0=v.value;
+  var x=h("textarea",{class:"cnote",rows:"5","aria-label":"Texte à trous"});x.value=d.x||"";
+  var ex=h("textarea",{class:"cnote",rows:"3","aria-label":"Complément au verso",placeholder:"Facultatif : une explication affichée avec la réponse"});ex.value=cloze?(d.v||""):"";
+  function hole(){var s=x.selectionStart,e=x.selectionEnd;if(s===e){err.textContent="Sélectionne d'abord le mot à cacher dans le texte.";return}var n=1;(x.value.match(/\{\{c(\d+)::/g)||[]).forEach(function(m){n=Math.max(n,+m.match(/\d+/)[0]+1)});
+    x.value=x.value.slice(0,s)+"{{c"+n+"::"+x.value.slice(s,e)+"}}"+x.value.slice(e);err.textContent="";x.focus()}
+  var vEd=h("div",{class:"fc-pane"},h("label",{class:"fc-lab"},"Verso",v),h("div",{class:"small muted"},"Listes avec « - », tableaux avec « | a | b | », encadré avec « > »."));
+  var vPrev=d.bl?h("div",{class:"fc-lab"},h("div",{class:"row",style:"justify-content:space-between;gap:8px"},h("span",{},"Verso"),h("button",{class:"linkb",type:"button",onclick:function(){vPrev.hidden=true;vEd.hidden=false;v.focus()}},"Modifier le texte")),
+    h("div",{class:"fc-prev"},fcFiche({src:d.src||(d.edit&&d.edit.src)},d.bl))):null;if(vPrev)vEd.hidden=true;
+  var paneB=h("div",{class:"fc-pane"},h("label",{class:"fc-lab"},"Recto",r),vPrev,vEd);
+  var paneC=h("div",{class:"fc-pane"},h("label",{class:"fc-lab"},"Texte",x),h("div",{class:"row wrapok",style:"gap:8px;align-items:center"},h("button",{class:"btn sm",type:"button",onclick:hole},"Cacher la sélection"),h("span",{class:"small muted"},"Un trou s'écrit {{c1::réponse}}. Avec c2, c3… tu fais plusieurs cartes du même texte.")),
+    h("label",{class:"fc-lab"},"Complément",ex));
+  var tabs=h("div",{class:"chips",role:"group","aria-label":"Type de carte"});
+  function paint(){paneB.hidden=t!=="b";paneC.hidden=t!=="c";tabs.replaceChildren(h("button",{class:"chip",type:"button","aria-pressed":String(t==="b"),onclick:function(){t="b";paint()}},"Recto-verso"),h("button",{class:"chip",type:"button","aria-pressed":String(t==="c"),onclick:function(){t="c";paint()}},"À trous"))}
+  function save(){var src=d.src||(d.edit&&d.edit.src)||null,fmt=d.edit&&d.edit.fmt==="t"?"t":"f",cards=[];
+    if(t==="b"){var rr=r.value.trim(),vv=v.value.trim();if(!rr||!vv){err.textContent="Écris le recto et le verso.";return}
+      var bl=d.bl&&v.value===v0?d.bl:null;var c={t:"b",r:rr,v:vv,fmt:fmt,src:src};if(bl)c.bl=bl;cards.push(c)}
+    else{var xx=x.value.trim();var ns=uniq((xx.match(/\{\{c(\d+)::/g)||[]).map(function(m){return +m.match(/\d+/)[0]})).sort(function(a,b){return a-b});
+      if(!ns.length){err.textContent="Fais au moins un trou : sélectionne un mot puis « Cacher la sélection ».";return}
+      var g=(d.edit&&d.edit.g)||fcId("g");ns.forEach(function(n){cards.push({t:"c",x:xx,k:n,g:g,v:ex.value.trim(),fmt:fmt,src:src})})}
+    var p;if(d.edit){var e=d.edit;var sib=e.g?fcAll().filter(function(y){return y.c.g===e.g}).map(function(y){return y.c}):[e];var chain=Promise.resolve(),rest=cards.slice();
+      sib.forEach(function(o){var nw=rest.filter(function(c){return c.t===o.t&&(o.t!=="c"||c.k===o.k)})[0];
+        if(nw){rest.splice(rest.indexOf(nw),1);var keep=Object.assign({},nw,{id:o.id,cree:o.cree,s:o.s});chain=chain.then(function(){return fcPut(keep)})}else chain=chain.then(function(){return fcDel(o.id)})});
+      p=chain.then(function(){return rest.length?fcAdd(FC.idx[e.id]?FC.idx[e.id].pid:"perso",rest):null})}
+    else p=fcAdd("perso",cards);
+    m.remove();p.then(function(){toast(d.edit?"Carte modifiée.":cards.length>1?cards.length+" cartes ajoutées à « Mes cartes ».":"Carte ajoutée à « Mes cartes ».");render()})}
+  var m=h("div",{class:"modal-bg fc-modal",onclick:function(e){if(e.target===e.currentTarget)fcClose()},onkeydown:function(e){e.stopPropagation();if(e.key==="Escape")fcClose();if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))save()}},
+    h("div",{class:"modal fc-ed",role:"dialog","aria-modal":"true","aria-label":d.edit?"Modifier la carte":"Nouvelle flashcard"},h("div",{class:"mh"},d.edit?"Modifier la carte":"Nouvelle flashcard"),
+      h("div",{class:"mb"},d.note?h("p",{class:"small muted",style:"margin:0 0 10px"},d.note):null,d.edit?null:tabs,paneB,paneC,err),
+      h("div",{class:"mf"},h("button",{class:"btn",type:"button",onclick:fcClose},"Annuler"),h("button",{class:"btn navy",type:"button",onclick:save},"Enregistrer"))));
+  paint();document.body.append(m);setTimeout(function(){(t==="c"?x:(r.value?v:r)).focus()},30)}
+/* Depuis la fiche : un bloc (un titre emporte la sous-partie qu'il annonce). */
+function fcFromBloc(ficheId,s,bi){var bl=s.blocs||[],b=bl[bi];if(!b)return;var take=[b],rec="";
+  function pl(t){return boldRanges(t,false).plain.trim()}
+  if(b.type==="h3"){for(var i=bi+1;i<bl.length&&bl[i].type!=="h3";i++)take.push(bl[i]);rec=pl(b.t);take=take.slice(1);if(!take.length)take=[b]}
+  else if(b.type==="table"&&b.head&&pl(b.head[0]||""))rec=pl(b.head[0]);else if(b.type==="note"&&b.titre)rec=pl(b.titre);else if(b.type==="algo"&&b.titre)rec=pl(b.titre);
+  else{for(var j=bi-1;j>=0;j--)if(bl[j].type==="h3"){rec=pl(bl[j].t);break}if(!rec)rec=s.titre||""}
+  take=take.filter(function(x){return x.type!=="img"||(S.items[ficheId]&&iconosOf(S.items[ficheId]).length)});
+  fcEditor({t:"b",r:rec,bl:take,src:{f:String(ficheId),p:s.id+"/"+bi,o:(s.objectifs||[])[0]||null},note:"Le recto est proposé d'après le titre de la partie : change-le en vraie question si tu préfères."})}
+/* Depuis un passage sélectionné : la phrase qui le contient devient une carte à trous. */
+function fcFromSel(ficheId,info){var el=null;[].forEach.call(document.querySelectorAll(".fr-body [data-p]"),function(x){if(x.getAttribute("data-p")===info.p)el=x});
+  var txt=el?el.textContent:info.q,s=info.s,e=info.e;if(!el){s=0;e=txt.length}
+  var st=0;txt.slice(0,s).replace(/[.!?]\s+/g,function(m,i){st=i+m.length;return m});var en=txt.length;var mm=/[.!?](\s|$)/.exec(txt.slice(e));if(mm)en=e+mm.index+1;
+  var pre=txt.slice(st,s),post=txt.slice(e,en);if(pre.length>160)pre="…"+pre.slice(pre.indexOf(" ",pre.length-160)+1);if(post.length>160)post=post.slice(0,post.lastIndexOf(" ",160))+"…";
+  var sec=String(info.p).split("/")[0],f=FL.files[ficheId]||S.fiches[ficheId],so=f&&(f.sections||[]).filter(function(x){return x.id===sec})[0];
+  fcEditor({t:"c",x:(pre+"{{c1::"+txt.slice(s,e)+"}}"+post).trim(),v:"",r:"",src:{f:String(ficheId),p:info.p,o:so&&(so.objectifs||[])[0]||null},
+    note:"Le passage choisi est caché dans sa phrase. Tu peux ajuster le texte, ajouter d'autres trous, ou passer en recto-verso."})}
+
+/* --- Révision --- */
+function fcScope(sc){if(sc&&sc.indexOf("p:")===0){var p=sc.slice(2);return function(x){return x.pid===p}}if(sc&&sc.indexOf("f:")===0){var f=sc.slice(2);return function(x){return x.c.src&&x.c.src.f===f}}return function(){return true}}
+function fcRevStart(sc){var now=Date.now(),eod=fsEod(now),flt=fcScope(sc),due=[],nw=[];
+  fcAll().forEach(function(x){if(!flt(x))return;var s=x.c.s;if(!s||!s.state)nw.push(x.c.id);else if(s.due<=eod)due.push(x.c.id)});
+  due.sort(function(a,b){return FC.idx[a].c.s.due-FC.idx[b].c.s.due});var news=nw.slice(0,Math.max(0,fcNewLimit()-fcNewToday()));
+  FC.rev={sc:sc,pool:due.concat(news),done:0,cur:null,shown:false,last:null,early:false};fcNext();go("#cartes/revoir")}
+function fcNext(){var R=FC.rev,now=Date.now(),eod=fsEod(now);
+  var cs=R.pool.map(function(id){return FC.idx[id]&&FC.idx[id].c}).filter(function(c){return c&&!c.del&&(!c.s||!c.s.state||c.s.due<=eod)});R.pool=cs.map(function(c){return c.id});
+  function by(a,b){return a.s.due-b.s.due}function notLast(l){var o=l.filter(function(c){return c.id!==R.last});return o.length?o:l}
+  var learn=cs.filter(function(c){return c.s&&c.s.state&&c.s.state!==2&&c.s.due<=now}).sort(by),rev=cs.filter(function(c){return c.s&&c.s.state===2&&c.s.due<=now}).sort(by),nw=cs.filter(function(c){return !c.s||!c.s.state});
+  var ahead=cs.filter(function(c){return c.s&&c.s.state&&c.s.due<=now+(R.early?eod:20*FC_MIN)}).sort(by);
+  var pick=notLast(learn)[0]||rev[0]||nw[0]||notLast(ahead)[0]||null;R.cur=pick?pick.id:null;R.shown=false;R.early=false}
+function fcGrade(g){var R=FC.rev;var x=R&&FC.idx[R.cur];if(!x||!R.shown)return;var c=x.c;var n=fsPlan(c.s,Date.now())[g-1];if(!c.s||!c.s.state)fcNewInc();
+  R.done++;R.last=c.id;fcPut(Object.assign({},c,{s:n}));fcNext();render()}
+document.addEventListener("keydown",function(ev){var r=route();if(r.tab!=="cartes"||r.arg!=="revoir"||!FC.rev||!FC.rev.cur||document.querySelector(".fc-modal"))return;var tg=ev.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
+  if(!FC.rev.shown&&(ev.key===" "||ev.key==="Enter")){ev.preventDefault();FC.rev.shown=true;render();return}
+  if(FC.rev.shown&&/^[1-4]$/.test(ev.key)){ev.preventDefault();fcGrade(+ev.key)}else if(FC.rev.shown&&ev.key===" "){ev.preventDefault();fcGrade(3)}});
+function fcRevView(){var R=FC.rev;var back=h("a",{class:"t-back",href:"#cartes"},"‹ Flashcards");var root=h("div",{class:"t-stack fc-rev"});
+  if(!R){root.append(tHead("Révision",null,back),h("div",{class:"t-card pad"},"Aucune révision en cours. ",h("a",{href:"#cartes"},"Choisir des cartes")));return root}
+  var x=R.cur&&FC.idx[R.cur];if(x&&x.c.del){fcNext();x=R.cur&&FC.idx[R.cur]}
+  var now=Date.now(),eod=fsEod(now),left=R.pool.map(function(id){return FC.idx[id]&&FC.idx[id].c}).filter(Boolean);
+  var nNew=left.filter(function(c){return !c.s||!c.s.state}).length,nLearn=left.filter(function(c){return c.s&&c.s.state&&c.s.state!==2}).length,nRev=left.length-nNew-nLearn;
+  var bar=h("div",{class:"fc-count",role:"status"},h("span",{class:"n"},plural(nNew,"nouvelle")),h("span",{class:"l"},nLearn+" en cours"),h("span",{class:"r"},nRev+" à revoir"));
+  root.append(tHead("Révision",null,back));
+  if(!x){var wait=left.filter(function(c){return c.s&&c.s.state&&c.s.due<=eod}).sort(function(a,b){return a.s.due-b.s.due})[0];
+    root.append(h("section",{class:"t-card pad t-stack",style:"gap:12px;align-items:flex-start"},
+      wait?[h("h2",{style:"margin:0"},"Pause"),h("p",{style:"margin:0"},plural(left.length,"carte")+" en cours d'apprentissage "+(left.length>1?"reviennent":"revient")+" dans "+fcIvlTxt(wait.s.due-now)+". Reviens plus tard, ou continue tout de suite."),
+          h("div",{class:"row wrapok",style:"gap:8px"},h("button",{class:"t-btn",onclick:function(){R.early=true;fcNext();R.cur=R.cur||wait.id;render()}},"Continuer maintenant"),h("a",{class:"t-btn ghost",href:"#cartes"},"Plus tard"))]
+        :[h("h2",{style:"margin:0"},R.done?"Bravo, c'est fini pour aujourd'hui":"Rien à réviser"),h("p",{style:"margin:0"},R.done?plural(R.done,"carte")+" revue"+(R.done>1?"s":"")+". Les prochaines reviendront au bon moment.":"Aucune carte n'est due pour l'instant."),h("a",{class:"t-btn",href:"#cartes"},"Retour aux flashcards")]));
+    return root}
+  var c=x.c,plan=fsPlan(c.s,now);var src=c.src&&c.src.f?h("a",{class:"t-link",href:"#fiche/"+encodeURIComponent(c.src.f)+(c.src.p?"":""),title:"Ouvrir la fiche"},"Fiche "+c.src.f):null;
+  root.append(bar,h("article",{class:"t-card fc-card"+(R.shown?" back":"")},h("div",{class:"fc-meta"},h("span",{},fcPaqName(x.pid)),src,c.t==="c"?h("span",{class:"tag"},"À trous"):null),fcFace(c,R.shown)));
+  var LAB=[["À revoir","bad"],["Difficile","mid"],["Correct","ok"],["Facile","easy"]];
+  root.append(R.shown?h("div",{class:"fc-grades",role:"group","aria-label":"Ta réponse"},LAB.map(function(l,i){return h("button",{class:"fc-g "+l[1],type:"button",onclick:function(){fcGrade(i+1)}},h("b",{},l[0]),h("small",{},fcIvlTxt(plan[i].due-now)),h("kbd",{},String(i+1)))}))
+    :h("div",{class:"fc-grades"},h("button",{class:"t-btn fc-show",type:"button",onclick:function(){R.shown=true;render()}},"Voir la réponse",h("kbd",{},"Espace"))));
+  root.append(h("div",{class:"row wrapok small",style:"gap:14px;justify-content:center"},h("button",{class:"linkb",onclick:function(){fcEditor({t:c.t,r:c.r,v:c.v,x:c.x,bl:c.bl,src:c.src,edit:c})}},"Modifier la carte"),
+    h("button",{class:"linkb",onclick:function(){if(!confirm("Supprimer cette carte ?"))return;fcDel(c.id).then(function(){fcNext();render()})}},"Supprimer"),
+    h("span",{class:"muted"},plural(R.done,"carte")+" revue"+(R.done>1?"s":""))));
+  return root}
+
+/* --- Écran Flashcards --- */
+function fcView(arg){if(arg==="revoir")return fcRevView();if(arg&&arg.indexOf("paquet/")===0)return fcPaqView(arg.slice(7));
+  var root=h("div",{class:"t-stack"});root.append(tHead("Flashcards","Tes cartes en répétition espacée : chacune revient juste avant que tu l'oublies.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")));
+  if(!FC.got)return root.append(loadingCard()),root;var all=fcAll(),tc=fcCounts(all),nwOk=Math.min(tc.nw,Math.max(0,fcNewLimit()-fcNewToday())),nToday=tc.due+nwOk;
+  root.append(h("section",{class:"t-hero"},h("div",{class:"grow"},h("div",{class:"t-eyebrow"},"À réviser aujourd'hui"),h("div",{class:"tbig"},plural(nToday,"carte")),
+    h("p",{},tc.tot?[tc.due?plural(tc.due,"carte")+" à revoir":"Aucune carte à revoir",nwOk?" et "+plural(nwOk,"nouvelle")+".":"."].join(""):"Fais tes premières cartes depuis une fiche, ou importe un paquet Anki."),
+    h("div",{class:"t-hero-go"},h("button",{class:"t-btn light",disabled:!nToday,onclick:function(){fcRevStart("tout")}},"Réviser")))));
+  var ids=fcPaqIds();if(ids.length){var sec=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Tes paquets")));
+    ids.forEach(function(pid){var c=fcCounts(all.filter(function(x){return x.pid===pid}));var p=FC.paq[pid];
+      sec.append(h("div",{class:"t-row fc-prow"},h("span",{class:"t-picto"},tIcon("cartes",24)),h("a",{class:"t-row-t",href:"#cartes/paquet/"+encodeURIComponent(pid)},fcPaqName(pid),h("small",{},[plural(c.tot,"carte"),c.due?c.due+" à revoir":null,c.nw?plural(c.nw,"nouvelle"):null,pid==="perso"?null:p.source==="texte"?"fichier texte":"Anki"].filter(Boolean).join(" · "))),
+        h("button",{class:"t-btn sm",disabled:!(c.due||c.nw),onclick:function(){fcRevStart("p:"+pid)}},"Réviser")))});root.append(sec)}
+  root.append(fcImportCard());
+  root.append(h("section",{class:"t-card pad t-stack",style:"gap:10px"},h("span",{class:"t-eyebrow"},"Faire tes cartes depuis une fiche"),
+    h("ol",{class:"fc-how"},h("li",{},"Ouvre une fiche, puis « Flashcards » dans la barre au-dessus du texte."),h("li",{},"Touche un bloc : il devient le verso, avec le titre de la partie au recto. Un titre emporte toute la sous-partie."),
+      h("li",{},"Ou sélectionne un passage, puis « Flashcard » dans la barre qui apparaît : il devient le trou d'une carte à trous.")),
+    h("p",{class:"small muted",style:"margin:0"},"Tes cartes vont dans « Mes cartes », copiées dans ton compte. Les paquets importés restent sur cet appareil, et dans ta sauvegarde.")));
+  var inp=h("input",{class:"cin",type:"number",min:"0",max:"200",inputmode:"numeric",style:"width:80px","aria-label":"Nouvelles cartes par jour",onchange:function(e){var n=Math.max(0,Math.min(200,Math.round(+e.target.value||0)));LS.set("edn-fc-neuf",n);render()}});inp.value=String(fcNewLimit());
+  root.append(h("section",{class:"t-card pad row wrapok",style:"gap:12px;align-items:center"},h("div",{class:"grow"},h("b",{},"Nouvelles cartes par jour"),h("div",{class:"small muted"},"Au-delà, les nouvelles attendent le lendemain. Les cartes à revoir, elles, ne sont jamais limitées.")),inp));
+  return root}
+function fcPaqView(pid){var p=FC.paq[pid];var root=h("div",{class:"t-stack"});var back=h("a",{class:"t-back",href:"#cartes"},"‹ Flashcards");
+  if(!FC.got)return root.append(tHead("Paquet",null,back),loadingCard()),root;if(!p)return root.append(tHead("Paquet introuvable",null,back)),root;
+  var list=fcAll().filter(function(x){return x.pid===pid}),c=fcCounts(list),now=Date.now();
+  root.append(tHead(fcPaqName(pid),plural(c.tot,"carte")+(c.due?" · "+c.due+" à revoir":"")+(c.nw?" · "+plural(c.nw,"nouvelle"):""),back));
+  root.append(h("div",{class:"row wrapok",style:"gap:8px"},h("button",{class:"t-btn",disabled:!(c.due||c.nw),onclick:function(){fcRevStart("p:"+pid)}},"Réviser ce paquet"),
+    pid==="perso"?h("button",{class:"t-btn ghost",onclick:function(){fcEditor({t:"b"})}},"Nouvelle carte"):h("button",{class:"t-btn ghost",onclick:function(){var n=prompt("Nom du paquet",p.nom||"");if(n&&n.trim()){var q=Object.assign({},p,{nom:n.trim(),maj:new Date().toISOString()});FC.paq[pid]=q;S.db.doc("paquets/"+pid).set(q);render()}}},"Renommer"),
+    h("button",{class:"t-btn ghost",onclick:function(){if(!confirm("Supprimer le paquet « "+fcPaqName(pid)+" » et ses "+plural(c.tot,"carte")+" ? Ta progression sur ces cartes sera perdue."))return;fcDelPaq(pid).then(function(){go("#cartes")})}},"Supprimer le paquet")));
+  var sec=h("section",{class:"t-card"});function paint(){sec.replaceChildren();var q=fold(S.fcQ||"").trim();var sel=list.filter(function(x){return !q||fold(fcPlain(x.c)).indexOf(q)>=0});
+    sec.append(h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},plural(sel.length,"carte")+(sel.length>300?" (300 premières affichées)":""))));
+    sel.slice(0,300).forEach(function(x){var s=x.c.s;var when=!s||!s.state?"Nouvelle":s.due<=fsEod(now)?"À revoir":"Dans "+fcIvlTxt(s.due-now);
+      sec.append(h("div",{class:"t-row fc-crow"},h("span",{class:"t-row-t"},clip(fcPlain(x.c),140)||"(sans texte)",h("small",{},when+(x.c.t==="c"?" · à trous (c"+x.c.k+")":"")+(x.c.src&&x.c.src.f?" · fiche "+x.c.src.f:""))),
+        h("button",{class:"linkb",onclick:function(){fcEditor({t:x.c.t,r:x.c.r,v:x.c.v,x:x.c.x,bl:x.c.bl,src:x.c.src,edit:x.c})}},"Modifier"),
+        h("button",{class:"linkb",onclick:function(){if(confirm("Supprimer cette carte ?"))fcDel(x.c.id).then(render)}},"Supprimer")))})}
+  var inp=h("input",{type:"search",placeholder:"Un mot du recto",oninput:function(e){S.fcQ=e.target.value;paint()}});inp.value=S.fcQ||"";
+  root.append(h("div",{class:"t-tools"},h("label",{class:"t-search"},"Chercher une carte",inp)),sec);paint();return root}
+
+/* --- Import : paquet Anki (.apkg, .colpkg) ou fichier texte (CSV, TSV, export Anki ou Quizlet) --- */
+function fcImportCard(){var I=FC.imp;var sec=h("section",{class:"t-card pad t-stack",style:"gap:12px"},h("span",{class:"t-eyebrow"},"Importer des cartes"));
+  if(I&&I.busy)sec.append(h("p",{style:"margin:0"},I.msg||"Lecture…"));
+  else if(I&&I.prev){var P=I.prev;var name=h("input",{class:"cin",type:"text",maxlength:"80","aria-label":"Nom du paquet",style:"width:100%"});name.value=I.nom||"";
+    sec.append(h("p",{style:"margin:0"},h("b",{},I.file)," : ",plural(P.cards.length,"carte"),P.nb.c?" dont "+P.nb.c+" à trous":"",P.img.length?", "+plural(P.img.length,"image"):"",P.skipped?". "+plural(P.skipped,"note")+" sans texte ignorée"+(P.skipped>1?"s":""):"","."),
+      P.miss?h("p",{class:"small muted",style:"margin:0"},plural(P.miss,"image")+" citée"+(P.miss>1?"s":"")+" dans les cartes "+(P.miss>1?"sont absentes":"est absente")+" du paquet."):null,
+      h("p",{class:"small muted",style:"margin:0"},"Les cartes arrivent comme nouvelles : ta progression dans Anki n'est pas reprise. Les sons et les styles du paquet sont ignorés."),
+      h("label",{class:"fc-lab"},"Nom du paquet",name),
+      h("div",{class:"row wrapok",style:"gap:8px"},h("button",{class:"t-btn",disabled:!P.cards.length,onclick:function(){fcCommit(name.value.trim()||I.nom||"Paquet importé")}},"Importer "+plural(P.cards.length,"carte")),h("button",{class:"t-btn ghost",onclick:function(){FC.imp=null;render()}},"Annuler")))}
+  else{if(I&&I.err)sec.append(h("div",{class:"fc-err",role:"alert"},I.err));
+    sec.append(h("p",{class:"small muted",style:"margin:0"},"Un paquet Anki (fichier .apkg, exporté depuis Anki avec « Exporter… »), ou un fichier texte : une carte par ligne, le recto et le verso séparés par une tabulation, un point-virgule ou une virgule (export Anki, Quizlet, tableur en CSV)."),
+      h("div",{class:"row wrapok",style:"gap:8px"},h("button",{class:"t-btn",onclick:function(){fcPick(true)}},"Paquet Anki (.apkg)"),h("button",{class:"t-btn ghost",onclick:function(){fcPick(false)}},"Fichier texte ou CSV")))}
+  return sec}
+function fcPick(apkg){var inp=h("input",{type:"file",accept:apkg?".apkg,.colpkg":".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values"});
+  inp.onchange=function(){var f=inp.files&&inp.files[0];if(f)fcRead(f)};inp.click()}
+function fcRead(f){FC.imp={busy:true,msg:"Lecture de « "+f.name+" »…"};render();var isA=/\.(apkg|colpkg)$/i.test(f.name);
+  if(f.size>300*1024*1024){FC.imp={err:"Ce fichier dépasse 300 Mo : exporte le paquet sans les sons depuis Anki, ou en plusieurs morceaux."};render();return}
+  (isA?fcApkg(f):f.text().then(fcParseText)).then(function(P){FC.imp={prev:P,nom:f.name.replace(/\.[^.]+$/,""),file:f.name,src:isA?"anki":"texte"};render()},
+    function(e){console.error(e);FC.imp={err:"Le fichier n'a pas pu être lu ("+((e&&e.message)||"erreur")+")."};render()})}
+function fcScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=function(){rej(new Error("module de lecture introuvable, vérifie ta connexion"))};document.head.append(s)})}
+function fcLibs(){if(FC.libs)return FC.libs;FC.libs=Promise.all([window.JSZip?0:fcScript("vendor/jszip.min.js"),window.initSqlJs?0:fcScript("vendor/sql-wasm.js"),window.fzstd?0:fcScript("vendor/fzstd.js")])
+    .then(function(){return initSqlJs({locateFile:function(f){return "vendor/"+f}})});FC.libs.catch(function(){FC.libs=null});return FC.libs}
+function fcZstd(u8){return u8&&u8.length>4&&u8[0]===0x28&&u8[1]===0xB5&&u8[2]===0x2F&&u8[3]===0xFD?fzstd.decompress(u8):u8}
+/* Lecture minimale du format protobuf d'Anki (types de notes et liste des médias des exports récents). */
+function pbRead(u8){var i=0,out=[];if(!u8)return out;function vi(){var x=0,m=1,b;do{b=u8[i++];x+=(b&127)*m;m*=128}while(b&128&&i<u8.length);return x}
+  while(i<u8.length){var key=vi(),f=Math.floor(key/8),w=key&7,v=null;if(w===0)v=vi();else if(w===2){var n=vi();v=u8.subarray(i,i+n);i+=n}else if(w===1)i+=8;else if(w===5)i+=4;else break;out.push([f,w,v])}return out}
+function fcSql(db,q){try{var r=db.exec(q);return r.length?r[0].values:[]}catch(e){return null}}
+function fcApkg(file){var td=new TextDecoder();return fcLibs().then(function(SQL){return JSZip.loadAsync(file).then(function(zip){
+  var nm=["collection.anki21b","collection.anki21","collection.anki2"].filter(function(n){return zip.file(n)})[0];if(!nm)throw new Error("ce fichier ne contient pas de collection Anki");
+  FC.imp.msg="Lecture des cartes…";render();
+  return zip.file(nm).async("uint8array").then(function(u8){var db=new SQL.Database(fcZstd(u8));try{return fcCol(db)}finally{db.close()}}).then(function(P){
+    var mf=zip.file("media");return (mf?mf.async("uint8array"):Promise.resolve(null)).then(function(mu){var map={};
+      if(mu){var raw=fcZstd(mu),j=null;try{j=JSON.parse(td.decode(raw))}catch(e){}
+        if(j&&typeof j==="object")Object.keys(j).forEach(function(k){map[j[k]]=k});
+        else pbRead(raw).filter(function(e){return e[0]===1&&e[1]===2}).forEach(function(e,i){var n=pbRead(e[2]).filter(function(x){return x[0]===1&&x[1]===2})[0];if(n)map[td.decode(n[2])]=String(i)})}
+      P.img=Object.keys(P.refs).filter(function(n){return map[n]||map[safeDec(n)]});P.miss=Object.keys(P.refs).length-P.img.length;P.zip=zip;P.map=map;return P})})})})}
+function safeDec(s){try{return decodeURIComponent(s)}catch(e){return s}}
+function fcCol(db){var td=new TextDecoder(),models={};var col=fcSql(db,"select models from col");
+  if(col&&col.length&&col[0][0]&&String(col[0][0]).length>2){var ms=JSON.parse(col[0][0]);Object.keys(ms).forEach(function(k){var m=ms[k];models[k]={cloze:m.type===1,rev:(m.tmpls||[]).length>=2,opt:/facultati|optional/i.test(m.name||"")}})}
+  else{(fcSql(db,"select id,name,config from notetypes")||[]).forEach(function(r){var k=pbRead(r[2]).filter(function(x){return x[0]===1&&x[1]===0})[0];models[String(r[0])]={cloze:!!(k&&k[2]===1),opt:/facultati|optional/i.test(r[1]||"")}});
+    (fcSql(db,"select ntid,count(*) from templates group by ntid")||[]).forEach(function(r){var m=models[String(r[0])];if(m)m.rev=r[1]>=2})}
+  var notes=fcSql(db,"select id,mid,flds from notes order by id");if(!notes)throw new Error("la collection est illisible");
+  var cards=[],nb={b:0,c:0},refs={},skipped=0;
+  notes.forEach(function(r){var m=models[String(r[1])]||{};var f=String(r[2]).split("\x1f").map(function(s){return s.replace(/\[sound:[^\]]*\]/g,"").trim()});
+    var all=f.join(" ");all.replace(/<img[^>]*?src=["']?([^"' >]+)/gi,function(_,s){refs[s]=1;return _});
+    if(m.cloze||/\{\{c\d+::/.test(f[0])){var ns=uniq((f[0].match(/\{\{c(\d+)::/g)||[]).map(function(x){return +x.match(/\d+/)[0]})).sort(function(a,b){return a-b});
+      if(!ns.length){skipped++;return}var g="g"+r[0];ns.forEach(function(n){cards.push({t:"c",x:f[0],k:n,g:g,v:f.slice(1).filter(Boolean).join("<br>"),fmt:"h"});nb.c++});return}
+    if(!f[0]||!f.slice(1).some(Boolean)){skipped++;return}
+    cards.push({t:"b",r:f[0],v:f.slice(1).filter(Boolean).join("<br>"),fmt:"h"});nb.b++;
+    if(m.rev&&f[1]&&(!m.opt||f[2])){cards.push({t:"b",r:f[1],v:f[0],fmt:"h"});nb.b++}});
+  return {cards:cards,nb:nb,refs:refs,skipped:skipped,img:[]}}
+function fcCsv(t,sep){var rows=[],row=[],cell="",q=false;for(var i=0;i<t.length;i++){var ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch;continue}
+    if(ch==='"'&&cell===""){q=true;continue}if(ch===sep){row.push(cell);cell="";continue}if(ch==="\n"){row.push(cell);rows.push(row);row=[];cell="";continue}cell+=ch}
+  if(cell!==""||row.length){row.push(cell);rows.push(row)}return rows}
+function fcParseText(t){t=String(t||"").replace(/^﻿/,"").replace(/\r\n?/g,"\n");var head={},body=[];t.split("\n").forEach(function(l){var m=/^#(separator|html|columns|notetype|deck|tags|guid column|notetype column|deck column|tags column)\s*:\s*(.*)$/i.exec(l);if(m&&!body.length){head[m[1].toLowerCase()]=m[2].trim();return}body.push(l)});
+  var txt=body.join("\n");var sep={tab:"\t",semicolon:";",comma:",",pipe:"|",space:" "}[(head.separator||"").toLowerCase()]||(head.separator&&head.separator.length===1?head.separator:null);
+  if(!sep){var L=body.filter(function(l){return l.trim()}).slice(0,30);var n={"\t":0,";":0,",":0};L.forEach(function(l){Object.keys(n).forEach(function(s){if(l.indexOf(s)>=0)n[s]++})});sep=n["\t"]?"\t":n[";"]&&n[";"]>=n[","]?";":","}
+  var html=head.html?/^true$/i.test(head.html):/<(br|div|b|i|img|p|span|ul|li)\b[^>]*>/i.test(txt);var fmt=html?"h":"t";
+  var cards=[],nb={b:0,c:0},skipped=0,k=0;fcCsv(txt,sep).forEach(function(r){r=r.map(function(c){return c.trim()});if(!r.some(Boolean))return;
+    if(/\{\{c\d+::/.test(r[0])){var ns=uniq((r[0].match(/\{\{c(\d+)::/g)||[]).map(function(x){return +x.match(/\d+/)[0]}));var g="g"+(k++)+fcId("");ns.forEach(function(n){cards.push({t:"c",x:r[0],k:n,g:g,v:r.slice(1).filter(Boolean).join(html?"<br>":"\n"),fmt:fmt});nb.c++});return}
+    if(!r[0]||!r.slice(1).some(Boolean)){skipped++;return}cards.push({t:"b",r:r[0],v:r.slice(1).filter(Boolean).join(html?"<br>":"\n"),fmt:fmt});nb.b++});
+  if(!cards.length)throw new Error("aucune carte trouvée : il faut au moins deux colonnes, le recto et le verso");
+  return {cards:cards,nb:nb,refs:{},skipped:skipped,img:[]}}
+/* Images : redimensionnées à 900 px au plus et compressées dans le navigateur. */
+function fcImg(u8,name){var ext=(String(name).split(".").pop()||"").toLowerCase();var mime={png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp",bmp:"image/bmp"}[ext];if(!mime||!window.createImageBitmap)return Promise.resolve(null);
+  return createImageBitmap(new Blob([u8],{type:mime})).then(function(bm){var k=Math.min(1,900/Math.max(bm.width,bm.height));var c=document.createElement("canvas");c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));
+    var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);if(bm.close)bm.close();var d=c.toDataURL("image/webp",0.8);if(d.indexOf("data:image/webp")!==0)d=c.toDataURL("image/jpeg",0.8);return d},function(){return null})}
+function fcCommit(nom){var I=FC.imp;if(!I||!I.prev)return;var P=I.prev,pid="a"+Date.now().toString(36);I.busy=true;I.msg="Préparation des images…";render();
+  var med={},size=0,n=0,chain=Promise.resolve(),LIM=40*1024*1024;
+  P.img.forEach(function(name){chain=chain.then(function(){if(size>LIM)return;var f=P.zip.file(P.map[name]||P.map[safeDec(name)]);if(!f)return;
+    return f.async("uint8array").then(function(u8){return fcImg(fcZstd(u8),name)}).then(function(d){n++;if(n%20===0){I.msg="Préparation des images… "+n+" sur "+P.img.length;render()}if(d){med[name]=d;size+=d.length}})})});
+  chain.then(function(){I.msg="Enregistrement de "+plural(P.cards.length,"carte")+"…";render();
+    var docs=[],cur={},cs=0;Object.keys(med).forEach(function(k){if(cs+med[k].length>3e6&&cs){docs.push(cur);cur={};cs=0}cur[k]=med[k];cs+=med[k].length});if(cs)docs.push(cur);
+    var c2=Promise.resolve();docs.forEach(function(m,i){FC.med[pid+"__"+i]={m:m};FC.medCache=null;c2=c2.then(function(){return S.db.doc("medias/"+pid+"__"+i).set({m:m})})});
+    return c2.then(function(){return fcAdd(pid,P.cards.map(function(c){return Object.assign({},c)}),{nom:nom,source:I.src||"anki"})})}).then(function(){
+    var skip=P.img.length-Object.keys(med).length;FC.imp=null;toast("Paquet « "+nom+" » importé : "+plural(P.cards.length,"carte")+(skip>0?" ("+plural(skip,"image")+" non reprise"+(skip>1?"s":"")+")":"")+".");go("#cartes/paquet/"+pid)},
+    function(e){console.error(e);FC.imp={err:"L'import a échoué ("+((e&&e.message)||"erreur")+"). Rien n'a été perdu : réessaie, ou exporte un paquet plus petit."};render()})}
+
 /* ---------- Branchement des données ---------- */
 function failSub(name){return function(){S.got[name]=true;render()}}
 function rerender(){var r=route();if((r.tab==="epreuve"||r.tab==="essai")&&S.exam&&!S.exam.finished)return;render()}
-function wire(db){
+function wire(db){fcWire(db);
   db.collection("items").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.items=m;S.got.items=true;rerender()},failSub("items"));
   db.collection("series").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.series=m;S.got.series=true;rerender()},failSub("series"));
   db.collection("resultats").onSnapshot(function(snap){S.results=snap.docs.map(function(d){return Object.assign({id:d.id},d.data())});S.got.results=true;rerender()},failSub("results"));
@@ -4494,6 +4850,7 @@ function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="a
   root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Ou choisis toi-même")),
     opt("fiche","Synapse","Un bloc de cours, puis ses questions : la façon d'apprendre de Thalamus",{href:"#entrainement/apprendre"}),
     opt("fiche","Sur un item","Tu choisis un item, la plateforme pose ses questions",{href:"#entrainement/item"}),
+    tool("flashcards")?opt("cartes","Flashcards",FC.got?(function(){var n=fcDueToday(),t=fcAll().length;return t?(n?plural(n,"carte")+" à réviser aujourd'hui":"Rien à réviser aujourd'hui")+" · "+plural(t,"carte"):"Tes cartes en répétition espacée, et tes paquets Anki"})():"Tes cartes en répétition espacée, et tes paquets Anki",{href:"#cartes"}):null,
     opt("croix","Mes erreurs",nl||nc?[nl?plural(nl,"objectif")+" à reprendre":null,nc?plural(nc,"élément")+" dans ton carnet":null].filter(Boolean).join(" · "):"Rien à reprendre pour l'instant",{href:"#carnet"}),
     opt("carnet","Épreuve blanche","Dans les conditions des EDN, chronométrée : 60 questions",{fn:tMockLaunch,dis:BQ.busy||BQ.state!=="on"})));
   var rs=recentSeances(6);if(rs.length)root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Dernières séances")),rs.map(function(r){
@@ -4600,7 +4957,7 @@ ICONS.home='<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 
 ICONS.rythme='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 ICONS.erreurs='<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>';
 function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[],[["guide","Guide"]])}
-function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",preparer:"entrainement",carnet:"entrainement",rythme:"suivi"}[r.tab]||r.tab;
+function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",preparer:"entrainement",carnet:"entrainement",cartes:"entrainement",rythme:"suivi"}[r.tab]||r.tab;
   var off=S.dbState!=="on"||!sbSes()||sbNeedProfil();document.body.classList.toggle("no-data",off);
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
   if(!off){var nd=dueIds().length;TNAV.forEach(function(t){nav.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]?"page":null},t[1]));
