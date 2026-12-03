@@ -1006,6 +1006,16 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .rt-bar i{display:block;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:var(--line-strong)}.rt-bar.pro i{background:var(--ok-bar)}.rt-bar.det i{background:var(--bad)}
 .rt-bar .n{font-size:12px;color:var(--ink-2)}.rt-bar .v{font-size:12px;font-weight:600}
 @media (max-width:720px){.rt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-row{flex-direction:column}}
+.t-mos .t-mos-w{margin:16px 0 12px}.t-mos-svg{display:block;width:100%;height:auto}.t-mos-w.narrow{display:none}
+.t-mos{--mos0:#dce2ec;--mos1:#a9c2e6;--mos2:#5f7fc0;--mos3:#213a73}
+:root[data-theme="dark"] .t-mos{--mos0:#2c374d;--mos1:#45679f;--mos2:#86ade8;--mos3:#e3edfb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .t-mos{--mos0:#2c374d;--mos1:#45679f;--mos2:#86ade8;--mos3:#e3edfb}}
+.t-mos-svg rect,.t-mos-leg i{fill:var(--mos0);background:var(--mos0)}
+.t-mos-svg rect.m1,.t-mos-leg i.m1{fill:var(--mos1);background:var(--mos1)}.t-mos-svg rect.m2,.t-mos-leg i.m2{fill:var(--mos2);background:var(--mos2)}.t-mos-svg rect.m3,.t-mos-leg i.m3{fill:var(--mos3);background:var(--mos3)}
+.t-mos-svg rect.due{stroke:var(--salmon);stroke-width:1.6}.t-mos-leg i.due{box-shadow:inset 0 0 0 2px var(--salmon)}
+.t-mos-svg a:hover rect,.t-mos-svg a:focus rect{stroke:var(--ink);stroke-width:1.6}
+.t-mos-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}.t-mos-leg span{display:inline-flex;align-items:center;gap:6px}.t-mos-leg i{display:block;width:11px;height:11px;border-radius:3px}
+@media (max-width:620px){.t-mos-w.wide{display:none}.t-mos-w.narrow{display:block}}
 .t-marks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding:20px 24px;border-radius:18px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:15px}
 .t-marks b{font-weight:700;font-size:20px}
 .t-marks .go{margin-left:auto;font-weight:600}
@@ -5100,6 +5110,7 @@ function suiviTView(arg){if(arg==="detail")return suiviView();var root=h("div",{
       h("div",{class:"sub",style:"font-size:13px"},(n>1?"Tes "+n+" dernières séances.":"Ta première séance.")+" Le pointillé marque 14 / 20."))}
   var st=startedIds();
   root.append(h("div",{class:"t-flex"},notes,h("section",{class:"t-card t-rings"},ring(rangPct(st,"A"),"#213A73","Rang A"),ring(rangPct(st,"B"),"#A9C2E6","Rang B"))));
+  add(root,mosaique(st));
   var off=offsets(),cols=[{l:"J0",s:"fiche lue",n:0}].concat(off.slice(0,5).map(function(x,i){return {l:"J"+x+(i===Math.min(off.length,5)-1&&off.length>0?"":""),s:i===0?"première série":i===off.length-1?"série sans relire":"série suivante",n:0}}));
   var dT=0,dD=0;st.forEach(function(id){var pl=tPlan(id);if(!pl)return;cols[Math.min(pl.k,cols.length-1)].n++;if(pl.next){if(pl.next.due<=t)dT++;else if(pl.next.due===addDays(t,1))dD++}});
   var bg=["#DBE8F8","#A9C2E6","#5F7FC0","#213A73","#16213A","#16213A"],fg=["#16213A","#16213A","#FFFFFF","#FFFFFF","#FFFFFF","#FFFFFF"];
@@ -5118,6 +5129,40 @@ function suiviTView(arg){if(arg==="detail")return suiviView();var root=h("div",{
       h("div",{},h("a",{class:"t-btn sm",href:"#carnet"},"Les reprendre")))));
   root.append(h("p",{class:"small"},h("a",{href:"#suivi/detail"},"Détail par objectif et historique des séances")));
   return root}
+
+/* ---- Mosaïque THALAMUS (03/12) : les 367 items du programme, une case chacun, forment le mot THALAMUS (police à traits doubles,
+   exactement 367 cases). Les items sont rangés dans l'ordre du programme, lettre par lettre, ligne par ligne.
+   Couleur : pas commencé, commencé, rang A acquis (80 % des objectifs de rang A), item maîtrisé (80 % de tous ses objectifs).
+   Liseré saumon : étape à faire aujourd'hui. Sur un écran étroit, le mot passe sur deux lignes (THALA / MUS). ---- */
+var MOS_GLYPH={
+  T:"#########|#########|   ###   |   ###   |   ###   |   ###   |   ###   |   ###   |   ###   |   ###   ",
+  H:"##    ##|##    ##|##    ##|##    ##|########|########|##    ##|##    ##|##    ##|##    ##",
+  A:"  ####  | ###### |##    ##|##    ##|##    ##|########|########|##    ##|##    ##|##    ##",
+  L:"##      |##      |##      |##      |##      |##      |##      |##      |########|####### ",
+  M:"##     ##|###   ###|#### ####|## ### ##|##  #  ##|##     ##|##     ##|##     ##|##     ##|##     ##",
+  U:"##    ##|##    ##|##    ##|##    ##|##    ##|##    ##|##    ##|##    ##|########| ###### ",
+  S:" ###### |########|##      |##      |####### | #######|      ##|      ##|########| ###### "};
+/* Cases du mot, dans l'ordre d'attribution des items : [lettre, ligne, colonne]. */
+function mosCells(){var out=[];"THALAMUS".split("").forEach(function(c,li){MOS_GLYPH[c].split("|").forEach(function(row,y){row.split("").forEach(function(ch,x){if(ch==="#")out.push([li,y,x])})})});return out}
+function mosSvg(lines,cells,cls,tips,ids){var W="THALAMUS".split("").map(function(c){return MOS_GLYPH[c].split("|")[0].length}),G=2,H=10,LG=3;
+  var pos={},maxw=0,li=0;lines.forEach(function(n,k){var w=0;for(var i=0;i<n;i++)w+=W[li+i]+(i?G:0);maxw=Math.max(maxw,w);li+=n});
+  li=0;lines.forEach(function(n,k){var w=0;for(var i=0;i<n;i++)w+=W[li+i]+(i?G:0);var x=Math.floor((maxw-w)/2);for(var j=0;j<n;j++){pos[li+j]=[x,k*(H+LG)];x+=W[li+j]+G}li+=n});
+  var hgt=lines.length*H+(lines.length-1)*LG,u=10,r=[];
+  cells.forEach(function(c,i){var p=pos[c[0]];var X=(p[0]+c[2])*u,Y=(p[1]+c[1])*u;
+    r.push('<a href="#fiche/'+ids[i]+'"><rect x="'+(X+.7)+'" y="'+(Y+.7)+'" width="8.6" height="8.6" rx="1.8" class="'+cls[i]+'"><title>'+tips[i]+'</title></rect></a>')});
+  return '<svg viewBox="0 0 '+maxw*u+' '+hgt*u+'" role="img" aria-label="Mosaïque des items, en forme du mot Thalamus" class="t-mos-svg">'+r.join("")+'</svg>'}
+function mosaique(st){if(!PROG)return null;var ids=progIds(),cells=mosCells();if(ids.length!==cells.length)ids=ids.slice(0,cells.length);
+  var on={};st.forEach(function(id){on[id]=1});var t=today(),os=BQ.state==="on"?objectiveStats():{};var n={1:0,2:0,3:0},due=0;
+  function acq(id){var e=BQ.state==="on"&&BQ.index.items[id];if(!e)return null;var A=[0,0],T=[0,0];Object.keys(e.objectifs||{}).forEach(function(c){var s=bqState(S.mem,c);var ok=(s&&s[2]>=80)||(!s&&os[c]&&os[c].last>=1);T[0]++;if(ok)T[1]++;if(e.objectifs[c].rang==="A"){A[0]++;if(ok)A[1]++}});return {a:A[0]?A[1]/A[0]:0,t:T[0]?T[1]/T[0]:0}}
+  function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  var cls=[],tips=[];ids.forEach(function(id){var k=0,lab="pas commencé",d=false;if(on[id]){k=1;lab="commencé";var q=acq(id);if(q&&q.t>=.8){k=3;lab="maîtrisé"}else if(q&&q.a>=.8){k=2;lab="rang A acquis"}var pl=tPlan(id);if(pl&&pl.next&&pl.next.due<=t){d=true;due++}}
+    if(k)n[k]++;cls.push("m"+k+(d?" due":""));tips.push(esc("Item "+id+" · "+clip(tTitre(id)||"",80)+" · "+lab+(d?" · à revoir aujourd'hui":"")))});
+  var started=st.length;
+  function leg(c,l,v){return h("span",{},h("i",{class:c}),l+(v!=null?" "+v:""))}
+  return h("section",{class:"t-card pad t-mos"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline;gap:6px 16px"},h("span",{class:"t-eyebrow"},"Ta mosaïque · "+plural(ids.length,"item")),
+      h("span",{class:"small muted"},started?plural(started,"item")+" allumé"+(started>1?"s":"")+" · "+pct(started/ids.length):"Chaque item commencé allume sa case")),
+    h("div",{class:"t-mos-w wide"},svg(mosSvg([8],cells,cls,tips,ids))),h("div",{class:"t-mos-w narrow"},svg(mosSvg([5,3],cells,cls,tips,ids))),
+    h("div",{class:"t-mos-leg"},leg("m0","Pas commencé"),leg("m1","Commencé",n[1]),leg("m2","Rang A acquis",n[2]),leg("m3","Maîtrisé",n[3]),due?leg("m1 due","À revoir aujourd'hui",due):null))}
 
 /* ---- Suivi par collège (29/11) : une ligne par spécialité dont au moins un item est commencé.
    Items commencés / items de la spécialité, rang A acquis sur ces items, note moyenne des questions de la spécialité, étapes dues. */
