@@ -82,6 +82,65 @@
     "serie": "193-J30",
     "bloc": "TCS1"
    }
+  },
+  {
+   "id": "193-D05",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine interne M. R., 46 ans, sans antécédent notable, en particulier pas d'asthme. Depuis deux mois, il décrit une asthénie, un amaigrissement de 5 kg, des arthralgies inflammatoires et une rhinite avec sinusite qui persiste. Depuis une semaine, il tousse et son œil droit est rouge et très douloureux. La température est à 38,1 °C et la CRP à 96 mg/L. Le taux de polynucléaires éosinophiles est normal.",
+   "questions": [
+    "193-0084",
+    "193-0085",
+    "193-0086",
+    "193-0087",
+    "193-0088"
+   ],
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "193-D06",
+   "type": "DP",
+   "enonce": "Vous recevez aux urgences M. L., 52 ans, pour une altération de l'état général évoluant depuis six semaines, avec un amaigrissement de 7 kg, une fièvre à 38 °C, des myalgies, des douleurs abdominales et une douleur testiculaire gauche. Vous observez un livedo et des nodules sous-cutanés des jambes. La pression artérielle est à 172/104 mmHg, alors qu'elle était normale l'an dernier. La bandelette urinaire ne montre ni protéinurie ni hématurie. La CRP est à 120 mg/L.",
+   "questions": [
+    "193-0089",
+    "193-0090",
+    "193-0091",
+    "193-0092"
+   ],
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "193-D07",
+   "type": "KFP",
+   "enonce": "Un homme de 44 ans consulte aux urgences. Il a un asthme apparu à 38 ans, devenu cortico-dépendant, et une polypose nasale. Depuis trois semaines, il présente une fièvre, un purpura des jambes, puis des brûlures avec déficit du pied droit et de la main gauche, d'installation rapide. Depuis ce matin, il a une douleur thoracique et une dyspnée. Les polynucléaires éosinophiles sont à 6 500/mm³.",
+   "questions": [
+    "193-0093",
+    "193-0094",
+    "193-0095"
+   ],
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "193-D08",
+   "type": "TCS",
+   "enonce": "Un homme de 63 ans est hospitalisé en médecine interne pour une fièvre à 38,3 °C évoluant depuis trois semaines, avec asthénie et amaigrissement. L'examen retrouve un purpura infiltré des membres inférieurs. La bandelette urinaire montre une hématurie et une protéinurie. La créatininémie est augmentée et la CRP est à 95 mg/L.",
+   "questions": [
+    "193-0096",
+    "193-0097",
+    "193-0098"
+   ],
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "bloc": "TCS1"
+   }
   }
  ],
  "questions": [
@@ -3126,7 +3185,7 @@
   },
   {
    "id": "193-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous évaluez un patient de 44 ans présentant une vascularite touchant les principales artères viscérales et leurs branches de division. À quel calibre vasculaire correspond cette localisation ? (une seule réponse exacte)",
@@ -3154,17 +3213,10 @@
     },
     {
      "l": "D",
-     "t": "calibre capillaire exclusif",
+     "t": "calibre variable",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les capillaires appartiennent aux vaisseaux de petit calibre, non aux artères viscérales."
-    },
-    {
-     "l": "E",
-     "t": "calibre veineux profond",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La classification distingue gros, moyen et petit calibre ; les artères viscérales relèvent du moyen calibre."
+     "exp": "Faux. Le calibre variable concerne la maladie de Behçet, classée à part ; les artères viscérales relèvent du moyen calibre."
     }
    ],
    "n_attendu": 0,
@@ -3180,15 +3232,22 @@
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "193-apprentissage",
     "n": 3,
     "redacteur": "Gemini 4 Neon"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "193-0050",
@@ -3698,7 +3757,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous hospitalisez un homme de 59 ans fébrile présentant un purpura des membres inférieurs, une hématurie microscopique et des ANCA positifs. Quelles infections, classiquement associées à des ANCA positifs, devez-vous particulièrement éliminer avant de débuter un traitement immunosuppresseur ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous hospitalisez un homme de 59 ans fébrile présentant un purpura des membres inférieurs, une hématurie microscopique et des ANCA positifs. Quelles infections peuvent s'accompagner d'ANCA positifs et constituent un piège diagnostique ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3750,7 +3809,6 @@
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -4027,7 +4085,7 @@
      "t": "urticaire aiguë",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'urticaire s'efface à la vitropression, contrairement au purpura."
+     "exp": "Faux. Les lésions décrites ne s'effacent pas à la vitropression, ce qui définit un purpura."
     },
     {
      "l": "D",
@@ -4058,7 +4116,6 @@
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -4267,7 +4324,7 @@
   },
   {
    "id": "193-0067",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous évaluez un homme de 74 ans présentant des céphalées temporales, une altération de l'état général et une diplopie faisant évoquer une artérite à cellules géantes. Que devez-vous retenir concernant la présence d'un purpura vasculaire dans cette pathologie ? (une seule réponse exacte)",
@@ -4288,24 +4345,24 @@
     },
     {
      "l": "C",
-     "t": "purpura limité à la plante des pieds",
+     "t": "purpura déclive des chevilles",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il n'y a pas de purpura dans l'artérite à cellules géantes."
+     "exp": "Faux. Il n'existe pas de purpura dans les vascularites des gros vaisseaux, dont l'artérite à cellules géantes."
     },
     {
      "l": "D",
-     "t": "purpura nécrotique associé à des bulles muqueuses",
+     "t": "purpura nécrotique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il n'existe pas de purpura dans l'artérite à cellules géantes, et les bulles muqueuses évoquent une thrombopénie."
+     "exp": "Faux. Il n'existe pas de purpura dans les vascularites des gros vaisseaux, dont l'artérite à cellules géantes."
     },
     {
      "l": "E",
-     "t": "purpura maculo-papuleux uniquement au cuir chevelu",
+     "t": "purpura pétéchial",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'artérite à cellules géantes ne se manifeste pas par un purpura vasculaire."
+     "exp": "Faux. Il n'existe pas de purpura dans les vascularites des gros vaisseaux, dont l'artérite à cellules géantes."
     }
    ],
    "n_attendu": 0,
@@ -4321,15 +4378,22 @@
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "193-apprentissage",
     "n": 21,
     "redacteur": "Gemini 4 Neon"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "193-0068",
@@ -5031,6 +5095,1214 @@
     "serie": "193-apprentissage",
     "n": 33,
     "redacteur": "Gemini 4 Neon"
+   }
+  },
+  {
+   "id": "193-0080",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Une femme de 34 ans, vendeuse, sans traitement, consulte en médecine générale pour des taches rouge violacé des jambes apparues depuis cinq jours, avec des arthralgies et une température à 37,9 °C. Vous suspectez un purpura vasculaire. Quels éléments cliniques sont en faveur de cette hypothèse ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "caractère infiltré à la palpation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le purpura vasculaire est infiltré, donc palpable, du fait de l'inflammation de la paroi vasculaire."
+    },
+    {
+     "l": "B",
+     "t": "gingivorragies associées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les gingivorragies orientent vers un purpura thrombopénique ; le purpura vasculaire n'a pas d'atteinte muqueuse."
+    },
+    {
+     "l": "C",
+     "t": "aggravation par l'orthostatisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le purpura vasculaire est aggravé par la station debout."
+    },
+    {
+     "l": "D",
+     "t": "aspect plan des lésions",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'aspect plan, non infiltré, caractérise le purpura thrombopénique."
+    },
+    {
+     "l": "E",
+     "t": "prédominance aux zones déclives",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le purpura vasculaire est déclive et prédomine aux membres inférieurs."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-06",
+    "rang": "A",
+    "libelle": "Connaître les caractéristiques cliniques d'un purpura vasculaire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le purpura est une lésion érythémateuse qui ne s'efface pas à la vitropression. Le purpura vasculaire est infiltré, déclive, confluent, parfois nécrotique, sans atteinte muqueuse. Il est aggravé par l'orthostatisme.",
+   "raisonnement": "Il faut opposer point par point le purpura vasculaire au purpura thrombopénique, qui est plan et s'accompagne d'une atteinte muqueuse.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0081",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Les vascularites systémiques sont classées selon le calibre des vaisseaux atteints. À quoi correspondent les vaisseaux de moyen calibre ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "aorte et ses branches de division",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'aorte et ses branches de division correspondent aux vaisseaux de gros calibre."
+    },
+    {
+     "l": "B",
+     "t": "artérioles et leurs branches de division",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les artérioles appartiennent aux vaisseaux de petit calibre."
+    },
+    {
+     "l": "C",
+     "t": "principales artères viscérales et leurs branches",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les vaisseaux de moyen calibre sont les principales artères viscérales et leurs branches de division."
+    },
+    {
+     "l": "D",
+     "t": "capillaires et veinules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les capillaires et les veinules sont des vaisseaux de petit calibre."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-01",
+    "rang": "A",
+    "libelle": "Connaître la définition d'une vascularite systémique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une vascularite est une atteinte inflammatoire des vaisseaux artériels, capillaires ou veineux, altérant leur paroi. Le calibre atteint conditionne les organes cibles, la présentation clinique et la population touchée.",
+   "raisonnement": "Trois niveaux sont à connaître : gros (aorte et branches), moyen (artères viscérales), petit (artérioles, capillaires, veinules).",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0082",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un garçon de 3 ans est hospitalisé en pédiatrie pour une fièvre à 39,5 °C depuis six jours avec une conjonctivite. Le diagnostic de maladie de Kawasaki est retenu. Quels sont les 2 traitements à débuter ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "cyclophosphamide",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cyclophosphamide est le traitement d'attaque des formes sévères d'autres vascularites ; le traitement du Kawasaki repose sur les immunoglobulines et l'aspirine."
+    },
+    {
+     "l": "B",
+     "t": "immunoglobulines intraveineuses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles sont administrées avant le 10e jour d'évolution pour prévenir les anévrismes coronaires."
+    },
+    {
+     "l": "C",
+     "t": "rituximab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rituximab a l'AMM dans la granulomatose avec polyangéite et la polyangéite microscopique."
+    },
+    {
+     "l": "D",
+     "t": "aspirine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est associée aux immunoglobulines intraveineuses avant le 10e jour."
+    },
+    {
+     "l": "E",
+     "t": "tocilizumab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tocilizumab a l'AMM dans l'artérite à cellules géantes."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-193-10",
+    "rang": "B",
+    "libelle": "Connaître les principes de la prise en charge des vascularites"
+   },
+   "hors_objectifs": null,
+   "contexte": "La maladie de Kawasaki est une vascularite des vaisseaux de moyen calibre touchant le petit enfant. Sa complication principale est l'anévrisme coronaire, recherché par échographie cardiaque.",
+   "raisonnement": "Au sixième jour de fièvre, on est dans la fenêtre utile, avant le 10e jour. Les biothérapies proposées ont d'autres indications.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0083",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un homme de 58 ans, suivi pour une hépatite chronique C, consulte pour un purpura infiltré des jambes et des paresthésies des deux pieds. Vous prescrivez la recherche d'une cryoglobulinémie. À quelle température le prélèvement doit-il être acheminé au laboratoire ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "37 °C",
+     "37°C",
+     "37",
+     "37 degrés",
+     "37 degrés Celsius",
+     "à 37 °C"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-193-09",
+    "rang": "B",
+    "libelle": "Connaître les principaux examens immunologiques à réaliser en cas de suspicion de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les cryoglobulines sont des immunoglobulines qui précipitent à basse température. Un prélèvement mal acheminé donne un faux négatif. La cryoglobulinémie s'accompagne d'une consommation du complément, typiquement avec un C4 bas.",
+   "raisonnement": "Le prélèvement doit rester à la température du corps pour éviter que les cryoglobulines précipitent avant leur analyse.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0084",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "193-D05",
+   "enonce": "Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "granulomatose éosinophilique avec polyangéite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle associe un asthme tardif et une hyperéosinophilie, absents ici."
+    },
+    {
+     "l": "B",
+     "t": "polyangéite microscopique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'association d'une atteinte ORL et d'une atteinte oculaire à type de sclérite n'est pas son tableau."
+    },
+    {
+     "l": "C",
+     "t": "périartérite noueuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une vascularite des moyens vaisseaux, qui ne donne ni atteinte ORL ni atteinte pulmonaire."
+    },
+    {
+     "l": "D",
+     "t": "granulomatose avec polyangéite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte ORL, la toux et l'œil rouge très douloureux évocateur de sclérite, avec des signes généraux, orientent vers ce diagnostic."
+    },
+    {
+     "l": "E",
+     "t": "vascularite cryoglobulinémique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle associe surtout une polyneuropathie sensitive et une glomérulonéphrite membrano-proliférative, souvent avec le VHC."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes évocateurs du diagnostic de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "La granulomatose avec polyangéite est une vascularite des petits vaisseaux associée aux ANCA. Elle associe une atteinte ORL, des nodules pulmonaires parfois excavés, une épisclérite ou une sclérite et une glomérulonéphrite extra-capillaire.",
+   "raisonnement": "L'atteinte ORL limite le choix aux granulomatoses avec polyangéite, éosinophilique ou non. L'absence d'asthme et d'hyperéosinophilie tranche.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0085",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "193-D05",
+   "enonce": "Vous évoquez une granulomatose avec polyangéite. La TDM thoracique montre deux nodules excavés. La recherche d'ANCA par immunofluorescence indirecte montre une fluorescence cytoplasmique. Quelle spécificité antigénique attendez-vous en ELISA ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "anti-protéinase 3",
+     "anti protéinase 3",
+     "anti-proteinase 3",
+     "protéinase 3",
+     "anticorps anti-protéinase 3",
+     "ANCA anti-protéinase 3",
+     "anti-PR3",
+     "anti PR3",
+     "PR3",
+     "ANCA anti-PR3",
+     "c-ANCA anti-PR3"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-193-09",
+    "rang": "B",
+    "libelle": "Connaître les principaux examens immunologiques à réaliser en cas de suspicion de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les ANCA sont dépistés par immunofluorescence indirecte, puis leur spécificité est confirmée par ELISA. La majorité des c-ANCA sont dirigés contre la protéinase 3, dans la granulomatose avec polyangéite.",
+   "raisonnement": "Fluorescence cytoplasmique et granulomatose avec polyangéite correspondent à l'anti-protéinase 3. La myéloperoxydase correspond aux p-ANCA : il ne faut pas inverser.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0086",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "193-D05",
+   "enonce": "La spécificité anti-protéinase 3 est confirmée. La bandelette urinaire montre une protéinurie et une hématurie, et la créatininémie est à 190 µmol/L. Une biopsie rénale est réalisée. Quels résultats attendez-vous ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "glomérulonéphrite extra-capillaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'atteinte glomérulaire des vascularites associées aux ANCA."
+    },
+    {
+     "l": "B",
+     "t": "glomérulonéphrite membrano-proliférative",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle caractérise la vascularite cryoglobulinémique."
+    },
+    {
+     "l": "C",
+     "t": "nécrose fibrinoïde",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle caractérise les vascularites nécrosantes, dont les vascularites à ANCA."
+    },
+    {
+     "l": "D",
+     "t": "néphropathie à dépôts d'IgA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle s'observe dans la vascularite à IgA."
+    },
+    {
+     "l": "E",
+     "t": "absence de dépôts de complexes immuns",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les vascularites associées aux ANCA sont dites pauci-immunes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-05",
+    "rang": "B",
+    "libelle": "Connaître les organes cibles et les moyens diagnostiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le diagnostic de vascularite repose le plus souvent sur une preuve histologique. Dans les vascularites à ANCA, l'atteinte rénale est une glomérulonéphrite extra-capillaire pauci-immune.",
+   "raisonnement": "Il faut relier le mécanisme à l'histologie : les ANCA ne s'accompagnent pas de dépôts de complexes immuns, à la différence des cryoglobulines et de la vascularite à IgA.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0087",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "193-D05",
+   "enonce": "La biopsie confirme une glomérulonéphrite extra-capillaire pauci-immune. Une infection a été éliminée. Des bolus de méthylprednisolone suivis de prednisone sont prescrits. Quels sont les 2 traitements qui peuvent être associés aux corticoïdes pour l'attaque de cette forme sévère ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "méthotrexate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le méthotrexate est cité pour le traitement d'entretien."
+    },
+    {
+     "l": "B",
+     "t": "cyclophosphamide",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'immunosuppresseur du traitement d'attaque des formes sévères."
+    },
+    {
+     "l": "C",
+     "t": "azathioprine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'azathioprine est utilisée en entretien."
+    },
+    {
+     "l": "D",
+     "t": "rituximab",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Cet anti-CD20 a l'AMM dans la granulomatose avec polyangéite, en attaque et en entretien."
+    },
+    {
+     "l": "E",
+     "t": "tocilizumab",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tocilizumab a l'AMM dans l'artérite à cellules géantes."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-193-10",
+    "rang": "B",
+    "libelle": "Connaître les principes de la prise en charge des vascularites"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le traitement comporte une phase d'attaque, pour induire la rémission, puis une phase d'entretien, pour prévenir les rechutes. Les atteintes d'organe graves justifient un traitement immunosuppresseur ou une biothérapie d'emblée.",
+   "raisonnement": "Il faut distinguer les molécules d'attaque de celles d'entretien, et les indications respectives des deux biothérapies.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0088",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "193-D05",
+   "enonce": "La rémission est obtenue et un traitement d'entretien par rituximab est poursuivi avec une décroissance de la corticothérapie. M. R. envisage un voyage à l'étranger et demande à mettre ses vaccins à jour. Quelles mesures pouvez-vous lui proposer ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vaccination antigrippale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est recommandée très largement chez ces patients."
+    },
+    {
+     "l": "B",
+     "t": "vaccination contre la fièvre jaune",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un vaccin vivant, contre-indiqué sous immunosuppresseurs."
+    },
+    {
+     "l": "C",
+     "t": "vaccination antipneumococcique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est recommandée très largement dans le cadre de la prévention infectieuse."
+    },
+    {
+     "l": "D",
+     "t": "vaccination rougeole-oreillons-rubéole",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le ROR est un vaccin vivant, contre-indiqué dans cette situation."
+    },
+    {
+     "l": "E",
+     "t": "vaccination contre la varicelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un vaccin vivant, contre-indiqué sous immunosuppresseurs."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-10",
+    "rang": "B",
+    "libelle": "Connaître les principes de la prise en charge des vascularites"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les mesures associées comprennent la prévention des complications de la corticothérapie, le dépistage des facteurs de risque cardiovasculaire et la prévention infectieuse. La prophylaxie de la pneumocystose est à discuter.",
+   "raisonnement": "La mise à jour vaccinale est nécessaire, mais les vaccins vivants sont proscrits sous immunosuppresseurs.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0089",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "193-D06",
+   "enonce": "Quel est le diagnostic de vascularite le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "vascularite à IgA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle associe un purpura, une atteinte digestive et une néphropathie, sans le tableau d'orchite et d'hypertension présent ici."
+    },
+    {
+     "l": "B",
+     "t": "périartérite noueuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypertension récente, l'orchite, les douleurs abdominales et l'atteinte cutanée sans signe glomérulaire sont évocateurs."
+    },
+    {
+     "l": "C",
+     "t": "polyangéite microscopique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Son atteinte rénale est une glomérulonéphrite, avec protéinurie et hématurie."
+    },
+    {
+     "l": "D",
+     "t": "artérite de Takayasu",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette vascularite des gros vaisseaux se manifeste par des sténoses artérielles et ne comporte pas ce tableau d'organes."
+    },
+    {
+     "l": "E",
+     "t": "vascularite cryoglobulinémique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle associe surtout une polyneuropathie sensitive et une glomérulonéphrite membrano-proliférative."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes évocateurs du diagnostic de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "La périartérite noueuse est une vascularite des moyens vaisseaux. Elle donne une atteinte vasculaire rénale (hypertension, infarctus rénaux) sans glomérulonéphrite, une atteinte digestive et une orchite.",
+   "raisonnement": "La bandelette urinaire normale écarte une atteinte glomérulaire. Associée à l'hypertension récente, elle oriente vers une atteinte vasculaire rénale.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0090",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "193-D06",
+   "enonce": "Vous évoquez une périartérite noueuse et poursuivez les explorations. Quels sont les 4 résultats attendus à l'appui de ce diagnostic ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "ANCA anti-myéloperoxydase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La périartérite noueuse ne s'accompagne pas d'ANCA."
+    },
+    {
+     "l": "B",
+     "t": "micro-anévrismes des artères viscérales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils signent l'atteinte des moyens vaisseaux, visibles sur les temps tardifs de la TDM injectée."
+    },
+    {
+     "l": "C",
+     "t": "glomérulonéphrite extra-capillaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La périartérite noueuse ne donne pas de glomérulonéphrite."
+    },
+    {
+     "l": "D",
+     "t": "infarctus rénaux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Ils traduisent l'atteinte vasculaire rénale."
+    },
+    {
+     "l": "E",
+     "t": "hémorragie intra-alvéolaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'appartient pas à la périartérite noueuse ; elle s'observe dans les vascularites à ANCA et à anti-membrane basale glomérulaire."
+    },
+    {
+     "l": "F",
+     "t": "hépatite B active",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La périartérite noueuse est liée au virus de l'hépatite B."
+    },
+    {
+     "l": "G",
+     "t": "nodules pulmonaires excavés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils évoquent une granulomatose avec polyangéite ; l'atteinte pulmonaire est propre aux petits vaisseaux."
+    },
+    {
+     "l": "H",
+     "t": "nécrose fibrinoïde pariétale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La périartérite noueuse est une vascularite nécrosante."
+    },
+    {
+     "l": "I",
+     "t": "ANCA anti-protéinase 3",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils orientent vers une granulomatose avec polyangéite."
+    },
+    {
+     "l": "J",
+     "t": "consommation du C4",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est typique de la cryoglobulinémie."
+    },
+    {
+     "l": "K",
+     "t": "dépôts d'IgA glomérulaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils correspondent à la néphropathie de la vascularite à IgA."
+    },
+    {
+     "l": "L",
+     "t": "hyperéosinophilie majeure",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle oriente vers la granulomatose éosinophilique avec polyangéite."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-193-08",
+    "rang": "B",
+    "libelle": "Connaître les principaux examens à réaliser en cas de suspicion de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "La périartérite noueuse atteint les artères de moyen calibre. Elle est liée au VHB, ne comporte pas d'ANCA et donne des micro-anévrismes viscéraux à l'imagerie.",
+   "raisonnement": "Il faut écarter tout ce qui relève des petits vaisseaux : glomérulonéphrite, atteinte pulmonaire et ANCA.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0091",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "193-D06",
+   "enonce": "La périartérite noueuse est confirmée, associée à une hépatite B active. Les sérologies VHC et VIH sont négatives. Quel traitement doit être engagé en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prednisone seule au long cours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les corticoïdes aggravent la réplication du VHB ; l'infection doit être traitée d'abord."
+    },
+    {
+     "l": "B",
+     "t": "cyclophosphamide en traitement d'attaque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les immunosuppresseurs aggravent la réplication du VHB."
+    },
+    {
+     "l": "C",
+     "t": "traitement antiviral",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le traitement d'une vascularite d'origine virale est d'abord antiviral."
+    },
+    {
+     "l": "D",
+     "t": "rituximab en traitement d'attaque",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Son AMM concerne la granulomatose avec polyangéite et la polyangéite microscopique."
+    },
+    {
+     "l": "E",
+     "t": "méthotrexate en traitement d'entretien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un immunosuppresseur d'entretien n'est pas la priorité devant une infection virale active."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-10",
+    "rang": "B",
+    "libelle": "Connaître les principes de la prise en charge des vascularites"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les sérologies VHB, VHC et VIH orientent le diagnostic et sont indispensables avant tout immunosuppresseur. Une vascularite virale se traite d'abord par le traitement de l'infection.",
+   "raisonnement": "L'erreur grave serait d'immunosupprimer une hépatite B active.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0092",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "193-D06",
+   "enonce": "Le traitement antiviral est débuté. De façon générale, au cours des vascularites nécrosantes des petits vaisseaux, quelles atteintes sont associées à une baisse de la survie ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "atteinte digestive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte digestive diminue la survie dans les vascularites nécrosantes."
+    },
+    {
+     "l": "B",
+     "t": "arthralgies inflammatoires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce sont des signes généraux communs aux vascularites, sans valeur pronostique vitale."
+    },
+    {
+     "l": "C",
+     "t": "atteinte cardiaque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte cardiaque diminue la survie."
+    },
+    {
+     "l": "D",
+     "t": "neuropathie périphérique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle expose surtout à des séquelles fonctionnelles, handicap et douleurs."
+    },
+    {
+     "l": "E",
+     "t": "atteinte neurologique centrale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des atteintes qui diminuent la survie."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-11",
+    "rang": "B",
+    "libelle": "Connaître les principaux facteurs pronostiques des vascularites"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans les vascularites nécrosantes, les atteintes rénale, digestive, cardiaque et neurologique centrale diminuent la survie. Elles justifient un traitement plus lourd et plus rapide.",
+   "raisonnement": "Il faut distinguer le pronostic vital du pronostic fonctionnel, qui est celui des neuropathies périphériques.",
+   "remarque": "À défaut, déplacer cette question hors du dossier PAN.",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0093",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "193-D07",
+   "enonce": "Quel diagnostic précis évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "granulomatose éosinophilique avec polyangéite",
+     "une granulomatose éosinophilique avec polyangéite",
+     "granulomatose eosinophilique avec polyangeite",
+     "Churg-Strauss",
+     "syndrome de Churg-Strauss",
+     "maladie de Churg-Strauss"
+    ],
+    "acceptables": [
+     "GEPA"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-193-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes évocateurs du diagnostic de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "La granulomatose éosinophilique avec polyangéite associe un asthme de révélation tardive, souvent cortico-dépendant, une polypose nasale et une hyperéosinophilie. Son atteinte cardiaque fait le pronostic.",
+   "raisonnement": "L'asthme tardif, la polypose et l'hyperéosinophilie, suivis d'un purpura et d'une mononeuropathie multiple, composent un tableau caractéristique.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0094",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "193-D07",
+   "enonce": "Vous évoquez une granulomatose éosinophilique avec polyangéite. Quels sont les 4 examens à réaliser en urgence pour rechercher une atteinte cardiaque ou rénale ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "électroneuromyogramme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il explore le nerf périphérique, pas le cœur ni le rein."
+    },
+    {
+     "l": "B",
+     "t": "troponine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est dosée en urgence devant toute hyperéosinophilie majeure."
+    },
+    {
+     "l": "C",
+     "t": "TDM des sinus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle explore l'atteinte ORL."
+    },
+    {
+     "l": "D",
+     "t": "bandelette urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle dépiste l'atteinte rénale."
+    },
+    {
+     "l": "E",
+     "t": "biopsie neuromusculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle vise la preuve histologique d'une atteinte nerveuse, sans explorer le cœur ni le rein."
+    },
+    {
+     "l": "F",
+     "t": "échocardiographie transthoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie de l'exploration de l'atteinte cardiaque."
+    },
+    {
+     "l": "G",
+     "t": "recherche d'ANCA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle contribue au diagnostic mais ne recherche pas une atteinte d'organe."
+    },
+    {
+     "l": "H",
+     "t": "biopsie cutanée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle peut apporter la preuve histologique, sans évaluer le cœur ni le rein."
+    },
+    {
+     "l": "I",
+     "t": "créatininémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle évalue le retentissement sur la fonction rénale."
+    },
+    {
+     "l": "J",
+     "t": "examen ophtalmologique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il explore l'atteinte oculaire."
+    },
+    {
+     "l": "K",
+     "t": "recherche de cryoglobulines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen immunologique à visée étiologique, sans évaluation d'organe."
+    },
+    {
+     "l": "L",
+     "t": "examen ORL",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il explore la polypose et l'atteinte ORL, sans urgence cardiaque ou rénale."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-193-05",
+    "rang": "B",
+    "libelle": "Connaître les organes cibles et les moyens diagnostiques"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le cœur s'explore par la troponine et l'échocardiographie transthoracique. Le rein se dépiste par la bandelette urinaire et s'évalue notamment par la créatininémie.",
+   "raisonnement": "La douleur thoracique avec hyperéosinophilie majeure impose d'évaluer d'abord les atteintes qui engagent le pronostic. Les autres examens sont utiles mais ne répondent pas à la question.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0095",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "193-D07",
+   "enonce": "La troponine est élevée et l'échocardiographie est en faveur d'une myocardite. Les ANCA sont négatifs. Les hémocultures et les sérologies VHB, VHC et VIH sont négatives. Le diagnostic de granulomatose éosinophilique avec polyangéite est retenu. Quelle est la conduite à tenir ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "prednisone seule, sans bolus ni immunosuppresseur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'atteinte cardiaque définit une forme sévère, qui justifie des bolus et un immunosuppresseur d'emblée."
+    },
+    {
+     "l": "B",
+     "t": "abandon du diagnostic devant l'absence d'ANCA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les ANCA ne sont présents que dans environ un tiers des cas ; leur absence n'élimine pas le diagnostic."
+    },
+    {
+     "l": "C",
+     "t": "bolus de méthylprednisolone, puis prednisone et cyclophosphamide",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La forme sévère justifie des bolus de corticoïdes et le cyclophosphamide en attaque."
+    },
+    {
+     "l": "D",
+     "t": "méthotrexate seul, sans corticothérapie associée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La corticothérapie est la pierre angulaire et le méthotrexate relève de l'entretien."
+    },
+    {
+     "l": "E",
+     "t": "tocilizumab associé à une décroissance rapide des corticoïdes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette indication concerne l'artérite à cellules géantes."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-193-10",
+    "rang": "B",
+    "libelle": "Connaître les principes de la prise en charge des vascularites"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'atteinte cardiaque fait le pronostic de la granulomatose éosinophilique avec polyangéite. Les formes sévères sont traitées par bolus de méthylprednisolone, corticothérapie orale et cyclophosphamide en attaque.",
+   "raisonnement": "La gravité commande l'intensité du traitement. L'infection a été recherchée, et la négativité des ANCA ne doit pas retarder la prise en charge.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0096",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "193-D08",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "débuter un traitement immunosuppresseur",
+    "information": "les hémocultures sont positives et une endocardite infectieuse est diagnostiquée",
+    "echelle": "traitement",
+    "panel": [
+     17,
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-193-04",
+    "rang": "B",
+    "libelle": "Connaître les principaux diagnostics différentiels à évoquer en cas de suspicion de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'endocardite infectieuse peut mimer une vascularite des petits vaisseaux et s'accompagner d'ANCA. La recherche d'une cause infectieuse précède tout traitement immunosuppresseur.",
+   "raisonnement": "La découverte d'une endocardite fournit une cause infectieuse au tableau. L'immunosuppression devient fortement contre-indiquée en l'état : la réponse attendue est -2.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0097",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "193-D08",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une polyangéite microscopique",
+    "information": "une hémoptysie survient et le lavage broncho-alvéolaire montre une hémorragie intra-alvéolaire",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     1,
+     13,
+     6
+    ]
+   },
+   "objectif": {
+    "code": "OIC-193-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes évocateurs du diagnostic de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hémorragie intra-alvéolaire s'observe dans les vascularites à ANCA, surtout la polyangéite microscopique, et dans la vascularite à anticorps anti-membrane basale glomérulaire.",
+   "raisonnement": "L'hémorragie intra-alvéolaire associée à l'atteinte rénale renforce l'hypothèse. Elle ne la prouve pas, car un syndrome pneumo-rénal peut aussi relever des anticorps anti-membrane basale glomérulaire : +1 est la réponse attendue.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "193-0098",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "193-D08",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une granulomatose avec polyangéite",
+    "information": "le patient décrit des arthralgies d'horaire inflammatoire",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     16,
+     4,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-193-03",
+    "rang": "A",
+    "libelle": "Connaître les principaux signes évocateurs du diagnostic de vascularite"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'altération de l'état général, la fièvre, les arthralgies inflammatoires et les myalgies sont communes à toutes les vascularites. Ce sont les signes d'organe qui orientent vers un type précis.",
+   "raisonnement": "Les arthralgies inflammatoires ne sont pas spécifiques de la granulomatose avec polyangéite. Elles ne modifient pas la probabilité de ce diagnostic par rapport aux autres vascularites : la réponse attendue est 0.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "193-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]

@@ -11,7 +11,67 @@
    "consulte": "2026-11"
   }
  },
- "dossiers": [],
+ "dossiers": [
+  {
+   "id": "230-D01",
+   "type": "DP",
+   "enonce": "Vous êtes de garde aux urgences. Un homme de 63 ans est amené par le Samu pour une douleur thoracique brutale et intense, apparue au repos il y a une heure. Il la décrit comme un déchirement, d'abord rétrosternal, puis dorsal et descendant vers les lombes. Il a une hypertension artérielle ancienne, avec un traitement pris irrégulièrement. La pression artérielle au bras droit est à 188/104 mmHg, la fréquence cardiaque à 96/min, la SpO₂ à 97 %. Il est conscient.",
+   "questions": [
+    "230-0075",
+    "230-0076",
+    "230-0077",
+    "230-0078",
+    "230-0079"
+   ],
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "230-D02",
+   "type": "DP",
+   "enonce": "Une femme de 38 ans se présente aux urgences pour une douleur basithoracique droite apparue brutalement ce matin, accompagnée d'un essoufflement inhabituel. Elle fume un paquet de cigarettes par jour et prend une contraception œstroprogestative. La température est à 37,4 °C, la pression artérielle à 122/76 mmHg, la fréquence cardiaque à 108/min, la fréquence respiratoire à 24/min et la SpO₂ à 93 % en air ambiant. L'auscultation cardiopulmonaire est sans particularité.",
+   "questions": [
+    "230-0080",
+    "230-0081",
+    "230-0082",
+    "230-0083"
+   ],
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "230-D03",
+   "type": "KFP",
+   "enonce": "Vous êtes médecin généraliste. Un homme de 56 ans, fumeur et hypertendu, se présente à votre cabinet pour une douleur rétrosternale constrictive apparue au repos il y a 40 minutes, irradiant dans la mâchoire, avec sueurs et nausées. La pression artérielle est à 132/80 mmHg et la SpO₂ à 97 %. L'ECG montre un sus-décalage du segment ST de 3 mm en DII, DIII et aVF, avec un sous-décalage en DI et aVL.",
+   "questions": [
+    "230-0084",
+    "230-0085",
+    "230-0086"
+   ],
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "230-D04",
+   "type": "TCS",
+   "enonce": "Un homme de 27 ans, sans antécédent, se présente aux urgences pour une douleur rétrosternale aiguë évoluant depuis quelques heures. Il a eu un syndrome grippal la semaine précédente. La température est à 37,9 °C, la pression artérielle à 124/72 mmHg, la fréquence cardiaque à 92/min et la SpO₂ à 98 %. L'auscultation cardiopulmonaire est normale.",
+   "questions": [
+    "230-0087",
+    "230-0088",
+    "230-0089"
+   ],
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "bloc": "TCS1"
+   }
+  }
+ ],
  "questions": [
   {
    "id": "230-0001",
@@ -3385,7 +3445,7 @@
      "t": "SCA non éliminé",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Un ECG percritique normal et une troponine initialement normale n'éliminent pas un SCA."
+     "exp": "Vrai. Un ECG normal, notamment post-critique, et une troponine initialement normale n'éliminent pas un SCA."
     },
     {
      "l": "B",
@@ -3413,7 +3473,7 @@
      "t": "absence de lésion coronaire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. ECG percritique et troponines normaux n'éliminent pas des lésions coronaires (angor instable)."
+     "exp": "Faux. Un ECG et des troponines normaux n'éliminent pas des lésions coronaires (angor instable)."
     }
    ],
    "n_attendu": 0,
@@ -3581,7 +3641,7 @@
      "t": "recherche d'une viabilité avant tout geste",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La viabilité est recherchée d'abord seulement au-delà de 12 h sans douleur."
+     "exp": "Faux. La viabilité est recherchée d'abord seulement au-delà de 48 h et sans douleur."
     },
     {
      "l": "E",
@@ -3598,14 +3658,13 @@
     "libelle": "Connaître la place de la coronarographie dans le diagnostic et les principes de prise en charge du syndrome coronarien aigu"
    },
    "hors_objectifs": null,
-   "contexte": "Dans le SCA ST+ de plus de 12 h, l'angioplastie primaire est indiquée si la douleur persiste ou en cas d'instabilité hémodynamique ou rythmique. Au-delà, sans douleur, on recherche d'abord une viabilité.",
+   "contexte": "Dans le SCA ST+ de plus de 12 h, l'angioplastie primaire est indiquée si la douleur persiste ou en cas d'instabilité hémodynamique ou rythmique ; elle est à considérer jusqu'à 48 h. Au-delà, sans douleur, on recherche d'abord une viabilité.",
    "raisonnement": "Le piège est de croire qu'un délai > 12 h interdit toute reperfusion. C'est la persistance de la douleur qui décide.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -4350,6 +4409,1224 @@
    "origine": {
     "serie": "230-apprentissage",
     "n": 42,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0071",
+   "v": 1,
+   "type": "QRP",
+   "dossier": null,
+   "enonce": "Un homme de 67 ans est admis aux urgences pour une douleur thoracique brutale depuis une heure. Il la cote à 9/10 et la décrit irradiant dans le dos. La température est à 38,1 °C, la pression artérielle à 128/78 mmHg, la fréquence respiratoire à 34/min et la SpO₂ à 93 %. Vous notez des marbrures des genoux. Quels sont les 2 éléments traduisant une détresse vitale ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "intensité douloureuse à 9/10",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une douleur très intense, même avec une EVA supérieure à 8, n'est pas un signe de détresse vitale."
+    },
+    {
+     "l": "B",
+     "t": "fréquence respiratoire à 34/min",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une polypnée supérieure à 30/min est un signe de détresse respiratoire."
+    },
+    {
+     "l": "C",
+     "t": "saturation pulsée à 93 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil de gravité respiratoire est une SpO₂ inférieure à 90 %."
+    },
+    {
+     "l": "D",
+     "t": "marbrures des genoux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les marbrures sont un signe de choc, donc de détresse hémodynamique, même si la pression artérielle est conservée à cet instant."
+    },
+    {
+     "l": "E",
+     "t": "température à 38,1 °C",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fièvre ne fait pas partie des signes de détresse respiratoire, hémodynamique ou neurologique."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-230-03",
+    "rang": "A",
+    "libelle": "Identifier les signes de gravité imposant des décisions thérapeutiques tiques immédiates"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une douleur thoracique, la première étape est de rechercher une détresse respiratoire, hémodynamique ou neurologique. La polypnée supérieure à 30/min, la SpO₂ inférieure à 90 %, l'hypotension, les marbrures ou les troubles de conscience imposent une décision immédiate.",
+   "raisonnement": "Il faut comparer chaque chiffre au seuil de gravité. Le piège est de retenir l'intensité de la douleur, qui impressionne mais ne définit pas une détresse vitale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0072",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Une femme de 72 ans consulte pour des brûlures de l'hémithorax droit, disposées en demi-ceinture, apparues il y a 36 heures. Le simple contact des vêtements est désagréable sur cette zone. Elle n'a ni toussé ni chuté. La peau est d'aspect normal, l'auscultation et la percussion sont normales, la palpation chondrosternale est indolore et l'ECG est normal. Quel est le diagnostic le plus probable ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "syndrome de Tietze",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une inflammation chondrosternale avec une douleur reproduite par la palpation, ici indolore."
+    },
+    {
+     "l": "B",
+     "t": "épanchement pleural",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il associe une douleur majorée par l'inspiration et la toux à une matité, absente ici."
+    },
+    {
+     "l": "C",
+     "t": "zona intercostal",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hyperesthésie et les brûlures de topographie métamérique précèdent de 24 à 48 heures l'éruption vésiculeuse."
+    },
+    {
+     "l": "D",
+     "t": "fracture costale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a ni traumatisme ni toux, et le tableau est celui de brûlures avec hyperesthésie en bande."
+    },
+    {
+     "l": "E",
+     "t": "pneumothorax spontané",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il associe une douleur pleurale à un tympanisme et à une abolition du murmure vésiculaire, absents ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-13",
+    "rang": "A",
+    "libelle": "Connaître les principales causes thoraciques de douleur aiguë en dehors des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le zona intercostal provoque une hyperesthésie et des brûlures 24 à 48 heures avant l'éruption vésiculeuse métamérique. Les causes pariétales, pleurales et neurologiques sont évoquées après avoir écarté les urgences vitales.",
+   "raisonnement": "La topographie en demi-ceinture et l'hyperesthésie orientent vers une cause neurologique. L'absence d'éruption à 36 heures n'élimine pas le zona.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0073",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Une femme de 61 ans décrit depuis plusieurs semaines une douleur rétrosternale constrictive à la marche rapide, cédant à l'arrêt de l'effort. La coronarographie ne montre aucune lésion coronaire. Parmi les affections suivantes, lesquelles sont des causes d'angor fonctionnel à rechercher ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "rétrécissement aortique serré",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est responsable d'un angor d'effort sans lésion coronaire."
+    },
+    {
+     "l": "B",
+     "t": "spasme œsophagien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il donne une douleur pseudo-angineuse déclenchée par la déglutition et ne fait pas partie des causes d'angor fonctionnel."
+    },
+    {
+     "l": "C",
+     "t": "anémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'anémie est une cause d'angor fonctionnel."
+    },
+    {
+     "l": "D",
+     "t": "syndrome de Tietze",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une cause pariétale, avec une douleur reproduite par la palpation, et non un angor."
+    },
+    {
+     "l": "E",
+     "t": "cardiomyopathie hypertrophique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est responsable d'une douleur d'effort sans lésion coronaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-12",
+    "rang": "B",
+    "libelle": "Devant un angor d'effort, connaître les principales causes d'angor fonctionnel"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'angor fonctionnel est un angor typique sans lésion coronaire. Ses causes sont le rétrécissement aortique serré, la cardiomyopathie hypertrophique, les tachycardies, l'anémie, l'hyperthyroïdie et l'HTAP sévère.",
+   "raisonnement": "Il faut distinguer les véritables causes d'angor des douleurs qui l'imitent, d'origine œsophagienne ou pariétale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0074",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un homme de 34 ans se présente aux urgences au petit matin. Après plusieurs efforts de vomissement, il a ressenti une douleur thoracique basse puis a vomi du sang. Il est apyrétique, la pression artérielle est à 126/74 mmHg et la radiographie thoracique est normale. Quel syndrome évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "syndrome de Mallory-Weiss",
+     "Mallory-Weiss",
+     "syndrome de Mallory Weiss",
+     "Mallory Weiss",
+     "un syndrome de Mallory-Weiss"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-230-14",
+    "rang": "A",
+    "libelle": "Connaître les principales causes extra-thoraciques de douleur thoracique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome de Mallory-Weiss associe des efforts de vomissement suivis d'une douleur et d'une hématémèse. Le syndrome de Boerhaave, rupture œsophagienne rarissime, associe après des vomissements violents un choc septique et un épanchement pleural gauche avec niveau hydroaérique.",
+   "raisonnement": "La séquence vomissements, douleur puis hématémèse oriente vers le syndrome de Mallory-Weiss. L'absence de sepsis et la radiographie normale ne vont pas dans le sens d'une rupture œsophagienne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0075",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "230-D01",
+   "enonce": "Vous suspectez une dissection aortique. Quels signes recherchez-vous à l'examen physique en faveur de ce diagnostic ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "asymétrie tensionnelle entre les deux bras",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une asymétrie tensionnelle supérieure à 20 mmHg est un signe physique de dissection."
+    },
+    {
+     "l": "B",
+     "t": "tympanisme d'un hémithorax",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tympanisme oriente vers un pneumothorax."
+    },
+    {
+     "l": "C",
+     "t": "abolition d'un pouls périphérique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'abolition d'un ou plusieurs pouls, radial, fémoral ou poplité, est évocatrice."
+    },
+    {
+     "l": "D",
+     "t": "souffle d'insuffisance aortique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie des signes physiques de la dissection aortique."
+    },
+    {
+     "l": "E",
+     "t": "douleur reproduite par la palpation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une douleur reproduite à la palpation oriente vers une origine pariétale ou pleurale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-05",
+    "rang": "A",
+    "libelle": "Connaître la sémiologie clinique fonctionnelle et physique de le dissection aortique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les signes physiques de la dissection aortique sont l'asymétrie tensionnelle de plus de 20 mmHg, l'abolition d'un pouls, le souffle d'insuffisance aortique et le déficit neurologique.",
+   "raisonnement": "Le terrain hypertendu et la douleur migratrice en déchirement font rechercher les conséquences vasculaires et valvulaires de la dissection.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0076",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "230-D01",
+   "enonce": "L'examen retrouve une pression artérielle à 150/88 mmHg au bras gauche et une abolition du pouls fémoral gauche. Une radiographie thoracique est réalisée au lit. Quelles anomalies radiographiques sont observées au cours de l'affection suspectée ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "élargissement du médiastin",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une anomalie évocatrice de dissection aortique."
+    },
+    {
+     "l": "B",
+     "t": "liseré clair bordant le médiastin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce liseré clair en double contour du médiastin correspond à un pneumomédiastin."
+    },
+    {
+     "l": "C",
+     "t": "double contour aortique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il fait partie des anomalies radiographiques de la dissection."
+    },
+    {
+     "l": "D",
+     "t": "atélectasies en bandes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles s'observent dans l'embolie pulmonaire."
+    },
+    {
+     "l": "E",
+     "t": "épanchement pleural",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un épanchement pleural, voire un hémothorax, est possible au cours d'une dissection."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-08",
+    "rang": "A",
+    "libelle": "Connaître la place et les anomalies de la radiographie thoracique des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "La radiographie thoracique aide au diagnostic de dissection sans suffire à le confirmer. Elle peut montrer un élargissement du médiastin, un double contour aortique, un épanchement pleural ou un hémothorax.",
+   "raisonnement": "Il faut distinguer le double contour de l'aorte, évocateur de dissection, du liseré clair du médiastin, qui traduit la présence d'air.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0077",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "230-D01",
+   "enonce": "La radiographie montre un élargissement du médiastin. Le patient reste conscient, sans marbrures, avec une pression artérielle à 178/98 mmHg. Quel est l'examen de choix pour confirmer le diagnostic ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "échocardiographie transœsophagienne vigile",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une ETO vigile expose à un pic tensionnel dangereux ; elle se fait sous anesthésie, idéalement au bloc."
+    },
+    {
+     "l": "B",
+     "t": "échocardiographie transthoracique seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est l'examen de première intention chez le patient instable, ce qui n'est pas le cas ici."
+    },
+    {
+     "l": "C",
+     "t": "angioscanner aortique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est l'examen de choix du diagnostic positif chez le patient stabilisé, qui précise aussi l'extension et la porte d'entrée."
+    },
+    {
+     "l": "D",
+     "t": "dosage des D-dimères",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les D-dimères ne confirment aucun diagnostic."
+    },
+    {
+     "l": "E",
+     "t": "coronarographie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle identifie une lésion coronaire coupable et n'est pas l'examen diagnostique de la dissection."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-11",
+    "rang": "B",
+    "libelle": "Connaître la place de l'échocardiographie, de l'échocardiographie trans-thoracique (ETO) et de la tomodensitométrie thoracique dans le diagnostic de dissection aortique"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'angioscanner aortique est l'examen de choix chez le patient stabilisé : il montre le faux chenal, la porte d'entrée et l'extension. L'échocardiographie transthoracique est privilégiée chez le patient instable.",
+   "raisonnement": "L'état hémodynamique choisit l'imagerie. Le patient, sans signe de choc, peut être transporté au scanner.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0078",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "230-D01",
+   "enonce": "L'angioscanner confirme une dissection débutant sur l'aorte ascendante et s'étendant jusqu'à l'artère iliaque gauche. La pression artérielle est en cours de contrôle. Quelle est la stratégie thérapeutique adaptée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "traitement antihypertenseur seul, sans chirurgie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'abstention chirurgicale concerne la dissection limitée à l'aorte descendante sans complication périphérique."
+    },
+    {
+     "l": "B",
+     "t": "chirurgie aortique en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte de l'aorte ascendante, type A de Stanford, impose une chirurgie en urgence."
+    },
+    {
+     "l": "C",
+     "t": "chirurgie programmée à distance de l'épisode",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La chirurgie d'une dissection de type A ne se diffère pas."
+    },
+    {
+     "l": "D",
+     "t": "fibrinolyse intraveineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibrinolyse est une méthode de reperfusion du SCA ST+, pas un traitement de la dissection."
+    },
+    {
+     "l": "E",
+     "t": "angioplastie coronaire avec stent",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le traitement habituel d'une lésion coronaire coupable, qui ne traite pas la dissection aortique."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-11",
+    "rang": "B",
+    "libelle": "Connaître la place de l'échocardiographie, de l'échocardiographie trans-thoracique (ETO) et de la tomodensitométrie thoracique dans le diagnostic de dissection aortique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Toute dissection touchant l'aorte ascendante (type A de Stanford) relève d'une chirurgie en urgence. La pression artérielle doit être normalisée, l'hypertension ne devant pas être tolérée.",
+   "raisonnement": "C'est le point de départ sur l'aorte ascendante qui décide, même si la dissection s'étend jusqu'aux artères iliaques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0079",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "230-D01",
+   "enonce": "En attendant le départ au bloc, le patient devient pâle et couvert de marbrures, avec une pression artérielle à 76/50 mmHg. Vous évoquez une tamponnade par hémopéricarde. Quels sont les 4 éléments cliniques ou électrocardiographiques en faveur de ce diagnostic ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "turgescence jugulaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un des signes droits de la tamponnade."
+    },
+    {
+     "l": "B",
+     "t": "tympanisme unilatéral",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il oriente vers un pneumothorax."
+    },
+    {
+     "l": "C",
+     "t": "pouls paradoxal",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La baisse inspiratoire de la pression artérielle systolique de plus de 10 mmHg est évocatrice de tamponnade."
+    },
+    {
+     "l": "D",
+     "t": "abolition unilatérale du murmure vésiculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce signe oriente vers une atteinte pleurale, notamment un pneumothorax."
+    },
+    {
+     "l": "E",
+     "t": "matité d'une base thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle évoque un épanchement pleural liquidien ou une atélectasie."
+    },
+    {
+     "l": "F",
+     "t": "microvoltage",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le microvoltage est une anomalie ECG de la tamponnade."
+    },
+    {
+     "l": "G",
+     "t": "aspect S1Q3",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il évoque une embolie pulmonaire ou un cœur pulmonaire aigu."
+    },
+    {
+     "l": "H",
+     "t": "alternance électrique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La variation d'amplitude des QRS, souvent un sur deux, est évocatrice de tamponnade."
+    },
+    {
+     "l": "I",
+     "t": "souffle tubaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il traduit une condensation pulmonaire."
+    },
+    {
+     "l": "J",
+     "t": "emphysème sous-cutané cervical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il oriente vers un pneumomédiastin ou une rupture de l'œsophage."
+    },
+    {
+     "l": "K",
+     "t": "sus-décalage convexe avec miroir",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect correspond à un SCA ST+."
+    },
+    {
+     "l": "L",
+     "t": "crépitants en couronne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Associés à un souffle tubaire, ils évoquent une pneumopathie."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-230-06",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "La tamponnade associe dyspnée, signes droits, choc et pouls paradoxal. L'ECG peut montrer un microvoltage et une alternance électrique, et l'échocardiographie confirme le diagnostic. L'hémopéricarde est une complication de la dissection aortique.",
+   "raisonnement": "Il faut retenir les signes de compression cardiaque et écarter les signes pleuropulmonaires et ceux des autres urgences cardiovasculaires.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0080",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "230-D02",
+   "enonce": "La radiographie thoracique est normale. Quel diagnostic devez-vous évoquer en priorité ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "pneumopathie infectieuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle associe fièvre, foyer auscultatoire et opacité radiographique, absents ici."
+    },
+    {
+     "l": "B",
+     "t": "pneumothorax",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Son diagnostic est radiographique, avec une hyperclarté sans vaisseaux, et la radiographie est normale."
+    },
+    {
+     "l": "C",
+     "t": "crise d'angoisse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un diagnostic d'élimination, qui ne peut être retenu devant un terrain thromboembolique et une hypoxémie modérée."
+    },
+    {
+     "l": "D",
+     "t": "embolie pulmonaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'association douleur, dyspnée et radiographie normale impose de l'évoquer, d'autant plus avec tabac et œstroprogestatifs."
+    },
+    {
+     "l": "E",
+     "t": "syndrome de Tietze",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette atteinte chondrosternale n'explique ni la dyspnée ni la polypnée."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-04",
+    "rang": "A",
+    "libelle": "Savoir évoquer les quatre urgences cardio-vasculaires devant une douleur thoracique"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'embolie pulmonaire associe typiquement une douleur basithoracique et une dyspnée aiguë sur un terrain favorisant. La radiographie est souvent normale.",
+   "raisonnement": "Le terrain, la dyspnée et la normalité de la radiographie et de l'auscultation orientent vers une urgence cardiovasculaire plutôt que vers une cause bénigne.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0081",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "230-D02",
+   "enonce": "Vous évoquez une embolie pulmonaire et analysez l'ECG. Quelles sont les 2 anomalies évocatrices de ce diagnostic ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bloc de branche droit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une des anomalies ECG de l'embolie pulmonaire."
+    },
+    {
+     "l": "B",
+     "t": "sous-décalage du segment PQ",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est évocateur de péricardite."
+    },
+    {
+     "l": "C",
+     "t": "ondes T négatives de V1 à V3",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles sont évocatrices d'embolie pulmonaire, parfois jusqu'en V4."
+    },
+    {
+     "l": "D",
+     "t": "sus-décalage diffus concave du segment ST",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cet aspect correspond à une péricardite."
+    },
+    {
+     "l": "E",
+     "t": "bloc de branche gauche nouveau",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans un tableau aigu évocateur, il est un équivalent de SCA ST+."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-230-07",
+    "rang": "A",
+    "libelle": "Connaître les anomalies électrocardiographiques des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'ECG de l'embolie pulmonaire peut montrer une tachycardie sinusale, un aspect S1Q3, un bloc de branche droit et des ondes T négatives de V1 à V3. Ces anomalies peuvent manquer.",
+   "raisonnement": "Les anomalies attendues traduisent la souffrance des cavités droites. Les distracteurs appartiennent à la péricardite et au SCA.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0082",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "230-D02",
+   "enonce": "La probabilité clinique d'embolie pulmonaire est jugée modérée et vous prescrivez un bilan biologique. Quelles interprétations sont exactes dans cette situation ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "D-dimères négatifs : embolie pulmonaire éliminée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En probabilité faible ou modérée, des D-dimères normaux éliminent l'embolie pulmonaire."
+    },
+    {
+     "l": "B",
+     "t": "D-dimères positifs : embolie pulmonaire confirmée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les D-dimères ne confirment aucun diagnostic ; positifs, ils conduisent à un examen d'imagerie."
+    },
+    {
+     "l": "C",
+     "t": "effet shunt aux gaz du sang : argument en faveur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'effet shunt est évocateur d'embolie pulmonaire."
+    },
+    {
+     "l": "D",
+     "t": "troponine élevée : syndrome coronarien aigu affirmé",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La troponine ne suffit pas seule au diagnostic de SCA et peut s'élever dans l'embolie pulmonaire."
+    },
+    {
+     "l": "E",
+     "t": "CRP normale : embolie pulmonaire éliminée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La CRP est un marqueur non spécifique, surtout utile dans la péricardite, et ne permet pas d'éliminer une embolie pulmonaire."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-09",
+    "rang": "A",
+    "libelle": "Connaître les examens biologiques à prescrire et leur interprétation des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les D-dimères ont une valeur d'exclusion en cas de probabilité faible ou modérée. La troponine a un intérêt pronostique dans l'embolie pulmonaire et les gaz du sang peuvent montrer un effet shunt.",
+   "raisonnement": "Il faut séparer les examens capables d'exclure de ceux qui apportent seulement un argument. Aucun de ces résultats biologiques ne confirme à lui seul le diagnostic.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0083",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "230-D02",
+   "enonce": "Les D-dimères sont à 1 850 µg/L. Avant la fin du bilan, la pression artérielle chute à 78/50 mmHg depuis 20 minutes, sans trouble du rythme, hypovolémie ni sepsis. Aucun scanner n'est disponible immédiatement. Quel examen réalisez-vous alors ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "échocardiographie",
+     "une échocardiographie",
+     "echocardiographie",
+     "échocardiographie transthoracique",
+     "une échocardiographie transthoracique",
+     "echocardiographie transthoracique",
+     "ETT"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-230-06",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une hypotension persistante définit l'embolie pulmonaire à haut risque. L'angioscanner est réalisé s'il est disponible immédiatement ; sinon, l'échocardiographie recherche une dilatation du ventricule droit.",
+   "raisonnement": "La patiente est devenue instable et le scanner n'est pas accessible : l'examen doit être faisable au lit et montrer le retentissement sur les cavités droites.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0084",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "230-D03",
+   "enonce": "Quel diagnostic retenez-vous, sans préciser le territoire ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "syndrome coronarien aigu ST+",
+     "SCA ST+",
+     "syndrome coronarien aigu avec sus-décalage de ST",
+     "syndrome coronarien aigu avec sus-décalage du segment ST",
+     "SCA avec sus-décalage de ST",
+     "syndrome coronaire aigu ST+",
+     "syndrome coronarien aigu ST plus"
+    ],
+    "acceptables": [
+     "syndrome coronarien aigu",
+     "SCA",
+     "infarctus",
+     "infarctus du myocarde"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-230-07",
+    "rang": "A",
+    "libelle": "Connaître les anomalies électrocardiographiques des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le SCA ST+ est défini par un sus-décalage de ST d'au moins 2 mm en précordiales ou 1 mm en inférieur et latéral haut, dans au moins deux dérivations contiguës. Un miroir est généralement associé.",
+   "raisonnement": "La douleur de repos prolongée et le sus-décalage systématisé en inférieur avec miroir en latéral haut suffisent à poser le diagnostic, sans attendre la biologie.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0085",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "230-D03",
+   "enonce": "Le diagnostic de syndrome coronarien aigu avec sus-décalage du segment ST est retenu. Quels sont les 4 éléments indispensables de votre prise en charge à ce stade ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "appel du 15",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'appel du 15 est impératif ; ne pas le faire est une faute grave."
+    },
+    {
+     "l": "B",
+     "t": "dosage de la troponine avant l'appel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La troponine est inutile dans le SCA ST+ et ne doit pas retarder la reperfusion."
+    },
+    {
+     "l": "C",
+     "t": "transfert médicalisé en salle de coronarographie ou USIC",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le transfert doit être médicalisé en raison du risque de fibrillation ventriculaire."
+    },
+    {
+     "l": "D",
+     "t": "transport par un proche aux urgences",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le transfert doit être médicalisé, du fait de la mortalité préhospitalière élevée."
+    },
+    {
+     "l": "E",
+     "t": "radiographie thoracique avant le transfert",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est inutile au diagnostic d'un SCA typique et retarderait la prise en charge."
+    },
+    {
+     "l": "F",
+     "t": "dérivations V3R, V4R et V7 à V9",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles complètent l'ECG en explorant le ventricule droit et le territoire postérieur."
+    },
+    {
+     "l": "G",
+     "t": "dosage des D-dimères",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le diagnostic est porté sur la clinique et l'ECG ; ce dosage ferait perdre du temps."
+    },
+    {
+     "l": "H",
+     "t": "information et consentement pour la coronarographie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La coronarographie est un examen invasif qui impose une information et un consentement."
+    },
+    {
+     "l": "I",
+     "t": "angioscanner thoracique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le tableau et l'ECG indiquent un SCA ST+, qui relève de la reperfusion coronaire."
+    },
+    {
+     "l": "J",
+     "t": "coroscanner",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'inscrit dans l'exploration d'une suspicion de syndrome coronarien chronique."
+    },
+    {
+     "l": "K",
+     "t": "consultation cardiologique le lendemain",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le SCA ST+ est une urgence vitale qui impose une prise en charge immédiate."
+    },
+    {
+     "l": "L",
+     "t": "nouvel ECG dans une heure avant décision",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ECG est déjà qualifiant et la décision ne doit pas être différée."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-230-10",
+    "rang": "B",
+    "libelle": "Connaître la place de la coronarographie dans le diagnostic et les principes de prise en charge du syndrome coronarien aigu"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un SCA ST+ impose l'appel du 15 et un transfert médicalisé en USIC ou en salle de coronarographie. L'ECG comporte les dérivations droites et postérieures, et la coronarographie nécessite information et consentement.",
+   "raisonnement": "Tout examen qui retarde le transfert est à écarter, en particulier la biologie et l'imagerie thoracique.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0086",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "230-D03",
+   "enonce": "Le médecin du Smur arrive alors que la douleur dure depuis 1 heure et persiste. Il estime à 160 minutes le délai entre l'ECG qualifiant et le passage du guide. Il n'existe aucune contre-indication à la fibrinolyse. Quelle stratégie de reperfusion est adaptée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "angioplastie primaire à l'arrivée, sans fibrinolyse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'angioplastie primaire est retenue si le délai jusqu'au passage du guide est inférieur ou égal à 120 minutes."
+    },
+    {
+     "l": "B",
+     "t": "fibrinolyse après résultat de la troponine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La reperfusion ne doit pas attendre la troponine, inutile dans le SCA ST+."
+    },
+    {
+     "l": "C",
+     "t": "fibrinolyse immédiate, puis coronarographie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au-delà de 120 minutes, on fibrinolyse, puis on réalise une angioplastie de sauvetage en cas d'échec ou différée dans les 24 heures en cas de reperfusion."
+    },
+    {
+     "l": "D",
+     "t": "coronarographie dans les 24 heures, sans fibrinolyse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce délai correspond au SCA non ST+ ; il laisserait ici l'artère sans reperfusion."
+    },
+    {
+     "l": "E",
+     "t": "traitement médical, puis recherche de viabilité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La recherche de viabilité concerne un SCA ST+ vu au-delà de 48 heures et sans douleur."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-230-10",
+    "rang": "B",
+    "libelle": "Connaître la place de la coronarographie dans le diagnostic et les principes de prise en charge du syndrome coronarien aigu"
+   },
+   "hors_objectifs": null,
+   "contexte": "Dans le SCA ST+, l'angioplastie primaire est choisie si le délai entre l'ECG qualifiant et le passage du guide est d'au plus 120 minutes. Sinon, la fibrinolyse est réalisée en l'absence de contre-indication et avant 12 heures de symptômes.",
+   "raisonnement": "Trois données décident : un délai de 160 minutes, des symptômes de moins de 12 heures et l'absence de contre-indication.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0087",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "230-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une péricardite aiguë",
+    "information": "La douleur est soulagée lorsque le patient se penche en avant.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     0,
+     6,
+     14
+    ]
+   },
+   "objectif": {
+    "code": "OIC-230-06",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "La douleur de la péricardite est augmentée à l'inspiration et en décubitus et calmée par l'antéflexion. Le sujet jeune avec un contexte viral est le terrain habituel.",
+   "raisonnement": "Le soulagement par l'antéflexion renforce nettement l'hypothèse, déjà soutenue par l'âge et le contexte viral. Il oriente aussi vers la pancréatite, mais la douleur rétrosternale après un syndrome grippal plaide pour le péricarde.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0088",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "230-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une péricardite aiguë",
+    "information": "L'échocardiographie ne montre pas d'épanchement péricardique.",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     5,
+     14,
+     1,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-230-06",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "Au cours d'une péricardite, l'échocardiographie est parfois normale (péricardite sèche) et doit alors être répétée.",
+   "raisonnement": "L'absence d'épanchement n'élimine pas la péricardite. L'hypothèse reste globalement inchangée.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "230-0089",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "230-D04",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une péricardite aiguë",
+    "information": "L'ECG montre un sus-décalage de ST en DII, DIII et aVF, avec miroir en DI et aVL.",
+    "echelle": "diagnostic",
+    "panel": [
+     16,
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-230-07",
+    "rang": "A",
+    "libelle": "Connaître les anomalies électrocardiographiques des quatre urgences cardio-vasculaires"
+   },
+   "hors_objectifs": null,
+   "contexte": "La péricardite donne un sus-décalage de ST diffus, non systématisé, concave, sans miroir. Un sus-décalage systématisé à un territoire avec miroir caractérise le SCA ST+.",
+   "raisonnement": "Un sus-décalage limité au territoire inférieur avec miroir en latéral haut va fortement contre une péricardite et impose de raisonner comme devant un SCA ST+, malgré l'âge et le contexte viral.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "230-entrainement-claude",
+    "n": 19,
     "redacteur": "claude-sonnet-5-5"
    }
   }

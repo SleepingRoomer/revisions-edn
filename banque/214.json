@@ -81,6 +81,65 @@
     "serie": "214-J30",
     "bloc": "TCS1"
    }
+  },
+  {
+   "id": "214-D05",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation de médecine générale une femme de 34 ans, enseignante, pour des ecchymoses et de petites taches rouges apparues depuis quatre jours sur les membres et le tronc. Elle n'a pas d'antécédent notable, ne prend aucun médicament et n'a pas voyagé récemment. Elle est apyrétique, avec une pression artérielle à 116/72 mmHg. L'hémogramme réalisé le matin montre des plaquettes à 18 G/L, une hémoglobine et des leucocytes normaux.",
+   "questions": [
+    "214-0090",
+    "214-0091",
+    "214-0092",
+    "214-0093",
+    "214-0094"
+   ],
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "bloc": "DP1"
+   }
+  },
+  {
+   "id": "214-D06",
+   "type": "DP",
+   "enonce": "Vous recevez en consultation un homme de 72 ans, retraité, adressé pour une fatigue progressive. Il ne consomme pas d'alcool et ne prend aucun médicament. L'examen clinique ne retrouve ni saignement, ni adénopathie, ni hépatomégalie, ni splénomégalie. L'hémogramme montre des plaquettes à 85 G/L, une hémoglobine à 9,8 g/dL, un volume globulaire moyen à 108 fL, des réticulocytes bas et une neutropénie modérée. Le TP, le TCA et le fibrinogène sont normaux.",
+   "questions": [
+    "214-0095",
+    "214-0096",
+    "214-0097",
+    "214-0098"
+   ],
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "bloc": "DP2"
+   }
+  },
+  {
+   "id": "214-D07",
+   "type": "KFP",
+   "enonce": "Vous recevez aux urgences une femme de 38 ans pour une confusion et des troubles du langage apparus ce matin. Elle ne reçoit aucun traitement et le test de grossesse est négatif. Les plaquettes sont à 14 G/L et l'hémoglobine à 7,9 g/dL, avec des réticulocytes élevés. Le frottis montre des schizocytes. La créatinine, le TP, le TCA et le fibrinogène sont normaux.",
+   "questions": [
+    "214-0099",
+    "214-0100",
+    "214-0101"
+   ],
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "bloc": "KFP1"
+   }
+  },
+  {
+   "id": "214-D08",
+   "type": "TCS",
+   "enonce": "Vous suivez en consultation prénatale une femme de 29 ans, primigeste, à 26 semaines d'aménorrhée. Elle n'a pas d'antécédent connu et ne prend aucun traitement. L'hémogramme montre des plaquettes à 105 G/L, sans amas sur le frottis, avec une hémoglobine et des leucocytes normaux. Elle ne rapporte aucun saignement. La pression artérielle est à 118/70 mmHg et l'examen clinique est normal.",
+   "questions": [
+    "214-0102",
+    "214-0103",
+    "214-0104"
+   ],
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "bloc": "TCS1"
+   }
   }
  ],
  "questions": [
@@ -2965,14 +3024,14 @@
      "t": "dosage sanguin systématique de la thrombopoïétine",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le dosage de la thrombopoïétine est dépourvu d'intérêt diagnostique en pratique devant une thrombopénie."
+     "exp": "Faux. Le dosage de la thrombopoïétine fait partie des examens inutiles."
     },
     {
      "l": "B",
      "t": "mesure du temps de saignement par incision cutanée",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le temps de saignement est un examen inutile qui ne doit plus être prescrit devant une thrombopénie."
+     "exp": "Faux. Le temps de saignement fait partie des examens inutiles."
     },
     {
      "l": "C",
@@ -3010,7 +3069,6 @@
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3221,17 +3279,17 @@
   },
   {
    "id": "214-0052",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": null,
    "enonce": "Vous analysez en service de médecine interne deux dossiers complexes : un patient fébrile de retour de zone tropicale atteint de dengue sévère avec thrombopénie à 35 G/L, et un patient atteint de syndrome myélodysplasique présentant des gingivorragies malgré des plaquettes à 55 G/L. Quelles sont les 2 notions physiopathologiques exactes éclairant ces deux situations ?",
    "propositions": [
     {
      "l": "A",
-     "t": "intervention d'un mécanisme mixte central et périphérique au cours d'infections telles que la dengue, le paludisme ou le sepsis, ou d'un syndrome d'activation macrophagique",
+     "t": "mécanisme mixte au cours des infections (paludisme, dengue, sepsis)",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Dans le paludisme, la dengue, les sepsis sévères et le syndrome d'activation macrophagique, la thrombopénie procède d'un mécanisme mixte associant insuffisance de production et destruction/consommation périphérique."
+     "exp": "Vrai. En contexte infectieux (paludisme, dengue, sepsis) et dans le syndrome d'activation macrophagique, le mécanisme est mixte."
     },
     {
      "l": "B",
@@ -3269,35 +3327,42 @@
     "libelle": "Connaître les principaux mécanismes de thrombopénie"
    },
    "hors_objectifs": null,
-   "contexte": "Deux particularités physiopathologiques nuancent l'opposition central/périphérique : les infections graves (paludisme, dengue, sepsis) et le syndrome d'activation macrophagique combinent les deux mécanismes (mixte), et les thrombopénies centrales saignent à des seuils plaquettaires plus hauts que le PTI.",
+   "contexte": "Deux particularités nuancent l'opposition central/périphérique : les infections (paludisme, dengue, sepsis) et le syndrome d'activation macrophagique relèvent d'un mécanisme mixte, et les thrombopénies centrales peuvent saigner à un chiffre plaquettaire plus élevé.",
    "raisonnement": "La dengue relève d'un mécanisme mixte ; la myélodysplasie, cause centrale, peut saigner à un chiffre plus élevé.",
    "remarque": "",
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "214-apprentissage",
     "n": 6,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "214-0053",
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Au-dessus de quel seuil de numération plaquettaire le syndrome hémorragique spontané est-il classiquement absent au cours d'une thrombopénie périphérique isolée sans facteur aggravant ? (une seule réponse exacte)",
+   "enonce": "Quel est le seuil plaquettaire classiquement retenu au-dessus duquel le syndrome hémorragique cutanéo-muqueux spontané est absent, au cours d'une thrombopénie périphérique isolée sans facteur aggravant ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "au-dessus de 130 G/L",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Une baisse modérée au-dessus de 50 G/L n'entraîne pas de saignement spontané."
+     "exp": "Faux. Le seuil classiquement retenu est plus bas : 50 G/L."
     },
     {
      "l": "B",
@@ -3311,7 +3376,7 @@
      "t": "au-dessus de 100 G/L",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Entre 50 et 100 G/L, une thrombopénie périphérique isolée demeure asymptomatique sur le plan hémorragique spontané."
+     "exp": "Faux. Le seuil classiquement retenu est plus bas : 50 G/L."
     },
     {
      "l": "D",
@@ -3372,14 +3437,14 @@
      "t": "microangiopathies thrombotiques",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les microangiopathies thrombotiques (PTT, SHU) occluent la microcirculation par des thrombi plaquettaires tout en consommant les plaquettes."
+     "exp": "Vrai. Les microangiopathies thrombotiques font partie des causes de thrombopénie révélées par des thromboses."
     },
     {
      "l": "C",
      "t": "thrombopénie induite par l'héparine de type 2",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La thrombopénie induite par l'héparine de type 2 active fortement les plaquettes et expose avant tout aux thromboses veineuses et artérielles sans saignement."
+     "exp": "Vrai. La TIH de type 2 expose à un risque thrombotique et non hémorragique."
     },
     {
      "l": "D",
@@ -3410,7 +3475,6 @@
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3421,14 +3485,14 @@
   },
   {
    "id": "214-0055",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Une femme de 34 ans consulte avec un bilan de médecine préventive montrant des plaquettes à 17 G/L confirmées sans amas sur tube citraté. Elle ne présente ni pétéchie, ni ecchymose, ni épistaxis, ni ménorragie. Comment interprétez-vous cette présentation clinique ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "démonstration d'un mécanisme central médullaire devant l'absence de purpura cutané",
+     "t": "argument pour un mécanisme central",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Au contraire, les thrombopénies centrales saignent plutôt à un chiffre plus élevé que les thrombopénies périphériques comme le PTI."
@@ -3442,21 +3506,21 @@
     },
     {
      "l": "C",
-     "t": "garantie de l'absence de tout risque hémorragique ultérieur tant que la patiente reste au repos",
+     "t": "absence de risque hémorragique ultérieur",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. En dessous de 20 G/L, un saignement grave peut survenir secondairement même si la découverte initiale est fortuite."
     },
     {
      "l": "D",
-     "t": "preuve formelle d'une erreur persistante de l'automate malgré la vérification sur tube citraté",
+     "t": "erreur persistante de l'automate",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Lorsque le frottis et le contrôle sur tube citraté confirment 17 G/L sans amas, la thrombopénie est bien réelle même sans saignement actuel."
     },
     {
      "l": "E",
-     "t": "exclusion du diagnostic de purpura thrombopénique immunologique en l'absence de purpura visible",
+     "t": "exclusion d'un purpura thrombopénique immunologique",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Une thrombopénie peut être découverte sans aucun saignement, quelle que soit sa profondeur."
@@ -3475,15 +3539,22 @@
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "214-apprentissage",
     "n": 9,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "214-0056",
@@ -3735,7 +3806,7 @@
      "t": "cantonnement péri-unguéal en flammèches associé à de petits nodules douloureux de la pulpe des doigts",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ces signes cutanés acraux orientent vers des phénomènes vasculaires et emboliques d'endocardite infectieuse."
+     "exp": "Faux. Une atteinte limitée aux doigts ne correspond pas au siège diffus avec atteinte muqueuse du purpura thrombopénique."
     },
     {
      "l": "B",
@@ -3763,7 +3834,7 @@
      "t": "disposition linéaire unilatérale suivant rigoureusement un dermatome intercostal",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Une topographie métamérique radiculaire oriente vers un zona hémorragique et non vers une thrombopénie systémique."
+     "exp": "Faux. Une disposition unilatérale métamérique ne correspond pas au siège diffus du purpura thrombopénique."
     }
    ],
    "n_attendu": 0,
@@ -3780,7 +3851,6 @@
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3869,7 +3939,7 @@
      "t": "marqueur clinique excluant un mécanisme périphérique auto-immun",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les bulles intrabuccales compliquent typiquement les thrombopénies périphériques profondes telles que le purpura thrombopénique immunologique aigu."
+     "exp": "Faux. Les bulles hémorragiques intrabuccales sont un signe d'alerte et ne renseignent pas sur le mécanisme de la thrombopénie."
     },
     {
      "l": "B",
@@ -3890,7 +3960,7 @@
      "t": "signe pathognomonique d'une carence associée en vitamine B12 de type glossite de Hunter",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La glossite de Hunter donne une langue lisse et dépapillée sans bulles hémorragiques."
+     "exp": "Faux. Les bulles hémorragiques intrabuccales sont un signe d'alerte de la thrombopénie, sans lien avec une carence vitaminique."
     },
     {
      "l": "E",
@@ -3914,7 +3984,6 @@
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3925,42 +3994,42 @@
   },
   {
    "id": "214-0063",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez en consultation de médecine générale une femme de 49 ans qui a constaté ce matin dans le miroir deux lésions bulleuses tendues rouge sombre à noirâtres sur la face interne de la joue droite et le bord de la langue, associées à quelques pétéchies sur les avant-bras. À quel niveau de numération plaquettaire vous attendez-vous habituellement et quelle décision prenez-vous ? (une seule réponse exacte)",
+   "enonce": "Vous recevez en consultation de médecine générale une femme de 49 ans qui a constaté ce matin deux bulles hémorragiques sur la face interne de la joue droite et le bord de la langue, associées à quelques pétéchies sur les avant-bras. Quelle décision prenez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "plaquettes comprises entre 70 et 100 G/L permettant un bilan biologique en ville la semaine suivante",
+     "t": "hémogramme en ville la semaine suivante",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Au-dessus de 50 G/L, le syndrome hémorragique spontané est absent ; des bulles intrabuccales signent une thrombopénie profonde urgente."
     },
     {
      "l": "B",
-     "t": "plaquettes normales orientant vers une stomatite herpétique primo-infectieuse",
+     "t": "traitement d'une stomatite herpétique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Des bulles hémorragiques sombres associées à des pétéchies cutanées signent un purpura thrombopénique muqueux et non des vésicules virales claires."
+     "exp": "Faux. Des bulles hémorragiques chez un patient présentant des pétéchies sont un signe d'alerte de thrombopénie."
     },
     {
      "l": "C",
-     "t": "incision évacuatrice immédiate des bulles au bistouri au cabinet médical",
+     "t": "incision des bulles au cabinet",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Le signe d'alerte impose l'hospitalisation, non un geste local."
     },
     {
      "l": "D",
-     "t": "plaquettes habituellement inférieures à 20 G/L imposant un transfert pour hospitalisation et prise en charge urgentes",
+     "t": "hospitalisation en urgence",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Ces bulles hémorragiques intrabuccales constituent un signe de gravité survenant habituellement sous 20 G/L et commandent l'hospitalisation et une prise en charge urgente."
+     "exp": "Vrai. Les bulles hémorragiques intrabuccales sont un signe d'alerte, habituellement observé sous 20 G/L : hospitalisation et prise en charge urgentes."
     },
     {
      "l": "E",
-     "t": "prescription ambulatoire de bains de bouche antiseptiques et d'anti-inflammatoires non stéroïdiens",
+     "t": "bains de bouche et anti-inflammatoires en ambulatoire",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Les bulles hémorragiques intrabuccales sont un signe d'alerte qui impose une prise en charge hospitalière urgente."
@@ -3979,9 +4048,8 @@
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
-    "dose_seuil",
     "urgence"
    ],
    "usage": "apprentissage",
@@ -3990,11 +4058,19 @@
     "serie": "214-apprentissage",
     "n": 17,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "214-0064",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous accueillez aux urgences un homme de 69 ans suivi pour un purpura thrombopénique immunologique, ayant une hypertension artérielle mal contrôlée, présentant un purpura pétéchial diffus, trois bulles hémorragiques intrabuccales, des gingivorragies spontanées et une céphalée frontale inhabituelle apparue deux heures plus tôt. Ses plaquettes sont à 6 G/L. Quelles propositions s'appliquent à cette situation ? (une ou plusieurs réponses exactes)",
@@ -4015,17 +4091,17 @@
     },
     {
      "l": "C",
-     "t": "cumul de facteurs aggravants : plaquettes sous 10 G/L, âge supérieur à 65 ans, HTA mal contrôlée",
+     "t": "âge supérieur à 65 ans et HTA mal contrôlée comme facteurs aggravants",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le passage sous 10 G/L, l'âge > 65 ans (surtout après 60 ans dans le PTI) et l'hypertension artérielle sont des facteurs majeurs d'hémorragie grave."
+     "exp": "Vrai. L'âge de plus de 65 ans et l'HTA mal contrôlée sont des facteurs aggravants ; sous 10 G/L, le risque d'hémorragie viscérale grave est maximal."
     },
     {
      "l": "D",
-     "t": "intégration des bulles intrabuccales et des gingivorragies spontanées dans le score hémorragique guidant le traitement d'urgence",
+     "t": "évaluation du syndrome hémorragique par un score",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Dans le purpura thrombopénique immunologique, l'évaluation du syndrome hémorragique cutanéo-muqueux (notamment les bulles intrabuccales et saignements muqueux) via un score hémorragique guide l'intensité thérapeutique."
+     "exp": "Vrai. Dans le PTI, des scores hémorragiques guident la prise en charge."
     },
     {
      "l": "E",
@@ -4042,15 +4118,14 @@
     "libelle": "Photographie d'une bulle intrabuccale"
    },
    "hors_objectifs": null,
-   "contexte": "Chez l'adulte (en particulier après 60-65 ans et en cas d'HTA), les hémorragies graves intracérébrales surviennent dans moins de 2 % des PTI mais sont presque toujours annoncées par un syndrome cutanéo-muqueux floride comportant des bulles intrabuccales, des gingivorragies ou une épistaxis bilatérale.",
+   "contexte": "Dans le PTI, l'hémorragie sévère, notamment intracérébrale, est plus fréquente chez l'adulte, surtout après 60 ans, mais reste sous 2 % ; les hémorragies cérébrales sont précédées d'un syndrome cutanéo-muqueux important.",
    "raisonnement": "Bulles intrabuccales + céphalées chez un sujet de plus de 65 ans à 6 G/L constituent l'urgence neuro-hématologique absolue : imagerie cérébrale immédiate et traitement d'urgence sans attendre de signe focal.",
    "remarque": "",
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
-    "dose_seuil",
     "urgence"
    ],
    "usage": "apprentissage",
@@ -4059,7 +4134,15 @@
     "serie": "214-apprentissage",
     "n": 18,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "214-0065",
@@ -4118,7 +4201,7 @@
      "t": "âge supérieur à 65 ans et hypertension artérielle mal contrôlée",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'âge au-delà de 65 ans et une hypertension artérielle non maîtrisée majorent fortement le risque d'hémorragie sévère, notamment intracrânienne."
+     "exp": "Vrai. L'âge de plus de 65 ans et l'HTA mal contrôlée sont des facteurs aggravants."
     },
     {
      "l": "C",
@@ -4139,7 +4222,7 @@
      "t": "présence d'une lésion anatomique susceptible de saigner telle qu'un ulcère digestif, un anévrisme ou une chirurgie récente",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Toute brèche ou lésion vasculaire/muqueuse préexistante ainsi que la nécessité d'un geste invasif constituent des facteurs aggravants majeurs."
+     "exp": "Vrai. Une lésion susceptible de saigner (ulcère, anévrisme, chirurgie récente) est un facteur aggravant."
     }
    ],
    "n_attendu": 0,
@@ -4150,13 +4233,12 @@
    },
    "hors_objectifs": null,
    "contexte": "La gravité d'une thrombopénie combine les signes cliniques d'alerte (bulles buccales, épistaxis bilatérale, gingivorragies spontanées, purpura extensif, saignement viscéral ou déglobulisant, céphalées même isolées) et les facteurs aggravants liés au terrain : âge > 65 ans, HTA mal contrôlée, lésion susceptible de saigner, antithrombotiques ou coagulopathie (risque dès 50 G/L) et geste invasif requis.",
-   "raisonnement": "Chez un patient cumulatif (> 65 ans, HTA, anticoagulant, ulcère), un chiffre de 38 G/L apparemment « rassurant » (> 20 G/L) comporte déjà un danger hémorragique majeur nécessitant hospitalisation et correction des facteurs.",
+   "raisonnement": "Au-dessus de 20 G/L, le risque n'est pas négligeable : les facteurs aggravants exposent au saignement à des chiffres plus élevés, dès 50 G/L sous antithrombotique.",
    "remarque": "",
    "src": [
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -4167,7 +4249,7 @@
   },
   {
    "id": "214-0067",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": null,
    "enonce": "Au-delà du risque hémorragique propre à la baisse des plaquettes, certaines causes de thrombopénie mettent immédiatement en jeu le pronostic vital par leur mécanisme même. Quelles sont, parmi les propositions suivantes, les 2 situations constituant de telles urgences vitales étiologiques ?",
@@ -4188,10 +4270,10 @@
     },
     {
      "l": "C",
-     "t": "coagulation intravasculaire disséminée septique ou néoplasique et syndrome HELLP obstétrical",
+     "t": "coagulation intravasculaire disséminée",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La CIVD (sepsis grave, cancer/hémopathie, polytraumatisme, obstétrique) et la prééclampsie compliquée de HELLP syndrome (HTA, protéinurie, hémolyse, cytolyse aux 2e-3e trimestres) engagent immédiatement le pronostic vital."
+     "exp": "Vrai. La CIVD (sepsis grave, cancers et hémopathies, polytraumatisme, complications obstétricales) est une urgence vitale."
     },
     {
      "l": "D",
@@ -4221,7 +4303,7 @@
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -4231,7 +4313,15 @@
     "serie": "214-apprentissage",
     "n": 21,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "214-0068",
@@ -4622,7 +4712,7 @@
   },
   {
    "id": "214-0075",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous êtes appelé en cardiologie auprès d'un patient de 65 ans dont les plaquettes chutent de 240 G/L à 62 G/L neuf jours après le début d'un traitement par héparine non fractionnée, tandis que de multiples autres médicaments (antibiotique, inhibiteur de la pompe à protons, antiarythmique) ont été introduits depuis un mois. Quel élément chronologique de l'interrogatoire guide prioritairement votre enquête d'imputabilité ? (une seule réponse exacte)",
@@ -4636,28 +4726,28 @@
     },
     {
      "l": "B",
-     "t": "confirmation de l'origine médicamenteuse par la découverte de numérations antérieures déjà basses dans l'enfance",
+     "t": "numérations basses depuis l'enfance",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Une thrombopénie présente depuis l'enfance orienterait au contraire vers une thrombopénie constitutionnelle."
     },
     {
      "l": "C",
-     "t": "exclusion d'une cause médicamenteuse en l'absence d'éruption cutanée maculo-papuleuse associée",
+     "t": "éruption cutanée associée",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L'imputabilité repose sur la chronologie et la pharmacovigilance."
     },
     {
      "l": "D",
-     "t": "imputabilité exclusive des médicaments introduits plus de six mois auparavant",
+     "t": "médicaments introduits depuis plus de six mois",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Les thrombopénies immuno-allergiques médicamenteuses (antibiotiques, antiarythmiques, AINS, antiépileptiques, IPP) concernent principalement les molécules introduites dans les semaines précédentes."
     },
     {
      "l": "E",
-     "t": "impossibilité d'une thrombopénie induite par l'héparine au-delà du troisième jour de traitement",
+     "t": "héparine reçue depuis moins de trois jours",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La fenêtre caractéristique de la TIH de type 2 s'étend justement du 4e au 21e jour après le début de l'héparinothérapie."
@@ -4671,20 +4761,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'interrogatoire policier d'une thrombopénie retrace systématiquement les numérations antérieures, les antécédents familiaux et personnels, l'alcool, les voyages (paludisme, dengue), les facteurs de risque viraux (VIH, VHB, VHC) et tous les médicaments introduits dans les semaines précédentes, en ciblant spécifiquement toute héparine reçue dans les 4 à 21 jours.",
-   "raisonnement": "Neuf jours après l'introduction d'héparine se situe exactement au cœur de la fenêtre J4-J21 de la TIH de type 2, urgence prothrombotique qui prime sur toute autre hypothèse.",
+   "raisonnement": "Neuf jours après l'introduction d'héparine, on est dans la fenêtre J4-J21 de la TIH de type 2, à évoquer en priorité.",
    "remarque": "",
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "214-apprentissage",
     "n": 29,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "214-0076",
@@ -4792,14 +4889,14 @@
   },
   {
    "id": "214-0078",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous prenez en charge une femme de 33 ans sans antécédent admise pour un purpura pétéchial diffus sans syndrome tumoral. L'hémogramme contrôlé sur tube citraté montre des plaquettes à 16 G/L, une hémoglobine à 13,4 g/dL (VGM 87 fL), des polynucléaires neutrophiles à 4,1 G/L, des lymphocytes à 1,9 G/L et des monocytes à 0,4 G/L. Le frottis sanguin et l'hémostase sont normaux. Quelle est votre décision concernant l'exploration médullaire à ce stade ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "réaliser d'emblée une biopsie ostéomédullaire sous couverture transfusionnelle plaquettaire",
+     "t": "biopsie ostéomédullaire d'emblée",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La biopsie ostéomédullaire n'est indiquée qu'en cas de suspicion d'aplasie ou de myélofibrose lorsque le myélogramme préalable est non contributif (avec plaquettes > 50 G/L ou sous transfusion)."
@@ -4813,21 +4910,21 @@
     },
     {
      "l": "C",
-     "t": "imposer un myélogramme médico-légal avant toute prescription de corticoïdes chez l'adulte",
+     "t": "myélogramme avant toute corticothérapie",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Avant 60 ans, le myélogramme n'est indiqué qu'en cas d'anomalie d'une autre lignée ou du frottis, de syndrome tumoral ou de PTI réfractaire."
     },
     {
      "l": "D",
-     "t": "programmer un myélogramme systématique à un mois même en cas de réponse complète au traitement",
+     "t": "myélogramme systématique à un mois",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Seul l'échec du traitement de première ligne (corticoïdes, immunoglobulines IV) définissant un PTI réfractaire justifierait secondairement le myélogramme."
     },
     {
      "l": "E",
-     "t": "pratiquer un myélogramme systématique dès lors que les plaquettes sont inférieures à 20 G/L",
+     "t": "myélogramme du fait d'un chiffre inférieur à 20 G/L",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La profondeur de la thrombopénie isolée ne constitue pas une indication de myélogramme."
@@ -4840,13 +4937,13 @@
     "libelle": "Connaître les indications du myélogramme devant une thrombopénie"
    },
    "hors_objectifs": null,
-   "contexte": "Chez l'adulte jeune, quatre situations seulement indiquent un myélogramme devant une thrombopénie : anomalie même mineure d'une autre lignée ou du frottis (macrocytose, monocytose, neutrophiles dégranulés), syndrome tumoral (adénopathie, hépato- ou splénomégalie), dépassement du seuil d'âge sénior, ou caractère réfractaire aux corticoïdes et aux immunoglobulines IV.",
+   "contexte": "Chez l'adulte, le myélogramme est indiqué après 60 ans, en cas d'anomalie d'une autre lignée ou du frottis, de syndrome tumoral ou de PTI réfractaire.",
    "raisonnement": "Cette vignette vérifie point par point tous les feux verts dispensant du myélogramme : 33 ans, pas d'organomégalie ni d'adénopathie, Hb/VGM/leucocytes normaux et frottis normal.",
    "remarque": "",
    "src": [
     "S2"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -4856,7 +4953,15 @@
     "serie": "214-apprentissage",
     "n": 32,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-03",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "214-0079",
@@ -4877,7 +4982,7 @@
      "t": "présence d'une organomégalie, de douleurs osseuses ou d'une altération de l'état général",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Tout syndrome tumoral (adénopathie, hépato- ou splénomégalie), douleur osseuse ou altération de l'état général chez l'enfant fait redouter une leucémie aiguë et impose le myélogramme."
+     "exp": "Vrai. Organomégalie, douleurs osseuses ou altération de l'état général indiquent le myélogramme chez l'enfant."
     },
     {
      "l": "C",
@@ -4898,7 +5003,7 @@
      "t": "anomalie d'une autre lignée ou du frottis sanguin, y compris une simple macrocytose isolée",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Toute cytopénie associée, anomalie morphologique au frottis ou macrocytose même isolée (insuffisance médullaire débutante) impose le myélogramme en pédiatrie."
+     "exp": "Vrai. Chez l'enfant, toute anomalie d'une autre lignée ou du frottis, y compris une macrocytose isolée, indique le myélogramme."
     }
    ],
    "n_attendu": 0,
@@ -4909,7 +5014,7 @@
    },
    "hors_objectifs": null,
    "contexte": "Chez l'enfant, le myélogramme est réservé à quatre situations d'alerte : organomégalie/douleurs osseuses/altération de l'état général, anomalie d'une autre lignée ou du frottis (dont une macrocytose isolée), signes de maladie de Fanconi (petite taille, pouces anormaux, dysmorphie) et PTI réfractaire.",
-   "raisonnement": "Attention au piège subtil de la macrocytose isolée sans anémie chez un enfant thrombopénique : elle suffit à elle seule à indiquer le myélogramme (suspicion d'aplasie constitutionnelle de type Fanconi ou de myélodysplasie).",
+   "raisonnement": "Chez l'enfant, une macrocytose isolée, même sans anémie, suffit à indiquer le myélogramme.",
    "remarque": "",
    "src": [
     "S2"
@@ -5098,7 +5203,7 @@
      "t": "PTI retenu, sans lupus ni sérologies virales complémentaires",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Des anticorps antinucléaires positifs isolés s'observent fréquemment au cours d'un PTI primaire sans signer un lupus, et les sérologies EBV, CMV ou parvovirus B19 ne sont prescrites que sur point d'appel clinique ou biologique."
+     "exp": "Vrai. Des anticorps antinucléaires positifs isolés ne signent pas un lupus, et les sérologies EBV, CMV ou parvovirus B19 ne se demandent que sur point d'appel."
     }
    ],
    "n_attendu": 0,
@@ -5109,13 +5214,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Trois pièges d'interprétation du bilan complémentaire doivent être connus : des anticorps antinucléaires positifs isolés ne signent pas un lupus ; les sérologies EBV, CMV et parvovirus B19 ne sont pas systématiques (uniquement sur point d'appel, et Helicobacter pylori selon le contexte chez l'adulte) ; le test MAIPA est peu sensible et réservé aux cas difficiles.",
-   "raisonnement": "Cette situation est très fréquente en pratique : étiqueter « lupus » une jeune femme sur de simples AAN isolés lors d'un PTI ou multiplier les sérologies virales hors VIH/VHB/VHC sans syndrome infectieux constituent deux erreurs classiques.",
+   "raisonnement": "Étiqueter « lupus » sur des AAN positifs isolés, ou multiplier les sérologies virales hors VIH, VHB et VHC sans point d'appel, sont deux erreurs.",
    "remarque": "",
    "src": [
     "S2"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -5300,6 +5404,1231 @@
     "serie": "214-apprentissage",
     "n": 39,
     "redacteur": "Gemini 4 Carbon (Medium)"
+   }
+  },
+  {
+   "id": "214-0086",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous voyez en consultation préopératoire un homme de 45 ans devant bénéficier d'une chirurgie programmée. Il se sent bien et ne rapporte aucun saignement, même au brossage des dents. L'examen clinique est normal. L'hémogramme systématique montre des plaquettes à 22 G/L, sans autre anomalie. Que faites-vous en première intention ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "contrôle sur tube citraté avec frottis sanguin",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une thrombopénie profonde sans aucun signe hémorragique doit faire suspecter une fausse thrombopénie à l'EDTA, à vérifier avant toute autre exploration."
+    },
+    {
+     "l": "B",
+     "t": "myélogramme avec caryotype",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Aucune exploration médullaire ne se discute avant d'avoir vérifié la réalité de la thrombopénie."
+    },
+    {
+     "l": "C",
+     "t": "dosage des anticorps antiplaquettes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce dosage est peu sensible et réservé aux cas difficiles ; la thrombopénie doit d'abord être confirmée."
+    },
+    {
+     "l": "D",
+     "t": "transfusion de concentrés plaquettaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le chiffre n'est pas encore vérifié et le patient ne saigne pas ; il faut d'abord éliminer un artéfact."
+    },
+    {
+     "l": "E",
+     "t": "scanner cérébral en urgence",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'imagerie cérébrale urgente répond à des céphalées ou à un déficit neurologique, absents ici."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-08",
+    "rang": "A",
+    "libelle": "Savoir reconnaître une fausse thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'EDTA des tubes d'hémogramme peut provoquer une agrégation des plaquettes en amas, ou un satellitisme, que l'automate sous-compte. Le frottis lu par le biologiste et le contrôle sur tube citraté permettent de corriger l'erreur.",
+   "raisonnement": "La profondeur apparente de la thrombopénie contraste avec l'absence totale de saignement. La première question à se poser est de savoir si la thrombopénie est vraie.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 1,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0087",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Une femme de 62 ans présente un purpura pétéchial diffus et des gingivorragies six jours après la transfusion de deux concentrés érythrocytaires pour une hémorragie digestive, depuis tarie. Elle est apyrétique et n'a reçu ni héparine ni nouveau médicament. Les plaquettes, à 210 G/L avant la transfusion, sont à 9 G/L. Le TP, le TCA, le fibrinogène sont normaux, sans schizocytes. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "purpura post-transfusionnel",
+     "purpura post transfusionnel",
+     "purpura posttransfusionnel",
+     "le purpura post-transfusionnel",
+     "un purpura post-transfusionnel",
+     "thrombopénie allo-immune post-transfusionnelle",
+     "thrombopenie allo-immune post-transfusionnelle"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-214-09",
+    "rang": "A",
+    "libelle": "Connaître les principales causes de thrombopénie chez l'enfant et l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le purpura post-transfusionnel survient 5 à 7 jours après une transfusion. Il est de mécanisme allo-immun, lié à des anticorps anti-HPA-1a, et dure 7 à 10 jours.",
+   "raisonnement": "Le délai après la transfusion est l'élément clé. Seuls deux concentrés ont été transfusés, ce qui écarte une dilution, et l'hémostase normale sans schizocytes n'oriente pas vers une consommation.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0088",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Un garçon de 8 ans est amené aux urgences pour des taches cutanées apparues depuis la veille. Il est apyrétique et en bon état général. Les plaquettes sont à 12 G/L sur un hémogramme vérifié. Parmi les caractères suivants, lesquels sont attendus dans un purpura thrombopénique ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "absence d'effacement à la vitropression",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les taches purpuriques ne s'effacent pas à la vitropression, contrairement à un érythème ou à un angiome."
+    },
+    {
+     "l": "B",
+     "t": "lésions pétéchiales en tête d'épingle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le purpura thrombopénique est pétéchial et/ou ecchymotique."
+    },
+    {
+     "l": "C",
+     "t": "lésions infiltrées à la palpation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infiltration caractérise le purpura vasculaire ; le purpura thrombopénique n'est pas infiltré."
+    },
+    {
+     "l": "D",
+     "t": "prédominance aux zones déclives",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le siège déclive évoque un purpura vasculaire ; le purpura thrombopénique est diffus."
+    },
+    {
+     "l": "E",
+     "t": "gingivorragies associées",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le défaut d'hémostase primaire s'accompagne d'autres saignements, notamment muqueux."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-04",
+    "rang": "A",
+    "libelle": "Connaître les caractéristiques cliniques d'un purpura thrombopénique"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le purpura thrombopénique traduit un défaut d'hémostase primaire : il est non infiltré, non nécrotique, diffus et associé à des saignements muqueux. Le purpura vasculaire traduit une inflammation de la paroi des vaisseaux.",
+   "raisonnement": "Il faut opposer point par point les deux purpuras : infiltration, siège, aspect et saignements associés.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 3,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0089",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Un homme de 58 ans est suivi pour une cirrhose d'origine alcoolique ; il est abstinent depuis deux ans. Les plaquettes oscillent entre 75 et 100 G/L depuis plusieurs mois, avec une anémie et une neutropénie modérées. L'examen retrouve une splénomégalie. Le TP et le fibrinogène sont stables et il n'y a pas de schizocytes. Quel est le mécanisme principal le plus probable de la thrombopénie ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "séquestration splénique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une thrombopénie modérée et fluctuante avec splénomégalie sur hypertension portale évoque un hypersplénisme."
+    },
+    {
+     "l": "B",
+     "t": "envahissement médullaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les autres cytopénies modérées sont ici expliquées par l'hypersplénisme, et rien n'oriente vers une hémopathie ou des métastases."
+    },
+    {
+     "l": "C",
+     "t": "destruction par auto-anticorps",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La destruction auto-immune du PTI donne une thrombopénie isolée, sans splénomégalie."
+    },
+    {
+     "l": "D",
+     "t": "consommation intravasculaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La stabilité de l'hémostase et l'absence de schizocytes n'orientent ni vers une CIVD ni vers une microangiopathie."
+    },
+    {
+     "l": "E",
+     "t": "agrégation in vitro des plaquettes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La splénomégalie sur cirrhose fournit une explication à une thrombopénie vraie, et aucun amas n'est rapporté."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-02",
+    "rang": "B",
+    "libelle": "Connaître les principaux mécanismes de thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hypersplénisme entraîne une thrombopénie modérée et fluctuante avec splénomégalie, souvent associée à une anémie et une neutropénie modérées. L'hypertension portale de la cirrhose en est une cause.",
+   "raisonnement": "L'association cirrhose, splénomégalie et cytopénies modérées oriente vers la séquestration. La présence d'autres cytopénies ne suffit pas à conclure à une cause centrale.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 4,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0090",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "214-D05",
+   "enonce": "Vous complétez l'interrogatoire et l'examen. Parmi les éléments suivants, lesquels constitueraient des signes d'alerte d'une hémorragie grave ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "bulles hémorragiques intrabuccales",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les bulles hémorragiques intrabuccales sont un signe d'alerte majeur."
+    },
+    {
+     "l": "B",
+     "t": "céphalées isolées",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Même isolées, elles font craindre une hémorragie cérébro-méningée et imposent une imagerie en urgence."
+    },
+    {
+     "l": "C",
+     "t": "hématurie macroscopique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hématurie macroscopique fait partie des signes d'alerte."
+    },
+    {
+     "l": "D",
+     "t": "pétéchies limitées aux chevilles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'alerte porte sur un purpura ecchymotique extensif, confluent ou disséminé, pas sur des pétéchies localisées."
+    },
+    {
+     "l": "E",
+     "t": "épistaxis unilatérale minime",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le signe d'alerte est une épistaxis importante, surtout bilatérale."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-07",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et les urgences vitales devant une thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les signes d'alerte comprennent les bulles intrabuccales, les gingivorragies et épistaxis importantes, le purpura ecchymotique extensif, les saignements viscéraux et les signes neurologiques. La gravité clinique n'est pas strictement corrélée au chiffre de plaquettes.",
+   "raisonnement": "Il faut distinguer les saignements abondants, muqueux, viscéraux ou neurologiques des manifestations cutanées ou muqueuses minimes.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 5,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0091",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "214-D05",
+   "enonce": "Il n'existe aucun signe d'alerte et l'examen ne retrouve que le purpura, sans splénomégalie ni adénopathie. La thrombopénie est isolée et confirmée sur tube citraté. Le frottis, le TP, le TCA et le fibrinogène sont normaux. Quels sont les 2 examens du bilan étiologique systématique parmi les suivants ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "sérologies VIH, VHB et VHC",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elles font partie du bilan systématique à la recherche d'un PTI secondaire."
+    },
+    {
+     "l": "B",
+     "t": "électrophorèse des protéines sériques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche un pic monoclonal, une hypergammaglobulinémie ou l'hypogammaglobulinémie d'un DICV."
+    },
+    {
+     "l": "C",
+     "t": "dosage de la thrombopoïétine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce dosage fait partie des examens inutiles."
+    },
+    {
+     "l": "D",
+     "t": "temps de saignement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le temps de saignement est inutile dans cette situation."
+    },
+    {
+     "l": "E",
+     "t": "myélogramme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'est pas recommandé avant 60 ans devant une thrombopénie isolée avec examen et frottis normaux."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-214-12",
+    "rang": "A",
+    "libelle": "Connaître les examens à prescrire devant une thrombopénie de l'enfant et de l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Devant une thrombopénie isolée évoquant un PTI, le bilan systématique comprend notamment l'électrophorèse des protéines, les sérologies VIH, VHB et VHC, le bilan hépatique, la créatinine avec recherche d'hématurie et les anticorps antinucléaires.",
+   "raisonnement": "Le PTI est un diagnostic d'élimination : le bilan recherche une forme secondaire, sans multiplier les examens inutiles.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 6,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0092",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "214-D05",
+   "enonce": "Le bilan étiologique est normal et le diagnostic de purpura thrombopénique immunologique primaire est retenu. L'interne vous interroge sur le myélogramme. Quelle est la conduite adaptée à ce stade ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "absence d'indication au myélogramme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Avant 60 ans, avec une thrombopénie isolée, un examen normal hors saignement et un frottis normal, il n'est pas recommandé."
+    },
+    {
+     "l": "B",
+     "t": "myélogramme avant tout traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le myélogramme n'est pas systématique et aucun critère n'est réuni chez cette patiente."
+    },
+    {
+     "l": "C",
+     "t": "myélogramme avec caryotype médullaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le myélogramme avec caryotype se discute après 60 ans, à la recherche d'une myélodysplasie."
+    },
+    {
+     "l": "D",
+     "t": "biopsie ostéomédullaire d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La biopsie est réservée aux suspicions d'aplasie ou de myélofibrose avec myélogramme non contributif."
+    },
+    {
+     "l": "E",
+     "t": "myélogramme du fait du chiffre inférieur à 20 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La profondeur de la thrombopénie ne figure pas parmi les indications du myélogramme."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-11",
+    "rang": "B",
+    "libelle": "Connaître les indications du myélogramme devant une thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, le myélogramme est indiqué après 60 ans, en cas d'anomalie d'une autre lignée ou du frottis, de syndrome tumoral ou de PTI réfractaire.",
+   "raisonnement": "Il faut passer en revue les indications : aucune n'est présente chez cette femme de 34 ans. Le chiffre bas ne doit pas conduire à prescrire l'examen par réflexe.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 7,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0093",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "214-D05",
+   "enonce": "Cinq mois plus tard, les plaquettes restent à 25 G/L malgré des corticoïdes puis des immunoglobulines intraveineuses. Vous reconsidérez le diagnostic. Parmi les éléments suivants, lesquels orienteraient vers une thrombopénie constitutionnelle ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "surdité associée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La surdité est un signe extra-hématologique évocateur d'une cause constitutionnelle."
+    },
+    {
+     "l": "B",
+     "t": "macroplaquettes sur le frottis",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une anomalie de taille des plaquettes, micro ou macroplaquettes, fait évoquer une cause constitutionnelle."
+    },
+    {
+     "l": "C",
+     "t": "antécédents familiaux de thrombopénie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les antécédents familiaux sont un argument majeur."
+    },
+    {
+     "l": "D",
+     "t": "numérations antérieures normales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Des chiffres antérieurs normaux éliminent une cause constitutionnelle."
+    },
+    {
+     "l": "E",
+     "t": "introduction récente d'un inhibiteur de la pompe à protons",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les inhibiteurs de la pompe à protons orientent vers une thrombopénie immuno-allergique, acquise."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-09",
+    "rang": "A",
+    "libelle": "Connaître les principales causes de thrombopénie chez l'enfant et l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une thrombopénie constitutionnelle doit être évoquée devant des antécédents familiaux, une thrombopénie ancienne, des saignements disproportionnés, des signes extra-hématologiques, une anomalie de taille des plaquettes ou un échec des traitements du PTI.",
+   "raisonnement": "L'échec des traitements impose de remettre en cause le diagnostic. Il faut séparer les arguments en faveur d'une origine innée de ceux d'une cause acquise.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 8,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0094",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "214-D05",
+   "enonce": "Deux mois plus tard, la patiente consulte aux urgences pour des céphalées inhabituelles depuis le matin, avec un purpura extensif. Les plaquettes sont à 6 G/L. Quel examen réalisez-vous en urgence à la recherche d'une complication ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "imagerie cérébrale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des céphalées, même isolées, imposent une imagerie cérébrale en urgence à la recherche d'une hémorragie cérébro-méningée."
+    },
+    {
+     "l": "B",
+     "t": "fond d'œil",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il a une mauvaise valeur prédictive ; devant ce tableau, on réalise d'emblée un scanner."
+    },
+    {
+     "l": "C",
+     "t": "myélogramme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il explore la cause de la thrombopénie et ne recherche pas la complication menaçante."
+    },
+    {
+     "l": "D",
+     "t": "temps de saignement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est inutile et ne renseigne pas sur une hémorragie intracrânienne."
+    },
+    {
+     "l": "E",
+     "t": "échographie abdominale avec Doppler",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle participe à l'enquête étiologique et n'explore pas des céphalées."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-13",
+    "rang": "B",
+    "libelle": "Fond d'œil"
+   },
+   "hors_objectifs": null,
+   "contexte": "L'hémorragie cérébro-méningée est une urgence vitale, précédée habituellement d'un syndrome cutanéo-muqueux important. Le fond d'œil n'est pas un examen utile pour la prédire.",
+   "raisonnement": "Céphalées, purpura extensif et plaquettes sous 10 G/L forment un tableau d'alerte : on recherche directement le saignement cérébral.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0095",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "214-D06",
+   "enonce": "Au vu de ces premières données, quel est le mécanisme le plus probable de la thrombopénie ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "centrale",
+     "central",
+     "mécanisme central",
+     "mecanisme central",
+     "thrombopénie centrale",
+     "thrombopenie centrale",
+     "origine centrale",
+     "défaut de production",
+     "defaut de production",
+     "un défaut de production",
+     "défaut de production médullaire"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-214-10",
+    "rang": "A",
+    "libelle": "Connaître la démarche diagnostique étiologique devant une thrombopénie de l'enfant et de l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une thrombopénie centrale, par défaut de production, est souvent associée à d'autres cytopénies. L'hémogramme avec réticulocytes est l'un des examens qui permettent de trier les mécanismes.",
+   "raisonnement": "L'atteinte de plusieurs lignées avec des réticulocytes bas, sans splénomégalie et avec une hémostase normale, oriente vers un défaut de production médullaire.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 10,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0096",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "214-D06",
+   "enonce": "Vous retenez une thrombopénie centrale. Parmi les propositions suivantes, quelles sont les 4 causes compatibles avec ce mécanisme à envisager chez ce patient ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "myélodysplasie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une insuffisance médullaire qualitative, évoquée devant l'âge et la macrocytose."
+    },
+    {
+     "l": "B",
+     "t": "carence en vitamine B12",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle entraîne un défaut de production avec macrocytose."
+    },
+    {
+     "l": "C",
+     "t": "carence en folates",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des causes centrales avec macrocytose."
+    },
+    {
+     "l": "D",
+     "t": "métastases médullaires",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'envahissement médullaire par des métastases est une cause centrale."
+    },
+    {
+     "l": "E",
+     "t": "purpura thrombopénique immunologique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il s'agit d'une destruction périphérique, avec thrombopénie isolée."
+    },
+    {
+     "l": "F",
+     "t": "coagulation intravasculaire disséminée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une consommation périphérique, et l'hémostase est ici normale."
+    },
+    {
+     "l": "G",
+     "t": "purpura thrombotique thrombocytopénique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette microangiopathie relève d'une consommation périphérique."
+    },
+    {
+     "l": "H",
+     "t": "syndrome hémolytique et urémique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une microangiopathie, donc une consommation périphérique."
+    },
+    {
+     "l": "I",
+     "t": "thrombopénie induite par l'héparine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est immuno-allergique, périphérique, et le patient ne reçoit aucun médicament."
+    },
+    {
+     "l": "J",
+     "t": "hypersplénisme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une séquestration, et il n'y a pas de splénomégalie."
+    },
+    {
+     "l": "K",
+     "t": "purpura post-transfusionnel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une destruction allo-immune survenant après une transfusion."
+    },
+    {
+     "l": "L",
+     "t": "agrégation plaquettaire liée à l'EDTA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un artéfact de prélèvement et non un défaut de production."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-214-09",
+    "rang": "A",
+    "libelle": "Connaître les principales causes de thrombopénie chez l'enfant et l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les causes centrales regroupent l'envahissement médullaire, les insuffisances médullaires qualitatives ou quantitatives, les carences en folates ou en vitamine B12, les toxiques, les médicaments et les causes constitutionnelles.",
+   "raisonnement": "Il faut classer chaque cause selon son mécanisme et écarter les destructions, consommations, séquestrations et artéfacts.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 11,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0097",
+   "v": 1,
+   "type": "QRM",
+   "dossier": "214-D06",
+   "enonce": "Le frottis lu par le biologiste montre des polynucléaires neutrophiles dégranulés. Vous proposez un myélogramme. Parmi les éléments suivants, lesquels constituent chez ce patient une indication à cet examen ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "âge supérieur à 60 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Après 60 ans, le myélogramme avec caryotype recherche une myélodysplasie."
+    },
+    {
+     "l": "B",
+     "t": "macrocytose avec anémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une anomalie d'une autre lignée, même mineure, indique le myélogramme."
+    },
+    {
+     "l": "C",
+     "t": "anomalie des neutrophiles au frottis",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une anomalie du frottis est une indication ; la dégranulation évoque une myélodysplasie."
+    },
+    {
+     "l": "D",
+     "t": "plaquettes inférieures à 100 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le chiffre de plaquettes ne constitue pas à lui seul une indication."
+    },
+    {
+     "l": "E",
+     "t": "TP, TCA et fibrinogène normaux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une hémostase normale écarte une CIVD mais n'indique pas le myélogramme."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-11",
+    "rang": "B",
+    "libelle": "Connaître les indications du myélogramme devant une thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, le myélogramme est indiqué après 60 ans, en cas d'anomalie d'une autre lignée ou du frottis, de syndrome tumoral ou de PTI réfractaire.",
+   "raisonnement": "Ce patient cumule plusieurs indications liées au terrain, à l'hémogramme et au frottis. Il faut les distinguer des données qui ne modifient pas la décision.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 12,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0098",
+   "v": 1,
+   "type": "QRU",
+   "dossier": "214-D06",
+   "enonce": "Le diagnostic de myélodysplasie est retenu. Un an plus tard, un traitement anticoagulant est introduit par un autre médecin. Les plaquettes sont à 45 G/L et le patient ne saigne pas. Comment évaluez-vous son risque hémorragique ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "risque accru par l'âge et l'anticoagulant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'âge de plus de 65 ans et l'anticoagulant sont des facteurs aggravants, avec un risque dès 50 G/L sous anticoagulant."
+    },
+    {
+     "l": "B",
+     "t": "risque négligeable au-dessus de 20 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les facteurs aggravants exposent au saignement à des chiffres plus élevés."
+    },
+    {
+     "l": "C",
+     "t": "risque débutant sous 10 G/L",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce seuil concerne surtout les hémorragies viscérales graves, hors prise en compte des facteurs aggravants."
+    },
+    {
+     "l": "D",
+     "t": "risque écarté par l'absence actuelle de purpura",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de saignement actuel n'annule pas le sur-risque lié aux facteurs aggravants."
+    },
+    {
+     "l": "E",
+     "t": "risque inchangé par le traitement anticoagulant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un anticoagulant ajoute un trouble de l'hémostase et aggrave le risque."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-214-07",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et les urgences vitales devant une thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les facteurs aggravants sont l'âge de plus de 65 ans, l'HTA mal contrôlée, une lésion susceptible de saigner, un trouble de l'hémostase associé et un geste invasif. De plus, les thrombopénies centrales peuvent saigner à un chiffre plus élevé.",
+   "raisonnement": "Le chiffre seul est trompeur : il faut l'interpréter avec le terrain et les traitements associés.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "dose_seuil"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 13,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0099",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "214-D07",
+   "enonce": "Quel diagnostic précis devez-vous évoquer en priorité ? (réponse attendue en un à cinq mots)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "PTT",
+     "purpura thrombotique thrombocytopénique",
+     "purpura thrombotique thrombocytopenique",
+     "purpura thrombocytopénique thrombotique",
+     "purpura thrombocytopenique thrombotique",
+     "un purpura thrombotique thrombocytopénique",
+     "le PTT"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-214-07",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et les urgences vitales devant une thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les microangiopathies thrombotiques associent thrombopénie de consommation et anémie hémolytique mécanique à schizocytes. Le PTT comporte une atteinte neurologique et un déficit en ADAMTS13 ; c'est une urgence vitale.",
+   "raisonnement": "Schizocytes et anémie régénérative signent une microangiopathie. L'atteinte neurologique avec une créatinine normale oriente vers le PTT plutôt que vers le SHU, et l'hémostase normale n'est pas en faveur d'une CIVD.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 14,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0100",
+   "v": 1,
+   "type": "QRPL",
+   "dossier": "214-D07",
+   "enonce": "Vous suspectez un purpura thrombotique thrombocytopénique. Quels sont les 4 éléments indispensables à votre prise en charge immédiate ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "hospitalisation en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le PTT est une urgence vitale qui impose une prise en charge hospitalière immédiate."
+    },
+    {
+     "l": "B",
+     "t": "scanner cérébral",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Des signes neurologiques imposent une imagerie cérébrale en urgence."
+    },
+    {
+     "l": "C",
+     "t": "dosage d'ADAMTS13",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le PTT est caractérisé par un déficit en ADAMTS13."
+    },
+    {
+     "l": "D",
+     "t": "recherche de signes hémorragiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'évaluation de la gravité, avec plaquettes sous 20 G/L, est indispensable."
+    },
+    {
+     "l": "E",
+     "t": "myélogramme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La présence de schizocytes oriente vers une consommation périphérique ; il n'est pas nécessaire ici."
+    },
+    {
+     "l": "F",
+     "t": "biopsie ostéomédullaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est réservée aux suspicions d'aplasie ou de myélofibrose."
+    },
+    {
+     "l": "G",
+     "t": "fond d'œil",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il a une mauvaise valeur prédictive et ne remplace pas l'imagerie cérébrale."
+    },
+    {
+     "l": "H",
+     "t": "temps de saignement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un examen inutile devant une thrombopénie."
+    },
+    {
+     "l": "I",
+     "t": "dosage de la thrombopoïétine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce dosage n'a pas d'utilité dans cette démarche."
+    },
+    {
+     "l": "J",
+     "t": "anticorps antiplaquettes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ils concernent les cas difficiles de PTI, ce qui n'est pas la situation."
+    },
+    {
+     "l": "K",
+     "t": "sérologie du parvovirus B19",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle n'est demandée que sur point d'appel et ne répond pas à l'urgence."
+    },
+    {
+     "l": "L",
+     "t": "consultation de contrôle dans une semaine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Différer la prise en charge met la patiente en danger."
+    }
+   ],
+   "n_attendu": 4,
+   "objectif": {
+    "code": "OIC-214-07",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et les urgences vitales devant une thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le PTT est une urgence vitale, avec atteinte neurologique et déficit en ADAMTS13. Les signes neurologiques devant une thrombopénie imposent une imagerie cérébrale en urgence.",
+   "raisonnement": "Il faut retenir ce qui sécurise la patiente et confirme le diagnostic, et écarter les examens du PTI ou de l'insuffisance médullaire.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [
+    "urgence"
+   ],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0101",
+   "v": 1,
+   "type": "QRP",
+   "dossier": "214-D07",
+   "enonce": "Le diagnostic de purpura thrombotique thrombocytopénique est privilégié par rapport à un syndrome hémolytique et urémique. Quels sont les 2 éléments de cette observation qui soutiennent ce choix ?",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "atteinte neurologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte neurologique caractérise le PTT."
+    },
+    {
+     "l": "B",
+     "t": "créatinine normale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'insuffisance rénale caractérise le SHU ; son absence plaide pour le PTT."
+    },
+    {
+     "l": "C",
+     "t": "présence de schizocytes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les schizocytes sont communs aux microangiopathies thrombotiques et ne départagent pas les deux."
+    },
+    {
+     "l": "D",
+     "t": "réticulocytes élevés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'anémie régénérative traduit l'hémolyse, présente dans les deux situations."
+    },
+    {
+     "l": "E",
+     "t": "fibrinogène normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il aide à écarter une CIVD mais ne distingue pas le PTT du SHU."
+    }
+   ],
+   "n_attendu": 2,
+   "objectif": {
+    "code": "OIC-214-09",
+    "rang": "A",
+    "libelle": "Connaître les principales causes de thrombopénie chez l'enfant et l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "Les deux principales microangiopathies thrombotiques sont le PTT, avec atteinte neurologique et déficit en ADAMTS13, et le SHU, avec insuffisance rénale, surtout chez l'enfant, lié à E. coli O157:H7.",
+   "raisonnement": "Il faut choisir les données discriminantes et non celles communes à toute microangiopathie.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 16,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0102",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "214-D08",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une thrombopénie gestationnelle",
+    "information": "un hémogramme à 9 semaines d'aménorrhée montrait des plaquettes à 80 G/L",
+    "echelle": "diagnostic",
+    "panel": [
+     15,
+     4,
+     1,
+     0,
+     0
+    ]
+   },
+   "objectif": {
+    "code": "OIC-214-09",
+    "rang": "A",
+    "libelle": "Connaître les principales causes de thrombopénie chez l'enfant et l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "La thrombopénie gestationnelle est modérée, au-dessus de 70 G/L, apparaît au 2e trimestre et est maximale au 3e. Une thrombopénie dès le 1er trimestre doit faire chercher une autre cause, notamment un PTI.",
+   "raisonnement": "Une thrombopénie déjà présente à 9 semaines d'aménorrhée ne correspond pas à la chronologie de la forme gestationnelle : l'hypothèse devient nettement moins probable.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 17,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0103",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "214-D08",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une prééclampsie",
+    "information": "la pression artérielle est à 165/105 mmHg avec une protéinurie",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     0,
+     3,
+     17
+    ]
+   },
+   "objectif": {
+    "code": "OIC-214-07",
+    "rang": "A",
+    "libelle": "Connaître les signes de gravité et les urgences vitales devant une thrombopénie"
+   },
+   "hors_objectifs": null,
+   "contexte": "La prééclampsie et le HELLP syndrome surviennent au 2e ou au 3e trimestre, avec HTA et protéinurie, et une hémolyse avec cytolyse dans le HELLP. Ce sont des urgences obstétricales.",
+   "raisonnement": "L'apparition d'une HTA avec protéinurie à ce terme, chez une femme thrombopénique, rend la prééclampsie beaucoup plus probable.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 18,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "214-0104",
+   "v": 1,
+   "type": "TCS",
+   "dossier": "214-D08",
+   "enonce": "",
+   "propositions": [],
+   "n_attendu": 0,
+   "tcs": {
+    "hypothese": "une thrombopénie gestationnelle",
+    "information": "à 32 semaines d'aménorrhée, les plaquettes sont à 95 G/L et la pression artérielle reste normale",
+    "echelle": "diagnostic",
+    "panel": [
+     0,
+     0,
+     5,
+     13,
+     2
+    ]
+   },
+   "objectif": {
+    "code": "OIC-214-09",
+    "rang": "A",
+    "libelle": "Connaître les principales causes de thrombopénie chez l'enfant et l'adulte"
+   },
+   "hors_objectifs": null,
+   "contexte": "La thrombopénie gestationnelle apparaît au 2e trimestre, est maximale au 3e et reste au-dessus de 70 G/L. Elle disparaît après l'accouchement et n'entraîne pas de risque fœtal.",
+   "raisonnement": "Une légère baisse au 3e trimestre, au-dessus de 70 G/L et sans HTA, est conforme à l'évolution attendue. Elle renforce un peu l'hypothèse sans la prouver, la disparition après l'accouchement restant à constater.",
+   "remarque": "",
+   "src": [
+    "S2"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "214-entrainement-claude",
+    "n": 19,
+    "redacteur": "claude-sonnet-5-5"
    }
   }
  ]
