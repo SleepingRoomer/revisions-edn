@@ -614,6 +614,8 @@ ol.plain{margin:0;padding-left:20px;line-height:1.7}
 .qfig img.bad,.icocard img.bad,.lb img.bad{min-width:160px;min-height:70px;padding:24px 14px;color:#c9d1dc;font-size:13px;text-align:center}
 .qfig figcaption{padding:8px 12px;font-size:14px;line-height:1.45}
 .qfig.miss{padding:10px 12px;border-style:dashed}
+.ico-cr{margin-top:4px;font-size:12px;line-height:1.35}.ico-cr a{color:inherit}
+.lb-cr{margin-top:6px;opacity:.8}.lb-cr a{color:inherit}
 .qfigs.sm .qfig{max-width:220px}.qfigs.sm .qfig img{max-height:150px}.qfigs.sm{margin:8px 0}
 .xbloc .qfigs{margin:12px 0 2px}
 .icobox{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
@@ -2574,31 +2576,44 @@ function annalesBox(it){var a=it.annales;if(!Array.isArray(a))return null;
 /* ---------- Iconographies ----------
    Une fiche (items/<id>) porte « iconographies » : [{id:"I1",titre,legende,url,objectif:"OIC-193-07",exigible,source_url,credit}].
    « url » : lien https, image enregistrée dans le navigateur (data:), ou « repo:images/… » (fichier du dépôt de données GitHub).
-   Une question ou un bloc y renvoie par « images » : [{item:"193",ref:"I1"}]. */
+   Une question ou un bloc y renvoie par « images » : [{item:"193",ref:"I1"}].
+   Images officielles : la fiche du site (fiches/<item>.json) porte aussi « iconographies », d'identifiants O1, O2…, url « images/<item>/O1.webp »
+   (fichier du site), avec credit, licence, source_url et modifiee. iconosOf les ajoute à celles de l'étudiant ; elles ne se retirent pas. */
 var IMGC={blob:{},wait:{}};var LB={on:false,list:[],i:0,hide:false,shown:{},el:null,item:null};
 var IMG_MIME={png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",gif:"image/gif"};
 function imgKind(u){if(typeof u!=="string")return null;if(/^https:\/\//.test(u))return "web";if(/^data:image\/(png|jpe?g|webp|gif);base64,/.test(u))return "data";
+  if(/^images\/[\w\-\/]+\.(png|jpe?g|webp|svg)$/i.test(u)&&u.indexOf("..")<0)return "site";
   if(/^repo:[\w\-.\/ ]+\.(png|jpe?g|webp|gif)$/i.test(u)&&u.indexOf("..")<0)return "repo";return null}
 function ghRaw(path){var c=GH.cfg;return fetch("https://api.github.com/repos/"+encodeURIComponent(c.owner)+"/"+encodeURIComponent(c.repo)+"/contents/"+encPath(path),
   {headers:{"Accept":"application/vnd.github.raw+json","Authorization":"Bearer "+c.token,"X-GitHub-Api-Version":"2022-11-28"}}).then(function(r){if(!r.ok)throw ghErr(r.status,"HTTP "+r.status);return r.arrayBuffer()}).then(function(b){
     return new Blob([b],{type:IMG_MIME[path.split(".").pop().toLowerCase()]||"image/jpeg"})})}
 function setSrc(img,u){var k=imgKind(u);function bad(){img.classList.add("bad");img.alt="Image indisponible"}
   img.addEventListener("error",bad);
-  if(k==="web"||k==="data"){img.src=u;return}
+  if(k==="web"||k==="data"||k==="site"){img.src=u;return}
   if(k!=="repo"||dataMode()!=="github"){bad();return}
   if(IMGC.blob[u]){img.src=IMGC.blob[u];return}
   IMGC.wait[u]=IMGC.wait[u]||ghRaw(u.slice(5)).then(function(b){return IMGC.blob[u]=URL.createObjectURL(b)});
   IMGC.wait[u].then(function(s){img.src=s},function(){delete IMGC.wait[u];bad()})}
 function isMediaObj(o){if(!o)return false;if(o.multimedia!=null)return !!o.multimedia;var l=fold(o.libelle||"").trim();
   return /multimedia/.test(fold(o.rubrique||""))||/multimedia/.test(l)||/^(photo(graphie)?s?|iconographies?|images?|videos?)\b/.test(l)||/^radiographies? (d'|de |du |des )/.test(l)||/\((photo(graphie)?s?|radio(graphie)?s?|iconographies?|images?)\)\s*$/.test(l)}
-function iconosOf(it){return (it&&Array.isArray(it.iconographies)?it.iconographies:[]).filter(function(x){return x&&x.id&&imgKind(x.url)})}
+function icoOfficielles(id){if(id==null)return [];id=String(id);var f=S.fiches[id],l=f&&Array.isArray(f.iconographies)?f.iconographies:null;
+  if(!l){f=FL.files[id];l=f&&Array.isArray(f.iconographies)?f.iconographies:[]}
+  return l.filter(function(x){return x&&/^O\d+$/.test(x.id||"")&&imgKind(x.url)==="site"}).map(function(x){return Object.assign({},x,{off:true})})}
+function iconosOf(it,id){var own=(it&&Array.isArray(it.iconographies)?it.iconographies:[]).filter(function(x){return x&&x.id&&!/^O\d+$/.test(x.id)&&imgKind(x.url)});
+  return icoOfficielles(id!=null?id:it&&(it.id!=null?it.id:it.num)).concat(own)}
+/* Lien vers le texte d'une licence Creative Commons (« CC BY-SA 4.0 », « CC0 »…) ; rien pour le domaine public. */
+function licUrl(l){l=String(l||"").trim();if(/^cc0/i.test(l))return "https://creativecommons.org/publicdomain/zero/1.0/deed.fr";
+  var m=/^cc[ -](by(?:-sa)?)\s*(\d\.\d)?/i.exec(l);return m?"https://creativecommons.org/licenses/"+m[1].toLowerCase()+"/"+(m[2]||"4.0")+"/deed.fr":""}
+function icoCredit(g,cls){if(!g.credit&&!g.licence)return null;var lu=licUrl(g.licence);
+  return h("div",{class:cls||"small muted ico-cr"},g.credit?g.credit:null,g.credit&&g.licence?" · ":null,g.licence?(lu?h("a",{href:lu,target:"_blank",rel:"noopener license"},g.licence):g.licence):null,
+    g.modifiee?" · "+g.modifiee:null,safeUrl(g.source_url)?[" · ",h("a",{href:g.source_url,target:"_blank",rel:"noopener"},"source")]:null)}
 function objOf(it,code){return ((it&&it.objectifs)||[]).filter(function(o){return o.code===code})[0]||null}
-function icoView(it,ic){var o=objOf(it,ic.objectif);return {id:ic.id,item:it.id,url:ic.url,titre:ic.titre||"",legende:ic.legende||"",source_url:ic.source_url||"",credit:ic.credit||"",
+function icoView(it,ic){var o=objOf(it,ic.objectif);return {id:ic.id,item:it.id,url:ic.url,titre:ic.titre||"",legende:ic.legende||"",source_url:ic.source_url||"",credit:ic.credit||"",licence:ic.licence||"",modifiee:ic.modifiee||"",off:!!ic.off,
   exigible:ic.exigible!=null?!!ic.exigible:isMediaObj(o),rang:(o&&o.rang)||ic.rang||"",objectif:o,nz:zonesOf(ic).length,zones:zonesOf(ic)}}
 function missingIconos(it){var have={};iconosOf(it).forEach(function(ic){if(ic.objectif)have[ic.objectif]=1});return ((it&&it.objectifs)||[]).filter(function(o){return isMediaObj(o)&&!have[o.code]})}
 /* Images d'une question ou d'un bloc, résolues dans la fiche de l'item. */
 function qImgs(o,itemId){var a=o&&(o.images||(o.image?[o.image]:[]));if(!Array.isArray(a)||!a.length)return [];
-  return a.map(function(x){if(typeof x==="string")x={ref:x};var iid=x.item||itemId;var it=S.items[iid]?Object.assign({id:iid},S.items[iid]):null;var ic=x.ref&&it?iconosOf(it).filter(function(i){return i.id===x.ref})[0]:null;
+  return a.map(function(x){if(typeof x==="string")x={ref:x};var iid=x.item||itemId;var it=S.items[iid]?Object.assign({id:iid},S.items[iid]):null;var ic=x.ref&&it?iconosOf(it,iid).filter(function(i){return i.id===x.ref})[0]:null;
     if(ic){var v=icoView(it,ic);if(x.legende)v.legende=x.legende;return v}
     if(imgKind(x.url))return {url:x.url,titre:x.titre||"",legende:x.legende||"",source_url:"",credit:x.credit||"",exigible:false,rang:""};
     return {missing:true,ref:x.ref||""}})}
@@ -2607,14 +2622,14 @@ function figures(list,reveal,small){if(!list.length)return null;return h("div",{
   if(g.missing)return h("div",{class:"qfig miss small muted"},"Image "+g.ref+" introuvable : elle a été retirée de la fiche.");
   var im=h("img",{alt:reveal&&g.titre?g.titre:"Iconographie "+(i+1)+" de la question",loading:"lazy",referrerpolicy:"no-referrer"});setSrc(im,g.url);
   return h("figure",{class:"qfig"},h("button",{class:"qfig-b",type:"button",title:"Agrandir l'image","aria-label":"Agrandir l'image "+(i+1),onclick:function(){lightbox(list,i,!reveal)}},im),
-    h("figcaption",{},reveal?[h("div",{class:"row wrapok",style:"gap:6px"},h("b",{},g.titre||"Iconographie"),icoTags(g)),g.legende?h("div",{class:"small"},g.legende):null]:h("span",{class:"small muted"},"Figure "+(i+1)+" · clique pour agrandir")))}))}
+    h("figcaption",{},reveal?[h("div",{class:"row wrapok",style:"gap:6px"},h("b",{},g.titre||"Iconographie"),icoTags(g)),g.legende?h("div",{class:"small"},g.legende):null,g.off?icoCredit(g):null]:h("span",{class:"small muted"},"Figure "+(i+1)+" · clique pour agrandir")))}))}
 function lightbox(list,i,hide,item){LB.on=true;LB.list=list.filter(function(g){return !g.missing});LB.i=Math.max(0,LB.list.indexOf(list[i]));LB.hide=!!hide;LB.quiz=false;LB.shown={};LB.item=item||null;lbRender()}
 function lbQuiz(list,item){var a=list.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}
   LB.on=true;LB.list=a;LB.i=0;LB.hide=false;LB.quiz=true;LB.shown={};LB.item=item||null;lbRender()}
 function lbClose(){LB.on=false;LB.zone=null;if(LB.el){LB.el.remove();LB.el=null}document.body.style.overflow=""}
 function lbMove(d){var n=LB.list.length;if(n<2||LB.zone)return;LB.i=(LB.i+d+n)%n;lbRender()}
 function lbRender(){if(LB.el)LB.el.remove();if(!LB.on||!LB.list.length){lbClose();return}var g=LB.list[LB.i];var n=LB.list.length;
-  if(LB.item&&g.id&&S.items[LB.item]){var fresh=iconosOf(S.items[LB.item]).filter(function(x){return x.id===g.id})[0];if(fresh){g=LB.list[LB.i]=icoView(Object.assign({id:LB.item},S.items[LB.item]),fresh)}}
+  if(LB.item&&g.id&&S.items[LB.item]){var fresh=iconosOf(S.items[LB.item],LB.item).filter(function(x){return x.id===g.id})[0];if(fresh){g=LB.list[LB.i]=icoView(Object.assign({id:LB.item},S.items[LB.item]),fresh)}}
   if(LB.zone&&LB.item&&g.id){LB.el=h("div",{class:"lb",role:"dialog","aria-modal":"true","aria-label":"Zones à pointer"},
       h("div",{class:"lb-top"},h("span",{},"Zones à pointer"),h("span",{class:"grow"}),h("button",{class:"lb-x",type:"button","aria-label":"Fermer",onclick:lbClose},"Fermer ✕")),zoneEditor(LB.item,g));
     document.body.append(LB.el);document.body.style.overflow="hidden";return}
@@ -2624,8 +2639,8 @@ function lbRender(){if(LB.el)LB.el.remove();if(!LB.on||!LB.list.length){lbClose(
     h("button",{class:"btn salmon",style:"margin-top:10px",onclick:function(){LB.shown[LB.i]=true;lbRender()}},"Voir la réponse"));
   else cap=h("div",{class:"lb-cap"},h("div",{class:"row wrapok",style:"gap:6px;justify-content:center"},h("b",{},g.titre||"Iconographie"),icoTags(g)),g.legende?h("div",{style:"margin-top:4px"},g.legende):null,
     g.objectif?h("div",{class:"small",style:"margin-top:4px;opacity:.8"},g.objectif.libelle+" · "+g.objectif.code):null,
-    h("div",{class:"small",style:"margin-top:6px;opacity:.8"},g.credit?"Source : "+g.credit+" ":null,safeUrl(g.source_url)?h("a",{href:g.source_url,target:"_blank",rel:"noopener"},"Voir la page d'origine"):null),
-    LB.item&&S.db&&g.id?h("div",{class:"row wrapok",style:"gap:8px;justify-content:center;margin-top:8px"},
+    g.off?icoCredit(g,"small lb-cr"):h("div",{class:"small",style:"margin-top:6px;opacity:.8"},g.credit?"Source : "+g.credit+" ":null,safeUrl(g.source_url)?h("a",{href:g.source_url,target:"_blank",rel:"noopener"},"Voir la page d'origine"):null),
+    LB.item&&S.db&&g.id&&!g.off?h("div",{class:"row wrapok",style:"gap:8px;justify-content:center;margin-top:8px"},
       h("button",{class:"btn sm ghost",style:"color:#fff",onclick:function(){LB.zone={rect:null,nom:""};lbRender()}},"Zones à pointer"+(g.nz?" ("+g.nz+")":"")),
       h("button",{class:"btn sm ghost",style:"color:#fff",onclick:function(){removeIcono(LB.item,g.id)}},"Retirer de la fiche")):null);
   LB.el=h("div",{class:"lb",role:"dialog","aria-modal":"true","aria-label":"Iconographie",onclick:function(ev){if(ev.target===LB.el||ev.target.classList.contains("lb-stage"))lbClose()}},
@@ -3691,6 +3706,7 @@ function guideView(){function P(){return h.apply(null,["p",{}].concat([].slice.c
   ["outils","Choisir ses outils",[P("La page ",B("Mes outils")," règle la plateforme à ta main. Trois profils pour démarrer (« L'essentiel », « Comme aux EDN », « Tout »), puis chaque outil s'active ou se masque d'un geste : carnet d'erreurs, suivi, annotation des fiches, collèges, planning. Un petit schéma montre ce que chacun ajoute à l'écran. Masquer un outil n'efface rien ; les images des fiches et des questions, elles, restent toujours affichées."),
     P("Tu y règles aussi ta méthode (les jours de tes séries, la relecture de la fiche, le temps par question) et ton confort de lecture (taille du texte, lecture facilitée, thème clair ou sombre).")]],
   ["icono","Les iconographies",[P("Aux EDN, une trentaine de questions par an s'appuient sur une image, et certains objectifs de connaissance sont eux-mêmes des images à savoir reconnaître (rubrique « contenu multimédia » du programme : photographie d'un purpura, radiographie d'une fracture…). Sur chaque fiche, l'encadré ",B("Iconographies")," liste ces images attendues et te laisse les ajouter."),
+    P("Certaines fiches ont déjà leurs images, placées dans la section de leur objectif. Elles sont libres de droits (domaine public ou licence Creative Commons) : leur auteur, leur licence et un lien vers l'original figurent sous chacune. Les images que tu ajoutes s'affichent à côté."),
     OL(["Onglet Fiches › sur la fiche, « Ajouter une image » (ou « Ajouter » en face d'une image attendue).","Colle l'adresse de l'image, ou choisis un fichier (capture d'écran, photo du collège).","Relie-la à son objectif et écris une légende : ce qu'il faut voir, en une ou deux phrases."]),
     P(B("Me tester")," fait défiler les images de la fiche sans leur légende : tu décris, puis tu vérifies. Les séries de QCM s'en servent aussi : la consigne liste tes images, l'IA écrit des questions qui s'appuient dessus, et l'image s'affiche avec la question (clique pour l'agrandir). Sa légende n'apparaît qu'à la correction."),
     P(B("Zones à pointer. "),"Aux EDN, la QZP demande de placer un pointeur sur l'image (un trait de fracture, une lésion, une structure). Pour en avoir dans tes séries : ouvre une image de la fiche, « Zones à pointer », trace un rectangle autour de ce qu'il faudra montrer et nomme-le. La consigne des séries proposera alors des QZP sur cette image ; un pointeur posé dans le rectangle compte juste."),
@@ -4307,7 +4323,7 @@ function fcFromBloc(ficheId,s,bi){var bl=s.blocs||[],b=bl[bi];if(!b)return;var t
   if(b.type==="h3"){for(var i=bi+1;i<bl.length&&bl[i].type!=="h3";i++)take.push(bl[i]);rec=pl(b.t);take=take.slice(1);if(!take.length)take=[b]}
   else if(b.type==="table"&&b.head&&pl(b.head[0]||""))rec=pl(b.head[0]);else if(b.type==="note"&&b.titre)rec=pl(b.titre);else if(b.type==="algo"&&b.titre)rec=pl(b.titre);
   else{for(var j=bi-1;j>=0;j--)if(bl[j].type==="h3"){rec=pl(bl[j].t);break}if(!rec)rec=s.titre||""}
-  take=take.filter(function(x){return x.type!=="img"||(S.items[ficheId]&&iconosOf(S.items[ficheId]).length)});
+  take=take.filter(function(x){return x.type!=="img"||iconosOf(S.items[ficheId]||{},ficheId).length});
   fcEditor({t:"b",r:rec,bl:take,src:{f:String(ficheId),p:s.id+"/"+bi,o:(s.objectifs||[])[0]||null},note:"Le recto est proposé d'après le titre de la partie : change-le en vraie question si tu préfères."})}
 /* Depuis un passage sélectionné : la phrase qui le contient devient une carte à trous. */
 function fcFromSel(ficheId,info){var el=null;[].forEach.call(document.querySelectorAll(".fr-body [data-p]"),function(x){if(x.getAttribute("data-p")===info.p)el=x});
