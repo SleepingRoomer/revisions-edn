@@ -558,20 +558,10 @@ kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid var(--lin
 .evform{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.evform label{margin-top:0}.evform>div:first-child{width:170px}.evform .grow{min-width:220px}
 .fset{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .btn.danger{color:var(--bad)}
-.psteps{display:flex;flex-direction:column;gap:12px;margin-top:20px}
-.pstep{display:flex;gap:16px;align-items:flex-start}
-.pstep h3{margin:3px 0 6px}.pstep p{margin:0 0 12px}
-ol.plain{margin:0;padding-left:20px;line-height:1.7}
-.ptext{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
-.btn.done{background:var(--ok-bar);border-color:var(--ok-bar)}
-.pstat{margin-top:4px;font-size:14px}.pstat .ok{color:var(--ok)}.pstat .bad{color:var(--bad)}
-.plist{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6}.plist.bad{color:var(--bad)}
-.pprev{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:420px;overflow:auto}
-.pq{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
 .glist{margin:0 0 14px;padding-left:22px;line-height:1.65}.glist li{margin:4px 0}
 .foot a{font-weight:700;font-size:12.5px;text-decoration:none}
 @media (max-width:860px){.wel-grid,.howto{grid-template-columns:1fr}}
-@media (max-width:560px){.fform .r2{grid-template-columns:1fr}.pstep{gap:12px}.pstep .pn{width:26px;height:26px;font-size:13px}.evform>div{width:100%!important}}
+@media (max-width:560px){.fform .r2{grid-template-columns:1fr}.evform>div{width:100%!important}}
 /* ---------- téléphone ---------- */
 @media (max-width:860px){
   .shell{grid-template-columns:1fr}
@@ -2026,7 +2016,7 @@ function navBadge(k){if(S.dbState!=="on"||waiting())return null;
   if(k==="today"){var st=steps(todayProg());var left=st.tot-st.done;return left?h("span",{class:"nb hot",title:plural(left,"étape")+" à faire aujourd'hui"},String(left)):null}
   if(k==="carnet"&&S.got.carnet){var c=carnetCounts();var n=c.question+c.proposition+c.item;return n?h("span",{class:"nb",title:n+" à revoir"},String(n)):null}
   return null}
-function renderShellAncien(){var r=route();var cur={correction:tool("suivi")?"suivi":"qcm",nouvelle:"fiches",fiche:"fiches",preparer:"qcm",relecture:"compte"}[r.tab]||r.tab;var nav=document.getElementById("tabs");nav.replaceChildren();
+function renderShellAncien(){var r=route();var cur={correction:tool("suivi")?"suivi":"qcm",nouvelle:"fiches",fiche:"fiches",relecture:"compte"}[r.tab]||r.tab;var nav=document.getElementById("tabs");nav.replaceChildren();
   var off=S.dbState!=="on"||!sbSes()||sbNeedProfil();document.body.classList.toggle("no-data",off);
   (off?NAV_OFF:NAV).forEach(function(g){var tabs=g[1].filter(function(t){return off||navOn(t[0])});if(!tabs.length)return;nav.append(h("div",{class:"navgrp"},h("span",{},g[0]),tabs.map(function(t){
     return h("a",{href:"#"+t[0],"aria-current":cur===t[0]?"page":null},icon(t[0]),h("span",{},t[1]),navBadge(t[0]))})))});
@@ -2072,7 +2062,6 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else if(r.tab==="carnet")view=carnetView();
   else if(r.tab==="cartes")view=fcView(r.arg);
   else if(r.tab==="nouvelle")view=ficheFormView(r.arg);
-  else if(r.tab==="preparer")view=prepView(r.arg);
   else view=homeView();
   if(dataMode()==="local"&&LDB.mem)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},"Ce navigateur n'autorise pas l'enregistrement (navigation privée ?) : tout sera perdu en fermant la page. Ouvre le site dans une fenêtre normale ou un autre navigateur."),view);
   if(S.toast)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},S.toast),view);
@@ -2343,7 +2332,7 @@ function todayView(){var t=today();var root=h("div",{},ownerNote());
   if(!Object.keys(S.items).length)return root.append(h("div",{class:"hdate"},dl),h("h1",{class:"bartitle"},firstName()?"Bienvenue "+firstName():"Bienvenue"),
     h("p",{class:"lead"},"Ta plateforme est vide pour l'instant. Voici comment elle marche :"),
     h("div",{class:"howto"},[["Ajoute une fiche","Choisis un item du programme et colle le lien vers ta fiche. Les révisions sont programmées à J1, J7 et J30."],
-      ["Relis, puis fais les QCM","À J1 et J7, relis ta fiche puis fais sa série de QCM (préparée en deux minutes avec l'IA de ton choix). À partir de J30, plus de relecture : une série plus longue reprend toute la fiche."],
+      ["Relis, puis fais les QCM","À J1 et J7, relis ta fiche puis fais sa série de QCM. À partir de J30, plus de relecture : une série plus longue reprend toute la fiche."],
       ["Fais l'épreuve","Au format des épreuves dématérialisées, chronométrée et notée selon les règles officielles. Tes erreurs vont dans le carnet."]].map(function(x,i){
         return h("div",{class:"card pad howto-s"},h("span",{class:"pn"},String(i+1)),h("h3",{},x[0]),h("p",{class:"small muted"},x[1]))})),
     h("div",{class:"row wrapok",style:"margin-top:20px;gap:10px"},h("a",{class:"btn salmon lg",href:"#nouvelle"},"Ajouter ma première fiche"),
@@ -2394,8 +2383,8 @@ function serieLabel(sid){var s=S.series[sid]||{};var it=S.items[s.item]||{};retu
 function programmeRow(s){var it=S.items[s.item]||{};var l=latestOf(s.id);var late=s.date<today();
   var qcm;if(l)qcm=h("a",{class:"row",style:"gap:6px;text-decoration:none",href:"#correction/"+encodeURIComponent(l.id),title:"Revoir la correction"},h("span",{class:"small muted"},"QCM"),scoreTag(l));
   else if(hasQ(s))qcm=h("button",{class:"btn sm navy",onclick:function(){launch([s.id])}},"Faire le QCM");
-  else if(dataMode()==="github")qcm=h("span",{class:"autoq"},h("span",{class:"tag hl",title:"Une tâche programmée rédige chaque matin, vers 9 h 30, les séries du jour pas encore écrites."},"QCM en rédaction"),h("a",{class:"small",href:"#preparer/"+encodeURIComponent(s.id)},"le préparer moi-même"));
-  else qcm=h("a",{class:"btn sm",href:"#preparer/"+encodeURIComponent(s.id)},"Préparer la série");
+  else if(dataMode()==="github")qcm=h("span",{class:"autoq"},h("span",{class:"tag hl",title:"Une tâche programmée rédige chaque matin, vers 9 h 30, les séries du jour pas encore écrites."},"QCM en rédaction"));
+  else qcm=h("span",{class:"small muted"},"QCM pas encore disponible");
   var ne=openErrorCount(s.item);
   return h("div",{class:"prog-row"},h("div",{class:"itemnum"},it.num||s.item),
     h("div",{style:"min-width:0"},S.fiches[s.item]?h("a",{class:"prog-t tlink",href:"#fiche/"+encodeURIComponent(s.item),title:"Ouvrir la fiche"},it.titre||s.item):safeUrl(it.fiche_url)?h("a",{class:"prog-t tlink",href:it.fiche_url,target:"_blank",rel:"noopener",title:"Ouvrir la fiche"},it.titre||s.item):h("div",{class:"prog-t"},it.titre||s.item),
@@ -2437,7 +2426,7 @@ function qcmView(){var root=h("div",{},ownerNote(),h("h1",{class:"bartitle"},"QC
       h("div",{class:"row wrapok qbtns"},ss.map(serieButton)))})))});
   return root}
 function serieButton(s){var l=latestOf(s.id);var ready=hasQ(s);var fd={day:"numeric",month:"short"};
-  if(!ready)return s.date<=today()?h("a",{class:"btn sm",href:"#preparer/"+encodeURIComponent(s.id),title:"Préparer cette série avec une IA"},s.serie+" · à préparer"):h("span",{class:"btn sm",style:"opacity:.55;cursor:default"},s.serie+" · "+fdate(s.date,fd));
+  if(!ready)return s.date<=today()?h("span",{class:"btn sm",style:"opacity:.55;cursor:default"},s.serie+" · pas encore disponible"):h("span",{class:"btn sm",style:"opacity:.55;cursor:default"},s.serie+" · "+fdate(s.date,fd));
   var due=!l&&s.date<=today();
   return h("button",{class:"btn sm "+(due?"salmon":"navy"),onclick:function(){launch([s.id])}},s.serie+" · "+(l?fmtPts(l.points)+"/"+l.max:due?"à faire":fdate(s.date,fd)))}
 
@@ -2764,7 +2753,7 @@ function fichesView(){var root=h("div",{},ownerNote(),h("h1",{class:"bartitle"},
           var when=done?h("span",{class:"tag ok"},"fait"):d<0?h("span",{class:"tag bad"},"en retard"):d===0?h("span",{class:"tag mid"},"aujourd'hui"):h("span",{class:"tag hl"},fdate(s.date,{day:"numeric",month:"short"}));
           return h("div",{class:"jcell"},h("div",{class:"jt"},h("span",{},s.serie+" · "+fdate(s.date,{day:"numeric",month:"short"})),when),
             needsRelec(s)?relecBox(s.id,"Relue"):h("div",{class:"small muted",style:"padding:6px 0"},"Sans relecture"+(hasQ(s)?" · "+s.questions.length+" questions":"")),
-            h("div",{style:"margin-top:8px"},l?h("a",{class:"row",style:"gap:6px;text-decoration:none",href:"#correction/"+encodeURIComponent(l.id)},h("span",{class:"small muted"},"QCM"),scoreTag(l)):hasQ(s)?h("button",{class:"btn sm",onclick:function(){launch([s.id])}},"Faire le QCM"):s.date<=today()?h("a",{class:"btn sm",href:"#preparer/"+encodeURIComponent(s.id)},"Préparer la série"):h("span",{class:"small muted"},"QCM le "+fdate(s.date,{day:"numeric",month:"short"}))))})),
+            h("div",{style:"margin-top:8px"},l?h("a",{class:"row",style:"gap:6px;text-decoration:none",href:"#correction/"+encodeURIComponent(l.id)},h("span",{class:"small muted"},"QCM"),scoreTag(l)):hasQ(s)?h("button",{class:"btn sm",onclick:function(){launch([s.id])}},"Faire le QCM"):s.date<=today()?h("span",{class:"small muted"},"QCM pas encore disponible"):h("span",{class:"small muted"},"QCM le "+fdate(s.date,{day:"numeric",month:"short"}))))})),
         iconoBox(it),erreursBox(it),annalesBox(it),ficheSettings(it)));cards.push(c);list.append(c)});
   if(!its.length)list.append(h("div",{class:"card empty"},"Tu n'as pas encore ajouté de fiche à ton suivi. Les fiches de la plateforme ci-dessous se lisent sans rien ajouter."));
   var lib=null,shownL=libs.filter(function(x){return !S.ficheSp||spOf(x)===S.ficheSp});
@@ -3742,171 +3731,11 @@ function ficheSettings(it){if(!S.db)return null;var E=S.ficheEdit[it.id];
     E.err?h("div",{class:"err"},E.err):null,
     h("div",{class:"row wrapok",style:"gap:8px;margin-top:12px"},h("button",{class:"btn sm navy",onclick:function(){if(E.url&&!safeUrl(E.url)){E.err="Le lien doit commencer par https://";render();return}
         S.db.doc("items/"+it.id).update({titre:E.titre.trim()||it.titre,specialite:E.spec.trim(),fiche_url:E.url}).then(function(){delete S.ficheEdit[it.id];render()},function(e){E.err=(e&&e.message)||"erreur";render()})}},"Enregistrer"),
-      h("button",{class:"btn sm",onclick:function(){addSerie(it)}},"Programmer une série de plus aujourd'hui"),
       h("span",{class:"grow"}),dataMode()==="local"?h("button",{class:"btn sm ghost danger",onclick:function(){deleteFiche(it)}},"Supprimer la fiche"):null)));
   return d}
-function addSerie(it){var n=Math.max(1,Math.round((D(today())-D(it.date_fiche||today()))/864e5));var name="J"+n;var k=1;while(S.series[it.id+"-"+name+(k>1?"-"+k:"")])k++;var id=it.id+"-"+name+(k>1?"-"+k:"");
-  S.db.doc("series/"+id).set({version:2,item:it.id,serie:name,date:today(),statut:"planifiee",titre:"QCM "+name+" – Item "+it.num+" "+(it.titre||""),blocs:[],questions:[],phase:"adaptatif"}).then(function(){delete S.ficheEdit[it.id];go("#preparer/"+encodeURIComponent(id))},function(e){toast("La série n'a pas été programmée ("+e.message+").");render()})}
 function deleteFiche(it){if(!confirm("Supprimer la fiche de l'item "+it.num+" et ses séries de QCM ? Tes résultats passés restent dans l'historique."))return;
   var w=[S.db.doc("items/"+it.id).delete()];seriesOf(it.id).forEach(function(s){w.push(S.db.doc("series/"+s.id).delete())});
   Promise.all(w).then(function(){delete S.ficheEdit[it.id];go("#fiches")},function(e){toast("Suppression incomplète ("+e.message+").");render()})}
-
-/* ---------- Préparer une série avec n'importe quelle IA ---------- */
-var COMPO={J1:"4 questions isolées, puis un dossier progressif de 5 questions (DP1), puis un KFP de 3 questions (KFP1). Total : 12 questions.",
-  J7:"3 questions isolées, puis un dossier progressif de 4 questions (DP1), un KFP de 3 questions (KFP1) et un TCS de 3 questions (TCS1). Total : 13 questions.",
-  J30:"3 questions isolées, puis un dossier progressif de synthèse de 6 questions (DP1), puis un KFP de 3 questions (KFP1). Total : 12 questions.",
-  autre:"4 questions isolées, puis un dossier progressif de 5 questions (DP1) centré sur les objectifs à retravailler, puis un KFP de 3 questions (KFP1). Total : 12 questions."};
-function buildPrompt(s){var it=S.items[s.item]||{};var objs=it.objectifs||[];var st=objectiveStats();
-  var weak=objs.map(function(o,i){return {o:o,i:i,s:st[o.code]}}).filter(function(x){return x.s&&x.s.last<1});
-  var prev=[];seriesOf(s.item).forEach(function(x){if(x.id!==s.id&&hasQ(x))x.questions.forEach(function(q){var t=q.enonce||(q.tcs&&q.tcs.hypothese)||"";if(t)prev.push(clip(t.replace(/\s+/g," "),140))})});
-  var L=[];
-  L.push("Tu es rédacteur de questions pour les épreuves dématérialisées nationales (EDN) des études de médecine en France. Rédige une série de révision en français sur l'item "+(it.num||s.item)+" : "+(it.titre||"")+". C'est la série "+s.serie+" de ma révision espacée.");
-  L.push("","SOURCE","Je t'ai joint ma fiche de cours sur cet item (ou je l'ai collée à la fin de ce message). Appuie-toi d'abord sur elle. N'invente aucun chiffre, seuil, dose ou délai : si une information n'est pas dans la fiche et que tu n'en es pas certain, ne la teste pas. Si je n'ai joint aucune fiche, appuie-toi sur les recommandations françaises et les référentiels des collèges, en restant sur des notions consensuelles.");
-  L.push("","OBJECTIFS DE CONNAISSANCE (programme officiel)");
-  var couv=!needsRelec(s);var NQ=Math.min(30,Math.max(12,objs.length||12));
-  if(objs.length){objs.forEach(function(o,i){L.push("O"+(i+1)+" (rang "+o.rang+(o.rubrique?", "+o.rubrique:"")+") : "+o.libelle)});
-    L.push(couv?"Chaque objectif de rang A a au moins une question, puis les objectifs de rang B (tous s'il y a la place). Indique pour chaque question l'objectif visé (O1, O2…), ou HO si elle est hors objectifs (2 au plus).":"Au moins 8 questions portent sur des objectifs de rang A. Indique pour chaque question l'objectif visé (O1, O2…), ou HO si elle est hors objectifs (2 au plus).")}
-  else L.push("Liste non disponible : couvre les notions essentielles de l'item, celles de rang A (indispensables à tout médecin) en priorité. Indique HO à la place du code d'objectif.");
-  var ics=iconosOf(it).map(function(ic){return icoView(Object.assign({id:s.item},it),ic)});
-  if(ics.length){L.push("","ICONOGRAPHIES DE MA FICHE (le site affiche l'image à côté de la question ; toi, tu ne la vois pas : fie-toi à sa description)");
-    ics.forEach(function(g){var k=objs.indexOf(g.objectif);L.push(g.id+" ("+(g.exigible?"exigible aux EDN":"illustration")+(k>=0?", O"+(k+1):"")+") : "+g.titre+(g.legende?" — "+g.legende:"")+(g.nz?" · zones à pointer : "+g.zones.map(function(z){return z.id+" = "+z.nom}).join(" ; "):""))});
-    if(ics.some(function(g){return g.nz}))L.push("Écris une QZP (question à zone à pointer) sur une image qui a des zones : l'énoncé demande de pointer une structure ou une anomalie (« Pointez le trait de fracture. »), sans propositions. Lignes attendues : « Image : I1 », « Zones : Z1 » (une zone, ou plusieurs séparées par des virgules), puis « Explication : ce qu'il fallait voir ». En-tête : « === Q5 · QZP · O3 === ».");
-    L.push(couv?"Chaque image exigible sert de support à au moins une question, les autres si elles s'y prêtent.":"Au moins "+(ics.length>1?"deux questions s'appuient":"une question s'appuie")+" sur une image, les exigibles d'abord.",
-      "Dans ces questions, ajoute la ligne « Image : "+ics[0].id+" » sous l'énoncé (ou sous l'énoncé d'un dossier). L'énoncé ne décrit pas l'image et ne donne pas son diagnostic (« Vous observez la lésion suivante. ») : c'est à moi de la reconnaître. La question porte sur ce qu'on voit, le diagnostic, ou la conduite à tenir qui en découle ; la correction dit ce qu'il fallait voir.")}
-  if(weak.length)L.push("","À RETRAVAILLER EN PRIORITÉ (ratés lors des séries précédentes) : "+weak.map(function(x){return "O"+(x.i+1)}).join(", ")+".");
-  if(prev.length){L.push("","QUESTIONS DÉJÀ POSÉES SUR CET ITEM : pose des questions différentes (autre objectif, autre angle, autre situation clinique).");prev.slice(0,40).forEach(function(t){L.push("- "+t)})}
-  L.push("","COMPOSITION",couv?"Je ne relis plus ma fiche : cette série la remplace. Elle doit reprendre tout ce qui compte dans la fiche (définitions, critères diagnostiques, signes de gravité, examens, conduites à tenir et traitements, chiffres et seuils, pièges classiques), avec au moins une question par objectif, soit "+NQ+" questions environ (entre 12 et 30). Environ un tiers de questions isolées, le reste en blocs : un dossier progressif de 5 ou 6 questions par tranche de 12 questions (DP1, DP2…), un KFP de 3 questions (KFP1), et un TCS de 3 questions (TCS1) si l'item s'y prête.":(COMPO[s.serie]||COMPO.autre),
-    "Questions isolées : au moins une QRU et une QROC ; le reste en QRM, QRP ou QRPL.",
-    "Types : QZP (zone à pointer sur une image, seulement si une image de la liste a des zones), QRU (5 propositions, une seule vraie), QRM (5 propositions, 1 à 4 vraies), QRP (5 propositions, 2 ou 3 vraies, le nombre attendu est écrit dans l'énoncé), QRPL (10 à 15 propositions, 2 à 5 vraies, nombre écrit dans l'énoncé), QROC (réponse de 1 à 5 mots, sans abréviation), TCS (test de concordance de script).",
-    "Dossier progressif : énoncé initial de 60 à 120 mots avec des données brutes chiffrées ; chaque question apporte l'information nouvelle, y compris la réponse à la question précédente ; mélange les types. KFP : vignette courte, 3 questions sur les décisions à ne pas rater, surtout des QRPL et des QROC. TCS : vignette courte puis 3 questions, chacune avec une hypothèse, une nouvelle information, une échelle (diagnostic, examen ou traitement) et le panel de 20 experts simulés.");
-  L.push("","STYLE",
-    "- Une question = une décision à un moment précis (« en première intention », « à ce stade », « le diagnostic le plus probable »).",
-    "- Données brutes avec leurs unités (« natrémie à 152 mmol/L »), pas de conclusions toutes faites.",
-    "- Propositions courtes (moins de 15 mots), homogènes, commençant par une minuscule ; distracteurs plausibles ; la longueur ne trahit pas la bonne réponse.",
-    "- Pas de « toujours », « jamais », « toutes les propositions », ni de double négation.",
-    "- Ne termine pas l'énoncé par « (une ou plusieurs réponses exactes) » : le site l'ajoute.",
-    "- Chaque proposition a une explication d'une ou deux phrases qui dit pourquoi elle est vraie ou fausse.");
-  L.push("","FORMAT DE RÉPONSE (obligatoire)","Réponds uniquement avec la série, en texte brut : pas d'introduction, pas de conclusion, pas de tableau, pas de gras. Suis exactement ce modèle :","",
-    "=== DP1 · DP ===","Énoncé : énoncé initial du dossier.","",
-    "=== Q1 · QRM · O2 ===","Énoncé : texte de la question.","A. [V] proposition vraie","Explication : pourquoi elle est vraie.","B. [F] proposition fausse","Explication : pourquoi elle est fausse.","(et ainsi de suite jusqu'à E)",couv?"Contexte : ce que dit ma fiche sur ce point, en deux à quatre phrases (règle, chiffres, conduite à tenir), pour que je réapprenne en lisant la correction.":"Contexte : rappel de cours en deux ou trois phrases.","",
-    "=== Q2 · QRU · O1 ===","Bloc : DP1","Énoncé : …","A. [V] la seule bonne réponse","Explication : …","B. [F] …","Explication : …","",
-    "=== Q3 · QROC · O4 ===","Énoncé : …","Réponses exactes : réponse attendue ; synonyme strict","Réponses acceptables : réponse juste mais incomplète (ou « aucune »)","Explication : …","",
-    "=== Q4 · TCS · O3 ===","Bloc : TCS1","Hypothèse : si vous pensez à…","Information : et que vous trouvez…","Échelle : diagnostic","Panel : 2 / 13 / 5 / 0 / 0","Explication : pourquoi la réponse la plus choisie.","",
-    "Règles du format :",
-    "- Chaque bloc (DP1, KFP1, TCS1) est annoncé par sa ligne « === DP1 · DP === » (ou KFP, TCS) suivie de son énoncé, juste avant sa première question ; ses questions portent la ligne « Bloc : DP1 ».",
-    "- [V] vraie, [F] fausse, [V!] vraie et indispensable (l'oublier annule la question), [F!] fausse et dangereuse (la cocher annule la question). [V!] et [F!] restent rares.",
-    "- Panel : nombre d'experts sur 20 qui choisissent -2 / -1 / 0 / +1 / +2.",
-    ics.length?"- Image : la ligne « Image : I1 » (ou « Image : I1, I2 ») ne cite que des images de la liste ci-dessus.":null,
-    "- Si ta réponse est coupée, j'écrirai « continue » : reprends exactement là où tu t'es arrêté, sans rien répéter.");
-  return L.filter(function(x){return x!=null}).join("\n")}
-function fieldKey(n){n=fold(n).replace(/\s+/g," ").trim();
-  if(/^(enonce|question|enonce de la question)$/.test(n))return "enonce";if(/^(images?|iconographies?|figures?)$/.test(n))return "image";if(/^(zones?|zones? a pointer|cibles?)$/.test(n))return "zones";if(/^(bloc|dossier)$/.test(n))return "bloc";
-  if(/^(explication|justification|correction|commentaire)$/.test(n))return "exp";if(/^(contexte|rappel|rappel de cours)$/.test(n))return "contexte";if(n==="raisonnement")return "raisonnement";
-  if(/^reponses? (exactes?|attendues?)$/.test(n)||n==="reponse")return "exactes";if(/^reponses? acceptables?$/.test(n))return "acceptables";
-  if(/^hypothese/.test(n))return "hyp";if(/^(information|nouvelle information|et que vous trouvez)$/.test(n))return "info";if(/^echelle$/.test(n))return "echelle";if(n==="panel")return "panel";
-  if(/^unite$/.test(n))return "unite";if(n==="remarque")return "remarque";if(/^objectif$/.test(n))return "obj";return null}
-function splitAns(x){return String(x||"").split(/\s*;\s*|\s+\/\s+/).map(function(t){return t.replace(/^[«"“\s]+|[»"”.\s]+$/g,"").trim()}).filter(function(t){return t&&!/^(aucune?|neant|néant|-)$/i.test(t)})}
-function parseSerie(txt,item){var lines=String(txt||"").replace(/\r/g,"").split("\n");var blocs=[],qs=[],cur=null,cf=null,cp=null;item=item||{};var objs=item.objectifs||[];var icoIds={};iconosOf(item).forEach(function(x){icoIds[x.id]=x});var itemId=item.id||item.num||"";var imgErr=[];
-  function imgRefs(v,n){var out=[];(String(v||"").toUpperCase().match(/I\s*\d+/g)||[]).forEach(function(r){r=r.replace(/\s+/g,"");if(!icoIds[r]){imgErr.push({n:n,m:"l'image « "+r+" » n'existe pas dans la fiche"});return}
-    if(!out.some(function(o){return o.ref===r}))out.push(itemId?{item:String(itemId),ref:r}:{ref:r})});
-    if(!out.length&&String(v||"").trim()&&!/^(aucune?|non|-)$/i.test(String(v).trim())&&!imgErr.some(function(e){return e.n===n}))imgErr.push({n:n,m:"ligne « Image : » non comprise (attendu : « Image : I1 »)"});return out}
-  lines.forEach(function(raw){var l=raw.replace(/\*\*|__/g,"").replace(/^\s*>\s?/,"").trim();if(!l||/^```/.test(l))return;
-    var m=/^={2,}\s*(.+?)\s*={0,}$/.exec(l);if(!m&&/^#{1,4}\s*(Q\s*\d+|DP\s*\d+|KFP\s*\d+|TCS\s*\d+)\b/i.test(l))m=[l,l.replace(/^#+\s*/,"")];
-    if(m){var parts=m[1].replace(/=+\s*$/,"").split(/\s*[·|•,;]\s*|\s+[-–—]\s+/).map(function(x){return x.trim()}).filter(Boolean);var head=(parts[0]||"").toUpperCase().replace(/\s+/g,"");
-      if(/^Q(UESTION)?\d+$/.test(head)){cur={k:"q",type:(parts[1]||"").toUpperCase().replace(/\s+/g,""),obj:(parts[2]||"").toUpperCase().replace(/\s+/g,""),props:[],f:{}};qs.push(cur);cf=null;cp=null;return}
-      var bm=/^(DP|KFP|TCS)(\d*)$/.exec(head);if(bm){cur={k:"b",id:head,type:bm[1],f:{}};blocs.push(cur);cf=null;cp=null;return}
-      return}
-    if(!cur)return;
-    var pm=/^[-•]?\s*\(?([A-Za-z])\s*[.):\-]\s*\[\s*(V!|F!|V|F|VRAI|FAUX)\s*\]\s*(.*)$/i.exec(l);
-    if(pm&&cur.k==="q"){cp={l:pm[1].toUpperCase(),m:pm[2].toUpperCase(),t:pm[3].trim(),exp:""};cur.props.push(cp);cf="prop";return}
-    var fm=/^[-•]?\s*([A-Za-zÀ-ÿ' ]{3,40}?)\s*:\s*(.*)$/.exec(l);var k=fm?fieldKey(fm[1]):null;
-    if(k){if(k==="exp"&&cp&&(cf==="prop"||cf==="pexp")&&!cp.exp){cp.exp=fm[2].trim();cf="pexp";return}
-      if(k==="exp")k="raisonnement";cur.f[k]=(cur.f[k]?cur.f[k]+" ":"")+fm[2].trim();cf=k;cp=null;return}
-    if(cf==="prop"&&cp){cp.t+=" "+l;return}if(cf==="pexp"&&cp){cp.exp+=" "+l;return}if(cf){cur.f[cf]=(cur.f[cf]||"")+" "+l}});
-  var ids={};var outB=blocs.map(function(b){ids[b.id]=b;var B={id:b.id,type:b.type,enonce:(b.f.enonce||"").trim()};var bi=imgRefs(b.f.image,0);if(bi.length)B.images=bi;return B});
-  var errs=[],warns=[],out=[];var used={};
-  qs.forEach(function(q,i){var n=i+1;function E(x){errs.push({n:n,m:x})}function W(x){warns.push({n:n,m:x})}
-    var t=q.type.replace(/LONGUE$/,"L");if(t==="QRPXL")t="QRPL";if(!QT[t]){E("type « "+(q.type||"absent")+" » inconnu (QRU, QRM, QRP, QRPL, QROC, TCS ou QZP)");t="QRM"}
-    var Q={n:n,type:t,bloc:null,enonce:(q.f.enonce||"").trim(),propositions:[],objectif:null,hors_objectifs:null,contexte:(q.f.contexte||"").trim(),raisonnement:(q.f.raisonnement||"").trim(),remarque:(q.f.remarque||"").trim()};
-    if(q.f.bloc){var bid=q.f.bloc.toUpperCase().replace(/\s+/g,"");if(ids[bid]){Q.bloc=bid;used[bid]=1}else E("le bloc « "+q.f.bloc+" » n'est pas annoncé (ligne === "+bid+" · … ===)")}
-    var ot=(q.obj||q.f.obj||"").toUpperCase().replace(/\s+/g,"");var om=/^O(\d+)$/.exec(ot);
-    if(om&&objs[+om[1]-1]){var o=objs[+om[1]-1];Q.objectif={code:o.code,rang:o.rang,libelle:o.libelle}}
-    else if(ot==="HO"||!objs.length){if(objs.length)Q.hors_objectifs="Hors objectifs listés"}
-    else{W(ot?"objectif « "+ot+" » inconnu : question comptée hors objectifs":"objectif non indiqué : question comptée hors objectifs");Q.hors_objectifs="Hors objectifs listés"}
-    if(t==="QZP"){var zi=imgRefs(q.f.image,n);var zic=zi.length===1?icoIds[zi[0].ref]:null;var zr=String(q.f.zones||"").toUpperCase().match(/Z\s*\d+/g)||[];var cib=[];
-      if(zi.length!==1)E("une QZP s'appuie sur une seule image (ligne « Image : I1 »)");
-      else if(!zr.length)E("pas de ligne « Zones : Z1 »");
-      else zr.forEach(function(r){r=r.replace(/\s+/g,"");var z=zonesOf(zic).filter(function(x){return x.id===r})[0];
-        if(!z)E("la zone « "+r+" » n'existe pas sur l'image "+zi[0].ref);else if(!cib.some(function(c){return c.zone===r}))cib.push({zone:z.id,nom:z.nom,x:z.x,y:z.y,w:z.w,h:z.h})});
-      if(cib.length)Q.qzp={cibles:cib};if(!Q.raisonnement)W("pas d'explication")}
-    else if(hasProps({type:t})){var L="ABCDEFGHIJKLMNOPQRSTUVWXYZ";var noexp=[];
-      Q.propositions=q.props.map(function(p,j){var mk=p.m==="VRAI"?"V":p.m==="FAUX"?"F":p.m;var st={"V":"vrai","F":"faux","V!":"indispensable","F!":"inacceptable"}[mk];
-        if(t==="QRU")st=(mk[0]==="V")?"indispensable":"inacceptable";if(t==="QRPL")st=mk[0]==="V"?"vrai":"faux";if(!p.exp.trim())noexp.push(L[j]);
-        return {l:L[j],t:p.t.trim(),statut:st,ok:st==="vrai"||st==="indispensable",exp:p.exp.trim()}});
-      var nt=Q.propositions.filter(function(p){return p.ok}).length,np=Q.propositions.length;
-      if(np<3)E(np?"seulement "+np+" proposition"+(np>1?"s":"")+" reconnue"+(np>1?"s":"")+" (lignes « A. [V] … »)":"aucune proposition reconnue (lignes « A. [V] … »)");
-      else if(t==="QRU"&&nt!==1)E("une QRU doit avoir exactement une proposition [V] ("+nt+" ici)");
-      else if(!nt)E("aucune proposition vraie [V]");
-      if(t==="QRPL"&&np>=3&&np<6)W("une QRP longue a d'habitude 10 à 15 propositions ("+np+" ici)");
-      if(t==="QRP"||t==="QRPL")Q.n_attendu=nt||1;
-      if(noexp.length&&np)W("proposition"+(noexp.length>1?"s":"")+" sans explication : "+noexp.join(", "))}
-    else if(t==="QROC"){var ex=splitAns(q.f.exactes),ac=splitAns(q.f.acceptables);if(!ex.length)E("pas de ligne « Réponses exactes : … »");
-      var num=ex.length&&ex.every(function(x){return /^-?\d+(?:[.,]\d+)?$/.test(x)});
-      Q.qroc={exactes:ex,acceptables:ac,consigne:num?"Réponse attendue : un nombre"+(q.f.unite?", en "+q.f.unite.trim():""):"Réponse attendue en un à cinq mots, sans abréviation",numerique:!!num};if(num&&q.f.unite)Q.qroc.unite=q.f.unite.trim();
-      if(!Q.raisonnement)W("pas d'explication")}
-    else if(t==="TCS"){var pn=(String(q.f.panel||"").match(/\d+/g)||[]).map(Number);var ech=fold(q.f.echelle||"diagnostic");ech=/^exam/.test(ech)?"examen":/^trait/.test(ech)?"traitement":"diagnostic";
-      if(!q.f.hyp)E("pas de ligne « Hypothèse : … »");if(!q.f.info)E("pas de ligne « Information : … »");
-      if(pn.length!==5||!pn.some(function(x){return x>0})){E("panel invalide : il faut 5 nombres (« Panel : 2 / 13 / 5 / 0 / 0 »)");pn=[0,0,0,0,0]}
-      Q.tcs={hypothese:(q.f.hyp||"").trim(),information:(q.f.info||"").trim(),echelle:ech,panel:pn}}
-    if(!Q.enonce&&t!=="TCS")E("pas d'énoncé (ligne « Énoncé : … »)");
-    var qi=imgRefs(q.f.image,n);if(qi.length)Q.images=qi;
-    out.push(Q)});
-  imgErr.forEach(function(e){errs.push(e)});
-  outB.forEach(function(b){if(!used[b.id])warns.push({n:0,m:"le bloc "+b.id+" n'a aucune question"});if(!b.enonce&&b.type!=="TCS")warns.push({n:0,m:"le bloc "+b.id+" n'a pas d'énoncé"})});
-  return {blocs:outB.filter(function(b){return used[b.id]}),questions:out,errs:errs,warns:warns}}
-function prepSummary(P){if(!P.questions.length)return "Aucune question reconnue pour l'instant.";var iso=P.questions.filter(function(q){return !q.bloc}).length;
-  var parts=[plural(iso,"question")+" isolée"+(iso>1?"s":"")];P.blocs.forEach(function(b){var n=P.questions.filter(function(q){return q.bloc===b.id}).length;parts.push({DP:"dossier progressif",KFP:"KFP",TCS:"TCS"}[b.type]+" "+b.id+" ("+n+")")});
-  return plural(P.questions.length,"question")+" reconnue"+(P.questions.length>1?"s":"")+" : "+parts.join(", ")+"."}
-function copyText(t,btn){function ok(){var o=btn.textContent;btn.textContent="Consigne copiée";btn.classList.add("done");setTimeout(function(){btn.textContent=o;btn.classList.remove("done")},2500)}
-  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.append(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){alert("Copie impossible : ouvre « Voir la consigne » et copie-la à la main.")}ta.remove()}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
-function prepView(sid){if(waiting())return loadingCard();var s=S.series[sid];
-  if(!s)return h("div",{},h("h1",{class:"bartitle"},"Série introuvable"),h("p",{class:"lead"},"Cette série n'existe pas ou a été supprimée."),h("a",{class:"btn navy",href:"#today",style:"margin-top:14px"},"Retour"));
-  var it=S.items[s.item]||{};var ready=hasQ(s);var key="edn-prep:"+sid;var draft=LS.get(key)||"";
-  var root=h("div",{},h("div",{class:"hdate"},"Item "+(it.num||s.item)+" · "+(it.titre||"")),h("h1",{class:"bartitle"},ready?"Série "+s.serie+" prête":"Préparer la série "+s.serie),
-    h("p",{class:"lead"},ready?"Tu peux la faire maintenant, ou la remplacer par une nouvelle version ci-dessous.":"Trois étapes : copier la consigne, la donner à une IA avec ta fiche, puis coller sa réponse ici. Compte deux à trois minutes."));
-  if(ready)root.append(h("div",{class:"card pad row wrapok",style:"margin-top:18px"},h("div",{class:"grow"},h("b",{},plural(s.questions.length,"question")),h("div",{class:"small muted"},s.source==="ia"?"Préparée le "+fdShort(s.prepare_le||s.date):"")),
-    h("button",{class:"btn salmon lg",onclick:function(){launch([sid])}},"Faire le QCM")));
-  var prompt=buildPrompt(s);var cb=h("button",{class:"btn navy lg",onclick:function(ev){copyText(prompt,ev.currentTarget)}},"Copier la consigne");
-  var ta=h("textarea",{class:"cnote ptext",rows:"12",placeholder:"Colle ici la réponse de l'IA (tu peux coller la suite en dessous si elle a été coupée)","aria-label":"Réponse de l'IA",spellcheck:"false"});ta.value=draft;
-  var stat=h("div",{class:"pstat",role:"status","aria-live":"polite"});var prev=h("div",{});
-  var save=h("button",{class:"btn salmon lg",disabled:true},ready?"Remplacer la série":"Enregistrer la série");var P=null;
-  function upd(){LS.set(key,ta.value);P=parseSerie(ta.value,Object.assign({id:s.item},it));stat.replaceChildren();prev.replaceChildren();
-    if(!ta.value.trim()){save.disabled=true;return}
-    stat.append(h("div",{class:P.errs.length||!P.questions.length?"bad":"ok"},h("b",{},prepSummary(P))));
-    if(P.errs.length)stat.append(h("div",{class:"small",style:"margin-top:6px"},"À corriger avant d'enregistrer (dans le texte ci-dessus, ou en demandant à l'IA de corriger) :"),h("ul",{class:"plist bad"},P.errs.map(function(e){return h("li",{},(e.n?"Question "+e.n+" : ":"")+e.m)})));
-    if(P.errs.some(function(e){return e.n===P.questions.length}))stat.append(h("div",{class:"small",style:"margin-top:6px"},"La dernière question semble incomplète : si la réponse de l'IA a été coupée, écris-lui « continue » et colle la suite à la fin du texte."));
-    if(P.warns.length)stat.append(h("details",{class:"cdet"},h("summary",{},plural(P.warns.length,"remarque")+" (n'empêche pas d'enregistrer)"),h("ul",{class:"plist"},P.warns.map(function(e){return h("li",{},(e.n?"Question "+e.n+" : ":"")+e.m)}))));
-    if(P.questions.length)prev.append(h("details",{class:"cdet"},h("summary",{},"Aperçu des questions"),h("div",{class:"pprev"},P.questions.map(function(q){var good=isPoint(q)?q.qzp.cibles.map(function(c){return c.nom}).join(" ; "):hasProps(q)?q.propositions.filter(function(p){return p.ok}).map(function(p){return p.l}).join(", "):q.type==="QROC"?(q.qroc.exactes[0]||""):q.type==="TCS"?TCS_ANCH[q.tcs.panel.indexOf(Math.max.apply(null,q.tcs.panel))]:"";
-      return h("div",{class:"pq"},h("div",{class:"row wrapok",style:"gap:6px"},h("b",{},"Q"+q.n),h("span",{class:"tag hl"},QT_SHORT[q.type]),q.bloc?h("span",{class:"tag hl"},q.bloc):null,q.images?h("span",{class:"tag hl"},"image "+q.images.map(function(x){return x.ref}).join(", ")):null,q.objectif?rangTag(q.objectif.rang):h("span",{class:"tag hl"},"hors objectifs")),
-        h("div",{class:"small",style:"margin-top:4px"},clip(q.enonce||(q.tcs&&q.tcs.hypothese)||"",220)),h("div",{class:"small muted"},"Réponse : "+good))}))));
-    save.disabled=!S.db||!P.questions.length||!!P.errs.length}
-  var tm=null;ta.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(upd,250)});
-  save.addEventListener("click",function(){if(!P||P.errs.length||!P.questions.length)return;if(ready&&!confirm("Remplacer les "+s.questions.length+" questions actuelles de cette série ?"))return;save.disabled=true;save.textContent="Enregistrement…";
-    var d=Object.assign({},s,{version:2,statut:"disponible",blocs:P.blocs,questions:P.questions,source:"ia",prepare_le:new Date().toISOString()});delete d.id;
-    S.db.doc("series/"+sid).set(d).then(function(){LS.del(key);window.scrollTo(0,0);render()},function(e){save.disabled=false;save.textContent="Enregistrer la série";toast("La série n'a pas été enregistrée ("+((e&&e.message)||"erreur")+").");render()})});
-  var AIS=[["ChatGPT","https://chatgpt.com/"],["Le Chat (Mistral)","https://chat.mistral.ai/"],["Gemini","https://gemini.google.com/"],["Claude","https://claude.ai/new"]];
-  root.append(h("div",{class:"psteps"},
-    h("div",{class:"card pad pstep"},h("span",{class:"pn"},"1"),h("div",{class:"grow"},h("h3",{},"Copie la consigne"),h("p",{class:"small muted"},"Elle contient les objectifs officiels de l'item, la composition de la série "+s.serie+", les règles d'écriture des épreuves et le format de réponse attendu par le site."),
-      h("div",{class:"row wrapok",style:"gap:10px"},cb),h("details",{class:"cdet"},h("summary",{},"Voir la consigne"),h("textarea",{class:"cnote",rows:"10",readonly:true},prompt)))),
-    h("div",{class:"card pad pstep"},h("span",{class:"pn"},"2"),h("div",{class:"grow"},h("h3",{},"Donne-la à une IA, avec ta fiche"),
-      h("ol",{class:"small plain"},h("li",{},"Ouvre une nouvelle conversation dans l'IA de ton choix, même en version gratuite."),h("li",{},"Joins ta fiche (PDF, photo, export du document) ou colle son texte."),h("li",{},"Colle la consigne et envoie. Si la réponse s'arrête avant la fin, écris « continue ».")),
-      h("div",{class:"row wrapok",style:"gap:8px;margin-top:10px"},AIS.map(function(a){return h("a",{class:"btn sm",href:a[1],target:"_blank",rel:"noopener"},a[0])})),
-      it.fiche_url?h("div",{class:"small",style:"margin-top:10px"},h("a",{href:safeUrl(it.fiche_url),target:"_blank",rel:"noopener"},"Ouvrir ma fiche")):null)),
-    h("div",{class:"card pad pstep"},h("span",{class:"pn"},"3"),h("div",{class:"grow"},h("h3",{},"Colle la réponse ici"),
-      h("p",{class:"small muted"},"Copie toute la réponse de l'IA (et sa suite si tu as écrit « continue »). Le site vérifie la série avant de l'enregistrer : relis tout de même les corrections, surtout les chiffres et les doses."),
-      ta,stat,prev,h("div",{class:"row wrapok",style:"justify-content:flex-end;margin-top:14px"},save)))));
-  setTimeout(upd,0);return root}
 
 /* ---------- Stockage sur l'appareil (IndexedDB) ----------
    Même interface que le stockage GitHub : un document JSON par chemin « collection/id ».
@@ -5408,7 +5237,7 @@ ICONS.home='<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 
 ICONS.rythme='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 ICONS.erreurs='<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>';
 function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
-function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",preparer:"entrainement",carnet:"entrainement",cartes:"entrainement",rythme:"suivi"}[r.tab]||r.tab;
+function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",carnet:"entrainement",cartes:"entrainement",rythme:"suivi"}[r.tab]||r.tab;
   var off=S.dbState!=="on"||!sbSes()||sbNeedProfil();document.body.classList.toggle("no-data",off);
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
   if(!off){var nd=dueIds().length;TNAV.forEach(function(t){nav.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]?"page":null},t[1]));
