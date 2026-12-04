@@ -205,6 +205,7 @@ details.obj[open] summary::after{transform:rotate(225deg)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .foot button{font:inherit;font-size:12.5px;background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:2px 0}
 .foot button:disabled{opacity:.5;cursor:default}
+.foot-avert{flex-basis:100%;margin:0;line-height:1.45;text-wrap:pretty}
 body.in-exam .foot{display:none}
 .setup{max-width:620px;margin:18px auto 0}
 .setup label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 4px}
@@ -1981,7 +1982,7 @@ function bqView(){var root=h("div",{},h("a",{class:"t-back",href:"#entrainement"
     h("div",{class:"card olist"},all.map(function(it){var e=BQ.index.items[it];var on=sel.indexOf(it)>=0;
       return h("label",{class:"orow"+(on?"":" off")},h("div",{class:"grow"},h("b",{},"Item "+it),h("div",{class:"small muted"},clip(e.titre||"",110))),h("span",{class:"small muted"},plural(e.q,"question")),
         h("input",{type:"checkbox",class:"otog",checked:on,"aria-label":"Item "+it,onchange:function(ev){var a=sel.filter(function(x){return x!==it});if(ev.target.checked)a.push(it);set(a)}}))})));
-  root.append(h("p",{class:"small muted",style:"margin-top:14px"},"Les questions de la banque sont rédigées par la communauté et ne sont pas toutes relues : leur niveau de confiance est affiché à la correction."),h("a",{class:"btn navy",href:"#today",style:"margin-top:6px"},"Retour à l'accueil"));
+  root.append(h("p",{class:"small muted",style:"margin-top:14px"},"Les questions de la banque ne sont pas toutes relues : leur niveau de confiance est affiché à la correction."),h("a",{class:"btn navy",href:"#today",style:"margin-top:6px"},"Retour à l'accueil"));
   return root}
 
 /* ---------- objectives ---------- */
@@ -5410,7 +5411,7 @@ function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:
     tMenuItems().map(function(m){return h("a",{href:"#"+m[0],"aria-current":r.tab===m[0]?"page":null,onclick:function(){S.sheet=false}},icon(m[2]||m[0],20),h("span",{},m[1]))}),
     [h("div",{class:"tmenu-sep"}),h("div",{class:"tmenu-foot"},h("button",{onclick:function(){S.sheet=false;sbLogout()}},"Me déconnecter"))]))}}
 function renderFoot(){var f=document.getElementById("foot");if(!f)return;f.replaceChildren();var m=dataMode();
-  add(f,[sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room")])}
+  add(f,[sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room"),h("p",{class:"foot-avert"},"Thalamus est un outil de révision pour les EDN. Il ne remplace ni les référentiels des collèges ni les recommandations en vigueur, et ne constitue pas un avis médical : ne t'en sers pas pour décider d'une prise en charge réelle.")])}
 
 
 /* ---------- Logo du jour (29/11) : un hommage par jour à un événement de santé, relié à un item.
