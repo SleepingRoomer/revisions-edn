@@ -1540,6 +1540,14 @@ body.fiche-full .fr-toc{top:18px;max-height:calc(100vh - 36px)}
 .fc-how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .fc-crow{gap:12px}.fc-crow .linkb{flex:none}
 @media (max-width:520px){.fc-grades{grid-template-columns:1fr 1fr}.fc-card{padding:18px}.fc-g kbd{display:none}}
+/* Bandeau d'annonce (annonce.json, modifiable sur GitHub sans toucher au code) */
+.annonce{border-bottom:1px solid var(--line)}
+.annonce.info{background:var(--sky);color:var(--sky-ink)}
+.annonce.alerte{background:var(--bad-soft);color:var(--bad)}
+.annonce-in{display:flex;align-items:flex-start;gap:12px;padding-top:10px;padding-bottom:10px;font-size:14px;line-height:1.45}
+.annonce-in p{margin:0;flex:1;min-width:0;text-wrap:pretty}
+.annonce-in b{font-weight:700}
+.annonce-x{flex:none;font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:inherit;cursor:pointer;padding:2px 4px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1549,6 +1557,7 @@ body.fiche-full .fr-toc{top:18px;max-height:calc(100vh - 36px)}
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
   <span id="who"></span>
 </div></header>
+<div id="annonce" class="annonce" role="status" hidden></div>
 <main><div class="wrap" id="app"><div class="empty">Chargement…</div></div></main>
 <footer class="foot"><div class="wrap" id="foot"></div></footer>
 </div>
@@ -2091,7 +2100,7 @@ function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=
 
     H2("contenu","Contenu et responsabilité"),
     P("Les fiches et les questions de Thalamus sont rédigées à partir des référentiels des collèges d'enseignants et du programme officiel du deuxième cycle. Des relecteurs les vérifient au fil des signalements. Une question marquée « Non relue » n'a pas encore été vérifiée par un relecteur."),
-    P("Thalamus est un outil de révision pour les EDN. Il ne remplace ni les référentiels des collèges ni les recommandations en vigueur, et ne constitue pas un avis médical : ne t'en sers pas pour décider d'une prise en charge réelle. Malgré notre attention, des erreurs sont possibles. Si tu en vois une, signale-la depuis la question : un relecteur la vérifie."),
+    P("Thalamus est un outil de révision pour les EDN. Il ne remplace ni les référentiels des collèges ni les recommandations en vigueur, et ne constitue pas un avis médical. Ne pas s'en servir comme un outil de décision de prise en charge réelle. Malgré notre attention, des erreurs sont possibles. Si tu en vois une, signale-la depuis la question : un relecteur la vérifie."),
     P("Les textes, questions et schémas de Thalamus appartiennent à Sleeping Room. Les photos sont sous licence libre ; leur auteur et leur licence sont indiqués sous chaque image. Les faits médicaux, eux, appartiennent à tout le monde. Si tu es titulaire de droits et penses qu'un contenu reprend ton œuvre, écris-nous à ",M()," : nous examinons chaque demande et retirons le contenu si nécessaire."),
 
     H2("donnees","Tes données personnelles"),
@@ -5477,7 +5486,7 @@ function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:
     tMenuItems().map(function(m){return h("a",{href:"#"+m[0],"aria-current":r.tab===m[0]?"page":null,onclick:function(){S.sheet=false}},icon(m[2]||m[0],20),h("span",{},m[1]))}),
     [h("div",{class:"tmenu-sep"}),h("div",{class:"tmenu-foot"},h("button",{onclick:function(){S.sheet=false;sbLogout()}},"Me déconnecter"))]))}}
 function renderFoot(){var f=document.getElementById("foot");if(!f)return;f.replaceChildren();var m=dataMode();
-  add(f,[sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room"),h("a",{href:"#infos"},"Mentions légales et confidentialité"),h("p",{class:"foot-avert"},"Thalamus est un outil de révision pour les EDN. Il ne remplace ni les référentiels des collèges ni les recommandations en vigueur, et ne constitue pas un avis médical : ne t'en sers pas pour décider d'une prise en charge réelle.")])}
+  add(f,[sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room"),h("a",{href:"#infos"},"Mentions légales et confidentialité"),h("p",{class:"foot-avert"},"Thalamus est un outil de révision pour les EDN. Il ne remplace ni les référentiels des collèges ni les recommandations en vigueur, et ne constitue pas un avis médical. Ne pas s'en servir comme un outil de décision de prise en charge réelle.")])}
 
 
 /* ---------- Logo du jour (29/11) : un hommage par jour à un événement de santé, relié à un item.
@@ -5595,6 +5604,23 @@ function ldjMount(){var e=LDJ_J[ldjKey()];if(!e)return;var a=document.querySelec
   document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!carte.hidden){fermer();btn.focus()}});
   window.addEventListener("hashchange",fermer)}
 
+/* ---------- Bandeau d'annonce ----------
+   annonce.json à la racine du site : {"texte":"…","niveau":"info"|"alerte","id":"…","jusqu_au":"AAAA-MM-JJ"}.
+   Texte vide ou fichier absent : pas de bandeau. Fermé par l'étudiant : caché jusqu'à ce que l'id change.
+   Relu à l'ouverture, au retour sur l'onglet (au plus toutes les 5 min) et toutes les 10 min. Texte seul, jamais de HTML. */
+var ANN={at:0};
+function annShow(a){var el=document.getElementById("annonce");if(!el)return;
+  var txt=a&&typeof a.texte==="string"?a.texte.trim().slice(0,400):"",id=a&&a.id?String(a.id):txt;
+  var fini=a&&a.jusqu_au&&/^\d{4}-\d{2}-\d{2}$/.test(a.jusqu_au)&&today()>a.jusqu_au;
+  if(!txt||fini||LS.get("edn-annonce-fermee")===id){el.hidden=true;el.replaceChildren();return}
+  var alerte=a.niveau==="alerte";el.className="annonce "+(alerte?"alerte":"info");
+  el.replaceChildren(h("div",{class:"wrap annonce-in"},h("p",{},h("b",{},alerte?"Incident : ":"Info : "),txt),
+    h("button",{class:"annonce-x",type:"button","aria-label":"Masquer cette annonce",onclick:function(){LS.set("edn-annonce-fermee",id);el.hidden=true}},"Masquer")));
+  el.hidden=false}
+function annLoad(){ANN.at=Date.now();
+  fetch("annonce.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(annShow,function(){})}
+annLoad();setInterval(annLoad,600000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-ANN.at>300000)annLoad()});
 function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
 ldjMount();
 boot();
