@@ -1906,7 +1906,15 @@ function bqFinish(ex){var s=gs("__seance"),jour=bqDay(),now=new Date().toISOStri
   var rid="seance_"+now.replace(/[^0-9]/g,"").slice(0,14);if(plan.parcours)ex.sdocs.push(tStepDoc(plan.parcours,rep,rid));
   if(plan.appr){var pid=String(plan.appr.item),pc=parcoursOf(pid);if(!pc||!pc.j0){var pd=pc?JSON.parse(JSON.stringify(pc)):{item:pid,etapes:[]};delete pd.ancien;pd.j0=today();pd.etapes=pd.etapes||[];pd.maj=now;S.parc[pid]=pd;ex.sdocs.push({p:"parcours/"+pid,d:pd});ex.sres.j0=pid}}
   ex.sdocs.push({p:"resultats/"+rid,d:{serie_id:"__seance",item:"banque",serie:"Séance",seance:true,titre:plan.titre||undefined,apprentissage:plan.appr?plan.appr.item:undefined,parcours:plan.parcours||undefined,date:now,debut:ex.started,mode:ex.mode,duree_s:Math.round(ex.elapsed),points:ex.sres.points,max:rep.length,reponses:rep,melange:ex.melange?true:undefined}});
-  LS.del("edn-seance");bqSave(ex);render();window.scrollTo(0,0)}
+  LS.del("edn-seance");statsSend(ex);bqSave(ex);render();window.scrollTo(0,0)}
+/* Statistiques anonymes par question (04/12) : en fin de séance de la banque, et seulement avec un compte, les réponses données s'ajoutent aux compteurs
+   anonymes de questions_stats (fonction enregistrer_reponses, une réponse par étudiant, question et jour). Lettres d'origine (p.l, jamais les lettres affichées),
+   score seul pour les QROC, TCS et QZP. Sans compte, rien n'est envoyé ; en cas d'échec, rien n'est signalé ni renvoyé. */
+function statsSend(ex){if(!sbSes())return;var s=gs("__seance");if(!s||!Array.isArray(s.questions))return;
+  var L=s.questions.map(function(x){var a=getAns(ex,"__seance",x.n);if(!x._qid||!a.done)return null;var t=qtype(x),pts=+scoreA(x,a).pts||0;
+    var o={q:x._qid,v:x.v||1,i:String(x._item||bqFileOf(x._qid)),s:Math.max(0,Math.min(1,Math.round(pts*100)/100))};
+    if(hasProps(x)&&t!=="QZP")o.c=uniq(String(a.choix||"").replace(/[^A-Z]/g,"").split("")).sort().join("");return o}).filter(Boolean);
+  for(var k=0;k<L.length;k+=100)sbApi("/rest/v1/rpc/enregistrer_reponses",{method:"POST",body:{p:L.slice(k,k+100)}}).catch(function(){})}
 function bqSave(ex){if(!S.db){ex.ssaved="err";ex.saveErr="base indisponible";return}ex.ssaved="saving";var chain=Promise.resolve();
   ex.sdocs.forEach(function(x){if(x.ok)return;chain=chain.then(function(){return S.db.doc(x.p).set(x.d).then(function(){x.ok=true})})});
   chain.then(function(){ex.ssaved="ok";render()},function(e){ex.ssaved="err";ex.saveErr=(e&&e.message)||"erreur";render()})}
@@ -4191,7 +4199,7 @@ function rvLoad(force){if(RV.state==="loading"||(RV.state&&!force))return;RV.sta
     var ids=uniq(RV.rows.map(function(x){return x.user_id}).filter(function(id){return id&&!RV.pseudos[id]})),items=uniq(RV.rows.map(function(x){return x.item}));
     return Promise.all([ids.length?sbApi("/rest/v1/profils?select=user_id,pseudo&user_id="+sbIn(ids)).then(function(p){(p||[]).forEach(function(x){RV.pseudos[x.user_id]=x.pseudo})},function(){}):null,
       sbBank().then(function(){return bqLoad(items)}).catch(function(){})])}).then(function(){RV.state="ok";sbPaint()},function(e){RV.state="err";RV.err=sbMsg(e);sbPaint()})}
-function rvTab(t){if(RV.tab===t)return;RV.tab=t;RV.rows=[];if(t==="avis")rtLoad();else if(t==="codes")ckLoad(true);else rvLoad(true);render()}
+function rvTab(t){if(RV.tab===t)return;RV.tab=t;RV.rows=[];if(t==="avis")rtLoad();else if(t==="codes")ckLoad(true);else if(t==="stats")stLoad(true);else rvLoad(true);render()}
 /* ---------- Codes d'accès en avant-première (03/12) : création, suivi et désactivation par les relecteurs ---------- */
 var CK={state:"",rows:[],uses:[],pseudos:{},err:"",form:{note:"",max:"1",exp:""},busy:false,ferr:"",last:null,copied:""};
 function ckLoad(force){if(CK.state==="loading"||(CK.state==="ok"&&!force))return;CK.state="loading";
@@ -4282,18 +4290,73 @@ function rvCard(g){var Q=bqFind(g.qid),o=Q&&Q.objectif,ix=BQ.index&&BQ.index.ite
 function rvView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Relecture"));
   if(!sbSes()||!SB.profil)return root.append(h("div",{class:"card pad"},"Connecte-toi à ton compte pour accéder à la relecture. ",h("a",{href:"#compte"},"Mon compte"))),root;
   if(!SB.relecteur)return root.append(h("div",{class:"card pad"},"Cet écran est réservé aux relecteurs. Si tu viens d'être nommé relecteur, recharge la page. ",h("a",{href:"#compte"},"Retour à mon compte"))),root;
-  if(RV.tab!=="avis"&&RV.tab!=="codes")rvLoad();
-  root.append(h("p",{class:"lead"},RV.tab==="codes"?"Les codes qui ouvrent l'inscription en avant-première. Envoie le lien d'invitation : le code se remplit tout seul.":RV.tab==="avis"?"Les avis des étudiants sur les fiches, les questions et le site, et le sondage de la bêta.":"Les signalements des étudiants, regroupés par question. « Corrigée dans la banque » se choisit une fois la correction publiée ; tant qu'un signalement reste à examiner, la question est affichée comme signalée."),
-    h("div",{class:"row wrapok",style:"gap:10px"},h("div",{class:"seg",role:"radiogroup","aria-label":"Signalements affichés"},[["ouvert","À examiner"],["traite","Traités"],["avis","Retours"],["codes","Codes d'accès"]].map(function(t){return h("button",{type:"button",role:"radio","aria-checked":String(RV.tab===t[0]),onclick:function(){rvTab(t[0])}},t[1])})),
-      h("button",{class:"btn sm ghost",disabled:RV.tab==="avis"?RT.state==="loading":RV.tab==="codes"?CK.state==="loading":RV.state==="loading",onclick:function(){if(RV.tab==="avis")rtLoad(true);else if(RV.tab==="codes")ckLoad(true);else rvLoad(true);render()}},"Actualiser")));
+  if(RV.tab!=="avis"&&RV.tab!=="codes"&&RV.tab!=="stats")rvLoad();
+  root.append(h("p",{class:"lead"},RV.tab==="stats"?"Les questions de la banque dont les réponses des étudiants paraissent anormales, à partir de "+ST_MIN+" réponses. Les compteurs sont anonymes : une réponse par étudiant, question et jour.":RV.tab==="codes"?"Les codes qui ouvrent l'inscription en avant-première. Envoie le lien d'invitation : le code se remplit tout seul.":RV.tab==="avis"?"Les avis des étudiants sur les fiches, les questions et le site, et le sondage de la bêta.":"Les signalements des étudiants, regroupés par question. « Corrigée dans la banque » se choisit une fois la correction publiée ; tant qu'un signalement reste à examiner, la question est affichée comme signalée."),
+    h("div",{class:"row wrapok",style:"gap:10px"},h("div",{class:"seg",role:"radiogroup","aria-label":"Signalements affichés"},[["ouvert","À examiner"],["traite","Traités"],["avis","Retours"],["stats","Statistiques"],["codes","Codes d'accès"]].map(function(t){return h("button",{type:"button",role:"radio","aria-checked":String(RV.tab===t[0]),onclick:function(){rvTab(t[0])}},t[1])})),
+      h("button",{class:"btn sm ghost",disabled:RV.tab==="avis"?RT.state==="loading":RV.tab==="codes"?CK.state==="loading":RV.tab==="stats"?ST.state==="loading":RV.state==="loading",onclick:function(){if(RV.tab==="avis")rtLoad(true);else if(RV.tab==="codes")ckLoad(true);else if(RV.tab==="stats")stLoad(true);else rvLoad(true);render()}},"Actualiser")));
   if(RV.tab==="avis")return root.append(rtView()),root;
   if(RV.tab==="codes")return root.append(ckView()),root;
+  if(RV.tab==="stats")return root.append(stView()),root;
   if(RV.state==="err")return root.append(h("div",{class:"card pad",style:"margin-top:12px"},"Les signalements n'ont pas pu être chargés ("+RV.err+").")),root;
   if(RV.state!=="ok")return root.append(loadingCard()),root;
   var gs=[],by={};RV.rows.forEach(function(x){var k=x.question_id+"@"+x.version;if(!by[k]){by[k]={k:k,qid:x.question_id,v:x.version,item:x.item,rows:[],f:RV.form[k]||(RV.form[k]={txt:"",busy:false,err:""})};gs.push(by[k])}by[k].rows.push(x)});
   if(!gs.length)root.append(h("div",{class:"card empty",style:"margin-top:12px"},RV.tab==="ouvert"?"Aucun signalement à examiner.":"Aucun signalement traité pour l'instant."));
   else{if(RV.tab==="ouvert")gs.sort(function(a,b){return b.rows.length-a.rows.length});add(root,gs.map(rvCard))}
   return root}
+/* --- Statistiques des questions (04/12), onglet « Statistiques » de la relecture : compteurs anonymes de questions_stats et totaux par item
+   (vue questions_stats_items). Les questions suspectes sont repérées ici, d'après le corrigé de la banque publiée, à partir de ST_MIN réponses. --- */
+var ST_MIN=30;
+var ST={state:"",err:"",rows:[],items:[],kind:"",open:{}};
+var ST_KINDS=[["corrige","Corrigé suspect"],["reussite","Réussite très basse"],["distracteur","Distracteur jamais choisi"]];
+function stLoad(force){if(ST.state==="loading"||(ST.state&&!force))return;ST.state="loading";ST.err="";
+  Promise.all([sbAll("/rest/v1/questions_stats?select=question_id,version,item,reponses,reussites,score_total,choix,maj&reponses=gte."+ST_MIN+"&order=question_id.asc"),
+    sbApi("/rest/v1/questions_stats_items?select=*&order=item.asc")]).then(function(r){ST.rows=r[0]||[];ST.items=r[1]||[];
+    return sbBank().then(function(){return bqLoad(uniq(ST.rows.map(function(x){return x.item})))}).catch(function(){})}).then(function(){ST.state="ok";sbPaint()},function(e){ST.state="err";ST.err=sbMsg(e);sbPaint()})}
+/* Analyse d'une ligne : taux de réussite, part de chaque proposition, et motifs de suspicion. */
+function stAnalyse(x){var Q=bqFind(x.question_id),n=x.reponses||0,ch=x.choix||{},o={x:x,Q:Q,n:n,reu:n?x.reussites/n:0,moy:n?(+x.score_total)/n:0,props:[],flags:[],poids:0};
+  function flag(k,txt,w){o.flags.push({k:k,txt:txt});o.poids=Math.max(o.poids,w)}
+  if(o.reu<.2)flag("reussite","Réussite très basse : "+pct(o.reu)+" des étudiants ont tout juste.",o.reu<.1?2.5:2);
+  if(!Q||(Q.v||1)!==x.version||!hasProps(Q)||qtype(Q)==="QZP")return o;
+  (Q.propositions||[]).forEach(function(p){var r=n?(+ch[p.l]||0)/n:0,v=isTrue(p);o.props.push({p:p,r:r,v:v});
+    if(v&&r<.25)flag("corrige","Proposition vraie "+p.l+" rarement cochée ("+pct(r)+").",3);
+    else if(!v&&r>.5)flag("corrige","Proposition fausse "+p.l+" cochée par la majorité ("+pct(r)+").",3);
+    else if(!v&&r<.02)flag("distracteur","Distracteur "+p.l+" que personne ne coche ("+(+ch[p.l]||0)+" fois).",1)});
+  return o}
+function stBar(r,good){return h("span",{style:"display:inline-block;vertical-align:middle;width:120px;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-right:8px"},
+  h("span",{style:"display:block;height:100%;width:"+Math.round(Math.min(1,r)*100)+"%;background:"+(good?"var(--ok-bar)":"var(--bad-bar)")}))}
+function stCard(a){var x=a.x,Q=a.Q,o=Q&&Q.objectif,ix=BQ.index&&BQ.index.items[x.item],k=x.question_id+"@"+x.version,open=!!ST.open[k];
+  var det=h("details",{open:open||null,ontoggle:function(e){ST.open[k]=e.target.open}},h("summary",{},"La question et sa correction"),Q?rvQuestion(x.question_id):null);
+  var card=h("div",{class:"card pad rv",style:"margin-top:12px"},
+    h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},h("code",{},x.question_id),h("span",{class:"small muted"},"version "+x.version),Q?h("span",{class:"tag hl"},qtype(Q)):null,o&&o.rang?h("span",{class:"tag "+o.rang},"Rang "+o.rang):null,
+      h("span",{class:"tag "+(a.reu>=.6?"ok":a.reu>=.3?"mid":"bad")},pct(a.reu)+" de réussite"),h("span",{class:"small muted"},plural(a.n,"réponse")+" · score moyen "+fmtPts(Math.round(a.moy*100)/100)+" / 1")),
+    h("div",{class:"small muted",style:"margin-top:4px"},"Item "+x.item+(ix?" · "+ix.titre:""),o&&o.code?" · "+o.code+(o.libelle?" : "+o.libelle:""):""),
+    Q&&(Q.v||1)!==x.version?h("div",{class:"notice",style:"margin-top:10px"},"La banque publiée en est à la version "+(Q.v||1)+" de cette question : la répartition des choix n'est pas comparée au corrigé actuel."):!Q?h("div",{class:"notice",style:"margin-top:10px"},"Question introuvable dans la banque publiée."):null,
+    a.flags.length?h("ul",{style:"margin:10px 0 0;padding-left:18px"},a.flags.map(function(f){return h("li",{},f.txt)})):null);
+  if(a.props.length)card.append(h("div",{class:"rvs"},h("b",{},"Répartition des choix"),h("span",{class:"small muted"}," (part des réponses où la proposition est cochée ; lettres d'origine)"),
+    a.props.map(function(z){var t=String(z.p.t||"");return h("div",{style:"display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px"},
+      h("b",{style:"width:16px;flex:none"},z.p.l),stBar(z.r,z.v),h("span",{style:"width:44px;flex:none;text-align:right"},pct(z.r)),
+      h("span",{class:"tag "+(z.v?"ok":"hl"),style:"flex:none"},z.v?"vraie":"fausse"),h("span",{class:"small",style:"min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap",title:t},t))})));
+  card.append(det);return card}
+function stItems(){var L=ST.items.filter(function(x){return x.reponses>=ST_MIN}).map(function(x){return {x:x,reu:x.reponses?x.reussites/x.reponses:0,moy:x.reponses?(+x.score_total)/x.reponses:0}}).sort(function(a,b){return a.moy-b.moy});
+  var det=h("details",{class:"card pad",style:"margin-top:12px"},h("summary",{style:"cursor:pointer;font-weight:700"},"Réussite par item"+(L.length?" ("+L.length+")":"")));
+  if(!L.length){det.append(h("p",{class:"small muted"},"Aucun item n'a encore "+ST_MIN+" réponses."));return det}
+  det.append(h("p",{class:"small muted"},"Items ayant au moins "+ST_MIN+" réponses, du score moyen le plus bas au plus haut."),
+    h("div",{style:"overflow-x:auto"},h("table",{style:"width:100%;border-collapse:collapse;font-size:14px"},h("tr",{},["Item","Questions","Réponses","Réussite","Score moyen"].map(function(c,i){return h("th",{style:"text-align:"+(i?"right":"left")+";padding:4px 6px;border-bottom:1px solid var(--line)"},c)})),
+      L.map(function(z){var ix=BQ.index&&BQ.index.items[z.x.item];return h("tr",{},h("td",{style:"padding:4px 6px"},z.x.item+(ix?" · "+ix.titre:"")),h("td",{style:"text-align:right;padding:4px 6px"},String(z.x.questions)),
+        h("td",{style:"text-align:right;padding:4px 6px"},String(z.x.reponses)),h("td",{style:"text-align:right;padding:4px 6px"},pct(z.reu)),h("td",{style:"text-align:right;padding:4px 6px"},fmtPts(Math.round(z.moy*100)/100)))}))));
+  return det}
+function stView(){var box=h("div",{});
+  if(ST.state==="err")return box.append(h("div",{class:"card pad",style:"margin-top:12px"},"Les statistiques n'ont pas pu être chargées ("+ST.err+").")),box;
+  if(ST.state!=="ok"){stLoad();return box.append(loadingCard()),box}
+  var tot=ST.items.reduce(function(t,x){t.r+=x.reponses||0;t.q+=x.questions||0;return t},{r:0,q:0});
+  var A=ST.rows.map(stAnalyse),sus=A.filter(function(a){return a.flags.length}),cnt={};sus.forEach(function(a){uniq(a.flags.map(function(f){return f.k})).forEach(function(k){cnt[k]=(cnt[k]||0)+1})});
+  var L=sus.filter(function(a){return !ST.kind||a.flags.some(function(f){return f.k===ST.kind})}).sort(function(a,b){return b.poids-a.poids||a.reu-b.reu||b.n-a.n});
+  box.append(h("div",{class:"small muted",style:"margin-top:12px"},plural(tot.r,"réponse")+" comptée"+(tot.r>1?"s":"")+" sur "+plural(tot.q,"question")+" ; "+plural(ST.rows.length,"question")+" atteigne"+(ST.rows.length>1?"nt":"")+" "+ST_MIN+" réponses, dont "+sus.length+" à regarder."),
+    h("div",{class:"seg",role:"radiogroup","aria-label":"Motif",style:"margin-top:10px;flex-wrap:wrap"},[["","Toutes ("+sus.length+")"]].concat(ST_KINDS.map(function(k){return [k[0],k[1]+" ("+(cnt[k[0]]||0)+")"]})).map(function(k){
+      return h("button",{type:"button",role:"radio","aria-checked":String(ST.kind===k[0]),onclick:function(){ST.kind=k[0];render()}},k[1])})),stItems());
+  if(!L.length)box.append(h("div",{class:"card empty",style:"margin-top:12px"},ST.rows.length?"Aucune question suspecte pour l'instant.":"Aucune question n'a encore "+ST_MIN+" réponses."));
+  else{add(box,L.slice(0,100).map(stCard));if(L.length>100)box.append(h("p",{class:"small muted"},"Les 100 premières sur "+L.length+" sont affichées."))}
+  return box}
 /* --- Retours des étudiants (03/12), onglet « Retours » de la relecture : synthèses calculées par Supabase (vues avis_totaux,
    avis_synthese, avis_messages, avis_avancement) et suivi du traitement (table avis_suivi : un état par fiche, question ou message).
    Les règles RLS réservent l'ensemble aux relecteurs. --- */
