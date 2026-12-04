@@ -1539,6 +1539,14 @@ body.fiche-full .fr-toc{top:18px;max-height:calc(100vh - 36px)}
 .fc-how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .fc-crow{gap:12px}.fc-crow .linkb{flex:none}
 @media (max-width:520px){.fc-grades{grid-template-columns:1fr 1fr}.fc-card{padding:18px}.fc-g kbd{display:none}}
+/* Bandeau d'annonce (annonce.json, modifiable sur GitHub sans toucher au code) */
+.annonce{border-bottom:1px solid var(--line)}
+.annonce.info{background:var(--sky);color:var(--sky-ink)}
+.annonce.alerte{background:var(--bad-soft);color:var(--bad)}
+.annonce-in{display:flex;align-items:flex-start;gap:12px;padding-top:10px;padding-bottom:10px;font-size:14px;line-height:1.45}
+.annonce-in p{margin:0;flex:1;min-width:0;text-wrap:pretty}
+.annonce-in b{font-weight:700}
+.annonce-x{flex:none;font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:inherit;cursor:pointer;padding:2px 4px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1548,6 +1556,7 @@ body.fiche-full .fr-toc{top:18px;max-height:calc(100vh - 36px)}
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
   <span id="who"></span>
 </div></header>
+<div id="annonce" class="annonce" role="status" hidden></div>
 <main><div class="wrap" id="app"><div class="empty">Chargement…</div></div></main>
 <footer class="foot"><div class="wrap" id="foot"></div></footer>
 </div>
@@ -5529,6 +5538,23 @@ function ldjMount(){var e=LDJ_J[ldjKey()];if(!e)return;var a=document.querySelec
   document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!carte.hidden){fermer();btn.focus()}});
   window.addEventListener("hashchange",fermer)}
 
+/* ---------- Bandeau d'annonce ----------
+   annonce.json à la racine du site : {"texte":"…","niveau":"info"|"alerte","id":"…","jusqu_au":"AAAA-MM-JJ"}.
+   Texte vide ou fichier absent : pas de bandeau. Fermé par l'étudiant : caché jusqu'à ce que l'id change.
+   Relu à l'ouverture, au retour sur l'onglet (au plus toutes les 5 min) et toutes les 10 min. Texte seul, jamais de HTML. */
+var ANN={at:0};
+function annShow(a){var el=document.getElementById("annonce");if(!el)return;
+  var txt=a&&typeof a.texte==="string"?a.texte.trim().slice(0,400):"",id=a&&a.id?String(a.id):txt;
+  var fini=a&&a.jusqu_au&&/^\d{4}-\d{2}-\d{2}$/.test(a.jusqu_au)&&today()>a.jusqu_au;
+  if(!txt||fini||LS.get("edn-annonce-fermee")===id){el.hidden=true;el.replaceChildren();return}
+  var alerte=a.niveau==="alerte";el.className="annonce "+(alerte?"alerte":"info");
+  el.replaceChildren(h("div",{class:"wrap annonce-in"},h("p",{},h("b",{},alerte?"Incident : ":"Info : "),txt),
+    h("button",{class:"annonce-x",type:"button","aria-label":"Masquer cette annonce",onclick:function(){LS.set("edn-annonce-fermee",id);el.hidden=true}},"Masquer")));
+  el.hidden=false}
+function annLoad(){ANN.at=Date.now();
+  fetch("annonce.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(annShow,function(){})}
+annLoad();setInterval(annLoad,600000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-ANN.at>300000)annLoad()});
 function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
 ldjMount();
 boot();
