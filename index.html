@@ -205,6 +205,7 @@ details.obj[open] summary::after{transform:rotate(225deg)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .foot button{font:inherit;font-size:12.5px;background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:2px 0}
 .foot button:disabled{opacity:.5;cursor:default}
+.infos{max-width:72ch}.infos h2,.infos h3{scroll-margin-top:80px}.infos h2{font-size:18px;margin:26px 0 6px}.infos h3{font-size:15px;margin:16px 0 4px}.infos p,.infos li{line-height:1.55;color:var(--ink-2)}.infos ul{padding-left:20px;margin:6px 0}.infos li{margin:3px 0}.infos .maj{color:var(--ink-3);font-size:13px}
 .foot-avert{flex-basis:100%;margin:0;line-height:1.45;text-wrap:pretty}
 body.in-exam .foot{display:none}
 .setup{max-width:620px;margin:18px auto 0}
@@ -2041,6 +2042,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else if(r.tab==="essai-synapse")view=synEssaiRoute();
   else if(r.tab==="fiche-essai")view=essaiFicheView();
   else if(r.tab==="synapse")view=synapseView();
+  else if(r.tab==="infos")view=infosView();
   else if(!sbSes()){if(r.tab==="code")accesFromLink(r.arg);view=authView()}
   else if(!sbSes()||sbNeedProfil())view=authView();
   else if(S.dbState==="loading")view=h("div",{class:"empty"},GH.cfg?"Chargement de tes données depuis GitHub…":"Chargement…");
@@ -2068,6 +2070,70 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   if(S.sig)view=h("div",{},view,sigModal());
   if(S.avis)view=h("div",{},view,avModal());
   app.replaceChildren(view);renderFoot()}
+/* ---------- Mentions légales et confidentialité (#infos), brouillon du 4 décembre 2026 ----------
+   Éditeur non professionnel (LCEN, art. 1er-1 II) tant que l'association Sleeping Room n'est pas déclarée : à mettre à jour avec son RNA et son siège. */
+function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=function(){return h.apply(null,["p",{}].concat([].slice.call(arguments)))},
+  UL=function(a){return h("ul",{},a.map(function(x){return h("li",{},x)}))},M=function(){return h("a",{href:"mailto:contact@sleepingroom.org"},"contact@sleepingroom.org")};
+  var root=h("div",{class:"infos"},h("h1",{class:"bartitle"},"Mentions légales et confidentialité"),
+    h("p",{class:"maj"},"Dernière mise à jour : 4 décembre 2026."),
+    h("p",{class:"lead"},"En bref : Thalamus est gratuit, sans publicité et sans outil de mesure d'audience. Sans compte, tes révisions restent dans ton navigateur. Avec un compte, nous gardons le strict nécessaire pour te connecter et synchroniser ta progression. Nous ne vendons ni ne partageons tes données."),
+
+    H2("editeur","Éditeur du site"),
+    P("Thalamus (thalamusedn.fr) est un projet de Sleeping Room, une initiative étudiante à but non lucratif. Une association loi 1901 est en cours de création ; en attendant, le site est édité à titre non professionnel par Arsalan Brahimi, qui en est le directeur de la publication."),
+    P("Comme le permet l'article 1er-1 (II) de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, l'éditeur, non professionnel, ne publie pas ses coordonnées personnelles : elles ont été communiquées à l'hébergeur."),
+    P("Contact : ",M(),"."),
+
+    H2("hebergeur","Hébergeur"),
+    P("Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."),
+    P("Les autres prestataires sont listés plus bas, dans la partie « Prestataires »."),
+
+    H2("contenu","Contenu et responsabilité"),
+    P("Les fiches et les questions de Thalamus sont rédigées à partir des référentiels des collèges d'enseignants et du programme officiel du deuxième cycle. Des relecteurs les vérifient au fil des signalements. Une question marquée « Non relue » n'a pas encore été vérifiée par un relecteur."),
+    P("Thalamus est un outil de révision pour les EDN. Il ne remplace ni les référentiels des collèges ni les recommandations en vigueur, et ne constitue pas un avis médical. Ne pas s'en servir comme un outil de décision de prise en charge réelle. Malgré notre attention, des erreurs sont possibles. Si tu en vois une, signale-la depuis la question : un relecteur la vérifie."),
+    P("Les textes, questions et schémas de Thalamus appartiennent à Sleeping Room. Les photos sont sous licence libre ; leur auteur et leur licence sont indiqués sous chaque image. Les faits médicaux, eux, appartiennent à tout le monde. Si tu es titulaire de droits et penses qu'un contenu reprend ton œuvre, écris-nous à ",M()," : nous examinons chaque demande et retirons le contenu si nécessaire."),
+
+    H2("donnees","Tes données personnelles"),
+    h("h3",{},"Responsable du traitement"),
+    P("Arsalan Brahimi, pour le projet Sleeping Room (l'association, dès sa création). Pour toute question ou pour exercer tes droits : ",M(),"."),
+    h("h3",{},"Sans compte"),
+    P("Tes révisions, tes fiches et tes réglages sont enregistrés dans ton navigateur (stockage local). Ils ne nous sont pas envoyés."),
+    h("h3",{},"Avec un compte"),
+    UL([
+      [h("b",{},"Ton adresse e-mail"),", pour te connecter par un code. Elle n'est jamais visible des autres étudiants."],
+      [h("b",{},"Le code d'accès utilisé"),", pour réserver la bêta aux invités."],
+      [h("b",{},"Ton profil"),", c'est-à-dire ton pseudo (obligatoire), ta faculté et ton année des EDN (facultatives). Ils sont visibles des autres étudiants connectés. Tu n'apparais dans les classements que si tu l'as accepté."],
+      [h("b",{},"Ta progression"),", c'est-à-dire tes résultats dans la banque de questions, ta mémoire des séances, tes réglages et ton carnet, pour les retrouver sur tes autres appareils. Tes fiches et tes séries personnelles restent dans ton navigateur."],
+      [h("b",{},"Tes signalements, confirmations et avis"),", pour corriger la banque et améliorer le site. Les relecteurs les voient, avec ton pseudo."]]),
+    P("Ces traitements reposent sur le service que tu demandes en créant ton compte (exécution des conditions d'utilisation). Les signalements et les avis reposent sur notre intérêt légitime à corriger et à améliorer Thalamus. L'affichage dans les classements repose sur ton consentement, que tu peux retirer à tout moment."),
+    h("h3",{id:"infos-lettre"},"Lettre et demande de place dans la bêta"),
+    P("Le formulaire de la Lettre recueille ton adresse e-mail et ton prénom ou pseudo (facultatif). Si tu demandes une place dans la bêta, il recueille aussi ton année d'études et ta faculté, qui servent seulement à composer la bêta."),
+    P("L'inscription repose sur ton consentement, confirmé par un e-mail. La demande de place dans la bêta passe par la Lettre : c'est par elle que nous annonçons les places. Tu peux te désinscrire en un clic depuis chaque Lettre."),
+    h("h3",{},"Ce que nous ne faisons pas"),
+    P("Pas de publicité, pas de revente, pas de profilage, pas d'outil de mesure d'audience, pas de cookie publicitaire. Le site n'utilise que le stockage local de ton navigateur, nécessaire à son fonctionnement (ta session et tes révisions) : il ne demande donc pas de consentement aux cookies."),
+    h("h3",{id:"infos-prestataires"},"Prestataires"),
+    UL([
+      [h("b",{},"GitHub"),", qui héberge les pages du site. GitHub, Inc. est une société des États-Unis, qui adhère au Data Privacy Framework. GitHub enregistre l'adresse IP des visiteurs pour la sécurité."],
+      [h("b",{},"Supabase"),", pour les comptes et la base de données. Les données sont hébergées dans l'Union européenne, à Francfort (Allemagne, Amazon Web Services). Supabase est une société établie hors de l'Union européenne : les transferts éventuels, par exemple pour son support technique, sont encadrés par les clauses contractuelles types de la Commission européenne."],
+      [h("b",{},"OVHcloud"),", société française, pour le nom de domaine et l'envoi des e-mails de connexion."],
+      [h("b",{},"Brevo"),", société française, pour la Lettre et la liste d'attente."]]),
+    h("h3",{},"Durées de conservation"),
+    UL([
+      "Compte, profil et progression : tant que ton compte existe. Un compte sans connexion pendant 2 ans est supprimé, après un e-mail d'avertissement 30 jours avant.",
+      "Signalements et confirmations : tant que la question existe. Ils sont détachés de ton compte quand tu le supprimes.",
+      "Commentaires des avis : 2 ans. Les réponses au sondage de satisfaction sont anonymisées à la fin de la bêta.",
+      "Utilisation des codes d'accès : jusqu'à un an après la fin de la bêta.",
+      "Lettre : jusqu'à ton désabonnement. Une adresse qui n'a ouvert aucune Lettre pendant 3 ans est supprimée.",
+      "E-mails envoyés à contact@ : 3 ans après le dernier échange."]),
+    h("h3",{},"Tes droits"),
+    P("Tu peux accéder à tes données, les rectifier, les effacer, en limiter l'usage, t'opposer à un traitement fondé sur notre intérêt légitime et les récupérer (portabilité)."),
+    UL([
+      ["Tes données de compte se téléchargent depuis « Mon compte », avec le bouton « Télécharger mes données »."],
+      ["Pour supprimer ton compte ou pour toute autre demande, écris à ",M()," depuis l'adresse de ton compte. Nous répondons sous un mois au plus."]]),
+    P("Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL (",h("a",{href:"https://www.cnil.fr",target:"_blank",rel:"noopener"},"cnil.fr"),")."),
+    h("h3",{},"Sécurité"),
+    P("Tes données sont transmises de façon chiffrée (HTTPS). La base est cloisonnée : chaque étudiant n'accède qu'à ses propres données, en dehors de ce qui est décrit ci-dessus. Les comptes d'administration sont protégés par une double authentification. En cas d'incident touchant tes données, nous te prévenons si la loi l'exige, et la CNIL dans les 72 heures."));
+  var r=route();if(r.arg)setTimeout(function(){var e=document.getElementById("infos-"+r.arg);if(e)e.scrollIntoView()},0);
+  return root}
 function offView(){afterLogin();return loadingCard()}
 /* ---------- Accueil sans compte : créer un compte ou se connecter (25/11) ---------- */
 function afterLogin(){SB.form.err="";if(S.dbState==="on"||S.dbState==="loading"){sbStart(true);render();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
@@ -2097,7 +2163,7 @@ function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();var c
       ap(card,tabs,su?h("p",{class:"auth-ok"},"Code d'accès ",h("b",{},f.acces)," validé. ",h("button",{class:"linkb",type:"button",onclick:function(){f.accesOk=false;f.err="";render()}},"Changer")):null,
         h("label",{class:"auth-lab"},"Ton adresse mail"),ei,f.err?h("div",{class:"err",role:"alert"},f.err):null,
         h("button",{class:"auth-go",disabled:f.busy,onclick:sbSend},f.busy?"Envoi…":su?"Créer mon compte":"Me connecter"),
-        h("p",{class:"auth-note"},"Pas de mot de passe : tu reçois un code par mail."))}}
+        h("p",{class:"auth-note"},"Pas de mot de passe : tu reçois un code par mail. ",h("a",{href:"#infos/donnees"},"Ce que nous faisons de tes données"),"."))}}
   if(s)return h("div",{class:"auth"},h("h1",{},"Bienvenue sur Thalamus."),card);
   return landView(card)}
 /* ---------- Accueil sans compte : présentation de Thalamus et essai sur un item (29/11) ---------- */
@@ -2200,7 +2266,7 @@ function soonForm(){var F=SOON;
     soonTxt("soon-piege",F.piege,function(v){F.piege=v},{class:"soon-piege",tabindex:"-1",autocomplete:"off","aria-hidden":"true"}),
     F.err?h("div",{class:"err",role:"alert"},F.err):null,
     h("button",{class:"auth-go",type:"submit",disabled:F.busy},F.busy?"Envoi…":F.beta?"Demander ma place":"M'inscrire à la Lettre"),
-    h("p",{class:"auth-note"},"Un e-mail de confirmation va arriver. Tu pourras te désinscrire en un clic depuis chaque Lettre."))}
+    h("p",{class:"auth-note"},"Un e-mail de confirmation va arriver. Tu pourras te désinscrire en un clic depuis chaque Lettre. ",h("a",{href:"#infos/lettre"},"Ce que nous faisons de tes données"),"."))}
 function soonSend(){var F=SOON,em=String(F.email||"").trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){F.err="Écris une adresse e-mail valide.";render();return}
   if(!F.lettre){F.err="Coche la case de la Lettre : c'est par elle qu'on te prévient.";render();return}
@@ -5249,7 +5315,7 @@ function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:
     tMenuItems().map(function(m){return h("a",{href:"#"+m[0],"aria-current":r.tab===m[0]?"page":null,onclick:function(){S.sheet=false}},icon(m[2]||m[0],20),h("span",{},m[1]))}),
     [h("div",{class:"tmenu-sep"}),h("div",{class:"tmenu-foot"},h("button",{onclick:function(){S.sheet=false;sbLogout()}},"Me déconnecter"))]))}}
 function renderFoot(){var f=document.getElementById("foot");if(!f)return;f.replaceChildren();var m=dataMode();
-  add(f,[sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room"),h("p",{class:"foot-avert"},"Thalamus est un outil de révision pour les EDN. Il ne remplace ni les référentiels des collèges ni les recommandations en vigueur, et ne constitue pas un avis médical. Ne pas s'en servir comme un outil de décision de prise en charge réelle.")])}
+  add(f,[sbSes()?h("button",{class:"t-link foot-av",onclick:function(){avOpen("site","s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))}},"Donner mon avis"):null,h("span",{class:"tsr"},"Thalamus · un projet Sleeping Room"),h("a",{href:"#infos"},"Mentions légales et confidentialité"),h("p",{class:"foot-avert"},"Thalamus est un outil de révision pour les EDN. Il ne remplace ni les référentiels des collèges ni les recommandations en vigueur, et ne constitue pas un avis médical. Ne pas s'en servir comme un outil de décision de prise en charge réelle.")])}
 
 
 /* ---------- Logo du jour (29/11) : un hommage par jour à un événement de santé, relié à un item.
