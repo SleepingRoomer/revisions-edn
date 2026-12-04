@@ -4338,7 +4338,7 @@ function stCard(a){var x=a.x,Q=a.Q,o=Q&&Q.objectif,ix=BQ.index&&BQ.index.items[x
       h("span",{class:"tag "+(z.v?"ok":"hl"),style:"flex:none"},z.v?"vraie":"fausse"),h("span",{class:"small",style:"min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap",title:t},t))})));
   card.append(det);return card}
 function stItems(){var L=ST.items.filter(function(x){return x.reponses>=ST_MIN}).map(function(x){return {x:x,reu:x.reponses?x.reussites/x.reponses:0,moy:x.reponses?(+x.score_total)/x.reponses:0}}).sort(function(a,b){return a.moy-b.moy});
-  var det=h("details",{class:"card pad",style:"margin-top:12px"},h("summary",{style:"cursor:pointer;font-weight:700"},"Réussite par item"+(L.length?" ("+L.length+")":"")));
+  var det=h("details",{class:"card pad",style:"margin-top:12px",open:ST.itemsOpen||null,ontoggle:function(e){ST.itemsOpen=e.target.open}},h("summary",{style:"cursor:pointer;font-weight:700"},"Réussite par item"+(L.length?" ("+L.length+")":"")));
   if(!L.length){det.append(h("p",{class:"small muted"},"Aucun item n'a encore "+ST_MIN+" réponses."));return det}
   det.append(h("p",{class:"small muted"},"Items ayant au moins "+ST_MIN+" réponses, du score moyen le plus bas au plus haut."),
     h("div",{style:"overflow-x:auto"},h("table",{style:"width:100%;border-collapse:collapse;font-size:14px"},h("tr",{},["Item","Questions","Réponses","Réussite","Score moyen"].map(function(c,i){return h("th",{style:"text-align:"+(i?"right":"left")+";padding:4px 6px;border-bottom:1px solid var(--line)"},c)})),
