@@ -296,10 +296,12 @@ body.in-exam .wrap{max-width:none;padding:0}
 .pill{position:relative;width:220px;max-width:100%;height:40px;border:2.5px solid var(--bar);border-radius:999px;overflow:hidden;background:var(--surface)}
 .pill i{position:absolute;inset:0 auto 0 0;background:var(--sky);transition:width .3s}
 .pill>span{position:relative;display:flex;align-items:center;justify-content:center;height:100%;font-size:15px;color:var(--ink);white-space:nowrap}
-.xtime{display:flex;flex-direction:column;justify-content:center;padding:0 16px;font-size:15px;gap:4px;white-space:nowrap}
+/* 05/12 : libellés et durées en deux colonnes, pour aligner les durées (avant, chaque ligne était un bloc et les valeurs ne tombaient pas l'une sous l'autre). */
+.xtime{display:grid;grid-template-columns:auto auto;align-content:center;column-gap:6px;row-gap:4px;padding:0 16px;font-size:15px;white-space:nowrap}
+.xtime>div{display:contents}
 .xtime .r{color:var(--red)}
-.xtime b{font-weight:400;font-variant-numeric:tabular-nums;margin-left:6px}
-.xtime .over b{color:var(--red);font-weight:700}
+.xtime b{font-weight:400;font-variant-numeric:tabular-nums}
+.xtime.over b{color:var(--red);font-weight:700}
 .xpause{align-self:center;width:44px;height:44px;border-radius:50%;border:0;background:#2a2d33;color:#fff;display:grid;place-items:center;cursor:pointer;margin:0 14px;flex:none}
 .xend{border:0;background:var(--salmon);color:var(--salmon-ink);font-size:17px;padding:0 26px;cursor:pointer;line-height:1.35;min-width:170px}
 .xend:hover{background:var(--salmon-hover)}
@@ -418,6 +420,7 @@ body.in-exam .wrap{max-width:none;padding:0}
   .ev{grid-template-columns:70px 1fr}
   .objline{grid-template-columns:1fr auto}.objline code{grid-column:1/-1}
   .xtime .lbl,.pill .lbl{display:none}
+  .xtime{grid-template-columns:auto}
   .pill{width:96px}
   .xvalid{width:100%}
 }
@@ -2649,7 +2652,7 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
         setAns(ex,sid,Q.n,{choix:arr.join(""),done:false});render()}});
       return h("label",{class:c+(full?" full":"")},h("div",{class:"ph"},input,"Réponse "+x.d,showCorr?h("span",{class:"flag"},flag):null,stTag,showCorr?propKeep(sid,Q,p,a.done?a.choix:"",!!(a.done&&a.choix)):null),
         h("div",{class:"pb"},p.t,showCorr&&p.exp?h("div",{class:"exp"},p.exp):null))})));
-    if(lim>1&&lim<99&&!locked)box.append(h("div",{class:"small muted",style:"margin-top:-6px;margin-bottom:10px"},choix.length+" / "+lim+" réponses cochées"))}
+    if(lim>1&&lim<99&&!locked)box.append(h("div",{class:"small muted",style:"margin-top:8px;margin-bottom:10px"},choix.length+" / "+lim+" réponses cochées"))}
   else if(t==="QROC"){var Qr=Q.qroc||{};var cnt=h("span",{class:"small muted"},wordCount(choix)+" / 5 mots");
     var inp=h("input",{type:"text",class:"cin xqroc",disabled:locked,maxlength:"120",placeholder:Qr.numerique?"Valeur"+(Qr.unite?" ("+Qr.unite+")":""):"Ta réponse",autocomplete:"off",spellcheck:"false","aria-label":"Ta réponse",
       oninput:function(ev){var v=ev.target.value;(ex.answers[sid]=ex.answers[sid]||{})[Q.n]={choix:v,done:false};persistExam(ex);var w=wordCount(v);cnt.textContent=w+" / 5 mots";cnt.style.color=w>5?"var(--bad)":"";if(vb)vb.disabled=!v.trim()||w>5},
