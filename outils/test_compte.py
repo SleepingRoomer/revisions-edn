@@ -181,7 +181,7 @@ with sync_playwright() as p:
     seance(A)
     check(not base.docs, "rien n'est envoyé sans compte")
     A.click("text=Voir la correction"); A.wait_for_selector("text=Signaler une erreur")
-    check(A.locator(".tag:has-text('Non relue')").count() >= 1, "niveau de confiance du fichier affiché")
+    check(A.locator("text=Il peut rester des erreurs").count() >= 1 and A.locator("text=Non relue").count() == 0, "niveau de confiance du fichier affiché")
     check(any(pth == "/rest/v1/questions_etat" for (_, pth, _) in base.log), "compteurs publics demandés sans compte")
     A.click("text=Signaler une erreur"); A.wait_for_selector("text=Un compte est nécessaire")
     A.click("text=Créer mon compte ou me connecter"); A.wait_for_selector("text=Créer mon compte ou me connecter >> nth=0")
@@ -340,7 +340,7 @@ with sync_playwright() as p:
     ctxC.unroute(SB + "/**"); ctxC.route(SB + "/**", lambda r: r.abort())
     C.goto(SITE); C.click("button:has-text('Commencer')"); seance(C)
     C.click("text=Voir la correction"); C.wait_for_selector("text=Signaler une erreur")
-    check(C.locator(".tag:has-text('Non relue')").count() >= 1, "base injoignable : le site marche et affiche le niveau du fichier")
+    check(C.locator("text=Il peut rester des erreurs").count() >= 1, "base injoignable : le site marche et affiche le niveau du fichier")
     C.goto(SITE + "#compte"); C.fill('input[type="email"]', "a@b.fr"); C.click("text=Recevoir le lien de connexion"); C.wait_for_selector("text=L'envoi a échoué")
     check(True, "base injoignable : message clair à la connexion")
 
