@@ -1887,7 +1887,7 @@ function bqExamRoute(){if(S.exam&&S.exam.seance&&!S.exam.past&&S.seanceSerie)ret
   var plan=LS.get("edn-seance");if(!plan||!Array.isArray(plan.qids)||!plan.qids.length)return bqBack("Aucune séance en cours","Lance une séance sur mesure depuis l'accueil.");
   var w=bqNeed(plan.qids);if(w)return w;
   var list=plan.qids.map(bqFind).filter(Boolean).map(function(q){return {q:q}});if(!list.length){LS.del("edn-seance");return bqBack("Séance introuvable","Ces questions ne sont plus dans la banque.")}
-  if(plan.appr){var af=apprFiche(plan.appr.item);if(!af.f){flLoad(af.fid).then(function(){render()},function(){toast("La fiche n'a pas pu être chargée.");render()});return loadingCard()}}
+  if(plan.appr){var af=apprFiche(plan.appr.item);if(!af.f){apprLoad(af).then(function(){render()},function(){toast("La fiche n'a pas pu être chargée.");render()});return loadingCard()}}
   S.seanceSerie=bqSerie(list);S.seanceTitre=plan.titre||"";S.exam=newExam(["__seance"]);S.exam.seance=true;if(plan.mode)S.exam.mode=plan.mode;
   if(plan.appr){S.exam.appr=plan.appr;S.exam.lu=S.exam.lu||{}}return examView(S.exam)}
 function bqCorrection(r){var qids=(r.reponses||[]).map(function(x){return x.qid}).filter(Boolean);var w=bqNeed(qids);if(w)return w;
@@ -5010,7 +5010,18 @@ function synEnd(id){var ok=apprReady(id);var pa=null,pt=null;if(ok){var f=apprFi
   return h("div",{class:"t-todo t-appr syn-end",id:"fs-synapse"},h("div",{class:"grow"},synMark(22),h("b",{},"Fiche lue ? Passe aux questions"),
     h("p",{},"Les questions de chaque objectif, dans l'ordre de la fiche, avec la correction tout de suite. En cas de doute, le bloc de cours est dans la correction.")),
     h("div",{class:"row wrapok",style:"gap:14px"},b(pt,false,"Rangs A et B"),b(pa,true,"Rang A seulement")))}
-function apprFiche(id){var fid=ficheOf(id)||String(id);return {fid:fid,f:S.fiches[fid]||FL.files[fid]||null}}
+/* Fiches d'un item pour Synapse (05/12) : sa fiche, sinon toutes les fiches de groupe qui le citent (l'item 47 est dans « depistages » et « suivi »).
+   Plusieurs fiches sont réunies en une seule ; les sections des fiches suivantes prennent l'id « <fiche>:<section> ». miss : fiches à charger. */
+function fichesOf(id){id=String(id);if(!FL.index||flEntry(id))return [ficheOf(id)||id];var out=[];
+  FL.index.fiches.forEach(function(f){if(/^\d+$/.test(f.item))return;var m=/^Items?\s+([\d,\set]+)/i.exec(f.titre||"");if(m&&(m[1].match(/\d+/g)||[]).indexOf(id)>=0)out.push(String(f.item))});
+  return out.length?out:[ficheOf(id)||id]}
+var APPR_MULTI={};
+function apprFiche(id){var fids=fichesOf(id),fid=fids[0];function got(x){return S.fiches[x]||FL.files[x]||null}
+  var miss=fids.filter(function(x){return !got(x)});if(fids.length===1)return {fid:fid,f:got(fid),miss:miss};if(miss.length)return {fid:fid,f:null,miss:miss};
+  var fs=fids.map(got),key=String(id),c=APPR_MULTI[key];if(c&&c.fs.length===fs.length&&c.fs.every(function(x,i){return x===fs[i]}))return {fid:fid,f:c.f,miss:[]};
+  var f=Object.assign({},fs[0],{sections:[]});fs.forEach(function(x,i){(x.sections||[]).forEach(function(s){f.sections.push(i?Object.assign({},s,{id:fids[i]+":"+s.id}):s)})});
+  APPR_MULTI[key]={fs:fs,f:f};return {fid:fid,f:f,miss:[]}}
+function apprLoad(a){return Promise.all((a.miss||[]).map(flLoad))}
 function apprPlan(id,f,onlyA){id=String(id);var bank=BQ.files[id],ix=tBank(id);if(!bank||!f)return {etapes:[],sans:0};
   var by={};(bank.questions||[]).forEach(function(q){if(q.retiree||q.dossier||!q.objectif||!q.objectif.code||q.usage==="entrainement")return;(by[q.objectif.code]=by[q.objectif.code]||[]).push(q)});
   function rk(q){var s=bqSeen(S.mem,q.id);return (!s?0:(s[2]!=null&&s[2]<80?1:2))*2+(q.usage==="apprentissage"?0:1)}
@@ -5021,16 +5032,19 @@ function apprPlan(id,f,onlyA){id=String(id);var bank=BQ.files[id],ix=tBank(id);i
     /* 05/12 : une section dont tous les objectifs ont déjà leur bloc (ex. 144 « Deuil pathologique », même OIC que « Deuil normal ») rejoint ce bloc au lieu d'être sautée. */
     if(mine.length&&!codes.length){var e0=etapes[used[mine[0]]-1];if(e0&&e0.secs.indexOf(s.id)<0)e0.secs.push(s.id);return}
     if(!codes.length)return;var qs=[];
-    codes.forEach(function(c){(by[c]||[]).slice().sort(function(a,b){return (rk(a)-rk(b))||(a.id<b.id?-1:1)}).slice(0,APPR_Q_OBJ).forEach(function(q){qs.push(q)})});
-    qs=qs.slice(0,APPR_Q_SEC);if(!qs.length){sans++;return}
+    /* 05/12 : chaque objectif du bloc a d'abord une question, puis on complète jusqu'à APPR_Q_SEC (avant, au-delà de 2 objectifs, les suivants n'étaient jamais évalués). */
+    var L=codes.map(function(c){return (by[c]||[]).slice().sort(function(a,b){return (rk(a)-rk(b))||(a.id<b.id?-1:1)}).slice(0,APPR_Q_OBJ)});
+    var cap=Math.max(APPR_Q_SEC,L.filter(function(l){return l.length}).length),pick=L.map(function(){return 0}),n=0;
+    for(var r=0;r<APPR_Q_OBJ;r++)L.forEach(function(l,i){if(l[r]&&n<cap){pick[i]++;n++}});
+    L.forEach(function(l,i){l.slice(0,pick[i]).forEach(function(q){qs.push(q)})});if(!qs.length){sans++;return}
     codes.forEach(function(c){used[c]=etapes.length+1});etapes.push({sec:s.id,secs:[s.id],codes:codes,qids:qs.map(function(q){return q.id})})});
   return {etapes:etapes,sans:sans}}
-function apprReady(id){var a=apprFiche(id);if(!a.f&&flEntry(a.fid)&&!FL.wait[a.fid])flLoad(a.fid).then(render,function(){});if(!BQ.files[id]&&BQ.state==="on"&&tBank(id)&&!BQ.wait[id])bqLoad([id]).then(render,function(){});return !!(a.f&&BQ.files[id])}
+function apprReady(id){var a=apprFiche(id);(a.miss||[]).forEach(function(x){if(flEntry(x)&&!FL.wait[x])flLoad(x).then(render,function(){})});if(!BQ.files[id]&&BQ.state==="on"&&tBank(id)&&!BQ.wait[id])bqLoad([id]).then(render,function(){});return !!(a.f&&BQ.files[id])}
 function apprLaunch(id,onlyA,variante){id=String(id);if(BQ.busy)return;if(BQ.state!=="on"){toast("La banque de questions n'est pas encore chargée. Réessaie dans un instant.");render();return}
   if(!tBank(id)){toast("Pas encore de questions dans la banque pour cet item.");render();return}
   if(seanceEnCours()&&!confirm("Une séance est déjà en cours. La remplacer par celle-ci ? Les réponses déjà données ne seront pas enregistrées."))return;
   var a=apprFiche(id);BQ.busy=true;render();
-  Promise.all([bqLoad([id]),a.f?Promise.resolve(a.f):flLoad(a.fid)]).then(function(){var f=apprFiche(id).f;var P=apprPlan(id,f,onlyA);BQ.busy=false;
+  Promise.all([bqLoad([id]),apprLoad(a)]).then(function(){var f=apprFiche(id).f;var P=apprPlan(id,f,onlyA);BQ.busy=false;
     if(!P.etapes.length){toast("Aucun objectif de cet item n'a encore de question"+(onlyA?" de rang A":"")+".");render();return}
     var qids=[];P.etapes.forEach(function(e){qids=qids.concat(e.qids)});
     LS.del(examKey(["__seance"]));LS.set("edn-seance",{jour:bqDay(),qids:qids,mode:"entrainement",titre:"Item "+id+" · Synapse"+(onlyA?" (rang A)":""),appr:{item:id,fiche:a.fid,rangA:!!onlyA,variante:variante==="fiche"?"fiche":"bloc",etapes:P.etapes}});
