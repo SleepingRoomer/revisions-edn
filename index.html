@@ -2159,7 +2159,7 @@ function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();var c
     ap(card,h("h2",{},"Regarde tes mails"),h("p",{class:"auth-note"},"Un code à "+OTP_LEN+" chiffres vient de partir à ",h("b",{},f.sent),". Saisis-le ici. Pense à regarder tes indésirables."),ci,
       f.err?h("div",{class:"err",role:"alert"},f.err):null,
       h("button",{class:"auth-go",disabled:f.busy,onclick:sbVerify},f.busy?"Vérification…":"Valider"),
-      h("p",{class:"auth-note"},"Rien reçu ? Regarde dans les indésirables, ou ",h("button",{class:"linkb",onclick:function(){f.email=f.sent;f.sent="";f.err="";render()}},"change d'adresse"),"."));
+      h("p",{class:"auth-note"},"Rien reçu ? Regarde dans les indésirables, ou ",h("button",{class:"linkb",onclick:function(){f.email=f.sent;f.sent="";f.err="";sbOtpSave(f);render()}},"change d'adresse"),"."));
     setTimeout(function(){if(document.activeElement===document.body)ci.focus()},30)}
   else{var su=f.mode!=="login";
     var tab=function(m,t){return h("button",{type:"button",role:"tab","aria-selected":String(f.mode===m),onclick:function(){f.mode=m;f.err="";render()}},t)};
@@ -3860,7 +3860,7 @@ function restoreLocal(d){ldbLoad().then(function(){if(LDB.mem)throw new Error("c
     location.hash="#today";location.reload()},function(e){alert("La restauration a échoué ("+((e&&e.message)||"erreur")+").")})}
 function leaveLocal(){if(!confirm("Revenir à l'écran d'accueil ? Tes données restent enregistrées dans ce navigateur : tu les retrouveras avec « Commencer »."))return;LS.del("edn-local");location.hash="#today";location.reload()}
 function wipeLocal(){if(!confirm("Effacer toutes tes données de cet appareil (fiches, séries, résultats, carnet) ? Fais d'abord une sauvegarde si tu veux les garder. Si tu as un compte, tu en seras déconnecté ici ; ce qu'il garde n'est pas effacé."))return;
-  if(!confirm("Dernière confirmation : tout effacer ?"))return;idbTx("readwrite",function(st){st.clear();return null}).then(function(){LS.del("edn-local");LS.del("edn-last-backup");LS.del("edn-sb");LS.del("edn-sb-profil");LS.del("edn-sb-sync");LS.keys("edn-exam:").forEach(LS.del);LS.keys("edn-prep:").forEach(LS.del);location.hash="#today";location.reload()})}
+  if(!confirm("Dernière confirmation : tout effacer ?"))return;idbTx("readwrite",function(st){st.clear();return null}).then(function(){LS.del("edn-local");LS.del("edn-last-backup");LS.del("edn-sb");LS.del("edn-sb-profil");LS.del("edn-sb-sync");LS.del("edn-sb-otp");LS.keys("edn-exam:").forEach(LS.del);LS.keys("edn-prep:").forEach(LS.del);location.hash="#today";location.reload()})}
 function backupAge(){var b=LS.get("edn-last-backup");return b?Math.floor((Date.now()-new Date(b).getTime())/864e5):null}
 function needBackup(){if(dataMode()!=="local"||!Object.keys(S.items).length)return false;var b=LS.get("edn-last-backup"),m=LS.get("edn-local-maj");if(!m)return false;if(!b)return true;return m>b&&backupAge()>=7}
 function backupText(){var a=backupAge();return a==null?"jamais sauvegardé":a===0?"sauvegardé aujourd'hui":"sauvegardé il y a "+plural(a,"jour")}
@@ -3873,8 +3873,14 @@ var SB_URL="https://kwfdvshewnjbnguhaodt.supabase.co",SB_KEY="sb_publishable_R4X
 var SB_SYNC=["memoire","reglages","carnet","parcours","cartes","paquets"];
 var SB_MOTIFS=[["reponse_fausse","La réponse ou une proposition est fausse"],["dose_seuil","Une dose ou un seuil est erroné"],["ambigu","L'énoncé ou une proposition est ambigu"],["obsolete","Ce n'est plus à jour"],["hors_programme","Hors programme ou mauvais rang"],["forme","Faute de forme (orthographe, tournure)"],["autre","Autre"]];
 var SB_STATUTS={ouvert:["En cours d'examen","mid"],corrige:["Corrigée, merci","ok"],rejete:["Non retenu","hl"]};
+/* Étape « code envoyé » gardée sur l'appareil : sur iPhone, l'app de l'écran d'accueil est souvent rechargée pendant qu'on va lire le code dans Mail. */
+var SB_OTP_TTL=30*60*1000;
+function sbOtpLoad(f){var o=LS.get("edn-sb-otp");if(o&&o.sent&&Date.now()-(+o.at||0)<SB_OTP_TTL){f.sent=o.sent;f.at=+o.at;if(o.mode)f.mode=o.mode}else if(o)LS.del("edn-sb-otp");return f}
+/* Après un rechargement, ramène directement à la case du code. */
+function sbOtpFocus(){setTimeout(function(){var c=document.querySelector("#compte .auth-card");if(!c)return;c.scrollIntoView({block:"center"});var i=c.querySelector("input");if(i)i.focus({preventScroll:true})},60)}
+function sbOtpSave(f){if(f.sent)LS.set("edn-sb-otp",{sent:f.sent,at:f.at,mode:f.mode||""});else LS.del("edn-sb-otp")}
 var SB={ses:LS.get("edn-sb"),profil:LS.get("edn-sb-profil"),profilState:"",fac:null,relecteur:false,etat:{},sig:{},conf:{},seen:null,mine:null,mineState:"",
-  form:{email:"",code:"",sent:"",busy:false,err:"",at:0},pf:null,sync:{state:"",err:"",at:null,timer:null,run:null},applying:false,refresh:null,started:false};
+  form:sbOtpLoad({email:"",code:"",sent:"",busy:false,err:"",at:0}),pf:null,sync:{state:"",err:"",at:null,timer:null,run:null},applying:false,refresh:null,started:false};
 
 /* --- Appels --- */
 function sbErr(status,j){var e=new Error((j&&(j.message||j.msg||j.error_description||j.error))||("HTTP "+status));e.status=status;e.code=(j&&(j.code||j.error_code))||"";return e}
@@ -3912,12 +3918,12 @@ function sbStart(again){if(SB.started&&!again)return;SB.started=true;
   sbLoadProfil().then(function(){if(SB.profil){sbSync();sbApi("/rest/v1/relecteurs?select=user_id&user_id=eq."+SB.ses.uid).then(function(r){SB.relecteur=!!(r&&r.length);if(SB.relecteur)sbPaint()},function(){});sbApi("/rest/v1/administrateurs?select=user_id").then(function(r){SB.admin=!!(r&&r.length);if(SB.admin)sbPaint()},function(){})}})}
 function sbSend(){var f=SB.form,em=(f.email||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){f.err="Écris une adresse mail valide.";render();return}
   f.busy=true;f.err="";render();
-  sbRaw("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:f.mode!=="login"?{email:em,create_user:true,data:{code_acces:f.acces||""}}:{email:em,create_user:false}}).then(function(){f.busy=false;f.sent=em;f.code="";f.at=Date.now();render()},
+  sbRaw("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:f.mode!=="login"?{email:em,create_user:true,data:{code_acces:f.acces||""}}:{email:em,create_user:false}}).then(function(){f.busy=false;f.sent=em;f.code="";f.at=Date.now();sbOtpSave(f);render()},
     function(e){f.busy=false;if(f.mode==="login"&&(e.code==="otp_disabled"||/signups? not allowed/i.test(e.message))){f.err="Aucun compte avec cette adresse. Pour créer un compte, il te faut un code d'accès.";f.mode="signup";render();return}
       if(f.mode!=="login"&&(e.status===500||/database error/i.test(e.message||""))){f.accesOk=false;f.err="Ce code d'accès n'est plus valable : il a déjà servi, a expiré ou a été désactivé.";render();return}f.err=/not authorized/i.test(e.message)||e.code==="email_address_not_authorized"?"Les inscriptions ne sont pas encore ouvertes à cette adresse.":/rate limit/i.test(e.message)||e.status===429?"Trop de demandes pour l'instant : attends quelques minutes avant de réessayer.":"L'envoi a échoué ("+sbMsg(e)+").";render()})}
 function sbVerify(){var f=SB.form,code=(f.code||"").replace(/\D/g,"");if(code.length<6||code.length>10){f.err="Le code comporte "+OTP_LEN+" chiffres.";render();return}
   f.busy=true;f.err="";render();
-  sbRaw("/auth/v1/verify",{method:"POST",body:{type:"email",email:f.sent,token:code}}).then(function(j){sbSetSes(j);SB.form={email:"",code:"",sent:"",busy:false,err:"",at:0,mode:SB.form.mode};SB.profil=null;LS.del("edn-sb-profil");SB.profilState="";afterLogin()},
+  sbRaw("/auth/v1/verify",{method:"POST",body:{type:"email",email:f.sent,token:code}}).then(function(j){sbSetSes(j);SB.form={email:"",code:"",sent:"",busy:false,err:"",at:0,mode:SB.form.mode};sbOtpSave(SB.form);SB.profil=null;LS.del("edn-sb-profil");SB.profilState="";afterLogin()},
     function(e){f.busy=false;f.err=e.status===0?"Pas de connexion internet.":"Code refusé : il a expiré ou comporte une erreur.";render()})}
 function sbLogout(){if(!confirm("Te déconnecter de Thalamus sur cet appareil ?"))return;var s=sbSes();var done=function(){sbDrop();try{history.replaceState(null,"",location.pathname)}catch(e){}location.reload()};if(s)sbRaw("/auth/v1/logout?scope=local",{method:"POST"},s.at).then(done,done);else done()}
 
@@ -4150,7 +4156,7 @@ function sbLoginCard(){var f=SB.form;
       h("p",{style:"margin:0"},"Un code à "+OTP_LEN+" chiffres vient de partir à ",h("b",{},f.sent),". Saisis-le ici, dans ce navigateur, pour retrouver tes données. Pense à regarder tes indésirables."),
       h("label",{},"Code reçu par mail"),h("div",{class:"row wrapok"},ci,h("button",{class:"btn navy",disabled:f.busy,onclick:sbVerify},f.busy?"Vérification…":"Valider")),
       f.err?h("div",{class:"err",role:"alert"},f.err):null,
-      h("p",{class:"small muted",style:"margin:14px 0 0"},"Rien reçu ? Regarde dans les indésirables, puis ",h("button",{class:"btn sm ghost",onclick:function(){f.email=f.sent;f.sent="";f.err="";render()}},"renvoyer le mail ou changer d'adresse"),"."))}
+      h("p",{class:"small muted",style:"margin:14px 0 0"},"Rien reçu ? Regarde dans les indésirables, puis ",h("button",{class:"btn sm ghost",onclick:function(){f.email=f.sent;f.sent="";f.err="";sbOtpSave(f);render()}},"renvoyer le mail ou changer d'adresse"),"."))}
   var ei=h("input",{type:"email",autocomplete:"email",spellcheck:"false",placeholder:"ton.adresse@exemple.fr","aria-label":"Adresse mail",oninput:function(e){f.email=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbSend()}});ei.value=f.email||"";
   return h("div",{class:"card pad setup"},h("h2",{style:"margin-top:0"},"Créer mon compte ou me connecter"),
     h("p",{style:"margin:0"},"Un compte gratuit garde une copie de tes révisions, pour les retrouver si tu changes d'appareil ou si ton navigateur efface ses données. Il sert aussi à signaler une erreur dans une question."),
@@ -5521,7 +5527,7 @@ function annLoad(){ANN.at=Date.now();
   fetch("annonce.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(annShow,function(){})}
 annLoad();setInterval(annLoad,600000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-ANN.at>300000)annLoad()});
-function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
+function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();if(SB.form.sent)sbOtpFocus();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
 ldjMount();
 boot();
 })();
