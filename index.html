@@ -2067,6 +2067,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else view=homeView();
   if(dataMode()==="local"&&LDB.mem)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},"Ce navigateur n'autorise pas l'enregistrement (navigation privée ?) : tout sera perdu en fermant la page. Ouvre le site dans une fenêtre normale ou un autre navigateur."),view);
   if(S.toast)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},S.toast),view);
+  avPopup(exam);
   if(S.sig)view=h("div",{},view,sigModal());
   if(S.avis)view=h("div",{},view,avModal());
   app.replaceChildren(view);renderFoot()}
@@ -4092,14 +4093,15 @@ function avModal(){var g=S.avis,body,foot,title;
     var parts=[];
     if(C==="fiche"||C==="question")parts.push(h("div",{class:"av-q"},h("span",{},C==="fiche"?"Cette fiche t'a été utile ?":"Cette question est bien faite ?"),
       [[1,"👍 Oui"],[-1,"👎 Non"]].map(function(x){return h("button",{class:"av-t"+(x[0]<0?" neg":""),"aria-pressed":String(g.note===x[0]),onclick:function(){g.note=x[0];render()}},x[1])})));
-    if(C==="sondage")parts.push(h("p",{style:"margin:0 0 10px"},"Recommanderais-tu Thalamus à un ami qui prépare les EDN ?"),avScale(g.note,function(n){g.note=n;render()}),
-      h("p",{style:"margin:16px 0 8px"},"Utiliserais-tu Thalamus en application sur ton téléphone ?"),h("div",{class:"chips",role:"group","aria-label":"Application mobile"},AV_APP.map(function(m){var on=g.motifs.indexOf(m[0])>=0;return h("button",{class:"chip","aria-pressed":String(on),onclick:function(){g.motifs=on?[]:[m[0]];render()}},m[1])})));
+    if(C==="sondage"&&g.popup)parts.push(h("p",{class:"small muted",style:"margin:0 0 10px"},"Bêta · tu as répondu à "+g.popup+" questions. Ton avis nous aide à améliorer Thalamus."));
+    if(C==="sondage")parts.push(h("p",{style:"margin:0 0 10px"},"Recommanderais-tu Thalamus à un ami qui prépare les EDN ?"),avScale(g.note,function(n){g.note=n;render()}));
+    if(C==="sondage"&&(!g.popup||g.popup===AV_POPUP_N))parts.push(h("p",{style:"margin:16px 0 8px"},"Utiliserais-tu Thalamus en application sur ton téléphone ?"),h("div",{class:"chips",role:"group","aria-label":"Application mobile"},AV_APP.map(function(m){var on=g.motifs.indexOf(m[0])>=0;return h("button",{class:"chip","aria-pressed":String(on),onclick:function(){g.motifs=on?[]:[m[0]];render()}},m[1])})));
     var M=AV_MOTIFS[C];if(M&&(C==="site"||g.note===-1))parts.push(h("div",{style:"margin-top:12px"},h("div",{class:"small muted",style:"margin-bottom:6px"},C==="site"?"C'est plutôt :":"Qu'est-ce qui ne va pas ? (plusieurs choix possibles)"),
       h("div",{class:"chips",role:"group"},M.map(function(m){var on=g.motifs.indexOf(m[0])>=0;return h("button",{class:"chip","aria-pressed":String(on),onclick:function(){if(C==="site")g.motifs=[m[0]];else if(on)g.motifs=g.motifs.filter(function(x){return x!==m[0]});else g.motifs.push(m[0]);render()}},m[1])}))));
     if(C==="question"&&g.note===-1)parts.push(h("p",{class:"small muted",style:"margin:10px 0 0"},"Une erreur dans la correction ? Utilise plutôt « Signaler une erreur » sous la question : un relecteur la vérifiera."));
     parts.push(ta);if(g.err)parts.push(h("div",{class:"err",role:"alert"},g.err));
     body=h("div",{class:"mb"},parts);
-    foot=[h("button",{class:"btn",onclick:avClose},"Annuler"),h("button",{class:"btn salmon",disabled:g.busy,onclick:avSend},g.busy?"Envoi…":"Envoyer")]}
+    foot=[h("button",{class:"btn",onclick:avClose},g.popup?"Plus tard":"Annuler"),h("button",{class:"btn salmon",disabled:g.busy,onclick:avSend},g.busy?"Envoi…":"Envoyer")]}
   return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget&&!(g&&g.busy))avClose()}},h("div",{class:"modal",role:"dialog","aria-modal":"true","aria-label":title},h("div",{class:"mh"},title),body,h("div",{class:"mf"},foot)))}
 function avScale(v,on){return h("div",{class:"av-scale",role:"group","aria-label":"Note de 0 à 10"},h("div",{class:"av-nums"},[0,1,2,3,4,5,6,7,8,9,10].map(function(n){return h("button",{"aria-pressed":String(v===n),onclick:function(){on(n)}},String(n))})),
   h("div",{class:"av-ends"},h("span",{},"Pas du tout"),h("span",{},"Certainement")))}
@@ -4111,11 +4113,23 @@ function avRow(cible,ref,version){if(!sbSes()||!ref)return null;ref=String(ref);
     n!=null&&!a.busy?h("button",{class:"t-link av-c",onclick:function(){avOpen(cible,ref,version)}},a.commentaire?"Modifier mon commentaire":"Merci ! Ajouter un commentaire"):null)}
 function avFiche(id){if(!sbSes())return null;avLoad("fiche",[id]);return h("section",{class:"av-box"},avRow("fiche",id))}
 /* Sondage de la bêta : une fois, après trois séances ; « Plus tard » le repousse d'une semaine. */
-function avSondage(){if(!sbSes())return null;var k=avKey("sondage",AV_SONDAGE);avLoad("sondage",[AV_SONDAGE]);if(AV.asked[k]!==2||SB.avis[k])return null;
+function avSondage(){if(AV_POPUP_ACTIF||!sbSes())return null;var k=avKey("sondage",AV_SONDAGE);avLoad("sondage",[AV_SONDAGE]);if(AV.asked[k]!==2||SB.avis[k])return null;
   if(recentSeances(3).length<3)return null;var later=LS.get("edn-sondage-plus-tard");if(later&&daysUntil(later)>-7)return null;
   return h("section",{class:"t-card av-sond"},h("div",{class:"t-eyebrow"},"Bêta · 10 secondes"),h("b",{},"Recommanderais-tu Thalamus à un ami qui prépare les EDN ?"),
     avScale(null,function(n){SB.avis[k]={note:n,busy:true};avSave({cible:"sondage",ref:AV_SONDAGE,note:n,motifs:[],commentaire:""}).then(function(){S.avis={cible:"sondage",ref:AV_SONDAGE,note:n,motifs:[],txt:"",busy:false,err:""};render()},function(e){delete SB.avis[k];toast(avErr(e));render()});render()}),
     h("button",{class:"t-link",onclick:function(){LS.set("edn-sondage-plus-tard",today());render()}},"Plus tard"))}
+
+/* Fenêtre d'avis de la bêta (05/12) : tous les AV_POPUP_N QCM répondus (cumul des séries et séances), le même sondage 0-10 + commentaire,
+   enregistré dans « avis » (cible sondage, ref beta-q50, beta-q100…). « Plus tard » ou un clic à côté : elle revient au palier suivant.
+   Après la bêta : passer AV_POPUP_ACTIF à false. Tant qu'elle est active, la carte « beta-1 » de l'accueil ne s'affiche plus. */
+var AV_POPUP_ACTIF=true,AV_POPUP_N=50;
+function avNbRep(){var n=0;S.results.forEach(function(r){n+=(r.reponses||[]).length});return n}
+function avPopup(exam){if(!AV_POPUP_ACTIF||S.avis||S.sig||!sbSes()||S.dbState!=="on"||!S.got.results)return;if(exam&&!(S.exam&&S.exam.finished))return;
+  var p=Math.floor(avNbRep()/AV_POPUP_N)*AV_POPUP_N;if(p<AV_POPUP_N)return;
+  var lk="edn-avis-palier:"+SB.ses.uid;if(p<=(+LS.get(lk)||0))return;
+  var ref="beta-q"+p,k=avKey("sondage",ref);avLoad("sondage",[ref]);if(AV.asked[k]!==2)return;
+  LS.set(lk,p);if(SB.avis[k])return;
+  S.avis={cible:"sondage",ref:ref,popup:p,note:null,motifs:[],txt:"",busy:false,err:"",page:location.hash||"#today"}}
 
 /* --- Écran « Mon compte » --- */
 function sbLoadMine(){if(SB.mineState||!sbSes())return;SB.mineState="loading";
