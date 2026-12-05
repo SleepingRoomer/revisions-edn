@@ -5016,11 +5016,14 @@ function apprPlan(id,f,onlyA){id=String(id);var bank=BQ.files[id],ix=tBank(id);i
   function rk(q){var s=bqSeen(S.mem,q.id);return (!s?0:(s[2]!=null&&s[2]<80?1:2))*2+(q.usage==="apprentissage"?0:1)}
   var used={},etapes=[],sans=0;
   (f.sections||[]).forEach(function(s){if(s.type||!s.blocs||!s.blocs.length)return;
-    var codes=(s.objectifs||[]).filter(function(c){if(used[c]||bqItemOf(c)!==id)return false;var o=ix&&ix.objectifs&&ix.objectifs[c];var r=o?o.rang:s.rang;return !onlyA||r==="A"});
+    var mine=(s.objectifs||[]).filter(function(c){if(bqItemOf(c)!==id)return false;var o=ix&&ix.objectifs&&ix.objectifs[c];var r=o?o.rang:s.rang;return !onlyA||r==="A"});
+    var codes=mine.filter(function(c){return !used[c]});
+    /* 05/12 : une section dont tous les objectifs ont déjà leur bloc (ex. 144 « Deuil pathologique », même OIC que « Deuil normal ») rejoint ce bloc au lieu d'être sautée. */
+    if(mine.length&&!codes.length){var e0=etapes[used[mine[0]]-1];if(e0&&e0.secs.indexOf(s.id)<0)e0.secs.push(s.id);return}
     if(!codes.length)return;var qs=[];
     codes.forEach(function(c){(by[c]||[]).slice().sort(function(a,b){return (rk(a)-rk(b))||(a.id<b.id?-1:1)}).slice(0,APPR_Q_OBJ).forEach(function(q){qs.push(q)})});
     qs=qs.slice(0,APPR_Q_SEC);if(!qs.length){sans++;return}
-    codes.forEach(function(c){used[c]=1});etapes.push({sec:s.id,codes:codes,qids:qs.map(function(q){return q.id})})});
+    codes.forEach(function(c){used[c]=etapes.length+1});etapes.push({sec:s.id,secs:[s.id],codes:codes,qids:qs.map(function(q){return q.id})})});
   return {etapes:etapes,sans:sans}}
 function apprReady(id){var a=apprFiche(id);if(!a.f&&flEntry(a.fid)&&!FL.wait[a.fid])flLoad(a.fid).then(render,function(){});if(!BQ.files[id]&&BQ.state==="on"&&tBank(id)&&!BQ.wait[id])bqLoad([id]).then(render,function(){});return !!(a.f&&BQ.files[id])}
 function apprLaunch(id,onlyA,variante){id=String(id);if(BQ.busy)return;if(BQ.state!=="on"){toast("La banque de questions n'est pas encore chargée. Réessaie dans un instant.");render();return}
@@ -5034,12 +5037,15 @@ function apprLaunch(id,onlyA,variante){id=String(id);if(BQ.busy)return;if(BQ.sta
     S.exam=null;S.seanceSerie=null;S.apprPick=null;go("#epreuve/__seance")},
   function(e){BQ.busy=false;toast("La séance n'a pas pu être préparée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
 function apprStep(ex,Q){var E=ex.appr.etapes;for(var k=0;k<E.length;k++)if(E[k].qids.indexOf(Q._qid)>=0)return k;return -1}
-function apprSecBody(ex,k){var A=ex.appr,e=A.etapes[k];var f=apprFiche(A.item).f;var s=f&&(f.sections||[]).filter(function(x){return x.id===e.sec})[0];if(!s)return h("p",{class:"small muted"},"Ce passage de la fiche n'est plus disponible.");
-  var it=Object.assign({id:A.fiche},S.items[A.fiche]||{},{objectifs:[]}),used={},X={byPath:{},found:{}};
-  var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:"")},h("header",{},h("h2",{},s.titre||"Cours"),s.rang?rangTag(s.rang):null));
-  var skip=false,mixed=A.rangA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-  markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});
-  return h("div",{class:"fread xcours"},glMark(sec,A.item))}
+/* Un bloc Synapse peut réunir plusieurs sections de la fiche (e.secs, 05/12) ; les séances enregistrées avant n'ont que e.sec. */
+function apprSecBody(ex,k){var A=ex.appr,e=A.etapes[k];var f=apprFiche(A.item).f;var ids=e.secs&&e.secs.length?e.secs:[e.sec];
+  var ss=ids.map(function(id){return f&&(f.sections||[]).filter(function(x){return x.id===id})[0]}).filter(Boolean);if(!ss.length)return h("p",{class:"small muted"},"Ce passage de la fiche n'est plus disponible.");
+  var it=Object.assign({id:A.fiche},S.items[A.fiche]||{},{objectifs:[]}),used={},X={byPath:{},found:{}};var box=h("div",{class:"fread xcours"});
+  ss.forEach(function(s){var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:"")},h("header",{},h("h2",{},s.titre||"Cours"),s.rang?rangTag(s.rang):null));
+    var skip=false,mixed=A.rangA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
+    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});
+    box.append(glMark(sec,A.item))});
+  return box}
 function apprObjs(ex,k){var s=gs(ex.sids[0]),lib={};s.questions.forEach(function(q){if(q.objectif)lib[q.objectif.code]=q.objectif});
   return h("div",{class:"xappr-obj"},ex.appr.etapes[k].codes.map(function(c){var o=lib[c]||{code:c};return h("div",{},rangTag(o.rang),h("span",{},o.libelle||c),h("code",{class:"small muted"},c))}))}
 function apprCours(ex,k){var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h("div",{class:"xcours-box"});
