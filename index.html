@@ -2689,7 +2689,7 @@ function abandonModal(ex){var n=doneQ(ex);
 function confirmModal(ex){if(S.confirm==="abandon")return abandonModal(ex);var left=totalQ(ex)-doneQ(ex);
   return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget){S.confirm=false;render()}}},h("div",{class:"modal",role:"dialog","aria-modal":"true"},
     h("div",{class:"mh"},"Terminer l'épreuve"),
-    h("div",{class:"mb"},left?h("span",{},h("b",{},left+" question"+(left>1?"s":"")+" non validée"+(left>1?"s":""))," : elle"+(left>1?"s":"")+" sera"+(left>1?"ont":"")+" comptée"+(left>1?"s":"")+" sans réponse (0 point). Terminer quand même ?"):"Toutes les questions sont validées. Terminer et voir la correction ?"),
+    h("div",{class:"mb"},left?h("span",{},h("b",{},left+" question"+(left>1?"s":"")+" non validée"+(left>1?"s":""))," : elle"+(left>1?"s":"")+(left>1?" seront":" sera")+" comptée"+(left>1?"s":"")+" sans réponse (0 point). Terminer quand même ?"):"Toutes les questions sont validées. Terminer et voir la correction ?"),
     h("div",{class:"mf"},ex.essai?null:h("button",{class:"btn ghost mf-left",onclick:function(){S.confirm="abandon";render()}},"Abandonner"),h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},"Continuer"),h("button",{class:"btn salmon",onclick:function(){finishExam(ex)}},"Terminer l'épreuve"))))}
 function resultsPanel(ex){if(ex.essai)return essaiResults(ex);if(ex.carnet)return carnetResultsPanel(ex);if(ex.seance)return bqResultsPanel(ex);var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'épreuve"));
   var pts=0,mx=0;ex.records.forEach(function(r){pts+=r.data.points;mx+=r.data.max});
