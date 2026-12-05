@@ -73,7 +73,7 @@ Le site combine le champ `confiance` du fichier et les compteurs publics de la b
 1. **Signalée** : au moins un signalement ouvert dans la base.
 2. **Corrigée** : `confiance` vaut `corrigee`.
 3. **Confirmée** : `confiance` vaut `confirmee`, ou au moins une confirmation d'un relecteur dans la base.
-4. **Non relue** : sinon. Le nombre de confirmations d'étudiants peut s'afficher à côté.
+4. Sinon, pas de badge : la phrase « Il peut rester des erreurs : n'hésite pas à les signaler. » (la valeur `non_relue` du fichier reste, seul l'affichage change). Le nombre de confirmations d'étudiants peut s'afficher à côté.
 
 ## Corriger une question
 
