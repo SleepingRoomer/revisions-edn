@@ -1942,7 +1942,7 @@ function bqOldResults(){return S.results.filter(function(r){return !r.seance&&S.
 function bqImport(){if(BQ.busy||BQ.state!=="on")return;BQ.busy=true;render();var all=Object.keys(BQ.index.items);
   bqLoad(all).then(function(){var map={};all.forEach(function(it){((BQ.files[it]||{}).questions||[]).forEach(function(q){if(q.origine)map[q.origine.serie+"#"+q.origine.n]=q})});
     var mem=JSON.parse(JSON.stringify(S.mem)),touched={},n=0,r=prefs().rythme;
-    bqOldResults().forEach(function(res){var ans=[];(res.reponses||[]).forEach(function(x){var q=map[res.serie_id+"#"+x.n];if(q)ans.push({qid:q.id,code:q.objectif?q.objectif.code:null,pts:+x.pts||0})});
+    bqOldResults().forEach(function(res){var ans=[];(res.reponses||[]).forEach(function(x){var q=map[res.serie_id+"#"+x.n];if(q&&!avantRaz(bqFileOf(q.id),res.date)&&!(q.objectif&&avantRaz(bqItemOf(q.objectif.code),res.date)))ans.push({qid:q.id,code:q.objectif?q.objectif.code:null,pts:+x.pts||0})});
       if(!ans.length)return;n++;var out=bqApply(mem,r,bqDay(dkey(new Date(res.date))),ans);Object.keys(out.changed).forEach(function(it){mem[it]=out.changed[it];touched[it]=1})});
     var now=new Date().toISOString(),chain=Promise.resolve();
     Object.keys(touched).forEach(function(it){mem[it].maj=now;S.mem[it]=mem[it];chain=chain.then(function(){return S.db.doc("memoire/"+it).set(mem[it])})});
@@ -1998,8 +1998,11 @@ function bqView(){var root=h("div",{},h("a",{class:"t-back",href:"#entrainement"
   return root}
 
 /* ---------- objectives ---------- */
+/* Date de la dernière remise à zéro d'un item (vide s'il n'y en a pas eu). Les résultats antérieurs restent dans l'historique mais ne comptent plus pour l'item. */
+function razOf(it){var m=S.mem&&S.mem[it],p=S.parc&&S.parc[it];return [m&&m.raz,p&&p.raz].filter(Boolean).sort().pop()||""}
+function avantRaz(it,date){var r=it&&razOf(String(it));return !!r&&String(date||"")<r}
 function objectiveStats(){var m={};S.results.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(r){var per={};
-    (r.reponses||[]).forEach(function(x){if(!x.objectif)return;(per[x.objectif]=per[x.objectif]||[]).push(x.pts)});
+    (r.reponses||[]).forEach(function(x){if(!x.objectif||avantRaz(bqItemOf(x.objectif),r.date))return;(per[x.objectif]=per[x.objectif]||[]).push(x.pts)});
     Object.keys(per).forEach(function(c){var a=per[c];var mean=a.reduce(function(s,v){return s+v},0)/a.length;var o=m[c]||(m[c]={n:0});o.n++;o.last=mean;o.date=r.date;o.serie=r.serie})});return m}
 function status(st){if(!st)return {k:"none",t:"Non testé",c:"hl"};if(st.last>=1)return {k:"ok",t:"Acquis",c:"ok"};if(st.last>=.5)return {k:"mid",t:"Fragile",c:"mid"};return {k:"bad",t:"À revoir",c:"bad"}}
 function allObjectives(){var out=[];itemsSorted().forEach(function(it){(it.objectifs||[]).forEach(function(o){out.push(Object.assign({itemId:it.id},o))})});return out}
@@ -2023,7 +2026,7 @@ function toast(msg){S.toast=msg;setTimeout(function(){if(S.toast===msg){S.toast=
 /* ---------- routing ---------- */
 function route(){var hs=(location.hash||"#today").slice(1).split("/");return {tab:hs[0]||"today",arg:decodeURIComponent(hs.slice(1).join("/"))}}
 function go(hash){if(location.hash===hash)render();else location.hash=hash}
-window.addEventListener("hashchange",function(){S.confirm=false;S.sig=null;S.sheet=false;S.navOpen=false;S.ficheFocus=null;render();window.scrollTo(0,0)});
+window.addEventListener("hashchange",function(){S.confirm=false;S.raz=null;S.sig=null;S.sheet=false;S.navOpen=false;S.ficheFocus=null;render();window.scrollTo(0,0)});
 
 function navBadge(k){if(S.dbState!=="on"||waiting())return null;
   if(k==="today"){var st=steps(todayProg());var left=st.tot-st.done;return left?h("span",{class:"nb hot",title:plural(left,"étape")+" à faire aujourd'hui"},String(left)):null}
@@ -3976,14 +3979,17 @@ function sbSame(a,b){if(a===b)return true;if(!a||!b||typeof a!=="object"||typeof
   var ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length)return false;return ka.every(function(k){return Object.prototype.hasOwnProperty.call(b,k)&&sbSame(a[k],b[k])})}
 /* Ce qui part dans le compte : une question du carnet est envoyée sans son texte, avec son identifiant et sa version. */
 function sbOut(p,d){if(p.indexOf("carnet/")!==0)return d;var o=JSON.parse(JSON.stringify(d));o.v=(o.question&&o.question.v)||o.v||1;delete o.question;return o}
-function sbMemMerge(a,b){var out={v:1,o:{},q:{}};[a,b].forEach(function(m){Object.keys((m&&m.o)||{}).forEach(function(k){var x=m.o[k],y=out.o[k];if(!y||x[3]>y[3]||(x[3]===y[3]&&x[1]>y[1]))out.o[k]=x});
+/* Remise à zéro d'un item (06/12/2026) : le document garde « raz », la date de la remise. Une copie écrite avant (maj plus ancienne) est ignorée à la fusion :
+   un appareil resté en retard ou hors ligne ne fait pas revenir l'ancienne progression. Ce qui est fait après la remise est fusionné normalement. */
+function sbRaz(a,b){var r=[a&&a.raz,b&&b.raz].filter(Boolean).sort().pop()||"";function ok(d){return d&&(!r||((d.maj||"")>=r))?d:null}return {a:ok(a),b:ok(b),r:r}}
+function sbMemMerge(a,b){var z=sbRaz(a,b);a=z.a;b=z.b;var out={v:1,o:{},q:{}};if(z.r)out.raz=z.r;[a,b].forEach(function(m){Object.keys((m&&m.o)||{}).forEach(function(k){var x=m.o[k],y=out.o[k];if(!y||x[3]>y[3]||(x[3]===y[3]&&x[1]>y[1]))out.o[k]=x});
     Object.keys((m&&m.q)||{}).forEach(function(k){var x=m.q[k],y=out.q[k];if(!y||x[0]>y[0]||(x[0]===y[0]&&x[2]>y[2]))out.q[k]=x})});
   out.maj=((a&&a.maj)||"")>((b&&b.maj)||"")?a.maj:(b&&b.maj)||(a&&a.maj)||"";return out}
 /* Parcours d'un item reçu d'un autre appareil : les étapes des deux côtés sont gardées (une étape = son identifiant de séance, sinon son étape et sa date). */
-function sbParcMerge(a,b){var na=((a&&a.maj)||"")>=((b&&b.maj)||""),hi=na?a:b,lo=na?b:a,out=Object.assign({},lo||{},hi||{}),m={},ord=[];
+function sbParcMerge(a,b){var z=sbRaz(a,b);if(z.r&&(!z.a||!z.b)){var k=z.a||z.b;return k?Object.assign({},k,{raz:z.r}):{item:String((a||b||{}).item||""),j0:null,etapes:[],raz:z.r,maj:z.r}}a=z.a;b=z.b;var na=((a&&a.maj)||"")>=((b&&b.maj)||""),hi=na?a:b,lo=na?b:a,out=Object.assign({},lo||{},hi||{}),m={},ord=[];
   [lo,hi].forEach(function(d){((d&&d.etapes)||[]).forEach(function(e){var k=e.rid||(e.e+"|"+e.date);if(!m[k])ord.push(k);m[k]=Object.assign({},m[k]||{},e)})});
   out.etapes=ord.map(function(k){return m[k]}).sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:0});
-  var j=[a&&a.j0,b&&b.j0].filter(Boolean).sort();if(j.length)out.j0=j[0];return out}
+  var j=[a&&a.j0,b&&b.j0].filter(Boolean).sort();if(j.length)out.j0=j[0];if(z.r)out.raz=z.r;return out}
 function sbBank(){return new Promise(function(res,rej){var n=0;(function wait(){if(BQ.state==="on"){res();return}if(BQ.state==="off"||n++>60){rej(new Error("banque indisponible"));return}bqInit();setTimeout(wait,250)})()})}
 /* Les questions du carnet reçues du compte retrouvent leur texte dans la banque. */
 function sbHydrate(){var s=sbSt(),ps=Object.keys(s.hold);if(!ps.length)return Promise.resolve();
@@ -4943,6 +4949,23 @@ function parcWrite(id,fn){if(!S.db)return Promise.reject(new Error("base indispo
 function tMarkRead(id){parcWrite(id,function(d){d.j0=today();d.etapes=d.etapes||[]}).catch(function(){})}
 function tRelu(id){var pl=tPlan(id);if(!pl||!pl.next)return;parcWrite(id,function(d){d.etapes.push({e:pl.next.lab,date:today(),relu:true})}).catch(function(){})}
 function tUndoStart(id){if(!confirm("Retirer cet item de tes révisions ? Ses résultats restent dans ton suivi."))return;parcWrite(id,function(d){d.j0=null;d.etapes=[]}).catch(function(){})}
+/* Remise à zéro de la progression d'un item (06/12/2026) : mémoire des séances (objectifs, questions) et parcours (J0, étapes).
+   Les documents sont réécrits vides avec la date de la remise (« raz ») plutôt que supprimés : voir sbRaz. Le reste (historique des séances, Mes erreurs,
+   flashcards, confirmations, avis, signalements) n'est pas touché. */
+function razHas(id){var m=S.mem[id],p=S.parc[id];return !!((m&&(Object.keys(m.o||{}).length||Object.keys(m.q||{}).length))||(p&&!p.ancien&&(p.j0||(p.etapes||[]).length)))}
+function razItem(id){if(!S.db)return;id=String(id);var g=S.raz;if(!g||g.id!==id||g.busy)return;g.busy=true;g.err="";render();var now=new Date().toISOString();
+  var mem={v:1,o:{},q:{},raz:now,maj:now},parc={item:id,j0:null,etapes:[],raz:now,maj:now};S.mem[id]=mem;S.parc[id]=parc;
+  Promise.all([S.db.doc("memoire/"+id).set(mem),S.db.doc("parcours/"+id).set(parc)]).then(function(){S.raz=null;render();toast("Progression de l'item "+id+" remise à zéro"+(sbSes()?" sur tous tes appareils.":"."));if(typeof sbSyncOn==="function"&&sbSyncOn())sbSoon()},
+    function(e){g.busy=false;g.err="La remise à zéro n'a pas été enregistrée ("+((e&&e.message)||"erreur")+"). Réessaie.";render()})}
+function razModal(id){var g=S.raz,close=function(){if(g.busy)return;S.raz=null;render()};
+  return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget)close()},onkeydown:function(e){if(e.key==="Escape")close()}},h("div",{class:"modal",role:"dialog","aria-modal":"true","aria-labelledby":"raz-t"},
+    h("div",{class:"mh",id:"raz-t"},"Remettre à zéro l'item "+id),
+    h("div",{class:"mb"},h("p",{style:"margin-top:0"},"Tu repars de zéro sur ",h("b",{},tTitre(id)),"."),
+      h("p",{},h("b",{},"Effacé : "),"tes notes par objectif et par question (Synapse, échéances, acquisition) et ton parcours J0, J1, J7… de cet item."),
+      h("p",{},h("b",{},"Gardé : "),"l'historique de tes séances, Mes erreurs, tes flashcards, tes confirmations, avis et signalements, et les autres items."),
+      h("p",{style:"margin-bottom:0"},h("b",{},"C'est définitif"),sbSes()?" et cela vaut pour tous les appareils reliés à ton compte.":" : rien ne pourra être récupéré."),
+      g.err?h("div",{class:"err",role:"alert"},g.err):null),
+    h("div",{class:"mf"},h("button",{class:"btn","data-raz-annuler":"",disabled:g.busy,onclick:close},"Annuler"),h("button",{class:"btn danger",disabled:g.busy,onclick:function(){razItem(id)}},g.busy?"Remise à zéro…":"Remettre à zéro l'item "+id))))}
 /* Étape enregistrée à la fin d'une séance lancée depuis le parcours. */
 function tStepDoc(pc,rep,rid){var id=String(pc.item);var cur=parcoursOf(id);var d=cur?JSON.parse(JSON.stringify(cur)):{item:id,j0:today(),etapes:[]};delete d.ancien;(d.etapes||[]).forEach(function(e){delete e.ancien});d.etapes=d.etapes||[];
   var mine=rep.filter(function(x){return x.qid&&bqFileOf(x.qid)===id}),A=mine.filter(function(x){return x.rang==="A"});
@@ -5221,7 +5244,9 @@ function ficheHeadT(id){var pl=tPlan(id),e=tEtat(id,pl),bank=tBank(id);var box=h
     h("h1",{},tTitre(id)),
     h("div",{class:"acts"},bank?h("button",{class:"t-btn","aria-expanded":String(S.apprPick===id),disabled:BQ.busy,onclick:function(){S.apprPick=S.apprPick===id?null:id;render()}},"Synapse : bloc puis QCM"):null,
       bank?h("button",{class:"t-btn ghost",disabled:BQ.busy,onclick:function(){tItemLaunch(id)}},"S'entraîner sur cet item"):h("span",{class:"t-pill off"},"Questions à venir"),
-      pl&&!pl.p.ancien&&!pl.E.length?h("button",{class:"t-link",onclick:function(){tUndoStart(id)}},"Retirer de mes révisions"):null)));
+      pl&&!pl.p.ancien&&!pl.E.length?h("button",{class:"t-link",onclick:function(){tUndoStart(id)}},"Retirer de mes révisions"):null,
+      S.db&&razHas(id)?h("button",{class:"t-link",onclick:function(){S.raz={id:String(id)};render();setTimeout(function(){var c=document.querySelector("[data-raz-annuler]");if(c)c.focus()},30)}},"Remettre à zéro ma progression"):null)));
+  if(S.raz&&S.raz.id===String(id))box.append(razModal(id));
   add(box,apprPicker(id));box.append(stepsT(id,pl));
   if(!pl&&tHasFiche(id))box.append(h("div",{class:"t-todo"},h("div",{class:"grow"},h("b",{},"J0 : lis la fiche"),h("p",{},"Quand tu as fini, dis-le : tes révisions de l'item se programment toutes seules, à J"+offsets().join(", J")+".")),h("button",{class:"t-btn",onclick:function(){tMarkRead(id)}},"J'ai lu la fiche")));
   else if(pl&&pl.next&&pl.next.due<=today()){var rel=pl.next.relire;
