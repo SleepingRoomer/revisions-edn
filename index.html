@@ -2614,6 +2614,14 @@ document.addEventListener("keydown",function(ev){if(LB.on)return;var r=route();i
 function scoreA(q,a){a=a||{};return scoreQ(q,a.done?a.choix:"",a.done?a.ov:null)}
 function blocGate(ex,sid,s,qi){var Q=s.questions[qi];var b=blocOf(s,Q);if(!b||ex.finished||ex.review||b.type==="TCS")return true;
   for(var j=0;j<qi;j++){var P=s.questions[j];if(P.bloc===Q.bloc&&!getAns(ex,sid,P.n).done)return false}return true}
+/* Plus de 17 000 énoncés de la banque finissent déjà par leur consigne (« (une seule réponse exacte) »…), qui s'affichait donc deux fois.
+   On la retire de l'énoncé. Pour QRU, QRM, QRP et QRPL, la consigne affichée reste celle calculée d'après le type (l'énoncé peut être
+   resté en retard, par exemple une QRP qui dit encore « une ou plusieurs ») ; pour une QROC ou une image à pointer, celle de l'énoncé
+   est gardée car elle précise souvent l'unité ou le format. */
+function enonceCons(Q){var e=String(Q.enonce||""),m=/\s*\(([^()]*(?:\(s\)[^()]*)?)\)\s*$/.exec(e),t=qtype(Q),c=consigne(Q).toLowerCase();
+  if(!m||!/r[ée]ponse|pointeur/i.test(m[1]))return [e,c];
+  var propre=(t==="QROC"||isPoint(Q))?m[1].charAt(0).toLowerCase()+m[1].slice(1):c;
+  return [e.slice(0,m.index),propre]}
 function consigne(Q){var t=qtype(Q);if(isPoint(Q))return Q.qzp.cibles.length>1?"Place les "+Q.qzp.cibles.length+" pointeurs sur l'image":"Place le pointeur sur l'image";if(t==="QRU")return "Une seule réponse exacte";if(t==="QRP"||t==="QRPL"||t==="QZP"){var n=nAttendu(Q);return n+" réponse"+(n>1?"s":"")+" exacte"+(n>1?"s":"")}
   if(t==="QROC")return (Q.qroc&&Q.qroc.consigne)||"Réponse attendue en un à cinq mots, sans abréviation";if(t==="TCS")return "";return "Une ou plusieurs réponses exactes"}
 function setOv(ex,sid,Q,v){var a=Object.assign({},getAns(ex,sid,Q.n),{ov:v});(ex.answers[sid]=ex.answers[sid]||{})[Q.n]=a;persistExam(ex);var rec=null;
@@ -2645,7 +2653,7 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
   if(t==="TCS"){var T=Q.tcs||{};if(Q.enonce)box.append(h("p",{class:"xenonce"},Q.enonce));
     box.append(h("div",{class:"xtcs"},h("p",{},h("b",{},"Si votre hypothèse est : "),T.hypothese||""),h("p",{},h("b",{},"Et que vous trouvez : "),T.information||""),
       h("p",{class:"small muted"},"Influence de la nouvelle information sur l'hypothèse de départ")))}
-  else box.append(h("p",{class:"xenonce"},Q.enonce,h("span",{class:"xcons"}," ("+consigne(Q).toLowerCase()+")")));
+  else{var ec=enonceCons(Q);box.append(h("p",{class:"xenonce"},ec[0],h("span",{class:"xcons"}," ("+ec[1]+")")))}
   var choix=a.choix||"";
   if(pt)box.append(zpBoard(Q,imgItem,choix,showCorr,locked?null:function(v){setAns(ex,sid,Q.n,{choix:v,done:false});render()}));
   else add(box,figures(qImgs(Q,imgItem),showCorr));
