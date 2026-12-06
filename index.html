@@ -3274,7 +3274,8 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
     h("div",{class:"row wrapok fr-bar",style:"gap:8px;margin:14px 0 4px"},
       h("button",{class:"btn sm","aria-expanded":String(!S.ficheToc),title:S.ficheToc?"Afficher le sommaire":"Masquer le sommaire",onclick:function(){S.ficheToc=!S.ficheToc;LS.set("edn-fiche-toc",S.ficheToc);render()}},S.ficheToc?"Sommaire ›":"‹ Sommaire"),
       h("div",{class:"chips",role:"group","aria-label":"Affichage"},h("button",{class:"chip","aria-pressed":String(!onlyA),onclick:function(){S.ficheA=false;render()}},"Toute la fiche"),h("button",{class:"chip","aria-pressed":String(onlyA),onclick:function(){S.ficheA=true;render()}},"Rang A seulement")),
-      can&&(nHl||nNote)?h("span",{class:"small muted"},plural(nHl,"surlignage")+(nNote?" · "+plural(nNote,"commentaire"):"")):null,
+      can?h("button",{class:"btn sm"+(S.hlAide?" navy":""),"aria-pressed":String(!!S.hlAide),title:"Comment surligner ou commenter un passage",onclick:function(){S.hlAide=!S.hlAide;render()}},"Surligner"):null,
+      can?h("span",{class:"small muted"},plural(nHl,"surlignage")+(nNote?" · "+plural(nNote,"commentaire"):"")):null,
       h("span",{class:"grow"}),
       S.db&&tool("flashcards")?h("button",{class:"btn sm fc-tg"+(FC.pick?" navy":""),"aria-pressed":String(!!FC.pick),onclick:function(){FC.pick=!FC.pick;render()}},FC.pick?"Terminer les flashcards":"Flashcards"):null,
       h("button",{class:"btn sm"+(S.ficheFull?" navy":""),"aria-pressed":String(!!S.ficheFull),onclick:function(){S.ficheFull=!S.ficheFull;LS.set("edn-fiche-full",S.ficheFull);render()}},S.ficheFull?"Quitter le plein écran":"Plein écran"),
@@ -3286,6 +3287,9 @@ function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var r
     return h("a",{href:"#fiche/"+encodeURIComponent(num),title:s.titre||"Introduction",onclick:function(ev){ev.preventDefault();var el=document.getElementById("fs-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},
       h("i",{class:"dot "+(x?x.k:"none"),title:x?x.t:""}),h("span",{},s.titre||"Introduction"),s.rang?h("small",{},s.rang):null)}));
   var body=h("div",{class:"fr-body"});var fcOn=!!(FC.pick&&S.db&&tool("flashcards")&&!E);var fcQ=!!(!FC.pick&&S.db&&tool("flashcards")&&!E);
+  if(can&&!fcOn&&!E&&(S.hlAide||(!nHl&&!nNote&&!LS.get("edn-hl-vu")))){body.append(h("div",{class:"fc-hint hl-hint",role:"note"},
+    h("div",{class:"grow"},h("b",{},"Surligne ta fiche. "),"Sélectionne un passage (appui long sur téléphone) : une barre apparaît pour le surligner en 4 couleurs ou y ajouter un commentaire. Touche un surlignage pour le modifier ou l'effacer. Tout reste dans ton compte."),
+    h("button",{class:"btn sm",type:"button",onclick:function(){LS.set("edn-hl-vu",true);S.hlAide=false;render()}},"Compris")))}
   if(fcOn){var fcN=fcAll().filter(function(x){return x.c.src&&x.c.src.f===String(id)}).length;body.append(h("div",{class:"fc-hint"},h("div",{class:"grow"},h("b",{},"Touche un bloc pour en faire une carte. "),"Un titre emporte toute sa sous-partie. Tu peux aussi sélectionner un passage, puis « Flashcard » : il devient le trou d'une carte à trous."),
     fcN?h("button",{class:"btn sm navy",onclick:function(){fcRevStart("f:"+id)}},fcN>1?"Réviser les "+fcN+" cartes de cette fiche":"Réviser la carte de cette fiche"):null))}
   shown.forEach(function(s){if(E&&E.sec===s.id){body.append(secEditor(id,it,s,E));return}
