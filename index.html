@@ -3857,10 +3857,15 @@ function importData(){var inp=document.createElement("input");inp.type="file";in
     if(Object.keys(LDB.cache).length&&!confirm("Remplacer les données de cet appareil par celles de la sauvegarde du "+fdt(d.exporte)+" ("+n+" éléments) ? Ce qui est enregistré ici sera effacé."))return;
     restoreLocal(d)})};
   inp.click()}
-function restoreLocal(d){ldbLoad().then(function(){if(LDB.mem)throw new Error("ce navigateur n'autorise pas l'enregistrement");
+function restoreLocal(d,apres){ldbLoad().then(function(){if(LDB.mem)throw new Error("ce navigateur n'autorise pas l'enregistrement");
     return idbTx("readwrite",function(st){st.clear();Object.keys(d.docs).forEach(function(k){st.put(d.docs[k],k)});return null})}).then(function(){
-    var cfg=LS.get("edn-local")||{};if(d.nom&&!cfg.name)cfg.name=d.nom;cfg.debut=cfg.debut||new Date().toISOString();LS.set("edn-local",cfg);LS.set("edn-last-backup",d.exporte||new Date().toISOString());LS.del("edn-sb-sync");LDB.cache=d.docs;sbMarkAll();
+    var cfg=LS.get("edn-local")||{};if(d.nom&&!cfg.name)cfg.name=d.nom;cfg.debut=cfg.debut||new Date().toISOString();LS.set("edn-local",cfg);LS.set("edn-last-backup",d.exporte||new Date().toISOString());LS.del("edn-sb-sync");LDB.cache=d.docs;sbMarkAll();if(apres)apres();
     location.hash="#today";location.reload()},function(e){alert("La restauration a échoué ("+((e&&e.message)||"erreur")+").")})}
+/* Quitter GitHub (06/12/2026) : les données du dépôt sont recopiées sur cet appareil, puis la clé est oubliée.
+   La mémoire, les parcours, les réglages et les flashcards partent ensuite dans le compte ; le dépôt GitHub n'est pas modifié. */
+function ghToLocal(){if(dataMode()!=="github"||!GH.loaded)return;var n=Object.keys(GH.cache).length;
+  if(!confirm("Passer sur ton compte ? Tes "+n+" éléments du dépôt GitHub sont copiés sur cet appareil, et ta progression part dans ton compte. Ton dépôt GitHub n'est pas modifié."))return;
+  restoreLocal({app:"revisions-edn",version:1,exporte:new Date().toISOString(),nom:S.name||"",docs:JSON.parse(JSON.stringify(GH.cache))},function(){LS.del("edn-gh")})}
 function leaveLocal(){if(!confirm("Revenir à l'écran d'accueil ? Tes données restent enregistrées dans ce navigateur : tu les retrouveras avec « Commencer »."))return;LS.del("edn-local");location.hash="#today";location.reload()}
 function wipeLocal(){if(!confirm("Effacer toutes tes données de cet appareil (fiches, séries, résultats, carnet) ? Fais d'abord une sauvegarde si tu veux les garder. Si tu as un compte, tu en seras déconnecté ici ; ce qu'il garde n'est pas effacé."))return;
   if(!confirm("Dernière confirmation : tout effacer ?"))return;idbTx("readwrite",function(st){st.clear();return null}).then(function(){LS.del("edn-local");LS.del("edn-last-backup");LS.del("edn-sb");LS.del("edn-sb-profil");LS.del("edn-sb-sync");LS.del("edn-sb-otp");LS.keys("edn-exam:").forEach(LS.del);LS.keys("edn-prep:").forEach(LS.del);location.hash="#today";location.reload()})}
@@ -5375,7 +5380,21 @@ function reglagesView(){if(waiting())return loadingCard();var p=prefs();var root
   var cur=p.outils||profilOutils("tout");var T=TOOLS.filter(function(t){return ["annot","erreurs","colleges","planning","flashcards"].indexOf(t[0])>=0});
   root.append(h("h2",{},"Outils"),h("section",{class:"t-card"},T.map(function(t){var on=cur[t[0]]!==false&&!!cur[t[0]];
     return h("label",{class:"t-row"},h("span",{class:"t-row-t"},t[1],h("small",{},t[2])),h("input",{type:"checkbox",class:"otog",checked:on,"aria-label":t[1],onchange:function(e){var o=Object.assign({},cur);o[t[0]]=e.target.checked;setPrefs({profil:"",outils:o})}}))})));
-  root.append(h("p",{class:"small muted"},"Ces réglages sont enregistrés dans ton compte."));return root}
+  root.append(h("p",{class:"small muted"},"Ces réglages sont enregistrés dans ton compte."));
+  root.append(h("h2",{},"Mes données"),mesDonnees());return root}
+/* Mes données (06/12/2026) : sauvegarde dans un fichier, restauration, et passage du dépôt GitHub au compte. */
+function mesDonnees(){var m=dataMode();
+  function row(t,d,fn,dis){return h("button",{class:"t-row",type:"button",disabled:!!dis,onclick:fn},h("span",{class:"t-row-t"},t,h("small",{},d)),chev())}
+  var sec=h("section",{class:"t-card"});
+  if(m==="github")sec.append(
+    h("div",{class:"t-row",style:"cursor:default"},h("span",{class:"t-row-t"},"Tes données viennent de GitHub",h("small",{},GH.cfg.owner+"/"+GH.cfg.repo+". Elles ne sont pas copiées dans ton compte tant que tu restes sur GitHub."))),
+    row("Passer sur mon compte","Copie tout sur cet appareil et ta progression dans ton compte. Le dépôt GitHub reste tel quel.",ghToLocal,!GH.loaded),
+    row("Sauvegarder dans un fichier","Un fichier avec toutes tes données, à garder ou à reprendre sur un autre appareil.",exportData));
+  else if(m==="local")sec.append(
+    h("div",{class:"t-row",style:"cursor:default"},h("span",{class:"t-row-t"},"Ce qui est dans ton compte",h("small",{},"Ta mémoire des questions, tes parcours J1, J7, J30, tes réglages et tes flashcards. Tes séries, résultats, fiches personnelles et annotations restent sur cet appareil."))),
+    row("Sauvegarder dans un fichier","Toutes tes données de cet appareil. "+capital(backupText())+".",exportData),
+    row("Restaurer une sauvegarde","Remplace les données de cet appareil par celles d'un fichier de sauvegarde.",importData));
+  return sec}
 
 /* ---- Coque ---- */
 var TNAV=[["today","Accueil","home"],["fiches","Fiches","fiches"],["entrainement","Entraînement","qcm"],["suivi","Suivi","suivi"]];
