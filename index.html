@@ -845,6 +845,7 @@ mark.hl.noted::after{content:"✎";font-size:.72em;vertical-align:super;margin-l
 .land-try .soon-login{color:inherit;font-weight:600}
 .ck-new h2{margin:0 0 6px}.ck-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.7fr) minmax(0,1fr);gap:12px;margin:12px 0}
 .ck-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.ck-exp{font-weight:400;line-height:1.35}.ck-exp-bad{color:var(--bad,#b42318);font-weight:600}
 .ck-grid input{min-height:42px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:15px var(--font)}
 .ck-last{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);display:flex;flex-direction:column;gap:8px}
 .ck-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -4272,7 +4273,14 @@ function ckInvit(r){return "Tu es invité·e en avant-première sur Thalamus, la
 function ckCopy(t,key){function done(){CK.copied=key;render();setTimeout(function(){if(CK.copied===key){CK.copied="";render()}},2000)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt("Copie ce texte :",t)});else prompt("Copie ce texte :",t)}
 function ckEtat(r){if(!r.actif)return ["Désactivé","bad"];if(r.expire_le&&new Date(r.expire_le)<new Date())return ["Expiré","mid"];if(r.utilisations>=r.max_utilisations)return ["Épuisé","mid"];return ["Actif","ok"]}
+function ckExp(v){if(!v)return {ok:true,txt:"Sans date : le code reste valable jusqu'à ce que tu le désactives."};
+  var d=/^\d{4}-\d\d-\d\d$/.test(v)?new Date(v+"T23:59:59"):null;
+  if(!d||isNaN(d))return {ok:false,txt:"Date incomplète ou invalide."};
+  var t;try{t=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){t=v}
+  if(d<new Date())return {ok:false,txt:"Cette date ("+t+") est déjà passée : le code serait expiré dès sa création. Vérifie le jour, le mois et l'année."};
+  return {ok:true,txt:"Expire le "+t+" à 23:59."}}
 function ckCreate(){var F=CK.form,n=parseInt(F.max,10);if(!(n>=1&&n<=1000)){CK.ferr="Indique un nombre d'utilisations entre 1 et 1000.";render();return}
+  var ex=ckExp(F.exp);if(!ex.ok){CK.ferr=ex.txt;render();return}
   var body={note:String(F.note||"").trim().slice(0,120),max_utilisations:n};if(F.exp)body.expire_le=new Date(F.exp+"T23:59:59").toISOString();
   CK.busy=true;CK.ferr="";render();
   sbApi("/rest/v1/codes_acces",{method:"POST",body:body,prefer:"return=representation"}).then(function(r){CK.busy=false;CK.last=(r&&r[0])||null;CK.form={note:"",max:"1",exp:""};if(CK.last)CK.rows=[CK.last].concat(CK.rows);render()},
@@ -4285,12 +4293,14 @@ function ckShare(r){var k=r.code;return h("div",{class:"ck-share"},h("code",{cla
 function ckView(){ckLoad();var F=CK.form,box=h("div",{class:"ck-box"});
   var note=h("input",{type:"text",maxlength:"120",placeholder:"Ex. : Léa (Lyon Est), groupe D4 Nantes",oninput:function(e){F.note=e.target.value}});note.value=F.note;
   var max=h("input",{type:"number",min:"1",max:"1000",inputmode:"numeric",oninput:function(e){F.max=e.target.value}});max.value=F.max;
-  var exp=h("input",{type:"date",oninput:function(e){F.exp=e.target.value}});exp.value=F.exp;
+  var expInfo=h("span",{class:"ck-exp small"}),go=h("button",{class:"btn navy",type:"button",disabled:CK.busy,onclick:ckCreate},CK.busy?"Création…":"Créer le code");
+  function expPaint(){var x=ckExp(F.exp);expInfo.textContent=x.txt;expInfo.className="ck-exp small"+(x.ok?" muted":" ck-exp-bad");go.disabled=CK.busy||!x.ok}
+  var exp=h("input",{type:"date",min:today(),oninput:function(e){F.exp=e.target.value;expPaint()},onchange:function(e){F.exp=e.target.value;expPaint()}});exp.value=F.exp;expPaint();
   box.append(h("div",{class:"card pad ck-new"},h("h2",{},"Créer un code"),
     h("p",{class:"small muted"},"Un code par personne (1 utilisation), ou un code de groupe à plusieurs utilisations. Il est tiré au hasard, et tu peux le désactiver à tout moment. Seules les inscriptions avec un code valable créent un compte ; les comptes existants gardent leur accès."),
-    h("div",{class:"ck-grid"},h("label",{},h("span",{},"Pour qui"),note),h("label",{},h("span",{},"Utilisations"),max),h("label",{},h("span",{},"Expire le (facultatif)"),exp)),
+    h("div",{class:"ck-grid"},h("label",{},h("span",{},"Pour qui"),note),h("label",{},h("span",{},"Utilisations"),max),h("label",{},h("span",{},"Expire le (facultatif)"),exp,expInfo)),
     CK.ferr?h("div",{class:"err",role:"alert"},CK.ferr):null,
-    h("div",{},h("button",{class:"btn navy",type:"button",disabled:CK.busy,onclick:ckCreate},CK.busy?"Création…":"Créer le code")),
+    h("div",{},go),
     CK.last?h("div",{class:"ck-last"},h("b",{},"Code créé"+(CK.last.note?" pour "+CK.last.note:"")+" : "),ckShare(CK.last)):null));
   if(CK.state==="err")return box.append(h("div",{class:"card pad",style:"margin-top:12px"},"Les codes n'ont pas pu être chargés ("+CK.err+").")),box;
   if(CK.state!=="ok")return box.append(h("div",{class:"empty"},"Chargement des codes…")),box;
