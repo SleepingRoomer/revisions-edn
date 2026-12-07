@@ -1200,6 +1200,21 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 
 /* Suivi */
 .t-flex{display:flex;flex-wrap:wrap;gap:16px}
+.bdg-row{display:flex;flex-wrap:wrap;gap:12px 10px;margin:0;padding:0;list-style:none}
+.bdg{width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.bdg .md{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1;border:2px dashed var(--line-strong);color:var(--ink-3);background:var(--surface-2)}
+.bdg.on .md{background:var(--bar);border:3px solid var(--silver);color:#fff;box-shadow:0 0 0 3px var(--sky)}
+.bdg.next .md{border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
+.bdg small{font-size:12px;line-height:1.25;color:var(--ink-2)}
+.bdg.on small{color:var(--ink);font-weight:600}
+.bdg-bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}.bdg-bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bdg-snack{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 24px));padding:14px 14px 14px 18px;border-radius:16px;background:var(--bar);color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28)}
+.bdg-snack .md{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:3px solid var(--silver);background:#16213a}
+.bdg-snack b{display:block;font-size:15px}.bdg-snack span{font-size:14px;color:#dbe8f8}
+.bdg-snack a{color:#fff;font-weight:600;white-space:nowrap}
+.bdg-snack button{flex:none;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;width:44px;height:44px;margin-left:-6px}
+@media (max-width:860px){.bdg-snack{bottom:calc(84px + env(safe-area-inset-bottom))}}
+body.in-exam .bdg-snack{display:none}
 .t-notes{flex:3 1 380px;padding:28px 32px;display:flex;flex-direction:column;gap:10px}
 .t-notes .tbig{color:#fff;font-weight:700;font-size:44px;letter-spacing:-.02em}
 .t-notes .sub{font-size:15px;color:#dbe8f8}
@@ -1947,7 +1962,7 @@ function bqCorrection(r){var qids=(r.reponses||[]).map(function(x){return x.qid}
     S.seanceSerie=bqSerie(list);S.seanceTitre=r.titre||"";var ans={};ans.__seance={};(r.reponses||[]).forEach(function(x){ans.__seance[x.n]={choix:x.choix||"",done:true,ov:x.ov==null?null:x.ov}});
     S.exam=decorate({sids:["__seance"],mode:r.mode||"epreuve",b:0,i:0,answers:ans,elapsed:r.duree_s||0,finished:true,review:true,past:true,rid:r.id,record:r,seance:true,started:r.debut,melange:!!r.melange})}
   return examView(S.exam)}
-function bqFinish(ex){var s=gs("__seance"),jour=bqDay(),now=new Date().toISOString(),plan=LS.get("edn-seance")||{};
+function bqFinish(ex){var s=gs("__seance"),jour=bqDay(),now=new Date().toISOString(),plan=LS.get("edn-seance")||{},b0=bdgCounts();
   var rep=s.questions.map(function(x){var a=getAns(ex,"__seance",x.n);var sc=scoreA(x,a);
     return {n:x.n,qid:x._qid,v:x.v||1,type:qtype(x),choix:a.done?a.choix:"",correct:sc.correct,disc:sc.disc,pts:sc.pts,ov:a.done&&a.ov!=null?a.ov:null,objectif:x.objectif?x.objectif.code:null,rang:x.objectif?x.objectif.rang:null,validante:isValidante(x),hors_objectifs:horsObj(x)}});
   var res=bqApply(S.mem,prefs().rythme,jour,rep.map(function(x){return {qid:x.qid,code:x.objectif,pts:x.pts}}));
@@ -1957,6 +1972,7 @@ function bqFinish(ex){var s=gs("__seance"),jour=bqDay(),now=new Date().toISOStri
   var rid="seance_"+now.replace(/[^0-9]/g,"").slice(0,14);if(plan.parcours)ex.sdocs.push(tStepDoc(plan.parcours,rep,rid));
   if(plan.appr){var pid=String(plan.appr.item),pc=parcoursOf(pid);if(!pc||!pc.j0){var pd=pc?JSON.parse(JSON.stringify(pc)):{item:pid,etapes:[]};delete pd.ancien;pd.j0=today();pd.etapes=pd.etapes||[];pd.maj=now;S.parc[pid]=pd;ex.sdocs.push({p:"parcours/"+pid,d:pd});ex.sres.j0=pid}}
   ex.sdocs.push({p:"resultats/"+rid,d:{serie_id:"__seance",item:"banque",serie:"Séance",seance:true,titre:plan.titre||undefined,apprentissage:plan.appr?plan.appr.item:undefined,parcours:plan.parcours||undefined,date:now,debut:ex.started,mode:ex.mode,duree_s:Math.round(ex.elapsed),points:ex.sres.points,max:rep.length,reponses:rep,melange:ex.melange?true:undefined}});
+  var qs=bdgQids();rep.forEach(function(x){if(x.qid&&x.choix!=null&&String(x.choix)!=="")qs[x.qid]=1});bdgNote(b0,{f:startedIds().length,q:Object.keys(qs).length});
   LS.del("edn-seance");bqSave(ex);render();window.scrollTo(0,0)}
 function bqSave(ex){if(!S.db){ex.ssaved="err";ex.saveErr="base indisponible";return}ex.ssaved="saving";var chain=Promise.resolve();
   ex.sdocs.forEach(function(x){if(x.ok)return;chain=chain.then(function(){return S.db.doc(x.p).set(x.d).then(function(){x.ok=true})})});
@@ -2121,6 +2137,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else view=homeView();
   if(dataMode()==="local"&&LDB.mem)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},"Ce navigateur n'autorise pas l'enregistrement (navigation privée ?) : tout sera perdu en fermant la page. Ouvre le site dans une fenêtre normale ou un autre navigateur."),view);
   if(S.toast)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},S.toast),view);
+  if(S.badgeNew)view=h("div",{},view,bdgSnack());
   avPopup(exam);
   if(S.sig)view=h("div",{},view,sigModal());
   if(S.avis)view=h("div",{},view,avModal());
@@ -4987,6 +5004,39 @@ function parcoursOf(id){return S.parc[id]||legacyParcours(id)}
 function startedIds(){var m={};Object.keys(S.parc).forEach(function(k){if(S.parc[k]&&S.parc[k].j0)m[k]=1});
   Object.keys(S.items).forEach(function(k){var it=S.items[k];if(!it||!it.date_fiche)return;[it.num].concat(it.items_lisa||[]).concat(/^\d+$/.test(k)?[k]:[]).forEach(function(n){if(/^\d+$/.test(String(n)))m[String(+n)]=1})});
   return Object.keys(m).sort(function(a,b){return a-b})}
+
+/* ---------- Badges (07/12/2026) : paliers de fiches lues (J0) et de questions distinctes répondues, privés, visibles dans Suivi.
+   Calculés sur l'appareil à partir des parcours et des résultats. Le meilleur total atteint est gardé sur l'appareil (edn-badges-<uid>)
+   pour qu'un badge ne disparaisse pas après une remise à zéro ou un item retiré. L'annonce n'est faite qu'au moment où l'étudiant
+   franchit un palier (fiche marquée lue, séance terminée), jamais au chargement des données. */
+var BADGES={f:{titre:"Fiches lues",unite:"fiche lue",unites:"fiches lues",paliers:[1,5,10,25,50,100,200,367]},
+  q:{titre:"Questions faites",unite:"question faite",unites:"questions faites",paliers:[10,50,100,250,500,1000,2500,5000,10000]}};
+function bdgNum(n){return Number(n).toLocaleString("fr-FR")}
+function bdgKey(){var s=sbSes();return "edn-badges-"+((s&&s.uid)||"local")}
+function bdgQids(){var m={};(S.results||[]).forEach(function(r){(r.reponses||[]).forEach(function(x){if(x.choix==null||String(x.choix)==="")return;m[x.qid||(r.serie_id+"#"+x.n)]=1})});return m}
+function bdgRaw(){return {f:startedIds().length,q:Object.keys(bdgQids()).length}}
+function bdgCounts(raw){raw=raw||bdgRaw();var rec=LS.get(bdgKey())||{};var c={f:Math.max(raw.f,rec.f||0),q:Math.max(raw.q,rec.q||0)};
+  if(c.f!==(rec.f||0)||c.q!==(rec.q||0))LS.set(bdgKey(),c);return c}
+function bdgLabel(k,p){return k==="f"&&p===367?"Les 367 items":bdgNum(p)+" "+(p>1?BADGES[k].unites:BADGES[k].unite)}
+/* Compare les totaux avant et après une action et annonce les paliers franchis. */
+function bdgNote(before,raw){var after=bdgCounts(raw),got=[];
+  Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(before[k]<p&&after[k]>=p)got.push({k:k,p:p})})});
+  if(!got.length)return;S.badgeNew=got;var mark=got;setTimeout(function(){if(S.badgeNew===mark){S.badgeNew=null;render()}},10000)}
+function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var last=g[g.length-1];
+  return h("div",{class:"bdg-snack",role:"status"},h("span",{class:"md","aria-hidden":"true"},last.k==="f"&&last.p===367?"367":bdgNum(last.p)),
+    h("div",{style:"flex:1"},h("b",{},g.length>1?g.length+" nouveaux badges":"Nouveau badge"),h("span",{},g.map(function(x){return bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes badges")),
+    h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"))}
+function badgesCard(){var c=bdgCounts();var sec=h("section",{class:"t-card pad t-stack",style:"gap:22px"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline"},h("span",{class:"t-eyebrow"},"Tes badges"),h("span",{class:"small muted"},"Visibles par toi seul")));
+  Object.keys(BADGES).forEach(function(k){var B=BADGES[k],n=c[k],nx=null,prev=0;B.paliers.forEach(function(p){if(n>=p)prev=p;else if(nx==null)nx=p});var won=B.paliers.filter(function(p){return n>=p}).length;
+    var row=h("div",{class:"t-stack",style:"gap:12px"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline"},h("b",{},B.titre),h("span",{class:"small muted"},bdgNum(n)+" · "+won+" / "+B.paliers.length+" badges")),
+      h("ul",{class:"bdg-row"},B.paliers.map(function(p){var on=n>=p,isNx=p===nx;return h("li",{class:"bdg"+(on?" on":isNx?" next":""),"aria-label":bdgLabel(k,p)+(on?", obtenu":isNx?", prochain badge":", à venir")},
+        h("span",{class:"md","aria-hidden":"true"},bdgNum(p)),h("small",{"aria-hidden":"true"},k==="f"&&p===367?"tout le programme":on?"obtenu":isNx?bdgNum(n)+" / "+bdgNum(p):"à venir"))})));
+    if(nx!=null)row.append(h("div",{},h("div",{class:"bdg-bar",role:"img","aria-label":"Progression vers le prochain badge"},h("i",{style:"width:"+Math.round((n-prev)/(nx-prev)*100)+"%"})),
+      h("div",{class:"small muted",style:"margin-top:6px"},"Prochain badge : "+bdgLabel(k,nx)+", encore "+bdgNum(nx-n)+".")));
+    else row.append(h("div",{class:"small muted"},"Tous les badges de cette série sont à toi."));
+    sec.append(row)});
+  sec.append(h("p",{class:"small muted",style:"margin:0"},"Une fiche compte quand tu la marques lue. Une question compte une seule fois, même si tu la refais."));
+  return sec}
 function tNote(e){return e&&e.max?e.pts/e.max:null}
 function facteur(e){var n=tNote(e);if(n==null)return 1.5;var a=e.maxA?e.ptsA/e.maxA:n;return n>=.8&&a>=.7?2.5:n>=.6?1.5:null}
 function tPlan(id){var p=parcoursOf(id);if(!p||!p.j0)return null;var off=offsets(),E=(p.etapes||[]).slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),k=E.length,last=E[k-1],next=null;
@@ -5006,7 +5056,7 @@ function tNbQ(id,pl){var b=tBank(id);if(!b)return 0;pl=pl||tPlan(id);var nq=b.q|
 function stepColor(e){var n=tNote(e);if(n==null)return "done";return n>=.8?"ok":n>=.6?"mid":"bad"}
 function parcWrite(id,fn){if(!S.db)return Promise.reject(new Error("base indisponible"));var cur=parcoursOf(id);var d=cur?JSON.parse(JSON.stringify(cur)):{item:String(id),etapes:[]};delete d.ancien;(d.etapes||[]).forEach(function(e){delete e.ancien});fn(d);d.maj=new Date().toISOString();S.parc[id]=d;render();
   return S.db.doc("parcours/"+id).set(d).catch(function(e){toast("Ton parcours n'a pas été enregistré ("+((e&&e.message)||"erreur")+").");throw e})}
-function tMarkRead(id){parcWrite(id,function(d){d.j0=today();d.etapes=d.etapes||[]}).catch(function(){})}
+function tMarkRead(id){var b0=bdgCounts();var pr=parcWrite(id,function(d){d.j0=today();d.etapes=d.etapes||[]});bdgNote(b0);render();pr.catch(function(){})}
 function tRelu(id){var pl=tPlan(id);if(!pl||!pl.next)return;parcWrite(id,function(d){d.etapes.push({e:pl.next.lab,date:today(),relu:true})}).catch(function(){})}
 function tUndoStart(id){if(!confirm("Retirer cet item de tes révisions ? Ses résultats restent dans ton suivi."))return;parcWrite(id,function(d){d.j0=null;d.etapes=[]}).catch(function(){})}
 /* Remise à zéro de la progression d'un item (06/12/2026) : mémoire des séances (objectifs, questions) et parcours (J0, étapes).
@@ -5373,6 +5423,7 @@ function suiviTView(arg){if(arg==="detail")return suiviView();var root=h("div",{
       h("div",{class:"sub",style:"font-size:13px"},(n>1?"Tes "+n+" dernières séances.":"Ta première séance.")+" Le pointillé marque 14 / 20."))}
   var st=startedIds();
   root.append(h("div",{class:"t-flex"},notes,h("section",{class:"t-card t-rings"},ring(rangPct(st,"A"),"#213A73","Rang A"),ring(rangPct(st,"B"),"#A9C2E6","Rang B"))));
+  root.append(badgesCard());
   add(root,mosaique(st));
   var off=offsets(),cols=[{l:"J0",s:"fiche lue",n:0}].concat(off.slice(0,5).map(function(x,i){return {l:"J"+x+(i===Math.min(off.length,5)-1&&off.length>0?"":""),s:i===0?"première série":i===off.length-1?"série sans relire":"série suivante",n:0}}));
   var dT=0,dD=0;st.forEach(function(id){var pl=tPlan(id);if(!pl)return;cols[Math.min(pl.k,cols.length-1)].n++;if(pl.next){if(pl.next.due<=t)dT++;else if(pl.next.due===addDays(t,1))dD++}});
