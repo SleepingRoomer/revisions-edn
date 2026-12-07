@@ -1249,7 +1249,7 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .bdg-cortex .md.cx{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--salmon);color:var(--salmon-text);border:3px solid #fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--salmon) 40%,transparent)}
 .bdg-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .bdg-txt .ey{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#a9b6cc}
-.bdg-txt b{font-size:16px;line-height:1.3;text-wrap:balance}.bdg-txt b .nm{display:block}.bdg-snack.multi .sub a{display:block;margin-top:2px}
+.bdg-txt b{font-size:16px;line-height:1.3;text-wrap:balance}
 .bdg-txt .sub{font-size:14px;color:#dbe8f8;text-wrap:balance}
 .bdg-snack a{color:#fff;font-weight:600;white-space:nowrap}
 .bdg-snack button{flex:none;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;width:44px;height:44px;margin-left:-6px}
@@ -5141,7 +5141,11 @@ function bdgLabel(k,n){return n===BADGES[k].paliers[BADGES[k].paliers.length-1][
 function bdgNote(before,raw){var after=bdgCounts(raw),got=[];
   Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(before[k]<p[0]&&after[k]>=p[0])got.push({k:k,p:p[0]})})});
   if(!bdgCortex(before)&&bdgCortex(after))got.push({k:"c",p:0});
-  if(!got.length)return;S.bdgFresh={list:got.slice(),vu:0};var top={};got.forEach(function(x){if(!top[x.k]||x.p>top[x.k].p)top[x.k]=x});got=Object.keys(top).map(function(k){return top[k]});got.t=Date.now();S.badgeNew=got;var mark=got;setTimeout(function(){if(S.badgeNew===mark){S.badgeNew=null;render()}},10000)}
+  if(!got.length)return;S.bdgFresh={list:got.slice(),vu:0};var top={};got.forEach(function(x){if(!top[x.k]||x.p>top[x.k].p)top[x.k]=x});got=Object.keys(top).map(function(k){return top[k]});S.badgeNew=got;bdgShow()}
+/* Un relais par annonce : s'il y en a plusieurs (une voie, l'autre, puis le Cortex), ils passent l'un après l'autre, chacun avec son animation. */
+function bdgShow(){var g=S.badgeNew;if(!g||!g.length){S.badgeNew=null;return}g.t=Date.now();var cur=g[0];
+  setTimeout(function(){if(S.badgeNew===g&&g[0]===cur){bdgNext();render()}},8000)}
+function bdgNext(){var g=S.badgeNew;if(!g)return;g.shift();if(g.length)bdgShow();else S.badgeNew=null}
 function bdgMedal(k,n,cls){var last=BADGES[k].paliers[BADGES[k].paliers.length-1][0]===n;return h("span",{class:"md"+(last?" th":"")+(cls?" "+cls:""),"aria-hidden":"true"},bdgIcon(k,n,24))}
 /* Badge à deux faces : la structure devant, le nombre derrière. Il se retourne au survol (souris) ou d'un appui. */
 function bdgFlip(k,p,state,flipped){var last=BADGES[k].paliers[BADGES[k].paliers.length-1]===p;
@@ -5151,15 +5155,15 @@ function bdgFlip(k,p,state,flipped){var last=BADGES[k].paliers[BADGES[k].paliers
 /* Animation d'un badge gagné : il arrive en tournant, deux ondes et huit étincelles. Jouée seulement dans la première seconde et demie,
    pour qu'un nouveau rendu de la page ne la relance pas. */
 function bdgBurst(medal){var out=h("span",{class:"bdg-burst","aria-hidden":"true"},medal);for(var i=0;i<8;i++)out.append(h("i",{style:"--a:"+(i*45)+"deg"}));return out}
-/* Annonce : surtitre discret, nom du relais en gras (lignes équilibrées), puis le palier et le lien. */
-function bdgSnackBox(anim,medal,ey,title,sub,multi){return h("div",{class:"bdg-snack"+anim+(multi?" multi":""),role:"status"},bdgBurst(medal),
+/* Annonce : surtitre discret, nom du relais en gras (lignes équilibrées), puis le palier et le lien. Une annonce = un relais. */
+function bdgSnackBox(anim,medal,ey,title,sub){var g=S.badgeNew,more=g&&g.length>1;
+  return h("div",{class:"bdg-snack"+anim,role:"status"},bdgBurst(medal),
     h("div",{class:"bdg-txt"},h("span",{class:"ey"},ey),h("b",{},title),h("span",{class:"sub"},sub+" ",h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir ma progression"))),
-    h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"))}
-function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var anim=g.t&&Date.now()-g.t<1500?" anim":"";
-  if(g.some(function(x){return x.k==="c"}))return bdgSnackBox(anim,h("span",{class:"md cx"},tIcon("cerveau",24)),"Badge caché débloqué","Cortex","Les deux voies ont rejoint le thalamus.");
-  var last=g.filter(function(x){var P=BADGES[x.k].paliers;return x.p===P[P.length-1][0]})[0]||g[g.length-1],pl=bdgPal(last.k,last.p),th=pl===BADGES[last.k].paliers[BADGES[last.k].paliers.length-1];
-  return bdgSnackBox(anim,bdgMedal(last.k,last.p),th?"L'influx atteint le thalamus":g.length>1?g.length+" nouveaux relais":"Nouveau relais",
-    g.map(function(x){return h("span",{class:"nm"},bdgPal(x.k,x.p)[1])}),g.map(function(x){return bdgLabel(x.k,x.p)}).join(" · ")+".",g.length>1)}
+    h("button",{type:"button","aria-label":more?"Relais suivant":"Fermer",onclick:function(){bdgNext();render()}},more?"›":"×"))}
+function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var x=g[0],anim=g.t&&Date.now()-g.t<1500?" anim":"";
+  if(x.k==="c")return bdgSnackBox(anim,h("span",{class:"md cx"},tIcon("cerveau",24)),"Badge caché débloqué","Cortex","Les deux voies ont rejoint le thalamus.");
+  var P=BADGES[x.k].paliers,pl=bdgPal(x.k,x.p),th=pl===P[P.length-1];
+  return bdgSnackBox(anim,bdgMedal(x.k,x.p),th?"L'influx atteint le thalamus":"Nouveau relais",pl[1],bdgLabel(x.k,x.p)+".")}
 /* Anneaux (07/12/2026) : le logo au centre, 8 demi-anneaux autour. Moitié gauche = fiches (voie lemniscale), moitié droite = questions
    (voie spinothalamique) ; chaque relais allume un demi-anneau, de l'extérieur vers le centre ; le 9e relais, le thalamus, remplit la moitié
    du logo. Un appui sur un anneau montre à côté le badge à deux faces de ce relais. Le Cortex caché ajoute un cercle autour de tout. */
