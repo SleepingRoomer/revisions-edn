@@ -3058,17 +3058,26 @@ function icoView(it,ic){var o=objOf(it,ic.objectif);return {id:ic.id,item:it.id,
 function missingIconos(it){var have={};iconosOf(it).forEach(function(ic){if(ic.objectif)have[ic.objectif]=1});return ((it&&it.objectifs)||[]).filter(function(o){return isMediaObj(o)&&!have[o.code]})}
 /* Images d'une question ou d'un bloc, résolues dans la fiche de l'item. */
 function qImgs(o,itemId){var a=o&&(o.images||(o.image?[o.image]:[]));if(!Array.isArray(a)||!a.length)return [];
-  return a.map(function(x){if(typeof x==="string")x={ref:x};var iid=x.item||itemId;var it=S.items[iid]?Object.assign({id:iid},S.items[iid]):null;var ic=x.ref&&it?iconosOf(it,iid).filter(function(i){return i.id===x.ref})[0]:null;
+  return a.map(function(x){if(typeof x==="string")x={ref:x};var iid=x.item||itemId;var it=iid!=null?Object.assign({id:iid},S.items[iid]||{}):null;var ic=x.ref&&it?iconosOf(it,iid).filter(function(i){return i.id===x.ref})[0]:null;
     if(ic){var v=icoView(it,ic);if(x.legende)v.legende=x.legende;return v}
     if(imgKind(x.url))return {url:x.url,titre:x.titre||"",legende:x.legende||"",source_url:"",credit:x.credit||"",exigible:false,rang:""};
+    /* Image officielle d'une fiche du site pas encore chargée dans la session : on la charge, puis figures() remplace l'attente. */
+    var pf=S.fiches[iid];if(x.ref&&iid!=null&&/^O\d+$/.test(x.ref)&&!FL.files[String(iid)]&&!(pf&&Array.isArray(pf.iconographies))&&FL.state!=="off"&&!(FL.err&&FL.err[String(iid)]))return {pending:true,ref:x.ref,item:String(iid),src:x};
     return {missing:true,ref:x.ref||""}})}
+/* Charge les fiches qu'attendent des images en attente, puis rend la liste résolue. */
+function qImgsResolve(list){var ids={};list.forEach(function(g){if(g.pending)ids[g.item]=1});
+  function one(id){return (FL.index?Promise.resolve():new Promise(function(ok){var n=0;(function w(){if(FL.index||FL.state==="off"||++n>40)ok();else setTimeout(w,250)})()})).then(function(){return flLoad(id)}).catch(function(){FL.err=FL.err||{};FL.err[id]=1})}
+  return Promise.all(Object.keys(ids).map(one)).then(function(){return list.map(function(g){if(!g.pending)return g;var r=FL.files[g.item]?qImgs({images:[g.src]},g.item)[0]:null;return r&&!r.pending?r:{missing:true,ref:g.ref}})})}
 function icoTags(g){return [g.exigible?h("span",{class:"tag A",title:"Iconographie attendue par un objectif de connaissance « contenu multimédia »"},"Exigible"):null,g.rang?rangTag(g.rang):null]}
-function figures(list,reveal,small){if(!list.length)return null;return h("div",{class:"qfigs"+(small?" sm":"")},list.map(function(g,i){
+function figures(list,reveal,small){if(!list.length)return null;var box=h("div",{class:"qfigs"+(small?" sm":"")},list.map(function(g,i){
+  if(g.pending)return h("div",{class:"qfig miss small muted"},"Chargement de l'image…");
   if(g.missing)return h("div",{class:"qfig miss small muted"},"Image "+g.ref+" introuvable : elle a été retirée de la fiche.");
   var im=h("img",{alt:reveal&&g.titre?g.titre:"Iconographie "+(i+1)+" de la question",loading:"lazy",referrerpolicy:"no-referrer"});setSrc(im,g.url);
   return h("figure",{class:"qfig"},h("button",{class:"qfig-b",type:"button",title:"Agrandir l'image","aria-label":"Agrandir l'image "+(i+1),onclick:function(){lightbox(list,i,!reveal)}},im),
-    h("figcaption",{},reveal?[h("div",{class:"row wrapok",style:"gap:6px"},h("b",{},g.titre||"Iconographie"),icoTags(g)),g.legende?h("div",{class:"small"},g.legende):null,g.off?icoCredit(g):null]:h("span",{class:"small muted"},"Figure "+(i+1)+" · clique pour agrandir")))}))}
-function lightbox(list,i,hide,item){LB.on=true;LB.list=list.filter(function(g){return !g.missing});LB.i=Math.max(0,LB.list.indexOf(list[i]));LB.hide=!!hide;LB.quiz=false;LB.shown={};LB.item=item||null;lbRender()}
+    h("figcaption",{},reveal?[h("div",{class:"row wrapok",style:"gap:6px"},h("b",{},g.titre||"Iconographie"),icoTags(g)),g.legende?h("div",{class:"small"},g.legende):null,g.off?icoCredit(g):null]:h("span",{class:"small muted"},"Figure "+(i+1)+" · clique pour agrandir")))}));
+  if(list.some(function(g){return g.pending}))qImgsResolve(list).then(function(l2){if(box.isConnected)box.replaceWith(figures(l2,reveal,small))});
+  return box}
+function lightbox(list,i,hide,item){LB.on=true;LB.list=list.filter(function(g){return !g.missing&&!g.pending});LB.i=Math.max(0,LB.list.indexOf(list[i]));LB.hide=!!hide;LB.quiz=false;LB.shown={};LB.item=item||null;lbRender()}
 function lbQuiz(list,item){var a=list.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}
   LB.on=true;LB.list=a;LB.i=0;LB.hide=false;LB.quiz=true;LB.shown={};LB.item=item||null;lbRender()}
 function lbClose(){LB.on=false;LB.zone=null;if(LB.el){LB.el.remove();LB.el=null}document.body.style.overflow=""}
@@ -3152,7 +3161,7 @@ function zonesOf(ic){return (ic&&Array.isArray(ic.zones)?ic.zones:[]).filter(fun
 function zpPct(v){return (Math.round(v*10000)/100)+"%"}
 function zpBox(z,cls,label){return h("div",{class:"zp-zone "+(cls||""),style:"left:"+zpPct(z.x)+";top:"+zpPct(z.y)+";width:"+zpPct(z.w)+";height:"+zpPct(z.h)},label?h("span",{},label):null)}
 /* Image d'une QZP : clic pour poser le pointeur ; à la correction, zones attendues et pointeurs. */
-function zpBoard(Q,itemId,choix,reveal,onSet,small){var g=qImgs(Q,itemId)[0];if(!g||g.missing)return h("div",{class:"qfig miss small muted",style:"margin-bottom:16px"},"L'image de cette question est introuvable : elle a été retirée de la fiche.");
+function zpBoard(Q,itemId,choix,reveal,onSet,small){var g=qImgs(Q,itemId)[0];if(g&&g.pending){qImgsResolve([g]).then(function(){render()});return h("div",{class:"qfig miss small muted",style:"margin-bottom:16px"},"Chargement de l'image…")}if(!g||g.missing)return h("div",{class:"qfig miss small muted",style:"margin-bottom:16px"},"L'image de cette question est introuvable : elle a été retirée de la fiche.");
   var T=Q.qzp.cibles,P=zpParse(choix),multi=T.length>1;var key=itemId+"|"+Q.n+"|"+(Q.enonce||"").slice(0,40);
   if(ZP.key!==key){ZP.key=key;ZP.cur=0;for(var i=0;i<T.length;i++)if(!P[i]){ZP.cur=i;break}}
   var im=h("img",{alt:reveal&&g.titre?g.titre:"Image de la question",referrerpolicy:"no-referrer",draggable:"false"});setSrc(im,g.url);
