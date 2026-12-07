@@ -20,6 +20,7 @@ def rx(forms, ci):
     alt = "|".join(re.escape(x) for x in sorted(forms, key=len, reverse=True))
     return re.compile(r"(?<![\w-])(?:" + alt + r")(?![\w-])", re.I if ci else 0)
 def scope_ok(it, o):
+    if it in o.get("ex", []): return False
     if o.get("it"): return it in o["it"]
     if o.get("sp"): return spec.get(it) in o["sp"]
     return True
@@ -39,6 +40,7 @@ for kind, rows in (("sigle", src["A"]), ("terme", src["T"])):
         if o.get("v"): e["v"] = o["v"]
         if o.get("sp"): e["sp"] = o["sp"]
         if o.get("it"): e["it"] = o["it"]
+        if o.get("ex"): e["ex"] = o["ex"]
         e["vu"] = vu[:12]; e["n"] = len(vu)
         out.append(e)
 doc = {"glossaire": 1, "maj": __import__("datetime").date.today().isoformat(), "relu": False, "entrees": out}
