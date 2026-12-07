@@ -1895,6 +1895,12 @@ function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={
     extra.sort(function(a,b){return ((a.objectif.rang==="A"?0:1)-(b.objectif.rang==="A"?0:1))||(a.id<b.id?-1:1)});
     extra=extra.concat(hors.filter(function(q){return !bqSeen(mem,q.id)}));
     extra.slice(0,room-singles.length).forEach(function(q){singles.push(q);counts.autre++})}
+  /* Remplir jusqu'au nombre demandé (« Sur un item », 07/12/2026) : quand chaque objectif a déjà sa question, d'autres questions des mêmes
+     objectifs complètent la séance, jamais vues d'abord (rang A en tête), puis les moins récemment vues. La mémoire fait la moyenne par objectif. */
+  if(opt.remplir&&singles.length<room){var pris={};singles.concat(dq).forEach(function(q){pris[q.id]=1});var rest=[];
+    Object.keys(byObj).forEach(function(c){byObj[c].forEach(function(q){if(!pris[q.id])rest.push(q)})});
+    rest.sort(function(a,b){var sa=bqSeen(mem,a.id),sb=bqSeen(mem,b.id);return ((sa?1:0)-(sb?1:0))||((sa?sa[0]:0)-(sb?sb[0]:0))||((a.objectif.rang==="A"?0:1)-(b.objectif.rang==="A"?0:1))||(a.id<b.id?-1:1)});
+    rest.slice(0,room-singles.length).forEach(function(q){singles.push(q);counts.autre++})}
   if(prog)singles=singles.map(function(q,i){return {q:q,i:i}}).sort(function(a,b){return (bqHard(a.q)-bqHard(b.q))||(a.i-b.i)}).map(function(x){return x.q});
   var rnd=bqRand(seed);for(var i=prog?0:singles.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=singles[i];singles[i]=singles[j];singles[j]=t}
   return {qs:singles.concat(dq),dossiers:dsel.map(function(x){return x.d}),counts:counts}}
@@ -5268,11 +5274,11 @@ function tLaunch(o){if(BQ.busy)return;if(BQ.state!=="on"){toast("La banque de qu
   if(seanceEnCours()&&!confirm("Une séance est déjà en cours. La remplacer par celle-ci ? Les réponses déjà données ne seront pas enregistrées."))return;
   var items=o.items.filter(function(it){return BQ.index.items[it]});if(!items.length){toast("Pas encore de questions dans la banque pour cet item.");render();return}
   var jour=bqDay(),t=o.taille||prefs().seance.taille,opt={rang:"tous",mode:o.mode||"jour",keep:null,dossiers:o.dossiers||"auto",complete:o.complete!==false,ordre:"",filtre:false};
-  if(o.reglages)opt=bqOpt();else if(o.types){var f=bqFiltre(false);opt.keep=f.keep;opt.dossiers=f.dossiers;opt.mixte=f.mixte;opt.filtre=f.filtre}
+  if(o.reglages)opt=bqOpt();else if(o.types){var f=bqFiltre(!!o.rang);opt.remplir=!!o.rang;opt.keep=f.keep;opt.dossiers=f.dossiers;opt.mixte=f.mixte;opt.filtre=f.filtre}
   var cands=bqCands(BQ.index,S.mem,items,jour,opt);var load=items.length<=6?items:bqPlan(cands,items,opt.filtre?Math.max(t*4,40):t,jour);BQ.busy=true;render();
   bqLoad(load).then(function(){var files={};load.forEach(function(it){if(BQ.files[it])files[it]=BQ.files[it]});
     var sel=bqCompose(files,S.mem,cands,jour,t,(jour*1000+Date.now()%1000)|0,opt);BQ.busy=false;
-    if(!sel.qs.length){toast(o.reglages&&(opt.filtre||opt.mode!=="jour")?"Aucune question ne correspond à tes réglages pour l'instant ("+bqResume()+"). Élargis le rang, les types ou le mode.":opt.filtre?"Aucune question de ce type à proposer pour l'instant ("+bqTypesLabel()+"). Ajoute d'autres types de questions.":o.vide||"Aucune question à proposer pour l'instant.");render();return}
+    if(!sel.qs.length){toast(o.reglages&&(opt.filtre||opt.mode!=="jour")?"Aucune question ne correspond à tes réglages pour l'instant ("+bqResume()+"). Élargis le rang, les types ou le mode.":opt.filtre?"Aucune question ne correspond à tes réglages pour cet item ("+[o.rang&&prefs().seance.rang!=="tous"?bqLabel(BQ_RANGS,prefs().seance.rang):null,bqTypesLabel()||null].filter(Boolean).join(" · ")+"). Élargis le rang ou les types de questions.":o.vide||"Aucune question à proposer pour l'instant.");render();return}
     LS.del(examKey(["__seance"]));LS.set("edn-seance",{jour:jour,qids:sel.qs.map(function(q){return q.id}),parcours:o.parcours||null,mode:o.examMode||null,titre:o.titre||null});S.exam=null;S.seanceSerie=null;go("#epreuve/__seance")},
   function(e){BQ.busy=false;toast("La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
 function tStepLaunch(id){var pl=tPlan(id);if(!pl||!pl.next)return;tLaunch({items:[id],taille:tNbQ(id,pl),mode:"intensif",parcours:{item:id,etape:pl.next.lab},titre:"Item "+id+" · "+pl.next.lab})}
@@ -5418,7 +5424,7 @@ function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprRe
     h("div",{class:"row wrapok",style:"gap:10px"},opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seulement"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
 function apprEnCours(id){var sv=seanceEnCours();return sv&&sv.appr&&String(sv.appr.item)===String(id)?sv:null}
 function apprOpen(id){S.apprPick=String(id);go("#fiche/"+encodeURIComponent(id))}
-function tItemLaunch(id){var ty=bqTypesLabel();tLaunch({items:[id],taille:prefs().seance.taille,mode:"intensif",types:true,titre:"Item "+id+" · entraînement"+(ty?" · "+ty:"")})}
+function tItemLaunch(id){var R=prefs().seance.rang,ty=[R!=="tous"?bqLabel(BQ_RANGS,R):null,bqTypesLabel()||null].filter(Boolean).join(" · ");tLaunch({items:[id],taille:prefs().seance.taille,mode:"intensif",types:true,rang:true,titre:"Item "+id+" · entraînement"+(ty?" · "+ty:"")})}
 function poolIds(){var s=startedIds().filter(function(it){return BQ.index&&BQ.index.items[it]});return s.length?s:(BQ.index?Object.keys(BQ.index.items):[])}
 /* Items de la séance du jour : ceux cochés dans « Régler la séance du jour », sinon les items commencés ; en mode intensif ou apprentissage, les items ciblés s'il y en a. */
 function tDayItems(){var z=prefs().seance,all=z.items&&bqItems().length?bqItems():poolIds();
@@ -5566,8 +5572,13 @@ function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="a
     (function(){var res=bqResume();return res?h("p",{class:"t-hero-reg"},"Réglée : "+res+" · ",h("a",{href:"#seance"},"modifier")):null})(),modePicker(),
     h("div",{class:"t-hero-go"},sv?h("a",{class:"t-btn light",href:"#epreuve/__seance"},"Reprendre la séance en cours"):h("button",{class:"t-btn light",disabled:BQ.busy||BQ.state!=="on",onclick:tDayLaunch},BQ.busy?"Préparation…":"Commencer"))),
     h("div",{class:"t-hero-ill","aria-hidden":"true"},svg(ILL_REV))));
+  /* Nombre de questions et rang réglables ici (retour de bêta, 07/12/2026) : ils valent pour la séance du jour et « Sur un item ». */
+  var z0=prefs().seance;
   root.append(h("section",{class:"t-card t-types"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Personnaliser l'entraînement"),h("span",{class:"small muted"},"Pour la séance du jour et « Sur un item »")),
-    h("div",{class:"t-types-b"},bqTypePicker(),h("p",{class:"small muted"},bqTypesAide(true)))));
+    h("div",{class:"t-types-b"},h("div",{class:"bq-pick",style:"margin-bottom:10px"},
+        h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Questions"),bqSizePicker()),
+        h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Rang"),bqChips("Rang",BQ_RANGS,z0.rang,"rang"))),
+      bqTypePicker(),h("p",{class:"small muted"},bqTypesAide(true)))));
   var nl=lacunes(),cc=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0};var nc=cc.question+cc.proposition+cc.item;
   function opt(k,t,s,on){return h(on.href?"a":"button",{class:"t-row",href:on.href||null,type:on.href?null:"button",disabled:on.dis||null,onclick:on.fn||null},h("span",{class:"t-picto"},tIcon(k,24)),h("span",{class:"t-row-t"},t,h("small",{},s)),chev())}
   root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Ou choisis toi-même")),
@@ -5578,7 +5589,7 @@ function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="a
     opt("carnet","Épreuve blanche","Dans les conditions des EDN, chronométrée : 60 questions",{fn:tMockLaunch,dis:BQ.busy||BQ.state!=="on"})));
   var rs=recentSeances(6);if(rs.length)root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Dernières séances")),rs.map(function(r){
     return h("a",{class:"t-row",href:"#correction/"+encodeURIComponent(r.id)},h("span",{class:"t-row-t"},seanceName(r),h("small",{},relDay(r.date)+" · "+plural(r.max,"question"))),h("span",{class:"t-score"},sur20(r.points,r.max)),chev())})));
-  root.append(h("p",{class:"small muted"},h("a",{href:"#seance"},"Régler la séance du jour en détail"),"  (mode, rang, types, items) : la séance du jour les suit"));
+  root.append(h("p",{class:"small muted"},h("a",{href:"#seance"},"Régler la séance du jour en détail"),"  (mode, items) : la séance du jour les suit"));
   return root}
 function itemPickView(appr){var root=h("div",{class:"t-stack"});root.append(appr?tHead("Synapse","Choisis l'item : pour chaque objectif de connaissance, tu lis le bloc de la fiche qui le traite, puis tu réponds à ses questions.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")):tHead("Sur un item","Choisis l'item : la plateforme pose ses questions, les objectifs les plus fragiles d'abord.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")));
   if(appr)root.append(synExplain());if(BQ.state!=="on"||!PROG)return root.append(loadingCard()),root;var ids=progIds().filter(function(id){return tBank(id)&&(!appr||tHasFiche(id))});var st={};startedIds().forEach(function(k){st[k]=1});ids.sort(function(a,b){return (st[b]?1:0)-(st[a]?1:0)||a-b});
