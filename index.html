@@ -5150,11 +5150,11 @@ function bdgFlip(k,p,state,flipped){var last=BADGES[k].paliers[BADGES[k].paliers
 function bdgBurst(medal){var out=h("span",{class:"bdg-burst","aria-hidden":"true"},medal);for(var i=0;i<8;i++)out.append(h("i",{style:"--a:"+(i*45)+"deg"}));return out}
 function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var anim=g.t&&Date.now()-g.t<1500?" anim":"";
   if(g.some(function(x){return x.k==="c"}))return h("div",{class:"bdg-snack"+anim,role:"status"},bdgBurst(h("span",{class:"md cx"},tIcon("cerveau",24))),
-    h("div",{style:"flex:1"},h("b",{},"Badge caché débloqué : Cortex"),h("span",{},"Les deux voies ont rejoint le thalamus, l'information arrive au cortex. "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
+    h("div",{style:"flex:1"},h("b",{},"Badge caché débloqué : Cortex"),h("span",{},"Les deux voies ont rejoint le thalamus, l'information arrive au cortex. "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir ma progression")),
     h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"));var last=g.filter(function(x){var P=BADGES[x.k].paliers;return x.p===P[P.length-1][0]})[0]||g[g.length-1],pl=bdgPal(last.k,last.p),th=pl===BADGES[last.k].paliers[BADGES[last.k].paliers.length-1];
   return h("div",{class:"bdg-snack"+anim,role:"status"},bdgBurst(bdgMedal(last.k,last.p)),
     h("div",{style:"flex:1"},h("b",{},th?"L'influx atteint le thalamus !":g.length>1?g.length+" nouveaux relais":"Nouveau relais : "+pl[1]),
-      h("span",{},g.map(function(x){return (g.length>1?bdgPal(x.k,x.p)[1]+", ":"")+bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
+      h("span",{},g.map(function(x){return (g.length>1?bdgPal(x.k,x.p)[1]+", ":"")+bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir ma progression")),
     h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"))}
 /* Anneaux (07/12/2026) : le logo au centre, 8 demi-anneaux autour. Moitié gauche = fiches (voie lemniscale), moitié droite = questions
    (voie spinothalamique) ; chaque relais allume un demi-anneau, de l'extérieur vers le centre ; le 9e relais, le thalamus, remplit la moitié
