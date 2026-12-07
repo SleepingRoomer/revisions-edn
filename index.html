@@ -5159,7 +5159,7 @@ function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},sel
     el.addEventListener("click",pick);el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})});
   var side=h("div",{class:"bdg-side"});
   Object.keys(BADGES).forEach(function(k){var P=BADGES[k].paliers,n=c[k],w=P.filter(function(q){return n>=q[0]}).length,nx=P[w],prev=w?P[w-1][0]:0;
-    side.append(h("div",{class:"bdg-leg"},h("div",{class:"row",style:"gap:8px;align-items:center"},h("i",{style:"background:"+BDG_COL[k]}),h("b",{},BADGES[k].sous),h("span",{class:"small muted",style:"margin-left:auto"},bdgNum(n)+" · "+w+" / "+P.length)),
+    side.append(h("div",{class:"bdg-leg"},h("div",{class:"row",style:"gap:8px;align-items:center"},h("i",{style:"background:"+BDG_COL[k]}),h("b",{},BADGES[k].sous),h("span",{class:"small muted",style:"margin-left:auto"},bdgNum(n))),
       h("div",{class:"bdg-bar",role:"img","aria-label":nx?"Progression vers "+nx[1]:"Thalamus atteint"},h("i",{style:"background:"+BDG_COL[k]+";width:"+(nx?Math.round((n-prev)/(nx[0]-prev)*100):100)+"%"})),
       h("div",{class:"small muted"},nx?"Prochain relais : "+nx[1]+", encore "+bdgNum(nx[0]-n)+".":"L'influx est arrivé au thalamus.")))});
   side.append(h("p",{class:"small muted",style:"margin:0"},"Appuie sur un anneau pour retrouver son badge plus bas."));
@@ -5167,7 +5167,7 @@ function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},sel
   /* Le détail, comme avant : une colonne par voie, le thalamus en haut, badges à deux faces. */
   var cols=h("div",{class:"bdg-voies"});
   Object.keys(BADGES).forEach(function(k){var B=BADGES[k],n=c[k],nx=null;B.paliers.forEach(function(p){if(n<p[0]&&nx==null)nx=p[0]});var won=B.paliers.filter(function(p){return n>=p[0]}).length;if(nx==null)both++;
-    var col=h("div",{class:"bdg-voie"},h("div",{},h("b",{},h("i",{class:"bdg-dot",style:"background:"+BDG_COL[k]}),B.titre),h("div",{class:"small muted"},B.sous+" : "+bdgNum(n)+" · "+won+" / "+B.paliers.length+" relais")));
+    var col=h("div",{class:"bdg-voie"},h("div",{},h("b",{},h("i",{class:"bdg-dot",style:"background:"+BDG_COL[k]}),B.titre),h("div",{class:"small muted"},B.sous+" : "+bdgNum(n))));
     col.append(h("ol",{class:"bdg-path"},B.paliers.map(function(p,i){return [p,i]}).reverse().map(function(x){var p=x[0],i=x[1],on=n>=p[0],isNx=p[0]===nx,isSel=!!sel&&sel.k===k&&sel.i===i;
       return h("li",{id:"bdg-"+k+"-"+i,class:(on?"on":isNx?"next":"")+(isSel?" sel flip":"")},bdgFlip(k,p,on?"atteint":isNx?"prochain relais":"à venir",isSel),h("div",{class:"tx"},h("b",{},p[1]),h("small",{},on?bdgLabel(k,p[0])+(dates[k+p[0]]?" · "+fdate(dates[k+p[0]],{day:"numeric",month:"short"}):""):isNx?bdgNum(n)+" / "+bdgLabel(k,p[0]):bdgLabel(k,p[0]))),
         h("span",{class:"sr"},on?" (atteint)":isNx?" (prochain relais)":" (à venir)"))})));
