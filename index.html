@@ -990,6 +990,7 @@ body.fiche-full .ttop,body.fiche-full .bnav,body.fiche-full .foot{display:none!i
 .t-picto.lg{width:52px;height:52px;border-radius:16px}
 .t-picto.xl{width:64px;height:64px;border-radius:19px}
 .t-picto.mute{background:var(--surface-2);color:var(--ink-3)}
+.t-types-b{padding:0 24px 18px}.t-types-b p{margin:10px 0 0}
 .t-sec-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;padding:16px 24px}
 .t-row{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 24px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font-family:inherit;cursor:pointer}
 a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
@@ -1255,7 +1256,7 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
   .t-hero{padding:26px 24px}
   .t-hero .tbig{color:#fff;font-size:30px}
   .t-notes .tbig{color:#fff;font-size:36px}
-  .t-row,.t-cont,.t-sec-h{padding-left:18px;padding-right:18px}
+  .t-row,.t-cont,.t-sec-h,.t-types-b{padding-left:18px;padding-right:18px}
   .t-marks{gap:8px 20px}
   .t-spaces.compact .t-space>svg{display:none}
   .t-spaces.compact{gap:12px}
@@ -1780,7 +1781,7 @@ function bqUsage(mode){return mode==="apprentissage"?{exclure:null,prefere:"appr
 function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={},doss=[],hors=[],byId={},keep=opt.keep||null,dmode=opt.dossiers||"auto",U=bqUsage(opt.mode);
   Object.keys(files).forEach(function(it){var f=files[it];(f.questions||[]).forEach(function(q){if(q.retiree)return;byId[q.id]=q;if(q.dossier||(keep&&!keep(q))||(U.exclure&&q.usage===U.exclure))return;
       if(q.objectif)(byObj[q.objectif.code]=byObj[q.objectif.code]||[]).push(q);else hors.push(q)});
-    (f.dossiers||[]).forEach(function(d){if(dmode==="aucun"||(dmode!=="auto"&&d.type!==dmode))return;var qs=(d.questions||[]).map(function(id){return byId[id]}).filter(Boolean);if(U.exclure&&qs.some(function(q){return q.usage===U.exclure}))return;if(qs.length&&qs.length===d.questions.length)doss.push({d:d,qs:qs})})});
+    (f.dossiers||[]).forEach(function(d){if(dmode==="aucun"||(dmode!=="auto"&&[].concat(dmode).indexOf(d.type)<0))return;var qs=(d.questions||[]).map(function(id){return byId[id]}).filter(Boolean);if(U.exclure&&qs.some(function(q){return q.usage===U.exclure}))return;if(qs.length&&qs.length===d.questions.length)doss.push({d:d,qs:qs})})});
   var cls={};cands.forEach(function(c){cls[c.code]=c.cls==="ok"?"autre":c.cls});var covered={},counts={rate:0,du:0,nouveau:0,autre:0};
   var dsel=[],dq=[],singles=[];
   function dscore(x){var s0=bqSeen(mem,x.qs[0].id);if(s0&&jour-s0[0]<7)return 0;var sc=0;
@@ -1789,14 +1790,14 @@ function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={
   function addDossiers(maxN,maxQ){while(dsel.length<maxN){var best=null;doss.forEach(function(x){if(dsel.indexOf(x)>=0||x.qs.length>maxQ-dq.length-singles.length)return;var sc=dscore(x);if(sc>=2&&(!best||sc>best.sc))best={sc:sc,x:x}});
       if(!best)break;dsel.push(best.x);best.x.qs.forEach(function(q){dq.push(q);var c=q.objectif&&q.objectif.code;if(c&&!covered[c]){covered[c]=1;counts[cls[c]||"autre"]++}else counts.autre++})}}
   var prog=opt.ordre==="difficulte";
-  if(dmode!=="auto")addDossiers(99,taille);else if(taille>=10&&!prog)addDossiers(taille>=30?2:1,Math.floor(taille/2));
+  if(dmode!=="auto"&&!opt.mixte)addDossiers(99,taille);else if(taille>=10&&!prog)addDossiers(taille>=30?2:1,Math.floor(taille/2));
   function choose(qs){var un=qs.filter(function(q){return !bqSeen(mem,q.id)});
     if(U.prefere){var pr=un.filter(function(q){return q.usage===U.prefere});if(pr.length)un=pr}
     if(un.length)return prog?un.slice().sort(function(a,b){return bqHard(a)-bqHard(b)})[0]:un[0];
     return qs.slice().sort(function(a,b){return bqSeen(mem,a.id)[0]-bqSeen(mem,b.id)[0]})[0]}
   cands.forEach(function(c){if(singles.length+dq.length>=taille||covered[c.code]||!byObj[c.code])return;
     if(prog&&c.cls==="ok"&&!byObj[c.code].some(function(q){return !bqSeen(mem,q.id)}))return;covered[c.code]=1;singles.push(choose(byObj[c.code]));counts[cls[c.code]]++});
-  if(singles.length+dq.length<taille&&dmode==="auto"&&!keep)addDossiers(9,taille);
+  if(singles.length+dq.length<taille&&((dmode==="auto"&&!keep)||opt.mixte))addDossiers(9,taille);
   var room=taille-dq.length;
   if(singles.length<room&&opt.complete!==false){var extra=[];Object.keys(byObj).forEach(function(c){if(covered[c]||cls[c])return;var un=byObj[c].filter(function(q){return !bqSeen(mem,q.id)});if(un.length)extra.push(un[0])});
     extra.sort(function(a,b){return ((a.objectif.rang==="A"?0:1)-(b.objectif.rang==="A"?0:1))||(a.id<b.id?-1:1)});
@@ -1867,16 +1868,36 @@ function bqFiches(){var m={};Object.keys(S.items).forEach(function(id){var it=S.
 function bqItems(){if(!BQ.index)return [];var p=prefs().seance.items||bqFiches();return p.map(String).filter(function(it,i,a){return BQ.index.items[it]&&a.indexOf(it)===i}).sort(function(a,b){return a-b})}
 var BQ_MODES=[["jour","Révision du jour","Les objectifs ratés, ceux dont l'échéance est arrivée, puis les nouveaux."],["lacunes","Mes lacunes","Seulement les objectifs ratés ou fragiles, les plus faibles d'abord, sans attendre leur échéance."],["intensif","Dernière ligne droite","Avant un examen : tout le programme des items choisis, les points faibles d'abord, puis le reste."],["apprentissage","Apprentissage","Pour découvrir un item : chaque séance va du plus simple au plus poussé (rang A et questions simples d'abord, puis rang B, puis dossiers), et propose des questions nouvelles tant qu'il en reste. La difficulté est estimée d'après le rang et le format."]];
 var BQ_RANGS=[["tous","Tous les rangs"],["A","Rang A"],["B","Rang B"],["valid","Rang A validants"]];
-var BQ_FORMATS=[["tous","Tous les formats"],["QRU","QRU"],["QRM","QRM"],["QRP","QRP"],["QROC","QROC"],["TCS","TCS"],["DP","Dossiers progressifs"],["KFP","KFP"]];
+/* Types de questions (07/12) : sélection multiple, vide = tous. SQI = les questions isolées (QRU, QRM, QRP, QROC) ; DP, KFP et TCS sont des dossiers, tirés en entier. */
+var BQ_SQI=["QRU","QRM","QRP","QROC"],BQ_DOSS=["DP","KFP","TCS"],BQ_TYPES=BQ_SQI.concat(BQ_DOSS);
+var BQ_TYPE_AIDE={SQI:"Situations de questions isolées : QRU, QRM, QRP et QROC",QRU:"Question à réponse unique",QRM:"Question à réponses multiples",QRP:"Question à nombre de réponses précisé",QROC:"Question à réponse ouverte et courte",DP:"Dossiers progressifs",KFP:"Key features problems",TCS:"Tests de concordance de script"};
+function bqTypes(){return (prefs().seance.formats||[]).slice()}
+function bqHas(a,l){return l.every(function(x){return a.indexOf(x)>=0})}
+function bqTypesSet(a){a=BQ_TYPES.filter(function(x){return a.indexOf(x)>=0});bqSetPref({formats:a.length===BQ_TYPES.length?[]:a,format:null})}
+function bqTypesLabel(a){a=a||bqTypes();if(!a.length)return "";var sqi=bqHas(a,BQ_SQI);return (sqi?["SQI"]:[]).concat(a.filter(function(x){return !sqi||BQ_SQI.indexOf(x)<0})).join(", ")}
+function bqTypeChips(){var a=bqTypes(),sqi=bqHas(a,BQ_SQI);
+  function chip(k,lab,on,fn){return h("button",{class:"chip",type:"button","aria-pressed":String(on),title:BQ_TYPE_AIDE[k]||null,onclick:fn},lab)}
+  return h("div",{class:"chips",role:"group","aria-label":"Types de questions"},
+    chip("tous","Tous",!a.length,function(){bqTypesSet([])}),
+    chip("SQI","SQI",!!a.length&&sqi,function(){bqTypesSet(sqi?a.filter(function(x){return BQ_SQI.indexOf(x)<0}):a.concat(BQ_SQI))}),
+    BQ_TYPES.map(function(k){var on=a.indexOf(k)>=0;return chip(k,k,on,function(){bqTypesSet(on?a.filter(function(x){return x!==k}):a.concat([k]))})}))}
+function bqTypesAide(withRang){var a=bqTypes(),iso=a.filter(function(x){return BQ_SQI.indexOf(x)>=0}),dos=a.filter(function(x){return BQ_DOSS.indexOf(x)>=0}),R=withRang?prefs().seance.rang:"tous";
+  if(!a.length)return R==="tous"?"Tous les types des épreuves, avec un dossier par séance.":"Questions isolées seulement, à cause du filtre de rang : pas de dossier.";
+  if(!iso.length)return "La séance n'est faite que de dossiers ("+dos.join(", ")+"), tirés en entier.";
+  if(!dos.length)return "Questions isolées seulement ("+iso.join(", ")+") : pas de dossier.";
+  return "Des questions isolées ("+iso.join(", ")+"), et un dossier ("+dos.join(", ")+") à partir de 10 questions, deux à partir de 30."}
+/* Filtre de type (et de rang si demandé) traduit pour le moteur : keep pour les questions isolées, dossiers = "auto", "aucun" ou la liste des types de dossier. */
+function bqFiltre(withRang){var z=prefs().seance,F=bqTypes(),R=withRang?z.rang:"tous";var iso=F.filter(function(x){return BQ_SQI.indexOf(x)>=0}),dos=F.filter(function(x){return BQ_DOSS.indexOf(x)>=0});
+  function keep(q){if(F.length){if(!iso.length)return false;var t=qtype(q);if(t==="QRPL")t="QRP";if(iso.indexOf(t)<0)return false}
+    if(R==="valid"&&!isValidante(q))return false;if((R==="A"||R==="B")&&(!q.objectif||q.objectif.rang!==R))return false;return true}
+  var filtre=F.length>0||R!=="tous";
+  return {keep:filtre?keep:null,dossiers:!filtre?"auto":dos.length?dos:"aucun",mixte:!!(iso.length&&dos.length),filtre:filtre}}
 function bqLabel(list,k){var x=list.filter(function(y){return y[0]===k})[0];return x?x[1]:""}
-/* Réglages de la séance traduits pour le moteur. Avec un filtre de rang ou de format, pas de dossier, sauf si le format demandé est un type de dossier. */
-function bqOpt(){var z=prefs().seance,F=z.format,R=z.rang;var isD=["DP","KFP","TCS"].indexOf(F)>=0;
-  function keep(q){var t=qtype(q);if(isD)return false;if(R==="valid"&&!isValidante(q))return false;if((R==="A"||R==="B")&&(!q.objectif||q.objectif.rang!==R))return false;
-    return F==="tous"||(F==="QRP"?(t==="QRP"||t==="QRPL"):t===F)}
-  var filtre=F!=="tous"||R!=="tous";
-  return {rang:R,mode:z.mode,keep:filtre?keep:null,dossiers:isD?F:filtre?"aucun":"auto",complete:z.mode==="jour"||z.mode==="intensif",ordre:z.mode==="apprentissage"?"difficulte":"",filtre:filtre}}
+/* Réglages de la séance traduits pour le moteur. Avec un filtre de rang, pas de dossier, sauf si un type de dossier est demandé. */
+function bqOpt(){var z=prefs().seance,f=bqFiltre(true);
+  return {rang:z.rang,mode:z.mode,keep:f.keep,dossiers:f.dossiers,mixte:f.mixte,complete:z.mode==="jour"||z.mode==="intensif",ordre:z.mode==="apprentissage"?"difficulte":"",filtre:f.filtre}}
 function bqSessionItems(){var all=bqItems(),z=prefs().seance;if((z.mode!=="intensif"&&z.mode!=="apprentissage")||!z.cible)return all;var a=all.filter(function(it){return z.cible.indexOf(it)>=0});return a.length?a:all}
-function bqResume(){var z=prefs().seance;return [z.mode!=="jour"?bqLabel(BQ_MODES,z.mode):null,z.rang!=="tous"?bqLabel(BQ_RANGS,z.rang):null,z.format!=="tous"?bqLabel(BQ_FORMATS,z.format):null].filter(Boolean).join(" · ")}
+function bqResume(){var z=prefs().seance;return [z.mode!=="jour"?bqLabel(BQ_MODES,z.mode):null,z.rang!=="tous"?bqLabel(BQ_RANGS,z.rang):null,bqTypesLabel()||null].filter(Boolean).join(" · ")}
 function bqSetPref(patch){setPrefs({seance:Object.assign({},(S.prefs||{}).seance||{},patch)})}
 function bqFind(qid){var f=BQ.files[bqFileOf(qid)];return f?(f.questions||[]).filter(function(q){return q.id===qid})[0]||null:null}
 /* Série virtuelle au format des séries du site, pour réutiliser l'écran d'épreuve tel quel. */
@@ -1985,7 +2006,7 @@ function bqView(){var root=h("div",{},h("a",{class:"t-back",href:"#entrainement"
     h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Mode"),h("div",{class:"small muted"},md[2])),bqChips("Mode",BQ_MODES,z.mode,"mode")),
     h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Nombre de questions"),h("div",{class:"small muted"},"Un raccourci ou le nombre exact, de 1 à 100.")),bqSizePicker()),
     h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Rang"),h("div",{class:"small muted"},z.rang==="valid"?"Questions de rang A en QRU, QRP ou QROC : celles qui comptent pour la note validante (seuil de 14/20).":"Limiter la séance à un rang, ou aux questions qui comptent pour la note validante.")),bqChips("Rang",BQ_RANGS,z.rang,"rang")),
-    h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Format"),h("div",{class:"small muted"},z.format==="tous"&&z.rang==="tous"?"Tous les formats des épreuves, avec un dossier par séance.":["DP","KFP","TCS"].indexOf(z.format)>=0?"La séance n'est faite que de dossiers de ce type, tirés en entier.":"Questions isolées seulement : pas de dossier avec ce filtre.")),bqChips("Format",BQ_FORMATS,z.format,"format"))));
+    h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Types de questions"),h("div",{class:"small muted"},bqTypesAide(true)+" Plusieurs choix possibles.")),bqTypeChips())));
   if(z.mode==="intensif"||z.mode==="apprentissage"){var cb=z.cible||[];
     root.append(h("h2",{},z.mode==="intensif"?"Items de l'examen":"Items à apprendre",h("span",{class:"sub"},cb.length?cb.length+" choisi"+(cb.length>1?"s":""):"tous mes items")),h("p",{class:"small muted",style:"margin:0 0 10px"},z.mode==="intensif"?"Touche les items au programme de l'examen. Sans choix, la séance porte sur tous tes items.":"Touche l'item, ou les quelques items, que tu veux apprendre. Sans choix, la séance porte sur tous tes items."),
       h("div",{class:"chips"},bqItems().map(function(it){var on=cb.indexOf(it)>=0;return h("button",{class:"chip",type:"button","aria-pressed":String(on),title:(BQ.index.items[it]||{}).titre||"",onclick:function(){var a=cb.filter(function(x){return x!==it});if(!on)a.push(it);bqSetPref({cible:a})}},"Item "+it)})))}
@@ -3349,7 +3370,7 @@ function illuRythme(r,relec,showBook){var mx=Math.log(Math.max.apply(null,r)+1.6
   return illu("",o)}
 function profilOutils(k){var p=PROFILS.filter(function(x){return x[0]===k})[0];var o={};TOOLS.forEach(function(t){o[t[0]]=!!p&&p[3].indexOf(t[0])>=0});return o}
 function prefs(){var p=S.prefs||{};var r=Array.isArray(p.rythme)&&p.rythme.length?p.rythme:[1,7,30];
-  return {profil:p.profil||"",outils:p.outils||null,rythme:r,relec:p.relec!=null?+p.relec:7,secq:[60,90,120].indexOf(+p.secq)>=0?+p.secq:90,taille:[.9,1,1.12,1.25].indexOf(+p.taille)>=0?+p.taille:1,dys:!!p.dys,theme:p.theme||"auto",seance:(function(z){var t=Math.round(+z.taille);return {items:Array.isArray(z.items)?z.items.map(String):null,taille:t>=1&&t<=100?t:20,repris:!!z.repris,rang:["A","B","valid"].indexOf(z.rang)>=0?z.rang:"tous",format:["QRU","QRM","QRP","QROC","TCS","DP","KFP"].indexOf(z.format)>=0?z.format:"tous",mode:["lacunes","intensif","apprentissage"].indexOf(z.mode)>=0?z.mode:"jour",cible:Array.isArray(z.cible)&&z.cible.length?z.cible.map(String):null}})(p.seance||{})}}
+  return {profil:p.profil||"",outils:p.outils||null,rythme:r,relec:p.relec!=null?+p.relec:7,secq:[60,90,120].indexOf(+p.secq)>=0?+p.secq:90,taille:[.9,1,1.12,1.25].indexOf(+p.taille)>=0?+p.taille:1,dys:!!p.dys,theme:p.theme||"auto",seance:(function(z){var t=Math.round(+z.taille);return {items:Array.isArray(z.items)?z.items.map(String):null,taille:t>=1&&t<=100?t:20,repris:!!z.repris,rang:["A","B","valid"].indexOf(z.rang)>=0?z.rang:"tous",formats:(function(){var ok=["QRU","QRM","QRP","QROC","DP","KFP","TCS"],a=Array.isArray(z.formats)?z.formats:ok.indexOf(z.format)>=0?[z.format]:[];a=ok.filter(function(x){return a.indexOf(x)>=0});return a.length===ok.length?[]:a})(),mode:["lacunes","intensif","apprentissage"].indexOf(z.mode)>=0?z.mode:"jour",cible:Array.isArray(z.cible)&&z.cible.length?z.cible.map(String):null}})(p.seance||{})}}
 function tool(k){if(!TOOLS.some(function(t){return t[0]===k}))return true;var o=prefs().outils;return !o||o[k]!==false}
 function secPerQ(){return prefs().secq}
 function setPrefs(patch){var p=Object.assign({},S.prefs||{},patch);S.prefs=p;applyPrefs();render();
@@ -5000,10 +5021,11 @@ function tLaunch(o){if(BQ.busy)return;if(BQ.state!=="on"){toast("La banque de qu
   if(seanceEnCours()&&!confirm("Une séance est déjà en cours. La remplacer par celle-ci ? Les réponses déjà données ne seront pas enregistrées."))return;
   var items=o.items.filter(function(it){return BQ.index.items[it]});if(!items.length){toast("Pas encore de questions dans la banque pour cet item.");render();return}
   var jour=bqDay(),t=o.taille||prefs().seance.taille,opt={rang:"tous",mode:o.mode||"jour",keep:null,dossiers:o.dossiers||"auto",complete:o.complete!==false,ordre:"",filtre:false};
-  var cands=bqCands(BQ.index,S.mem,items,jour,opt);var load=items.length<=6?items:bqPlan(cands,items,t,jour);BQ.busy=true;render();
+  if(o.types){var f=bqFiltre(false);opt.keep=f.keep;opt.dossiers=f.dossiers;opt.mixte=f.mixte;opt.filtre=f.filtre}
+  var cands=bqCands(BQ.index,S.mem,items,jour,opt);var load=items.length<=6?items:bqPlan(cands,items,opt.filtre?Math.max(t*4,40):t,jour);BQ.busy=true;render();
   bqLoad(load).then(function(){var files={};load.forEach(function(it){if(BQ.files[it])files[it]=BQ.files[it]});
     var sel=bqCompose(files,S.mem,cands,jour,t,(jour*1000+Date.now()%1000)|0,opt);BQ.busy=false;
-    if(!sel.qs.length){toast(o.vide||"Aucune question à proposer pour l'instant.");render();return}
+    if(!sel.qs.length){toast(opt.filtre?"Aucune question de ce type à proposer pour l'instant ("+bqTypesLabel()+"). Ajoute d'autres types de questions.":o.vide||"Aucune question à proposer pour l'instant.");render();return}
     LS.del(examKey(["__seance"]));LS.set("edn-seance",{jour:jour,qids:sel.qs.map(function(q){return q.id}),parcours:o.parcours||null,mode:o.examMode||null,titre:o.titre||null});S.exam=null;S.seanceSerie=null;go("#epreuve/__seance")},
   function(e){BQ.busy=false;toast("La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
 function tStepLaunch(id){var pl=tPlan(id);if(!pl||!pl.next)return;tLaunch({items:[id],taille:tNbQ(id,pl),mode:"intensif",parcours:{item:id,etape:pl.next.lab},titre:"Item "+id+" · "+pl.next.lab})}
@@ -5147,9 +5169,9 @@ function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprRe
       !ok?h("p",{class:"small muted"},"Préparation…"):pt&&pt.sans?h("p",{class:"small muted"},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null),
     h("div",{class:"row wrapok",style:"gap:10px"},opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seulement"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
 function apprOpen(id){S.apprPick=String(id);go("#fiche/"+encodeURIComponent(id))}
-function tItemLaunch(id){tLaunch({items:[id],taille:prefs().seance.taille,mode:"intensif",titre:"Item "+id+" · entraînement"})}
+function tItemLaunch(id){var ty=bqTypesLabel();tLaunch({items:[id],taille:prefs().seance.taille,mode:"intensif",types:true,titre:"Item "+id+" · entraînement"+(ty?" · "+ty:"")})}
 function poolIds(){var s=startedIds().filter(function(it){return BQ.index&&BQ.index.items[it]});return s.length?s:(BQ.index?Object.keys(BQ.index.items):[])}
-function tDayLaunch(){tLaunch({items:poolIds(),mode:"jour",titre:"Séance du jour",vide:"Tout est à jour : rien à revoir ni de nouveau pour l'instant."})}
+function tDayLaunch(){var ty=bqTypesLabel();tLaunch({items:poolIds(),mode:"jour",types:true,titre:"Séance du jour"+(ty?" · "+ty:""),vide:"Tout est à jour : rien à revoir ni de nouveau pour l'instant."})}
 function tMockLaunch(){var s=startedIds().filter(function(it){return BQ.index&&BQ.index.items[it]});tLaunch({items:s.length>=10?s:Object.keys(BQ.index.items),taille:60,mode:"intensif",examMode:"epreuve",titre:"Épreuve blanche"})}
 function tErrLaunch(){tLaunch({items:Object.keys(S.mem).filter(function(it){return BQ.index&&BQ.index.items[it]}),mode:"lacunes",complete:false,titre:"Mes erreurs",vide:"Aucune erreur à reprendre : rien de raté ni de fragile."})}
 function lacunes(){if(BQ.state!=="on")return 0;return bqCands(BQ.index,S.mem,Object.keys(S.mem).filter(function(it){return BQ.index.items[it]}),bqDay(),{mode:"lacunes"}).length}
@@ -5289,6 +5311,8 @@ function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="a
   root.append(h("section",{class:"t-hero"},h("div",{class:"grow"},h("div",{class:"t-eyebrow"},"Séance du jour"),h("div",{class:"tbig"},plural(t,"question")),h("p",{},startedIds().length?"Choisies pour toi : ce que tu dois revoir, puis du nouveau.":"Tirées de toute la banque, en attendant tes premières fiches."),modePicker(),
     h("div",{class:"t-hero-go"},sv?h("a",{class:"t-btn light",href:"#epreuve/__seance"},"Reprendre la séance en cours"):h("button",{class:"t-btn light",disabled:BQ.busy||BQ.state!=="on",onclick:tDayLaunch},BQ.busy?"Préparation…":"Commencer"))),
     h("div",{class:"t-hero-ill","aria-hidden":"true"},svg(ILL_REV))));
+  root.append(h("section",{class:"t-card t-types"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Types de questions"),h("span",{class:"small muted"},"Pour la séance du jour et « Sur un item »")),
+    h("div",{class:"t-types-b"},bqTypeChips(),h("p",{class:"small muted"},bqTypesAide(false)))));
   var nl=lacunes(),cc=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0};var nc=cc.question+cc.proposition+cc.item;
   function opt(k,t,s,on){return h(on.href?"a":"button",{class:"t-row",href:on.href||null,type:on.href?null:"button",disabled:on.dis||null,onclick:on.fn||null},h("span",{class:"t-picto"},tIcon(k,24)),h("span",{class:"t-row-t"},t,h("small",{},s)),chev())}
   root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Ou choisis toi-même")),
@@ -5299,7 +5323,7 @@ function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="a
     opt("carnet","Épreuve blanche","Dans les conditions des EDN, chronométrée : 60 questions",{fn:tMockLaunch,dis:BQ.busy||BQ.state!=="on"})));
   var rs=recentSeances(6);if(rs.length)root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Dernières séances")),rs.map(function(r){
     return h("a",{class:"t-row",href:"#correction/"+encodeURIComponent(r.id)},h("span",{class:"t-row-t"},seanceName(r),h("small",{},relDay(r.date)+" · "+plural(r.max,"question"))),h("span",{class:"t-score"},sur20(r.points,r.max)),chev())})));
-  root.append(h("p",{class:"small muted"},h("a",{href:"#seance"},"Régler la séance du jour en détail"),"  (mode, rang, format, items)"));
+  root.append(h("p",{class:"small muted"},h("a",{href:"#seance"},"Régler la séance du jour en détail"),"  (mode, rang, types, items)"));
   return root}
 function itemPickView(appr){var root=h("div",{class:"t-stack"});root.append(appr?tHead("Synapse","Choisis l'item : pour chaque objectif de connaissance, tu lis le bloc de la fiche qui le traite, puis tu réponds à ses questions.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")):tHead("Sur un item","Choisis l'item : la plateforme pose ses questions, les objectifs les plus fragiles d'abord.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")));
   if(appr)root.append(synExplain());if(BQ.state!=="on"||!PROG)return root.append(loadingCard()),root;var ids=progIds().filter(function(id){return tBank(id)&&(!appr||tHasFiche(id))});var st={};startedIds().forEach(function(k){st[k]=1});ids.sort(function(a,b){return (st[b]?1:0)-(st[a]?1:0)||a-b});
