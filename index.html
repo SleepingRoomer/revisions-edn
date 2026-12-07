@@ -2815,12 +2815,12 @@ function seanceTxt(sv){var e=seanceEtat(sv);return (sv.titre||"Séance")+" · "+
 function abandonExam(ex){LS.del(examKey(ex.sids));var back="#today";
   if(ex.seance){var pl=LS.get("edn-seance");if(pl&&pl.appr)back="#fiche/"+encodeURIComponent(pl.appr.item);else back="#entrainement";LS.del("edn-seance");S.seanceSerie=null}
   else if(ex.carnet)back="#carnet";else if(ex.essai)back="#today";
-  S.confirm=false;S.exam=null;go(back);toast("Épreuve abandonnée : rien n'a été enregistré.")}
-function abandonModal(ex){var n=doneQ(ex);
+  var se=!!ex.seance;S.confirm=false;S.exam=null;go(back);toast((se?"Séance abandonnée":"Épreuve abandonnée")+" : rien n'a été enregistré.")}
+function abandonModal(ex){var n=doneQ(ex),se=!!ex.seance;
   return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget){S.confirm=false;render()}}},h("div",{class:"modal",role:"dialog","aria-modal":"true"},
-    h("div",{class:"mh"},"Abandonner l'épreuve"),
-    h("div",{class:"mb"},n?h("span",{},"Tu as validé ",h("b",{},plural(n,"réponse")),". Elles ne seront pas enregistrées : ni note, ni suivi, ni erreurs gardées. Abandonner quand même ?"):"Aucune réponse n'est encore validée. L'épreuve sera fermée sans rien enregistrer."),
-    h("div",{class:"mf"},h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},"Continuer l'épreuve"),h("button",{class:"btn danger",onclick:function(){abandonExam(ex)}},"Abandonner"))))}
+    h("div",{class:"mh"},se?"Abandonner la séance":"Abandonner l'épreuve"),
+    h("div",{class:"mb"},n?h("span",{},"Tu as validé ",h("b",{},plural(n,"réponse")),". Elles ne seront pas enregistrées : ni note, ni suivi, ni erreurs gardées. Abandonner quand même ?"):"Aucune réponse n'est encore validée. "+(se?"La séance":"L'épreuve")+" sera fermée sans rien enregistrer."),
+    h("div",{class:"mf"},h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},se?"Continuer la séance":"Continuer l'épreuve"),h("button",{class:"btn danger",onclick:function(){abandonExam(ex)}},"Abandonner"))))}
 function confirmModal(ex){if(S.confirm==="abandon")return abandonModal(ex);var left=totalQ(ex)-doneQ(ex);
   return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget){S.confirm=false;render()}}},h("div",{class:"modal",role:"dialog","aria-modal":"true"},
     h("div",{class:"mh"},"Terminer l'épreuve"),
