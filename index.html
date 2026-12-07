@@ -1204,14 +1204,22 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .bdg-voie{display:flex;flex-direction:column;gap:14px}
 .bdg-path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .bdg-path li{position:relative;display:flex;align-items:center;gap:14px;padding:6px 0}
-.bdg-path li:not(:last-child)::after{content:"";position:absolute;left:23px;top:calc(50% + 24px);height:calc(100% - 48px + 12px);width:2px;background:var(--line-strong)}
+.bdg-path li:not(:last-child)::after{content:"";position:absolute;left:27px;top:calc(50% + 28px);height:calc(100% - 56px + 12px);width:2px;background:var(--line-strong)}
 .bdg-path li.on::after,.bdg-path li.next::after{background:var(--accent)}
-.bdg-path li.on:not(:last-child)::after{width:4px;left:22px}
-.bdg-path .md{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;line-height:1;border:2px dashed var(--line-strong);color:var(--ink-3);background:var(--surface-2);position:relative;z-index:1}
-.bdg-path li.on .md{background:var(--bar);border:3px solid var(--silver);color:#fff}
-.bdg-path li.next .md{border:2px solid var(--accent);color:var(--accent);background:var(--surface);animation:bdgPulse 2.4s ease-in-out infinite}
-.bdg-path .md.th{width:48px;height:48px}.bdg-path li:not(.on) .md.th svg{opacity:.35}
-.bdg-path li.on .md.th{background:#fff;border-color:var(--bar);box-shadow:0 0 0 4px var(--sky)}
+.bdg-path li.on:not(:last-child)::after{width:4px;left:26px}
+.bdg-path .md{flex:none;width:56px;height:56px;border-radius:50%;padding:0;border:0;background:none;cursor:pointer;perspective:320px;position:relative;z-index:1;font:inherit;color:inherit}
+.bdg-path .md .in{position:relative;display:block;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.bdg-path .md .fc,.bdg-path .md .bk{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:2px dashed var(--line-strong);color:var(--ink-3);background:var(--surface-2);font-weight:700;font-size:13.5px;line-height:1}
+.bdg-path .md .bk{transform:rotateY(180deg)}
+.bdg-path li.flip .md .in{transform:rotateY(180deg)}
+@media (hover:hover){.bdg-path li:not(.flip) .md:hover .in{transform:rotateY(180deg)}}
+.bdg-path li.on .md .fc,.bdg-path li.on .md .bk{background:var(--bar);border:3px solid var(--silver);color:#fff}
+.bdg-path li.next .md .fc,.bdg-path li.next .md .bk{border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
+.bdg-path li.next .md{animation:bdgPulse 2.4s ease-in-out infinite}
+.bdg-path li:not(.on):not(.next) .md .fc svg{opacity:.6}
+.bdg-path li:not(.on) .md.th .fc svg{opacity:.35}
+.bdg-path li.on .md.th .fc{background:#fff;border-color:var(--bar)}.bdg-path li.on .md.th{box-shadow:0 0 0 4px var(--sky)}
+@media (prefers-reduced-motion:reduce){.bdg-path .md .in{transition:none}}
 .bdg-path .tx{display:flex;flex-direction:column;min-width:0}.bdg-path .tx b{font-size:15px;font-weight:600;color:var(--ink-3)}.bdg-path .tx small{font-size:13px;color:var(--ink-3)}
 .bdg-path li.on .tx b,.bdg-path li.next .tx b{color:var(--ink)}.bdg-path li.on .tx small,.bdg-path li.next .tx small{color:var(--ink-2)}
 .bdg-path .sr,.bdg-snack .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -5031,6 +5039,25 @@ var BADGES={f:{titre:"Voie lemniscale",sous:"Fiches lues",unite:"fiche lue",unit
     paliers:[[10,"Terminaison nerveuse libre"],[50,"Fibre Aδ"],[100,"Ganglion spinal"],[250,"Corne postérieure"],[500,"Commissure blanche antérieure"],[1000,"Cordon antérolatéral"],[2500,"Bulbe"],[5000,"Mésencéphale"],[10000,"Thalamus"]]}};
 /* Badge caché « Cortex » : débloqué quand les deux voies ont atteint le thalamus. Rien ne l'annonce avant. */
 function bdgCortex(c){return Object.keys(BADGES).every(function(k){var P=BADGES[k].paliers;return c[k]>=P[P.length-1][0]})}
+/* Pictogrammes des relais (face avant des badges), tracés au trait sur 24 × 24, moelle vue en coupe face dorsale en haut. */
+var BDG_MOELLE='<ellipse cx="12" cy="12" rx="9.5" ry="7.5"/><path d="M8.5 5.2c.6 2.3 1.8 3.8 3.5 3.8s2.9-1.5 3.5-3.8M7 17.3c1-2 2.8-3.3 5-3.3s4 1.3 5 3.3M12 9v5"/>';
+var BDG_ICO={
+  "Corpuscule de Meissner":'<ellipse cx="12" cy="9" rx="4.5" ry="6"/><path d="M10.5 5.5c2.5.6 2.5 1.8 0 2.4s-2.5 1.8 0 2.4 2.5 1.8 0 2.4M12 15v7"/>',
+  "Fibre Aβ":'<path d="M2 12h20"/><rect x="4" y="8.5" width="6.5" height="7" rx="3.5"/><rect x="13.5" y="8.5" width="6.5" height="7" rx="3.5"/>',
+  "Fibre Aδ":'<path d="M2 12h20"/><rect x="3.5" y="10.5" width="4.5" height="3" rx="1.5"/><rect x="9.8" y="10.5" width="4.5" height="3" rx="1.5"/><rect x="16" y="10.5" width="4.5" height="3" rx="1.5"/>',
+  "Ganglion spinal":'<circle cx="12" cy="7" r="3.5"/><circle cx="12" cy="7" r=".8" fill="currentColor"/><path d="M12 10.5V16M2.5 16h19"/>',
+  "Cordon postérieur":BDG_MOELLE+'<path d="M10.6 5.2h2.8v3.2h-2.8z" fill="currentColor" stroke="none"/>',
+  "Corne postérieure":BDG_MOELLE+'<circle cx="8.6" cy="6.6" r="1.7" fill="currentColor" stroke="none"/><circle cx="15.4" cy="6.6" r="1.7" fill="currentColor" stroke="none"/>',
+  "Commissure blanche antérieure":BDG_MOELLE+'<path d="M9.5 15.2h5" stroke-width="3"/>',
+  "Cordon antérolatéral":BDG_MOELLE+'<path d="M18.6 13.5c-.6 1.6-1.6 2.8-3 3.6l-.9-1.6c1-.6 1.7-1.4 2-2.5z" fill="currentColor"/>',
+  "Noyaux gracile et cunéiforme":'<path d="M5 4c0 9 3 16 7 16s7-7 7-16"/><circle cx="10.4" cy="6" r="1.3"/><circle cx="13.6" cy="6" r="1.3"/><circle cx="7.4" cy="7.4" r="1.3"/><circle cx="16.6" cy="7.4" r="1.3"/>',
+  "Décussation bulbaire":'<path d="M6 3c0 8 12 10 12 18M18 3c0 8-12 10-12 18"/>',
+  "Lemnisque médial":'<path d="M9.5 3c-2.5 6 2.5 12 0 18M14.5 3c-2.5 6 2.5 12 0 18"/>',
+  "Terminaison nerveuse libre":'<path d="M12 22v-9M12 13 7.5 7.5M12 13l4.5-5.5M12 13V4M7.5 7.5 5 5.5M7.5 7.5 6.5 4M16.5 7.5 19 5.5M16.5 7.5l1-3.5"/>',
+  "Bulbe":'<path d="M6.5 3h11l-1.2 9.5C15.8 17.5 14.2 21 12 21s-3.8-3.5-4.3-8.5z"/><path d="M12 9v11M9.5 9.5c.3 3 .9 5.5 1.6 7M14.5 9.5c-.3 3-.9 5.5-1.6 7"/>',
+  "Mésencéphale":'<path d="M4 9.5C4 6 7.5 4 12 4s8 2 8 5.5c0 5-3.5 9.5-8 9.5s-8-4.5-8-9.5z"/><circle cx="12" cy="8.5" r="1.4"/><path d="M7 12.5c1.3 2 3 3 5 3s3.7-1 5-3"/>'};
+function bdgIcon(k,n,sz){var P=BADGES[k].paliers,p=null;P.forEach(function(x){if(x[0]===n)p=x});if(!p)return null;if(p===P[P.length-1])return logo(sz||26);
+  return svg('<svg width="'+(sz||24)+'" height="'+(sz||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(BDG_ICO[p[1]]||"")+'</svg>')}
 function bdgNum(n){return Number(n).toLocaleString("fr-FR")}
 function bdgQids(){var m={};(S.results||[]).forEach(function(r){(r.reponses||[]).forEach(function(x){if(x.choix==null||String(x.choix)==="")return;m[x.qid||(r.serie_id+"#"+x.n)]=1})});return m}
 function bdgMemQ(){var n=0;Object.keys(S.mem||{}).forEach(function(it){n+=Object.keys((S.mem[it]&&S.mem[it].q)||{}).length});return n}
@@ -5052,7 +5079,12 @@ function bdgNote(before,raw){var after=bdgCounts(raw),got=[];
   Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(before[k]<p[0]&&after[k]>=p[0])got.push({k:k,p:p[0]})})});
   if(!bdgCortex(before)&&bdgCortex(after))got.push({k:"c",p:0});
   if(!got.length)return;var top={};got.forEach(function(x){if(!top[x.k]||x.p>top[x.k].p)top[x.k]=x});got=Object.keys(top).map(function(k){return top[k]});S.badgeNew=got;var mark=got;setTimeout(function(){if(S.badgeNew===mark){S.badgeNew=null;render()}},10000)}
-function bdgMedal(k,n,cls){var last=BADGES[k].paliers[BADGES[k].paliers.length-1][0]===n;return h("span",{class:"md"+(last?" th":"")+(cls?" "+cls:""),"aria-hidden":"true"},last?logo(26):bdgNum(n))}
+function bdgMedal(k,n,cls){var last=BADGES[k].paliers[BADGES[k].paliers.length-1][0]===n;return h("span",{class:"md"+(last?" th":"")+(cls?" "+cls:""),"aria-hidden":"true"},bdgIcon(k,n,24))}
+/* Badge à deux faces : la structure devant, le nombre derrière. Il se retourne au survol (souris) ou d'un appui. */
+function bdgFlip(k,p,state){var last=BADGES[k].paliers[BADGES[k].paliers.length-1]===p;
+  return h("button",{type:"button",class:"md"+(last?" th":""),"aria-pressed":"false","aria-label":"Retourner le badge "+p[1]+" ("+bdgLabel(k,p[0])+", "+state+")",
+    onclick:function(e){var li=e.currentTarget.closest("li");var f=li.classList.toggle("flip");e.currentTarget.setAttribute("aria-pressed",String(f))}},
+    h("span",{class:"in","aria-hidden":"true"},h("span",{class:"fc"},bdgIcon(k,p[0],last?32:30)),h("span",{class:"bk"},bdgNum(p[0]))))}
 function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;
   if(g.some(function(x){return x.k==="c"}))return h("div",{class:"bdg-snack",role:"status"},h("span",{class:"md cx","aria-hidden":"true"},tIcon("cerveau",24)),
     h("div",{style:"flex:1"},h("b",{},"Badge caché débloqué : Cortex"),h("span",{},"Les deux voies ont rejoint le thalamus, l'information arrive au cortex. "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
@@ -5068,7 +5100,7 @@ function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},bot
     var col=h("div",{class:"bdg-voie"},h("div",{},h("b",{},B.titre),h("div",{class:"small muted"},B.sous+" : "+bdgNum(n)+" · "+won+" / "+B.paliers.length+" relais")));
     /* Le thalamus en haut, le récepteur en bas : l'influx monte. */
     col.append(h("ol",{class:"bdg-path",reversed:"reversed"},B.paliers.slice().reverse().map(function(p){var on=n>=p[0],isNx=p[0]===nx;
-      return h("li",{class:on?"on":isNx?"next":""},bdgMedal(k,p[0]),h("div",{class:"tx"},h("b",{},p[1]),h("small",{},on?bdgLabel(k,p[0])+(dates[k+p[0]]?" · "+fdate(dates[k+p[0]],{day:"numeric",month:"short"}):""):isNx?bdgNum(n)+" / "+bdgLabel(k,p[0]):bdgLabel(k,p[0]))),
+      return h("li",{class:on?"on":isNx?"next":""},bdgFlip(k,p,on?"atteint":isNx?"prochain relais":"à venir"),h("div",{class:"tx"},h("b",{},p[1]),h("small",{},on?bdgLabel(k,p[0])+(dates[k+p[0]]?" · "+fdate(dates[k+p[0]],{day:"numeric",month:"short"}):""):isNx?bdgNum(n)+" / "+bdgLabel(k,p[0]):bdgLabel(k,p[0]))),
         h("span",{class:"sr"},on?" (atteint)":isNx?" (prochain relais)":" (à venir)"))})));
     col.append(nx!=null?h("div",{class:"small muted"},"Prochain relais : "+bdgPal(k,nx)[1]+", encore "+bdgNum(nx-n)+"."):h("div",{class:"small",style:"font-weight:600"},"L'influx est arrivé au thalamus."));
     cols.append(col)});
