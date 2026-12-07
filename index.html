@@ -1219,6 +1219,10 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 @media (prefers-reduced-motion:reduce){.bdg-path li.next .md{animation:none}}
 .bdg-snack{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 24px));padding:14px 14px 14px 18px;border-radius:16px;background:var(--bar);color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28)}
 .bdg-snack .md{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:3px solid var(--silver);background:#16213a}.bdg-snack .md.th{background:#fff}
+.bdg-snack .md.cx{background:var(--salmon);color:var(--salmon-text);border-color:#fff}
+.bdg-cortex{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:var(--bar);color:#fff}
+.bdg-cortex b{font-size:18px}.bdg-cortex .small{color:#dbe8f8}
+.bdg-cortex .md.cx{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--salmon);color:var(--salmon-text);border:3px solid #fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--salmon) 40%,transparent)}
 .bdg-snack b{display:block;font-size:15px}.bdg-snack span{font-size:14px;color:#dbe8f8}
 .bdg-snack a{color:#fff;font-weight:600;white-space:nowrap}
 .bdg-snack button{flex:none;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;width:44px;height:44px;margin-left:-6px}
@@ -5025,6 +5029,8 @@ var BADGES={f:{titre:"Voie lemniscale",sous:"Fiches lues",unite:"fiche lue",unit
     paliers:[[1,"Corpuscule de Meissner"],[5,"Fibre Aβ"],[10,"Ganglion spinal"],[25,"Cordon postérieur"],[50,"Noyaux gracile et cunéiforme"],[100,"Décussation bulbaire"],[200,"Lemnisque médial"],[367,"Thalamus"]]},
   q:{titre:"Voie spinothalamique",sous:"Questions faites",unite:"question faite",unites:"questions faites",
     paliers:[[10,"Terminaison nerveuse libre"],[50,"Fibre Aδ"],[100,"Ganglion spinal"],[250,"Corne postérieure"],[500,"Commissure blanche antérieure"],[1000,"Cordon antérolatéral"],[2500,"Bulbe"],[5000,"Mésencéphale"],[10000,"Thalamus"]]}};
+/* Badge caché « Cortex » : débloqué quand les deux voies ont atteint le thalamus. Rien ne l'annonce avant. */
+function bdgCortex(c){return Object.keys(BADGES).every(function(k){var P=BADGES[k].paliers;return c[k]>=P[P.length-1][0]})}
 function bdgNum(n){return Number(n).toLocaleString("fr-FR")}
 function bdgQids(){var m={};(S.results||[]).forEach(function(r){(r.reponses||[]).forEach(function(x){if(x.choix==null||String(x.choix)==="")return;m[x.qid||(r.serie_id+"#"+x.n)]=1})});return m}
 function bdgMemQ(){var n=0;Object.keys(S.mem||{}).forEach(function(it){n+=Object.keys((S.mem[it]&&S.mem[it].q)||{}).length});return n}
@@ -5036,6 +5042,7 @@ function bdgMerge(a,b){a=a||{};b=b||{};var d={f:Math.max(a.f||0,b.f||0),q:Math.m
   d.maj=[a.maj||"",b.maj||""].sort().pop();return d}
 function bdgCounts(raw){raw=raw||bdgRaw();var cur=S.badges||{},old=bdgOld(),d=bdgMerge(cur,{f:Math.max(raw.f,old.f),q:Math.max(raw.q,old.q)}),t=today();
   Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(d[k]>=p[0]&&!d.dates[k+p[0]])d.dates[k+p[0]]=t})});
+  if(bdgCortex(d)&&!d.dates.c)d.dates.c=t;
   d.maj=cur.maj||"";if(S.db===LOCALDB&&S.got.badges&&!sbSame(d,cur)){d.maj=new Date().toISOString();S.badges=d;S.db.doc("badges/obtenus").set(d).catch(function(){})}
   return {f:d.f,q:d.q}}
 function bdgPal(k,n){var P=BADGES[k].paliers;for(var i=0;i<P.length;i++)if(P[i][0]===n)return P[i];return null}
@@ -5043,9 +5050,13 @@ function bdgLabel(k,n){return n===BADGES[k].paliers[BADGES[k].paliers.length-1][
 /* Compare les totaux avant et après une action et annonce les relais atteints. */
 function bdgNote(before,raw){var after=bdgCounts(raw),got=[];
   Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(before[k]<p[0]&&after[k]>=p[0])got.push({k:k,p:p[0]})})});
+  if(!bdgCortex(before)&&bdgCortex(after))got.push({k:"c",p:0});
   if(!got.length)return;var top={};got.forEach(function(x){if(!top[x.k]||x.p>top[x.k].p)top[x.k]=x});got=Object.keys(top).map(function(k){return top[k]});S.badgeNew=got;var mark=got;setTimeout(function(){if(S.badgeNew===mark){S.badgeNew=null;render()}},10000)}
 function bdgMedal(k,n,cls){var last=BADGES[k].paliers[BADGES[k].paliers.length-1][0]===n;return h("span",{class:"md"+(last?" th":"")+(cls?" "+cls:""),"aria-hidden":"true"},last?logo(26):bdgNum(n))}
-function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var last=g.filter(function(x){var P=BADGES[x.k].paliers;return x.p===P[P.length-1][0]})[0]||g[g.length-1],pl=bdgPal(last.k,last.p),th=pl===BADGES[last.k].paliers[BADGES[last.k].paliers.length-1];
+function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;
+  if(g.some(function(x){return x.k==="c"}))return h("div",{class:"bdg-snack",role:"status"},h("span",{class:"md cx","aria-hidden":"true"},tIcon("cerveau",24)),
+    h("div",{style:"flex:1"},h("b",{},"Badge caché débloqué : Cortex"),h("span",{},"Les deux voies ont rejoint le thalamus, l'information arrive au cortex. "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
+    h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"));var last=g.filter(function(x){var P=BADGES[x.k].paliers;return x.p===P[P.length-1][0]})[0]||g[g.length-1],pl=bdgPal(last.k,last.p),th=pl===BADGES[last.k].paliers[BADGES[last.k].paliers.length-1];
   return h("div",{class:"bdg-snack",role:"status"},bdgMedal(last.k,last.p),
     h("div",{style:"flex:1"},h("b",{},th?"L'influx atteint le thalamus !":g.length>1?g.length+" nouveaux relais":"Nouveau relais : "+pl[1]),
       h("span",{},g.map(function(x){return (g.length>1?bdgPal(x.k,x.p)[1]+", ":"")+bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
@@ -5061,6 +5072,8 @@ function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},bot
         h("span",{class:"sr"},on?" (atteint)":isNx?" (prochain relais)":" (à venir)"))})));
     col.append(nx!=null?h("div",{class:"small muted"},"Prochain relais : "+bdgPal(k,nx)[1]+", encore "+bdgNum(nx-n)+"."):h("div",{class:"small",style:"font-weight:600"},"L'influx est arrivé au thalamus."));
     cols.append(col)});
+  if(dates.c)sec.append(h("div",{class:"bdg-cortex"},h("span",{class:"md cx","aria-hidden":"true"},tIcon("cerveau",30)),
+    h("div",{},h("b",{},"Cortex"),h("div",{class:"small"},"Badge caché · débloqué le "+fdate(dates.c,{day:"numeric",month:"long",year:"numeric"})),h("div",{class:"small"},"Les deux voies ont rejoint le thalamus : l'information arrive au cortex."))));
   sec.append(cols);
   sec.append(h("p",{class:"small muted",style:"margin:0"},both===2?"Les deux voies ont rejoint le thalamus. Bravo.":"Une fiche compte quand tu la marques lue. Une question compte une seule fois, même si tu la refais. Tes relais sont gardés dans ton compte."));
   return sec}
