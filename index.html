@@ -1200,16 +1200,25 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 
 /* Suivi */
 .t-flex{display:flex;flex-wrap:wrap;gap:16px}
-.bdg-row{display:flex;flex-wrap:wrap;gap:12px 10px;margin:0;padding:0;list-style:none}
-.bdg{width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.bdg .md{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1;border:2px dashed var(--line-strong);color:var(--ink-3);background:var(--surface-2)}
-.bdg.on .md{background:var(--bar);border:3px solid var(--silver);color:#fff;box-shadow:0 0 0 3px var(--sky)}
-.bdg.next .md{border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
-.bdg small{font-size:12px;line-height:1.25;color:var(--ink-2)}
-.bdg.on small{color:var(--ink);font-weight:600}
-.bdg-bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}.bdg-bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bdg-voies{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 32px}
+.bdg-voie{display:flex;flex-direction:column;gap:14px}
+.bdg-path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.bdg-path li{position:relative;display:flex;align-items:center;gap:14px;padding:6px 0}
+.bdg-path li:not(:last-child)::after{content:"";position:absolute;left:23px;top:calc(50% + 24px);height:calc(100% - 48px + 12px);width:2px;background:var(--line-strong)}
+.bdg-path li.on::after,.bdg-path li.next::after{background:var(--accent)}
+.bdg-path li.on:not(:last-child)::after{width:4px;left:22px}
+.bdg-path .md{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;line-height:1;border:2px dashed var(--line-strong);color:var(--ink-3);background:var(--surface-2);position:relative;z-index:1}
+.bdg-path li.on .md{background:var(--bar);border:3px solid var(--silver);color:#fff}
+.bdg-path li.next .md{border:2px solid var(--accent);color:var(--accent);background:var(--surface);animation:bdgPulse 2.4s ease-in-out infinite}
+.bdg-path .md.th{width:48px;height:48px}.bdg-path li:not(.on) .md.th svg{opacity:.35}
+.bdg-path li.on .md.th{background:#fff;border-color:var(--bar);box-shadow:0 0 0 4px var(--sky)}
+.bdg-path .tx{display:flex;flex-direction:column;min-width:0}.bdg-path .tx b{font-size:15px;font-weight:600;color:var(--ink-3)}.bdg-path .tx small{font-size:13px;color:var(--ink-3)}
+.bdg-path li.on .tx b,.bdg-path li.next .tx b{color:var(--ink)}.bdg-path li.on .tx small,.bdg-path li.next .tx small{color:var(--ink-2)}
+.bdg-path .sr,.bdg-snack .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes bdgPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.bdg-path li.next .md{animation:none}}
 .bdg-snack{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 24px));padding:14px 14px 14px 18px;border-radius:16px;background:var(--bar);color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28)}
-.bdg-snack .md{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:3px solid var(--silver);background:#16213a}
+.bdg-snack .md{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:3px solid var(--silver);background:#16213a}.bdg-snack .md.th{background:#fff}
 .bdg-snack b{display:block;font-size:15px}.bdg-snack span{font-size:14px;color:#dbe8f8}
 .bdg-snack a{color:#fff;font-weight:600;white-space:nowrap}
 .bdg-snack button{flex:none;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;width:44px;height:44px;margin-left:-6px}
@@ -3950,7 +3959,7 @@ function backupText(){var a=backupAge();return a==null?"jamais sauvegardé":a===
    Sans réseau ou sans compte, le site se comporte comme avant. */
 var SB_URL="https://kwfdvshewnjbnguhaodt.supabase.co",SB_KEY="sb_publishable_R4XLYx0koHMdSiKLtenw5w_cXUssK11";
 /* Collections copiées dans le compte (mode « sur cet appareil »). Le carnet : seulement les questions de la banque, par leur identifiant. */
-var SB_SYNC=["memoire","reglages","carnet","parcours","cartes","paquets"];
+var SB_SYNC=["memoire","reglages","carnet","parcours","cartes","paquets","badges"];
 var SB_MOTIFS=[["reponse_fausse","La réponse ou une proposition est fausse"],["dose_seuil","Une dose ou un seuil est erroné"],["ambigu","L'énoncé ou une proposition est ambigu"],["obsolete","Ce n'est plus à jour"],["hors_programme","Hors programme ou mauvais rang"],["forme","Faute de forme (orthographe, tournure)"],["autre","Autre"]];
 var SB_STATUTS={ouvert:["En cours d'examen","mid"],corrige:["Corrigée, merci","ok"],rejete:["Non retenu","hl"]};
 /* Étape « code envoyé » gardée sur l'appareil : sur iPhone, l'app de l'écran d'accueil est souvent rechargée pendant qu'on va lire le code dans Mail. */
@@ -4072,7 +4081,7 @@ function sbPull(){var s=sbSt();if(!s.init){Object.keys(LDB.cache).forEach(functi
   return page(s.last).then(function(){var z=sbSt(),chain=Promise.resolve();
     got.forEach(function(r){var p=r.collection+"/"+r.doc_id;z.last=r.updated_at;if(!sbSynced(p))return;z.srv[p]=1;var loc=LDB.cache[p],st=z.dirty[p],newer=st!==undefined&&st!=="0"&&Date.parse(st)>Date.parse(r.updated_at);
       if(r.supprime){if(newer&&loc!==undefined)return;delete z.dirty[p];delete z.hold[p];if(loc!==undefined)chain=chain.then(function(){return sbLocalSet(p,undefined)});return}
-      if((r.collection==="memoire"||r.collection==="parcours"||r.collection==="cartes")&&loc!==undefined&&st!==undefined){var m=r.collection==="memoire"?sbMemMerge(loc,r.data):r.collection==="cartes"?fcMerge(loc,r.data):sbParcMerge(loc,r.data);if(sbSame(m,r.data))delete z.dirty[p];else z.dirty[p]=new Date().toISOString();if(!sbSame(m,loc))chain=chain.then(function(){return sbLocalSet(p,m)});return}
+      if((r.collection==="memoire"||r.collection==="parcours"||r.collection==="cartes"||r.collection==="badges")&&loc!==undefined&&st!==undefined){var m=r.collection==="memoire"?sbMemMerge(loc,r.data):r.collection==="cartes"?fcMerge(loc,r.data):r.collection==="badges"?bdgMerge(loc,r.data):sbParcMerge(loc,r.data);if(sbSame(m,r.data))delete z.dirty[p];else z.dirty[p]=new Date().toISOString();if(!sbSame(m,loc))chain=chain.then(function(){return sbLocalSet(p,m)});return}
       if(newer)return;delete z.dirty[p];
       if(loc!==undefined&&sbSame(sbOut(p,loc),r.data))return;
       if(r.collection==="carnet"){z.hold[p]=r.data;return}
@@ -4926,6 +4935,7 @@ function wire(db){fcWire(db);
   db.collection("parcours").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.parc=m;rerender()},function(){});
   db.collection("memoire").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.mem=m;rerender()},function(){});
   db.collection("progression").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});Object.keys(S.progBusy).forEach(function(k){if(S.progBusy[k]&&S.prog[k])m[k]=S.prog[k]});S.prog=m;rerender()},function(){});
+  db.collection("badges").onSnapshot(function(snap){var d=snap.docs.filter(function(x){return x.id==="obtenus"})[0];S.badges=d?d.data():null;S.got.badges=true;rerender()},function(){S.got.badges=false});
   db.collection("planning").onSnapshot(function(snap){var d=snap.docs.filter(function(x){return x.id==="dfasm2"})[0]||snap.docs[0];S.planning=d?d.data():null;S.planningId=d?d.id:null;S.got.planning=true;rerender()},failSub("planning"))}
 function startData(cfg){GH.cfg=cfg;S.dbState="loading";render();
   ghLoad().then(function(){S.db=GHDB;S.dbState="on";wire(GHDB);render();startPolling();sbStart();
@@ -5005,37 +5015,54 @@ function startedIds(){var m={};Object.keys(S.parc).forEach(function(k){if(S.parc
   Object.keys(S.items).forEach(function(k){var it=S.items[k];if(!it||!it.date_fiche)return;[it.num].concat(it.items_lisa||[]).concat(/^\d+$/.test(k)?[k]:[]).forEach(function(n){if(/^\d+$/.test(String(n)))m[String(+n)]=1})});
   return Object.keys(m).sort(function(a,b){return a-b})}
 
-/* ---------- Badges (07/12/2026) : paliers de fiches lues (J0) et de questions distinctes répondues, privés, visibles dans Suivi.
-   Calculés sur l'appareil à partir des parcours et des résultats. Le meilleur total atteint est gardé sur l'appareil (edn-badges-<uid>)
-   pour qu'un badge ne disparaisse pas après une remise à zéro ou un item retiré. L'annonce n'est faite qu'au moment où l'étudiant
+/* ---------- Badges (07/12/2026) : deux voies nerveuses qui montent jusqu'au thalamus.
+   Fiches marquées lues (J0) = voie lemniscale ; questions distinctes répondues = voie spinothalamique. Chaque palier est un relais.
+   Le document badges/obtenus = {f, q, dates:{f1:"AAAA-MM-JJ", q10:…}, maj} garde le meilleur total atteint et la date de chaque relais ;
+   il est copié dans le compte (collection « badges », fusion : le plus grand total et la date la plus ancienne l'emportent),
+   donc un badge ne se perd ni après une remise à zéro, ni en changeant d'appareil. L'annonce n'est faite qu'au moment où l'étudiant
    franchit un palier (fiche marquée lue, séance terminée), jamais au chargement des données. */
-var BADGES={f:{titre:"Fiches lues",unite:"fiche lue",unites:"fiches lues",paliers:[1,5,10,25,50,100,200,367]},
-  q:{titre:"Questions faites",unite:"question faite",unites:"questions faites",paliers:[10,50,100,250,500,1000,2500,5000,10000]}};
+var BADGES={f:{titre:"Voie lemniscale",sous:"Fiches lues",unite:"fiche lue",unites:"fiches lues",
+    paliers:[[1,"Corpuscule de Meissner"],[5,"Fibre Aβ"],[10,"Ganglion spinal"],[25,"Cordon postérieur"],[50,"Noyaux gracile et cunéiforme"],[100,"Décussation bulbaire"],[200,"Lemnisque médial"],[367,"Thalamus"]]},
+  q:{titre:"Voie spinothalamique",sous:"Questions faites",unite:"question faite",unites:"questions faites",
+    paliers:[[10,"Terminaison nerveuse libre"],[50,"Fibre Aδ"],[100,"Ganglion spinal"],[250,"Corne postérieure"],[500,"Commissure blanche antérieure"],[1000,"Cordon antérolatéral"],[2500,"Bulbe"],[5000,"Mésencéphale"],[10000,"Thalamus"]]}};
 function bdgNum(n){return Number(n).toLocaleString("fr-FR")}
-function bdgKey(){var s=sbSes();return "edn-badges-"+((s&&s.uid)||"local")}
 function bdgQids(){var m={};(S.results||[]).forEach(function(r){(r.reponses||[]).forEach(function(x){if(x.choix==null||String(x.choix)==="")return;m[x.qid||(r.serie_id+"#"+x.n)]=1})});return m}
-function bdgRaw(){return {f:startedIds().length,q:Object.keys(bdgQids()).length}}
-function bdgCounts(raw){raw=raw||bdgRaw();var rec=LS.get(bdgKey())||{};var c={f:Math.max(raw.f,rec.f||0),q:Math.max(raw.q,rec.q||0)};
-  if(c.f!==(rec.f||0)||c.q!==(rec.q||0))LS.set(bdgKey(),c);return c}
-function bdgLabel(k,p){return k==="f"&&p===367?"Les 367 items":bdgNum(p)+" "+(p>1?BADGES[k].unites:BADGES[k].unite)}
-/* Compare les totaux avant et après une action et annonce les paliers franchis. */
+function bdgMemQ(){var n=0;Object.keys(S.mem||{}).forEach(function(it){n+=Object.keys((S.mem[it]&&S.mem[it].q)||{}).length});return n}
+function bdgRaw(){return {f:startedIds().length,q:Math.max(Object.keys(bdgQids()).length,bdgMemQ())}}
+/* Ancien record gardé sur l'appareil (première version des badges), repris une fois dans le document. */
+function bdgOld(){var s=sbSes(),o=LS.get("edn-badges-"+((s&&s.uid)||"local"))||{};return {f:o.f||0,q:o.q||0}}
+function bdgMerge(a,b){a=a||{};b=b||{};var d={f:Math.max(a.f||0,b.f||0),q:Math.max(a.q||0,b.q||0),dates:{}};
+  [a.dates||{},b.dates||{}].forEach(function(x){Object.keys(x).forEach(function(k){if(!d.dates[k]||x[k]<d.dates[k])d.dates[k]=x[k]})});
+  d.maj=[a.maj||"",b.maj||""].sort().pop();return d}
+function bdgCounts(raw){raw=raw||bdgRaw();var cur=S.badges||{},old=bdgOld(),d=bdgMerge(cur,{f:Math.max(raw.f,old.f),q:Math.max(raw.q,old.q)}),t=today();
+  Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(d[k]>=p[0]&&!d.dates[k+p[0]])d.dates[k+p[0]]=t})});
+  d.maj=cur.maj||"";if(S.db===LOCALDB&&S.got.badges&&!sbSame(d,cur)){d.maj=new Date().toISOString();S.badges=d;S.db.doc("badges/obtenus").set(d).catch(function(){})}
+  return {f:d.f,q:d.q}}
+function bdgPal(k,n){var P=BADGES[k].paliers;for(var i=0;i<P.length;i++)if(P[i][0]===n)return P[i];return null}
+function bdgLabel(k,n){return n===BADGES[k].paliers[BADGES[k].paliers.length-1][0]&&k==="f"?"les 367 items":bdgNum(n)+" "+(n>1?BADGES[k].unites:BADGES[k].unite)}
+/* Compare les totaux avant et après une action et annonce les relais atteints. */
 function bdgNote(before,raw){var after=bdgCounts(raw),got=[];
-  Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(before[k]<p&&after[k]>=p)got.push({k:k,p:p})})});
-  if(!got.length)return;S.badgeNew=got;var mark=got;setTimeout(function(){if(S.badgeNew===mark){S.badgeNew=null;render()}},10000)}
-function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var last=g[g.length-1];
-  return h("div",{class:"bdg-snack",role:"status"},h("span",{class:"md","aria-hidden":"true"},last.k==="f"&&last.p===367?"367":bdgNum(last.p)),
-    h("div",{style:"flex:1"},h("b",{},g.length>1?g.length+" nouveaux badges":"Nouveau badge"),h("span",{},g.map(function(x){return bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes badges")),
+  Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(before[k]<p[0]&&after[k]>=p[0])got.push({k:k,p:p[0]})})});
+  if(!got.length)return;var top={};got.forEach(function(x){if(!top[x.k]||x.p>top[x.k].p)top[x.k]=x});got=Object.keys(top).map(function(k){return top[k]});S.badgeNew=got;var mark=got;setTimeout(function(){if(S.badgeNew===mark){S.badgeNew=null;render()}},10000)}
+function bdgMedal(k,n,cls){var last=BADGES[k].paliers[BADGES[k].paliers.length-1][0]===n;return h("span",{class:"md"+(last?" th":"")+(cls?" "+cls:""),"aria-hidden":"true"},last?logo(26):bdgNum(n))}
+function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var last=g.filter(function(x){var P=BADGES[x.k].paliers;return x.p===P[P.length-1][0]})[0]||g[g.length-1],pl=bdgPal(last.k,last.p),th=pl===BADGES[last.k].paliers[BADGES[last.k].paliers.length-1];
+  return h("div",{class:"bdg-snack",role:"status"},bdgMedal(last.k,last.p),
+    h("div",{style:"flex:1"},h("b",{},th?"L'influx atteint le thalamus !":g.length>1?g.length+" nouveaux relais":"Nouveau relais : "+pl[1]),
+      h("span",{},g.map(function(x){return (g.length>1?bdgPal(x.k,x.p)[1]+", ":"")+bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
     h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"))}
-function badgesCard(){var c=bdgCounts();var sec=h("section",{class:"t-card pad t-stack",style:"gap:22px"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline"},h("span",{class:"t-eyebrow"},"Tes badges"),h("span",{class:"small muted"},"Visibles par toi seul")));
-  Object.keys(BADGES).forEach(function(k){var B=BADGES[k],n=c[k],nx=null,prev=0;B.paliers.forEach(function(p){if(n>=p)prev=p;else if(nx==null)nx=p});var won=B.paliers.filter(function(p){return n>=p}).length;
-    var row=h("div",{class:"t-stack",style:"gap:12px"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline"},h("b",{},B.titre),h("span",{class:"small muted"},bdgNum(n)+" · "+won+" / "+B.paliers.length+" badges")),
-      h("ul",{class:"bdg-row"},B.paliers.map(function(p){var on=n>=p,isNx=p===nx;return h("li",{class:"bdg"+(on?" on":isNx?" next":""),"aria-label":bdgLabel(k,p)+(on?", obtenu":isNx?", prochain badge":", à venir")},
-        h("span",{class:"md","aria-hidden":"true"},bdgNum(p)),h("small",{"aria-hidden":"true"},k==="f"&&p===367?"tout le programme":on?"obtenu":isNx?bdgNum(n)+" / "+bdgNum(p):"à venir"))})));
-    if(nx!=null)row.append(h("div",{},h("div",{class:"bdg-bar",role:"img","aria-label":"Progression vers le prochain badge"},h("i",{style:"width:"+Math.round((n-prev)/(nx-prev)*100)+"%"})),
-      h("div",{class:"small muted",style:"margin-top:6px"},"Prochain badge : "+bdgLabel(k,nx)+", encore "+bdgNum(nx-n)+".")));
-    else row.append(h("div",{class:"small muted"},"Tous les badges de cette série sont à toi."));
-    sec.append(row)});
-  sec.append(h("p",{class:"small muted",style:"margin:0"},"Une fiche compte quand tu la marques lue. Une question compte une seule fois, même si tu la refais."));
+function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},both=0;
+  var sec=h("section",{class:"t-card pad t-stack",style:"gap:20px"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline"},h("span",{class:"t-eyebrow"},"Tes badges · jusqu'au thalamus"),h("span",{class:"small muted"},"Visibles par toi seul")));
+  var cols=h("div",{class:"bdg-voies"});
+  Object.keys(BADGES).forEach(function(k){var B=BADGES[k],n=c[k],nx=null,prev=0;B.paliers.forEach(function(p){if(n>=p[0])prev=p[0];else if(nx==null)nx=p[0]});var won=B.paliers.filter(function(p){return n>=p[0]}).length;if(nx==null)both++;
+    var col=h("div",{class:"bdg-voie"},h("div",{},h("b",{},B.titre),h("div",{class:"small muted"},B.sous+" : "+bdgNum(n)+" · "+won+" / "+B.paliers.length+" relais")));
+    /* Le thalamus en haut, le récepteur en bas : l'influx monte. */
+    col.append(h("ol",{class:"bdg-path",reversed:"reversed"},B.paliers.slice().reverse().map(function(p){var on=n>=p[0],isNx=p[0]===nx;
+      return h("li",{class:on?"on":isNx?"next":""},bdgMedal(k,p[0]),h("div",{class:"tx"},h("b",{},p[1]),h("small",{},on?bdgLabel(k,p[0])+(dates[k+p[0]]?" · "+fdate(dates[k+p[0]],{day:"numeric",month:"short"}):""):isNx?bdgNum(n)+" / "+bdgLabel(k,p[0]):bdgLabel(k,p[0]))),
+        h("span",{class:"sr"},on?" (atteint)":isNx?" (prochain relais)":" (à venir)"))})));
+    col.append(nx!=null?h("div",{class:"small muted"},"Prochain relais : "+bdgPal(k,nx)[1]+", encore "+bdgNum(nx-n)+"."):h("div",{class:"small",style:"font-weight:600"},"L'influx est arrivé au thalamus."));
+    cols.append(col)});
+  sec.append(cols);
+  sec.append(h("p",{class:"small muted",style:"margin:0"},both===2?"Les deux voies ont rejoint le thalamus. Bravo.":"Une fiche compte quand tu la marques lue. Une question compte une seule fois, même si tu la refais. Tes relais sont gardés dans ton compte."));
   return sec}
 function tNote(e){return e&&e.max?e.pts/e.max:null}
 function facteur(e){var n=tNote(e);if(n==null)return 1.5;var a=e.maxA?e.ptsA/e.maxA:n;return n>=.8&&a>=.7?2.5:n>=.6?1.5:null}
