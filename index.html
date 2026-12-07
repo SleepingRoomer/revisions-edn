@@ -1246,17 +1246,42 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .bdg-path .sr,.bdg-snack .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @keyframes bdgPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 0%,transparent)}}
 @media (prefers-reduced-motion:reduce){.bdg-path li.next .md{animation:none}}
-.bdg-snack{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 24px));padding:14px 14px 14px 18px;border-radius:16px;background:var(--bar);color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28)}
+.bdg-snack{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 24px));padding:16px 10px 16px 20px;border-radius:18px;background:var(--bar);color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28)}
 .bdg-snack .md{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:3px solid var(--silver);background:#16213a}.bdg-snack .md.th{background:#fff}
 .bdg-snack .md.cx{background:var(--salmon);color:var(--salmon-text);border-color:#fff}
 .bdg-cortex{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:var(--bar);color:#fff}
 .bdg-cortex b{font-size:18px}.bdg-cortex .small{color:#dbe8f8}
 .bdg-cortex .md.cx{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--salmon);color:var(--salmon-text);border:3px solid #fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--salmon) 40%,transparent)}
-.bdg-snack b{display:block;font-size:15px}.bdg-snack span{font-size:14px;color:#dbe8f8}
+.bdg-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bdg-txt .ey{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#a9b6cc}
+.bdg-txt b{font-size:16px;line-height:1.3;text-wrap:balance}
+.bdg-txt .sub{font-size:14px;color:#dbe8f8;text-wrap:balance}
 .bdg-snack a{color:#fff;font-weight:600;white-space:nowrap}
 .bdg-snack button{flex:none;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;width:44px;height:44px;margin-left:-6px}
 @media (max-width:860px){.bdg-snack{bottom:calc(84px + env(safe-area-inset-bottom))}}
 body.in-exam .bdg-snack{display:none}
+.bdg-snack.anim{animation:bdgIn .5s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes bdgIn{from{opacity:0;transform:translate(-50%,28px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.bdg-burst{position:relative;flex:none;display:grid;place-items:center}
+.bdg-burst::before,.bdg-burst::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--salmon);opacity:0;pointer-events:none}
+.bdg-burst::after{border-color:#dbe8f8}
+.bdg-burst i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--salmon);opacity:0;pointer-events:none}
+.bdg-burst i:nth-of-type(even){background:#dbe8f8}
+.bdg-snack.anim .bdg-burst>.md{animation:bdgSpin .9s .2s cubic-bezier(.3,.8,.3,1.2) both}
+.bdg-snack.anim .bdg-burst::before{animation:bdgRing .9s .6s ease-out}
+.bdg-snack.anim .bdg-burst::after{animation:bdgRing .9s .8s ease-out}
+.bdg-snack.anim .bdg-burst i{animation:bdgSpark .9s .6s cubic-bezier(.2,.7,.4,1)}
+@keyframes bdgSpin{0%{transform:perspective(220px) rotateY(180deg) scale(.3);opacity:0}60%{transform:perspective(220px) rotateY(-15deg) scale(1.15);opacity:1}100%{transform:none;opacity:1}}
+@keyframes bdgRing{from{transform:scale(1);opacity:.9}to{transform:scale(2.3);opacity:0}}
+@keyframes bdgSpark{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-50px) scale(.5)}}
+@keyframes bdgDraw{to{stroke-dashoffset:0}}
+@keyframes bdgFade{0%{opacity:0}100%{opacity:1}}
+.bdg-path li.fresh .md{animation:bdgSpin 1s .3s cubic-bezier(.3,.8,.3,1.2) both}
+.bdg-path li.fresh .md::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--salmon);opacity:0;animation:bdgRing 1s 1.1s ease-out;pointer-events:none}
+.bdg-rings path.fresh{stroke-dasharray:1;stroke-dashoffset:1;animation:bdgDraw 1.1s .2s ease-out forwards}
+.bdg-rings ellipse.fresh{animation:bdgFade 1.2s .2s ease-out both}
+.bdg-cortex.fresh .md.cx{animation:bdgSpin 1.1s .3s cubic-bezier(.3,.8,.3,1.2) both}
+@media (prefers-reduced-motion:reduce){.bdg-snack.anim,.bdg-snack.anim .bdg-burst>.md,.bdg-path li.fresh .md,.bdg-cortex.fresh .md.cx,.bdg-rings ellipse.fresh{animation:none}.bdg-snack.anim .bdg-burst::before,.bdg-snack.anim .bdg-burst::after,.bdg-snack.anim .bdg-burst i,.bdg-path li.fresh .md::before{animation:none;display:none}.bdg-rings path.fresh{animation:none;stroke-dashoffset:0}}
 .t-notes{flex:3 1 380px;padding:28px 32px;display:flex;flex-direction:column;gap:10px}
 .t-notes .tbig{color:#fff;font-weight:700;font-size:44px;letter-spacing:-.02em}
 .t-notes .sub{font-size:15px;color:#dbe8f8}
@@ -5123,44 +5148,54 @@ function bdgLabel(k,n){return n===BADGES[k].paliers[BADGES[k].paliers.length-1][
 function bdgNote(before,raw){var after=bdgCounts(raw),got=[];
   Object.keys(BADGES).forEach(function(k){BADGES[k].paliers.forEach(function(p){if(before[k]<p[0]&&after[k]>=p[0])got.push({k:k,p:p[0]})})});
   if(!bdgCortex(before)&&bdgCortex(after))got.push({k:"c",p:0});
-  if(!got.length)return;var top={};got.forEach(function(x){if(!top[x.k]||x.p>top[x.k].p)top[x.k]=x});got=Object.keys(top).map(function(k){return top[k]});S.badgeNew=got;var mark=got;setTimeout(function(){if(S.badgeNew===mark){S.badgeNew=null;render()}},10000)}
+  if(!got.length)return;S.bdgFresh={list:got.slice(),vu:0};var top={};got.forEach(function(x){if(!top[x.k]||x.p>top[x.k].p)top[x.k]=x});got=Object.keys(top).map(function(k){return top[k]});S.badgeNew=got;bdgShow()}
+/* Un relais par annonce : s'il y en a plusieurs (une voie, l'autre, puis le Cortex), ils passent l'un après l'autre, chacun avec son animation. */
+function bdgShow(){var g=S.badgeNew;if(!g||!g.length){S.badgeNew=null;return}g.t=Date.now();var cur=g[0];
+  setTimeout(function(){if(S.badgeNew===g&&g[0]===cur){bdgNext();render()}},8000)}
+function bdgNext(){var g=S.badgeNew;if(!g)return;g.shift();if(g.length)bdgShow();else S.badgeNew=null}
 function bdgMedal(k,n,cls){var last=BADGES[k].paliers[BADGES[k].paliers.length-1][0]===n;return h("span",{class:"md"+(last?" th":"")+(cls?" "+cls:""),"aria-hidden":"true"},bdgIcon(k,n,24))}
 /* Badge à deux faces : la structure devant, le nombre derrière. Il se retourne au survol (souris) ou d'un appui. */
 function bdgFlip(k,p,state,flipped){var last=BADGES[k].paliers[BADGES[k].paliers.length-1]===p;
   return h("button",{type:"button",class:"md"+(last?" th":""),"aria-pressed":String(!!flipped),"aria-label":"Retourner le badge "+p[1]+" ("+bdgLabel(k,p[0])+", "+state+")",
     onclick:function(e){var li=e.currentTarget.closest("li");var f=li.classList.toggle("flip");e.currentTarget.setAttribute("aria-pressed",String(f))}},
     h("span",{class:"in","aria-hidden":"true"},h("span",{class:"fc"},bdgIcon(k,p[0],last?32:30)),h("span",{class:"bk"},bdgNum(p[0]))))}
-function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;
-  if(g.some(function(x){return x.k==="c"}))return h("div",{class:"bdg-snack",role:"status"},h("span",{class:"md cx","aria-hidden":"true"},tIcon("cerveau",24)),
-    h("div",{style:"flex:1"},h("b",{},"Badge caché débloqué : Cortex"),h("span",{},"Les deux voies ont rejoint le thalamus, l'information arrive au cortex. "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
-    h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"));var last=g.filter(function(x){var P=BADGES[x.k].paliers;return x.p===P[P.length-1][0]})[0]||g[g.length-1],pl=bdgPal(last.k,last.p),th=pl===BADGES[last.k].paliers[BADGES[last.k].paliers.length-1];
-  return h("div",{class:"bdg-snack",role:"status"},bdgMedal(last.k,last.p),
-    h("div",{style:"flex:1"},h("b",{},th?"L'influx atteint le thalamus !":g.length>1?g.length+" nouveaux relais":"Nouveau relais : "+pl[1]),
-      h("span",{},g.map(function(x){return (g.length>1?bdgPal(x.k,x.p)[1]+", ":"")+bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
-    h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"))}
+/* Animation d'un badge gagné : il arrive en tournant, deux ondes et huit étincelles. Jouée seulement dans la première seconde et demie,
+   pour qu'un nouveau rendu de la page ne la relance pas. */
+function bdgBurst(medal){var out=h("span",{class:"bdg-burst","aria-hidden":"true"},medal);for(var i=0;i<8;i++)out.append(h("i",{style:"--a:"+(i*45)+"deg"}));return out}
+/* Annonce : surtitre discret, nom du relais en gras (lignes équilibrées), puis le palier et le lien. Une annonce = un relais. */
+function bdgSnackBox(anim,medal,ey,title,sub){var g=S.badgeNew,more=g&&g.length>1;
+  return h("div",{class:"bdg-snack"+anim,role:"status"},bdgBurst(medal),
+    h("div",{class:"bdg-txt"},h("span",{class:"ey"},ey),h("b",{},title),h("span",{class:"sub"},sub+" ",h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir ma progression"))),
+    h("button",{type:"button","aria-label":more?"Relais suivant":"Fermer",onclick:function(){bdgNext();render()}},more?"›":"×"))}
+function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var x=g[0],anim=g.t&&Date.now()-g.t<1500?" anim":"";
+  if(x.k==="c")return bdgSnackBox(anim,h("span",{class:"md cx"},tIcon("cerveau",24)),"Badge caché débloqué","Cortex","Les deux voies ont rejoint le thalamus.");
+  var P=BADGES[x.k].paliers,pl=bdgPal(x.k,x.p),th=pl===P[P.length-1];
+  return bdgSnackBox(anim,bdgMedal(x.k,x.p),th?"L'influx atteint le thalamus":"Nouveau relais",pl[1],bdgLabel(x.k,x.p)+".")}
 /* Anneaux (07/12/2026) : le logo au centre, 8 demi-anneaux autour. Moitié gauche = fiches (voie lemniscale), moitié droite = questions
    (voie spinothalamique) ; chaque relais allume un demi-anneau, de l'extérieur vers le centre ; le 9e relais, le thalamus, remplit la moitié
    du logo. Un appui sur un anneau montre à côté le badge à deux faces de ce relais. Le Cortex caché ajoute un cercle autour de tout. */
 var BDG_COL={f:"var(--accent)",q:"var(--salmon)"};
 function bdgSelOf(){var s=S.bdgSel;return s&&BADGES[s.k]&&BADGES[s.k].paliers[s.i]?s:null}
 function bdgState(k,i,c){var P=BADGES[k].paliers,w=P.filter(function(p){return c[k]>=p[0]}).length;return i<w?"on":i===w?"next":"off"}
-function bdgRings(c,sel,cortex){var cx=130,cy=130,o='<svg viewBox="0 0 260 260" class="bdg-rings" role="group" aria-label="Tes relais en anneaux : fiches à gauche, questions à droite, le thalamus au centre">';
+function bdgRings(c,sel,cortex,fresh){fresh=fresh||{};var cx=130,cy=130,o='<svg viewBox="0 0 260 260" class="bdg-rings" role="group" aria-label="Tes relais en anneaux : fiches à gauche, questions à droite, le thalamus au centre">';
   if(cortex)o+='<circle cx="'+cx+'" cy="'+cy+'" r="126" fill="none" stroke="var(--salmon)" stroke-width="3"/>';
   ["f","q"].forEach(function(k){var P=BADGES[k].paliers,col=BDG_COL[k],right=k==="q";
     for(var i=0;i<P.length-1;i++){var st=bdgState(k,i,c),r=116-i*10.5,a=.1,dx=r*Math.sin(a),dy=r*Math.cos(a),x=right?cx+dx:cx-dx,isSel=!!sel&&sel.k===k&&sel.i===i;
       var d="M"+x.toFixed(1)+" "+(cy-dy).toFixed(1)+" A"+r+" "+r+" 0 0 "+(right?1:0)+" "+x.toFixed(1)+" "+(cy+dy).toFixed(1);
       if(isSel)o+='<path d="'+d+'" fill="none" stroke="var(--ink)" stroke-width="'+(st==="on"?10:6)+'" stroke-linecap="round" opacity=".25"/>';
-      o+='<path class="rg'+(st==="next"?" bdg-pulse":"")+'" data-k="'+k+'" data-i="'+i+'" tabindex="0" role="button" aria-pressed="'+isSel+'" aria-label="'+P[i][1]+", "+bdgLabel(k,P[i][0])+", "+(st==="on"?"atteint":st==="next"?"prochain relais":"à venir")+'" d="'+d+'" fill="none" stroke="'+(st==="off"?"var(--line-strong)":col)+'" stroke-width="'+(st==="on"?6:2.5)+'" stroke-linecap="round"'+(st==="off"?' stroke-dasharray="2 5"':'')+'/>'}
+      o+='<path class="rg'+(st==="next"?" bdg-pulse":"")+(fresh[k+"-"+i]?" fresh":"")+'"'+(fresh[k+"-"+i]?' pathLength="1"':'')+' data-k="'+k+'" data-i="'+i+'" tabindex="0" role="button" aria-pressed="'+isSel+'" aria-label="'+P[i][1]+", "+bdgLabel(k,P[i][0])+", "+(st==="on"?"atteint":st==="next"?"prochain relais":"à venir")+'" d="'+d+'" fill="none" stroke="'+(st==="off"?"var(--line-strong)":col)+'" stroke-width="'+(st==="on"?6:2.5)+'" stroke-linecap="round"'+(st==="off"?' stroke-dasharray="2 5"':'')+'/>'}
     /* Moitié du logo = thalamus de cette voie */
     var ti=P.length-1,st2=bdgState(k,ti,c),isS=!!sel&&sel.k===k&&sel.i===ti;
-    o+='<ellipse class="rg'+(st2==="next"?" bdg-pulse":"")+'" data-k="'+k+'" data-i="'+ti+'" tabindex="0" role="button" aria-pressed="'+isS+'" aria-label="Thalamus, '+bdgLabel(k,P[ti][0])+", "+(st2==="on"?"atteint":st2==="next"?"prochain relais":"à venir")+'" cx="'+(right?cx+11:cx-11)+'" cy="'+cy+'" rx="15" ry="25" transform="rotate('+(right?14:-14)+' '+(right?cx+11:cx-11)+' '+cy+')" fill="'+(st2==="on"?col:"var(--surface)")+'" stroke="'+(isS?"var(--ink)":col)+'" stroke-width="'+(isS?3:2)+'"/>'});
+    o+='<ellipse class="rg'+(st2==="next"?" bdg-pulse":"")+(fresh[k+"-"+ti]?" fresh":"")+'" data-k="'+k+'" data-i="'+ti+'" tabindex="0" role="button" aria-pressed="'+isS+'" aria-label="Thalamus, '+bdgLabel(k,P[ti][0])+", "+(st2==="on"?"atteint":st2==="next"?"prochain relais":"à venir")+'" cx="'+(right?cx+11:cx-11)+'" cy="'+cy+'" rx="15" ry="25" transform="rotate('+(right?14:-14)+' '+(right?cx+11:cx-11)+' '+cy+')" fill="'+(st2==="on"?col:"var(--surface)")+'" stroke="'+(isS?"var(--ink)":col)+'" stroke-width="'+(isS?3:2)+'"/>'});
   return svg(o+'</svg>')}
 function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},sel=bdgSelOf(),both=0;
+  /* Relais gagnés depuis la dernière visite : animés pendant les deux premières secondes où Suivi les montre. */
+  var F=S.bdgFresh,fresh={};if(F){if(!F.vu)F.vu=Date.now();if(Date.now()-F.vu<2000)F.list.forEach(function(x){if(x.k==="c"){fresh.c=1;return}BADGES[x.k].paliers.forEach(function(p,i){if(p[0]===x.p)fresh[x.k+"-"+i]=1})});else S.bdgFresh=null}
   var sec=h("section",{class:"t-card pad t-stack",style:"gap:22px"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline"},h("span",{class:"t-eyebrow"},"Tes badges · jusqu'au thalamus"),h("span",{class:"small muted"},"Visibles par toi seul")));
-  if(dates.c)sec.append(h("div",{class:"bdg-cortex"},h("span",{class:"md cx","aria-hidden":"true"},tIcon("cerveau",30)),
+  if(dates.c)sec.append(h("div",{class:"bdg-cortex"+(fresh.c?" fresh":"")},h("span",{class:"md cx","aria-hidden":"true"},tIcon("cerveau",30)),
     h("div",{},h("b",{},"Cortex"),h("div",{class:"small"},"Badge caché · débloqué le "+fdate(dates.c,{day:"numeric",month:"long",year:"numeric"})),h("div",{class:"small"},"Les deux voies ont rejoint le thalamus : l'information arrive au cortex."))));
   /* Le cercle : vue d'ensemble. Un appui sur un anneau retourne et montre le badge correspondant dans la liste. */
-  var rings=bdgRings(c,sel||{},!!dates.c);
+  var rings=bdgRings(c,sel||{},!!dates.c,fresh);
   rings.querySelectorAll(".rg").forEach(function(el){function pick(){var k=el.getAttribute("data-k"),i=+el.getAttribute("data-i");S.bdgSel={k:k,i:i};render();
       var li=document.getElementById("bdg-"+k+"-"+i);if(li){li.scrollIntoView({block:"center",behavior:"smooth"});var bt=li.querySelector("button");if(bt)bt.focus({preventScroll:true})}}
     el.addEventListener("click",pick);el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})});
@@ -5176,7 +5211,7 @@ function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},sel
   Object.keys(BADGES).forEach(function(k){var B=BADGES[k],n=c[k],nx=null;B.paliers.forEach(function(p){if(n<p[0]&&nx==null)nx=p[0]});var won=B.paliers.filter(function(p){return n>=p[0]}).length;if(nx==null)both++;
     var col=h("div",{class:"bdg-voie"},h("div",{},h("b",{},h("i",{class:"bdg-dot",style:"background:"+BDG_COL[k]}),B.titre),h("div",{class:"small muted"},B.sous+" : "+bdgNum(n))));
     col.append(h("ol",{class:"bdg-path"},B.paliers.map(function(p,i){return [p,i]}).reverse().map(function(x){var p=x[0],i=x[1],on=n>=p[0],isNx=p[0]===nx,isSel=!!sel&&sel.k===k&&sel.i===i;
-      return h("li",{id:"bdg-"+k+"-"+i,class:(on?"on":isNx?"next":"")+(isSel?" sel flip":"")},bdgFlip(k,p,on?"atteint":isNx?"prochain relais":"à venir",isSel),h("div",{class:"tx"},h("b",{},p[1]),h("small",{},on?bdgLabel(k,p[0])+(dates[k+p[0]]?" · "+fdate(dates[k+p[0]],{day:"numeric",month:"short"}):""):isNx?bdgNum(n)+" / "+bdgLabel(k,p[0]):bdgLabel(k,p[0]))),
+      return h("li",{id:"bdg-"+k+"-"+i,class:(on?"on":isNx?"next":"")+(isSel?" sel flip":"")+(fresh[k+"-"+i]?" fresh":"")},bdgFlip(k,p,on?"atteint":isNx?"prochain relais":"à venir",isSel),h("div",{class:"tx"},h("b",{},p[1]),h("small",{},on?bdgLabel(k,p[0])+(dates[k+p[0]]?" · "+fdate(dates[k+p[0]],{day:"numeric",month:"short"}):""):isNx?bdgNum(n)+" / "+bdgLabel(k,p[0]):bdgLabel(k,p[0]))),
         h("span",{class:"sr"},on?" (atteint)":isNx?" (prochain relais)":" (à venir)"))})));
     cols.append(col)});
   sec.append(cols);
