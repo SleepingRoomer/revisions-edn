@@ -4696,7 +4696,7 @@ function renderFootAncien(){var f=document.getElementById("foot");if(!f)return;f
    medias/<paquet>__<n> : {m:{nom de fichier: image compressée en data URL}} (paquets importés).
    Seul le paquet « perso » est copié dans le compte (4 Mo par étudiant) ; les paquets importés restent sur l'appareil et dans la sauvegarde.
    Répétition : FSRS-5 (paramètres par défaut d'Anki), journée de révision commençant à 4 h comme dans Anki. */
-var FC={docs:{},paq:{},med:{},got:false,idx:{},rev:null,imp:null,pick:false,ver:0};
+var FC={docs:{},paq:{},med:{},got:false,idx:{},rev:null,imp:null,exp:null,pick:false,ver:0};
 ICONS.cartes='<rect x="3.5" y="7" width="13" height="13.5" rx="2.5"/><path d="M7.5 3.5h10.5a2.5 2.5 0 0 1 2.5 2.5v10"/><path d="M7 13.5h6M7 16.5h4"/>';
 var FC_LOT=150000,FC_MIN=6e4,FC_DAY=864e5;
 
@@ -4904,6 +4904,7 @@ function fcView(arg){if(arg==="revoir")return fcRevView();if(arg&&arg.indexOf("p
       sec.append(h("div",{class:"t-row fc-prow"},h("span",{class:"t-picto"},tIcon("cartes",24)),h("a",{class:"t-row-t",href:"#cartes/paquet/"+encodeURIComponent(pid)},fcPaqName(pid),h("small",{},[plural(c.tot,"carte"),c.due?c.due+" à revoir":null,c.nw?plural(c.nw,"nouvelle"):null,pid==="perso"?null:p.source==="texte"?"fichier texte":"Anki"].filter(Boolean).join(" · "))),
         h("button",{class:"t-btn sm",disabled:!(c.due||c.nw),onclick:function(){fcRevStart("p:"+pid)}},"Réviser")))});root.append(sec)}
   root.append(fcImportCard());
+  var exc=fcExportCard();if(exc)root.append(exc);
   root.append(h("section",{class:"t-card pad t-stack",style:"gap:10px"},h("span",{class:"t-eyebrow"},"Faire tes cartes depuis une fiche"),
     h("ol",{class:"fc-how"},h("li",{},"Ouvre une fiche, puis « Flashcards » dans la barre au-dessus du texte."),h("li",{},"Touche un bloc : il devient le verso, avec le titre de la partie au recto. Un titre emporte toute la sous-partie."),
       h("li",{},"Ou sélectionne un passage, puis « Flashcard » dans la barre qui apparaît : il devient le trou d'une carte à trous.")),
@@ -4917,7 +4918,8 @@ function fcPaqView(pid){var p=FC.paq[pid];var root=h("div",{class:"t-stack"});va
   root.append(tHead(fcPaqName(pid),plural(c.tot,"carte")+(c.due?" · "+c.due+" à revoir":"")+(c.nw?" · "+plural(c.nw,"nouvelle"):""),back));
   root.append(h("div",{class:"row wrapok",style:"gap:8px"},h("button",{class:"t-btn",disabled:!(c.due||c.nw),onclick:function(){fcRevStart("p:"+pid)}},"Réviser ce paquet"),
     pid==="perso"?h("button",{class:"t-btn ghost",onclick:function(){fcEditor({t:"b"})}},"Nouvelle carte"):h("button",{class:"t-btn ghost",onclick:function(){var n=prompt("Nom du paquet",p.nom||"");if(n&&n.trim()){var q=Object.assign({},p,{nom:n.trim(),maj:new Date().toISOString()});FC.paq[pid]=q;S.db.doc("paquets/"+pid).set(q);render()}}},"Renommer"),
-    h("button",{class:"t-btn ghost",onclick:function(){if(!confirm("Supprimer le paquet « "+fcPaqName(pid)+" » et ses "+plural(c.tot,"carte")+" ? Ta progression sur ces cartes sera perdue."))return;fcDelPaq(pid).then(function(){go("#cartes")})}},"Supprimer le paquet")));
+    fcExportBtn(pid),h("button",{class:"t-btn ghost",onclick:function(){if(!confirm("Supprimer le paquet « "+fcPaqName(pid)+" » et ses "+plural(c.tot,"carte")+" ? Ta progression sur ces cartes sera perdue."))return;fcDelPaq(pid).then(function(){go("#cartes")})}},"Supprimer le paquet")));
+  root.append(h("p",{class:"small muted",style:"margin:0"},FC_EX_NOTE));
   var sec=h("section",{class:"t-card"});function paint(){sec.replaceChildren();var q=fold(S.fcQ||"").trim();var sel=list.filter(function(x){return !q||fold(fcPlain(x.c)).indexOf(q)>=0});
     sec.append(h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},plural(sel.length,"carte")+(sel.length>300?" (300 premières affichées)":""))));
     sel.slice(0,300).forEach(function(x){var s=x.c.s;var when=!s||!s.state?"Nouvelle":s.due<=fsEod(now)?"À revoir":"Dans "+fcIvlTxt(s.due-now);
@@ -5005,6 +5007,89 @@ function fcCommit(nom){var I=FC.imp;if(!I||!I.prev)return;var P=I.prev,pid="a"+D
     return c2.then(function(){return fcAdd(pid,P.cards.map(function(c){return Object.assign({},c)}),{nom:nom,source:I.src||"anki"})})}).then(function(){
     var skip=P.img.length-Object.keys(med).length;FC.imp=null;toast("Paquet « "+nom+" » importé : "+plural(P.cards.length,"carte")+(skip>0?" ("+plural(skip,"image")+" non reprise"+(skip>1?"s":"")+")":"")+".");go("#cartes/paquet/"+pid)},
     function(e){console.error(e);FC.imp={err:"L'import a échoué ("+((e&&e.message)||"erreur")+"). Rien n'a été perdu : réessaie, ou exporte un paquet plus petit."};render()})}
+
+/* --- Export vers Anki : un .apkg « collection.anki2 » au schéma 11, lu par Anki desktop et AnkiDroid. Les cartes y arrivent comme nouvelles. --- */
+var FC_EX_VOID={BR:1,HR:1,IMG:1};
+function fcExEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+/* Rendu d'une face par les fonctions d'affichage du site, puis réécrit en HTML simple : balises de mise en forme, images renvoyées vers les médias. */
+function fcExHtml(node,M){var out="";[].forEach.call(node.childNodes,function(n){if(n.nodeType===3){out+=fcExEsc(n.nodeValue);return}if(n.nodeType!==1)return;var tg=n.tagName;
+    if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH|AUDIO|VIDEO|INPUT|SELECT|TEXTAREA)$/.test(tg)||n.hidden||n.getAttribute("aria-hidden")==="true")return;
+    var cl=n.getAttribute("class")||"";if(/\bfa-m\b/.test(cl))return;
+    if(tg==="IMG"){var nm=fcExImg(n.getAttribute("src"),M);if(nm)out+='<img src="'+fcExEsc(nm)+'">';return}
+    if(tg==="BUTTON"&&!n.querySelector("img"))return;
+    if(!FC_TAGS[tg]){out+=fcExHtml(n,M);return}
+    var t=tg==="FONT"?"span":tg.toLowerCase(),at="";if(cl==="fc-ans"||cl==="fc-hole")at=' class="'+cl+'"';
+    ["colspan","rowspan"].forEach(function(a){var v=n.getAttribute(a);if(v&&/^\d{1,2}$/.test(v))at+=" "+a+'="'+v+'"'});
+    out+="<"+t+at+">";if(!FC_EX_VOID[tg])out+=fcExHtml(n,M)+"</"+t+">"});return out}
+function fcExImg(src,M){if(!src)return null;if(M.bySrc[src])return M.bySrc[src];var m=/^data:image\/(png|jpeg|webp|gif);/.exec(src);
+  var ext=m?(m[1]==="jpeg"?"jpg":m[1]):((/\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.exec(src)||[])[1]||"img").toLowerCase().replace("jpeg","jpg");
+  var nm="thalamus-"+(++M.n)+"-"+Date.now().toString(36)+"."+ext;M.bySrc[src]=nm;M.list.push({src:src,name:nm});return nm}
+function fcExFace(el,M){var box=document.createElement("div");if(el)box.append(el);return fcExHtml(box,M).trim()}
+function fcExNotes(list,M){var notes=[],grp={};
+  list.forEach(function(x){var c=x.c;
+    if(c.t==="c"){var key=c.g||("x:"+x.pid+":"+c.x);var n=grp[key];
+      if(!n){var txt=c.fmt==="h"?fcExFace(fcHtml(c.x,x.pid),M):c.fmt==="f"?fcExFace(h("div",{},rich(c.x||"")),M):fcExEsc(c.x||"").replace(/\n/g,"<br>");
+        n=grp[key]={cloze:true,pid:x.pid,guid:c.g||c.id,f:[txt,c.v?fcExFace(fcBody(c,c.v,true),M):""],ords:{},maj:c.maj};notes.push(n)}
+      n.ords[c.k]=1;return}
+    notes.push({cloze:false,pid:x.pid,guid:c.id,f:[fcExFace(fcBody(c,c.r,false),M),fcExFace(fcBody(c,c.v,true),M)],ords:{1:1},maj:c.maj})});
+  return notes.filter(function(n){return n.f[0]})}
+function fcExBytes(src){var m=/^data:([^;,]*)(;base64)?,(.*)$/.exec(src);
+  if(m){if(!m[2])return Promise.resolve(new TextEncoder().encode(decodeURIComponent(m[3])));var b=atob(m[3]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return Promise.resolve(u)}
+  return fetch(src,{referrerPolicy:"no-referrer"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(function(b){return new Uint8Array(b)},function(){return fcExCanvas(src)})}
+/* Si la politique de sécurité refuse la requête, l'image déjà affichable est recopiée par un canevas (en PNG). */
+function fcExCanvas(src){return new Promise(function(res,rej){var im=new Image();if(!/^(blob|data):/.test(src))im.crossOrigin="anonymous";im.referrerPolicy="no-referrer";
+  im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth||1;c.height=im.naturalHeight||1;c.getContext("2d").drawImage(im,0,0);
+    c.toBlob(function(b){if(!b)return rej(new Error("image"));b.arrayBuffer().then(function(a){res(new Uint8Array(a))},rej)},"image/png")}catch(e){rej(e)}};im.onerror=function(){rej(new Error("image"))};im.src=src})}
+function fcExCsum(s){if(!(window.crypto&&crypto.subtle))return Promise.resolve(0);
+  return crypto.subtle.digest("SHA-1",new TextEncoder().encode(s)).then(function(b){var d=new Uint8Array(b);return ((d[0]<<24)>>>0)+(d[1]<<16)+(d[2]<<8)+d[3]},function(){return 0})}
+function fcExStrip(html){var d=new DOMParser().parseFromString("<body>"+html+"</body>","text/html");return (d.body.textContent||"").replace(/\s+/g," ").trim()}
+var FC_EX_MID={b:1764950400001,c:1764950400002};
+function fcExModels(now){var css=".card{font-family:Arial,sans-serif;font-size:20px;text-align:left;color:#111;background:#fff;line-height:1.45}\n.card img{max-width:100%;height:auto}\ntable{border-collapse:collapse}th,td{border:1px solid #bbb;padding:4px 8px;vertical-align:top}\n.cloze{font-weight:bold;color:#1d4ed8}.nightMode .cloze{color:#93c5fd}";
+  function fld(nm,o){return {name:nm,ord:o,sticky:false,rtl:false,font:"Arial",size:20,media:[]}}
+  function mdl(id,name,type,flds,tmpl){return {id:id,name:name,type:type,mod:now,usn:-1,sortf:0,did:1,tmpls:[Object.assign({ord:0,did:null,bqfmt:"",bafmt:""},tmpl)],flds:flds,css:css,
+    latexPre:"\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n",latexPost:"\\end{document}",latexsvg:false,req:[[0,"any",[0]]],tags:[],vers:[]}}
+  var m={};m[FC_EX_MID.b]=mdl(FC_EX_MID.b,"Thalamus Basique",0,[fld("Recto",0),fld("Verso",1)],{name:"Carte 1",qfmt:"{{Recto}}",afmt:"{{FrontSide}}\n\n<hr id=answer>\n\n{{Verso}}"});
+  m[FC_EX_MID.c]=mdl(FC_EX_MID.c,"Thalamus Texte à trous",1,[fld("Texte",0),fld("Supplément",1)],{name:"Texte à trous",qfmt:"{{cloze:Texte}}",afmt:"{{cloze:Texte}}<br>\n{{Supplément}}"});return m}
+function fcExDeck(id,name,now){return {id:id,name:name,mod:now,usn:-1,desc:"",dyn:0,conf:1,collapsed:false,browserCollapsed:false,extendNew:10,extendRev:50,newToday:[0,0],revToday:[0,0],lrnToday:[0,0],timeToday:[0,0]}}
+var FC_EX_SQL="create table col(id integer primary key,crt integer not null,mod integer not null,scm integer not null,ver integer not null,dty integer not null,usn integer not null,ls integer not null,conf text not null,models text not null,decks text not null,dconf text not null,tags text not null);"+
+  "create table notes(id integer primary key,guid text not null,mid integer not null,mod integer not null,usn integer not null,tags text not null,flds text not null,sfld integer not null,csum integer not null,flags integer not null,data text not null);"+
+  "create table cards(id integer primary key,nid integer not null,did integer not null,ord integer not null,mod integer not null,usn integer not null,type integer not null,queue integer not null,due integer not null,ivl integer not null,factor integer not null,reps integer not null,lapses integer not null,left integer not null,odue integer not null,odid integer not null,flags integer not null,data text not null);"+
+  "create table revlog(id integer primary key,cid integer not null,usn integer not null,ease integer not null,ivl integer not null,lastIvl integer not null,factor integer not null,time integer not null,type integer not null);"+
+  "create table graves(usn integer not null,oid integer not null,type integer not null);"+
+  "create index ix_notes_usn on notes(usn);create index ix_cards_usn on cards(usn);create index ix_revlog_usn on revlog(usn);create index ix_cards_nid on cards(nid);create index ix_cards_sched on cards(did,queue,due);create index ix_revlog_cid on revlog(cid);create index ix_notes_csum on notes(csum);";
+/* sc : identifiant d'un paquet, ou "tout" (un sous-paquet par paquet, sous « Thalamus »). */
+function fcExport(sc){if(FC.exp)return;var pids=sc==="tout"?fcPaqIds():[sc];var list=fcAll().filter(function(x){return pids.indexOf(x.pid)>=0}).sort(function(a,b){return pids.indexOf(a.pid)-pids.indexOf(b.pid)||((a.c.cree||"")<(b.c.cree||"")?-1:(a.c.cree||"")>(b.c.cree||"")?1:0)});
+  if(!list.length){toast("Aucune carte à exporter.");return}
+  FC.exp={sc:sc,msg:"Préparation…"};render();var M={n:0,bySrc:{},list:[]},notes,now=Math.floor(Date.now()/1000),miss=0;
+  fcLibs().then(function(SQL){notes=fcExNotes(list,M);var media={},zip=new JSZip(),i=0,chain=Promise.resolve();
+    M.list.forEach(function(m){chain=chain.then(function(){return fcExBytes(m.src).then(function(u8){zip.file(String(i),u8);media[String(i)]=m.name;i++},function(){miss++})})});
+    return chain.then(function(){FC.exp.msg="Écriture du paquet…";render();return Promise.all(notes.map(function(n){return fcExCsum(fcExStrip(n.f[0]))}))}).then(function(sums){
+      var db=new SQL.Database();try{db.run(FC_EX_SQL);var base=Date.now(),did={},decks={},used={};
+        decks[1]=fcExDeck(1,"Default",now);
+        pids.forEach(function(p,k){var nm=fcPaqName(p).replace(/\s*::\s*/g," - ");if(sc==="tout")nm="Thalamus::"+nm;var nm2=nm,j=2;while(used[nm2.toLowerCase()])nm2=nm+" ("+(j++)+")";used[nm2.toLowerCase()]=1;
+          did[p]=base+k;decks[did[p]]=fcExDeck(did[p],nm2,now)});
+        if(sc==="tout")decks[base-1]=fcExDeck(base-1,"Thalamus",now);
+        var conf={activeDecks:[1],curDeck:1,newSpread:0,collapseTime:1200,timeLim:0,estTimes:true,dueCounts:true,curModel:null,nextPos:notes.length+1,sortType:"noteFld",sortBackwards:false,addToCur:true};
+        var dconf={1:{id:1,name:"Default",mod:0,usn:0,maxTaken:60,autoplay:true,timer:0,replayq:true,dyn:false,
+          new:{bury:true,delays:[1,10],initialFactor:2500,ints:[1,4,0],order:1,perDay:20,separate:true},
+          lapse:{delays:[10],leechAction:1,leechFails:8,minInt:1,mult:0},rev:{bury:true,ease4:1.3,fuzz:0.05,ivlFct:1,maxIvl:36500,minSpace:1,perDay:200}}};
+        db.run("insert into col values(1,?,?,?,11,0,0,0,?,?,?,?,'{}')",[now-now%86400,now,base,JSON.stringify(conf),JSON.stringify(fcExModels(now)),JSON.stringify(decks),JSON.stringify(dconf)]);
+        var nid=base,cid=base,pos=0,nc=0;
+        notes.forEach(function(n,k){nid++;pos++;var mod=n.maj?Math.floor(Date.parse(n.maj)/1000)||now:now;
+          db.run("insert into notes values(?,?,?,?,-1,' thalamus ',?,?,?,0,'')",[nid,String(n.guid).slice(0,40),n.cloze?FC_EX_MID.c:FC_EX_MID.b,mod,n.f.join("\x1f"),fcExStrip(n.f[0]),sums[k]]);
+          Object.keys(n.ords).forEach(function(o){cid++;nc++;db.run("insert into cards values(?,?,?,?,?,-1,0,0,?,0,0,0,0,0,0,0,0,'')",[cid,nid,did[n.pid],n.cloze?(+o)-1:0,now,pos])})});
+        zip.file("collection.anki2",db.export());return {zip:zip,media:media,nc:nc}}finally{db.close()}})}).then(function(r){
+      r.zip.file("media",JSON.stringify(r.media));return r.zip.generateAsync({type:"blob",compression:"DEFLATE",mimeType:"application/octet-stream"}).then(function(b){
+        var nm=(sc==="tout"?"Thalamus - toutes les cartes":"Thalamus - "+fcPaqName(sc)).replace(/[\\/:*?"<>|]+/g,"-")+".apkg";
+        var a=h("a",{href:URL.createObjectURL(b),download:nm});document.body.append(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},60000);
+        FC.exp=null;toast("« "+nm+" » : "+plural(r.nc,"carte")+" exportée"+(r.nc>1?"s":"")+(miss?" ("+plural(miss,"image")+" non reprise"+(miss>1?"s":"")+")":"")+".");render()})}).catch(function(e){console.error(e);FC.exp=null;toast("L'export a échoué ("+((e&&e.message)||"erreur")+").");render()})}
+function fcExportBtn(sc,label,cls){var busy=FC.exp&&FC.exp.sc===sc;return h("button",{class:cls||"t-btn ghost",disabled:!!FC.exp,onclick:function(){fcExport(sc)}},busy?FC.exp.msg:label||"Exporter vers Anki (.apkg)")}
+var FC_EX_NOTE="Les cartes arrivent comme nouvelles dans Anki : ta progression sur Thalamus n'est pas exportée.";
+function fcExportCard(){var ids=fcPaqIds();if(!ids.length)return null;var sel=h("select",{class:"cin","aria-label":"Cartes à exporter"},h("option",{value:"tout"},"Toutes les cartes"),ids.map(function(p){return h("option",{value:p},fcPaqName(p))}));
+  if(FC.exp)sel.value=FC.exp.sc;sel.disabled=!!FC.exp;
+  return h("section",{class:"t-card pad t-stack",style:"gap:12px"},h("span",{class:"t-eyebrow"},"Exporter vers Anki"),
+    h("div",{class:"row wrapok",style:"gap:8px;align-items:center"},sel,h("button",{class:"t-btn",disabled:!!FC.exp,onclick:function(){fcExport(sel.value)}},FC.exp?FC.exp.msg:"Exporter vers Anki (.apkg)")),
+    h("p",{class:"small muted",style:"margin:0"},FC_EX_NOTE+" Avec « Toutes les cartes », chaque paquet devient un sous-paquet de « Thalamus ». Les images sont incluses."))}
 
 /* ---------- Branchement des données ---------- */
 function failSub(name){return function(){S.got[name]=true;render()}}
