@@ -1926,7 +1926,7 @@ function flLoad(id){if(FL.files[id])return Promise.resolve(FL.files[id]);if(!flE
 var GL={state:"",list:[],by:{},pop:null};
 function glInit(){if(GL.state)return;GL.state="loading";fetch("glossaire/glossaire.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){GL.list=(d&&d.entrees)||[];GL.state="on";var r=route();if(r.tab==="fiche"||r.tab==="fiches"||r.tab==="fiche-essai")rerender();else if(r.tab==="epreuve"&&S.exam&&S.exam.appr)render()},function(){GL.state="off"})}
 function glFor(item){item=String(item||"");if(GL.by[item])return GL.by[item];var sp=tSpec(item),A={},T={};
-  GL.list.forEach(function(e,i){var ok=e.it?e.it.indexOf(item)>=0:e.sp?e.sp.indexOf(sp)>=0:true;if(!ok||(e.ex&&e.ex.indexOf(item)>=0))return;var M=e.k==="sigle"?A:T;
+  GL.list.forEach(function(e,i){var ok=e.it||e.sp?(e.it||[]).indexOf(item)>=0||(e.sp||[]).indexOf(sp)>=0:true;if(!ok||(e.ex&&e.ex.indexOf(item)>=0))return;var M=e.k==="sigle"?A:T;
     [e.t].concat(e.v||[]).forEach(function(f){var key=e.k==="sigle"?f:f.toLowerCase();if(!(key in M))M[key]=i})});
   function rx(M,fl){var ks=Object.keys(M).sort(function(a,b){return b.length-a.length});if(!ks.length)return null;
     return new RegExp("(?<![\\p{L}\\p{N}_-])(?:"+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")(?![\\p{L}\\p{N}_-])",fl)}
