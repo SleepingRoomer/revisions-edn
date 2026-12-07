@@ -1241,13 +1241,16 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .bdg-path .sr,.bdg-snack .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @keyframes bdgPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 0%,transparent)}}
 @media (prefers-reduced-motion:reduce){.bdg-path li.next .md{animation:none}}
-.bdg-snack{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 24px));padding:14px 14px 14px 18px;border-radius:16px;background:var(--bar);color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28)}
+.bdg-snack{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 24px));padding:16px 10px 16px 20px;border-radius:18px;background:var(--bar);color:#fff;box-shadow:0 10px 30px rgba(10,20,40,.28)}
 .bdg-snack .md{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:3px solid var(--silver);background:#16213a}.bdg-snack .md.th{background:#fff}
 .bdg-snack .md.cx{background:var(--salmon);color:var(--salmon-text);border-color:#fff}
 .bdg-cortex{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:var(--bar);color:#fff}
 .bdg-cortex b{font-size:18px}.bdg-cortex .small{color:#dbe8f8}
 .bdg-cortex .md.cx{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--salmon);color:var(--salmon-text);border:3px solid #fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--salmon) 40%,transparent)}
-.bdg-snack b{display:block;font-size:15px}.bdg-snack span{font-size:14px;color:#dbe8f8}
+.bdg-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bdg-txt .ey{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#a9b6cc}
+.bdg-txt b{font-size:16px;line-height:1.3;text-wrap:balance}.bdg-txt b .nm{display:block}.bdg-snack.multi .sub a{display:block;margin-top:2px}
+.bdg-txt .sub{font-size:14px;color:#dbe8f8;text-wrap:balance}
 .bdg-snack a{color:#fff;font-weight:600;white-space:nowrap}
 .bdg-snack button{flex:none;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;width:44px;height:44px;margin-left:-6px}
 @media (max-width:860px){.bdg-snack{bottom:calc(84px + env(safe-area-inset-bottom))}}
@@ -5148,14 +5151,15 @@ function bdgFlip(k,p,state,flipped){var last=BADGES[k].paliers[BADGES[k].paliers
 /* Animation d'un badge gagné : il arrive en tournant, deux ondes et huit étincelles. Jouée seulement dans la première seconde et demie,
    pour qu'un nouveau rendu de la page ne la relance pas. */
 function bdgBurst(medal){var out=h("span",{class:"bdg-burst","aria-hidden":"true"},medal);for(var i=0;i<8;i++)out.append(h("i",{style:"--a:"+(i*45)+"deg"}));return out}
-function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var anim=g.t&&Date.now()-g.t<1500?" anim":"";
-  if(g.some(function(x){return x.k==="c"}))return h("div",{class:"bdg-snack"+anim,role:"status"},bdgBurst(h("span",{class:"md cx"},tIcon("cerveau",24))),
-    h("div",{style:"flex:1"},h("b",{},"Badge caché débloqué : Cortex"),h("span",{},"Les deux voies ont rejoint le thalamus, l'information arrive au cortex. "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir ma progression")),
-    h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"));var last=g.filter(function(x){var P=BADGES[x.k].paliers;return x.p===P[P.length-1][0]})[0]||g[g.length-1],pl=bdgPal(last.k,last.p),th=pl===BADGES[last.k].paliers[BADGES[last.k].paliers.length-1];
-  return h("div",{class:"bdg-snack"+anim,role:"status"},bdgBurst(bdgMedal(last.k,last.p)),
-    h("div",{style:"flex:1"},h("b",{},th?"L'influx atteint le thalamus !":g.length>1?g.length+" nouveaux relais":"Nouveau relais : "+pl[1]),
-      h("span",{},g.map(function(x){return (g.length>1?bdgPal(x.k,x.p)[1]+", ":"")+bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir ma progression")),
+/* Annonce : surtitre discret, nom du relais en gras (lignes équilibrées), puis le palier et le lien. */
+function bdgSnackBox(anim,medal,ey,title,sub,multi){return h("div",{class:"bdg-snack"+anim+(multi?" multi":""),role:"status"},bdgBurst(medal),
+    h("div",{class:"bdg-txt"},h("span",{class:"ey"},ey),h("b",{},title),h("span",{class:"sub"},sub+" ",h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir ma progression"))),
     h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"))}
+function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;var anim=g.t&&Date.now()-g.t<1500?" anim":"";
+  if(g.some(function(x){return x.k==="c"}))return bdgSnackBox(anim,h("span",{class:"md cx"},tIcon("cerveau",24)),"Badge caché débloqué","Cortex","Les deux voies ont rejoint le thalamus.");
+  var last=g.filter(function(x){var P=BADGES[x.k].paliers;return x.p===P[P.length-1][0]})[0]||g[g.length-1],pl=bdgPal(last.k,last.p),th=pl===BADGES[last.k].paliers[BADGES[last.k].paliers.length-1];
+  return bdgSnackBox(anim,bdgMedal(last.k,last.p),th?"L'influx atteint le thalamus":g.length>1?g.length+" nouveaux relais":"Nouveau relais",
+    g.map(function(x){return h("span",{class:"nm"},bdgPal(x.k,x.p)[1])}),g.map(function(x){return bdgLabel(x.k,x.p)}).join(" · ")+".",g.length>1)}
 /* Anneaux (07/12/2026) : le logo au centre, 8 demi-anneaux autour. Moitié gauche = fiches (voie lemniscale), moitié droite = questions
    (voie spinothalamique) ; chaque relais allume un demi-anneau, de l'extérieur vers le centre ; le 9e relais, le thalamus, remplit la moitié
    du logo. Un appui sur un anneau montre à côté le badge à deux faces de ce relais. Le Cortex caché ajoute un cercle autour de tout. */
