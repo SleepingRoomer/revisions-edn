@@ -990,7 +990,7 @@ body.fiche-full .ttop,body.fiche-full .bnav,body.fiche-full .foot{display:none!i
 .t-picto.lg{width:52px;height:52px;border-radius:16px}
 .t-picto.xl{width:64px;height:64px;border-radius:19px}
 .t-picto.mute{background:var(--surface-2);color:var(--ink-3)}
-.t-types-b{padding:0 24px 18px}.t-hero-reg{font-size:13px;opacity:.9}.t-hero-reg a{color:inherit;text-decoration:underline}.t-types-b p{margin:10px 0 0}
+.t-types-b{padding:0 24px 18px}.bq-pick-r{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}.bq-pick-r+.bq-pick-r{margin-top:10px}.bq-pick-l{font-size:12px;font-weight:700;color:var(--ink-3);min-width:92px}.chip[aria-disabled="true"]{cursor:default}.t-hero-reg{font-size:13px;opacity:.9}.t-hero-reg a{color:inherit;text-decoration:underline}.t-types-b p{margin:10px 0 0}
 .t-sec-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;padding:16px 24px}
 .t-row{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 24px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font-family:inherit;cursor:pointer}
 a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
@@ -1868,26 +1868,33 @@ function bqFiches(){var m={};Object.keys(S.items).forEach(function(id){var it=S.
 function bqItems(){if(!BQ.index)return [];var p=prefs().seance.items||bqFiches();return p.map(String).filter(function(it,i,a){return BQ.index.items[it]&&a.indexOf(it)===i}).sort(function(a,b){return a-b})}
 var BQ_MODES=[["jour","Révision du jour","Les objectifs ratés, ceux dont l'échéance est arrivée, puis les nouveaux."],["lacunes","Mes lacunes","Seulement les objectifs ratés ou fragiles, les plus faibles d'abord, sans attendre leur échéance."],["intensif","Dernière ligne droite","Avant un examen : tout le programme des items choisis, les points faibles d'abord, puis le reste."],["apprentissage","Apprentissage","Pour découvrir un item : chaque séance va du plus simple au plus poussé (rang A et questions simples d'abord, puis rang B, puis dossiers), et propose des questions nouvelles tant qu'il en reste. La difficulté est estimée d'après le rang et le format."]];
 var BQ_RANGS=[["tous","Tous les rangs"],["A","Rang A"],["B","Rang B"],["valid","Rang A validants"]];
-/* Types de questions (07/12) : sélection multiple, vide = tous. SQI = les questions isolées (QRU, QRM, QRP, QROC) ; DP, KFP et TCS sont des dossiers, tirés en entier. */
-var BQ_SQI=["QRU","QRM","QRP","QROC"],BQ_DOSS=["DP","KFP","TCS"],BQ_TYPES=BQ_SQI.concat(BQ_DOSS);
-var BQ_TYPE_AIDE={SQI:"Situations de questions isolées : QRU, QRM, QRP et QROC",QRU:"Question à réponse unique",QRM:"Question à réponses multiples",QRP:"Question à nombre de réponses précisé",QROC:"Question à réponse ouverte et courte",DP:"Dossiers progressifs",KFP:"Key features problems",TCS:"Tests de concordance de script"};
+/* Personnaliser l'entraînement (07/12), à deux niveaux : le format (SQI, DP, KFP), puis, dans les SQI, les types (QRU, QRM, QRP, QROC, TCS).
+   On ne choisit pas la composition des DP et des KFP : ils sont tirés en entier, tels qu'ils sont. Enregistré dans seance.formats (vide = tout).
+   Pour le moteur, QRU à QROC sont des questions isolées ; TCS, DP et KFP sont des dossiers (les TCS vont par vignettes entières). */
+var BQ_ISO=["QRU","QRM","QRP","QROC"],BQ_DOSS=["DP","KFP","TCS"],BQ_SQI=BQ_ISO.concat(["TCS"]),BQ_TYPES=BQ_SQI.concat(["DP","KFP"]);
+var BQ_TYPE_AIDE={SQI:"Situations de questions isolées : QRU, QRM, QRP, QROC et TCS",DP:"Dossiers progressifs, tirés en entier",KFP:"Key features problems, tirés en entier",QRU:"Question à réponse unique",QRM:"Question à réponses multiples",QRP:"Question à nombre de réponses précisé",QROC:"Question à réponse ouverte et courte",TCS:"Tests de concordance de script, par vignettes entières"};
 function bqTypes(){return (prefs().seance.formats||[]).slice()}
-function bqHas(a,l){return l.every(function(x){return a.indexOf(x)>=0})}
 function bqTypesSet(a){a=BQ_TYPES.filter(function(x){return a.indexOf(x)>=0});bqSetPref({formats:a.length===BQ_TYPES.length?[]:a,format:null})}
-function bqTypesLabel(a){a=a||bqTypes();if(!a.length)return "";var sqi=bqHas(a,BQ_SQI);return (sqi?["SQI"]:[]).concat(a.filter(function(x){return !sqi||BQ_SQI.indexOf(x)<0})).join(", ")}
-function bqTypeChips(){var a=bqTypes(),sqi=bqHas(a,BQ_SQI);
-  function chip(k,lab,on,fn){return h("button",{class:"chip",type:"button","aria-pressed":String(on),title:BQ_TYPE_AIDE[k]||null,onclick:fn},lab)}
-  return h("div",{class:"chips",role:"group","aria-label":"Types de questions"},
-    chip("tous","Tous",!a.length,function(){bqTypesSet([])}),
-    chip("SQI","SQI",!!a.length&&sqi,function(){bqTypesSet(sqi?a.filter(function(x){return BQ_SQI.indexOf(x)<0}):a.concat(BQ_SQI))}),
-    BQ_TYPES.map(function(k){var on=a.indexOf(k)>=0;return chip(k,k,on,function(){bqTypesSet(on?a.filter(function(x){return x!==k}):a.concat([k]))})}))}
-function bqTypesAide(withRang){var a=bqTypes(),iso=a.filter(function(x){return BQ_SQI.indexOf(x)>=0}),dos=a.filter(function(x){return BQ_DOSS.indexOf(x)>=0}),R=withRang?prefs().seance.rang:"tous";
-  if(!a.length)return R==="tous"?"Tous les types des épreuves, avec un dossier par séance.":"Questions isolées seulement, à cause du filtre de rang : pas de dossier.";
-  if(!iso.length)return "La séance n'est faite que de dossiers ("+dos.join(", ")+"), tirés en entier.";
-  if(!dos.length)return "Questions isolées seulement ("+iso.join(", ")+") : pas de dossier.";
-  return "Des questions isolées ("+iso.join(", ")+"), et un dossier ("+dos.join(", ")+") à partir de 10 questions, deux à partir de 30."}
+function bqFmts(a){a=a||bqTypes();if(!a.length)a=BQ_TYPES;return {sqi:BQ_SQI.filter(function(x){return a.indexOf(x)>=0}),dp:a.indexOf("DP")>=0,kfp:a.indexOf("KFP")>=0}}
+function bqTypesLabel(a){a=a||bqTypes();if(!a.length)return "";var f=bqFmts(a),out=[];if(f.sqi.length)out.push(f.sqi.length===BQ_SQI.length?"SQI":"SQI ("+f.sqi.join(", ")+")");if(f.dp)out.push("DP");if(f.kfp)out.push("KFP");return out.join(", ")}
+/* Les deux rangées de choix. Il reste toujours au moins un format, et au moins un type dans les SQI. */
+function bqTypePicker(){var a=bqTypes(),cur=a.length?a:BQ_TYPES.slice(),f=bqFmts(a),nf=(f.sqi.length?1:0)+(f.dp?1:0)+(f.kfp?1:0);
+  function tog(list,on){bqTypesSet(on?cur.filter(function(x){return list.indexOf(x)<0}):cur.concat(list))}
+  function chip(k,on,list,seul){return h("button",{class:"chip",type:"button","aria-pressed":String(on),"aria-disabled":seul?"true":null,title:BQ_TYPE_AIDE[k]+(seul?" (garde au moins un choix)":""),onclick:seul?null:function(){tog(list,on)}},k)}
+  return h("div",{class:"bq-pick"},
+    h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Format"),h("div",{class:"chips",role:"group","aria-label":"Format"},
+      chip("SQI",!!f.sqi.length,BQ_SQI,f.sqi.length&&nf===1),chip("DP",f.dp,["DP"],f.dp&&nf===1),chip("KFP",f.kfp,["KFP"],f.kfp&&nf===1))),
+    f.sqi.length?h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Dans les SQI"),h("div",{class:"chips",role:"group","aria-label":"Types de questions isolées"},
+      BQ_SQI.map(function(k){var on=f.sqi.indexOf(k)>=0;return chip(k,on,[k],on&&f.sqi.length===1)}))):null)}
+function bqTypesAide(withRang){var a=bqTypes(),R=withRang?prefs().seance.rang:"tous";
+  if(!a.length)return R==="tous"?"Tout le format des épreuves : des questions isolées, et un dossier par séance (deux à partir de 30 questions).":"Questions isolées seulement, à cause du filtre de rang : pas de dossier.";
+  var f=bqFmts(a),iso=f.sqi.filter(function(x){return x!=="TCS"}),tcs=f.sqi.indexOf("TCS")>=0,d=(f.dp?["DP"]:[]).concat(f.kfp?["KFP"]:[]);
+  var parts=[];if(iso.length)parts.push("des questions isolées ("+iso.join(", ")+")");if(tcs)parts.push("des TCS (par vignettes)");if(d.length)parts.push(d.length>1?"des dossiers DP et KFP entiers":"des "+d[0]+" entiers");
+  var s=parts.length>1?parts.slice(0,-1).join(", ")+" et "+parts[parts.length-1]:parts[0];s=s.charAt(0).toUpperCase()+s.slice(1)+".";
+  if(iso.length&&(tcs||d.length)){var u=d.length&&tcs?"Un dossier ou une vignette":d.length?"Un dossier":"Une vignette de TCS";s+=" "+u+" à partir de 10 questions, deux à partir de 30."}
+  return s}
 /* Filtre de type (et de rang si demandé) traduit pour le moteur : keep pour les questions isolées, dossiers = "auto", "aucun" ou la liste des types de dossier. */
-function bqFiltre(withRang){var z=prefs().seance,F=bqTypes(),R=withRang?z.rang:"tous";var iso=F.filter(function(x){return BQ_SQI.indexOf(x)>=0}),dos=F.filter(function(x){return BQ_DOSS.indexOf(x)>=0});
+function bqFiltre(withRang){var z=prefs().seance,F=bqTypes(),R=withRang?z.rang:"tous";var iso=F.filter(function(x){return BQ_ISO.indexOf(x)>=0}),dos=F.filter(function(x){return BQ_DOSS.indexOf(x)>=0});
   function keep(q){if(F.length){if(!iso.length)return false;var t=qtype(q);if(t==="QRPL")t="QRP";if(iso.indexOf(t)<0)return false}
     if(R==="valid"&&!isValidante(q))return false;if((R==="A"||R==="B")&&(!q.objectif||q.objectif.rang!==R))return false;return true}
   var filtre=F.length>0||R!=="tous";
@@ -2006,7 +2013,7 @@ function bqView(){var root=h("div",{},h("a",{class:"t-back",href:"#entrainement"
     h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Mode"),h("div",{class:"small muted"},md[2])),bqChips("Mode",BQ_MODES,z.mode,"mode")),
     h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Nombre de questions"),h("div",{class:"small muted"},"Un raccourci ou le nombre exact, de 1 à 100.")),bqSizePicker()),
     h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Rang"),h("div",{class:"small muted"},z.rang==="valid"?"Questions de rang A en QRU, QRP ou QROC : celles qui comptent pour la note validante (seuil de 14/20).":"Limiter la séance à un rang, ou aux questions qui comptent pour la note validante.")),bqChips("Rang",BQ_RANGS,z.rang,"rang")),
-    h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Types de questions"),h("div",{class:"small muted"},bqTypesAide(true)+" Plusieurs choix possibles.")),bqTypeChips())));
+    h("div",{class:"orow"},h("div",{class:"grow"},h("b",{},"Format et types de questions"),h("div",{class:"small muted"},bqTypesAide(true)+" Plusieurs choix possibles.")),bqTypePicker())));
   if(z.mode==="intensif"||z.mode==="apprentissage"){var cb=z.cible||[];
     root.append(h("h2",{},z.mode==="intensif"?"Items de l'examen":"Items à apprendre",h("span",{class:"sub"},cb.length?cb.length+" choisi"+(cb.length>1?"s":""):"tous mes items")),h("p",{class:"small muted",style:"margin:0 0 10px"},z.mode==="intensif"?"Touche les items au programme de l'examen. Sans choix, la séance porte sur tous tes items.":"Touche l'item, ou les quelques items, que tu veux apprendre. Sans choix, la séance porte sur tous tes items."),
       h("div",{class:"chips"},bqItems().map(function(it){var on=cb.indexOf(it)>=0;return h("button",{class:"chip",type:"button","aria-pressed":String(on),title:(BQ.index.items[it]||{}).titre||"",onclick:function(){var a=cb.filter(function(x){return x!==it});if(!on)a.push(it);bqSetPref({cible:a})}},"Item "+it)})))}
@@ -5316,8 +5323,8 @@ function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="a
     (function(){var res=bqResume();return res?h("p",{class:"t-hero-reg"},"Réglée : "+res+" · ",h("a",{href:"#seance"},"modifier")):null})(),modePicker(),
     h("div",{class:"t-hero-go"},sv?h("a",{class:"t-btn light",href:"#epreuve/__seance"},"Reprendre la séance en cours"):h("button",{class:"t-btn light",disabled:BQ.busy||BQ.state!=="on",onclick:tDayLaunch},BQ.busy?"Préparation…":"Commencer"))),
     h("div",{class:"t-hero-ill","aria-hidden":"true"},svg(ILL_REV))));
-  root.append(h("section",{class:"t-card t-types"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Types de questions"),h("span",{class:"small muted"},"Pour la séance du jour et « Sur un item »")),
-    h("div",{class:"t-types-b"},bqTypeChips(),h("p",{class:"small muted"},bqTypesAide(true)))));
+  root.append(h("section",{class:"t-card t-types"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Personnaliser l'entraînement"),h("span",{class:"small muted"},"Pour la séance du jour et « Sur un item »")),
+    h("div",{class:"t-types-b"},bqTypePicker(),h("p",{class:"small muted"},bqTypesAide(true)))));
   var nl=lacunes(),cc=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0};var nc=cc.question+cc.proposition+cc.item;
   function opt(k,t,s,on){return h(on.href?"a":"button",{class:"t-row",href:on.href||null,type:on.href?null:"button",disabled:on.dis||null,onclick:on.fn||null},h("span",{class:"t-picto"},tIcon(k,24)),h("span",{class:"t-row-t"},t,h("small",{},s)),chev())}
   root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Ou choisis toi-même")),
