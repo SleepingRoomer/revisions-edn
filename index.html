@@ -306,7 +306,8 @@ body.in-exam .wrap{max-width:none;padding:0}
 .xtime .r{color:var(--red)}
 .xtime b{font-weight:400;font-variant-numeric:tabular-nums}
 .xtime.over b{color:var(--red);font-weight:700}
-.xpause{align-self:center;width:44px;height:44px;border-radius:50%;border:0;background:#2a2d33;color:#fff;display:grid;place-items:center;cursor:pointer;margin:0 14px;flex:none}
+.xpause{align-self:center;height:44px;padding:0 18px 0 15px;border-radius:22px;border:0;background:#2a2d33;color:#fff;display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;margin:0 14px;flex:none}
+.xpause:hover{background:#3a3e46}
 .xend{border:0;background:var(--salmon);color:var(--salmon-ink);font-size:17px;padding:0 26px;cursor:pointer;line-height:1.35;min-width:170px}
 .xend:hover{background:var(--salmon-hover)}
 .xbody{flex:1;display:flex;align-items:stretch;position:relative}
@@ -387,6 +388,7 @@ body.in-exam .wrap{max-width:none;padding:0}
 .modal{background:var(--surface);max-width:440px;width:100%;border-radius:3px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .modal .mh{background:var(--bar);color:var(--bar-ink);padding:14px 18px;font-weight:700}
 .modal .mb{padding:18px;font-size:15px}
+.modal .mb-pause{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:10px}.modal .mb-pause p{margin:0}
 .sigm{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
 .sigm input{margin-top:3px;flex:none}
 .sbv .card.pad+h2,.sbv .card+h2{margin-top:24px}
@@ -405,7 +407,7 @@ body.in-exam .wrap{max-width:none;padding:0}
   .xbrand{padding:0 12px}
   .xtime{padding:0 10px;font-size:13px}
   .xend{min-width:0;padding:0 14px;font-size:14px}
-  .xpause{margin:0 8px;width:38px;height:38px}
+  .xpause{margin:0 8px;height:38px;padding:0 12px 0 10px;gap:6px;font-size:13px}
   .pill{width:150px;height:34px}.pill>span{font-size:13px}
   .xmain{padding:18px 16px 60px}
   .xbarq{padding:16px 18px;font-size:15px}
@@ -430,6 +432,9 @@ body.in-exam .wrap{max-width:none;padding:0}
   .pill{width:96px}
   .xvalid{width:100%}
 }
+/* Téléphone : « Reprendre » est déjà en grand sur l'écran de pause, l'en-tête garde l'icône seule ; sous 360 px, « Pause » aussi. */
+@media (max-width:560px){.xpause.on{width:38px;padding:0;justify-content:center}.xpause.on .xpause-t{display:none}}
+@media (max-width:360px){.xpause{width:38px;padding:0;justify-content:center}.xpause-t{display:none}}
 
 /* ---------- Aujourd'hui ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:24px}
@@ -2683,7 +2688,7 @@ function examHeader(ex){var tot=totalQ(ex),done=ex.finished?tot:doneQ(ex),p=tot?
   else{var budget=tot*secPerQ();
     head.append(h("div",{class:"xtime"+(ex.elapsed>budget?" over":"")},ex.hideTime?h("div",{class:"muted"},"Durée masquée"):[
       h("div",{},h("span",{class:"r lbl"},"Durée écoulée :"),h("b",{id:"xel"},mmss(ex.elapsed))),h("div",{},h("span",{class:"lbl"},"Durée totale :"),h("b",{},mmss(budget)))]),
-      h("button",{class:"xpause","aria-label":ex.paused?"Reprendre":"Mettre en pause",title:ex.paused?"Reprendre":"Mettre en pause : ta progression est gardée, tu peux quitter et reprendre plus tard",onclick:function(){ex.paused=!ex.paused;persistExam(ex);render()}},svg(ex.paused?ICON_PLAY:ICON_PAUSE)),
+      h("button",{class:"xpause"+(ex.paused?" on":""),"aria-label":ex.paused?"Reprendre":"Mettre en pause",title:ex.paused?"Reprendre":"Mettre en pause : ta progression est gardée, tu peux quitter et reprendre plus tard",onclick:function(){ex.paused=!ex.paused;persistExam(ex);render()}},svg(ex.paused?ICON_PLAY:ICON_PAUSE),h("span",{class:"xpause-t"},ex.paused?"Reprendre":"Pause")),
       h("button",{class:"xend",onclick:function(){S.confirm=true;render()}},"Terminer",h("br"),"l'épreuve"))}
   return head}
 function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation dans l'épreuve"});
@@ -2821,10 +2826,12 @@ function abandonModal(ex){var n=doneQ(ex),se=!!ex.seance;
     h("div",{class:"mh"},se?"Abandonner la séance":"Abandonner l'épreuve"),
     h("div",{class:"mb"},n?h("span",{},"Tu as validé ",h("b",{},plural(n,"réponse")),". Elles ne seront pas enregistrées : ni note, ni suivi, ni erreurs gardées. Abandonner quand même ?"):"Aucune réponse n'est encore validée. "+(se?"La séance":"L'épreuve")+" sera fermée sans rien enregistrer."),
     h("div",{class:"mf"},h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},se?"Continuer la séance":"Continuer l'épreuve"),h("button",{class:"btn danger",onclick:function(){abandonExam(ex)}},"Abandonner"))))}
-function confirmModal(ex){if(S.confirm==="abandon")return abandonModal(ex);var left=totalQ(ex)-doneQ(ex);
+function confirmModal(ex){if(S.confirm==="abandon")return abandonModal(ex);var left=totalQ(ex)-doneQ(ex),keep=!ex.essai&&!ex.carnet;
   return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget){S.confirm=false;render()}}},h("div",{class:"modal",role:"dialog","aria-modal":"true"},
     h("div",{class:"mh"},"Terminer l'épreuve"),
-    h("div",{class:"mb"},left?h("span",{},h("b",{},left+" question"+(left>1?"s":"")+" non validée"+(left>1?"s":""))," : elle"+(left>1?"s":"")+(left>1?" seront":" sera")+" comptée"+(left>1?"s":"")+" sans réponse (0 point). Terminer quand même ?"):"Toutes les questions sont validées. Terminer et voir la correction ?"),
+    h("div",{class:"mb"},left?h("span",{},h("b",{},left+" question"+(left>1?"s":"")+" non validée"+(left>1?"s":""))," : elle"+(left>1?"s":"")+(left>1?" seront":" sera")+" comptée"+(left>1?"s":"")+" sans réponse (0 point). Terminer quand même ?"):"Toutes les questions sont validées. Terminer et voir la correction ?",
+      keep&&left?h("div",{class:"mb-pause"},h("p",{},h("b",{},"Pas fini ? "),"Mets en pause : tes réponses sont gardées sur cet appareil et tu reprendras plus tard, là où tu t'es arrêté."),
+        h("button",{class:"btn navy",onclick:function(){quitExam(ex)}},"Mettre en pause et quitter")):null),
     h("div",{class:"mf"},ex.essai?null:h("button",{class:"btn ghost mf-left",onclick:function(){S.confirm="abandon";render()}},"Abandonner"),h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},"Continuer"),h("button",{class:"btn salmon",onclick:function(){finishExam(ex)}},"Terminer l'épreuve"))))}
 function resultsPanel(ex){if(ex.essai)return essaiResults(ex);if(ex.carnet)return carnetResultsPanel(ex);if(ex.seance)return bqResultsPanel(ex);var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'épreuve"));
   var pts=0,mx=0;ex.records.forEach(function(r){pts+=r.data.points;mx+=r.data.max});
