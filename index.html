@@ -396,6 +396,8 @@ body.in-exam .wrap{max-width:none;padding:0}
 .rv details>summary{cursor:pointer;font-weight:700;color:var(--accent);margin-top:10px}
 .modal .mf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:0 18px 18px}.modal .mf .mf-left{margin-right:auto;color:var(--bad)}
 .modal .btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.exam .xquit{font-size:15px;padding:10px 22px}
+.xpause-note{max-width:440px;text-align:center;line-height:1.5;padding:0 18px}
 .exam .xabandon{margin-top:14px;color:var(--bad);font-size:14px}
 .score-big{font-size:46px;font-weight:700;line-height:1;color:var(--accent)}
 @media (max-width:820px){
@@ -1200,8 +1202,20 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 
 /* Suivi */
 .t-flex{display:flex;flex-wrap:wrap;gap:16px}
-.bdg-voies{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 32px}
+.bdg-wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
+.bdg-ringbox{flex:1 1 240px;max-width:320px;margin:0 auto}
+.bdg-rings{width:100%;height:auto;display:block}.bdg-rings .rg{cursor:pointer;outline:none}
+.bdg-rings .rg:focus-visible{stroke:var(--ink)}
+.bdg-pulse{animation:bdgBlink 2.2s ease-in-out infinite}@keyframes bdgBlink{50%{opacity:.35}}
+.bdg-side{flex:1 1 260px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.bdg-voies{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 32px;border-top:1px solid var(--line);padding-top:20px}
 .bdg-voie{display:flex;flex-direction:column;gap:14px}
+.bdg-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.bdg-path li.sel{background:var(--surface-2);margin:0 -10px;padding:6px 10px;border-radius:16px}
+.bdg-path li.sel::after{left:37px}.bdg-path li.on.sel:not(:last-child)::after{left:36px}
+.bdg-leg{display:flex;flex-direction:column;gap:6px}.bdg-leg .row>i{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.bdg-bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}.bdg-bar i{display:block;height:100%;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.bdg-pulse{animation:none}}
 .bdg-path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .bdg-path li{position:relative;display:flex;align-items:center;gap:14px;padding:6px 0}
 .bdg-path li:not(:last-child)::after{content:"";position:absolute;left:27px;top:calc(50% + 28px);height:calc(100% - 56px + 12px);width:2px;background:var(--line-strong)}
@@ -1960,7 +1974,7 @@ function bqSerie(list){var blocs=[],seen={};var qs=list.map(function(x,i){var o=
     if(o.bloc&&!seen[o.bloc]){seen[o.bloc]=1;var d=((BQ.files[o._item]||{}).dossiers||[]).filter(function(y){return y.id===o.bloc})[0];if(d)blocs.push({id:d.id,type:d.type,enonce:d.enonce,images:d.images});else o.bloc=null}
     return o});
   return {item:"banque",serie:"Séance",virtual:true,seance:true,blocs:blocs,questions:qs}}
-function bqStart(){if(BQ.busy||BQ.state!=="on")return;var items=bqSessionItems(),jour=bqDay(),t=prefs().seance.taille,opt=bqOpt();var cands=bqCands(BQ.index,S.mem,items,jour,opt);
+function bqStart(){if(BQ.busy||BQ.state!=="on")return;if(seanceEnCours()&&!confirm("Une séance est déjà en cours. La remplacer par celle-ci ? Les réponses déjà données ne seront pas enregistrées."))return;var items=bqSessionItems(),jour=bqDay(),t=prefs().seance.taille,opt=bqOpt();var cands=bqCands(BQ.index,S.mem,items,jour,opt);
   var load=bqPlan(cands,items,opt.filtre?Math.max(t*4,40):t,jour);BQ.busy=true;render();
   bqLoad(load).then(function(){var files={};load.forEach(function(it){if(BQ.files[it])files[it]=BQ.files[it]});
     var sel=bqCompose(files,S.mem,cands,jour,t,(jour*1000+Date.now()%1000)|0,opt);BQ.busy=false;
@@ -2129,7 +2143,7 @@ function initials(){var n=(S.name||(SB.profil&&SB.profil.pseudo)||"").trim();if(
 function nameLines(){var n=(S.name||"").trim();if(!n)return h("div",{},"Candidat");var p=n.split(/\s+/);return h("div",{},p[0],p.length>1?h("br"):null,p.slice(1).join(" "))}
 
 function render(){var r=route();if(r.tab==="guide"){location.replace("#today");return}var exam=r.tab==="epreuve"||r.tab==="correction"||r.tab==="essai"||r.tab==="essai-synapse";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null}if(FA.tb||FA.pop)faClose();
-  if(!exam&&S.exam&&(!S.exam.finished||S.exam.savedAll()))S.exam=null;
+  if(!exam&&S.exam&&(!S.exam.finished||S.exam.savedAll())){if(!S.exam.finished)persistExam(S.exam);S.exam=null}
   if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();glInit();var app=document.getElementById("app");var view;
   if(r.tab==="essai")view=essaiRoute(r.arg);
   else if(r.tab==="essai-synapse")view=synEssaiRoute();
@@ -2644,8 +2658,13 @@ function examView(ex){var cls="exam"+(S.side==="left"?" side-left":"")+(S.navHid
   var root=h("div",{class:cls});root.append(examHeader(ex));
   var main=h("section",{class:"xmain"});
   if(ex.finished&&!ex.review)main.append(resultsPanel(ex));else main.append(questionPanel(ex));
-  if(ex.paused&&!ex.finished)main.append(h("div",{class:"xpaused"},h("div",{},"Épreuve en pause"),h("div",{class:"small muted"},"Le chronomètre est arrêté."),
-    h("button",{class:"xvalid",onclick:function(){ex.paused=false;persistExam(ex);render()}},"Reprendre"),ex.essai?null:h("button",{class:"linkb xabandon",onclick:function(){S.confirm="abandon";render()}},"Abandonner l'épreuve")));
+  if(ex.paused&&!ex.finished){var keep=!ex.essai&&!ex.carnet,nd=doneQ(ex),nt=totalQ(ex);
+    main.append(h("div",{class:"xpaused"},h("div",{},ex.seance?(ex.appr?"Synapse en pause":"Séance en pause"):"Épreuve en pause"),
+      h("div",{class:"small muted"},"Le chronomètre est arrêté."+(nt?" "+nd+" question"+(nd>1?"s":"")+" sur "+nt+" faite"+(nd>1?"s":"")+".":"")),
+      keep?h("div",{class:"small muted xpause-note"},"Ta progression est enregistrée sur cet appareil. Tu peux quitter et reprendre plus tard, là où tu t'es arrêté : la séance t'attend sur l'accueil."):null,
+      h("button",{class:"xvalid",onclick:function(){ex.paused=false;persistExam(ex);render()}},"Reprendre"),
+      keep?h("button",{class:"btn xquit",onclick:function(){quitExam(ex)}},"Quitter, je reprendrai plus tard"):null,
+      ex.essai?null:h("button",{class:"linkb xabandon",onclick:function(){S.confirm="abandon";render()}},ex.seance?"Abandonner la séance":"Abandonner l'épreuve")))}
   var collapsed=window.matchMedia("(max-width:820px)").matches?!S.navOpen:S.navHidden;
   var pointLeft=S.side==="right"?collapsed:!collapsed;
   var col=h("button",{class:"xcollapse","aria-label":collapsed?"Afficher la navigation":"Masquer la navigation",onclick:function(){
@@ -2664,7 +2683,7 @@ function examHeader(ex){var tot=totalQ(ex),done=ex.finished?tot:doneQ(ex),p=tot?
   else{var budget=tot*secPerQ();
     head.append(h("div",{class:"xtime"+(ex.elapsed>budget?" over":"")},ex.hideTime?h("div",{class:"muted"},"Durée masquée"):[
       h("div",{},h("span",{class:"r lbl"},"Durée écoulée :"),h("b",{id:"xel"},mmss(ex.elapsed))),h("div",{},h("span",{class:"lbl"},"Durée totale :"),h("b",{},mmss(budget)))]),
-      h("button",{class:"xpause","aria-label":ex.paused?"Reprendre":"Mettre en pause",onclick:function(){ex.paused=!ex.paused;persistExam(ex);render()}},svg(ex.paused?ICON_PLAY:ICON_PAUSE)),
+      h("button",{class:"xpause","aria-label":ex.paused?"Reprendre":"Mettre en pause",title:ex.paused?"Reprendre":"Mettre en pause : ta progression est gardée, tu peux quitter et reprendre plus tard",onclick:function(){ex.paused=!ex.paused;persistExam(ex);render()}},svg(ex.paused?ICON_PLAY:ICON_PAUSE)),
       h("button",{class:"xend",onclick:function(){S.confirm=true;render()}},"Terminer",h("br"),"l'épreuve"))}
   return head}
 function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation dans l'épreuve"});
@@ -2779,6 +2798,19 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
     vb=h("button",{class:"xvalid",disabled:!can||a.done,onclick:function(){var cur=getAns(ex,sid,Q.n).choix||"";if(!cur.trim())return;setAns(ex,sid,Q.n,{choix:cur,done:true});
       if(ex.mode==="entrainement"){render();return}var nx=nextUndone(ex);if(nx)moveTo(ex,nx[0],nx[1]);else{S.confirm=true;render()}}},"Valider la réponse");act.append(vb)}
   box.append(act);return box}
+/* Pause avec sauvegarde (07/12) : l'épreuve reste en pause, enregistrée dans le navigateur (edn-exam:… et edn-seance),
+   et on revient là d'où elle a été lancée. Au retour, l'écran de pause attend « Reprendre ». */
+function quitExam(ex){ex.paused=true;persistExam(ex);var back="#today";
+  if(ex.seance){var pl=LS.get("edn-seance");if(pl&&pl.appr)back="#fiche/"+encodeURIComponent(pl.appr.item)}
+  S.confirm=false;S.navOpen=false;go(back);setTimeout(function(){window.scrollTo(0,0)},60);toast("Séance en pause : tu la retrouveras là où tu l'as laissée.")}
+/* Où en est la séance enregistrée : questions faites, pause, bloc Synapse en cours. */
+function seanceEtat(sv){var ex=LS.get(examKey(["__seance"]))||{},a=(ex.answers||{}).__seance||{},done=0;
+  Object.keys(a).forEach(function(n){if(a[n]&&a[n].done)done++});
+  var r={done:done,total:sv.qids.length,paused:!!ex.paused,bloc:null};
+  if(sv.appr&&Array.isArray(sv.appr.etapes)){var E=sv.appr.etapes,k=Math.min(Math.max(ex.i|0,0),sv.qids.length-1),q=sv.qids[k];
+    for(var j=0;j<E.length;j++)if(E[j].qids.indexOf(q)>=0){r.bloc=[j+1,E.length];break}}
+  return r}
+function seanceTxt(sv){var e=seanceEtat(sv);return (sv.titre||"Séance")+" · "+(e.done?e.done+" question"+(e.done>1?"s":"")+" sur "+e.total+" faite"+(e.done>1?"s":""):plural(e.total,"question"))+(e.bloc?" · bloc "+e.bloc[0]+" sur "+e.bloc[1]:"")}
 /* Abandon d'une épreuve en cours (29/11) : rien n'est enregistré, la séance est oubliée. */
 function abandonExam(ex){LS.del(examKey(ex.sids));var back="#today";
   if(ex.seance){var pl=LS.get("edn-seance");if(pl&&pl.appr)back="#fiche/"+encodeURIComponent(pl.appr.item);else back="#entrainement";LS.del("edn-seance");S.seanceSerie=null}
@@ -2808,6 +2840,9 @@ function resultsPanel(ex){if(ex.essai)return essaiResults(ex);if(ex.carnet)retur
     h("button",{class:"btn sm salmon",onclick:function(){addMany(wrong)}},"Garder les "+wrong.length+" dans Mes erreurs")));
   box.append(h("div",{class:"xactions"},h("a",{class:"btn navy left",href:"#today"},"Retour à l'accueil"),h("button",{class:"xvalid",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction")));
   return box}
+/* Le chronomètre n'est écrit qu'à chaque réponse : on l'enregistre aussi quand l'onglet se ferme ou passe en arrière-plan. */
+function examFlush(){var ex=S.exam;if(ex&&!ex.finished)persistExam(ex)}
+window.addEventListener("pagehide",examFlush);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")examFlush()});
 setInterval(function(){var ex=S.exam;var r=route();if(!ex||ex.finished||ex.paused||(r.tab!=="epreuve"&&r.tab!=="essai"))return;ex.elapsed+=1;
   var el=document.getElementById("xel");if(el)el.textContent=mmss(ex.elapsed);
   var tb=el&&el.closest(".xtime");if(tb)tb.classList.toggle("over",ex.elapsed>totalQ(ex)*secPerQ());
@@ -5036,7 +5071,7 @@ function startedIds(){var m={};Object.keys(S.parc).forEach(function(k){if(S.parc
    donc un badge ne se perd ni après une remise à zéro, ni en changeant d'appareil. L'annonce n'est faite qu'au moment où l'étudiant
    franchit un palier (fiche marquée lue, séance terminée), jamais au chargement des données. */
 var BADGES={f:{titre:"Voie lemniscale",sous:"Fiches lues",unite:"fiche lue",unites:"fiches lues",
-    paliers:[[1,"Corpuscule de Meissner"],[5,"Fibre Aβ"],[10,"Ganglion spinal"],[25,"Cordon postérieur"],[50,"Noyaux gracile et cunéiforme"],[100,"Décussation bulbaire"],[200,"Lemnisque médial"],[367,"Thalamus"]]},
+    paliers:[[1,"Corpuscule de Meissner"],[5,"Fibre Aβ"],[10,"Ganglion spinal"],[25,"Cordon postérieur"],[50,"Noyaux gracile et cunéiforme"],[100,"Décussation bulbaire"],[200,"Lemnisque médial"],[300,"Pont"],[367,"Thalamus"]]},
   q:{titre:"Voie spinothalamique",sous:"Questions faites",unite:"question faite",unites:"questions faites",
     paliers:[[10,"Terminaison nerveuse libre"],[50,"Fibre Aδ"],[100,"Ganglion spinal"],[250,"Corne postérieure"],[500,"Commissure blanche antérieure"],[1000,"Cordon antérolatéral"],[2500,"Bulbe"],[5000,"Mésencéphale"],[10000,"Thalamus"]]}};
 /* Badge caché « Cortex » : débloqué quand les deux voies ont atteint le thalamus. Rien ne l'annonce avant. */
@@ -5057,6 +5092,7 @@ var BDG_ICO={
   "Lemnisque médial":'<path d="M9.5 3c-2.5 6 2.5 12 0 18M14.5 3c-2.5 6 2.5 12 0 18"/>',
   "Terminaison nerveuse libre":'<path d="M12 22v-9M12 13 7.5 7.5M12 13l4.5-5.5M12 13V4M7.5 7.5 5 5.5M7.5 7.5 6.5 4M16.5 7.5 19 5.5M16.5 7.5l1-3.5"/>',
   "Bulbe":'<path d="M6.5 3h11l-1.2 9.5C15.8 17.5 14.2 21 12 21s-3.8-3.5-4.3-8.5z"/><path d="M12 9v11M9.5 9.5c.3 3 .9 5.5 1.6 7M14.5 9.5c-.3 3-.9 5.5-1.6 7"/>',
+  "Pont":'<path d="M3.5 10c0-3 3.5-5 8.5-5s8.5 2 8.5 5-3.5 6-8.5 6-8.5-3-8.5-6z"/><path d="M6 10.5c2 1.5 4 2 6 2s4-.5 6-2M10 16l-.5 4M14 16l.5 4"/>',
   "Mésencéphale":'<path d="M4 9.5C4 6 7.5 4 12 4s8 2 8 5.5c0 5-3.5 9.5-8 9.5s-8-4.5-8-9.5z"/><circle cx="12" cy="8.5" r="1.4"/><path d="M7 12.5c1.3 2 3 3 5 3s3.7-1 5-3"/>'};
 function bdgIcon(k,n,sz){var P=BADGES[k].paliers,p=null;P.forEach(function(x){if(x[0]===n)p=x});if(!p)return null;if(p===P[P.length-1])return logo(sz||26);
   return svg('<svg width="'+(sz||24)+'" height="'+(sz||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(BDG_ICO[p[1]]||"")+'</svg>')}
@@ -5083,8 +5119,8 @@ function bdgNote(before,raw){var after=bdgCounts(raw),got=[];
   if(!got.length)return;var top={};got.forEach(function(x){if(!top[x.k]||x.p>top[x.k].p)top[x.k]=x});got=Object.keys(top).map(function(k){return top[k]});S.badgeNew=got;var mark=got;setTimeout(function(){if(S.badgeNew===mark){S.badgeNew=null;render()}},10000)}
 function bdgMedal(k,n,cls){var last=BADGES[k].paliers[BADGES[k].paliers.length-1][0]===n;return h("span",{class:"md"+(last?" th":"")+(cls?" "+cls:""),"aria-hidden":"true"},bdgIcon(k,n,24))}
 /* Badge à deux faces : la structure devant, le nombre derrière. Il se retourne au survol (souris) ou d'un appui. */
-function bdgFlip(k,p,state){var last=BADGES[k].paliers[BADGES[k].paliers.length-1]===p;
-  return h("button",{type:"button",class:"md"+(last?" th":""),"aria-pressed":"false","aria-label":"Retourner le badge "+p[1]+" ("+bdgLabel(k,p[0])+", "+state+")",
+function bdgFlip(k,p,state,flipped){var last=BADGES[k].paliers[BADGES[k].paliers.length-1]===p;
+  return h("button",{type:"button",class:"md"+(last?" th":""),"aria-pressed":String(!!flipped),"aria-label":"Retourner le badge "+p[1]+" ("+bdgLabel(k,p[0])+", "+state+")",
     onclick:function(e){var li=e.currentTarget.closest("li");var f=li.classList.toggle("flip");e.currentTarget.setAttribute("aria-pressed",String(f))}},
     h("span",{class:"in","aria-hidden":"true"},h("span",{class:"fc"},bdgIcon(k,p[0],last?32:30)),h("span",{class:"bk"},bdgNum(p[0]))))}
 function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;
@@ -5095,19 +5131,47 @@ function bdgSnack(){var g=S.badgeNew;if(!g||!g.length)return null;
     h("div",{style:"flex:1"},h("b",{},th?"L'influx atteint le thalamus !":g.length>1?g.length+" nouveaux relais":"Nouveau relais : "+pl[1]),
       h("span",{},g.map(function(x){return (g.length>1?bdgPal(x.k,x.p)[1]+", ":"")+bdgLabel(x.k,x.p)}).join(" · ")+". "),h("a",{href:"#suivi",onclick:function(){S.badgeNew=null}},"Voir mes voies")),
     h("button",{type:"button","aria-label":"Fermer",onclick:function(){S.badgeNew=null;render()}},"×"))}
-function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},both=0;
-  var sec=h("section",{class:"t-card pad t-stack",style:"gap:20px"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline"},h("span",{class:"t-eyebrow"},"Tes badges · jusqu'au thalamus"),h("span",{class:"small muted"},"Visibles par toi seul")));
-  var cols=h("div",{class:"bdg-voies"});
-  Object.keys(BADGES).forEach(function(k){var B=BADGES[k],n=c[k],nx=null,prev=0;B.paliers.forEach(function(p){if(n>=p[0])prev=p[0];else if(nx==null)nx=p[0]});var won=B.paliers.filter(function(p){return n>=p[0]}).length;if(nx==null)both++;
-    var col=h("div",{class:"bdg-voie"},h("div",{},h("b",{},B.titre),h("div",{class:"small muted"},B.sous+" : "+bdgNum(n)+" · "+won+" / "+B.paliers.length+" relais")));
-    /* Le thalamus en haut, le récepteur en bas : l'influx monte. */
-    col.append(h("ol",{class:"bdg-path",reversed:"reversed"},B.paliers.slice().reverse().map(function(p){var on=n>=p[0],isNx=p[0]===nx;
-      return h("li",{class:on?"on":isNx?"next":""},bdgFlip(k,p,on?"atteint":isNx?"prochain relais":"à venir"),h("div",{class:"tx"},h("b",{},p[1]),h("small",{},on?bdgLabel(k,p[0])+(dates[k+p[0]]?" · "+fdate(dates[k+p[0]],{day:"numeric",month:"short"}):""):isNx?bdgNum(n)+" / "+bdgLabel(k,p[0]):bdgLabel(k,p[0]))),
-        h("span",{class:"sr"},on?" (atteint)":isNx?" (prochain relais)":" (à venir)"))})));
-    col.append(nx!=null?h("div",{class:"small muted"},"Prochain relais : "+bdgPal(k,nx)[1]+", encore "+bdgNum(nx-n)+"."):h("div",{class:"small",style:"font-weight:600"},"L'influx est arrivé au thalamus."));
-    cols.append(col)});
+/* Anneaux (07/12/2026) : le logo au centre, 8 demi-anneaux autour. Moitié gauche = fiches (voie lemniscale), moitié droite = questions
+   (voie spinothalamique) ; chaque relais allume un demi-anneau, de l'extérieur vers le centre ; le 9e relais, le thalamus, remplit la moitié
+   du logo. Un appui sur un anneau montre à côté le badge à deux faces de ce relais. Le Cortex caché ajoute un cercle autour de tout. */
+var BDG_COL={f:"var(--accent)",q:"var(--salmon)"};
+function bdgSelOf(){var s=S.bdgSel;return s&&BADGES[s.k]&&BADGES[s.k].paliers[s.i]?s:null}
+function bdgState(k,i,c){var P=BADGES[k].paliers,w=P.filter(function(p){return c[k]>=p[0]}).length;return i<w?"on":i===w?"next":"off"}
+function bdgRings(c,sel,cortex){var cx=130,cy=130,o='<svg viewBox="0 0 260 260" class="bdg-rings" role="group" aria-label="Tes relais en anneaux : fiches à gauche, questions à droite, le thalamus au centre">';
+  if(cortex)o+='<circle cx="'+cx+'" cy="'+cy+'" r="126" fill="none" stroke="var(--salmon)" stroke-width="3"/>';
+  ["f","q"].forEach(function(k){var P=BADGES[k].paliers,col=BDG_COL[k],right=k==="q";
+    for(var i=0;i<P.length-1;i++){var st=bdgState(k,i,c),r=116-i*10.5,a=.1,dx=r*Math.sin(a),dy=r*Math.cos(a),x=right?cx+dx:cx-dx,isSel=!!sel&&sel.k===k&&sel.i===i;
+      var d="M"+x.toFixed(1)+" "+(cy-dy).toFixed(1)+" A"+r+" "+r+" 0 0 "+(right?1:0)+" "+x.toFixed(1)+" "+(cy+dy).toFixed(1);
+      if(isSel)o+='<path d="'+d+'" fill="none" stroke="var(--ink)" stroke-width="'+(st==="on"?10:6)+'" stroke-linecap="round" opacity=".25"/>';
+      o+='<path class="rg'+(st==="next"?" bdg-pulse":"")+'" data-k="'+k+'" data-i="'+i+'" tabindex="0" role="button" aria-pressed="'+isSel+'" aria-label="'+P[i][1]+", "+bdgLabel(k,P[i][0])+", "+(st==="on"?"atteint":st==="next"?"prochain relais":"à venir")+'" d="'+d+'" fill="none" stroke="'+(st==="off"?"var(--line-strong)":col)+'" stroke-width="'+(st==="on"?6:2.5)+'" stroke-linecap="round"'+(st==="off"?' stroke-dasharray="2 5"':'')+'/>'}
+    /* Moitié du logo = thalamus de cette voie */
+    var ti=P.length-1,st2=bdgState(k,ti,c),isS=!!sel&&sel.k===k&&sel.i===ti;
+    o+='<ellipse class="rg'+(st2==="next"?" bdg-pulse":"")+'" data-k="'+k+'" data-i="'+ti+'" tabindex="0" role="button" aria-pressed="'+isS+'" aria-label="Thalamus, '+bdgLabel(k,P[ti][0])+", "+(st2==="on"?"atteint":st2==="next"?"prochain relais":"à venir")+'" cx="'+(right?cx+11:cx-11)+'" cy="'+cy+'" rx="15" ry="25" transform="rotate('+(right?14:-14)+' '+(right?cx+11:cx-11)+' '+cy+')" fill="'+(st2==="on"?col:"var(--surface)")+'" stroke="'+(isS?"var(--ink)":col)+'" stroke-width="'+(isS?3:2)+'"/>'});
+  return svg(o+'</svg>')}
+function badgesCard(){var c=bdgCounts(),dates=(S.badges&&S.badges.dates)||{},sel=bdgSelOf(),both=0;
+  var sec=h("section",{class:"t-card pad t-stack",style:"gap:22px"},h("div",{class:"row wrapok",style:"justify-content:space-between;align-items:baseline"},h("span",{class:"t-eyebrow"},"Tes badges · jusqu'au thalamus"),h("span",{class:"small muted"},"Visibles par toi seul")));
   if(dates.c)sec.append(h("div",{class:"bdg-cortex"},h("span",{class:"md cx","aria-hidden":"true"},tIcon("cerveau",30)),
     h("div",{},h("b",{},"Cortex"),h("div",{class:"small"},"Badge caché · débloqué le "+fdate(dates.c,{day:"numeric",month:"long",year:"numeric"})),h("div",{class:"small"},"Les deux voies ont rejoint le thalamus : l'information arrive au cortex."))));
+  /* Le cercle : vue d'ensemble. Un appui sur un anneau retourne et montre le badge correspondant dans la liste. */
+  var rings=bdgRings(c,sel||{},!!dates.c);
+  rings.querySelectorAll(".rg").forEach(function(el){function pick(){var k=el.getAttribute("data-k"),i=+el.getAttribute("data-i");S.bdgSel={k:k,i:i};render();
+      var li=document.getElementById("bdg-"+k+"-"+i);if(li){li.scrollIntoView({block:"center",behavior:"smooth"});var bt=li.querySelector("button");if(bt)bt.focus({preventScroll:true})}}
+    el.addEventListener("click",pick);el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})});
+  var side=h("div",{class:"bdg-side"});
+  Object.keys(BADGES).forEach(function(k){var P=BADGES[k].paliers,n=c[k],w=P.filter(function(q){return n>=q[0]}).length,nx=P[w],prev=w?P[w-1][0]:0;
+    side.append(h("div",{class:"bdg-leg"},h("div",{class:"row",style:"gap:8px;align-items:center"},h("i",{style:"background:"+BDG_COL[k]}),h("b",{},BADGES[k].sous),h("span",{class:"small muted",style:"margin-left:auto"},bdgNum(n))),
+      h("div",{class:"bdg-bar",role:"img","aria-label":nx?"Progression vers "+nx[1]:"Thalamus atteint"},h("i",{style:"background:"+BDG_COL[k]+";width:"+(nx?Math.round((n-prev)/(nx[0]-prev)*100):100)+"%"})),
+      h("div",{class:"small muted"},nx?"Prochain relais : "+nx[1]+", encore "+bdgNum(nx[0]-n)+".":"L'influx est arrivé au thalamus.")))});
+  side.append(h("p",{class:"small muted",style:"margin:0"},"Appuie sur un anneau pour retrouver son badge plus bas."));
+  sec.append(h("div",{class:"bdg-wrap"},h("div",{class:"bdg-ringbox"},rings),side));
+  /* Le détail, comme avant : une colonne par voie, le thalamus en haut, badges à deux faces. */
+  var cols=h("div",{class:"bdg-voies"});
+  Object.keys(BADGES).forEach(function(k){var B=BADGES[k],n=c[k],nx=null;B.paliers.forEach(function(p){if(n<p[0]&&nx==null)nx=p[0]});var won=B.paliers.filter(function(p){return n>=p[0]}).length;if(nx==null)both++;
+    var col=h("div",{class:"bdg-voie"},h("div",{},h("b",{},h("i",{class:"bdg-dot",style:"background:"+BDG_COL[k]}),B.titre),h("div",{class:"small muted"},B.sous+" : "+bdgNum(n))));
+    col.append(h("ol",{class:"bdg-path"},B.paliers.map(function(p,i){return [p,i]}).reverse().map(function(x){var p=x[0],i=x[1],on=n>=p[0],isNx=p[0]===nx,isSel=!!sel&&sel.k===k&&sel.i===i;
+      return h("li",{id:"bdg-"+k+"-"+i,class:(on?"on":isNx?"next":"")+(isSel?" sel flip":"")},bdgFlip(k,p,on?"atteint":isNx?"prochain relais":"à venir",isSel),h("div",{class:"tx"},h("b",{},p[1]),h("small",{},on?bdgLabel(k,p[0])+(dates[k+p[0]]?" · "+fdate(dates[k+p[0]],{day:"numeric",month:"short"}):""):isNx?bdgNum(n)+" / "+bdgLabel(k,p[0]):bdgLabel(k,p[0]))),
+        h("span",{class:"sr"},on?" (atteint)":isNx?" (prochain relais)":" (à venir)"))})));
+    cols.append(col)});
   sec.append(cols);
   sec.append(h("p",{class:"small muted",style:"margin:0"},both===2?"Les deux voies ont rejoint le thalamus. Bravo.":"Une fiche compte quand tu la marques lue. Une question compte une seule fois, même si tu la refais. Tes relais sont gardés dans ton compte."));
   return sec}
@@ -5238,9 +5302,10 @@ function synExplain(compact){var steps=[
 function synEnd(id){var ok=apprReady(id);var pa=null,pt=null;if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
   function b(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA,"fiche")}},lab,P&&P.etapes.length?" · "+plural(nq(P),"question"):"")}
-  return h("div",{class:"t-todo t-appr syn-end",id:"fs-synapse"},h("div",{class:"grow"},synMark(22),h("b",{},"Fiche lue ? Passe aux questions"),
-    h("p",{},"Les questions de chaque objectif, dans l'ordre de la fiche, avec la correction tout de suite. En cas de doute, le bloc de cours est dans la correction.")),
-    h("div",{class:"row wrapok",style:"gap:14px"},b(pt,false,"Rangs A et B"),b(pa,true,"Rang A seulement")))}
+  var sv=apprEnCours(id);
+  return h("div",{class:"t-todo t-appr syn-end",id:"fs-synapse"},h("div",{class:"grow"},synMark(22),h("b",{},sv?"Ta séance Synapse t'attend":"Fiche lue ? Passe aux questions"),
+    h("p",{},sv?seanceTxt(sv)+". Reprends-la là où tu t'es arrêté.":"Les questions de chaque objectif, dans l'ordre de la fiche, avec la correction tout de suite. En cas de doute, le bloc de cours est dans la correction.")),
+    sv?h("div",{class:"row wrapok",style:"gap:14px"},h("a",{class:"t-btn",href:"#epreuve/__seance"},"Reprendre")):h("div",{class:"row wrapok",style:"gap:14px"},b(pt,false,"Rangs A et B"),b(pa,true,"Rang A seulement")))}
 /* Fiches d'un item pour Synapse (05/12) : sa fiche, sinon toutes les fiches de groupe qui le citent (l'item 47 est dans « depistages » et « suivi »).
    Plusieurs fiches sont réunies en une seule ; les sections des fiches suivantes prennent l'id « <fiche>:<section> ». miss : fiches à charger. */
 function fichesOf(id){id=String(id);if(!FL.index||flEntry(id))return [ficheOf(id)||id];var out=[];
@@ -5309,6 +5374,7 @@ function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprRe
   return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif de connaissance. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")),
       !ok?h("p",{class:"small muted"},"Préparation…"):pt&&pt.sans?h("p",{class:"small muted"},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null),
     h("div",{class:"row wrapok",style:"gap:10px"},opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seulement"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
+function apprEnCours(id){var sv=seanceEnCours();return sv&&sv.appr&&String(sv.appr.item)===String(id)?sv:null}
 function apprOpen(id){S.apprPick=String(id);go("#fiche/"+encodeURIComponent(id))}
 function tItemLaunch(id){var ty=bqTypesLabel();tLaunch({items:[id],taille:prefs().seance.taille,mode:"intensif",types:true,titre:"Item "+id+" · entraînement"+(ty?" · "+ty:"")})}
 function poolIds(){var s=startedIds().filter(function(it){return BQ.index&&BQ.index.items[it]});return s.length?s:(BQ.index?Object.keys(BQ.index.items):[])}
@@ -5355,7 +5421,7 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
     ra!=null?h("span",{},h("b",{},pct(ra))," du rang A acquis"):null,nj>0?h("span",{},h("b",{},String(nj))," jours avant les EDN"):null,h("span",{class:"go"},"Mon suivi ›")));
   else head.append(h("p",{class:"t-lead"},"Bienvenue sur Thalamus. Voici par où commencer."));
   root.append(head);
-  var sv=seanceEnCours();if(sv)root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Séance en cours. "),(sv.titre||"Séance")+" · "+plural(sv.qids.length,"question")),
+  var sv=seanceEnCours();if(sv)root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},seanceEtat(sv).paused?"Séance en pause. ":"Séance en cours. "),seanceTxt(sv)),
     h("button",{class:"t-link",onclick:function(){if(!confirm("Abandonner cette séance ? Les réponses déjà données ne seront pas enregistrées."))return;LS.del("edn-seance");LS.del(examKey(["__seance"]));S.seanceSerie=null;render()}},"Abandonner"),h("a",{class:"t-btn sm",href:"#epreuve/__seance"},"Reprendre")));
   if(needBackup())root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Pense à sauvegarder tes données. "),"Elles ne sont enregistrées que dans ce navigateur ("+backupText()+")."),h("button",{class:"t-btn sm",onclick:exportData},"Sauvegarder")));
   add(root,sbNudge());
@@ -5431,7 +5497,8 @@ function ficheHeadT(id){var pl=tPlan(id),e=tEtat(id,pl),bank=tBank(id);var box=h
   box.append(h("div",{class:"t-fhead"},h("a",{class:"t-back",href:"#fiches"},"‹ Fiches"),
     h("div",{class:"t-fline"},picto(id,"xl",32),h("span",{class:"t-eyebrow"},"Item "+id+(tSpec(id)?" · "+tSpec(id):"")),h("span",{class:"t-pill "+e.c},e.t)),
     h("h1",{},tTitre(id)),
-    h("div",{class:"acts"},bank?h("button",{class:"t-btn","aria-expanded":String(S.apprPick===id),disabled:BQ.busy,onclick:function(){S.apprPick=S.apprPick===id?null:id;render()}},"Synapse : bloc puis QCM"):null,
+    h("div",{class:"acts"},apprEnCours(id)?h("a",{class:"t-btn",href:"#epreuve/__seance"},"Reprendre Synapse"+(function(e){return e.bloc?" · bloc "+e.bloc[0]+" sur "+e.bloc[1]:""})(seanceEtat(apprEnCours(id)))):null,
+      bank&&!apprEnCours(id)?h("button",{class:"t-btn","aria-expanded":String(S.apprPick===id),disabled:BQ.busy,onclick:function(){S.apprPick=S.apprPick===id?null:id;render()}},"Synapse : bloc puis QCM"):null,
       bank?h("button",{class:"t-btn ghost",disabled:BQ.busy,onclick:function(){tItemLaunch(id)}},"S'entraîner sur cet item"):h("span",{class:"t-pill off"},"Questions à venir"),
       pl&&!pl.p.ancien&&!pl.E.length?h("button",{class:"t-link",onclick:function(){tUndoStart(id)}},"Retirer de mes révisions"):null,
       S.db&&razHas(id)?h("button",{class:"t-link",onclick:function(){S.raz={id:String(id)};render();setTimeout(function(){var c=document.querySelector("[data-raz-annuler]");if(c)c.focus()},30)}},"Remettre à zéro ma progression"):null)));
