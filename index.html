@@ -1787,14 +1787,16 @@ function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={
   function dscore(x){var s0=bqSeen(mem,x.qs[0].id);if(s0&&jour-s0[0]<7)return 0;var sc=0;
     x.qs.forEach(function(q){var c=q.objectif&&q.objectif.code;if(!c||covered[c])return;var k=cls[c];sc+=(k==="rate"?3:k==="du"?2:k==="nouveau"?1:k==="autre"?.5:0)*(byObj[c]?1:1.5)});
     if(!sc&&(dmode!=="auto"||(prog&&!s0)))sc=1.5;return sc?sc+(s0?0:.5):0}
-  /* Plusieurs formats de dossier demandés (DP et KFP, ou TCS avec un autre, 07/12) : ils alternent. À chaque tour, le format le moins tiré jusque-là
-     (à égalité, dans l'ordre DP, KFP, TCS) donne son meilleur dossier ; s'il n'en a plus qui tienne, le suivant prend la place. */
-  var dtypes=Array.isArray(dmode)&&dmode.length>1?dmode:null;
+  /* Plusieurs formats de dossier demandés (DP et KFP, ou TCS avec un autre, 07/12) : ils alternent. À chaque tour, le format le moins tiré dans la séance,
+     puis, d'une séance à l'autre, celui fait le moins récemment (à égalité, dans l'ordre DP, KFP, TCS), donne son meilleur dossier ; s'il n'en a plus
+     qui tienne, le suivant prend la place. Sans filtre, DP et KFP alternent de même ; un TCS n'y vient que si ni DP ni KFP ne convient. */
+  var dtypes=Array.isArray(dmode)&&dmode.length>1?dmode:dmode==="auto"?["DP","KFP"]:null;
+  var dlast={};doss.forEach(function(x){var s0=bqSeen(mem,x.qs[0].id);if(s0&&!(s0[0]<=dlast[x.d.type]))dlast[x.d.type]=s0[0]});
   function pickDossier(maxQ,ty){var best=null;doss.forEach(function(x){if(dsel.indexOf(x)>=0||(ty&&x.d.type!==ty)||x.qs.length>maxQ-dq.length-singles.length)return;var sc=dscore(x);if(sc>=2&&(!best||sc>best.sc))best={sc:sc,x:x}});return best}
   function addDossiers(maxN,maxQ){while(dsel.length<maxN){var best=null;
       if(dtypes){var nb={};dsel.forEach(function(x){nb[x.d.type]=(nb[x.d.type]||0)+1});
-        var ord=dtypes.slice().sort(function(a,b){return (nb[a]||0)-(nb[b]||0)||dtypes.indexOf(a)-dtypes.indexOf(b)});
-        for(var i=0;i<ord.length&&!best;i++)best=pickDossier(maxQ,ord[i])}
+        var ord=dtypes.slice().sort(function(a,b){return (nb[a]||0)-(nb[b]||0)||(dlast[a]==null?-1:dlast[a])-(dlast[b]==null?-1:dlast[b])||dtypes.indexOf(a)-dtypes.indexOf(b)});
+        for(var i=0;i<ord.length&&!best;i++)best=pickDossier(maxQ,ord[i]);if(!best&&dmode==="auto")best=pickDossier(maxQ,null)}
       else best=pickDossier(maxQ,null);
       if(!best)break;dsel.push(best.x);best.x.qs.forEach(function(q){dq.push(q);var c=q.objectif&&q.objectif.code;if(c&&!covered[c]){covered[c]=1;counts[cls[c]||"autre"]++}else counts.autre++})}}
   var prog=opt.ordre==="difficulte";
