@@ -21,8 +21,7 @@ def rx(forms, ci):
     return re.compile(r"(?<![\w-])(?:" + alt + r")(?![\w-])", re.I if ci else 0)
 def scope_ok(it, o):
     if it in o.get("ex", []): return False
-    if o.get("it"): return it in o["it"]
-    if o.get("sp"): return spec.get(it) in o["sp"]
+    if o.get("it") or o.get("sp"): return it in o.get("it", []) or spec.get(it) in o.get("sp", [])
     return True
 out = []
 for kind, rows in (("sigle", src["A"]), ("terme", src["T"])):
