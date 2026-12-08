@@ -363,6 +363,7 @@ body.in-exam .wrap{max-width:none;padding:0}
 .exam.side-left .xnav{border-left:0;border-right:1px solid var(--line)}
 .exam.nav-hidden .xnav{display:none}
 .xtools{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px 16px;font-size:15px}
+.xcorr{display:flex;flex-direction:column;gap:6px;padding:0 16px 16px}.xcorr .seg{display:flex}.xcorr .seg button{flex:1;padding:7px 8px;font-size:13px}
 .switch{width:52px;height:30px;border-radius:999px;background:var(--bar);border:0;position:relative;cursor:pointer;flex:none}
 .switch::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
 .switch.right::after{left:26px}
@@ -2035,7 +2036,7 @@ function bqExamRoute(){if(S.exam&&S.exam.seance&&!S.exam.past&&S.seanceSerie)ret
   var w=bqNeed(plan.qids);if(w)return w;
   var list=plan.qids.map(bqFind).filter(Boolean).map(function(q){return {q:q}});if(!list.length){LS.del("edn-seance");return bqBack("Séance introuvable","Ces questions ne sont plus dans la banque.")}
   if(plan.appr){var af=apprFiche(plan.appr.item);if(!af.f){apprLoad(af).then(function(){render()},function(){toast("La fiche n'a pas pu être chargée.");render()});return loadingCard()}}
-  S.seanceSerie=bqSerie(list);S.seanceTitre=plan.titre||"";S.exam=newExam(["__seance"]);S.exam.seance=true;if(plan.mode){S.exam.mode=plan.mode;if(!S.exam.elapsed)S.exam.hideTime=plan.mode==="entrainement"}
+  S.seanceSerie=bqSerie(list);S.seanceTitre=plan.titre||"";S.exam=newExam(["__seance"]);S.exam.seance=true;if(plan.mode){S.exam.mode=plan.mode;S.exam.modeFixe=true;if(!S.exam.elapsed)S.exam.hideTime=plan.mode==="entrainement"}
   if(plan.appr){S.exam.appr=plan.appr;S.exam.lu=S.exam.lu||{}}return examView(S.exam)}
 function bqCorrection(r){var qids=(r.reponses||[]).map(function(x){return x.qid}).filter(Boolean);var w=bqNeed(qids);if(w)return w;
   if(!S.exam||S.exam.rid!==r.id){var list=(r.reponses||[]).map(function(x){var q=x.qid&&bqFind(x.qid);return q?{q:q,n:x.n}:null}).filter(Boolean);
@@ -2735,6 +2736,7 @@ function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation da
   nav.append(h("div",{class:"xtools"},h("span",{},"Gauche"),h("button",{class:"switch"+(S.side==="right"?" right":""),"aria-label":"Position de la navigation : "+(S.side==="right"?"droite":"gauche"),
       onclick:function(){S.side=S.side==="right"?"left":"right";LS.set("edn-side",S.side);render()}}),h("span",{},"Droite"),
     ex.finished?null:h("button",{class:"eye","aria-pressed":String(!!ex.hideTime),"aria-label":"Masquer la durée",title:"Masquer la durée",onclick:function(){ex.hideTime=!ex.hideTime;persistExam(ex);render()}},svg(ICON_EYE))));
+  if(!ex.finished&&!ex.modeFixe&&!ex.appr&&!ex.essai)nav.append(corrPicker(ex));
   ex.sids.forEach(function(sid,bi){var s=gs(sid);var it=S.items[s.item]||{};var n=s.questions.length,d=doneIn(ex,sid);
     var cls="blk"+(ex.finished?" done":d===0?"":d<n?" started":" done");
     nav.append(h("button",{class:cls,onclick:function(){moveTo(ex,bi,bi===ex.b?ex.i:0)}},h("span",{},s.essai?"Essai sans compte":s.item==="carnet"?"Mes erreurs":s.seance?(S.seanceTitre||"Séance"):"QI "+(bi+1)+" · Item "+(it.num||s.item)+" "+s.serie),h("span",{class:"q"},"Questions "+(ex.finished?n:d)+"/"+n)));
@@ -2744,6 +2746,14 @@ function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation da
       return h("button",{class:c,disabled:!gate,title:q.bloc?(blocLabel(blocOf(s,q)||{})+(gate?"":" : valide d'abord la question précédente")):QT_SHORT[qtype(q)],"aria-label":"Question "+(qi+1),onclick:function(){moveTo(ex,bi,qi)}},String(qi+1))})))});
   if(!window.matchMedia("(hover:none)").matches)nav.append(h("div",{class:"xkeys"},h("b",{},"Clavier"),h("div",{},h("kbd",{},"A"),"–",h("kbd",{},"E")," cocher une réponse"),h("div",{},h("kbd",{},"Entrée")," valider ou passer à la suite"),h("div",{},h("kbd",{},"←")," ",h("kbd",{},"→")," question précédente ou suivante")));
   return nav}
+/* Correction à la fin ou après chaque question, réglable pendant la séance (08/12, retour étudiant). Le choix devient
+   aussi celui des prochaines séances (edn-mode). En repassant à « à la fin », les réponses déjà corrigées sont figées (a.vu). */
+function corrPicker(ex){return h("div",{class:"xcorr"},h("span",{class:"small muted"},"Correction"),
+  h("div",{class:"seg",role:"radiogroup","aria-label":"Moment de la correction"},[["epreuve","À la fin"],["entrainement","Après chaque question"]].map(function(o){
+    return h("button",{type:"button",role:"radio","aria-checked":String(ex.mode===o[0]),onclick:function(){setExamMode(ex,o[0])}},o[1])})))}
+function setExamMode(ex,m){if(ex.mode===m)return;
+  if(m==="epreuve"&&ex.mode==="entrainement")ex.sids.forEach(function(sid){var as=ex.answers[sid]||{};Object.keys(as).forEach(function(n){if(as[n]&&as[n].done)as[n].vu=true})});
+  ex.mode=m;S.mode=m;LS.set("edn-mode",m);persistExam(ex);render()}
 /* Raccourcis clavier pendant l'épreuve et la correction */
 document.addEventListener("keydown",function(ev){if(LB.on)return;var r=route();if((r.tab!=="epreuve"&&r.tab!=="correction"&&r.tab!=="essai")||!S.exam||S.confirm)return;var ex=S.exam;
   if(ev.ctrlKey||ev.metaKey||ev.altKey)return;var tg=ev.target;if(tg&&(tg.tagName==="INPUT"&&tg.type==="text"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"))return;
@@ -2785,7 +2795,7 @@ function qrocCorr(ex,sid,Q,a,sc){var Qr=Q.qroc||{};var box=h("div",{class:"xqcor
 function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.item]||{};var Q=s.questions[ex.i];var a=getAns(ex,sid,Q.n);var t=qtype(Q);
   var ak=ex.appr?apprStep(ex,Q):-1;if(ak>=0&&!ex.review&&!ex.finished&&ex.appr.variante!=="fiche"&&!(ex.lu&&ex.lu[ak]))return apprCours(ex,ak);
   var showCorr=ex.review||(ex.mode==="entrainement"&&a.done);var bl=blocOf(s,Q);
-  var frozen=!showCorr&&a.done&&!!bl&&(bl.type==="DP"||bl.type==="KFP")&&ex.mode==="epreuve";
+  var frozen=!showCorr&&a.done&&(!!a.vu||!!bl&&(bl.type==="DP"||bl.type==="KFP")&&ex.mode==="epreuve");
   var locked=showCorr||frozen;var box=h("div",{});var vb=null;var imgItem=s.item==="carnet"?(S.carnet[Q._cid]||{}).item:s.seance?Q._item:s.item;
   box.append(h("div",{class:"xbarq"},s.essai?(ak>=0?"Synapse sans compte — bloc "+(ak+1)+" sur "+ex.appr.etapes.length:essaiTitre(Q)):s.item==="carnet"?"Mes erreurs — "+(Q._origin||""):s.seance?(ak>=0?(S.seanceTitre||"Synapse")+" — bloc "+(ak+1)+" sur "+ex.appr.etapes.length:bqTitre(ex,Q,showCorr)):"QI "+(ex.b+1)+" — Item "+(it.num||s.item)+" · "+(it.titre||"")+" · "+s.serie));
   if(bl){var mem=s.questions.filter(function(x){return x.bloc===bl.id});
@@ -2835,7 +2845,7 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
   var act=h("div",{class:"xactions"});
   var first=ex.b===0&&ex.i===0;
   act.append(h("button",{class:"btn ghost left",disabled:first,onclick:function(){step(ex,-1)}},"‹ Question précédente"));
-  if(locked){if(frozen)act.append(h("span",{class:"small muted"},"Question de dossier validée : elle ne se modifie plus."));
+  if(locked){if(frozen)act.append(h("span",{class:"small muted"},a.vu?"Correction déjà vue : la réponse ne se modifie plus.":"Question de dossier validée : elle ne se modifie plus."));
     if(!isLastQ(ex))act.append(h("button",{class:"xnext",onclick:function(){step(ex,1)}},"Question suivante ›"));
     else if(!ex.finished)act.append(h("button",{class:"xvalid",onclick:function(){S.confirm=true;render()}},"Terminer l'épreuve"))}
   else{if(a.done)act.append(h("span",{class:"small muted"},"Réponse validée. Tu peux encore la modifier."));
