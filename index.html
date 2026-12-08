@@ -2027,7 +2027,7 @@ function bqExamRoute(){if(S.exam&&S.exam.seance&&!S.exam.past&&S.seanceSerie)ret
   var w=bqNeed(plan.qids);if(w)return w;
   var list=plan.qids.map(bqFind).filter(Boolean).map(function(q){return {q:q}});if(!list.length){LS.del("edn-seance");return bqBack("Séance introuvable","Ces questions ne sont plus dans la banque.")}
   if(plan.appr){var af=apprFiche(plan.appr.item);if(!af.f){apprLoad(af).then(function(){render()},function(){toast("La fiche n'a pas pu être chargée.");render()});return loadingCard()}}
-  S.seanceSerie=bqSerie(list);S.seanceTitre=plan.titre||"";S.exam=newExam(["__seance"]);S.exam.seance=true;if(plan.mode)S.exam.mode=plan.mode;
+  S.seanceSerie=bqSerie(list);S.seanceTitre=plan.titre||"";S.exam=newExam(["__seance"]);S.exam.seance=true;if(plan.mode){S.exam.mode=plan.mode;if(!S.exam.elapsed)S.exam.hideTime=plan.mode==="entrainement"}
   if(plan.appr){S.exam.appr=plan.appr;S.exam.lu=S.exam.lu||{}}return examView(S.exam)}
 function bqCorrection(r){var qids=(r.reponses||[]).map(function(x){return x.qid}).filter(Boolean);var w=bqNeed(qids);if(w)return w;
   if(!S.exam||S.exam.rid!==r.id){var list=(r.reponses||[]).map(function(x){var q=x.qid&&bqFind(x.qid);return q?{q:q,n:x.n}:null}).filter(Boolean);
@@ -2467,7 +2467,7 @@ function essaiTitre(Q){var f=ESSAI.files[Q._item];var t=f&&f.titre?String(f.titr
   return "Essai sans compte — Item "+Q._item+(t?" · "+(t.length>70?t.slice(0,68)+"…":t):"")}
 function essaiRoute(arg){if(ESSAI.state!=="ok"){essaiLoad();return ESSAI.state==="err"?h("div",{class:"auth"},h("h1",{},"L'essai n'a pas pu être chargé."),h("p",{class:"auth-lead"},"Vérifie ta connexion internet."),h("a",{class:"t-btn",href:"#today"},"Retour à l'accueil")):loadingCard()}
   if(!S.exam||!S.exam.essai||S.exam.sids[0]!=="__essai"){var i=Math.max(0,Math.min(ESSAI.serie.questions.length-1,parseInt(arg,10)||0));
-    S.exam=decorate({sids:["__essai"],mode:"entrainement",b:0,i:i,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:false,melange:true,essai:true})}
+    S.exam=decorate({sids:["__essai"],mode:"entrainement",b:0,i:i,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:true,melange:true,essai:true})}
   return examView(S.exam)}
 /* Essai Synapse sans compte (03/12) : les SYNE.blocs premiers blocs de la fiche d'essai, chacun suivi de ses questions.
    Même écran que la séance Synapse (ex.appr), mais rien n'est enregistré (ex.essai). */
@@ -2487,7 +2487,7 @@ function synEssaiRoute(){if(S.exam&&S.exam.sids[0]!=="__essai-syn")S.exam=null;s
   if(SYNE.state==="err")return h("div",{class:"auth"},h("h1",{},"L'essai Synapse n'a pas pu être chargé."),h("p",{class:"auth-lead"},"Vérifie ta connexion internet."),h("a",{class:"t-btn",href:"#today"},"Retour à l'accueil"));
   if(SYNE.state!=="ok")return loadingCard();
   if(!S.exam||!S.exam.essai||S.exam.sids[0]!=="__essai-syn"){S.seanceTitre="";
-    S.exam=decorate({sids:["__essai-syn"],mode:"entrainement",b:0,i:0,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:false,melange:true,essai:true,appr:SYNE.appr,lu:{}})}
+    S.exam=decorate({sids:["__essai-syn"],mode:"entrainement",b:0,i:0,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:true,melange:true,essai:true,appr:SYNE.appr,lu:{}})}
   return examView(S.exam)}
 /* Depuis un essai : retour à la page d'avant-première, sur le formulaire de demande de place. */
 function landPlace(){go("#today");setTimeout(function(){var el=!sbSes()&&document.getElementById("place");if(el)el.scrollIntoView({block:"start"});else window.scrollTo(0,0)},120)}
@@ -2645,7 +2645,7 @@ function serieButton(s){var l=latestOf(s.id);var ready=hasQ(s);var fd={day:"nume
 function gs(sid){return sid==="__essai"?ESSAI.serie:sid==="__essai-syn"?SYNE.serie:sid==="__carnet"?S.carnetSerie:sid==="__seance"?S.seanceSerie:S.series[sid]}
 function examKey(sids){return "edn-exam:"+sids.join(",")}
 function newExam(sids){var saved=LS.get(examKey(sids));
-  var ex=saved&&!saved.finished?saved:{sids:sids,mode:S.mode,b:0,i:0,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:false,melange:true};
+  var ex=saved&&!saved.finished?saved:{sids:sids,mode:S.mode,b:0,i:0,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:S.mode==="entrainement",melange:true};
   return decorate(ex)}
 function decorate(ex){ex.savedAll=function(){return !ex.records||ex.past||ex.saved.every(function(x){return x==="ok"})};return ex}
 function exSerie(ex,b){return gs(ex.sids[b==null?ex.b:b])}
@@ -2654,6 +2654,7 @@ function setAns(ex,sid,n,a){(ex.answers[sid]=ex.answers[sid]||{})[n]=a;persistEx
 function totalQ(ex){return ex.sids.reduce(function(t,sid){return t+((gs(sid)||{}).questions||[]).length},0)}
 function doneIn(ex,sid){var s=gs(sid);return s?s.questions.filter(function(q){return getAns(ex,sid,q.n).done}).length:0}
 function doneQ(ex){return ex.sids.reduce(function(t,sid){return t+doneIn(ex,sid)},0)}
+/* Durée masquée par défaut en mode entraînement (retour de bêta, 08/12/2026) : on y relit le cours, le chronomètre reste à un clic sur l'œil. */
 function persistExam(ex){if(ex.finished||ex.past||ex.carnet||ex.essai)return;LS.set(examKey(ex.sids),{sids:ex.sids,mode:ex.mode,b:ex.b,i:ex.i,answers:ex.answers,elapsed:ex.elapsed,paused:ex.paused,finished:false,started:ex.started,hideTime:ex.hideTime,melange:!!ex.melange,lu:ex.lu||undefined})}
 function moveTo(ex,b,i){var ms=exSerie(ex,b);if(ms&&!blocGate(ex,ex.sids[b],ms,i)){toast("Dossier progressif : valide la question précédente avant de passer à la suivante.");render();return}ex.b=b;ex.i=i;persistExam(ex);S.navOpen=false;render();window.scrollTo(0,0)}
 function step(ex,dir){var s=exSerie(ex);var i=ex.i+dir,b=ex.b;
@@ -2680,7 +2681,7 @@ function saveRecords(ex){if(!S.db){ex.saved=ex.saved.map(function(){return "err"
 
 function examRoute(arg){if(waiting())return loadingCard();if(arg==="__seance")return bqExamRoute();
   if(arg==="__carnet"){if(!S.got.carnet)return loadingCard();if(!S.exam||!S.exam.carnet){var cs=buildCarnetSerie();if(!cs.questions.length)return h("div",{},h("div",{class:"bartitle"},"Rien à reprendre"),h("p",{class:"lead"},"Aucune question à revoir pour l'instant."),h("a",{class:"btn navy",href:"#carnet",style:"margin-top:12px"},"Retour à Mes erreurs"));
-    S.carnetSerie=cs;S.exam=decorate({sids:["__carnet"],mode:S.mode,b:0,i:0,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:false,carnet:true,melange:true})}return examView(S.exam)}var sids=(arg||"").split(",").filter(function(x){return hasQ(gs(x))});
+    S.carnetSerie=cs;S.exam=decorate({sids:["__carnet"],mode:S.mode,b:0,i:0,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:S.mode==="entrainement",carnet:true,melange:true})}return examView(S.exam)}var sids=(arg||"").split(",").filter(function(x){return hasQ(gs(x))});
   if(!sids.length)return h("div",{},h("div",{class:"bartitle"},"Épreuve introuvable"),h("p",{class:"lead"},"Ces séries ne sont pas disponibles."),h("a",{class:"btn navy",href:"#today",style:"margin-top:12px"},"Retour"));
   if(!S.exam||S.exam.sids.join(",")!==sids.join(",")||S.exam.past)S.exam=newExam(sids);
   return examView(S.exam)}
