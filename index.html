@@ -1747,8 +1747,8 @@ function normTxt(s){s=String(s||"").toLowerCase().replace(/Å“/g,"oe").replace(/Ã
 function wordCount(s){return String(s||"").trim().split(/\s+/).filter(Boolean).length}
 function badAbbrev(q,txt){var Q=q.qroc||{};if(Q.abreviations===true)return [];
   var okList=ABREV_OK.concat((Q.exactes||[]).concat(Q.acceptables||[]).join(" ").split(/\s+/).map(function(t){return t.replace(/[^A-Za-z0-9]/g,"").toUpperCase()}));
-  return String(txt||"").split(/[\s,;\/]+/).map(function(t){return t.replace(/[^A-Za-z0-9-]/g,"")}).filter(function(t){var u=t.replace(/-/g,"").toUpperCase();
-    return t.length>=2&&/[A-Z]/.test(t)&&t===t.toUpperCase()&&/^[A-Z0-9-]+$/.test(t)&&!/^\d+$/.test(t)&&okList.indexOf(u)<0})}
+  return String(txt||"").split(/[\s,;\/]+/).map(function(t){return t.replace(/[^A-Za-z0-9-]/g,"")}).filter(function(t){var u=t.replace(/-/g,"").toUpperCase(),v=u.replace(/^\d+(?=[A-Z])/,"");
+    return t.length>=2&&/[A-Z]/.test(t)&&t===t.toUpperCase()&&/^[A-Z0-9-]+$/.test(t)&&!/^\d+$/.test(t)&&okList.indexOf(u)<0&&okList.indexOf(v)<0})}
 function qrocMatch(q,txt){var Q=q.qroc||{};if(!String(txt||"").trim())return 0;
   if(Q.numerique){var v=parseFloat(String(txt).replace(",",".").replace(/[^0-9.\-]/g,""));if(isNaN(v))return 0;var tol=Q.tolerance||0;
     function hit(a){return (a||[]).some(function(x){return Math.abs(parseFloat(String(x).replace(",","."))-v)<=tol+1e-9})}
