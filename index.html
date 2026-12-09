@@ -5518,6 +5518,9 @@ function apprSecBody(ex,k){var A=ex.appr,e=A.etapes[k];var f=apprFiche(A.item).f
   ss.forEach(function(s){var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:"")},h("header",{},h("h2",{},s.titre||"Cours"),s.rang?rangTag(s.rang):null));
     var skip=false,mixed=A.rangA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
     markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});
+    /* Comme dans la fiche entière : les images rattachées aux objectifs de la section (photos officielles O1…), après le texte. */
+    var ics=iconosOf(it).filter(function(ic){return ic.objectif&&(s.objectifs||[]).indexOf(ic.objectif)>=0&&!used[ic.id]});
+    if(ics.length){ics.forEach(function(ic){used[ic.id]=1});sec.append(figures(ics.map(function(ic){return icoView(it,ic)}),true))}
     box.append(glMark(sec,A.item))});
   return box}
 function apprObjs(ex,k){var s=gs(ex.sids[0]),lib={};s.questions.forEach(function(q){if(q.objectif)lib[q.objectif.code]=q.objectif});
