@@ -50,6 +50,7 @@ Une question de banque est une question de série au format 2 (voir `FORMAT.md` 
 - `origine` : série et numéro d'où vient la question (questions versées depuis des séries personnelles). Sert à rattacher d'anciens résultats.
 - `usage` (facultatif) : réserve de la question. `apprentissage` (questions isolées, 3 par objectif, pour le mode apprentissage) ou `entrainement` (séries au format des EDN, dossiers compris). Les deux réserves ne se chevauchent pas : les modes d'entraînement (révision du jour, lacunes, dernière ligne droite) écartent la réserve d'apprentissage et proposent d'abord leur propre réserve, avant les questions sans `usage`, le mode apprentissage à partir de la fiche écarte la réserve d'entraînement, et la séance « Apprentissage » prend tout en commençant par sa réserve. Une question sans `usage` sert partout.
 - `retiree` (facultatif) : `true` pour une question retirée. Elle reste dans le fichier, n'est plus proposée, et son identifiant n'est pas réattribué.
+- `melange` (facultatif) : l'ordre des propositions est mélangé à l'affichage, sauf si un texte de la question semble citer une lettre (« proposition C », « (B) », « D est… »). `false` garde toujours l'ordre d'origine ; `true` (après relecture : la lettre est « vitamine D », « groupe A », « 5 g/L est »…) mélange malgré la détection. Une vraie citation de lettre se réécrit plutôt que d'être marquée.
 - `historique` (facultatif) : `[{"v": 2, "date": "2026-12-01", "motif": "dose_seuil", "note": "Seuil corrigé d'après…", "signalements": [12]}]`.
 
 ### Un dossier
