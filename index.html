@@ -1793,7 +1793,8 @@ function blocLabel(b){return {DP:"Dossier progressif",KFP:"Question à élément
    les lettres d'origine (p.l) restent la seule référence enregistrée (choix, correction, résultats, carnet, mémoire, statistiques), sans conversion.
    L'ordre est tiré d'après le début de l'épreuve (ex.started), la série et la question : il reste le même toute l'épreuve, après un rechargement et dans la correction
    (un résultat mélangé porte "melange": true, et son champ "debut" redonne l'ordre). Une question dont un texte cite une lettre (« proposition C », « (B) »),
-   dont les propositions sont numérotées, ou qui porte "melange": false, garde son ordre. L'ordre des questions d'un dossier ne change jamais. */
+   dont les propositions sont numérotées, ou qui porte "melange": false, garde son ordre. "melange": true (relu : aucune lettre citée,
+   seulement « vitamine D », « groupe A », « 5 g/L est »…) passe outre la détection des lettres, pas celle des propositions numérotées. L'ordre des questions d'un dossier ne change jamais. */
 var LREF=[/(^|[^A-Za-zÀ-ÿ])([Pp]ropositions?|[Rr][ée]ponses?|[Cc]hoix|[Oo]ptions?|[Ll]ettres?|[Pp]i[èe]ges?)\s+\(?[A-Z]\)?(?![A-Za-zÀ-ÿ0-9'’])/,
   /\(\s*[A-Z](\s*(,|et|ou)\s*[A-Z])*\s*\)/,
   /(^|[^A-Za-zÀ-ÿ0-9'’])[A-Z](\s*,\s*[A-Z])*\s+(et|ou)\s+[A-Z](?![A-Za-zÀ-ÿ0-9'’])/,
@@ -1801,6 +1802,7 @@ var LREF=[/(^|[^A-Za-zÀ-ÿ])([Pp]ropositions?|[Rr][ée]ponses?|[Cc]hoix|[Oo]pti
 function citesLetter(t){t=String(t||"");return !!t&&LREF.some(function(r){return r.test(t)})}
 function canShuffle(Q,bl){if(!Q||!hasProps(Q)||Q.melange===false)return false;var ps=Q.propositions||[];if(ps.length<2)return false;
   if(ps.some(function(p){return /^\s*(\d+\s*[.)°]|[ÉéEe]tape\s*\d)/.test(String(p.t||""))}))return false;
+  if(Q.melange===true)return true;
   return ![Q.enonce,Q.contexte,Q.raisonnement,Q.remarque,bl&&bl.enonce].concat(ps.map(function(p){return p.t}),ps.map(function(p){return p.exp})).some(citesLetter)}
 function strHash(t){var x=2166136261;t=String(t);for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0}
 function propOrder(ex,sid,Q){var ps=(Q&&Q.propositions)||[];var o=ps.map(function(p,i){return i});if(!ex||!ex.melange||!ex.started||!canShuffle(Q,blocOf(gs(sid),Q)))return o;
