@@ -933,6 +933,7 @@ label.orow{cursor:pointer}.orow .grow{min-width:200px}
 .tbar nav.tabs a:hover{background:var(--surface-2)}
 .tbar nav.tabs a[aria-current="page"]{background:var(--bar);color:var(--bar-ink);font-weight:600}
 .tbar nav.tabs .nb{margin-left:2px}
+#who{display:flex;align-items:center;gap:8px}.tthm{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;flex:none}.tthm:hover{color:var(--ink);background:var(--surface-2)}.eye.thm{margin-left:2px}.xtools{flex-wrap:wrap;row-gap:8px}
 .tav{width:44px;height:44px;border-radius:50%;background:var(--surface-2);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600;border:0;cursor:pointer;font-size:15px;text-decoration:none}
 .tav[aria-expanded="true"]{box-shadow:0 0 0 2px var(--bar)}
 .wrap{max-width:1320px;padding:0 var(--gut)}
@@ -1699,6 +1700,12 @@ function svg(html){var t=document.createElement("template");t.innerHTML=html.tri
 var ICON_USER='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5" fill="currentColor"/><path d="M3.5 22c0-5 3.8-8.5 8.5-8.5s8.5 3.5 8.5 8.5z" fill="currentColor"/></svg>';
 var ICON_PAUSE='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>';
 var ICON_PLAY='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+/* Bascule clair / sombre dans la barre du haut et dans l'épreuve (retour de bêta, 10/12/2026). */
+var ICON_SUN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+var ICON_MOON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>';
+function isDark(){var t=document.documentElement.getAttribute("data-theme");return t?t==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)}
+function themeBtn(cls){var d=isDark(),t=d?"Passer en thème clair":"Passer en thème sombre";
+  return h("button",{class:cls,type:"button","aria-label":t,title:t,onclick:function(){setPrefs({theme:isDark()?"clair":"sombre"});renderShell()}},svg(d?ICON_SUN:ICON_MOON))}
 var ICON_EYE='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M4 3.5l16 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function chevron(dir){return svg('<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="'+(dir==="left"?"M11.5 3.5L6 9l5.5 5.5":"M6.5 3.5L12 9l-5.5 5.5")+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
 function safeUrl(u){return typeof u==="string"&&/^https:\/\//.test(u)?u:null}
@@ -2740,7 +2747,7 @@ function examHeader(ex){var tot=totalQ(ex),done=ex.finished?tot:doneQ(ex),p=tot?
 function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation dans l'épreuve"});
   nav.append(h("div",{class:"xtools"},h("span",{},"Gauche"),h("button",{class:"switch"+(S.side==="right"?" right":""),"aria-label":"Position de la navigation : "+(S.side==="right"?"droite":"gauche"),
       onclick:function(){S.side=S.side==="right"?"left":"right";LS.set("edn-side",S.side);render()}}),h("span",{},"Droite"),
-    ex.finished?null:h("button",{class:"eye","aria-pressed":String(!!ex.hideTime),"aria-label":"Masquer la durée",title:"Masquer la durée",onclick:function(){ex.hideTime=!ex.hideTime;persistExam(ex);render()}},svg(ICON_EYE))));
+    ex.finished?null:h("button",{class:"eye","aria-pressed":String(!!ex.hideTime),"aria-label":"Masquer la durée",title:"Masquer la durée",onclick:function(){ex.hideTime=!ex.hideTime;persistExam(ex);render()}},svg(ICON_EYE)),themeBtn("eye thm")));
   if(!ex.finished&&!ex.modeFixe&&!ex.appr&&!ex.essai)nav.append(corrPicker(ex));
   ex.sids.forEach(function(sid,bi){var s=gs(sid);var it=S.items[s.item]||{};var n=s.questions.length,d=doneIn(ex,sid);
     var cls="blk"+(ex.finished?" done":d===0?"":d<n?" started":" done");
@@ -5869,7 +5876,7 @@ function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
   if(!off){var nd=dueIds().length;TNAV.forEach(function(t){nav.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]?"page":null},t[1]));
     bn.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]&&!S.sheet?"page":null},h("span",{class:"bi"},icon(t[2],22),t[0]==="today"&&nd?h("i",{class:"dot"}):null),h("span",{},t[1])))})}
-  var who=document.getElementById("who");who.replaceChildren();if(off&&!sbSes())who.append(h("button",{class:"t-btn ghost tlogin",type:"button",onclick:function(){if(route().tab!=="today"){go("#today");setTimeout(landLogin,80)}else landLogin()}},"Me connecter"));if(!off)who.append(h("button",{class:"tav",type:"button","aria-label":"Mon compte et réglages","aria-expanded":String(!!S.sheet),onclick:function(){S.sheet=!S.sheet;renderShell()}},initials()==="?"?svg('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>'):initials()));
+  var who=document.getElementById("who");who.replaceChildren(themeBtn("tthm"));if(off&&!sbSes())who.append(h("button",{class:"t-btn ghost tlogin",type:"button",onclick:function(){if(route().tab!=="today"){go("#today");setTimeout(landLogin,80)}else landLogin()}},"Me connecter"));if(!off)who.append(h("button",{class:"tav",type:"button","aria-label":"Mon compte et réglages","aria-expanded":String(!!S.sheet),onclick:function(){S.sheet=!S.sheet;renderShell()}},initials()==="?"?svg('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>'):initials()));
   var sh=document.getElementById("sheet");sh.replaceChildren();
   if(S.sheet&&!off){var close=function(){S.sheet=false;renderShell()};sh.append(h("div",{class:"tmenu-bg",onclick:close}),h("div",{class:"tmenu",role:"dialog","aria-label":"Compte et réglages"},
     h("div",{class:"tmenu-h"},h("span",{class:"tav"},initials()==="?"?"":initials()),h("div",{},h("div",{style:"font-weight:700"},S.name||(SB.profil&&SB.profil.pseudo)||"Mon espace"),sbSes()?h("div",{class:"small muted"},sbSes().email||""):null)),
