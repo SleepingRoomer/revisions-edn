@@ -2067,7 +2067,7 @@ function bqFinish(ex){var s=gs("__seance"),jour=bqDay(),now=new Date().toISOStri
     return {n:x.n,qid:x._qid,v:x.v||1,type:qtype(x),choix:a.done?a.choix:"",correct:sc.correct,disc:sc.disc,pts:sc.pts,ov:a.done&&a.ov!=null?a.ov:null,objectif:x.objectif?x.objectif.code:null,rang:x.objectif?x.objectif.rang:null,validante:isValidante(x),hors_objectifs:horsObj(x)}});
   var res=bqApply(S.mem,prefs().rythme,jour,rep.map(function(x){return {qid:x.qid,code:x.objectif,pts:x.pts}}));
   var lib={};s.questions.forEach(function(x){if(x.objectif)lib[x.objectif.code]=x.objectif});
-  ex.sres={rep:rep,jour:jour,points:Math.round(rep.reduce(function(t,x){return t+x.pts},0)*10)/10,max:rep.length,objs:res.objs.map(function(o){return Object.assign({rang:(lib[o.code]||{}).rang,libelle:(lib[o.code]||{}).libelle||""},o)})};
+  ex.sres={rep:rep,jour:jour,points:Math.round(rep.reduce(function(t,x){return t+x.pts},0)*10)/10,max:rep.length,objs:res.objs.map(function(o){return Object.assign({rang:(lib[o.code]||{}).rang,libelle:(lib[o.code]||{}).libelle||""},o)})};ex.finished=true;
   ex.sdocs=Object.keys(res.changed).map(function(it){var d=res.changed[it];d.maj=now;S.mem[it]=d;return {p:"memoire/"+it,d:d}});
   var rid="seance_"+now.replace(/[^0-9]/g,"").slice(0,14);if(plan.parcours)ex.sdocs.push(tStepDoc(plan.parcours,rep,rid));
   if(plan.appr){var pid=String(plan.appr.item),pc=parcoursOf(pid);if(!pc||!pc.j0){var pd=pc?JSON.parse(JSON.stringify(pc)):{item:pid,etapes:[]};delete pd.ancien;pd.j0=today();pd.etapes=pd.etapes||[];pd.maj=now;S.parc[pid]=pd;ex.sdocs.push({p:"parcours/"+pid,d:pd});ex.sres.j0=pid}}
@@ -2698,8 +2698,10 @@ function buildRecord(ex,sid){var s=gs(sid);var rep=s.questions.map(function(x){v
   var now=new Date().toISOString();
   return {id:sid+"_"+now.replace(/[^0-9]/g,"").slice(0,14),data:{serie_id:sid,item:s.item,serie:s.serie,date:now,debut:ex.started,mode:ex.mode,duree_s:Math.round(ex.elapsed),
     epreuve:ex.sids.join(","),points:Math.round(rep.reduce(function(t,r){return t+r.pts},0)*10)/10,max:rep.length,reponses:rep,melange:ex.melange?true:undefined}}}
-function finishExam(ex){ex.finished=true;ex.paused=false;S.confirm=false;if(ex.essai){render();window.scrollTo(0,0);return}LS.del(examKey(ex.sids));
-  if(ex.seance){bqFinish(ex);return}
+function finishExam(ex){ex.paused=false;S.confirm=false;
+  /* La séance ne passe « terminée » qu'une fois ses résultats calculés : bqFinish écrit des documents (badges) dont la notification relance le rendu. */
+  if(ex.seance){LS.del(examKey(ex.sids));bqFinish(ex);return}
+  ex.finished=true;if(ex.essai){render();window.scrollTo(0,0);return}LS.del(examKey(ex.sids));
   if(ex.carnet){ex.cres=gs("__carnet").questions.map(function(q){var a=getAns(ex,"__carnet",q.n);return {q:q,sc:scoreA(q,a)}});saveCarnetReviews(ex);render();window.scrollTo(0,0);return}
   ex.records=ex.sids.map(function(sid){return buildRecord(ex,sid)});ex.saved=ex.records.map(function(){return "pending"});saveRecords(ex);render();window.scrollTo(0,0)}
 function saveRecords(ex){if(!S.db){ex.saved=ex.saved.map(function(){return "err"});ex.saveErr="base indisponible";return}
@@ -2909,7 +2911,7 @@ function confirmModal(ex){if(S.confirm==="abandon")return abandonModal(ex);var l
       keep&&left?h("div",{class:"mb-pause"},h("p",{},h("b",{},"Pas fini ? "),"Mets en pause : tes réponses sont gardées sur cet appareil et tu reprendras plus tard, là où tu t'es arrêté."),
         h("button",{class:"btn navy",onclick:function(){quitExam(ex)}},"Mettre en pause et quitter")):null),
     h("div",{class:"mf"},ex.essai?null:h("button",{class:"btn ghost mf-left",onclick:function(){S.confirm="abandon";render()}},"Abandonner"),h("button",{class:"btn",onclick:function(){S.confirm=false;render()}},"Continuer"),h("button",{class:"btn salmon",onclick:function(){finishExam(ex)}},"Terminer l'épreuve"))))}
-function resultsPanel(ex){if(ex.essai)return essaiResults(ex);if(ex.carnet)return carnetResultsPanel(ex);if(ex.seance)return bqResultsPanel(ex);var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'épreuve"));
+function resultsPanel(ex){if(ex.essai)return essaiResults(ex);if(ex.carnet)return carnetResultsPanel(ex);if(ex.seance)return ex.sres?bqResultsPanel(ex):loadingCard();var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'épreuve"));
   var pts=0,mx=0;ex.records.forEach(function(r){pts+=r.data.points;mx+=r.data.max});
   var allOk=ex.saved.every(function(x){return x==="ok"}),anyErr=ex.saved.some(function(x){return x==="err"});
   box.append(scoreHead({pts:pts,mx:mx,det:pct(mx?pts/mx:0)+" des points",reps:[].concat.apply([],ex.records.map(function(r){return r.data.reponses})),meta:mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN"),
