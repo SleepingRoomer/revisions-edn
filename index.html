@@ -2234,8 +2234,8 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
 function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=function(){return h.apply(null,["p",{}].concat([].slice.call(arguments)))},
   UL=function(a){return h("ul",{},a.map(function(x){return h("li",{},x)}))},M=function(){return h("a",{href:"mailto:contact@sleepingroom.org"},"contact@sleepingroom.org")};
   var root=h("div",{class:"infos"},h("h1",{class:"bartitle"},"Mentions légales et confidentialité"),
-    h("p",{class:"maj"},"Dernière mise à jour : 4 décembre 2026."),
-    h("p",{class:"lead"},"En bref : Thalamus est gratuit, sans publicité et sans outil de mesure d'audience. Sans compte, tes révisions restent dans ton navigateur. Avec un compte, nous gardons le strict nécessaire pour te connecter et synchroniser ta progression. Nous ne vendons ni ne partageons tes données."),
+    h("p",{class:"maj"},"Dernière mise à jour : 10 décembre 2026."),
+    h("p",{class:"lead"},"En bref : Thalamus est gratuit, sans publicité et sans outil de mesure d'audience extérieur. Sans compte, tes révisions restent dans ton navigateur. Avec un compte, nous gardons le strict nécessaire pour te connecter et synchroniser ta progression. Nous ne vendons ni ne partageons tes données."),
 
     H2("editeur","Éditeur du site"),
     P("Thalamus (thalamusedn.fr) est un projet de Sleeping Room, une initiative étudiante à but non lucratif. Une association loi 1901 est en cours de création ; en attendant, le site est édité à titre non professionnel par Arsalan Brahimi, qui en est le directeur de la publication."),
@@ -2262,13 +2262,14 @@ function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=
       [h("b",{},"Le code d'accès utilisé"),", pour réserver la bêta aux invités."],
       [h("b",{},"Ton profil"),", c'est-à-dire ton pseudo (obligatoire), ta faculté et ton année des EDN (facultatives). Ils sont visibles des autres étudiants connectés. Tu n'apparais dans les classements que si tu l'as accepté."],
       [h("b",{},"Ta progression"),", c'est-à-dire tes résultats dans la banque de questions, ta mémoire des séances, tes réglages et ton carnet, pour les retrouver sur tes autres appareils. Tes fiches et tes séries personnelles restent dans ton navigateur."],
-      [h("b",{},"Tes signalements, confirmations et avis"),", pour corriger la banque et améliorer le site. Les relecteurs les voient, avec ton pseudo."]]),
-    P("Ces traitements reposent sur le service que tu demandes en créant ton compte (exécution des conditions d'utilisation). Les signalements et les avis reposent sur notre intérêt légitime à corriger et à améliorer Thalamus. L'affichage dans les classements repose sur ton consentement, que tu peux retirer à tout moment."),
+      [h("b",{},"Tes signalements, confirmations et avis"),", pour corriger la banque et améliorer le site. Les relecteurs les voient, avec ton pseudo."],
+      [h("b",{},"Ta présence sur le site"),", c'est-à-dire, pour chaque minute où tu t'en sers, le type d'écran ouvert (questions, épreuve, fiches, cartes ou autre). Rien de ce que tu lis ni de tes réponses n'est envoyé par ce biais. Ces signaux servent seulement à compter combien d'étudiants sont en ligne et révisent, et à quelles heures ; ils sont effacés au bout de 30 jours."]]),
+    P("Ces traitements reposent sur le service que tu demandes en créant ton compte (exécution des conditions d'utilisation). Les signalements, les avis et les signaux de présence reposent sur notre intérêt légitime à corriger et à améliorer Thalamus. L'affichage dans les classements repose sur ton consentement, que tu peux retirer à tout moment."),
     h("h3",{id:"infos-lettre"},"Lettre et demande de place dans la bêta"),
     P("Le formulaire de la Lettre recueille ton adresse e-mail et ton prénom ou pseudo (facultatif). Si tu demandes une place dans la bêta, il recueille aussi ton année d'études et ta faculté, qui servent seulement à composer la bêta."),
     P("L'inscription repose sur ton consentement, confirmé par un e-mail. La demande de place dans la bêta passe par la Lettre : c'est par elle que nous annonçons les places. Tu peux te désinscrire en un clic depuis chaque Lettre."),
     h("h3",{},"Ce que nous ne faisons pas"),
-    P("Pas de publicité, pas de revente, pas de profilage, pas d'outil de mesure d'audience, pas de cookie publicitaire. Le site n'utilise que le stockage local de ton navigateur, nécessaire à son fonctionnement (ta session et tes révisions) : il ne demande donc pas de consentement aux cookies."),
+    P("Pas de publicité, pas de revente, pas de profilage, pas d'outil de mesure d'audience extérieur (les chiffres de présence restent chez nous, dans notre base), pas de cookie publicitaire. Le site n'utilise que le stockage local de ton navigateur, nécessaire à son fonctionnement (ta session et tes révisions) : il ne demande donc pas de consentement aux cookies."),
     h("h3",{id:"infos-prestataires"},"Prestataires"),
     UL([
       [h("b",{},"GitHub"),", qui héberge les pages du site. GitHub, Inc. est une société des États-Unis, qui adhère au Data Privacy Framework. GitHub enregistre l'adresse IP des visiteurs pour la sécurité."],
@@ -2281,6 +2282,7 @@ function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=
       "Signalements et confirmations : tant que la question existe. Ils sont détachés de ton compte quand tu le supprimes.",
       "Commentaires des avis : 2 ans. Les réponses au sondage de satisfaction sont anonymisées à la fin de la bêta.",
       "Utilisation des codes d'accès : jusqu'à un an après la fin de la bêta.",
+      "Signaux de présence : 30 jours.",
       "Lettre : jusqu'à ton désabonnement. Une adresse qui n'a ouvert aucune Lettre pendant 3 ans est supprimée.",
       "E-mails envoyés à contact@ : 3 ans après le dernier échange."]),
     h("h3",{},"Tes droits"),
@@ -6011,6 +6013,22 @@ function annLoad(){ANN.at=Date.now();
   fetch("annonce.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(annShow,function(){})}
 annLoad();setInterval(annLoad,600000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-ANN.at>300000)annLoad()});
+/* Présence (10/12/2026) : un signal par minute au plus, seulement pour un compte connecté avec profil, onglet visible,
+   et si l'étudiant s'est servi de la page dans les 5 dernières minutes. Le signal ne contient que le type d'écran.
+   Il sert aux chiffres de fréquentation (qui est en ligne, qui étudie). Voir docs/migrations/20261210_presence.sql. */
+var PRES={geste:Date.now(),envoi:0};
+function presAct(){var t=route().tab;
+  if(t==="qcm"||t==="entrainement"||t==="seance"||t==="essai")return "questions";
+  if(t==="epreuve"||t==="correction"||t==="essai-synapse")return "epreuve";
+  if(t==="fiches"||t==="fiche"||t==="fiche-essai"||t==="synapse"||t==="nouvelle")return "fiches";
+  if(t==="cartes")return "cartes";return "autre"}
+function presTick(){var now=Date.now();
+  if(document.visibilityState!=="visible"||!sbSes()||!SB.profil||now-PRES.geste>300000||now-PRES.envoi<55000)return;
+  PRES.envoi=now;sbApi("/rest/v1/rpc/presence_signal",{method:"POST",body:{p_activite:presAct()}}).catch(function(){})}
+["pointerdown","keydown","wheel","touchstart","scroll"].forEach(function(e){window.addEventListener(e,function(){var was=Date.now()-PRES.geste>300000;PRES.geste=Date.now();if(was)presTick()},{passive:true,capture:true})});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){PRES.geste=Date.now();presTick()}});
+window.addEventListener("hashchange",presTick);
+setInterval(presTick,60000);
 function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();if(SB.form.sent)sbOtpFocus();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
 ldjMount();
 boot();
