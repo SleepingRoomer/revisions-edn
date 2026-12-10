@@ -376,7 +376,7 @@ body.in-exam .wrap{max-width:none;padding:0}
 .sq{width:48px;height:48px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:15px;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(18,32,64,.12)}
 .sq.ans{background:var(--bar);color:var(--bar-ink);border-color:var(--bar)}
 .sq.cur{outline:3px solid var(--salmon);outline-offset:1px}
-.qcours{margin:14px 0;border:1px solid var(--line);border-left:4px solid var(--bar);background:var(--surface)}.qcours>summary{display:flex;gap:10px;align-items:baseline;padding:10px 14px;cursor:pointer;list-style:none}.qcours>summary::-webkit-details-marker{display:none}.qcours>summary::before{content:"›";font-weight:700;color:var(--ink-3);transition:transform .15s}.qcours[open]>summary::before{transform:rotate(90deg)}.qcours-k{font-weight:700;font-size:14px}.qcours-t{font-size:13.5px;color:var(--ink-2)}.qcours-b{padding:12px 14px 14px;border-top:1px solid var(--line)}.qcours-b .xcours .fsec{margin:0;padding:6px 4px 12px;border:0;border-radius:0;border-bottom:1px solid var(--line)}.qcours-b .xcours .fsec:last-child{border-bottom:0}.qcours-l{display:inline-block;margin-top:10px;font-weight:700;font-size:13.5px;color:var(--accent,var(--bar))}.qcours-seul{padding:8px 14px}.qcours-seul .qcours-l{margin:0}
+.qcours{margin:14px 0;border:1px solid var(--line);border-left:4px solid var(--bar);background:var(--surface)}.qcours>summary{display:flex;gap:10px;align-items:baseline;padding:10px 14px;cursor:pointer;list-style:none}.qcours>summary::-webkit-details-marker{display:none}.qcours>summary::before{content:"›";font-weight:700;color:var(--ink-3);transition:transform .15s}.qcours[open]>summary::before{transform:rotate(90deg)}.qcours-k{font-weight:700;font-size:14px}.qcours-t{font-size:13.5px;color:var(--ink-2)}.qcours-b{padding:12px 14px 14px;border-top:1px solid var(--line)}.qcours-b .xcours .fsec{margin:0;padding:6px 4px 12px;border:0;border-radius:0;border-bottom:1px solid var(--line)}.qcours-b .xcours .fsec:last-child{border-bottom:0}.qcours-l{display:inline-block;margin-top:10px;font-weight:700;font-size:13.5px;color:var(--accent,var(--bar))}.qcours-seul{padding:8px 14px}.qaide{margin:14px 0;border:1px solid var(--line);border-left:4px solid var(--accent,var(--bar));background:var(--surface)}.qaide-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 14px}.qaide-h b{font-size:14px}.qcours-seul .qcours-l{margin:0}
 .sq.p1{background:var(--ok-bar);color:#fff;border-color:var(--ok-bar)}
 .sq.p5{background:linear-gradient(to top,var(--mid) 50%,var(--surface) 50%);color:var(--ink);border:2px solid var(--mid)}
 .sq.p0{background:repeating-linear-gradient(135deg,var(--bad-bar) 0 6px,color-mix(in srgb,var(--bad-bar) 55%,var(--surface)) 6px 12px);color:#fff;border-color:var(--bad-bar);text-shadow:0 1px 2px rgba(0,0,0,.35)}
@@ -2064,8 +2064,8 @@ function bqCorrection(r){var qids=(r.reponses||[]).map(function(x){return x.qid}
   return examView(S.exam)}
 function bqFinish(ex){var s=gs("__seance"),jour=bqDay(),now=new Date().toISOString(),plan=LS.get("edn-seance")||{},b0=bdgCounts();
   var rep=s.questions.map(function(x){var a=getAns(ex,"__seance",x.n);var sc=scoreA(x,a);
-    return {n:x.n,qid:x._qid,v:x.v||1,type:qtype(x),choix:a.done?a.choix:"",correct:sc.correct,disc:sc.disc,pts:sc.pts,ov:a.done&&a.ov!=null?a.ov:null,objectif:x.objectif?x.objectif.code:null,rang:x.objectif?x.objectif.rang:null,validante:isValidante(x),hors_objectifs:horsObj(x)}});
-  var res=bqApply(S.mem,prefs().rythme,jour,rep.map(function(x){return {qid:x.qid,code:x.objectif,pts:x.pts}}));
+    return {n:x.n,qid:x._qid,v:x.v||1,type:qtype(x),choix:a.done?a.choix:"",correct:sc.correct,disc:sc.disc,pts:sc.pts,ov:a.done&&a.ov!=null?a.ov:null,objectif:x.objectif?x.objectif.code:null,rang:x.objectif?x.objectif.rang:null,validante:isValidante(x),hors_objectifs:horsObj(x),aide:isAidee(ex,"__seance",x.n)||undefined}});
+  var res=bqApply(S.mem,prefs().rythme,jour,rep.map(function(x){return {qid:x.qid,code:x.objectif,pts:x.aide?0:x.pts}}));
   var lib={};s.questions.forEach(function(x){if(x.objectif)lib[x.objectif.code]=x.objectif});
   ex.sres={rep:rep,jour:jour,points:Math.round(rep.reduce(function(t,x){return t+x.pts},0)*10)/10,max:rep.length,objs:res.objs.map(function(o){return Object.assign({rang:(lib[o.code]||{}).rang,libelle:(lib[o.code]||{}).libelle||""},o)})};ex.finished=true;
   ex.sdocs=Object.keys(res.changed).map(function(it){var d=res.changed[it];d.maj=now;S.mem[it]=d;return {p:"memoire/"+it,d:d}});
@@ -2079,7 +2079,7 @@ function bqSave(ex){if(!S.db){ex.ssaved="err";ex.saveErr="base indisponible";ret
   chain.then(function(){ex.ssaved="ok";render()},function(e){ex.ssaved="err";ex.saveErr=(e&&e.message)||"erreur";render()})}
 function bqWhen(due,jour){var n=due-jour;return n<=1?"demain":"dans "+n+" jours"}
 function bqResultsPanel(ex){var R=ex.sres,box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de la séance"));
-  box.append(scoreHead({pts:R.points,mx:R.max,det:pct(R.max?R.points/R.max:0)+" des points",reps:R.rep,meta:mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN"),
+  box.append(scoreHead({pts:R.points,mx:R.max,det:pct(R.max?R.points/R.max:0)+" des points",reps:R.rep,meta:mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN")+aideTxt(R.rep.filter(function(x){return x.aide}).length),
     status:ex.ssaved==="ok"?(R.j0?"Séance enregistrée. L'item "+R.j0+" entre dans tes révisions : sa série J1 est prévue demain.":"Séance enregistrée : les prochaines échéances sont à jour."):ex.ssaved==="err"?h("span",{},"L'enregistrement a échoué ("+(ex.saveErr||"")+"). ",h("button",{class:"btn sm",onclick:function(){bqSave(ex);render()}},"Réessayer")):"Enregistrement…"}));
   var objs=R.objs.slice().sort(function(a,b){return (a.note-b.note)||((a.rang==="A"?0:1)-(b.rang==="A"?0:1))});
   if(objs.length)box.append(h("h2",{},"Objectifs travaillés"),h("div",{class:"card"},objs.map(function(o){
@@ -2090,6 +2090,7 @@ function bqResultsPanel(ex){var R=ex.sres,box=h("div",{});box.append(h("div",{cl
     h("button",{class:"btn sm salmon",onclick:function(){addMany(wrong)}},"Garder "+(wrong.length>1?"les "+wrong.length:"la question")+" dans Mes erreurs")));
   box.append(h("div",{class:"xactions"},h("a",{class:"btn navy left",href:"#today"},"Retour à l'accueil"),h("button",{class:"xvalid",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction")));
   return box}
+function aideTxt(n){return n?" · "+plural(n,"question")+" aidée"+(n>1?"s":""):""}
 function srcShown(src){return (src||[]).filter(function(x){return !/lisa/i.test(String(x))})}
 function bqTitre(ex,Q,corr){var e=BQ.index&&BQ.index.items[Q._item];return (S.seanceTitre||"Séance")+(corr?" — Item "+Q._item+(e&&e.titre?" · "+e.titre:""):"")}
 /* Reprise des épreuves déjà faites sur les séries personnelles : chaque réponse est rejouée à sa date dans la mémoire. */
@@ -2521,9 +2522,9 @@ function synEssaiRoute(){if(S.exam&&S.exam.sids[0]!=="__essai-syn")S.exam=null;s
 /* Depuis un essai : retour à la page d'avant-première, sur le formulaire de demande de place. */
 function landPlace(){go("#today");setTimeout(function(){var el=!sbSes()&&document.getElementById("place");if(el)el.scrollIntoView({block:"start"});else window.scrollTo(0,0)},120)}
 function essaiResults(ex){var sid=ex.sids[0],s=gs(sid),pts=0,mx=s.questions.length;var rows=s.questions.map(function(q){var a=getAns(ex,sid,q.n),sc=scoreA(q,a);pts+=sc.pts;var bl=blocOf(s,q);
-    return h("tr",{},h("td",{},String(q.n)),h("td",{},h("b",{},bl&&bl.type==="KFP"?"KFP · "+QT_SHORT[qtype(q)]:QT_SHORT[qtype(q)]||qtype(q))),h("td",{},"Item "+q._item),h("td",{},h("span",{class:"tag "+(sc.pts===1?"ok":sc.pts>0?"mid":"bad")},fmtPts(sc.pts)+" pt")))});
+    return h("tr",{},h("td",{},String(q.n)),h("td",{},h("b",{},bl&&bl.type==="KFP"?"KFP · "+QT_SHORT[qtype(q)]:QT_SHORT[qtype(q)]||qtype(q))),h("td",{},"Item "+q._item),h("td",{},h("span",{class:"tag "+(sc.pts===1?"ok":sc.pts>0?"mid":"bad")},fmtPts(sc.pts)+" pt"),isAidee(ex,sid,q.n)?h("span",{class:"tag hl",style:"margin-left:6px"},"Aidée"):null))});
   var box=h("div",{});box.append(h("div",{class:"xbarq"},sid==="__essai-syn"?"Résultats de l'essai Synapse":"Résultats de l'essai"));
-  box.append(scoreHead({pts:pts,mx:mx,det:sur20(pts,mx),reps:repsOf(s.questions.map(function(q){return [q,scoreA(q,getAns(ex,sid,q.n))]})),meta:mmss(ex.elapsed),status:"Cet essai n'est pas enregistré. Avec un compte, chaque question revient au bon moment, et tes erreurs sont gardées pour la suite. Thalamus est en avant-première : demande ta place pour la bêta."}));
+  box.append(scoreHead({pts:pts,mx:mx,det:sur20(pts,mx),reps:repsOf(s.questions.map(function(q){return [q,scoreA(q,getAns(ex,sid,q.n))]})),meta:mmss(ex.elapsed)+aideTxt(s.questions.filter(function(q){return isAidee(ex,sid,q.n)}).length),status:"Cet essai n'est pas enregistré. Avec un compte, chaque question revient au bon moment, et tes erreurs sont gardées pour la suite. Thalamus est en avant-première : demande ta place pour la bêta."}));
   box.append(h("div",{class:"card tablewrap"},h("table",{class:"grid"},h("thead",{},h("tr",{},h("th",{},"Question"),h("th",{},"Format"),h("th",{},"Item"),h("th",{},"Points"))),h("tbody",{},rows))));
   box.append(h("div",{class:"xactions"},h("button",{class:"btn ghost left",onclick:function(){S.exam=null;go(sid==="__essai-syn"?"#essai-synapse":"#essai")}},"Recommencer"),
     h("button",{class:"btn navy",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction"),
@@ -2683,7 +2684,7 @@ function totalQ(ex){return ex.sids.reduce(function(t,sid){return t+((gs(sid)||{}
 function doneIn(ex,sid){var s=gs(sid);return s?s.questions.filter(function(q){return getAns(ex,sid,q.n).done}).length:0}
 function doneQ(ex){return ex.sids.reduce(function(t,sid){return t+doneIn(ex,sid)},0)}
 /* Durée masquée par défaut en mode entraînement (retour de bêta, 08/12/2026) : on y relit le cours, le chronomètre reste à un clic sur l'œil. */
-function persistExam(ex){if(ex.finished||ex.past||ex.carnet||ex.essai)return;LS.set(examKey(ex.sids),{sids:ex.sids,mode:ex.mode,b:ex.b,i:ex.i,answers:ex.answers,elapsed:ex.elapsed,paused:ex.paused,finished:false,started:ex.started,hideTime:ex.hideTime,melange:!!ex.melange,lu:ex.lu||undefined})}
+function persistExam(ex){if(ex.finished||ex.past||ex.carnet||ex.essai)return;LS.set(examKey(ex.sids),{sids:ex.sids,mode:ex.mode,b:ex.b,i:ex.i,answers:ex.answers,elapsed:ex.elapsed,paused:ex.paused,finished:false,started:ex.started,hideTime:ex.hideTime,melange:!!ex.melange,lu:ex.lu||undefined,aide:ex.aide||undefined})}
 function moveTo(ex,b,i){var ms=exSerie(ex,b);if(ms&&!blocGate(ex,ex.sids[b],ms,i)){toast("Dossier progressif : valide la question précédente avant de passer à la suivante.");render();return}ex.b=b;ex.i=i;persistExam(ex);S.navOpen=false;render();window.scrollTo(0,0)}
 function step(ex,dir){var s=exSerie(ex);var i=ex.i+dir,b=ex.b;
   if(i>=s.questions.length){if(b<ex.sids.length-1){b++;i=0}else return}
@@ -2860,11 +2861,12 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
       if(showCorr)c+=pt===1?" c-good":pt>0?" c-part":"";
       return h("label",{class:c},h("input",{type:"radio",name:"tcs"+sid+Q.n,checked:sel,disabled:locked,onchange:function(){setAns(ex,sid,Q.n,{choix:v,done:false});render()}}),
         h("b",{},v),h("span",{},labs[k]),showCorr?h("small",{},(pan[k]||0)+" panéliste"+((pan[k]||0)>1?"s":"")+" · "+fmtPts(Math.round(pt*100)/100)+" pt"):null)})))}
+  var aidee=isAidee(ex,sid,Q.n);if(aidee&&!showCorr)add(box,aideBox(ex,sid,Q));
   if(showCorr){var sc=scoreA(Q,a);var obj=Q.objectif;
     var detail=!(a.done&&a.choix)?"Non répondue":sc.motif?sc.motif:(t==="QRM"&&sc.disc!=null)?(sc.disc===0?"Aucune discordance":sc.disc+" discordance"+(sc.disc>1?"s":"")):"";
     box.append(h("div",{class:"xverdict"},h("span",{class:"tag "+(sc.pts===1?"ok":sc.pts>0?"mid":"bad")},fmtPts(sc.pts)+" point"+(sc.pts>1?"s":"")),
       h("span",{},(detail?detail+" · ":"")+(t==="TCS"&&a.done&&a.choix?"ta réponse "+fmtChoix(Q,a.choix)+" · ":"")+(pt?(Q.qzp.cibles.length>1?"zones attendues : ":"zone attendue : "):t==="QROC"?"réponse attendue ":t==="TCS"?"":"réponses attendues "),h("b",{},hasProps(Q)?shownLetters(letterMap(ex,sid,Q),sc.correct).split("").join(", "):fmtCorrect(Q,sc))),
-      h("span",{class:"grow"}),isValidante(Q)?h("span",{class:"tag A",title:"Compte pour la note validante (rang A, QRU, QRP, QROC)"},"Validante"):null,
+      h("span",{class:"grow"}),aidee?h("span",{class:"tag hl",title:"Tu as ouvert le point de cours avant de répondre"},"Aidée"):null,isValidante(Q)?h("span",{class:"tag A",title:"Compte pour la note validante (rang A, QRU, QRP, QROC)"},"Validante"):null,
       obj?h("span",{class:"row wrapok",style:"gap:6px"},rangTag(obj.rang),h("span",{class:"small muted"},obj.libelle||""),h("code",{class:"small muted"},obj.code||"")):h("span",{class:"tag hl"},"Hors objectifs listés")));
     if(t==="QROC")box.append(qrocCorr(ex,sid,Q,a,sc));
     if(pt&&Q.raisonnement&&!Q.contexte)box.append(h("div",{class:"xctx"},h("div",{},h("b",{},"Ce qu'il fallait voir"),h("p",{},Q.raisonnement))));
@@ -2877,6 +2879,7 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
     if(!isLastQ(ex))act.append(h("button",{class:"xnext",onclick:function(){step(ex,1)}},"Question suivante ›"));
     else if(!ex.finished)act.append(h("button",{class:"xvalid",onclick:function(){S.confirm=true;render()}},"Terminer l'épreuve"))}
   else{if(a.done)act.append(h("span",{class:"small muted"},"Réponse validée. Tu peux encore la modifier."));
+    else if(!aidee&&aideOK(ex)){var C=coursSecs(ex,sid,Q);if(C&&C.secs.length)act.append(h("button",{class:"btn ghost xaide",title:"Ouvre le point de cours de cette question ; elle comptera comme aidée",onclick:function(){setAidee(ex,sid,Q.n);render()}},"Aucune idée"))}
     var can=pt?zpDone(Q,choix):t==="QROC"?(!!choix.trim()&&wordCount(choix)<=5):!!choix;
     vb=h("button",{class:"xvalid",disabled:!can||a.done,onclick:function(){var cur=getAns(ex,sid,Q.n).choix||"";if(!cur.trim())return;setAns(ex,sid,Q.n,{choix:cur,done:true});
       if(ex.mode==="entrainement"){render();return}var nx=nextUndone(ex);if(nx)moveTo(ex,nx[0],nx[1]);else{S.confirm=true;render()}}},"Valider la réponse");act.append(vb)}
@@ -4290,10 +4293,11 @@ function sigModal(){var g=S.sig,body,foot;
 /* Le cours sous la correction (10/12) : les sections de la fiche qui portent l'objectif de la question, repliées,
    et un lien vers la fiche entière (nouvel onglet, ouverte à la section : #fiche/161@s3), pour ne pas quitter l'épreuve. */
 var COURS_OPEN={};
-function coursBox(ex,sid,Q){var code=Q&&Q.objectif&&Q.objectif.code,item=Q&&(Q._item||(gs(sid)||{}).item);if(!item||item==="carnet")return null;
+function coursSecs(ex,sid,Q){var code=Q&&Q.objectif&&Q.objectif.code,item=Q&&(Q._item||(gs(sid)||{}).item);if(!item||item==="carnet")return null;
   item=String(item);var fid=flEntry(item)?item:ficheOf(item);if(!fid)return null;
   var f=FL.files[fid];if(!f){flLoad(fid).then(function(){if(S.exam===ex)render()},function(){});return null}
-  var secs=(f.sections||[]).filter(function(x){return code&&(x.objectifs||[]).indexOf(code)>=0&&x.blocs&&x.blocs.length});
+  return {fid:fid,item:item,secs:(f.sections||[]).filter(function(x){return code&&(x.objectifs||[]).indexOf(code)>=0&&x.blocs&&x.blocs.length})}}
+function coursBox(ex,sid,Q){var C=coursSecs(ex,sid,Q);if(!C)return null;var fid=C.fid,item=C.item,secs=C.secs;
   var href=ex.essai?"#fiche-essai":"#fiche/"+encodeURIComponent(fid)+(secs.length&&!ex.essai?"@"+secs[0].id:"");
   var lien=h("a",{class:"qcours-l",href:href,target:"_blank",rel:"noopener"},"Lire la fiche entière ›");
   if(!secs.length)return h("div",{class:"qcours qcours-seul"},lien);
@@ -4302,6 +4306,15 @@ function coursBox(ex,sid,Q){var code=Q&&Q.objectif&&Q.objectif.code,item=Q&&(Q._
     h("summary",{},h("span",{class:"qcours-k"},"Le cours"),h("span",{class:"qcours-t"},secs.map(function(x){return x.titre||"Introduction"}).join(" · "))),
     h("div",{class:"qcours-b"},fsecsView(fid,item,secs,false),lien));
   return d}
+/* « Aucune idée » (10/12) : en séance et en entraînement (pas en conditions EDN imposées, ni dans Synapse qui montre déjà le cours),
+   l'étudiant qui ne sait pas ouvre le point de cours de la question avant de répondre. La question est alors « aidée » :
+   sa note s'affiche normalement, mais la mémoire la traite comme non acquise (elle revient plus tôt) et les résultats la comptent à part. */
+function aideOK(ex){return !ex.finished&&!ex.review&&!ex.past&&!ex.appr&&!ex.carnet&&(ex.seance||ex.essai)&&!(ex.modeFixe&&ex.mode==="epreuve")}
+function isAidee(ex,sid,n){return !!(ex.aide&&ex.aide[sid]&&ex.aide[sid][n])}
+function setAidee(ex,sid,n){ex.aide=ex.aide||{};(ex.aide[sid]=ex.aide[sid]||{})[n]=1;persistExam(ex)}
+function aideBox(ex,sid,Q){var C=coursSecs(ex,sid,Q);if(!C||!C.secs.length)return null;
+  return h("div",{class:"qaide"},h("div",{class:"qaide-h"},h("b",{},"Le point de cours"),h("span",{class:"small muted"},"Relis-le, puis raisonne pour répondre : la correction viendra après.")),
+    h("div",{class:"qcours-b"},fsecsView(C.fid,C.item,C.secs,false)))}
 /* Sous la correction d'une question de la banque : niveau de confiance (fichier et compteurs en direct), sources, identifiant, signalement. */
 function bqMeta(Q){if(!Q||!Q._qid)return null;var f=BQ.files[Q._item]||{},k=sbKey(Q),e=SB.etat[k]||null,mine=SB.sig[k],conf=SB.conf[k];
   sbWatch(S.seanceSerie&&S.seanceSerie.questions?S.seanceSerie.questions:[Q]);
