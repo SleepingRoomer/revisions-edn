@@ -403,7 +403,7 @@ body.in-exam .wrap{max-width:none;padding:0}
 .xpause-note{max-width:440px;text-align:center;line-height:1.5;padding:0 18px}
 .exam .xabandon{margin-top:14px;color:var(--bad);font-size:14px}
 .score-big{font-size:46px;font-weight:700;line-height:1;color:var(--accent)}
-.rangA-notes{display:grid;grid-template-columns:auto auto auto;gap:4px 12px;align-items:baseline;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.rangA-notes b{font-weight:700;color:var(--ink)}.rangA-notes b.ok-t{color:var(--ok)}.rangA-notes b.bad-t{color:var(--bad,#c0392b)}
+.rs{margin:22px 0 26px}.rs-tiles{display:flex;flex-wrap:wrap;gap:14px}.rs-t{flex:1 1 170px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.rs-t.rs-main{flex:1.4 1 220px}.rs-l{font-size:13px;color:var(--ink-3);margin-bottom:8px}.rs-v{font-size:30px;font-weight:700;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}.rs-t.rs-main .rs-v{font-size:46px;color:var(--accent)}.rs-v.ok-t{color:var(--ok)}.rs-v.bad-t{color:var(--bad,#c0392b)}.rs-max{font-size:.5em;font-weight:600;color:var(--ink-3)}.rs-d{font-size:13px;color:var(--ink-3);margin-top:8px}.rs-foot{margin-top:12px;padding:0 2px;line-height:1.5}.rs-foot>.rs-st::before{content:"·";margin:0 8px;color:var(--ink-3)}.rs-st{color:var(--ink-2)}
 @media (max-width:820px){
   .xbrand span,.xuser{display:none}
   .xbrand{padding:0 12px}
@@ -1734,11 +1734,17 @@ function relue(sid){var r=S.relec[sid];return !!(r&&r.fait)}
 function bySerieOrder(a,b){var ia=(S.items[a.item]||{}).ordre||99,ib=(S.items[b.item]||{}).ordre||99;return (a.date<b.date?-1:a.date>b.date?1:0)||(ia-ib)||(jNum(a.serie)-jNum(b.serie))}
 function validNote(reps){var v=(reps||[]).filter(function(x){return x.validante});if(!v.length)return null;return v.reduce(function(t,x){return t+x.pts},0)/v.length*20}
 /* Note des rangs A isolée à côté de la note totale (08/12/2026) : points des questions de rang A, avec la note validante quand il y en a. */
-function rangABloc(reps){reps=reps||[];var A=reps.filter(function(x){return x.rang==="A"});if(!A.length)return null;var p=A.reduce(function(t,x){return t+x.pts},0),V=reps.filter(function(x){return x.validante}),vn=validNote(reps);
-  function line(lab,val,det,cls){return [h("span",{class:"muted"},lab),h("b",{class:cls||""},val),h("span",{class:"muted"},det)]}
-  return h("div",{class:"small rangA-notes"},line("Rang A",fmtPts(p)+" / "+A.length,pct(p/A.length)),
-    vn==null?null:line("Rang A validant",fmtPts(vn)+"/20",(vn>=14?"seuil de 14 atteint":"seuil : 14")+" · "+plural(V.length,"question"),vn>=14?"ok-t":"bad-t"))}
-/* Réponses minimales (rang, points, validante) pour rangABloc, depuis des paires question / score. */
+/* En-tête des résultats (10/12) : trois tuiles alignées (note totale, rang A, rang A validant), puis une ligne discrète
+   (durée, mode, enregistrement). Commun aux résultats d'épreuve, de séance, du carnet et de l'essai. */
+function scoreHead(o){var reps=o.reps||[],A=reps.filter(function(x){return x.rang==="A"}),V=reps.filter(function(x){return x.validante}),vn=validNote(reps);
+  function tile(lab,val,det,cls,big){return h("div",{class:"rs-t"+(big?" rs-main":"")},h("div",{class:"rs-l"},lab),h("div",{class:"rs-v "+(cls||"")},val),det?h("div",{class:"rs-d"},det):null)}
+  var p=A.reduce(function(t,x){return t+x.pts},0);
+  var tiles=h("div",{class:"rs-tiles"},
+    tile("Note totale",[fmtPts(o.pts),h("span",{class:"rs-max"}," / "+o.mx)],o.det,"",true),
+    A.length?tile("Rang A",[fmtPts(p),h("span",{class:"rs-max"}," / "+A.length)],pct(p/A.length)+" des points"):null,
+    vn!=null?tile("Rang A validant",[fmtPts(vn),h("span",{class:"rs-max"},"/20")],(vn>=14?"Seuil de 14 atteint":"Seuil : 14")+" · "+plural(V.length,"question"),vn>=14?"ok-t":"bad-t"):null);
+  return h("div",{class:"rs"},tiles,h("div",{class:"rs-foot small"},h("span",{class:"muted"},o.meta),o.status?h("span",{class:"rs-st"},o.status):null))}
+/* Réponses minimales (rang, points, validante) pour scoreHead, depuis des paires question / score. */
 function repsOf(pairs){return pairs.map(function(x){return {rang:x[0].objectif?x[0].objectif.rang:null,pts:x[1].pts,validante:isValidante(x[0])}})}
 function validTag(reps){var n=validNote(reps);if(n==null)return h("span",{class:"small muted"},"—");return h("span",{class:"tag "+(n>=14?"ok":n>=10?"mid":"bad")},fmtPts(n)+"/20")}
 function scoreTag(r){var x=r.points/r.max;return h("span",{class:"tag "+(x>=.8?"ok":x>=.6?"mid":"bad")},fmtPts(r.points)+"/"+r.max)}
@@ -2073,8 +2079,8 @@ function bqSave(ex){if(!S.db){ex.ssaved="err";ex.saveErr="base indisponible";ret
   chain.then(function(){ex.ssaved="ok";render()},function(e){ex.ssaved="err";ex.saveErr=(e&&e.message)||"erreur";render()})}
 function bqWhen(due,jour){var n=due-jour;return n<=1?"demain":"dans "+n+" jours"}
 function bqResultsPanel(ex){var R=ex.sres,box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de la séance"));
-  box.append(h("div",{class:"row wrapok",style:"gap:24px;margin:22px 0"},h("div",{},h("div",{class:"small muted",style:"margin-bottom:6px"},"Note totale"),h("div",{class:"score-big"},fmtPts(R.points),h("span",{style:"font-size:22px;color:var(--ink-3)"}," / "+R.max)),h("div",{class:"small muted",style:"margin-top:4px"},pct(R.max?R.points/R.max:0)+" des points · "+mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN")),rangABloc(R.rep)),
-    h("div",{class:"grow small"},ex.ssaved==="ok"?(R.j0?"Séance enregistrée. L'item "+R.j0+" entre dans tes révisions : sa série J1 est prévue demain.":"Séance enregistrée : les prochaines échéances sont à jour."):ex.ssaved==="err"?h("span",{},"L'enregistrement a échoué ("+(ex.saveErr||"")+"). ",h("button",{class:"btn sm",onclick:function(){bqSave(ex);render()}},"Réessayer")):"Enregistrement…")));
+  box.append(scoreHead({pts:R.points,mx:R.max,det:pct(R.max?R.points/R.max:0)+" des points",reps:R.rep,meta:mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN"),
+    status:ex.ssaved==="ok"?(R.j0?"Séance enregistrée. L'item "+R.j0+" entre dans tes révisions : sa série J1 est prévue demain.":"Séance enregistrée : les prochaines échéances sont à jour."):ex.ssaved==="err"?h("span",{},"L'enregistrement a échoué ("+(ex.saveErr||"")+"). ",h("button",{class:"btn sm",onclick:function(){bqSave(ex);render()}},"Réessayer")):"Enregistrement…"}));
   var objs=R.objs.slice().sort(function(a,b){return (a.note-b.note)||((a.rang==="A"?0:1)-(b.rang==="A"?0:1))});
   if(objs.length)box.append(h("h2",{},"Objectifs travaillés"),h("div",{class:"card"},objs.map(function(o){
     return h("div",{class:"objline"},h("code",{},o.code),h("div",{},o.libelle,h("div",{class:"small muted"},o.note>=.8?"Réussi : à revoir "+bqWhen(o.due,R.jour):o.note>=.5?"Fragile : à revoir "+bqWhen(o.due,R.jour):"Raté : il revient "+bqWhen(o.due,R.jour))),
@@ -2517,8 +2523,7 @@ function landPlace(){go("#today");setTimeout(function(){var el=!sbSes()&&documen
 function essaiResults(ex){var sid=ex.sids[0],s=gs(sid),pts=0,mx=s.questions.length;var rows=s.questions.map(function(q){var a=getAns(ex,sid,q.n),sc=scoreA(q,a);pts+=sc.pts;var bl=blocOf(s,q);
     return h("tr",{},h("td",{},String(q.n)),h("td",{},h("b",{},bl&&bl.type==="KFP"?"KFP · "+QT_SHORT[qtype(q)]:QT_SHORT[qtype(q)]||qtype(q))),h("td",{},"Item "+q._item),h("td",{},h("span",{class:"tag "+(sc.pts===1?"ok":sc.pts>0?"mid":"bad")},fmtPts(sc.pts)+" pt")))});
   var box=h("div",{});box.append(h("div",{class:"xbarq"},sid==="__essai-syn"?"Résultats de l'essai Synapse":"Résultats de l'essai"));
-  box.append(h("div",{class:"row wrapok",style:"gap:24px;margin:22px 0"},h("div",{},h("div",{class:"small muted",style:"margin-bottom:6px"},"Note totale"),h("div",{class:"score-big"},fmtPts(pts),h("span",{style:"font-size:22px;color:var(--ink-3)"}," / "+mx)),h("div",{class:"small muted",style:"margin-top:4px"},sur20(pts,mx)+" · "+mmss(ex.elapsed)),rangABloc(repsOf(s.questions.map(function(q){return [q,scoreA(q,getAns(ex,sid,q.n))]})))),
-    h("div",{class:"grow small"},"Cet essai n'est pas enregistré. Avec un compte, chaque question revient au bon moment, et tes erreurs sont gardées pour la suite. Thalamus est en avant-première : demande ta place pour la bêta.")));
+  box.append(scoreHead({pts:pts,mx:mx,det:sur20(pts,mx),reps:repsOf(s.questions.map(function(q){return [q,scoreA(q,getAns(ex,sid,q.n))]})),meta:mmss(ex.elapsed),status:"Cet essai n'est pas enregistré. Avec un compte, chaque question revient au bon moment, et tes erreurs sont gardées pour la suite. Thalamus est en avant-première : demande ta place pour la bêta."}));
   box.append(h("div",{class:"card tablewrap"},h("table",{class:"grid"},h("thead",{},h("tr",{},h("th",{},"Question"),h("th",{},"Format"),h("th",{},"Item"),h("th",{},"Points"))),h("tbody",{},rows))));
   box.append(h("div",{class:"xactions"},h("button",{class:"btn ghost left",onclick:function(){S.exam=null;go(sid==="__essai-syn"?"#essai-synapse":"#essai")}},"Recommencer"),
     h("button",{class:"btn navy",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction"),
@@ -2907,8 +2912,8 @@ function confirmModal(ex){if(S.confirm==="abandon")return abandonModal(ex);var l
 function resultsPanel(ex){if(ex.essai)return essaiResults(ex);if(ex.carnet)return carnetResultsPanel(ex);if(ex.seance)return bqResultsPanel(ex);var box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de l'épreuve"));
   var pts=0,mx=0;ex.records.forEach(function(r){pts+=r.data.points;mx+=r.data.max});
   var allOk=ex.saved.every(function(x){return x==="ok"}),anyErr=ex.saved.some(function(x){return x==="err"});
-  box.append(h("div",{class:"row wrapok",style:"gap:24px;margin:22px 0"},h("div",{},h("div",{class:"small muted",style:"margin-bottom:6px"},"Note totale"),h("div",{class:"score-big"},fmtPts(pts),h("span",{style:"font-size:22px;color:var(--ink-3)"}," / "+mx)),h("div",{class:"small muted",style:"margin-top:4px"},pct(mx?pts/mx:0)+" des points · "+mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN")),rangABloc([].concat.apply([],ex.records.map(function(r){return r.data.reponses})))),
-    h("div",{class:"grow small"},allOk?"Résultats enregistrés dans ton suivi.":anyErr?h("span",{},"L'enregistrement a échoué ("+(ex.saveErr||"")+"). ",h("button",{class:"btn sm",onclick:function(){saveRecords(ex);render()}},"Réessayer")):"Enregistrement…")));
+  box.append(scoreHead({pts:pts,mx:mx,det:pct(mx?pts/mx:0)+" des points",reps:[].concat.apply([],ex.records.map(function(r){return r.data.reponses})),meta:mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN"),
+    status:allOk?"Résultats enregistrés dans ton suivi.":anyErr?h("span",{},"L'enregistrement a échoué ("+(ex.saveErr||"")+"). ",h("button",{class:"btn sm",onclick:function(){saveRecords(ex);render()}},"Réessayer")):"Enregistrement…"}));
   box.append(h("div",{class:"card tablewrap"},h("table",{class:"grid"},h("thead",{},h("tr",{},h("th",{},"Série"),h("th",{},"Score"),h("th",{},"Rang A"),h("th",{},"Rang B"),h("th",{title:"Questions de rang A en QRU, QRP et QROC, ramenées sur 20 (seuil de validation : 14/20)"},"Note validante"),h("th",{},"Sans faute"))),
     h("tbody",{},ex.records.map(function(r){var d=r.data;var A=d.reponses.filter(function(x){return x.rang==="A"}),B=d.reponses.filter(function(x){return x.rang==="B"});
       function m(a){return a.length?pct(a.reduce(function(t,x){return t+x.pts},0)/a.length):"—"}var it=S.items[d.item]||{};
@@ -3768,8 +3773,7 @@ function saveCarnetReviews(ex){if(!S.db)return;var now=new Date().toISOString();
   chain.then(function(){ex.csaved="ok";render()},function(e){ex.csaved="err";ex.saveErr=(e&&e.message)||"erreur";render()})}
 function carnetResultsPanel(ex){var box=h("div",{});box.append(h("div",{class:"xbarq"},"Révision du carnet d'erreurs"));
   var pts=ex.cres.reduce(function(t,r){return t+r.sc.pts},0),mx=ex.cres.length;
-  box.append(h("div",{class:"row wrapok",style:"gap:24px;margin:22px 0"},h("div",{},h("div",{class:"small muted",style:"margin-bottom:6px"},"Note totale"),h("div",{class:"score-big"},fmtPts(pts),h("span",{style:"font-size:22px;color:var(--ink-3)"}," / "+mx)),h("div",{class:"small muted",style:"margin-top:4px"},pct(mx?pts/mx:0)+" des points · "+mmss(ex.elapsed)),rangABloc(repsOf(ex.cres.map(function(r){return [r.q,r.sc]})))),
-    h("div",{class:"grow small"},ex.csaved==="ok"?"Révision enregistrée dans le carnet. Marque comme maîtrisées les questions que tu juges acquises.":ex.csaved==="err"?"L'enregistrement a échoué ("+(ex.saveErr||"")+").":"Enregistrement…")));
+  box.append(scoreHead({pts:pts,mx:mx,det:pct(mx?pts/mx:0)+" des points",reps:repsOf(ex.cres.map(function(r){return [r.q,r.sc]})),meta:mmss(ex.elapsed),status:ex.csaved==="ok"?"Révision enregistrée dans le carnet. Marque comme maîtrisées les questions que tu juges acquises.":ex.csaved==="err"?"L'enregistrement a échoué ("+(ex.saveErr||"")+").":"Enregistrement…"}));
   box.append(h("div",{class:"card"},ex.cres.map(function(r){var e=S.carnet[r.q._cid];
     return h("div",{class:"prog-row"},h("span",{class:"tag "+(r.sc.pts===1?"ok":r.sc.pts>0?"mid":"bad")},fmtPts(r.sc.pts)),h("div",{style:"min-width:0"},h("div",{style:"font-weight:700"},r.q._origin),h("div",{class:"small muted"},clip(r.q.enonce,140))),
       h("div",{class:"prog-actions"},e?statutTag(e):null,e?h("button",{class:"btn sm",disabled:S.carnetBusy[r.q._cid],onclick:function(){setStatut(r.q._cid,e.statut==="maitrisee"?"a_revoir":"maitrisee")}},e.statut==="maitrisee"?"Remettre à revoir":"Marquer maîtrisée"):null))})));
