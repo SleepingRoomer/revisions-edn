@@ -376,6 +376,7 @@ body.in-exam .wrap{max-width:none;padding:0}
 .sq{width:48px;height:48px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:15px;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(18,32,64,.12)}
 .sq.ans{background:var(--bar);color:var(--bar-ink);border-color:var(--bar)}
 .sq.cur{outline:3px solid var(--salmon);outline-offset:1px}
+.xcours{margin:14px 0;border:1px solid var(--line);border-left:4px solid var(--bar);background:var(--surface)}.xcours>summary{display:flex;gap:10px;align-items:baseline;padding:10px 14px;cursor:pointer;list-style:none}.xcours>summary::-webkit-details-marker{display:none}.xcours>summary::before{content:"›";font-weight:700;color:var(--ink-3);transition:transform .15s}.xcours[open]>summary::before{transform:rotate(90deg)}.xcours-k{font-weight:700;font-size:14px}.xcours-t{font-size:13.5px;color:var(--ink-2)}.xcours-b{padding:2px 16px 14px;font-size:14.5px;border-top:1px solid var(--line)}.xcours-b h4{margin:14px 0 6px;font-size:14px}.xcours-l{display:inline-block;margin-top:10px;font-weight:700;font-size:13.5px;color:var(--accent,var(--bar))}.xcours-seul{padding:8px 14px}.xcours-seul .xcours-l{margin:0}
 .sq.p1{background:var(--ok-bar);color:#fff;border-color:var(--ok-bar)}
 .sq.p5{background:linear-gradient(to top,var(--mid) 50%,var(--surface) 50%);color:var(--ink);border:2px solid var(--mid)}
 .sq.p0{background:repeating-linear-gradient(135deg,var(--bad-bar) 0 6px,color-mix(in srgb,var(--bad-bar) 55%,var(--surface)) 6px 12px);color:#fff;border-color:var(--bad-bar);text-shadow:0 1px 2px rgba(0,0,0,.35)}
@@ -2861,7 +2862,7 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
     if(t==="QROC")box.append(qrocCorr(ex,sid,Q,a,sc));
     if(pt&&Q.raisonnement&&!Q.contexte)box.append(h("div",{class:"xctx"},h("div",{},h("b",{},"Ce qu'il fallait voir"),h("p",{},Q.raisonnement))));
     if(Q.remarque)box.append(h("p",{class:"small muted"},Q.remarque));
-    add(box,ctxBox(Q));if(ak>=0)box.append(apprRevoir(ex,ak));add(box,bqMeta(Q));add(box,carnetBox(sid,Q,a))}
+    add(box,ctxBox(Q));add(box,coursBox(ex,sid,Q));if(ak>=0)box.append(apprRevoir(ex,ak));add(box,bqMeta(Q));add(box,carnetBox(sid,Q,a))}
   var act=h("div",{class:"xactions"});
   var first=ex.b===0&&ex.i===0;
   act.append(h("button",{class:"btn ghost left",disabled:first,onclick:function(){step(ex,-1)}},"‹ Question précédente"));
@@ -3453,7 +3454,9 @@ function secEditor(id,it,s,E){var ti=h("input",{class:"cin",type:"text",maxlengt
 function startEdit(id,s,isNew){S.ficheEd={id:id,sec:s.id,titre:s.titre||"",rang:s.rang||"",text:secToText(s.blocs),objectifs:(s.objectifs||[]).slice(),err:"",isNew:!!isNew};faClose();render();
   setTimeout(function(){var el=document.getElementById("fs-"+s.id);if(el){el.scrollIntoView({block:"start"});var t=el.querySelector("textarea");if(t&&!isNew)t.focus()}},30)}
 
-function ficheView(id){if(waiting()||!PROG)return loadingCard();var num=id;var raw=S.items[id],f=S.fiches[id];
+function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.ficheGoto=go[2]}
+  if(S.ficheGoto)setTimeout(function(){var el=S.ficheGoto&&document.getElementById("fs-"+S.ficheGoto);if(el){S.ficheGoto=null;el.scrollIntoView({block:"start"});if(/@/.test(location.hash))history.replaceState(null,"",location.hash.replace(/@[\w-]+$/,""))}},80);
+  if(waiting()||!PROG)return loadingCard();var num=id;var raw=S.items[id],f=S.fiches[id];
   if(!f&&!S.fiches[id]&&FL.state==="loading")return loadingCard();if(!f&&!flEntry(id)&&ficheOf(id))id=ficheOf(id);var fe=flEntry(id);
   if(!f&&!fe&&/^\d+$/.test(num)&&PROG[num]){var lg=legacyItem(num);if(lg&&safeUrl(lg.fiche_url)){var sv=ficheSoonView(num);sv.insertBefore(h("div",{class:"t-todo",style:"background:var(--surface-2)"},h("div",{class:"grow"},h("b",{},"Ta fiche personnelle"),h("p",{},"Tu avais ajouté ta propre fiche pour cet item.")),ext(lg.fiche_url,"Ouvrir ma fiche","t-btn")),sv.children[1]);return sv}return ficheSoonView(num)}
   S.relTo[num]=today();
@@ -4279,6 +4282,22 @@ function sigModal(){var g=S.sig,body,foot;
     foot=[h("button",{class:"btn",onclick:sigClose},"Annuler"),h("button",{class:"btn salmon",disabled:g.busy,onclick:sigSend},g.busy?"Envoi…":"Envoyer le signalement")]}
   return h("div",{class:"modal-bg",onclick:function(e){if(e.target===e.currentTarget&&!g.busy)sigClose()}},h("div",{class:"modal",role:"dialog","aria-modal":"true","aria-label":"Signaler une erreur"},h("div",{class:"mh"},g.need?"Un compte est nécessaire":g.done?"Signalement envoyé":"Signaler une erreur"),body,h("div",{class:"mf"},foot)))}
 /* Sous la correction d'une question de la banque : niveau de confiance (fichier et compteurs en direct), sources, identifiant, signalement. */
+/* Le cours sous la correction (10/12) : les sections de la fiche qui portent l'objectif de la question, repliées,
+   et un lien vers la fiche entière (nouvel onglet, ouverte à la section : #fiche/161@s3), pour ne pas quitter l'épreuve. */
+var COURS_OPEN={};
+function coursBox(ex,sid,Q){var code=Q&&Q.objectif&&Q.objectif.code,item=Q&&(Q._item||(gs(sid)||{}).item);if(!item||item==="carnet")return null;
+  item=String(item);var fid=flEntry(item)?item:ficheOf(item);if(!fid)return null;
+  var f=FL.files[fid];if(!f){flLoad(fid).then(function(){if(S.exam===ex)render()},function(){});return null}
+  var secs=(f.sections||[]).filter(function(x){return code&&(x.objectifs||[]).indexOf(code)>=0&&x.blocs&&x.blocs.length});
+  var href=ex.essai?"#fiche-essai":"#fiche/"+encodeURIComponent(fid)+(secs.length&&!ex.essai?"@"+secs[0].id:"");
+  var lien=h("a",{class:"xcours-l",href:href,target:"_blank",rel:"noopener"},"Lire la fiche entière ›");
+  if(!secs.length)return h("div",{class:"xcours xcours-seul"},lien);
+  var key=Q._qid||(sid+"/"+Q.n),it=Object.assign({id:fid},S.items[fid]||{}),X={byPath:{},found:{}};
+  var d=h("details",{class:"xcours",open:!!COURS_OPEN[key],ontoggle:function(){COURS_OPEN[key]=d.open}},
+    h("summary",{},h("span",{class:"xcours-k"},"Le cours"),h("span",{class:"xcours-t"},secs.map(function(x){return x.titre||"Introduction"}).join(" · "))),
+    h("div",{class:"xcours-b"},secs.map(function(x,si){return h("div",{class:"fc-fiche"},secs.length>1?h("h4",{},x.titre||"Introduction"):null,
+      x.blocs.map(function(b,i){return ficheBloc(b,it,{},"cours/"+si+"/"+i,X)}))}),lien));
+  return d}
 function bqMeta(Q){if(!Q||!Q._qid)return null;var f=BQ.files[Q._item]||{},k=sbKey(Q),e=SB.etat[k]||null,mine=SB.sig[k],conf=SB.conf[k];
   sbWatch(S.seanceSerie&&S.seanceSerie.questions?S.seanceSerie.questions:[Q]);
   var c=BQ_CONF[Q.confiance]||BQ_CONF.non_relue;
