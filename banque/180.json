@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "180",
  "titre": "Risques sanitaires liés aux irradiations. Radioprotection",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -862,7 +862,7 @@
      "t": "particules alpha",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les particules alpha sont des particules chargées et sont directement ionisants."
+     "exp": "Faux. Les particules alpha sont des particules chargées et sont directement ionisantes."
     }
    ],
    "n_attendu": 0,
@@ -879,7 +879,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -890,7 +889,7 @@
   },
   {
    "id": "180-0014",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un homme de 42 ans, sans antécédent, qui souhaite comprendre son exposition annuelle aux rayonnements ionisants. Il ne fume pas, habite en zone rurale et n'a eu aucun examen d'imagerie cette année. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
@@ -911,10 +910,10 @@
     },
     {
      "l": "C",
-     "t": "moyenne nationale d'exposition naturelle de 2,9 mSv par an",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'exposition naturelle moyenne en France est d'environ 2,9 mSv par an, avec des variations individuelles selon le lieu et le mode de vie."
+     "t": "moyenne nationale d'exposition naturelle de 20 mSv par an",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'exposition naturelle moyenne en France est d'environ 2,9 mSv par an ; 20 mSv correspond à la limite annuelle des travailleurs de catégorie A."
     },
     {
      "l": "D",
@@ -939,12 +938,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les sources naturelles d'exposition sont le rayonnement cosmique, le rayonnement tellurique, l'incorporation d'éléments radioactifs et le radon. L'exposition naturelle moyenne en France est d'environ 2,9 mSv par an. Les expositions industrielles et militaires sont très minoritaires devant l'exposition médicale et le radon.",
-   "raisonnement": "Les détails de mode de vie rendent la vignette crédible, mais les réponses reposent sur les grandes sources d'exposition. Le piège est d'attribuer au radon une origine cosmique ou de surestimer les sources industrielles et militaires.",
+   "raisonnement": "Les détails de mode de vie rendent la vignette crédible, mais les réponses reposent sur les grandes sources d'exposition. Les pièges sont d'attribuer au radon une origine cosmique, de surestimer les sources industrielles et militaires, et de confondre l'exposition naturelle moyenne (2,9 mSv par an) avec la limite annuelle des travailleurs (20 mSv).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -954,7 +953,15 @@
     "serie": "180-apprentissage",
     "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "180-0015",
@@ -1065,17 +1072,17 @@
   },
   {
    "id": "180-0017",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez le compte rendu d'un scanner abdomino-pelvien réalisé chez une femme de 36 ans. Y figurent l'IDSV, le PDL et la longueur explorée. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "IDSV en mGy",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'IDSV est exprimé en mGy et tient compte du profil de coupe au scanner."
+     "t": "IDSV en mGy·cm",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'IDSV est exprimé en mGy ; le mGy·cm est l'unité du PDL."
     },
     {
      "l": "B",
@@ -1086,10 +1093,10 @@
     },
     {
      "l": "C",
-     "t": "PDL en mGy·cm",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le produit dose-longueur est exprimé en mGy·cm."
+     "t": "PDL en mGy·cm²",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le PDL est exprimé en mGy·cm ; le mGy·cm² est l'unité du produit dose-surface, utilisé en imagerie de projection."
     },
     {
      "l": "D",
@@ -1100,10 +1107,10 @@
     },
     {
      "l": "E",
-     "t": "estimation de la dose efficace par l'IDSV sans tenir compte des organes exposés",
+     "t": "dose efficace estimée sans les organes exposés",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le PDS et le PDL, en tenant compte des organes exposés, permettent d'estimer la dose efficace ; l'IDSV seul ne reflète pas la dose totale."
+     "exp": "Faux. Au scanner, la dose efficace s'estime à partir du PDL en tenant compte des organes exposés."
     }
    ],
    "n_attendu": 0,
@@ -1113,13 +1120,13 @@
     "libelle": "Connaître les unités utilisées en dosimétrie, radiobiologie et radioprotection"
    },
    "hors_objectifs": null,
-   "contexte": "Au scanner, l'IDSV est exprimé en mGy et ne reflète pas la dose totale. Le PDL, exprimé en mGy·cm, correspond à l'IDSV multiplié par la longueur explorée. Le PDS et le PDL permettent, avec la prise en compte des organes exposés, d'estimer la dose efficace.",
-   "raisonnement": "Les unités aident à distinguer les grandeurs : mGy pour l'IDSV et mGy·cm pour le PDL. Le piège est d'attribuer à l'IDSV la signification dosimétrique du PDL.",
+   "contexte": "Au scanner, l'IDSV est exprimé en mGy et ne reflète pas la dose totale. Le PDL, exprimé en mGy·cm, correspond à l'IDSV multiplié par la longueur explorée. Le PDS, exprimé en mGy·cm², concerne l'imagerie de projection. Le PDS et le PDL permettent, avec la prise en compte des organes exposés, d'estimer la dose efficace.",
+   "raisonnement": "Les unités aident à distinguer les grandeurs : mGy pour l'IDSV, mGy·cm pour le PDL et mGy·cm² pour le PDS. Les pièges sont d'intervertir ces unités et d'attribuer à l'IDSV la signification dosimétrique du PDL.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -1129,7 +1136,15 @@
     "serie": "180-apprentissage",
     "n": 5,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "180-0018",
@@ -1205,14 +1220,16 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quel mécanisme cellulaire est à l'origine des effets stochastiques des rayonnements ionisants ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "mutations",
      "mutation"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "mutations de l'ADN",
+     "mutations génétiques"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -1228,7 +1245,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1239,7 +1255,7 @@
   },
   {
    "id": "180-0020",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous suivez un cardiologue interventionnel de 52 ans, exposé depuis plusieurs années lors de gestes sous scopie. Une cataracte est diagnostiquée. Quels caractères du risque d'atteinte cristallinienne par les rayonnements ionisants sont exacts ? (une ou plusieurs réponses exactes)",
@@ -1260,10 +1276,10 @@
     },
     {
      "l": "C",
-     "t": "gravité croissante avec la dose",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Pour un effet déterministe, la gravité augmente avec la dose au-delà du seuil."
+     "t": "faible radiosensibilité du cristallin",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cristallin est l'organe le plus sensible aux rayonnements ionisants."
     },
     {
      "l": "D",
@@ -1277,7 +1293,7 @@
      "t": "gravité indépendante de la dose",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Dans les effets stochastiques, la fréquence dépend de la dose mais la gravité en est indépendante ; la cataracte est un effet déterministe."
+     "exp": "Faux. Dans les effets stochastiques, la fréquence dépend de la dose mais la gravité en est indépendante ; la cataracte est un effet déterministe, dont la gravité augmente avec la dose."
     }
    ],
    "n_attendu": 0,
@@ -1288,12 +1304,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les effets déterministes possèdent un seuil propre à chaque tissu et leur gravité augmente avec la dose. Le cristallin est l'organe le plus sensible, avec un risque de cataracte pour un seuil de 0,5 à 2 Gy, y compris par cumul chez l'opérateur. Les effets stochastiques sont au contraire aléatoires, sans seuil démontré.",
-   "raisonnement": "La cataracte doit être rattachée aux effets déterministes malgré son possible caractère tardif. Le piège consiste à lui attribuer les propriétés des cancers radio-induits, notamment la survenue aléatoire et l'indépendance de la gravité vis-à-vis de la dose.",
+   "raisonnement": "La cataracte doit être rattachée aux effets déterministes malgré son caractère tardif, et le cristallin reconnu comme l'organe le plus radiosensible. Le piège consiste à lui attribuer les propriétés des cancers radio-induits, notamment la survenue aléatoire et l'indépendance de la gravité vis-à-vis de la dose.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -1303,7 +1319,15 @@
     "serie": "180-apprentissage",
     "n": 8,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "180-0021",
@@ -1443,10 +1467,10 @@
   },
   {
    "id": "180-0023",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous participez à la réunion de radioprotection d'un hôpital comportant un service d'imagerie, un bloc de radiologie interventionnelle et un laboratoire de médecine nucléaire. Quelles propositions décrivent son champ d'application ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous participez à la réunion de radioprotection d'un hôpital comportant un service d'imagerie, un bloc de radiologie interventionnelle et un laboratoire de médecine nucléaire. Quelles propositions décrivent le champ de la radioprotection en milieu médical ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1471,17 +1495,17 @@
     },
     {
      "l": "D",
-     "t": "restriction aux services de médecine nucléaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La radioprotection concerne toutes les pratiques exposant aux rayonnements ionisants, dont le radiodiagnostic, la radiologie interventionnelle et la radiothérapie."
+     "t": "implication du médecin demandeur d'imagerie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La radioprotection est une préoccupation permanente de tout médecin qui demande ou réalise un examen d'imagerie, et la justification relève autant du demandeur que du réalisateur."
     },
     {
      "l": "E",
-     "t": "exclusion des sources naturelles de rayonnement",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les sources naturelles, notamment le radon, font partie des expositions à prendre en compte."
+     "t": "prise en compte des effets potentiels",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La radioprotection vise les effets néfastes reconnus mais aussi potentiels des rayonnements ionisants."
     }
    ],
    "n_attendu": 0,
@@ -1491,21 +1515,28 @@
     "libelle": "Connaître la définition de la radioprotection"
    },
    "hors_objectifs": null,
-   "contexte": "La radioprotection médicale concerne d'abord le patient, puis les personnels exposés, et s'étend au public et à l'environnement. Elle ne se limite ni à une spécialité ni aux sources artificielles. Les patients sont aujourd'hui les personnes les plus exposées dans le monde médical.",
-   "raisonnement": "La question porte sur l'étendue du champ et non sur les seuls travailleurs du nucléaire. Il faut retenir l'ordre de priorité patient puis professionnels, avec une extension au public et à l'environnement.",
+   "contexte": "La radioprotection est l'ensemble des mesures mises en œuvre pour se protéger des effets néfastes reconnus ou potentiels des rayonnements ionisants. En milieu médical, elle concerne d'abord le patient, puis les personnels exposés, et s'étend au public et à l'environnement. Les patients sont aujourd'hui les personnes les plus exposées. Elle est une préoccupation permanente de tout médecin qui demande ou réalise un examen d'imagerie.",
+   "raisonnement": "La question porte sur l'étendue du champ et non sur les seuls travailleurs du nucléaire. Il faut retenir l'ordre de priorité patient puis professionnels, l'extension au public et à l'environnement, la responsabilité du médecin demandeur comme du réalisateur, et la prise en compte des effets potentiels et pas seulement reconnus.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "180-apprentissage",
     "n": 11,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "180-0024",
@@ -1745,8 +1776,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Quelle est la dose efficace moyenne d'une radiographie thoracique ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Quelle est la dose efficace moyenne d'une radiographie thoracique ? (réponse attendue en un à cinq mots, avec l'unité)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1756,7 +1786,12 @@
      "20 microsieverts",
      "vingt microsieverts"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "0,02 mSv",
+     "0,02 millisievert",
+     "0,02 millisieverts",
+     "20 microsievert"
+    ],
     "numerique": true
    },
    "objectif": {
@@ -1772,7 +1807,9 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
+   "prio": [
+    "dose_seuil"
+   ],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1849,7 +1886,7 @@
   },
   {
    "id": "180-0030",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez une femme de 27 ans qui a réalisé une TDM abdomino-pelvienne alors qu'elle ignorait être enceinte. La grossesse est confirmée secondairement. Elle est très angoissée par le risque malformatif. Quels éléments sont exacts ? (une ou plusieurs réponses exactes)",
@@ -1870,10 +1907,10 @@
     },
     {
      "l": "C",
-     "t": "risque spontané de malformation ou de retard mental de 30 %",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le risque spontané de malformation et de retard mental est d'environ 3 %, et non de 30 %."
+     "t": "risque spontané de malformation ou de retard mental de 3 %",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le risque spontané de malformation et de retard mental est d'environ 3 %, ce qui aide à relativiser l'exposition."
     },
     {
      "l": "D",
@@ -1898,12 +1935,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les malformations radio-induites sont des effets déterministes dont le plus faible seuil est de 200 mGy. Le risque est négligeable à 100 mSv ou moins, tandis que le risque spontané de malformation et de retard mental est d'environ 3 %. En cas de grossesse méconnue exposée, la dose utérine est évaluée par le physicien médical ou l'ASNR, presque toujours de façon rassurante.",
-   "raisonnement": "Le piège est de classer les malformations parmi les effets stochastiques. Il faut également distinguer le risque spontané de 3 % d'un seuil de 200 mGy et retenir l'évaluation dosimétrique utérine comme conduite devant une grossesse méconnue exposée.",
+   "raisonnement": "Le piège est de classer les malformations parmi les effets stochastiques. Il faut également connaître le risque spontané d'environ 3 %, distinct du seuil de 200 mGy, et retenir l'évaluation dosimétrique utérine comme conduite devant une grossesse méconnue exposée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -1913,7 +1950,15 @@
     "serie": "180-apprentissage",
     "n": 18,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "180-0031",
@@ -1983,7 +2028,7 @@
   },
   {
    "id": "180-0032",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous participez à une formation sur les irradiations globales aiguës. Quelles caractéristiques appartiennent aux effets déterministes ? (une ou plusieurs réponses exactes)",
@@ -2004,10 +2049,10 @@
     },
     {
      "l": "C",
-     "t": "survenue chez tous au-dessus du seuil",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Au-dessus du seuil, l'effet déterministe survient chez tous les individus exposés, tandis qu'il est absent en dessous."
+     "t": "survenue aléatoire au-dessus du seuil",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Au-dessus du seuil, l'effet déterministe survient chez 100 % des individus exposés ; la survenue aléatoire caractérise les effets stochastiques."
     },
     {
      "l": "D",
@@ -2031,13 +2076,13 @@
     "libelle": "Connaître les différents risques liés aux irradiations"
    },
    "hors_objectifs": null,
-   "contexte": "Les effets déterministes résultent de la mort cellulaire et comportent un seuil propre à chaque tissu. Leur gravité dépend de la dose, avec une survenue précoce, de quelques minutes à quelques semaines. Les effets stochastiques résultent de mutations et se traduisent par des cancers tardifs.",
-   "raisonnement": "Le piège consiste à attribuer aux effets déterministes la relation entre dose et fréquence observée pour les cancers radio-induits. Pour un effet déterministe, c'est la gravité qui augmente avec la dose.",
+   "contexte": "Les effets déterministes résultent de la mort cellulaire et comportent un seuil propre à chaque tissu ; au-dessus du seuil, ils surviennent chez tous les individus. Leur gravité dépend de la dose, avec une survenue précoce, de quelques minutes à quelques semaines. Les effets stochastiques résultent de mutations, surviennent de façon aléatoire et se traduisent par des cancers tardifs.",
+   "raisonnement": "Le piège consiste à attribuer aux effets déterministes les propriétés des cancers radio-induits : survenue aléatoire et relation entre dose et fréquence. Pour un effet déterministe, l'effet survient chez tous au-dessus du seuil et c'est la gravité qui augmente avec la dose.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -2047,7 +2092,15 @@
     "serie": "180-entrainement-claude",
     "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "180-0033",
@@ -2580,7 +2633,7 @@
   },
   {
    "id": "180-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "180-D02",
    "enonce": "Son suivi dosimétrique a été irrégulier. Quels éléments sont exacts concernant le risque d'irradiation du cristallin et sa reconnaissance professionnelle ? (une ou plusieurs réponses exactes)",
@@ -2615,10 +2668,10 @@
     },
     {
      "l": "E",
-     "t": "délai de prise en charge de trente ans",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le délai de prise en charge de la cataracte dans le tableau n° 6 est de dix ans ; le délai de trente ans concerne notamment les leucémies."
+     "t": "délai de prise en charge de dix ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans le tableau n° 6 du régime général, le délai de prise en charge de la cataracte est de dix ans ; le délai de trente ans concerne notamment les leucémies."
     }
    ],
    "n_attendu": 0,
@@ -2629,12 +2682,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le cristallin est l'organe le plus radiosensible, avec un seuil de cataracte de 0,5 à 2 Gy. Le cumul des expositions peut atteindre l'opérateur. Au tableau n° 6 du régime général, le délai de prise en charge de la cataracte est de dix ans.",
-   "raisonnement": "Le caractère cumulatif de l'exposition ne transforme pas la cataracte en effet stochastique. Les délais du tableau des maladies professionnelles doivent être distingués de ceux des leucémies ou des radionécroses.",
+   "raisonnement": "Le caractère cumulatif de l'exposition ne transforme pas la cataracte en effet stochastique. Le délai de dix ans de la cataracte doit être distingué de celui de trente ans des leucémies ou des radionécroses.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -2644,7 +2697,15 @@
     "serie": "180-entrainement-claude",
     "n": 11,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "180-0042",
@@ -2714,7 +2775,7 @@
   },
   {
    "id": "180-0043",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "180-D02",
    "enonce": "Avant la reprise de son activité, vous revoyez les mesures de prévention avec lui. Quelles mesures sont appropriées ? (une ou plusieurs réponses exactes)",
@@ -2742,10 +2803,10 @@
     },
     {
      "l": "D",
-     "t": "consultation trimestrielle obligatoire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Aucune consultation trimestrielle n'est obligatoire ; une consultation de médecine du travail est notamment prévue en cas de projet de grossesse."
+     "t": "utilisation d'écrans et de la distance",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les écrans et la distance réduisent la dose reçue en irradiation externe ; doubler la distance divise la dose par quatre."
     },
     {
      "l": "E",
@@ -2763,13 +2824,12 @@
    },
    "hors_objectifs": null,
    "contexte": "La prévention professionnelle associe information-formation, suivi dosimétrique passif ou opérationnel, écrans, distance et limitation de la durée d'exposition. Le tablier plombé est utilisé si la protection collective est impossible. Le classement des travailleurs relève de l'employeur après avis du médecin du travail.",
-   "raisonnement": "Les mesures techniques et organisationnelles priment, sans dispenser du suivi dosimétrique. La périodicité trimestrielle et le classement par le seul médecin du travail sont deux attributions erronées.",
+   "raisonnement": "Les mesures techniques et organisationnelles, comme les écrans et la distance, priment, sans dispenser du suivi dosimétrique. Le classement par le seul médecin du travail est une attribution erronée : il relève de l'employeur après avis du médecin du travail.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -2777,7 +2837,15 @@
     "n": 13,
     "redacteur": "global.amazon.ergo-1.0"
    },
-   "melange": true
+   "melange": true,
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "180-0044",

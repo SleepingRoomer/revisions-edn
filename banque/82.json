@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "82",
  "titre": "Altération aiguë de la vision",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -2221,14 +2221,14 @@
      "t": "aura migraineuse visuelle",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'aura migraineuse associe un scotome scintillant bilatéral à extension progressive pendant 15 à 20 minutes, sans perte brève de la vision."
+     "exp": "Faux. L'aura est un scotome scintillant bilatéral, avec flashs colorés, qui s'étend progressivement et régresse en 15 à 20 minutes."
     },
     {
      "l": "D",
      "t": "œdème papillaire de l'HTIC",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'HTIC se manifeste par des éclipses visuelles de quelques secondes aux changements de position."
+     "exp": "Faux. Les éclipses visuelles de l'HTIC sont un flou de quelques secondes aux changements de position, et non une perte de vision chez un sujet au terrain vasculaire."
     },
     {
      "l": "E",
@@ -2252,7 +2252,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2711,10 +2710,10 @@
   },
   {
    "id": "82-0044",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez une femme de 27 ans pour une baisse d'acuité visuelle unilatérale gauche rapidement progressive depuis 3 jours, avec une douleur rétro-orbitaire à la mobilisation du globe. L'œil est blanc et le fond d'œil est normal. Quels examens ophtalmologiques complémentaires sont indiqués ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez une femme de 27 ans pour une baisse d'acuité visuelle unilatérale gauche rapidement progressive depuis 3 jours, avec une douleur rétro-orbitaire à la mobilisation du globe. L'œil est blanc et le fond d'œil est normal. Quels examens complémentaires sont indiqués ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2746,10 +2745,10 @@
     },
     {
      "l": "E",
-     "t": "angiographie à la fluorescéine",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle étudie la vascularisation rétinienne (DMLA, diabète, OVCR, OACR), non une neuropathie optique à fond d'œil normal."
+     "t": "imagerie cérébrale en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La NORB fait partie des indications d'imagerie cérébrale en urgence, notamment pour rechercher une sclérose en plaques."
     }
    ],
    "n_attendu": 0,
@@ -2759,21 +2758,31 @@
     "libelle": "Connaître les principaux examens complémentaires en ophtalmologie et leurs indications"
    },
    "hors_objectifs": null,
-   "contexte": "Les examens sont orientés par l'interrogatoire et l'examen. Le champ visuel, la vision des couleurs (Farnsworth pour les dyschromatopsies acquises) et les PEV sont indiqués dans les neuropathies optiques. L'ERG ne s'altère que dans les lésions rétiniennes étendues.",
-   "raisonnement": "Fond d'œil normal avec signes d'atteinte du nerf optique : choisir les examens explorant la voie optique et non la rétine. Le piège est de choisir ERG ou angiographie, qui explorent la rétine.",
+   "contexte": "Les examens sont orientés par l'interrogatoire et l'examen. Le champ visuel, la vision des couleurs (Farnsworth pour les dyschromatopsies acquises) et les PEV sont indiqués dans les neuropathies optiques. La NORB impose une imagerie cérébrale en urgence. L'ERG ne s'altère que dans les lésions rétiniennes étendues.",
+   "raisonnement": "Fond d'œil normal avec signes d'atteinte du nerf optique (NORB) : choisir les examens explorant la voie optique, et l'imagerie cérébrale en urgence. Le piège est de choisir l'ERG, qui explore la rétine.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
+   "prio": [
+    "urgence"
+   ],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 15,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0045",
@@ -2892,7 +2901,7 @@
    },
    "hors_objectifs": null,
    "contexte": "La NOIA associe une BAV brutale indolore, un œdème papillaire total ou en secteur et des hémorragies en flammèches. La cause la plus fréquente est l'artériosclérose, mais la maladie de Horton est à évoquer en premier car elle impose une corticothérapie générale à fortes doses en urgence.",
-   "raisonnement": "Le piège classique est d'attendre la biopsie : la corticothérapie est débutée sans délai, après dosage de la VS et de la CRP.",
+   "raisonnement": "Le piège classique est d'attendre la biopsie : on prélève VS et CRP et l'on débute la corticothérapie sans délai.",
    "remarque": "",
    "src": [
     "S1"
@@ -2949,7 +2958,7 @@
      "t": "adénome hypophysaire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il atteint le chiasma et donne une hémianopsie bitemporale d'installation progressive, sans œdème papillaire bilatéral."
+     "exp": "Faux. Il atteint le chiasma et donne une hémianopsie bitemporale d'installation progressive, avec un fond d'œil normal."
     }
    ],
    "n_attendu": 0,
@@ -2966,7 +2975,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2977,18 +2985,20 @@
   },
   {
    "id": "82-0048",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous recevez aux urgences un patient présentant une baisse de vision brutale unilatérale, avec un œil blanc et indolore. Quel examen oriente le diagnostic et la conduite à tenir ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "fond d'œil",
      "le fond d'œil",
      "examen du fond d'œil",
-     "fond d'œil dilaté"
+     "fond d'œil dilaté",
+     "fond d'oeil",
+     "examen du fond d'oeil",
+     "fond d'oeil dilaté"
     ],
     "acceptables": [],
     "numerique": false
@@ -3005,15 +3015,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 19,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "82-0049",
@@ -3155,7 +3172,7 @@
   },
   {
    "id": "82-0051",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Devant un trouble visuel récent, dans quelles situations une imagerie cérébrale en urgence est-elle indiquée ? (une ou plusieurs réponses exactes)",
@@ -3176,10 +3193,10 @@
     },
     {
      "l": "C",
-     "t": "neuropathie optique rétrobulbaire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La NORB fait partie des indications d'imagerie cérébrale en urgence (recherche de sclérose en plaques notamment)."
+     "t": "occlusion de la veine centrale de la rétine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'OVCR relève d'un bilan des facteurs de risque et du traitement de ses complications, pas d'une imagerie cérébrale en urgence."
     },
     {
      "l": "D",
@@ -3204,20 +3221,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Une imagerie cérébrale en urgence est indiquée devant une cécité monoculaire transitoire, une NORB, un déficit latéral homonyme ou bitemporal, une OACR, un œdème papillaire bilatéral, et tout œdème papillaire récent (pour éliminer un processus expansif intracrânien).",
-   "raisonnement": "Les situations à retenir sont celles où une cause cérébrale, vasculaire ou expansive, est possible : cécité monoculaire transitoire, atteinte du nerf optique inflammatoire, œdème papillaire. Les affections purement oculaires ne justifient pas cette imagerie en urgence.",
+   "raisonnement": "Les situations à retenir sont celles où une cause cérébrale, vasculaire ou expansive, est possible : cécité monoculaire transitoire, œdème papillaire. Les affections purement oculaires (décollement de rétine, OVCR, DMLA) ne justifient pas cette imagerie en urgence.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 22,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0052",
@@ -3533,18 +3557,13 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quelle est la cause la plus fréquente de neuropathie optique ischémique antérieure ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "artériosclérose",
      "l'artériosclérose"
     ],
-    "acceptables": [
-     "non artéritique",
-     "NOIA non artéritique",
-     "forme non artéritique"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -3560,7 +3579,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3571,7 +3589,7 @@
   },
   {
    "id": "82-0058",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation une femme de 27 ans pour une baisse de vision de l'œil gauche apparue en 48 heures, avec une douleur rétro-orbitaire exacerbée par la mobilisation du globe. L'œil est blanc et le fond d'œil est normal. Parmi les éléments suivants, lesquels sont attendus ? (une ou plusieurs réponses exactes)",
@@ -3585,17 +3603,17 @@
     },
     {
      "l": "B",
-     "t": "dyschromatopsie rouge-vert",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle est caractéristique des neuropathies optiques et de la NORB."
+     "t": "dyschromatopsie bleu-jaune",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La dyschromatopsie des neuropathies optiques, dont la NORB, est de type rouge-vert."
     },
     {
      "l": "C",
-     "t": "déficit pupillaire afférent relatif",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le RPM direct est diminué, avec DPAR (pupille de Marcus Gunn)."
+     "t": "réflexe photomoteur direct normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la NORB, le RPM direct est diminué, avec un déficit pupillaire afférent relatif (pupille de Marcus Gunn)."
     },
     {
      "l": "D",
@@ -3619,21 +3637,28 @@
     "libelle": "Connaître les signes cliniques d'une neuropathie optique (neuropathie optique ischémique antérieure (NOIA), (neuropathie optique rétrobulbaire (NORB), œdème papillaire)"
    },
    "hors_objectifs": null,
-   "contexte": "La NORB touche le sujet jeune (20-40 ans), souvent une femme, avec installation rapidement progressive, douleur à la mobilisation du globe et fond d'œil normal. On observe un scotome central ou cæcocentral, une dyschromatopsie rouge-vert, un DPAR (pupille de Marcus Gunn) et des PEV très altérés. Elle fait rechercher en premier lieu une sclérose en plaques.",
-   "raisonnement": "Fond d'œil normal + douleur à la mobilisation + sujet jeune = NORB. Les hémorragies en flammèches et le déficit altitudinal appartiennent à la NOIA, indolore et avec œdème papillaire.",
+   "contexte": "La NORB touche le sujet jeune (20-40 ans), souvent une femme, avec installation rapidement progressive, douleur à la mobilisation du globe et fond d'œil normal. On observe un scotome central ou cæcocentral, une dyschromatopsie rouge-vert, un RPM direct diminué avec DPAR (pupille de Marcus Gunn) et des PEV très altérés. Elle fait rechercher en premier lieu une sclérose en plaques.",
+   "raisonnement": "Fond d'œil normal + douleur à la mobilisation + sujet jeune = NORB. Le scotome central ou cæcocentral est attendu. La dyschromatopsie est rouge-vert et le RPM direct est diminué ; les hémorragies en flammèches et le déficit altitudinal appartiennent à la NOIA, indolore et avec œdème papillaire.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 29,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0059",
@@ -3873,7 +3898,7 @@
   },
   {
    "id": "82-0063",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les diagnostics suivants, lesquels sont des diagnostics différentiels neurologiques de l'aura migraineuse ? (une ou plusieurs réponses exactes)",
@@ -3894,10 +3919,10 @@
     },
     {
      "l": "C",
-     "t": "migraine symptomatique d'une malformation vasculaire intracérébrale",
+     "t": "migraine symptomatique",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les migraines symptomatiques sont un diagnostic différentiel de l'aura."
+     "exp": "Vrai. Les migraines symptomatiques (malformations vasculaires intracérébrales) sont un diagnostic différentiel neurologique de l'aura."
     },
     {
      "l": "D",
@@ -3922,20 +3947,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les diagnostics différentiels neurologiques de l'aura migraineuse sont l'AIT, l'épilepsie occipitale partielle et les migraines symptomatiques (malformations vasculaires intracérébrales). Les diagnostics différentiels oculaires (déchirure rétinienne, décollement du vitré ou de rétine, hémorragie du vitré, uvéites postérieures) sont monoculaires, avec fond d'œil dilaté.",
-   "raisonnement": "Il faut retenir les groupes de diagnostics différentiels : autres troubles transitoires, neurologiques, oculaires. Les atteintes chiasmatiques ou du nerf optique ont une sémiologie différente (déficit persistant, installation progressive ou fond d'œil évocateur).",
+   "raisonnement": "Il faut retenir les groupes de diagnostics différentiels : autres troubles transitoires, neurologiques, oculaires. L'adénome hypophysaire et la NORB n'en font pas partie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 34,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "82-0064",
@@ -4005,7 +4037,7 @@
   },
   {
    "id": "82-0065",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez aux urgences un homme de 67 ans, hypertendu et fumeur, qui a présenté ce matin une perte totale de la vision de l'œil droit, sans phénomène lumineux, pendant quelques minutes, avec récupération complète. L'examen clinique est normal. Son médecin traitant pense à une aura migraineuse. Quelles recherches étiologiques sont indiquées en priorité ? (une ou plusieurs réponses exactes)",
@@ -4040,10 +4072,10 @@
     },
     {
      "l": "E",
-     "t": "recherche d'un décollement postérieur du vitré",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le décollement postérieur du vitré donne des myodésopsies et des phosphènes, et non une cécité totale transitoire."
+     "t": "recherche d'un embole au fond d'œil",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Devant une amaurose fugace, le fond d'œil recherche un embole, argument en faveur d'une cause embolique."
     }
    ],
    "n_attendu": 0,
@@ -4053,21 +4085,28 @@
     "libelle": "Connaître les diagnostics différentiels de l'aura migraineuse"
    },
    "hors_objectifs": null,
-   "contexte": "La cécité monoculaire transitoire (amaurose fugace) est monoculaire, totale, sans phénomène positif, et dure quelques minutes. C'est un AIT rétinien, urgence diagnostique : on recherche avant tout un athérome carotidien ou une cardiopathie emboligène, et l'on évoque systématiquement une maladie de Horton (VS, CRP).",
-   "raisonnement": "Perte totale monoculaire sans phénomène positif : ce n'est pas une aura, qui est bilatérale et positive. Il faut rechercher les causes de l'AIT rétinien : carotide, cœur, Horton. Les diagnostics d'aura ou de décollement du vitré ne répondent pas à ce tableau.",
+   "contexte": "La cécité monoculaire transitoire (amaurose fugace) est monoculaire, totale, sans phénomène positif, et dure quelques minutes. C'est un AIT rétinien, urgence diagnostique : on recherche avant tout un athérome carotidien ou une cardiopathie emboligène, on évoque systématiquement une maladie de Horton (VS, CRP) et le fond d'œil recherche un embole.",
+   "raisonnement": "Perte totale monoculaire sans phénomène positif : ce n'est pas une aura, qui est bilatérale et positive. Il faut rechercher les causes de l'AIT rétinien : carotide, cœur, Horton, et un embole au fond d'œil. L'épilepsie occipitale, diagnostic différentiel de l'aura, ne répond pas à ce tableau.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 36,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0066",
@@ -4203,7 +4242,7 @@
   },
   {
    "id": "82-0068",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez aux urgences un homme de 70 ans hypertendu et diabétique, qui a constaté au réveil une baisse brutale et indolore de la vision de l'œil gauche. Le fond d'œil montre un œdème papillaire unilatéral. Parmi les éléments suivants, lesquels sont attendus ? (une ou plusieurs réponses exactes)",
@@ -4217,17 +4256,17 @@
     },
     {
      "l": "B",
-     "t": "déficit pupillaire afférent relatif",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Dans la NOIA, le RPM direct est diminué (DPAR)."
+     "t": "réflexe photomoteur direct normal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la NOIA, le RPM direct est diminué, avec un déficit pupillaire afférent relatif."
     },
     {
      "l": "C",
-     "t": "déficit fasciculaire du champ visuel",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le champ visuel de la NOIA montre un déficit fasciculaire, parfois altitudinal."
+     "t": "scotome central ou cæcocentral",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le déficit de la NORB ; le champ visuel de la NOIA montre un déficit fasciculaire, parfois altitudinal."
     },
     {
      "l": "D",
@@ -4251,21 +4290,28 @@
     "libelle": "Photographie d'un œdème papillaire"
    },
    "hors_objectifs": null,
-   "contexte": "Un œdème papillaire unilatéral avec BAV brutale est d'origine vasculaire (NOIA), surtout avec des hémorragies en flammèches. À l'inverse, l'œdème de stase de l'HTIC est bilatéral, la vision est conservée au début et le champ visuel montre un élargissement de la tache aveugle.",
-   "raisonnement": "Unilatéral, brutal, indolore, au réveil, sujet âgé à terrain vasculaire : NOIA. On attend DPAR, hémorragies en flammèches et déficit fasciculaire. L'élargissement de la tache aveugle appartient à l'œdème de stase, et la douleur à la mobilisation à la NORB.",
+   "contexte": "Un œdème papillaire unilatéral avec BAV brutale est d'origine vasculaire (NOIA), surtout avec des hémorragies en flammèches ; le RPM direct est diminué (DPAR) et le champ visuel montre un déficit fasciculaire. À l'inverse, l'œdème de stase de l'HTIC est bilatéral, la vision est conservée au début et le champ visuel montre un élargissement de la tache aveugle.",
+   "raisonnement": "Unilatéral, brutal, indolore, au réveil, sujet âgé à terrain vasculaire : NOIA, avec hémorragies en flammèches. Le RPM direct est diminué, et le scotome central ou cæcocentral comme la douleur à la mobilisation appartiennent à la NORB ; l'élargissement de la tache aveugle appartient à l'œdème de stase.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 39,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0069",
@@ -4377,7 +4423,7 @@
   },
   {
    "id": "82-0071",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous examinez un homme de 66 ans hospitalisé en unité neurovasculaire pour un AVC ischémique. L'examen conclut à une atteinte des radiations optiques. Quels éléments sont attendus ? (une ou plusieurs réponses exactes)",
@@ -4412,10 +4458,10 @@
     },
     {
      "l": "E",
-     "t": "hémianopsie bitemporale",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle traduit une atteinte du chiasma."
+     "t": "déficit controlatéral à la lésion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans les atteintes rétrochiasmatiques, le déficit homonyme siège du côté opposé à la lésion."
     }
    ],
    "n_attendu": 0,
@@ -4425,21 +4471,28 @@
     "libelle": "Photographie d'un champ visuel des 2 yeux avec hémianopsie (quadranopsie) latérale homonyme (ou bitemporale)"
    },
    "hors_objectifs": null,
-   "contexte": "Dans l'atteinte rétrochiasmatique, les radiations optiques donnent une quadranopsie latérale homonyme, le plus souvent supérieure. Le fond d'œil est normal. Les fibres pupillomotrices ne suivent pas les radiations optiques : le RPM est conservé.",
-   "raisonnement": "Le piège est d'attendre une anomalie pupillaire (DPAR) comme dans une neuropathie optique : elle n'existe pas ici car la voie du RPM ne passe pas par les radiations.",
+   "contexte": "Dans l'atteinte rétrochiasmatique, le déficit siège du côté opposé à la lésion ; les radiations optiques donnent une quadranopsie latérale homonyme, le plus souvent supérieure. Le fond d'œil est normal. Les fibres pupillomotrices ne suivent pas les radiations optiques : le RPM est conservé.",
+   "raisonnement": "Le piège est d'attendre une anomalie pupillaire (DPAR) comme dans une neuropathie optique : elle n'existe pas ici car la voie du RPM ne passe pas par les radiations. Le déficit homonyme est controlatéral à la lésion.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 42,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0072",
@@ -4615,7 +4668,7 @@
   },
   {
    "id": "82-0075",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les éléments suivants, lesquels sont des facteurs favorisants du décollement de rétine rhegmatogène ? (une ou plusieurs réponses exactes)",
@@ -4643,17 +4696,17 @@
     },
     {
      "l": "D",
-     "t": "hypermétropie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'hypermétropie est un terrain de la crise de fermeture de l'angle, non du DR."
+     "t": "contusion oculaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le traumatisme par contusion est un facteur favorisant du DR rhegmatogène."
     },
     {
      "l": "E",
-     "t": "hypertension artérielle maligne",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'HTA est à l'origine de décollements exsudatifs, distincts du DR rhegmatogène par déchirure."
+     "t": "dégénérescence palissadique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une lésion rétinienne périphérique qui favorise le décollement de rétine."
     }
    ],
    "n_attendu": 0,
@@ -4663,21 +4716,28 @@
     "libelle": "Connaître la présentation clinique, les modes de survenue, les facteurs de risque des décollements de rétine"
    },
    "hors_objectifs": null,
-   "contexte": "Le DR rhegmatogène est favorisé par l'âge (après décollement postérieur du vitré), la myopie surtout forte (> −6 dioptries), la chirurgie de la cataracte (≈ 2 %), les traumatismes (contusion) et l'uvéite. Les DR exsudatifs (HTA, toxémie gravidique) et tractionnels (rétinopathie diabétique) sont d'autres types.",
-   "raisonnement": "Ne pas confondre les facteurs du DR rhegmatogène (par déchirure) avec les causes des DR exsudatifs ou tractionnels, ni avec le terrain de la crise de fermeture de l'angle (hypermétropie).",
+   "contexte": "Le DR rhegmatogène est favorisé par l'âge (après décollement postérieur du vitré), la myopie surtout forte (> −6 dioptries), la chirurgie de la cataracte (≈ 2 %), les traumatismes (contusion) et l'uvéite ; la dégénérescence palissadique est une lésion favorisante. Les DR exsudatifs (HTA, toxémie gravidique) et tractionnels (rétinopathie diabétique) sont d'autres types.",
+   "raisonnement": "Connaître l'ensemble des facteurs du DR rhegmatogène (par déchirure) : terrain (myopie forte, cataracte opérée), lésion rétinienne (dégénérescence palissadique), traumatisme contusif et uvéite.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 46,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0076",
@@ -4730,13 +4790,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le DR rhegmatogène (rhegma = déchirure) naît d'une déchirure de la rétine périphérique : du liquide passe de la cavité vitréenne vers l'espace sous-rétinien et décolle la rétine de proche en proche. Les DR exsudatifs et tractionnels sont à distinguer.",
-   "raisonnement": "Le terme rhegmatogène renvoie à la déchirure. Les autres mécanismes (exsudatif, tractionnel) sont d'autres types de DR, et les autres propositions n'expliquent pas un décollement.",
+   "raisonnement": "Le terme rhegmatogène renvoie à la déchirure. Les autres mécanismes (exsudatif, tractionnel) sont d'autres types de DR, et les autres réponses proposées n'expliquent pas un décollement.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -4845,7 +4904,7 @@
      "t": "angiographie à la fluorescéine",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle étudie la vascularisation rétinienne et suppose des milieux transparents ; elle n'élimine pas un DR."
+     "exp": "Faux. Elle étudie la vascularisation rétinienne (DMLA, diabète, OVCR, OACR) ; c'est l'échographie B qui élimine un DR quand la rétine n'est pas visible."
     },
     {
      "l": "C",
@@ -4877,13 +4936,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant une hémorragie du vitré, la cause est facile à reconnaître si la rétine reste visible. Sinon, l'échographie en mode B est toujours indiquée pour éliminer un décollement de rétine ; elle peut aussi orienter vers une déchirure.",
-   "raisonnement": "Fond d'œil non visible : il faut imager le globe. L'échographie B est l'examen qui élimine un DR sous une hémorragie. L'angiographie ou l'OCT supposent de voir la rétine, et le mode A mesure la longueur du globe.",
+   "raisonnement": "Fond d'œil non visible : l'échographie en mode B est toujours indiquée pour éliminer un DR sous une hémorragie ; le mode A mesure la longueur du globe.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -4895,7 +4953,7 @@
   },
   {
    "id": "82-0080",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un patient de 66 ans pour une baisse brutale de la vision d'un œil, œil blanc et indolore. Une hémorragie intravitréenne est confirmée. Parmi les causes suivantes, lesquelles sont classiquement responsables d'une hémorragie intravitréenne ? (une ou plusieurs réponses exactes)",
@@ -4930,10 +4988,10 @@
     },
     {
      "l": "E",
-     "t": "névrite optique rétrobulbaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le fond d'œil est normal dans la NORB, qui n'est pas une cause d'hémorragie du vitré."
+     "t": "syndrome de Terson",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il associe une hémorragie intravitréenne uni- ou bilatérale à une hémorragie méningée, par rupture d'anévrisme ou traumatique."
     }
    ],
    "n_attendu": 0,
@@ -4944,20 +5002,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les principales causes d'hémorragie du vitré sont la rétinopathie diabétique proliférante, les occlusions veineuses de forme ischémique (néovaisseaux prérétiniens ou prépapillaires), la déchirure rétinienne ± DR, le syndrome de Terson et les plaies perforantes.",
-   "raisonnement": "Les néovaisseaux fragiles des formes ischémiques ou diabétiques et la rupture d'un vaisseau lors d'une déchirure expliquent l'hémorragie. OACR et NORB sont des causes de BAV à œil blanc mais avec un fond d'œil visible.",
+   "raisonnement": "Les néovaisseaux fragiles des formes ischémiques ou diabétiques, la rupture d'un vaisseau lors d'une déchirure et le syndrome de Terson (hémorragie méningée associée) expliquent l'hémorragie. L'OACR est une cause de BAV à œil blanc, mais avec un fond d'œil visible.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-apprentissage",
     "n": 51,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0081",
@@ -5236,7 +5301,7 @@
      "t": "décollement de rétine rhegmatogène",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le décollement de rétine est précédé de myodésopsies et de phosphènes, et la papille n'est pas œdémateuse."
+     "exp": "Faux. Le décollement de rétine se manifeste par des myodésopsies puis des phosphènes, une amputation du champ visuel puis une BAV ; au fond d'œil, la rétine est en relief, mobile, formant de volumineux plis."
     }
    ],
    "n_attendu": 0,
@@ -5253,7 +5318,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -5399,7 +5463,7 @@
   },
   {
    "id": "82-0088",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "82-D01",
    "enonce": "La corticothérapie a été débutée. Vous complétez l'examen à la recherche d'arguments en faveur d'une cause artéritique. Parmi les éléments suivants, lesquels sont en faveur d'une maladie de Horton ? (une ou plusieurs réponses exactes)",
@@ -5427,17 +5491,17 @@
     },
     {
      "l": "D",
-     "t": "petite papille",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une petite papille est un facteur de risque de NOIA non artéritique."
+     "t": "amaurose fugace préalable",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une amaurose fugace précédant la NOIA est un argument en faveur de la forme artéritique."
     },
     {
      "l": "E",
-     "t": "apnées du sommeil",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les apnées du sommeil sont un facteur de risque de NOIA non artéritique."
+     "t": "pseudo-polyarthrite rhizomélique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des signes systémiques associés à la maladie de Horton."
     }
    ],
    "n_attendu": 0,
@@ -5447,21 +5511,28 @@
     "libelle": "Connaître les principales causes d'atteinte des voies optiques et du nerf optique et identifier les étiologies nécessitant une prise en charge urgente (névrite optique ischémique antérieure aiguë (NOIAA), œdème papillaire)"
    },
    "hors_objectifs": null,
-   "contexte": "Les arguments en faveur d'une maladie de Horton sont les signes systémiques, les artères temporales modifiées, une amaurose fugace préalable, la claudication de la mâchoire, le signe du peigne, une CRP élevée et un défaut de remplissage choroïdien en angiographie. Les apnées du sommeil, la migraine, la petite papille et l'hypermétropie sont des facteurs de la forme non artéritique.",
-   "raisonnement": "Séparer les signes de la forme artéritique de ceux du terrain de la forme non artéritique. Le piège est de coter un facteur de risque oculaire local comme un signe de Horton.",
+   "contexte": "Les arguments en faveur d'une maladie de Horton sont les signes systémiques (dont la pseudo-polyarthrite rhizomélique), les artères temporales modifiées, une amaurose fugace préalable, la claudication de la mâchoire, le signe du peigne, une CRP élevée et un défaut de remplissage choroïdien en angiographie. Les apnées du sommeil, la migraine, la petite papille et l'hypermétropie sont des facteurs de la forme non artéritique.",
+   "raisonnement": "Reconnaître l'ensemble des signes cliniques de la forme artéritique : locaux (artères temporales, claudication de la mâchoire, signe du peigne), oculaires (amaurose fugace préalable) et systémiques (pseudo-polyarthrite rhizomélique).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-entrainement-claude",
     "n": 8,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0089",
@@ -5695,7 +5766,7 @@
   },
   {
    "id": "82-0092",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "82-D02",
    "enonce": "Le fond d'œil dilaté montre une rétine en relief, mobile, formant de volumineux plis dans le quadrant supérieur, avec deux déchirures périphériques. La macula est encore à plat. Le diagnostic de décollement de rétine rhegmatogène est retenu. Quels éléments de la prise en charge retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -5709,17 +5780,17 @@
     },
     {
      "l": "B",
-     "t": "regard positionné vers le bas en attendant",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. En attendant la chirurgie, le regard est positionné vers le bas."
+     "t": "photocoagulation laser seule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La photocoagulation laser préventive s'adresse à la déchirure sans décollement ; le décollement constitué relève d'un traitement uniquement chirurgical."
     },
     {
      "l": "C",
-     "t": "obturation de la déchirure rétinienne",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le traitement, uniquement chirurgical, vise à obturer la déchirure ; le liquide résiduel est résorbé ensuite."
+     "t": "intervention différée après résorption du liquide sous-rétinien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'obturation chirurgicale de la déchirure qui permet la résorption du liquide ; sans intervention rapide, le décollement s'étend et les lésions deviennent irréversibles en quelques semaines."
     },
     {
      "l": "D",
@@ -5743,21 +5814,28 @@
     "libelle": "Connaître la conduite à tenir devant une baisse de vision brutale avec œil blanc et identification des urgences"
    },
    "hors_objectifs": null,
-   "contexte": "Le traitement du décollement de rétine est uniquement chirurgical (indentation, vitrectomie) et vise à obturer la déchirure. L'intervention a lieu dans les quelques jours, plus vite si la macula est à plat, avec un succès anatomique d'environ 90 %.",
-   "raisonnement": "Semi-urgence chirurgicale, sans traitement médical. Le piège est de proposer un traitement médical ou un délai de plusieurs semaines : les lésions deviennent irréversibles en quelques semaines.",
+   "contexte": "Le traitement du décollement de rétine est uniquement chirurgical (indentation, vitrectomie) et vise à obturer la déchirure ; le liquide résiduel est ensuite résorbé par l'épithélium pigmentaire et la choroïde. L'intervention a lieu dans les quelques jours, plus vite si la macula est à plat, avec un succès anatomique d'environ 90 %. La photocoagulation laser préventive concerne la déchirure sans décollement.",
+   "raisonnement": "Semi-urgence chirurgicale, sans traitement médical. Les pièges sont de proposer un traitement médical, un laser seul (réservé à la déchirure sans décollement) ou d'attendre la résorption du liquide : les lésions deviennent irréversibles en quelques semaines.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "82-entrainement-claude",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "82-0093",

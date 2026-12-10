@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "268",
  "titre": "Hypercalcémie",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -2320,10 +2320,10 @@
   },
   {
    "id": "268-0038",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une femme de 68 ans, asthénique, avec des douleurs osseuses diffuses. Le bilan montre une calcémie corrigée à 3,20 mmol/L, une PTH à 5 pg/mL et un calcitriol non élevé. Quels examens de première intention prescrivez-vous pour orienter le diagnostic étiologique ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez en consultation une femme de 68 ans, asthénique, avec des douleurs osseuses diffuses. Le bilan montre une calcémie corrigée à 3,20 mmol/L, une PTH à 5 pg/mL et un calcitriol non élevé. Quel examen de première intention prescrivez-vous pour orienter le diagnostic étiologique ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -2334,17 +2334,17 @@
     },
     {
      "l": "B",
-     "t": "immunofixation",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle complète l'électrophorèse des protéines plasmatiques dans ce profil (PTH basse, calcitriol non élevé)."
+     "t": "dosage de l'enzyme de conversion de l'angiotensine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il est demandé en première intention dans les formes avec hypercalcitriolémie importante (granulomatoses) ; ici le calcitriol n'est pas élevé."
     },
     {
      "l": "C",
-     "t": "scintigraphie osseuse",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle est demandée en première intention, avec le scanner thoraco-abdomino-pelvien, pour rechercher une atteinte osseuse."
+     "t": "myélogramme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une investigation ciblée de deuxième intention ; la première intention repose sur l'électrophorèse des protéines plasmatiques et l'immunofixation."
     },
     {
      "l": "D",
@@ -2369,20 +2369,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les examens étiologiques suivent le diagnostic mécanistique pour restreindre les investigations. En cas d'hypercalcémie extra-parathyroïdienne sans hypercalcitriolémie, on prescrit EPP, immunofixation, vitamine A, TSH, CPK, scanner thoraco-abdomino-pelvien et scintigraphie osseuse. Le myélogramme relève d'investigations ciblées de deuxième intention.",
-   "raisonnement": "Lire d'abord la PTH puis le calcitriol : PTH basse et calcitriol non élevé orientent vers l'os, et non vers la parathyroïde ni les granulomes. Les distracteurs sont des examens réels, mais d'une autre branche de l'arbre.",
+   "raisonnement": "Lire d'abord la PTH puis le calcitriol : PTH basse et calcitriol non élevé orientent vers l'os, et non vers la parathyroïde ni les granulomes. Les distracteurs sont des examens réels, mais d'une autre branche de l'arbre ou de deuxième intention.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "268-apprentissage",
     "n": 20,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "268-0039",
@@ -2518,10 +2525,10 @@
   },
   {
    "id": "268-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez en médecine interne un homme de 40 ans, sans traitement ni complément alimentaire, pour une hypercalcémie à 3,0 mmol/L (calcémie corrigée). Le bilan montre une PTH à 4 pg/mL, une phosphatémie à 1,6 mmol/L, un calcitriol élevé et une calciurie élevée. Quelles étiologies évoquez-vous en priorité ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez en médecine interne un homme de 40 ans pour une hypercalcémie à 3,0 mmol/L (calcémie corrigée). Le bilan montre une PTH à 4 pg/mL, une phosphatémie à 1,6 mmol/L, un calcitriol élevé et une calciurie élevée. Quelles étiologies évoquez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2546,10 +2553,10 @@
     },
     {
      "l": "D",
-     "t": "hyperparathyroïdie primaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La PTH est normale ou élevée (inadaptée) dans l'hyperparathyroïdie primaire, avec une phosphatémie basse."
+     "t": "intoxication à la vitamine D active",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle donne une PTH basse, une phosphatémie plutôt élevée, un calcitriol élevé et une calciurie élevée, comme ici."
     },
     {
      "l": "E",
@@ -2566,21 +2573,28 @@
     "libelle": "Connaître les principales étiologies des hypercalcémies (arbre diagnostique)"
    },
    "hors_objectifs": null,
-   "contexte": "Une hypercalcémie à PTH basse est extra-parathyroïdienne. Le calcitriol sépare alors les causes : élevé dans les granulomatoses (sarcoïdose, tuberculose) et les lymphomes, non élevé dans les formes osseuses et par PTHrp.",
-   "raisonnement": "Après la PTH, regarder le calcitriol puis la phosphatémie. Un calcitriol élevé avec phosphatémie élevée écarte l'hyperparathyroïdie primaire et l'hypercalcémie humorale maligne.",
+   "contexte": "Une hypercalcémie à PTH basse est extra-parathyroïdienne. Le calcitriol sépare alors les causes : élevé dans les granulomatoses (sarcoïdose, tuberculose), les lymphomes et l'intoxication à la vitamine D active, non élevé dans les formes osseuses et par PTHrp.",
+   "raisonnement": "Après la PTH, regarder le calcitriol puis la phosphatémie. Un calcitriol élevé avec une phosphatémie élevée oriente vers une production extrarénale de calcitriol ou un apport de vitamine D active, et écarte l'hypercalcémie humorale maligne, qui associe calcitriol bas et phosphatémie basse.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "268-apprentissage",
     "n": 23,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "268-0042",

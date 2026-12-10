@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "108",
  "titre": "Confusion, démences. (voir item 132)",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -2232,10 +2232,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "108-apprentissage",
+    "serie": "108-apprentissage-retiree",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "108-0036",
@@ -2438,14 +2439,14 @@
      "t": "tumeur cérébrale",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les processus expansifs intracrâniens ne s'accompagnent pas d'un syndrome méningé."
+     "exp": "Faux. Les processus expansifs intracrâniens (tumeurs, abcès, hématomes) sont une cause neurologique de confusion, mais leur élément d'orientation n'est pas le syndrome méningé."
     },
     {
      "l": "E",
      "t": "abcès cérébral",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Processus expansif intracrânien, pas de syndrome méningé dans la source."
+     "exp": "Faux. L'abcès est un processus expansif intracrânien, cause de confusion qui ne s'oriente pas par un syndrome méningé."
     }
    ],
    "n_attendu": 2,
@@ -2462,7 +2463,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2579,7 +2579,7 @@
   },
   {
    "id": "108-0042",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Quelle carence vitaminique, observée en cas d'alcoolisme ou de dénutrition, est responsable d'une encéphalopathie de Gayet-Wernicke ? (une seule réponse exacte)",
@@ -2611,6 +2611,13 @@
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La carence en folates est une cause carentielle distincte du Gayet-Wernicke."
+    },
+    {
+     "l": "E",
+     "t": "vitamine D",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sa carence n'est pas en cause dans l'encéphalopathie de Gayet-Wernicke."
     }
    ],
    "n_attendu": 0,
@@ -2626,15 +2633,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "108-apprentissage",
     "n": 10,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "108-0043",
@@ -2742,7 +2756,7 @@
      "t": "hématome sous-dural",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Aucun traumatisme crânien ni signe de focalisation n'est signalé ; le contexte médicamenteux est plus évocateur."
+     "exp": "Faux. Une chute peut exposer à un hématome sous-dural, mais l'absence de signe de focalisation et l'arrêt récent d'une benzodiazépine prise au long cours rendent le sevrage plus probable."
     }
    ],
    "n_attendu": 0,
@@ -2759,7 +2773,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2885,13 +2898,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le scanner cérébral sans injection n'est pas systématique dans la confusion, mais il est indiqué au moindre doute et formellement en cas de signe de focalisation, de traitement anticoagulant ou de traumatisme crânien récent.",
-   "raisonnement": "Parmi les données de la vignette, il faut isoler les trois indications formelles du scanner et ne pas se laisser attirer par la fièvre, la bandelette urinaire ou l'âge, qui orientent d'autres démarches.",
+   "raisonnement": "Il faut connaître les trois indications formelles du scanner (signe de focalisation, traitement anticoagulant, traumatisme crânien récent) et reconnaître les deux présentes dans la vignette, sans se laisser attirer par la fièvre, la bandelette urinaire ou l'âge, qui orientent d'autres démarches.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3380,7 +3392,7 @@
   },
   {
    "id": "108-0055",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin coordonnateur d'un EHPAD. Vous examinez un patient de 83 ans atteint d'une maladie d'Alzheimer diagnostiquée il y a 8 ans. Il a perdu 6 kg en 3 mois, est incontinent et a fait une chute la semaine dernière. Quels éléments sont attendus à ce stade de la maladie ? (une ou plusieurs réponses exactes)",
@@ -3415,10 +3427,10 @@
     },
     {
      "l": "E",
-     "t": "trouble neurocognitif mineur",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le TNC mineur correspond à la phase prédémentielle, avec activités instrumentales préservées."
+     "t": "myoclonies",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les myoclonies font partie des complications neurologiques de la phase sévère, avec l'épilepsie et les chutes."
     }
    ],
    "n_attendu": 0,
@@ -3429,20 +3441,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La démence sévère survient en moyenne 7 à 8 ans après les premiers symptômes. Elle associe perte des activités de base, non-reconnaissance des proches et complications : troubles de la marche et chutes, épilepsie, myoclonies, incontinence, dénutrition, troubles de la déglutition. L'institutionnalisation est fréquente.",
-   "raisonnement": "Les 8 ans d'évolution, l'incontinence, la perte de poids et les chutes orientent vers la phase sévère. Les propositions de phase prédémentielle sont à écarter.",
+   "raisonnement": "Les 8 ans d'évolution, l'incontinence, la perte de poids et les chutes orientent vers la phase sévère. La proposition de phase prédémentielle est à écarter.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "108-apprentissage",
     "n": 23,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "108-0056",
@@ -4472,7 +4491,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez une femme de 81 ans sous antiagrégant, ralentie et apathique depuis trois semaines, avec une chute légère passée inaperçue. Vous suspectez un hématome sous-dural chronique. Parmi les éléments suivants, lesquels décrivent le siège de la collection attendue en imagerie ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez une femme de 81 ans sous antiagrégant, ralentie et apathique depuis trois semaines. Elle a fait une chute légère il y a un mois, jugée sans gravité. Vous suspectez un hématome sous-dural chronique. Parmi les éléments suivants, lesquels décrivent le siège de la collection attendue en imagerie ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -4524,7 +4543,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -4709,7 +4727,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous interprétez le scanner cérébral d'un patient de 81 ans qui s'est aggravé brutalement. Il montre une collection péricérébrale de la convexité gauche, avec quelques zones spontanément hyperdenses en son sein. Parmi les propositions suivantes, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous interprétez le scanner cérébral sans injection d'un patient de 81 ans qui s'est aggravé brutalement. Il montre une collection péricérébrale de la convexité gauche, majoritairement hypodense, en croissant de lune, avec quelques zones spontanément hyperdenses en son sein. Quelles interprétations retenez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -4761,7 +4779,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -4970,7 +4987,7 @@
   },
   {
    "id": "108-0081",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les situations suivantes, lesquelles constituent une indication de scintigraphie de perfusion cérébrale ou de TEP au 18FDG ? (une ou plusieurs réponses exactes)",
@@ -4998,10 +5015,10 @@
     },
     {
      "l": "D",
-     "t": "confusion fébrile sans point d'appel",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle relève de la ponction lombaire, après imagerie morphologique, non de la médecine nucléaire."
+     "t": "suspicion de MA à début langagier",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un début non mnésique, par exemple par le langage, définit une forme atypique, donc de diagnostic difficile."
     },
     {
      "l": "E",
@@ -5018,21 +5035,28 @@
     "libelle": "Connaître les indications des examens de médecine nucléaire dans les démences"
    },
    "hors_objectifs": null,
-   "contexte": "La scintigraphie de perfusion ou la TEP au 18FDG sont indiquées dans les formes de démence de diagnostic difficile : stade débutant de TNC mineur, profil atypique, démence à début précoce. Hypoperfusion et hypométabolisme ont la même topographie.",
-   "raisonnement": "Ces examens ne sont pas de première intention : ils se discutent quand la clinique et l'IRM ne suffisent pas.",
+   "contexte": "La scintigraphie de perfusion ou la TEP au 18FDG sont indiquées dans les formes de démence de diagnostic difficile : stade débutant de TNC mineur, profil atypique (dont les débuts non mnésiques : langage, visuospatial, exécutif), démence à début précoce. Hypoperfusion et hypométabolisme ont la même topographie.",
+   "raisonnement": "Ces examens ne sont pas de première intention : ils se discutent quand la clinique et l'IRM ne suffisent pas. Un début non mnésique est une forme atypique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "108-apprentissage",
     "n": 49,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "108-0082",
@@ -5102,21 +5126,20 @@
   },
   {
    "id": "108-0083",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous recevez un homme de 73 ans présentant des troubles cognitifs avec hallucinations visuelles et fluctuations. Il n'a pas de syndrome parkinsonien typique. Vous hésitez entre une maladie à corps de Lewy et une maladie d'Alzheimer. Quel examen de médecine nucléaire demandez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "scintigraphie des transporteurs de la dopamine",
-     "DAT-Scan",
-     "DAT Scan",
-     "DaTscan",
      "scintigraphie des transporteurs dopaminergiques"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "DAT-Scan",
+     "DAT Scan"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -5131,15 +5154,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "108-apprentissage",
     "n": 51,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "108-0084",
@@ -5167,7 +5197,7 @@
      "t": "ictus amnésique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'ictus amnésique se manifeste par des questions répétées pendant quelques heures, sans trouble du langage."
+     "exp": "Faux. L'ictus amnésique se manifeste par des questions répétées pendant quelques heures, sans trouble attentionnel ; il ne donne pas de jargon ni de paraphasies."
     },
     {
      "l": "D",
@@ -5198,7 +5228,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -5209,7 +5238,7 @@
   },
   {
    "id": "108-0085",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les causes de confusion suivantes, lesquelles sont d'origine neurologique ? (une ou plusieurs réponses exactes)",
@@ -5237,10 +5266,10 @@
     },
     {
      "l": "D",
-     "t": "insuffisance surrénale aiguë",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'insuffisance surrénale aiguë est une cause endocrinienne, non neurologique."
+     "t": "neuropaludisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le neuropaludisme fait partie des méningites et méningo-encéphalites parasitaires, qui sont des causes neurologiques de confusion."
     },
     {
      "l": "E",
@@ -5258,20 +5287,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les causes neurologiques de confusion sont : hémorragie méningée, méningites et méningo-encéphalites, processus expansifs intracrâniens, traumatisme crânien, infarctus cérébraux et épilepsie. Les causes non neurologiques sont toxiques, métaboliques, endocriniennes, défaillances d'organe, carences vitaminiques, infectieuses, ainsi que fécalome, globe et douleur.",
-   "raisonnement": "Classez chaque cause dans son groupe. L'hypoglycémie et l'insuffisance surrénale sont des causes à rechercher dans toute confusion, mais ce sont des causes métaboliques et endocriniennes.",
+   "raisonnement": "Classez chaque cause dans son groupe. L'hypoglycémie est à rechercher dans toute confusion, mais c'est une cause métabolique. Le neuropaludisme est d'origine parasitaire, mais c'est une méningo-encéphalite, donc une cause neurologique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "108-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "108-0086",
@@ -5365,7 +5401,7 @@
      "t": "IRM cérébrale avec coupes T1 coronales",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'IRM est déjà faite et cherche une atrophie hippocampique ou une cause non dégénérative ; elle ne distingue pas Lewy et Alzheimer."
+     "exp": "Faux. L'IRM, déjà réalisée, sert à éliminer une cause non dégénérative et à rechercher une atrophie ; en cas d'hésitation entre maladie à corps de Lewy et maladie d'Alzheimer, l'examen indiqué est le DAT-Scan."
     },
     {
      "l": "D",
@@ -5396,7 +5432,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -6157,7 +6192,7 @@
   },
   {
    "id": "108-0099",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "108-D03",
    "enonce": "Le scanner cérébral sans injection est normal et la ponction lombaire est réalisée. Dans la nuit, Mme R. a des hallucinations visuelles et une agitation avec risque de se mettre en danger : elle arrache sa perfusion. Quelles mesures proposez-vous ? (une ou plusieurs réponses exactes)",
@@ -6192,10 +6227,10 @@
     },
     {
      "l": "E",
-     "t": "hydroxyzine par voie orale",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'hydroxyzine est anticholinergique, donc confusogène, et à éviter."
+     "t": "retrait des médicaments non indispensables",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Retirer tout médicament non indispensable et évincer les confusogènes fait partie du traitement non spécifique de la confusion."
     }
    ],
    "n_attendu": 0,
@@ -6205,13 +6240,13 @@
     "libelle": "Connaître les principes de la prise en charge thérapeutique d'un patient confus"
    },
    "hors_objectifs": null,
-   "contexte": "La sédation n'est indiquée que si elle est indispensable. En cas de délire ou d'hallucinations avec agitation dangereuse, on prescrit un antipsychotique atypique (rispéridone, olanzapine) à faible dose par voie orale ; on évite les injectables, l'hydroxyzine et la cyamémazine, et on privilégie les mesures d'environnement.",
-   "raisonnement": "Associez mesures non médicamenteuses et, vu le danger, un antipsychotique atypique oral à dose minimale. Rejetez la contention et les anticholinergiques.",
+   "contexte": "La sédation n'est indiquée que si elle est indispensable. En cas de délire ou d'hallucinations avec agitation dangereuse, on prescrit un antipsychotique atypique (rispéridone, olanzapine) à faible dose par voie orale ; on retire tout médicament non indispensable, on évite les confusogènes et la contention, et on privilégie les mesures d'environnement.",
+   "raisonnement": "Associez mesures non médicamenteuses, retrait des médicaments non indispensables et, vu le danger, un antipsychotique atypique oral à dose minimale. Rejetez la contention.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -6221,7 +6256,15 @@
     "serie": "108-entrainement-claude",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "108-0100",
@@ -6346,6 +6389,72 @@
    "origine": {
     "serie": "108-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "108-0103",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous êtes appelé en médecine gériatrique auprès d'un homme de 86 ans, atteint d'un trouble neurocognitif majeur connu. Il est hospitalisé depuis 3 jours pour une infection urinaire, la dose de son traitement antihypertenseur a été majorée il y a 2 jours et il a été transféré dans une autre chambre hier matin. Il est confus depuis hier soir et vous palpez un globe vésical. Parmi les éléments suivants, lesquels sont des facteurs de risque prédisposants, et non déclenchants, de cette confusion ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "trouble neurocognitif majeur connu",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le trouble neurocognitif sous-jacent est le principal facteur de risque (prédisposant) de confusion."
+    },
+    {
+     "l": "B",
+     "t": "globe vésical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La rétention aiguë d'urines est un facteur déclenchant, au même titre que le fécalome ou la douleur."
+    },
+    {
+     "l": "C",
+     "t": "transfert dans une autre chambre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le changement de repères est un facteur précipitant environnemental, pas un facteur de risque prédisposant."
+    },
+    {
+     "l": "D",
+     "t": "infection urinaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infection urinaire est un facteur déclenchant (précipitant), souvent minime, qui s'ajoute au terrain."
+    },
+    {
+     "l": "E",
+     "t": "majoration d'un traitement antihypertenseur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un simple changement de posologie est un facteur déclenchant, pas un facteur de risque prédisposant."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-108-01",
+    "rang": "B",
+    "libelle": "Comprendre le mécanisme physiopathologique de la confusion mentale"
+   },
+   "hors_objectifs": null,
+   "contexte": "La confusion résulte de facteurs de risque (prédisposants) auxquels s'ajoute un facteur déclenchant (précipitant), neurologique ou non. Plus la réserve est faible, plus un facteur minime suffit (infection urinaire, simple changement de posologie). Les facteurs précipitants sont souvent multiples : globe, changement de repères, modification thérapeutique.",
+   "raisonnement": "Il faut séparer le terrain (TNC, déficits sensoriels, âge, polymorbidité), présent avant l'épisode, des événements récents (infection, modification thérapeutique, changement de repères, globe) qui précipitent la confusion. Le piège est de classer ces événements récents comme facteurs de risque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "108-apprentissage",
+    "n": 3,
     "redacteur": "claude-sonnet-5-5"
    }
   }

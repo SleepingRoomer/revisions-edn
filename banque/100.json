@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "100",
  "titre": "Céphalée inhabituelle aiguë et chronique chez l'adulte et l'enfant",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1271,7 +1271,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez une femme de 46 ans pour des céphalées évoluant depuis quatre mois. Elle décrit des crises de durée variable, sans autre symptôme. Vous souhaitez préciser le profil évolutif et les traitements utilisés avant de discuter la suite. Quels éléments recherchez-vous pour classer la céphalée et dépister un abus médicamenteux ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez une femme de 46 ans pour des céphalées évoluant depuis quatre mois. Elle décrit des crises de durée variable, sans autre symptôme. Quels éléments recherchez-vous pour classer la céphalée en épisodique ou quotidienne, de longue ou de courte durée, et pour dépister un abus médicamenteux ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1292,7 +1292,7 @@
      "t": "intensité maximale sur une échelle de zéro à dix",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’intensité est cotée par l’EVA, mais elle ne définit ni le caractère épisodique ou quotidien, ni la durée longue ou courte des crises."
+     "exp": "Faux. L'intensité est cotée par l'EVA, mais elle ne sépare ni les formes épisodique et quotidienne, ni les crises de plus et de moins de 4 heures."
     },
     {
      "l": "D",
@@ -1323,7 +1323,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2101,10 +2100,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
-    "serie": "100-apprentissage",
+    "serie": "100-apprentissage-retiree",
     "n": 15,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "100-0033",
@@ -2240,7 +2240,7 @@
   },
   {
    "id": "100-0035",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes aux urgences. Un homme de 63 ans présente une céphalée sévère, une fièvre à 39 °C et une raideur de nuque. Il est obnubilé, sans signe de localisation, sans anomalie pupillaire ni crise convulsive. Son état hémodynamique est stable et il prend un antiagrégant plaquettaire. Quelles propositions sont exactes concernant la ponction lombaire ? (une ou plusieurs réponses exactes)",
@@ -2268,17 +2268,17 @@
     },
     {
      "l": "D",
-     "t": "report de la ponction jusqu’à l’arrêt de l’antiagrégant",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les antiagrégants plaquettaires ne contre-indiquent pas la ponction lombaire."
+     "t": "ponction lombaire sans arrêt préalable de l’antiagrégant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les antiagrégants plaquettaires ne contre-indiquent pas la ponction lombaire, qui ne doit pas être différée."
     },
     {
      "l": "E",
-     "t": "scanner cérébral avant ponction chez ce patient",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il n’existe ici ni signe de processus expansif, ni signe d’engagement, ni crise convulsive persistante imposant une imagerie première."
+     "t": "glycémie prélevée au moment de la ponction lombaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une glycémie est systématiquement prélevée dans le même temps pour interpréter la glycorachie."
     }
    ],
    "n_attendu": 0,
@@ -2289,20 +2289,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant une suspicion de méningite infectieuse, la ponction lombaire est réalisée dans l’heure, sans imagerie ni biologie préalable. Hémocultures et glycémie sont prélevées dans le même temps. Les troubles de conscience isolés et les antiagrégants plaquettaires ne la contre-indiquent pas. Une imagerie première concerne les signes de processus expansif ou d’engagement et les crises convulsives persistantes.",
-   "raisonnement": "Il ne faut pas retarder la ponction pour un trouble de conscience isolé, un traitement antiagrégant ou un bilan sanguin. L’instabilité hémodynamique, un trouble connu de l’hémostase ou une anticoagulation à dose efficace modifieraient en revanche la conduite.",
+   "raisonnement": "Il ne faut pas retarder la ponction pour un trouble de conscience isolé, un traitement antiagrégant ou un bilan sanguin, qui est prélevé dans le même temps. L’instabilité hémodynamique, un trouble connu de l’hémostase ou une anticoagulation à dose efficace modifieraient en revanche la conduite.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "100-apprentissage",
     "n": 18,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "100-0036",
@@ -2685,10 +2692,10 @@
   },
   {
    "id": "100-0043",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une femme de 34 ans pour des crises de migraine épisodique. Elle souhaite un traitement pour soulager chaque crise. Quelle prescription privilégiez-vous hors urgence ? (une seule réponse exacte)",
+   "enonce": "Vous recevez en consultation une femme de 34 ans pour des crises de migraine épisodique. Sur quoi repose en premier lieu la prise en charge médicamenteuse hors urgence ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -2709,21 +2716,21 @@
      "t": "traitement antalgique quotidien",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La prise en charge repose sur le traitement des crises, et non sur une consommation antalgique quotidienne qui expose à l’abus médicamenteux."
+     "exp": "Faux. La prise en charge repose sur un traitement de chaque crise, pas sur une prise antalgique quotidienne."
     },
     {
      "l": "D",
-     "t": "traitement de fond seul",
+     "t": "traitement antalgique de palier 2 systématique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Même lorsqu’un traitement de fond est ajouté, un traitement de crise reste nécessaire pour soulager chaque épisode."
+     "exp": "Faux. Le palier 2 est prévu aux urgences en cas d'échec de l'antalgie d'une céphalée secondaire suspectée, pas comme base du traitement d'une céphalée primaire."
     },
     {
      "l": "E",
      "t": "abstention thérapeutique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La demande de soulagement des crises appelle un traitement de crise spécifique, sans attendre une modification de leur fréquence."
+     "exp": "Faux. Chaque crise doit être soulagée par un traitement de crise."
     }
    ],
    "n_attendu": 0,
@@ -2739,19 +2746,26 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "100-apprentissage",
     "n": 26,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "100-0044",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous suivez un garçon de 10 ans pour des crises de migraine survenant 4 fois par mois. Les crises restent gênantes malgré un traitement précoce. Vous envisagez un traitement de fond. Quelles propositions de prise en charge sont exactes ? (une ou plusieurs réponses exactes)",
@@ -2765,10 +2779,10 @@
     },
     {
      "l": "B",
-     "t": "antalgiques limités à 2 jours par semaine et 6 jours par mois",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Ces limites de consommation visent à éviter l’usage trop fréquent des antalgiques et l’abus médicamenteux."
+     "t": "antalgiques limités à 4 jours par semaine et 10 jours par mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l’enfant, les antalgiques sont limités à 2 jours par semaine et 6 jours par mois, pour éviter l’abus médicamenteux."
     },
     {
      "l": "C",
@@ -2800,20 +2814,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Chez l’enfant, la crise est traitée précocement, au calme et dans l’obscurité, avec des antalgiques limités à 2 jours par semaine et 6 jours par mois. Un traitement de fond est envisagé à partir de 3 à 4 crises par mois. Relaxation, biofeedback et thérapie cognitivo-comportementale sont proposés en première intention ; les médicaments le sont ensuite sur avis spécialisé. L’objectif est de préserver le fonctionnement scolaire et social.",
-   "raisonnement": "La fréquence de 4 crises par mois atteint le seuil d’un traitement de fond. Le piège est de commencer par un médicament : les approches non médicamenteuses viennent en premier, tandis que le traitement de chaque crise et la limitation des antalgiques restent nécessaires.",
+   "raisonnement": "La fréquence de 4 crises par mois atteint le seuil d’un traitement de fond. Le piège est de commencer par un médicament : les approches non médicamenteuses viennent en premier. Le traitement précoce de chaque crise reste nécessaire, avec une limitation stricte des antalgiques à 2 jours par semaine et 6 jours par mois.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "100-apprentissage",
     "n": 27,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "100-0045",
@@ -2886,7 +2907,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Quels éléments sémiologiques caractérisent une algie vasculaire de la face ? (une ou plusieurs réponses exactes)",
+   "enonce": "Quels éléments caractérisent une algie vasculaire de la face ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2938,7 +2959,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -3120,7 +3140,7 @@
   },
   {
    "id": "100-0050",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "100-D01",
    "enonce": "Vous suspectez une méningite infectieuse. Quels examens réalisez-vous dans l'immédiat ? (une ou plusieurs réponses exactes)",
@@ -3148,17 +3168,17 @@
     },
     {
      "l": "D",
-     "t": "hémocultures",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les hémocultures sont réalisées dans le même temps que la ponction lombaire, sans en retarder la réalisation."
+     "t": "bilan sanguin préalable à la ponction lombaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bilan sanguin ne doit pas retarder la ponction ; hémocultures et glycémie sont prélevées dans le même temps."
     },
     {
      "l": "E",
-     "t": "glycémie veineuse",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une glycémie systématique permet d'interpréter la glycorachie, normalement supérieure aux deux tiers de la glycémie."
+     "t": "IRM cérébrale avant ponction lombaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Sans signe de processus expansif, d'engagement ni crises persistantes, aucune imagerie ne précède la ponction lombaire dans une suspicion de méningite."
     }
    ],
    "n_attendu": 0,
@@ -3169,20 +3189,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant une suspicion de méningite infectieuse, la ponction lombaire est réalisée d'emblée, sans imagerie ni bilan sanguin préalable. Les hémocultures et la glycémie sont prélevées dans le même temps.",
-   "raisonnement": "Le piège est de demander un scanner systématique avant la ponction, ce qui retarde le diagnostic et le traitement. Les indications d'imagerie préalable reposent sur des signes neurologiques particuliers, absents ici.",
+   "raisonnement": "Le piège est de faire précéder la ponction d'une imagerie systématique ou d'un bilan sanguin, ce qui retarde le diagnostic et le traitement. Les indications d'imagerie préalable reposent sur des signes neurologiques particuliers, absents ici, et le bilan sanguin est prélevé en même temps que la ponction.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "100-entrainement-claude",
     "n": 6,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "100-0051",
@@ -3318,17 +3345,17 @@
   },
   {
    "id": "100-0053",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "100-D01",
    "enonce": "L'état hémodynamique s'améliore et la ponction lombaire est réalisée. Quels résultats du liquide céphalorachidien sont compatibles avec une méningite infectieuse ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "leucocytes à 120/mm³",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une méningite infectieuse s'accompagne d'une cellularité supérieure à 10 leucocytes/mm³, et 120/mm³ est donc compatible."
+     "t": "leucocytes à 3/mm³",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une valeur de 0 à 5 leucocytes/mm³ est normale ; la méningite infectieuse s'accompagne d'une cellularité supérieure à 10/mm³."
     },
     {
      "l": "B",
@@ -3367,12 +3394,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Au cours d'une méningite infectieuse, le liquide peut être trouble ou clair. Les leucocytes sont supérieurs à 10/mm³, la protéinorachie est augmentée ou normale et la glycorachie est abaissée ou normale.",
-   "raisonnement": "Les résultats très évocateurs d'hémorragie sous-arachnoïdienne, comme l'élévation majeure des hématies ou la xanthochromie, ne doivent pas être attribués à la méningite. Une protéinorachie normale n'aurait pas éliminé l'infection.",
+   "raisonnement": "Les résultats très évocateurs d'hémorragie sous-arachnoïdienne, comme l'élévation majeure des hématies ou la xanthochromie, ne doivent pas être attribués à la méningite. Une cellularité dans les valeurs normales n'est pas compatible avec une méningite infectieuse, alors qu'une protéinorachie normale ne l'aurait pas éliminée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3383,7 +3410,15 @@
     "n": 9,
     "redacteur": "global.amazon.ergo-1.0"
    },
-   "melange": true
+   "melange": true,
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "100-0054",
@@ -4017,6 +4052,72 @@
    "origine": {
     "serie": "100-entrainement-claude",
     "n": 19,
+    "redacteur": "global.amazon.ergo-1.0"
+   }
+  },
+  {
+   "id": "100-0064",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous revoyez une femme de 31 ans qui se plaint d'une céphalée apparue après une rachianesthésie. Quels éléments sont en faveur d'une hypotension intracrânienne par brèche durale ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "survenue plusieurs semaines après la brèche durale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La céphalée par hypotension intracrânienne post-ponction durale apparaît quelques heures après une ponction lombaire, une péridurale ou une rachianesthésie."
+    },
+    {
+     "l": "B",
+     "t": "caractère orthostatique de la céphalée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La céphalée est présente debout ou assis et constitue le signe caractéristique de l’hypotension intracrânienne par brèche durale."
+    },
+    {
+     "l": "C",
+     "t": "persistance de la céphalée en décubitus à plat",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La céphalée par brèche durale disparaît en moins de quinze minutes en décubitus à plat."
+    },
+    {
+     "l": "D",
+     "t": "aggravation par la toux et l’effort",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'aggravation par la toux et l'effort oriente vers une hypertension intracrânienne."
+    },
+    {
+     "l": "E",
+     "t": "caractère matinal avec réveil en fin de nuit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une céphalée matinale qui réveille en fin de nuit évoque une hypertension intracrânienne ; la céphalée par brèche durale disparaît au contraire en décubitus."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-100-05",
+    "rang": "A",
+    "libelle": "Énoncer les principales causes des céphalées récentes d'aggravation progressive et les caractéristiques cliniques propres à chacune"
+   },
+   "hors_objectifs": null,
+   "contexte": "Après une brèche durale, l’hypotension intracrânienne provoque une céphalée orthostatique, présente debout ou assis et disparaissant en moins de quinze minutes en décubitus à plat. Elle apparaît quelques heures après une ponction lombaire, une péridurale ou une rachianesthésie. À l’inverse, l’aggravation en décubitus et le caractère matinal orientent vers une hypertension intracrânienne.",
+   "raisonnement": "Le piège est de confondre les deux troubles de pression intracrânienne. Le délai de quelques heures après la brèche, l’orthostatisme et la disparition rapide à plat sont discriminants ; une céphalée qui persiste couchée ou qui survient à distance ne correspond pas à ce tableau.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "100-apprentissage",
+    "n": 15,
     "redacteur": "global.amazon.ergo-1.0"
    }
   }

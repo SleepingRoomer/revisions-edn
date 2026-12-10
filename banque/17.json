@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "17",
  "titre": "Télémédecine, télésanté et téléservices en santé",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -941,7 +941,7 @@
   },
   {
    "id": "17-0015",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin dans un service hospitalier. Le bureau des admissions référence l'identité d'une patiente avec l'identité nationale de santé (INS) avant l'envoi de ses données de santé. Outre le matricule INS, quels éléments font partie des traits de référence de l'INS ? (une ou plusieurs réponses exactes)",
@@ -962,10 +962,10 @@
     },
     {
      "l": "C",
-     "t": "sexe",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le sexe fait partie des 5 traits INS."
+     "t": "nationalité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La nationalité ne fait pas partie des traits INS ; seul le lieu de naissance (code INSEE) y figure, avec le nom, le(s) prénom(s), la date de naissance et le sexe."
     },
     {
      "l": "D",
@@ -976,10 +976,10 @@
     },
     {
      "l": "E",
-     "t": "lieu de naissance (code INSEE)",
+     "t": "lieu de naissance",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le lieu de naissance, sous forme de code INSEE, est le cinquième trait INS."
+     "exp": "Vrai. Le lieu de naissance, sous forme de code INSEE, fait partie des 5 traits INS."
     }
    ],
    "n_attendu": 0,
@@ -990,20 +990,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'INS est obligatoire depuis le 1er janvier 2021 pour référencer les données de santé. Elle comprend le matricule INS (NIR, ou NIA : numéro identifiant d'attente) et 5 traits : nom de naissance, prénom(s) de naissance, date de naissance, sexe et lieu de naissance (code INSEE).",
-   "raisonnement": "Reconstituer les 5 traits un à un. Les pièges sont l'adresse, absente de l'INS, et le nom d'usage, qui remplace à tort le nom de naissance.",
+   "raisonnement": "Reconstituer les 5 traits un à un. Les pièges sont l'adresse et la nationalité, absentes de l'INS, et le nom d'usage, qui remplace à tort le nom de naissance.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "17-apprentissage",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "17-0016",
@@ -1112,7 +1119,7 @@
   },
   {
    "id": "17-0018",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes cardiologue et suivez à distance un patient de 70 ans porteur d'un pacemaker. Son boîtier transmet automatiquement à l'hôpital des données de fonctionnement, dont l'état de la pile. Quelles propositions caractérisent cette télésurveillance ? (une ou plusieurs réponses exactes)",
@@ -1126,10 +1133,10 @@
     },
     {
      "l": "B",
-     "t": "saisie quotidienne par le patient",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La saisie par le patient (pression artérielle, poids) caractérise le patient actif, pas un dispositif implanté."
+     "t": "transmission automatique des données",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En télésurveillance, les données sont transmises automatiquement, par le patient ou par un professionnel ; ici le boîtier les transmet seul."
     },
     {
      "l": "C",
@@ -1150,7 +1157,7 @@
      "t": "indicateur de fonctionnement du dispositif",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les indicateurs peuvent être physiologiques ou concerner le fonctionnement du dispositif, par exemple la pile du pacemaker."
+     "exp": "Vrai. Les indicateurs sont physiologiques ou concernent le fonctionnement du dispositif, par exemple la pile du pacemaker."
     }
    ],
    "n_attendu": 0,
@@ -1161,35 +1168,42 @@
    },
    "hors_objectifs": null,
    "contexte": "Dans la télésurveillance des maladies chroniques, le patient est actif (il saisit ses données : pression artérielle, poids) ou passif (matériel implanté en cardiologie, appareil de soins en dialyse). Les indicateurs sont physiologiques ou relatifs au fonctionnement du dispositif (par exemple la pile du pacemaker).",
-   "raisonnement": "Identifier le mode de recueil : le boîtier transmet seul, donc patient passif avec matériel implanté. L'interprétation reste médicale ; le piège est la saisie par le patient, propre au patient actif.",
+   "raisonnement": "Identifier le mode de recueil : le boîtier transmet seul, donc patient passif, matériel implanté et transmission automatique. Le piège est l'interprétation, qui reste médicale.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "17-apprentissage",
     "n": 6,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "17-0019",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Avant un acte de télémédecine, le patient doit donner un consentement qui possède deux qualités. Lesquelles ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "libre et éclairé",
      "libre et éclairée",
      "libre, éclairé",
-     "libre et éclairé du patient"
+     "libre et éclairé du patient",
+     "éclairé et libre"
     ],
     "acceptables": [],
     "numerique": false
@@ -1200,21 +1214,28 @@
     "libelle": "Connaître le cadre éthique et déontologique"
    },
    "hors_objectifs": null,
-   "contexte": "La télémédecine obéit aux règles de la pratique médicale : mêmes exigences qu'en présentiel en matière d'information, de consentement et de traçabilité. Le professionnel informe le patient et recueille son consentement libre et éclairé, avant ou au début de l'acte (article R6316-2 du CSP).",
+   "contexte": "La télémédecine obéit aux règles de la pratique médicale : mêmes exigences qu'en présentiel en matière d'information, de consentement et de traçabilité. L'article R6316-2 du CSP prévoit le consentement libre et éclairé du patient ; selon les bonnes pratiques HAS, l'information et le consentement sont recueillis avant ou au début de l'acte.",
    "raisonnement": "Notion socle : le consentement est libre et éclairé, comme en présentiel, après une information claire sur le déroulement et les enjeux.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "17-apprentissage",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "17-0020",
@@ -1294,7 +1315,7 @@
      "t": "agrément de l'ANS",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'ANS définit le référentiel auquel les systèmes d'information doivent être conformes, mais l'agrément est délivré par le ministère de la Santé."
+     "exp": "Faux. L'ANS définit les exigences techniques auxquelles les systèmes d'information doivent être conformes, mais l'agrément est délivré par le ministère de la Santé."
     },
     {
      "l": "B",
@@ -1332,14 +1353,13 @@
     "libelle": "Connaître le cadre éthique et déontologique"
    },
    "hors_objectifs": null,
-   "contexte": "Depuis 2024, les sociétés de téléconsultation doivent être agréées par le ministère de la Santé (gouvernance, déontologie, qualité, sécurité, interopérabilité ; systèmes d'information conformes au référentiel de l'ANS), ce qui permet la facturation à l'Assurance maladie. Les plateformes assurent l'authentification des acteurs, la confidentialité et le respect du RGPD.",
-   "raisonnement": "Distinguer l'autorité qui agrée (ministère de la Santé) de celle qui fixe le référentiel technique (ANS). Le piège est d'attribuer l'agrément à l'ANS ou à la HAS.",
+   "contexte": "Depuis 2024, les sociétés de téléconsultation doivent être agréées par le ministère de la Santé (gouvernance, déontologie, qualité, sécurité, interopérabilité ; systèmes d'information conformes aux exigences de l'ANS), ce qui permet la facturation à l'Assurance maladie. Les plateformes assurent l'authentification des acteurs, la confidentialité et le respect du RGPD.",
+   "raisonnement": "Distinguer l'autorité qui agrée (ministère de la Santé) de celle qui fixe les exigences techniques (ANS). Le piège est d'attribuer l'agrément à l'ANS ou à la HAS.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1588,7 +1608,7 @@
   },
   {
    "id": "17-0026",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous pilotez le projet de télémédecine d'un groupement hospitalier. Le projet médical, l'organisation et les processus sont déjà validés par les équipes et la direction. Quelles actions relèvent de l'étape suivante, selon l'ANAP ? (une ou plusieurs réponses exactes)",
@@ -1605,14 +1625,14 @@
      "t": "déploiement du matériel et de la formation",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'étape 4 sous gouvernance déploie les ressources humaines, la formation, la logistique, le matériel, le système d'information et la communication."
+     "exp": "Vrai. L'étape 4 sous gouvernance déploie les ressources humaines, la formation, la logistique, le matériel, le système d'information et la communication, puis évalue et pérennise le projet."
     },
     {
      "l": "C",
-     "t": "évaluation par indicateurs de pertinence et de performance",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'évaluation par des indicateurs de pertinence et de performance fait partie de la mise en œuvre."
+     "t": "recensement des besoins de la population",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les besoins de la population sont pris en compte à l'étape 1 (définir le projet médical), déjà validée."
     },
     {
      "l": "D",
@@ -1623,10 +1643,10 @@
     },
     {
      "l": "E",
-     "t": "pérennisation du projet",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Pérenniser le projet est la troisième mission de la gouvernance à l'étape 4, avec déployer et évaluer."
+     "t": "analyse de l'offre de soins existante",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'offre existante est analysée à l'étape 1, lors de la définition du projet médical, déjà validée."
     }
    ],
    "n_attendu": 0,
@@ -1636,25 +1656,32 @@
     "libelle": "Connaître la mise en œuvre d'un projet de télémédecine"
    },
    "hors_objectifs": null,
-   "contexte": "La quatrième étape de l'ANAP est la mise en œuvre : une gouvernance doit déployer (ressources humaines, formation, logistique, matériel, système d'information, communication), évaluer (indicateurs de pertinence et de performance) et pérenniser le projet. L'étape 3 formalise l'enchaînement demande → préparation → réalisation → conclusion.",
-   "raisonnement": "Déterminer l'étape à venir : les trois premières sont validées, donc étape 4. Les pièges sont les actions des étapes 2 et 3.",
+   "contexte": "La quatrième étape de l'ANAP est la mise en œuvre : une gouvernance doit déployer (ressources humaines, formation, logistique, matériel, système d'information, communication), évaluer (indicateurs de pertinence et de performance) et pérenniser le projet. L'étape 1 tient compte des besoins de la population et de l'offre existante ; l'étape 3 formalise l'enchaînement demande → préparation → réalisation → conclusion.",
+   "raisonnement": "Déterminer l'étape à venir : les trois premières sont validées, donc étape 4. Les pièges sont les actions des étapes 1, 2 et 3.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "17-apprentissage",
     "n": 14,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "17-0027",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous présentez à la direction d'un établissement un projet de télémédecine destiné à un territoire rural. Parmi les situations suivantes, lesquelles correspondent à des situations où la télémédecine améliore l'accès, la continuité ou la sécurité des soins ? (une ou plusieurs réponses exactes)",
@@ -1668,10 +1695,10 @@
     },
     {
      "l": "B",
-     "t": "examen clinique indispensable au diagnostic",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Lorsqu'un examen physique est nécessaire, la télésanté n'est pas adaptée et il faut réorienter vers le présentiel."
+     "t": "absence de médecin traitant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence de médecin traitant fait partie des situations où la téléconsultation améliore l'accès ; elle permet aussi de déroger au parcours de soins."
     },
     {
      "l": "C",
@@ -1682,10 +1709,10 @@
     },
     {
      "l": "D",
-     "t": "soin nécessitant un contact direct",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le télésoin exclut les soins nécessitant un contact direct ou un équipement absent chez le patient."
+     "t": "suivi d'un résident d'EHPAD",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En EHPAD, la télémédecine évite les déplacements des personnes fragiles et le passage aux urgences, en soignant sur le lieu de vie."
     },
     {
      "l": "E",
@@ -1703,12 +1730,12 @@
    },
    "hors_objectifs": null,
    "contexte": "La télémédecine est utile quand elle améliore l'accès, la continuité ou la sécurité des soins : zone sous-dotée, absence de médecin traitant, maladie chronique (télésurveillance), avis spécialisé (téléexpertise), urgence neurovasculaire, EHPAD, HAD, personnes détenues. Elle est exclue quand un examen physique ou un contact direct est nécessaire.",
-   "raisonnement": "Trier les situations où la distance apporte un bénéfice. Le piège est d'étendre la télémédecine aux situations nécessitant examen physique ou contact direct, qui relèvent du présentiel.",
+   "raisonnement": "Reconnaître chaque situation où la distance apporte un bénéfice : accès (zone sous-dotée, absence de médecin traitant), continuité (maladie chronique), sécurité (urgence neurovasculaire, EHPAD). Seules les situations nécessitant examen physique ou contact direct relèveraient du présentiel.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -1718,7 +1745,15 @@
     "serie": "17-apprentissage",
     "n": 15,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "17-0028",
@@ -1788,10 +1823,10 @@
   },
   {
    "id": "17-0029",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous évaluez un programme de téléconsultation dans une région sous-dotée. Vous recueillez la qualité du son et de la vidéo, la fiabilité des diagnostics posés à distance et le taux d'accès aux soins de la population concernée. Quelles dimensions de l'évaluation explorez-vous ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous évaluez un programme de téléconsultation dans une région sous-dotée. Vous recueillez la qualité du son et de la vidéo, la fiabilité des diagnostics posés à distance, l'acceptabilité du dispositif par les patients et le taux d'accès aux soins de la population concernée. Quelles dimensions de l'évaluation explorez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1802,10 +1837,10 @@
     },
     {
      "l": "B",
-     "t": "dimension éducationnelle",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle évalue la qualité de la formation, le recrutement et la rétention du personnel et les connaissances cliniques."
+     "t": "dimension de perception",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'acceptabilité par les patients et les professionnels relève de la dimension de perception."
     },
     {
      "l": "C",
@@ -1836,21 +1871,28 @@
     "libelle": "Connaître les méthodes d'évaluation"
    },
    "hors_objectifs": null,
-   "contexte": "L'évaluation d'un programme de télésanté explore plusieurs dimensions : clinique (qualité des soins, fiabilité des diagnostics, qualité de vie), technique (fiabilité d'usage, qualité du son et de la vidéo), administrative (accès aux soins, coût-efficacité, redistribution des ressources) et d'autres (perception, organisationnelle, éducationnelle, économique, sociale, déontologique).",
-   "raisonnement": "Associer chaque indicateur de la vignette à sa dimension : son et vidéo = technique ; fiabilité des diagnostics = clinique ; accès aux soins = administrative.",
+   "contexte": "L'évaluation d'un programme de télésanté explore plusieurs dimensions : clinique (qualité des soins, fiabilité des diagnostics, qualité de vie), technique (fiabilité d'usage, qualité du son et de la vidéo), perception (acceptabilité, taux de consultation), administrative (accès aux soins, coût-efficacité, redistribution des ressources) et d'autres (organisationnelle, éducationnelle, économique, sociale, déontologique).",
+   "raisonnement": "Associer chaque indicateur de la vignette à sa dimension : son et vidéo = technique ; fiabilité des diagnostics = clinique ; acceptabilité = perception ; accès aux soins = administrative.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "17-apprentissage",
     "n": 17,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "17-0030",
@@ -2222,7 +2264,7 @@
   },
   {
    "id": "17-0036",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "17-D01",
    "enonce": "Vous ouvrez le créneau de téléconsultation. M. K. se connecte depuis son domicile avec son smartphone. Avant de débuter l'acte, quelles vérifications effectuez-vous ? (une ou plusieurs réponses exactes)",
@@ -2236,10 +2278,10 @@
     },
     {
      "l": "B",
-     "t": "disponibilité des données médicales nécessaires",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Toutes les données médicales nécessaires doivent être disponibles pour apprécier la pertinence de l'acte."
+     "t": "déclaration préalable d'un médecin traitant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La déclaration d'un médecin traitant ne conditionne pas l'acte ; son absence permet au contraire de déroger au parcours de soins coordonné."
     },
     {
      "l": "C",
@@ -2271,20 +2313,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Selon les bonnes pratiques de téléconsultation, on vérifie la capacité du patient à bénéficier d'un acte à distance, la vidéotransmission, l'accompagnement si besoin, la disponibilité des données médicales, puis on délivre l'information et on recueille le consentement éclairé.",
-   "raisonnement": "Triez les vérifications préalables (patient, technique, données, consentement) des éléments qui ne s'imposent pas : accompagnement conditionnel, DMP traité en fin d'acte.",
+   "raisonnement": "Triez les vérifications préalables (technique, information et consentement) des éléments qui ne s'imposent pas : accompagnement conditionnel, médecin traitant non requis ici, DMP traité en fin d'acte.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "17-entrainement-claude",
     "n": 6,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "17-0037",
@@ -2393,7 +2442,7 @@
   },
   {
    "id": "17-0039",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "17-D01",
    "enonce": "Vous revoyez M. K. en consultation présentielle deux jours plus tard et vous lui prescrivez un traitement par e-prescription. Parmi les propositions suivantes, lesquelles caractérisent l'e-prescription ? (une ou plusieurs réponses exactes)",
@@ -2428,10 +2477,10 @@
     },
     {
      "l": "E",
-     "t": "favorise la coordination entre professionnels",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le circuit dématérialisé, avec partage dans le DMP, favorise la coordination."
+     "t": "stockage exclusif sur la carte Vitale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'e-prescription est partagée dans le DMP, ce qui favorise la coordination entre professionnels ; la carte Vitale n'en est pas le support."
     }
    ],
    "n_attendu": 0,
@@ -2442,20 +2491,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les services socles comprennent l'appli carte Vitale, l'e-prescription, la MSSanté, le DMP et les outils de coordination. L'e-prescription est une ordonnance numérique reposant sur un QR code, partagée dans le DMP.",
-   "raisonnement": "Ne confondez pas les services socles entre eux : l'e-prescription concerne l'ordonnance, l'appli carte Vitale remplace la carte physique. Aucun n'est limité à la téléconsultation.",
+   "raisonnement": "Ne confondez pas les services socles entre eux : l'e-prescription concerne l'ordonnance et se partage dans le DMP, l'appli carte Vitale remplace la carte physique. Aucun n'est limité à la téléconsultation.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "17-entrainement-claude",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "17-0040",
@@ -2928,7 +2984,7 @@
   },
   {
    "id": "17-0046",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "17-D03",
    "enonce": "Vous envisagez de poursuivre le suivi de M. T. par téléconsultation et vous évaluez son éligibilité à un acte à distance. Quels éléments appréciez-vous ? (une ou plusieurs réponses exactes)",
@@ -2956,10 +3012,10 @@
     },
     {
      "l": "D",
-     "t": "part de l'activité à distance du médecin",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le plafond de 20 % d'activité à distance concerne le médecin conventionné, pas l'éligibilité du patient."
+     "t": "état psychologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'état psychologique fait partie des critères d'éligibilité, avec la condition physique et les capacités cognitives."
     },
     {
      "l": "E",
@@ -2977,20 +3033,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'éligibilité d'un patient à un acte à distance (HAS) repose sur sa condition physique, son état psychologique, ses capacités cognitives et les obstacles liés à la langue ou aux technologies. Les conditions de remboursement (territorialité, plafond de 20 %) sont distinctes.",
-   "raisonnement": "Séparez l'éligibilité du patient des conditions de remboursement et des contraintes du médecin : distance et plafond d'activité sont de vrais éléments du cadre, mais pas des critères d'éligibilité.",
+   "raisonnement": "Séparez l'éligibilité du patient des conditions de remboursement : la distance au cabinet relève de la territorialité, vrai élément du cadre mais pas critère d'éligibilité.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "17-entrainement-claude",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "17-0047",

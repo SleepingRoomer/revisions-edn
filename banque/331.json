@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "331",
  "titre": "Arrêt cardio-circulatoire",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -2377,7 +2377,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quelle période de l'arrêt cardiaque, sans aucun flux circulatoire, constitue un marqueur pronostique et est raccourcie par l'alerte et le massage immédiat du témoin ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2396,13 +2395,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le no-flow débute à l'effondrement et se termine au début du massage cardiaque : il n'y a aucun flux. C'est un marqueur pronostique et la cible de la chaîne de survie.",
-   "raisonnement": "Le no-flow, période sans flux, est le seul des deux temps que le témoin peut raccourcir.",
+   "raisonnement": "Le no-flow va de l'effondrement au début du massage : il n'y a aucun flux. C'est un marqueur pronostique, raccourci par l'alerte et le massage immédiat du témoin.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2479,7 +2477,7 @@
   },
   {
    "id": "331-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes réanimateur et discutez d'une assistance circulatoire pour un patient en arrêt cardio-circulatoire réfractaire. Vous précisez la période de low-flow. Parmi les éléments suivants, lesquels la caractérisent ? (une ou plusieurs réponses exactes)",
@@ -2496,7 +2494,7 @@
      "t": "début à l'effondrement",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'effondrement marque le début du no-flow."
+     "exp": "Faux. L'effondrement marque le début du no-flow ; le low-flow commence avec le massage."
     },
     {
      "l": "C",
@@ -2514,10 +2512,10 @@
     },
     {
      "l": "E",
-     "t": "absence totale de flux circulatoire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le low-flow est une période de bas débit ; l'absence de flux caractérise le no-flow."
+     "t": "période de bas débit circulatoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le low-flow est une période de bas débit, à la différence du no-flow où il n'y a aucun flux."
     }
    ],
    "n_attendu": 0,
@@ -2528,20 +2526,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Low-flow : début du massage cardiaque, fin à la reprise d'activité circulatoire spontanée ou au flux mécanique correct (ECMO) ; période de bas débit. Les durées de no-flow et de low-flow pèsent dans la décision d'assistance circulatoire et d'arrêt de la réanimation.",
-   "raisonnement": "Piège : confondre les deux périodes. No-flow = aucun flux ; low-flow = bas débit après le début du massage.",
+   "raisonnement": "Piège : confondre les deux périodes. No-flow = aucun flux, de l'effondrement au massage ; low-flow = bas débit après le début du massage.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "331-apprentissage",
     "n": 15,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "331-0042",
@@ -2611,7 +2616,7 @@
   },
   {
    "id": "331-0043",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin dans un service d'urgences. Vous encadrez une équipe de 3 soignants qui prend en charge un homme de 64 ans en arrêt cardio-circulatoire ; le massage est en cours. Quelles modalités de ventilation retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -2639,17 +2644,17 @@
     },
     {
      "l": "D",
-     "t": "insufflations de fort volume",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le volume insufflé est faible dans tous les cas."
+     "t": "insufflations de faible volume",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le volume insufflé est faible dans tous les cas."
     },
     {
      "l": "E",
-     "t": "bouche-à-bouche sans protection",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le bouche-à-bouche n'est utilisé qu'en l'absence de matériel, avec une protection."
+     "t": "priorité donnée au massage cardiaque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez l'adulte, la ventilation n'est pas une priorité : le massage prime."
     }
    ],
    "n_attendu": 0,
@@ -2659,21 +2664,28 @@
     "libelle": "Connaître les besoins de ventilation de base"
    },
    "hors_objectifs": null,
-   "contexte": "Adulte en équipe : ballon à valve unidirectionnelle et masque, étanchéité idéalement à 4 mains, canule de Guedel possible, volume insufflé faible dans tous les cas. Le bouche-à-bouche n'est utilisé qu'en l'absence de matériel, avec protection.",
-   "raisonnement": "Équipe disposant de matériel : ballon-masque, faible volume. Le bouche-à-bouche reste un dernier recours.",
+   "contexte": "Adulte en équipe : ballon à valve unidirectionnelle et masque, étanchéité idéalement à 4 mains, canule de Guedel possible, volume insufflé faible dans tous les cas. Chez l'adulte, la ventilation n'est pas une priorité : le massage prime.",
+   "raisonnement": "Équipe disposant de matériel : ballon-masque à 4 mains, Guedel, faible volume, sans jamais faire passer la ventilation avant le massage.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "331-apprentissage",
     "n": 17,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "331-0044",
@@ -2854,7 +2866,7 @@
   },
   {
    "id": "331-0047",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes urgentiste. Une femme de 70 ans est en arrêt cardio-circulatoire en salle de déchoquage ; le massage est en cours et le scope montre une asystolie. Quelles conduites adoptez-vous ? (une ou plusieurs réponses exactes)",
@@ -2875,10 +2887,10 @@
     },
     {
      "l": "C",
-     "t": "amiodarone après la 3e analyse",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'amiodarone est réservée aux rythmes choquables."
+     "t": "abord veineux périphérique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez l'adulte, la voie veineuse périphérique est la voie de 1re intention, l'intra-osseuse venant en 2e intention."
     },
     {
      "l": "D",
@@ -2902,13 +2914,13 @@
     "libelle": "Connaître l'algorithme universel de réanimation cardiopulmonaire de l'adulte"
    },
    "hors_objectifs": null,
-   "contexte": "Rythme non choquable (asystolie, dissociation électromécanique) : adrénaline 1 mg IV immédiatement puis toutes les 3 à 5 min, massage continu, recherche de causes réversibles. Le choc n'est utile que pour les rythmes choquables.",
-   "raisonnement": "Piège : choquer une asystolie ou donner l'amiodarone. Non choquable = massage + adrénaline immédiate + causes réversibles.",
+   "contexte": "Rythme non choquable (asystolie, dissociation électromécanique) : adrénaline 1 mg IV immédiatement puis toutes les 3 à 5 min, par voie veineuse périphérique en 1re intention, massage continu, recherche de causes réversibles. Le choc n'est utile que pour les rythmes choquables.",
+   "raisonnement": "Piège : choquer une asystolie. Non choquable = massage + abord veineux + adrénaline immédiate + causes réversibles.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil",
     "urgence"
@@ -2919,7 +2931,15 @@
     "serie": "331-apprentissage",
     "n": 21,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "331-0048",
@@ -3050,7 +3070,7 @@
   },
   {
    "id": "331-0050",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un enfant de 6 ans (20 kg) en arrêt cardio-circulatoire ; le scope montre une fibrillation ventriculaire. Vous disposez d'un défibrillateur manuel. Quelles modalités retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -3064,17 +3084,17 @@
     },
     {
      "l": "B",
-     "t": "électrodes et atténuateur pédiatriques",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Ils sont utilisés jusqu'à 8 ans (moins de 8 ans ou moins de 25 kg)."
+     "t": "ratio de 30 compressions pour 2 insufflations",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Pour des soignants, le ratio chez l'enfant est de 15 compressions pour 2 insufflations ; le 30:2 est celui du grand public."
     },
     {
      "l": "C",
-     "t": "reprise de 2 minutes de RCP après le choc",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le choc est suivi de 2 min de RCP avant la réévaluation du rythme."
+     "t": "réévaluation du rythme toutes les 4 minutes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l'enfant, le rythme est réévalué toutes les 2 min, avec 2 min de RCP entre les analyses."
     },
     {
      "l": "D",
@@ -3098,13 +3118,13 @@
     "libelle": "Connaître les principes d'utilisation d'un scope/défibrillateur manuel/semi-automatique"
    },
    "hors_objectifs": null,
-   "contexte": "Enfant : défibrillation à 4 J/kg au défibrillateur manuel, DAE dès 1 an, atténuateur et électrodes pédiatriques jusqu'à 8 ans (moins de 8 ans ou moins de 25 kg), 2 min de RCP entre les analyses. Adrénaline et amiodarone après le 3e choc.",
-   "raisonnement": "Piège : transposer les modalités adultes ou croire la défibrillation impossible chez le jeune enfant.",
+   "contexte": "Enfant : défibrillation à 4 J/kg au défibrillateur manuel, 2 min de RCP entre les analyses, réévaluation du rythme toutes les 2 min, ratio 15:2 pour les soignants. Adrénaline et amiodarone après le 3e choc.",
+   "raisonnement": "Piège : transposer les modalités adultes (ratio 30:2) ou croire la défibrillation impossible chez le jeune enfant.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil",
     "urgence"
@@ -3115,7 +3135,15 @@
     "serie": "331-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "331-0051",
@@ -3178,7 +3206,7 @@
   },
   {
    "id": "331-0052",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous prenez en charge aux urgences un enfant de 3 ans en arrêt cardio-circulatoire sur pneumopathie. La RCP est en cours, la ventilation au ballon est efficace. Deux tentatives de pose d'une voie veineuse périphérique ont échoué ; aucune voie n'est obtenue immédiatement. Quelle voie d'abord choisissez-vous ? (une seule réponse exacte)",
@@ -3199,14 +3227,14 @@
     },
     {
      "l": "C",
-     "t": "nouvelles tentatives de voie veineuse périphérique",
+     "t": "nouvelle voie veineuse périphérique",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La voie périphérique n'est retenue chez l'enfant que si elle est obtenue immédiatement."
     },
     {
      "l": "D",
-     "t": "voie intratrachéale pour toutes les doses d'adrénaline",
+     "t": "voie intratrachéale",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La voie intratrachéale n'est citée que pour la 1re dose d'adrénaline."
@@ -3216,7 +3244,7 @@
      "t": "retard de l'adrénaline jusqu'à obtention d'une VVP",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'adrénaline ne doit pas être retardée : la voie intra-osseuse permet de l'administrer rapidement."
+     "exp": "Faux. Chez l'enfant, en l'absence de voie veineuse périphérique immédiate, la voie intra-osseuse est rapidement utilisée : on n'attend pas une VVP."
     }
    ],
    "n_attendu": 0,
@@ -3232,17 +3260,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [
-    "dose_seuil"
-   ],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "331-apprentissage",
     "n": 26,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "331-0053",
@@ -3421,7 +3454,7 @@
   },
   {
    "id": "331-0056",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin aux urgences. Une femme de 74 ans fait un arrêt cardio-circulatoire dans le service ; le massage cardiaque est en cours. Le scope montre une activité électrique organisée alors qu'aucun pouls carotidien n'est perçu. Quelles mesures mettez-vous en œuvre ? (une ou plusieurs réponses exactes)",
@@ -3456,10 +3489,10 @@
     },
     {
      "l": "E",
-     "t": "amiodarone IV",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'amiodarone est réservée aux rythmes choquables, après la 3e analyse."
+     "t": "abord veineux périphérique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez l'adulte, la voie veineuse périphérique est la voie de 1re intention, l'intra-osseuse venant en 2e intention."
     }
    ],
    "n_attendu": 0,
@@ -3469,13 +3502,13 @@
     "libelle": "Connaître le traitement médicamenteux (adrénaline) de la prise en charge initiale d'un rythme non choquable"
    },
    "hors_objectifs": null,
-   "contexte": "Dissociation électromécanique (AESP) : rythme non choquable. Conduite : RCP + adrénaline immédiate, et recherche des causes réversibles.",
+   "contexte": "Dissociation électromécanique (AESP) : rythme non choquable. Conduite : RCP + adrénaline immédiate par voie veineuse périphérique en 1re intention, et recherche des causes réversibles.",
    "raisonnement": "Une activité électrique organisée sans pouls n'est pas une indication de choc. Le piège est de confondre activité électrique et rythme choquable.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil",
     "urgence"
@@ -3486,7 +3519,15 @@
     "serie": "331-apprentissage",
     "n": 30,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "331-0057",
@@ -3703,10 +3744,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "331-apprentissage",
+    "serie": "331-apprentissage-retiree",
     "n": 34,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "331-0061",
@@ -3776,7 +3818,7 @@
   },
   {
    "id": "331-0062",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous dirigez la RCP d'un homme de 45 ans en arrêt cardio-circulatoire dans un service de médecine ; le rythme est non choquable. Vous recherchez les causes réversibles. Parmi les causes suivantes, lesquelles font partie des 4T ? (une ou plusieurs réponses exactes)",
@@ -3797,24 +3839,24 @@
     },
     {
      "l": "C",
-     "t": "thrombose coronaire ou pulmonaire",
+     "t": "thrombose coronaire",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La thrombose (coronaire, embolie pulmonaire) est l'un des 4T."
+     "exp": "Vrai. La thrombose, coronaire ou pulmonaire, est l'un des 4T."
     },
     {
      "l": "D",
-     "t": "hypoxie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'hypoxie fait partie des 4H, pas des 4T."
+     "t": "pneumothorax sous tension",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le pneumothorax sous tension est l'un des 4T."
     },
     {
      "l": "E",
-     "t": "hypovolémie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'hypovolémie fait partie des 4H, pas des 4T."
+     "t": "embolie pulmonaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'embolie pulmonaire relève du T de thrombose, avec la thrombose coronaire."
     }
    ],
    "n_attendu": 0,
@@ -3825,20 +3867,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les 4H : hypovolémie, hypoxie, hypo/hyperkaliémie (et Ca, Mg, glucose), hypo/hyperthermie. Les 4T : pneumothorax sous tension, tamponnade, toxiques, thrombose (coronaire, embolie pulmonaire).",
-   "raisonnement": "Le piège est de mélanger les deux listes : les causes qui commencent par « hypo- » et l'hypoxie sont des H ; pneumothorax, tamponnade, toxiques et thrombose sont des T.",
+   "raisonnement": "Le piège est d'oublier un T : le pneumothorax sous tension, ou l'embolie pulmonaire qui, sans porter le nom de thrombose, en fait partie au même titre que la thrombose coronaire.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "331-apprentissage",
     "n": 36,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "331-0063",
@@ -3943,45 +3992,45 @@
   },
   {
    "id": "331-0065",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous êtes médecin au SAU. Un enfant de 5 ans, en arrêt cardio-circulatoire d'origine hypoxique, est en RCP depuis 25 minutes sans retour d'activité circulatoire efficace. Quelles propositions sont adaptées ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes médecin au SAU. Un enfant de 5 ans, en arrêt cardio-circulatoire d'origine hypoxique, est en RCP depuis 25 minutes sans retour d'activité circulatoire efficace. Quelle conduite adoptez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "discussion de l'arrêt de la réanimation",
+     "t": "discussion collégiale de l'arrêt de la réanimation",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Chez l'enfant, l'arrêt est à discuter après plus de 20 min sans retour d'activité efficace."
+     "exp": "Vrai. Chez l'enfant, l'arrêt est à discuter après plus de 20 min sans retour d'activité efficace, et la décision est collégiale."
     },
     {
      "l": "B",
-     "t": "décision collégiale",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La décision est prise de façon collégiale."
+     "t": "présence des parents déconseillée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La présence des parents est proposée, avec un accompagnement du deuil."
     },
     {
      "l": "C",
-     "t": "présence des parents proposée",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La présence des parents est proposée, avec un accompagnement du deuil."
-    },
-    {
-     "l": "D",
      "t": "arrêt automatique après 30 minutes d'asystolie",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Le seuil de 30 min d'asystolie est la règle usuelle de l'adulte ; chez l'enfant la discussion s'ouvre après plus de 20 min."
     },
     {
-     "l": "E",
-     "t": "décision par le seul médecin du SMUR",
+     "l": "D",
+     "t": "décision par le seul médecin senior",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La décision est collégiale."
+    },
+    {
+     "l": "E",
+     "t": "arrêt systématique à 20 minutes de RCP",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Après plus de 20 min, l'arrêt est à discuter de façon collégiale ; il n'est pas systématique."
     }
    ],
    "n_attendu": 0,
@@ -3992,12 +4041,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Enfant : arrêt de la réanimation à discuter après plus de 20 min sans retour d'activité efficace ; décision collégiale ; présence des parents proposée ; accompagnement du deuil.",
-   "raisonnement": "Le piège est de transposer les règles de l'adulte (30 min d'asystolie) à l'enfant, où la décision se discute plus tôt et collégialement.",
+   "raisonnement": "Le piège est de transposer les règles de l'adulte (30 min d'asystolie) à l'enfant, où la décision se discute plus tôt et collégialement, sans être automatique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -4007,7 +4056,15 @@
     "serie": "331-apprentissage",
     "n": 39,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "331-0066",
@@ -4052,28 +4109,28 @@
   },
   {
    "id": "331-0067",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": null,
    "enonce": "Vous êtes médecin dans une crèche et prenez en charge, avec une collègue soignante, un nourrisson de 5 mois en arrêt cardio-circulatoire. Quelles sont les 2 techniques de massage cardiaque externe adaptées à un nourrisson de moins de 1 an ? (deux réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "2 doigts sur la moitié inférieure du sternum",
+     "t": "2 doigts",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. La technique à 2 doigts est adaptée au nourrisson."
     },
     {
      "l": "B",
-     "t": "2 pouces en encerclement du thorax",
+     "t": "2 pouces en encerclement",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Les 2 pouces en encerclement sont la seconde technique du nourrisson."
     },
     {
      "l": "C",
-     "t": "talon d'une seule main",
+     "t": "1 seule main",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Le massage à 1 ou 2 mains concerne l'enfant de plus de 1 an."
@@ -4106,15 +4163,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "331-apprentissage",
     "n": 41,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "331-0068",
@@ -4257,7 +4321,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous êtes de garde aux urgences pédiatriques. Un nourrisson de 9 mois, hospitalisé pour une bronchiolite sévère, est épuisé, avec une SpO2 à 88 % malgré l'oxygène. Sa fréquence cardiaque, à 160/min, chute brutalement à 50/min ; il est gris et hypotonique. Comment interprétez-vous cette bradycardie ? (une seule réponse exacte)",
+   "enonce": "Vous êtes de garde en pédiatrie. Un nourrisson de 9 mois, hospitalisé pour une bronchiolite sévère, est épuisé, avec une SpO2 à 88 % malgré l'oxygène. Sa fréquence cardiaque, à 160/min, chute brutalement à 50/min ; il est gris et hypotonique. Comment interprétez-vous cette bradycardie ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -4285,7 +4349,7 @@
      "t": "rythme choquable",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'arrêt de l'enfant se fait le plus souvent sur rythme non choquable (asystolie)."
+     "exp": "Faux. Les rythmes choquables sont la FV et la TV ; une bradycardie n'en fait pas partie."
     },
     {
      "l": "E",
@@ -4303,7 +4367,7 @@
    },
    "hors_objectifs": null,
    "contexte": "Mécanisme de l'ACR de l'enfant : détresse respiratoire ou choc, puis bradycardie, puis asystolie. Une bradycardie chez l'enfant annonce un arrêt imminent.",
-   "raisonnement": "Hypoxie et bradycardie chez l'enfant : on pense à l'arrêt imminent, pas à une amélioration. Le piège est de confondre avec un ralentissement rassurant comme chez l'adulte sportif.",
+   "raisonnement": "Hypoxie puis bradycardie chez l'enfant : c'est la séquence détresse, bradycardie, asystolie, donc un arrêt imminent. Une bradycardie < 60/min avec signes de bas débit chez un enfant inconscient impose la RCP.",
    "remarque": "",
    "src": [
     "S1"
@@ -4322,7 +4386,7 @@
   },
   {
    "id": "331-0071",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Concernant l'épidémiologie et le pronostic de l'arrêt cardio-circulatoire de l'enfant, quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
@@ -4336,17 +4400,17 @@
     },
     {
      "l": "B",
-     "t": "asystolie comme premier rythme dans trois cas sur quatre",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les rythmes non choquables dominent, l'asystolie étant le premier rythme 3 fois sur 4."
+     "t": "asystolie comme premier rythme dans un cas sur quatre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'asystolie est le premier rythme dans 3 cas sur 4."
     },
     {
      "l": "C",
-     "t": "survie inférieure à 5 % à 1 an",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le pronostic est sombre, avec une survie inférieure à 5 % à 1 an."
+     "t": "mécanisme coronarien dominant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l'enfant, l'arrêt est secondaire, surtout hypoxique, ou circulatoire ; le mécanisme coronarien domine chez l'adulte."
     },
     {
      "l": "D",
@@ -4370,21 +4434,28 @@
     "libelle": "Connaître l'épidémiologie et mécanisme de l'arrêt cardiorespiratoire chez l'enfant"
    },
    "hors_objectifs": null,
-   "contexte": "ACR de l'enfant : incidence 15 fois plus faible que chez l'adulte, survie < 5 % à 1 an, rythmes non choquables majoritaires (asystolie 3 fois sur 4, rythmes choquables environ 10 %).",
-   "raisonnement": "Le piège classique est de croire que l'enfant, plus jeune et sans coronaropathie, a un meilleur pronostic : ce n'est pas le cas.",
+   "contexte": "ACR de l'enfant : incidence 15 fois plus faible que chez l'adulte, mécanisme hypoxique ou circulatoire, survie < 5 % à 1 an, rythmes non choquables majoritaires (asystolie 3 fois sur 4, rythmes choquables environ 10 %).",
+   "raisonnement": "Le piège classique est de transposer l'adulte (mécanisme coronarien, rythmes choquables) ou de croire que l'enfant, plus jeune et sans coronaropathie, a un meilleur pronostic : ce n'est pas le cas.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "331-apprentissage",
     "n": 45,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "331-0072",
@@ -5184,7 +5255,7 @@
   },
   {
    "id": "331-0084",
-   "v": 1,
+   "v": 2,
    "type": "QRPL",
    "dossier": "331-D02",
    "enonce": "Vous poursuivez la réanimation. Quels sont les 4 éléments de prise en charge à ce stade ?",
@@ -5198,7 +5269,7 @@
     },
     {
      "l": "B",
-     "t": "massage cardiaque interrompu seulement pour l'analyse",
+     "t": "massage cardiaque continu",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le massage ne s'interrompt que pour l'analyse et le choc."
@@ -5250,7 +5321,7 @@
      "t": "arrêt de la réanimation",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'arrêt se discute après 30 min d'asystolie persistante malgré une RCP bien conduite."
+     "exp": "Faux. L'arrêt se discute après 30 min d'asystolie persistante malgré une RCP bien conduite, sauf en cas de neuroprotection : l'intoxication justifie de prolonger la réanimation."
     },
     {
      "l": "J",
@@ -5287,7 +5358,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil",
     "urgence"
@@ -5298,7 +5369,15 @@
     "serie": "331-entrainement-claude",
     "n": 15,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "331-0085",
@@ -5699,21 +5778,21 @@
   },
   {
    "id": "331-0092",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "331-D04",
-   "enonce": "Après deux chocs et deux cycles de massage, la troisième analyse montre toujours une fibrillation ventriculaire. Un troisième choc est délivré. Une voie veineuse périphérique est en place. Quels traitements médicamenteux administrez-vous à ce stade ? (une ou plusieurs réponses exactes)",
+   "enonce": "L'équipe du SMUR est arrivée. Après deux chocs et deux cycles de massage, la troisième analyse montre toujours une fibrillation ventriculaire. Un troisième choc est délivré. Une voie veineuse périphérique est en place. Quels traitements médicamenteux administrez-vous à ce stade ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "adrénaline 1 mg en bolus intraveineux",
+     "t": "adrénaline 1 mg intraveineuse",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'adrénaline, vasopresseur de référence, est donnée après la 3e analyse en rythme choquable, puis 1 mg toutes les 3 à 5 min."
     },
     {
      "l": "B",
-     "t": "amiodarone",
+     "t": "amiodarone intraveineuse",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'amiodarone, anti-arythmique de référence, est donnée après la 3e analyse en cas de rythme choquable."
@@ -5727,10 +5806,10 @@
     },
     {
      "l": "D",
-     "t": "amiodarone 5 mg/kg",
+     "t": "adrénaline par voie intratrachéale",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Cette posologie est pédiatrique (après le 3e choc de l'enfant) ; la dose adulte n'est pas ainsi définie."
+     "exp": "Faux. La voie intratrachéale n'est prévue que chez l'enfant, pour la 1re dose d'adrénaline ; ici, une voie veineuse périphérique est en place."
     },
     {
      "l": "E",
@@ -5753,7 +5832,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -5763,7 +5842,15 @@
     "serie": "331-entrainement-claude",
     "n": 8,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "331-0093",
@@ -5800,6 +5887,44 @@
    "origine": {
     "serie": "331-entrainement-claude",
     "n": 9,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "331-0094",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Chez un adulte en reprise d'activité circulatoire après un arrêt cardio-circulatoire extra-hospitalier, quel examen, orienté par la cause la plus fréquente, est à évoquer dès le préhospitalier ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "coronarographie",
+     "une coronarographie"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-331-12",
+    "rang": "B",
+    "libelle": "Connaître les modalités diagnostiques et de traitement étiologique de l'arrêt cardio-circulatoire"
+   },
+   "hors_objectifs": null,
+   "contexte": "Chez l'adulte, l'origine est coronarienne dans 80 % des cas ; le syndrome coronaire aigu est la cause la plus fréquente d'ACC extra-hospitalier. Il justifie d'évoquer une coronarographie dès le préhospitalier.",
+   "raisonnement": "Le syndrome coronaire aigu est la cause la plus fréquente d'ACC extra-hospitalier : l'indication de coronarographie est à évoquer dès le préhospitalier pour orienter vers un centre capable de la réaliser.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "331-apprentissage",
+    "n": 34,
     "redacteur": "claude-sonnet-5-5"
    }
   }

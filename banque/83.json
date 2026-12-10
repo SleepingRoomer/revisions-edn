@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "83",
  "titre": "Infections et inflammations oculaires",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1994,7 +1994,7 @@
     },
     {
      "l": "B",
-     "t": "rougeur en nappe hémorragique",
+     "t": "rougeur en nappe",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L’hémorragie sous-conjonctivale réalise typiquement une tache hématique en nappe, également décrite en flaque."
@@ -2035,7 +2035,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2426,7 +2425,7 @@
   },
   {
    "id": "83-0039",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un patient de 61 ans pour un œil rouge douloureux sans baisse d’acuité visuelle. Les douleurs ciliaires sont insomniantes et la rougeur persiste au vasoconstricteur. La forme est non sévère et aucune cause infectieuse n’est identifiée à ce stade. Quelles propositions concernant la prise en charge sont exactes ? (une ou plusieurs réponses exactes)",
@@ -2450,21 +2449,21 @@
      "t": "corticoïdes, immunosuppresseurs ou biothérapies dans les formes sévères",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les formes sévères de sclérite peuvent nécessiter des corticoïdes, des immunosuppresseurs ou des biothérapies."
+     "exp": "Vrai. Les formes sévères de sclérite relèvent de corticoïdes, d’immunosuppresseurs ou de biothérapies."
     },
     {
      "l": "D",
-     "t": "enquête étiologique seulement en cas de récidive",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L’enquête limitée aux formes récidivantes ou à un interrogatoire évocateur concerne l’épisclérite ; elle est indispensable dans toute sclérite."
+     "t": "anti-infectieux adapté en cas de cause infectieuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une sclérite d’origine infectieuse (herpès ou zona, borréliose, pyocyanique) relève d’un traitement anti-infectieux adapté."
     },
     {
      "l": "E",
-     "t": "corticothérapie locale seule comme traitement de première ligne",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La corticothérapie locale isolée ne constitue pas le traitement de première ligne de la sclérite, qui relève d’abord d’une enquête étiologique et, selon la cause, d’un traitement général."
+     "t": "recherche d’une polyarthrite rhumatoïde",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La polyarthrite rhumatoïde fait partie des causes articulaires de sclérite à rechercher lors de l’enquête étiologique."
     }
    ],
    "n_attendu": 0,
@@ -2474,21 +2473,28 @@
     "libelle": "Connaître les modalités du diagnostic d'une épisclérite, une sclérite"
    },
    "hors_objectifs": null,
-   "contexte": "Toute sclérite impose une enquête étiologique à la recherche d’une maladie de système ou d’une infection. Dans les formes idiopathiques ou rhumatologiques, les AINS par voie générale sont utilisés en première ligne. Les formes sévères relèvent de corticoïdes, d’immunosuppresseurs ou de biothérapies.",
-   "raisonnement": "Le piège est d’appliquer à la sclérite la règle de l’épisclérite, où l’enquête dépend de l’interrogatoire ou de la récidive. La corticothérapie locale isolée ne constitue pas le traitement de première ligne de la sclérite.",
+   "contexte": "Toute sclérite impose une enquête étiologique à la recherche d’une maladie de système, comme la polyarthrite rhumatoïde, ou d’une infection. Dans les formes idiopathiques ou rhumatologiques, les AINS par voie générale sont utilisés en première ligne. Les formes sévères relèvent de corticoïdes, d’immunosuppresseurs ou de biothérapies, et une cause infectieuse relève d’un anti-infectieux adapté.",
+   "raisonnement": "La sclérite se distingue de l’épisclérite par une enquête étiologique toujours nécessaire, systémique et infectieuse. Le traitement est ensuite gradué selon la cause et la sévérité.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "83-apprentissage",
     "n": 15,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "83-0040",
@@ -2760,7 +2766,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous recevez un homme de 38 ans pour un œil rouge droit douloureux, avec baisse d’acuité visuelle et photophobie. L’atteinte est strictement unilatérale. Après instillation de fluorescéine, vous observez une ulcération ramifiée en feuille de fougère, sans notion de port de lentilles. Quel est le diagnostic étiologique ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2769,7 +2774,14 @@
      "kératite herpétique active",
      "keratite herpetique active"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "herpès",
+     "herpes",
+     "kératite à herpès simplex",
+     "keratite a herpes simplex",
+     "kératite herpétique dendritique",
+     "keratite herpetique dendritique"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -2785,7 +2797,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2862,7 +2873,7 @@
   },
   {
    "id": "83-0046",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Devant une uvéite antérieure aiguë, quels signes recherche-t-on à la lampe à fente ? (une ou plusieurs réponses exactes)",
@@ -2897,10 +2908,10 @@
     },
     {
      "l": "E",
-     "t": "rougeur en nappe hémorragique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La rougeur de l’uvéite antérieure est une injection ciliaire périkératique ; la rougeur en nappe évoque une hémorragie sous-conjonctivale."
+     "t": "injection ciliaire périkératique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rougeur de l’uvéite antérieure est une injection ciliaire, vasodilatation profonde autour du limbe."
     }
    ],
    "n_attendu": 0,
@@ -2911,31 +2922,38 @@
    },
    "hors_objectifs": null,
    "contexte": "L’uvéite antérieure atteint l’iris et le corps ciliaire. À la lampe à fente, elle peut associer injection ciliaire, cornée claire, myosis relatif, synéchies, phénomène de Tyndall, précipités rétrocornéens et hypopion.",
-   "raisonnement": "Le regroupement cornée claire, myosis et inflammation de chambre antérieure est caractéristique. Une ulcération dendritique oriente vers la cornée, tandis qu’une rougeur en nappe oriente vers la conjonctive.",
+   "raisonnement": "Le regroupement injection ciliaire, cornée claire, myosis et inflammation de chambre antérieure est caractéristique. Une ulcération dendritique oriente vers la cornée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "83-apprentissage",
     "n": 22,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "83-0047",
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 32 ans pour un troisième épisode d’œil rouge douloureux, alternant d’un côté à l’autre. Les poussées précédentes ont guéri sans séquelle. L’examen montre une uvéite plastique, synéchiante, avec hypopion. Il rapporte des lombalgies inflammatoires et une talalgie. Quelle cause privilégiez-vous ? (une seule réponse exacte)",
+   "enonce": "Vous recevez un homme de 32 ans pour un troisième épisode d’œil rouge douloureux, alternant d’un côté à l’autre. Les poussées précédentes ont guéri sans séquelle. L’examen montre une uvéite plastique, synéchiante, avec hypopion. Il rapporte des lombalgies inflammatoires. Quelle cause privilégiez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "spondylarthrite ankylosante sur terrain HLA-B27",
+     "t": "spondylarthrite ankylosante",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le terrain HLA-B27 est la première cause d’uvéite antérieure aiguë ; l’uvéite est typiquement plastique, synéchiante, récidivante, à bascule et de bon pronostic."
@@ -2983,7 +3001,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3237,7 +3254,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quelle est la première étiologie de conjonctivite ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3247,7 +3263,10 @@
      "kératoconjonctivite sèche",
      "keratoconjonctivite seche"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "syndrome sec",
+     "le syndrome sec"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -3263,7 +3282,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3274,7 +3292,7 @@
   },
   {
    "id": "83-0053",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez une femme de 46 ans, atteinte de rosacée, pour une rougeur conjonctivale modérée et une sensation de grains de sable. Elle travaille toute la journée sur écran dans un bureau climatisé et fume un paquet de cigarettes par jour. Quels facteurs favorisants ou mécanismes retrouvez-vous chez elle ? (une ou plusieurs réponses exactes)",
@@ -3309,10 +3327,10 @@
     },
     {
      "l": "E",
-     "t": "conservateurs des substituts lacrymaux",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Aucun collyre conservé n’est mentionné ; les conservateurs au long cours favorisent l’hyperévaporation, tandis que les substituts lacrymaux sont un traitement, idéalement sans conservateur."
+     "t": "sécheresse de mécanisme qualitatif",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L’hyperévaporation liée au dysfonctionnement meibomien de la rosacée est un mécanisme qualitatif, plus fréquent que l’hyposécrétion quantitative."
     }
    ],
    "n_attendu": 0,
@@ -3323,20 +3341,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La sécheresse oculaire relève de mécanismes quantitatifs ou qualitatifs. Le dysfonctionnement meibomien, notamment au cours de la rosacée, entraîne une hyperévaporation. Le tabac, les écrans, la climatisation et l’air sec sont des facteurs aggravants.",
-   "raisonnement": "Il faut relever les éléments effectivement présents dans la vignette et leur mécanisme. L’âge et les conservateurs ne doivent pas être cochés par simple association générale avec la sécheresse oculaire.",
+   "raisonnement": "Il faut relever les éléments effectivement présents dans la vignette et leur mécanisme. La rosacée oriente vers une sécheresse qualitative par hyperévaporation ; l’involution liée à l’âge ne doit pas être cochée par simple association générale avec la sécheresse oculaire.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "83-apprentissage",
     "n": 29,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "83-0054",
@@ -3406,10 +3431,10 @@
   },
   {
    "id": "83-0055",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Quels traitements proposez-vous en première intention devant une sécheresse oculaire modérée ? (une ou plusieurs réponses exactes)",
+   "enonce": "Quelles mesures constituent la base du traitement d’une sécheresse oculaire ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3427,24 +3452,24 @@
     },
     {
      "l": "C",
-     "t": "occlusion permanente des points lacrymaux d’emblée",
+     "t": "occlusion des points lacrymaux",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’occlusion des points lacrymaux, temporaire ou permanente, est discutée selon les cas et non instaurée d’emblée dans une forme modérée."
+     "exp": "Faux. L’occlusion des points lacrymaux, temporaire ou permanente, est discutée selon les cas."
     },
     {
      "l": "D",
-     "t": "corticoïdes locaux en cure prolongée",
+     "t": "ciclosporine topique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les corticoïdes locaux ne sont utilisés qu’en cures courtes dans des cas sélectionnés, et non en cure prolongée de première intention."
+     "exp": "Faux. La ciclosporine topique prolongée est réservée à des cas sélectionnés."
     },
     {
      "l": "E",
-     "t": "pilocarpine orale d’emblée",
+     "t": "pilocarpine orale",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les traitements généraux sécrétagogues, dont la pilocarpine orale, sont réservés à des situations particulières."
+     "exp": "Faux. Les traitements généraux sécrétagogues, dont la pilocarpine orale, sont discutés selon les cas."
     }
    ],
    "n_attendu": 0,
@@ -3455,20 +3480,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le traitement de la sécheresse oculaire repose d’abord sur les substituts lacrymaux, idéalement sans conservateur, et sur l’éviction des facteurs irritants. Les autres traitements sont discutés selon le mécanisme et la sévérité.",
-   "raisonnement": "La question porte sur le traitement initial d’une forme modérée. Les traitements instrumentaux, généraux ou anti-inflammatoires ne doivent pas être proposés avant les mesures simples.",
+   "raisonnement": "La question porte sur le traitement de base. Les traitements instrumentaux, généraux ou anti-inflammatoires sont discutés selon les cas, après les mesures simples.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "83-apprentissage",
     "n": 31,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "83-0056",
@@ -3573,7 +3605,7 @@
     },
     {
      "l": "E",
-     "t": "poursuite de collyres avec conservateurs au long cours",
+     "t": "collyres avec conservateurs au long cours",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Les conservateurs au long cours favorisent l’hyperévaporation ; les substituts lacrymaux doivent être idéalement sans conservateur."
@@ -3593,7 +3625,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3608,7 +3639,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quel risque cornéen majeur impose l’interdiction d’un usage répété et prolongé d’un collyre anesthésique ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3618,7 +3648,10 @@
      "perforation de la cornée",
      "perforation de la cornee"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "perforation",
+     "la perforation"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -3634,7 +3667,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3714,7 +3746,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez en consultation un homme de 41 ans pour un œil rouge douloureux. Vous envisagez un collyre corticoïde, mais vous voulez d’abord éliminer une infection. Quelles situations constituent une contre-indication à cette prescription ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez en consultation un homme de 41 ans pour un œil rouge douloureux. Vous envisagez un collyre corticoïde. Quelles situations constituent une contre-indication à cette prescription ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3766,7 +3798,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3843,10 +3874,10 @@
   },
   {
    "id": "83-0062",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez une étudiante de 22 ans pour une rougeur bilatérale depuis deux jours, avec sensation de grains de sable, sécrétions mucopurulentes et paupières collées au réveil. L'acuité visuelle est de 10/10 aux deux yeux, sans douleur profonde ni photophobie. Quels éléments de prise en charge proposez-vous en première intention ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez une étudiante de 22 ans pour une rougeur bilatérale depuis deux jours, avec sensation de grains de sable, sécrétions mucopurulentes et paupières collées au réveil. L'acuité visuelle est de 10/10 aux deux yeux, sans douleur profonde ni photophobie. Quelles propositions concernant la prise en charge sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3871,17 +3902,17 @@
     },
     {
      "l": "D",
-     "t": "prélèvement conjonctival avant traitement",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le traitement est probabiliste sans prélèvement en première intention ; celui-ci est réservé aux formes graves ou résistantes."
+     "t": "traitement probabiliste sans prélèvement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le traitement est probabiliste sans prélèvement en première intention ; le prélèvement conjonctival est réservé aux formes graves ou résistantes."
     },
     {
      "l": "E",
-     "t": "collyre antibiotique d'emblée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'antibiotique local n'est pas systématique : il est réservé aux formes avec signes de gravité et cible les cocci Gram positif."
+     "t": "collyre antibiotique réservé aux signes de gravité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'antibiotique local n'est pas systématique : il est réservé aux formes avec signes de gravité, à la même fréquence, ciblé sur les cocci Gram positif."
     }
    ],
    "n_attendu": 0,
@@ -3892,20 +3923,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La conjonctivite bactérienne aiguë se traduit par des sécrétions mucopurulentes et des paupières collées au réveil. Le traitement probabiliste associe hygiène des mains, lavages fréquents et collyre antiseptique quatre à six fois par jour. Le prélèvement et l'antibiothérapie ne sont pas systématiques.",
-   "raisonnement": "L'absence de signe de gravité et de résistance permet un traitement probabiliste simple. Les deux principaux pièges sont le prélèvement et l'antibiotique prescrits de principe.",
+   "raisonnement": "L'absence de signe de gravité et de résistance permet un traitement probabiliste simple, sans prélèvement. L'antibiotique local est réservé aux formes avec signes de gravité.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "83-entrainement-claude",
     "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "83-0063",
@@ -4082,7 +4120,7 @@
   },
   {
    "id": "83-0066",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "83-D01",
    "enonce": "Vous évoquez une uvéite antérieure aiguë. Quels signes recherchez-vous à la lampe à fente pour confirmer l'inflammation de la chambre antérieure ? (une ou plusieurs réponses exactes)",
@@ -4096,17 +4134,17 @@
     },
     {
      "l": "B",
-     "t": "précipités rétrocornéens",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les précipités rétrocornéens, ou rétrodescémétiques, sont des signes d'uvéite antérieure et leur aspect peut orienter l'étiologie."
+     "t": "chambre antérieure étroite",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une chambre antérieure étroite ou plate oriente vers une crise aiguë par fermeture de l'angle ou une plaie perforante. L'inflammation de chambre antérieure se traduit par un Tyndall, des précipités rétrocornéens ou un hypopion."
     },
     {
      "l": "C",
-     "t": "synéchies iridocristalliniennes",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les synéchies postérieures entre l'iris et le cristallin peuvent déformer la pupille et témoignent d'une uvéite actuelle ou ancienne."
+     "t": "signe de Seidel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le signe de Seidel, fuite d'humeur aqueuse qui lave la fluorescéine, signe une plaie transfixiante avec hypotonie, et non une uvéite antérieure."
     },
     {
      "l": "D",
@@ -4131,20 +4169,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'examen à la lampe à fente d'une uvéite antérieure recherche un phénomène de Tyndall, des précipités rétrocornéens, des synéchies et parfois un hypopion. La cornée est classiquement claire.",
-   "raisonnement": "Il faut distinguer les signes inflammatoires de chambre antérieure des signes cornéens ou de la fermeture de l'angle. Le myosis déjà constaté ne doit pas être confondu avec une semi-mydriase.",
+   "raisonnement": "Il faut distinguer les signes inflammatoires de chambre antérieure des signes cornéens, d'une plaie du globe ou de la fermeture de l'angle. Le myosis déjà constaté ne doit pas être confondu avec une semi-mydriase.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "83-entrainement-claude",
     "n": 6,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "83-0067",
@@ -4433,31 +4478,31 @@
   },
   {
    "id": "83-0071",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "83-D02",
    "enonce": "Quels éléments font partie du tableau clinique d'une endophtalmie postopératoire ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "douleur intense du côté opéré",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La douleur est classiquement intense, du côté opéré, avec une irradiation sus-orbitaire."
+     "t": "adénopathie prétragienne sensible",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'adénopathie prétragienne oriente vers une conjonctivite virale à adénovirus ou à Chlamydia. L'endophtalmie associe une douleur intense du côté opéré, une baisse d'acuité, un hypopion et une hyalite."
     },
     {
      "l": "B",
      "t": "hyalite",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La hyalite est caractéristique et peut rendre le fond d'œil mal visible ou invisible."
+     "exp": "Vrai. La hyalite est caractéristique de l'endophtalmie et rend le fond d'œil mal visible ou invisible."
     },
     {
      "l": "C",
-     "t": "membrane cyclitique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une membrane cyclitique peut accompagner l'hypopion et l'inflammation postopératoire de l'endophtalmie."
+     "t": "lésions linéaires à la fluorescéine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Des lésions linéaires à la fluorescéine orientent vers un corps étranger sous la paupière supérieure. L'endophtalmie se traduit par une inflammation intraoculaire avec hypopion et hyalite."
     },
     {
      "l": "D",
@@ -4482,20 +4527,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'endophtalmie postopératoire peut atteindre toutes les tuniques oculaires, réalisant alors une panophtalmie plus grave. Le fond d'œil est souvent mal visible en raison de la hyalite.",
-   "raisonnement": "Les signes vitréens et inflammatoires postopératoires doivent être distingués des signes cornéens de l'herpès et des signes pupillaires de la fermeture de l'angle.",
+   "raisonnement": "Les signes vitréens et inflammatoires postopératoires doivent être distingués des signes d'une conjonctivite virale, d'un corps étranger sous-palpébral, d'une kératite herpétique et d'une fermeture de l'angle.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "83-entrainement-claude",
     "n": 11,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "83-0072",
@@ -4565,7 +4617,7 @@
   },
   {
    "id": "83-0073",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "83-D02",
    "enonce": "Le prélèvement vitréen est réalisé juste avant les injections intravitréennes d'antibiotiques. Quelles sont les indications de la vitrectomie postérieure dans ce contexte ? (une ou plusieurs réponses exactes)",
@@ -4579,17 +4631,17 @@
     },
     {
      "l": "B",
-     "t": "rapidement en cas d'aggravation",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une aggravation sous traitement impose une vitrectomie rapide."
+     "t": "d'emblée quelle que soit la sévérité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vitrectomie d'emblée est réservée aux formes sévères ; sinon, elle est réalisée rapidement en cas d'aggravation ou secondairement pour rendre les milieux transparents."
     },
     {
      "l": "C",
      "t": "secondairement pour rendre les milieux transparents",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Une vitrectomie secondaire peut être nécessaire pour restaurer la transparence des milieux."
+     "exp": "Vrai. Une vitrectomie secondaire est indiquée pour restaurer la transparence des milieux."
     },
     {
      "l": "D",
@@ -4614,20 +4666,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La vitrectomie postérieure est indiquée d'emblée dans les formes sévères, rapidement en cas d'aggravation, ou secondairement pour rendre les milieux transparents. Le prélèvement initial reste indispensable à la documentation microbiologique.",
-   "raisonnement": "Les trois indications reposent sur la sévérité, l'évolution et la transparence des milieux. La vitrectomie ne doit pas être confondue avec le prélèvement diagnostique initial.",
+   "raisonnement": "Les indications reposent sur la sévérité, l'évolution et la transparence des milieux ; la vitrectomie d'emblée est réservée aux formes sévères. Elle ne doit pas être confondue avec le prélèvement diagnostique initial.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "83-entrainement-claude",
     "n": 13,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "83-0074",

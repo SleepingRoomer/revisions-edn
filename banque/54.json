@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "54",
  "titre": "Boiterie chez l'enfant",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -655,7 +655,7 @@
      "t": "retard d'acquisition de la marche",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il s'agit d'un trouble du développement moteur, et non d'une asymétrie de la marche d'apparition récente."
+     "exp": "Faux. La boiterie se définit comme une asymétrie de la marche d'apparition récente."
     },
     {
      "l": "E",
@@ -672,14 +672,13 @@
     "libelle": "Connaître la définition de la boiterie de l'enfant"
    },
    "hors_objectifs": null,
-   "contexte": "La boiterie est une asymétrie de la marche d'apparition récente. Elle doit être distinguée d'un simple refus de marcher, d'un retard d'acquisition de la marche ou d'une déformation fixée.",
+   "contexte": "La boiterie est une asymétrie de la marche d'apparition récente ; il s'agit le plus souvent d'une boiterie d'esquive.",
    "raisonnement": "La définition repose sur deux mots : asymétrie et apparition récente. Les autres propositions décrivent des symptômes voisins (douleur, refus, retard, déformation) qui ne définissent pas la boiterie.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -722,10 +721,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "54-apprentissage",
+    "serie": "54-apprentissage-retiree",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "54-0012",
@@ -835,17 +835,17 @@
   },
   {
    "id": "54-0014",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez aux urgences pédiatriques un garçon de 4 ans qui boite depuis hier avec une température à 39 °C. Il refuse de poser le pied au sol. L'examen est difficile car il est très algique. Quelles complications menacent cet enfant en cas de retard de prise en charge ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez aux urgences pédiatriques un garçon de 4 ans qui boite depuis hier avec une température à 39 °C. Il refuse de poser le pied au sol. L'examen est difficile car il est très algique. Quelle complication menace le pronostic vital de cet enfant en cas de retard de prise en charge ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "choc",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'infection à S. aureus ou à streptocoque A peut se compliquer d'un choc."
+     "exp": "Vrai. L'infection à S. aureus ou à streptocoque A peut se compliquer d'un choc, qui engage le pronostic vital."
     },
     {
      "l": "B",
@@ -857,9 +857,9 @@
     {
      "l": "C",
      "t": "lésion du cartilage de croissance",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'infection menace le cartilage de croissance."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une complication de l'infection ostéoarticulaire, mais elle menace le pronostic fonctionnel, pas le pronostic vital."
     },
     {
      "l": "D",
@@ -871,12 +871,12 @@
     {
      "l": "E",
      "t": "coxarthrose",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La coxarthrose fait partie des complications de gravité de l'infection ostéoarticulaire."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une complication de l'infection ostéoarticulaire, mais elle menace le pronostic fonctionnel, pas le pronostic vital."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 1,
    "objectif": {
     "code": "OIC-054-02",
     "rang": "A",
@@ -884,12 +884,12 @@
    },
    "hors_objectifs": null,
    "contexte": "En cas de boiterie fébrile, le retard de prise en charge d'une infection ostéoarticulaire expose à un choc (S. aureus, streptocoque A), à un abcès, à une lésion du cartilage de croissance et à une coxarthrose.",
-   "raisonnement": "Identifier les complications propres à l'infection ostéoarticulaire. Les séquelles morphologiques de la tête fémorale caractérisent le retard de l'ostéochondrite, et le déficit neurologique relève d'autres causes.",
+   "raisonnement": "Parmi les complications de l'infection ostéoarticulaire, seul le choc engage le pronostic vital ; la lésion du cartilage de croissance et la coxarthrose menacent le pronostic fonctionnel. Les séquelles morphologiques de la tête fémorale caractérisent le retard de l'ostéochondrite, et le déficit neurologique relève d'autres causes.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -899,7 +899,15 @@
     "serie": "54-apprentissage",
     "n": 5,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "54-0015",
@@ -1221,7 +1229,7 @@
     },
     {
      "l": "B",
-     "t": "scintigraphie osseuse d'emblée",
+     "t": "scintigraphie osseuse",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Elle n'est indiquée que si radiographie et échographie sont normales."
@@ -1235,7 +1243,7 @@
     },
     {
      "l": "D",
-     "t": "IRM ciblée d'emblée",
+     "t": "IRM ciblée",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L'IRM ciblée intervient si radiographie et échographie sont normales."
@@ -1262,7 +1270,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1388,13 +1395,12 @@
    },
    "hors_objectifs": null,
    "contexte": "L'arbre décisionnel s'organise autour de deux questions : y a-t-il de la fièvre, puis quel est l'âge de l'enfant ? La fièvre oriente vers l'infection ostéoarticulaire ; l'âge guide les causes non fébriles.",
-   "raisonnement": "Deux nœuds seulement : fièvre puis âge. Le surpoids, le sexe et la latéralité sont des éléments d'orientation secondaires, pas des nœuds de l'arbre.",
+   "raisonnement": "Deux nœuds seulement : fièvre puis âge. Le surpoids (épiphysiolyse) et le sexe (Perthes) orientent certaines étiologies mais ne sont pas des nœuds de l'arbre ; la latéralité n'y figure pas.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1405,7 +1411,7 @@
   },
   {
    "id": "54-0023",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin aux urgences. Vous recevez un garçon de 8 ans avec une boiterie récente et une température à 38,8 °C. Il se plaint du bas-ventre à droite et la mobilisation de la hanche est peu douloureuse. Quels diagnostics devez-vous évoquer ? (une ou plusieurs réponses exactes)",
@@ -1433,10 +1439,10 @@
     },
     {
      "l": "D",
-     "t": "épiphysiolyse fémorale supérieure",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle survient chez le préadolescent et l'adolescent, sans fièvre."
+     "t": "spondylodiscite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une forme d'infection ostéoarticulaire, à évoquer devant toute boiterie fébrile ; elle donne une raideur rachidienne, un refus de s'asseoir et une fièvre modérée."
     },
     {
      "l": "E",
@@ -1454,20 +1460,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant une boiterie fébrile, on évoque une infection ostéoarticulaire (ostéomyélite, arthrite, spondylodiscite) ; les diagnostics différentiels sont l'appendicite et le psoïtis, qui donne une boiterie antalgique.",
-   "raisonnement": "Fièvre : on reste dans la branche fébrile de l'arbre. La douleur abdominale évoque les causes abdominales (appendicite, psoïtis) en plus de l'infection ostéoarticulaire. Synovite transitoire et épiphysiolyse sont des causes non fébriles.",
+   "raisonnement": "Fièvre : on reste dans la branche fébrile de l'arbre. Toutes les formes d'infection ostéoarticulaire sont à évoquer, et la douleur abdominale fait ajouter les causes abdominales (appendicite, psoïtis). La synovite transitoire est une cause non fébrile.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "54-apprentissage",
     "n": 14,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "54-0024",
@@ -1613,10 +1626,10 @@
   },
   {
    "id": "54-0027",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez aux urgences un garçon de 6 ans, fébrile à 39 °C, qui boite depuis 48 heures avec un refus d'appui sur la jambe droite. La radiographie du membre est normale. Vous suspectez une ostéomyélite. Quels éléments sont habituels dans cette infection ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez aux urgences un garçon de 6 ans, fébrile à 39 °C, qui boite depuis 48 heures avec un refus d'appui sur la jambe droite. Vous suspectez une ostéomyélite. Quels éléments sont exacts concernant cette infection ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1641,10 +1654,10 @@
     },
     {
      "l": "D",
-     "t": "germe identifié dans 9 cas sur 10",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le germe n'est identifié qu'environ 1 fois sur 2."
+     "t": "germe identifié dans environ 1 cas sur 2",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le germe n'est identifié qu'environ 1 fois sur 2, d'où l'importance des hémocultures et des prélèvements avant antibiotique."
     },
     {
      "l": "E",
@@ -1667,15 +1680,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "54-apprentissage",
     "n": 18,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "54-0028",
@@ -1921,7 +1941,7 @@
   },
   {
    "id": "54-0032",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les causes suivantes de boiterie récente chez l'enfant, lesquelles constituent des urgences diagnostiques et thérapeutiques ? (une ou plusieurs réponses exactes)",
@@ -1935,17 +1955,17 @@
     },
     {
      "l": "B",
-     "t": "fracture",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La fracture fait partie des urgences à ne pas méconnaître devant une boiterie récente."
+     "t": "luxation congénitale de hanche",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Découverte chez l'enfant de moins de 3 ans devant une abduction limitée, elle traduit un échec du dépistage mais n'est pas une urgence ; les urgences sont la fracture, l'infection ostéoarticulaire et l'épiphysiolyse."
     },
     {
      "l": "C",
-     "t": "épiphysiolyse fémorale supérieure",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le retard diagnostique a des conséquences dramatiques, en particulier dans la forme instable (risque de nécrose)."
+     "t": "arthrite juvénile idiopathique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est apyrétique, avec flessum et dérouillage matinal, et ne fait pas partie des urgences (fracture, infection ostéoarticulaire, épiphysiolyse)."
     },
     {
      "l": "D",
@@ -1970,20 +1990,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Une boiterie est une asymétrie de la marche d'apparition récente, le plus souvent d'esquive. Les urgences sont la fracture, l'infection ostéoarticulaire et l'épiphysiolyse ; la tumeur et l'hémopathie sont plus rares.",
-   "raisonnement": "Il faut distinguer les causes qui engagent un pronostic fonctionnel ou vital à court terme de celles qui sont bénignes ou chroniques. La synovite transitoire est un piège : fréquente, mais bénigne.",
+   "raisonnement": "Il faut distinguer les causes qui engagent un pronostic fonctionnel ou vital à court terme de celles qui sont bénignes ou chroniques. La synovite transitoire est un piège : fréquente, mais bénigne. La luxation congénitale de hanche, l'arthrite juvénile idiopathique et l'inégalité de longueur ne sont pas des urgences.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "54-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "54-0033",
@@ -2156,7 +2183,7 @@
   },
   {
    "id": "54-0036",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "54-D01",
    "enonce": "Le diagnostic d'infection ostéoarticulaire est évoqué. Vous déshabillez l'enfant pour l'examiner. Quels éléments de l'examen clinique réalisez-vous ? (une ou plusieurs réponses exactes)",
@@ -2180,7 +2207,7 @@
      "t": "examen limité à la hanche droite",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La douleur étant mal localisée et souvent projetée chez le petit enfant, le membre inférieur est examiné en entier."
+     "exp": "Faux. La douleur étant mal localisée et souvent projetée chez le petit enfant, le membre inférieur est examiné en entier, ainsi que le rachis, l'abdomen, la peau et la neurologie."
     },
     {
      "l": "D",
@@ -2191,10 +2218,10 @@
     },
     {
      "l": "E",
-     "t": "examen limité au membre inférieur droit",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il faut aussi examiner le rachis (refus de s'asseoir évoquant une spondylodiscite), l'abdomen, la peau et la neurologie."
+     "t": "examen du rachis",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une raideur rachidienne ou un refus de la position assise évoque une spondylodiscite : le rachis fait partie de l'examen."
     }
    ],
    "n_attendu": 0,
@@ -2205,20 +2232,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'examen d'un enfant qui boite se fait enfant dévêtu : type de boiterie, retentissement, points osseux, articulations, membres inférieurs en entier, peau, rachis, abdomen et examen neurologique.",
-   "raisonnement": "Les deux propositions limitées à une zone sont fausses : l'examen est global. Les éléments retenus sont ceux qui orientent vers une infection ostéoarticulaire ou ses diagnostics différentiels.",
+   "raisonnement": "La proposition limitée à la hanche est fausse : l'examen est global. Les éléments retenus sont ceux qui orientent vers une infection ostéoarticulaire, dont la spondylodiscite, ou vers ses diagnostics différentiels.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "54-entrainement-claude",
     "n": 6,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "54-0037",
@@ -2603,7 +2637,7 @@
   },
   {
    "id": "54-0042",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "54-D02",
    "enonce": "Les radiographies confirment un glissement de l'épiphyse fémorale supérieure gauche. L'adolescent revient 2 jours plus tard aux urgences après un faux mouvement : l'appui sur le membre inférieur gauche est devenu impossible. Quelle est votre conduite ? (une ou plusieurs réponses exactes)",
@@ -2620,7 +2654,7 @@
      "t": "radiographie de profil de la hanche",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Dans la forme instable, on ne réalise pas de profil, qui expose à un risque de nécrose."
+     "exp": "Faux. Dans la forme instable, qui expose à un risque de nécrose, on ne réalise pas de profil."
     },
     {
      "l": "C",
@@ -2631,17 +2665,17 @@
     },
     {
      "l": "D",
-     "t": "renoncer à la radiographie de profil",
+     "t": "radiographie du bassin de face seule",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Dans la forme instable, il n'y a pas de profil."
+     "exp": "Vrai. Dans la forme instable, on ne réalise pas de profil."
     },
     {
      "l": "E",
      "t": "surveillance clinique et réévaluation à un mois",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le retard diagnostique ou thérapeutique a des conséquences dramatiques dans l'épiphysiolyse."
+     "exp": "Faux. La forme instable est une urgence chirurgicale ; le retard diagnostique a des conséquences dramatiques dans l'épiphysiolyse."
     }
    ],
    "n_attendu": 0,
@@ -2657,7 +2691,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -2667,7 +2701,15 @@
     "serie": "54-entrainement-claude",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "54-0043",
@@ -3054,6 +3096,48 @@
    "origine": {
     "serie": "54-entrainement-claude",
     "n": 19,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "54-0050",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Quel est le type de boiterie le plus fréquent chez l'enfant ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "boiterie d'esquive",
+     "d'esquive",
+     "esquive"
+    ],
+    "acceptables": [
+     "boiterie antalgique",
+     "antalgique"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-054-01",
+    "rang": "A",
+    "libelle": "Connaître la définition de la boiterie de l'enfant"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le plus souvent, la boiterie de l'enfant est une boiterie d'esquive, c'est-à-dire liée à la douleur. La boiterie d'équilibration est l'autre type à distinguer à l'examen.",
+   "raisonnement": "La boiterie de l'enfant est le plus souvent une boiterie d'esquive, liée à la douleur ; l'autre type à distinguer à l'examen est la boiterie d'équilibration.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "54-apprentissage",
+    "n": 2,
     "redacteur": "claude-sonnet-5-5"
    }
   }

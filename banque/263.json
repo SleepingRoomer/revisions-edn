@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "263",
  "titre": "Néphropathies vasculaires",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1358,7 +1358,7 @@
   },
   {
    "id": "263-0023",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes de garde en néphrologie et devez identifier les néphropathies vasculaires à début aigu. Parmi les néphropathies suivantes, lesquelles ont une évolution aiguë ou rapidement progressive ? (une ou plusieurs réponses exactes)",
@@ -1386,17 +1386,17 @@
     },
     {
      "l": "D",
-     "t": "sténose de l'artère rénale",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La sténose de l'artère rénale est une néphropathie vasculaire chronique."
+     "t": "néphroangiosclérose maligne",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'HTA et la néphroangiosclérose malignes sont aiguës ou rapidement progressives ; c'est la néphroangiosclérose bénigne qui est chronique."
     },
     {
      "l": "E",
-     "t": "néphroangiosclérose bénigne",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La néphroangiosclérose bénigne est chronique, conséquence tardive d'une HTA ancienne ; c'est la néphroangiosclérose maligne qui est aiguë."
+     "t": "périartérite noueuse macroscopique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La périartérite noueuse macroscopique, qui atteint les artères de moyen calibre, est une forme aiguë ou rapidement progressive."
     }
    ],
    "n_attendu": 0,
@@ -1407,20 +1407,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Sont aiguës ou rapidement progressives : microangiopathie thrombotique, HTA et néphroangiosclérose malignes, emboles de cristaux de cholestérol, occlusion aiguë de l'artère rénale, périartérite noueuse macroscopique, crise aiguë sclérodermique. Sont chroniques : sténose de l'artère rénale, néphroangiosclérose bénigne, syndrome des anti-phospholipides.",
-   "raisonnement": "Le piège est la paire néphroangiosclérose maligne (aiguë) et bénigne (chronique) : l'adjectif change la vitesse d'évolution.",
+   "raisonnement": "Il faut connaître la liste des formes aiguës sans se laisser piéger par le mot néphroangiosclérose : sa forme maligne est aiguë, seule sa forme bénigne est chronique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "263-apprentissage",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "263-0024",
@@ -1531,10 +1538,10 @@
   },
   {
    "id": "263-0026",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez les résultats de la biopsie rénale d'un adulte hospitalisé pour une insuffisance rénale aiguë avec anémie hémolytique mécanique et thrombopénie. Quelles lésions correspondent sur le plan histologique à une microangiopathie thrombotique ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez les résultats de la biopsie rénale d'un adulte hospitalisé pour une insuffisance rénale aiguë avec anémie hémolytique mécanique et thrombopénie. Quelle lésion correspond sur le plan histologique à une microangiopathie thrombotique ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -1545,17 +1552,17 @@
     },
     {
      "l": "B",
-     "t": "doubles contours glomérulaires",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les doubles contours font partie des lésions histologiques de MAT."
+     "t": "angéite nécrosante des artères de moyen calibre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'angéite nécrosante des artères de moyen calibre définit la périartérite noueuse ; la MAT atteint artérioles et capillaires."
     },
     {
      "l": "C",
-     "t": "mésangiolyse",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La mésangiolyse fait partie des lésions histologiques de MAT."
+     "t": "réaction inflammatoire importante autour des artérioles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une réaction inflammatoire importante au voisinage des artérioles occluses accompagne les emboles de cristaux de cholestérol ; la MAT associe thrombi fibrineux, doubles contours et mésangiolyse."
     },
     {
      "l": "D",
@@ -1572,7 +1579,7 @@
      "exp": "Faux. L'endartérite fibreuse oblitérant progressivement les petits vaisseaux caractérise la néphroangiosclérose bénigne."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 1,
    "objectif": {
     "code": "OIC-263-02",
     "rang": "A",
@@ -1580,24 +1587,31 @@
    },
    "hors_objectifs": null,
    "contexte": "Le syndrome de MAT correspond histologiquement à des thrombi fibrineux occluant artérioles et capillaires, des parois remaniées, un endothélium glomérulaire altéré ou décollé, des doubles contours et une mésangiolyse.",
-   "raisonnement": "Distinguer la lésion de MAT des deux autres atteintes de petits vaisseaux : cristaux de cholestérol (emboles) et endartérite fibreuse (néphroangiosclérose bénigne).",
+   "raisonnement": "Distinguer la lésion de MAT des autres atteintes vasculaires : angéite nécrosante des artères de moyen calibre (PAN), cristaux de cholestérol avec réaction inflammatoire (emboles) et endartérite fibreuse (néphroangiosclérose bénigne).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "263-apprentissage",
     "n": 6,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "263-0027",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les éléments suivants, lesquels sont des causes de microangiopathie thrombotique ? (une ou plusieurs réponses exactes)",
@@ -1632,10 +1646,10 @@
     },
     {
      "l": "E",
-     "t": "maladie des emboles de cristaux de cholestérol",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les emboles de cholestérol sont une autre néphropathie vasculaire, absente des causes de MAT."
+     "t": "éclampsie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La prééclampsie et l'éclampsie font partie des causes de MAT."
     }
    ],
    "n_attendu": 0,
@@ -1646,20 +1660,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les causes de MAT sont : SHU typique, SHU atypique, infections (septicémie, VIH, grippe H1N1), médicaments (mitomycine C, gemcitabine, ciclosporine, tacrolimus, anti-VEGF, inhibiteurs du protéasome), HTA maligne, éclampsie, maladies dysimmunitaires (sclérodermie, lupus, SAPL), cancers et PTT.",
-   "raisonnement": "Les distracteurs sont d'autres néphropathies vasculaires qui n'entrent pas dans la liste des causes de MAT.",
+   "raisonnement": "Le distracteur est une néphropathie vasculaire chronique qui n'entre pas dans la liste des causes de MAT : c'est la forme maligne de l'HTA, et non la néphroangiosclérose bénigne, qui donne une MAT.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "263-apprentissage",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "263-0028",
@@ -2471,7 +2492,7 @@
   },
   {
    "id": "263-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un homme de 63 ans, tabagique, diabétique de type 2, hypertendu depuis de nombreuses années. L'artériographie montre une sténose athéromateuse bilatérale de l'artère rénale. Parmi les caractéristiques suivantes, lesquelles sont exactes pour cette sténose ? (une ou plusieurs réponses exactes)",
@@ -2506,10 +2527,10 @@
     },
     {
      "l": "E",
-     "t": "aspect en collier de perles",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Cet aspect, distal, caractérise la fibrodysplasie de la média."
+     "t": "type le plus fréquent de sténose de l'artère rénale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La sténose athéromateuse représente 90 % des cas, contre 10 % pour la fibrodysplasie."
     }
    ],
    "n_attendu": 0,
@@ -2519,21 +2540,28 @@
     "libelle": "Connaître les deux principales causes de sténose de l'artère rénale"
    },
    "hors_objectifs": null,
-   "contexte": "La sténose athéromateuse est proximale (ostiale), souvent bilatérale, avec dilatation post-sténotique et risque de thrombose élevé. Elle est fréquente chez l'hypertendu mais n'est pas la cause de l'HTA, contrairement à la fibrodysplasie.",
-   "raisonnement": "Le piège est d'attribuer à la sténose athéromateuse les caractéristiques de la fibrodysplasie : collier de perles, siège distal, cause de l'HTA.",
+   "contexte": "La sténose athéromateuse représente 90 % des sténoses de l'artère rénale ; elle est proximale (ostiale), souvent bilatérale, avec dilatation post-sténotique et risque de thrombose élevé. Elle est fréquente chez l'hypertendu mais n'est pas la cause de l'HTA, contrairement à la fibrodysplasie.",
+   "raisonnement": "Le piège est d'attribuer à la sténose athéromateuse une caractéristique de la fibrodysplasie : être la cause de l'HTA.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "263-apprentissage",
     "n": 21,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "263-0042",
@@ -2669,17 +2697,17 @@
   },
   {
    "id": "263-0044",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous discutez avec le radiologue le choix de l'examen chez un homme de 70 ans, polyathéromateux, dont vous suspectez une sténose athéromateuse de l'artère rénale. Parmi les propositions suivantes concernant les examens, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "doppler des artères rénales limité par l'obésité",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le doppler est limité par l'obésité et par l'expérience du radiologue."
+     "t": "doppler des artères rénales de faible sensibilité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le doppler est facilement disponible et de bonne sensibilité ; ses limites sont l'obésité et l'expérience du radiologue."
     },
     {
      "l": "B",
@@ -2718,20 +2746,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Doppler : facile d'accès, sensible, index de résistance prédictif de la réponse au traitement, limité par l'obésité et l'opérateur. Angio-TDM : iode et irradiation. Angio-IRM : sans toxicité rénale mais surestime les lésions. Artériographie : iode et emboles de cristaux de cholestérol.",
-   "raisonnement": "Associer chaque examen à sa limite propre sans les intervertir : iode et irradiation pour la TDM, surestimation pour l'IRM, emboles pour l'artériographie, obésité et opérateur pour le doppler.",
+   "raisonnement": "Associer chaque examen à ses atouts et à sa limite propre sans les intervertir : bonne sensibilité du doppler limité par l'obésité et l'opérateur, iode et irradiation pour la TDM, surestimation pour l'IRM, emboles pour l'artériographie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "263-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "263-0045",
@@ -3012,7 +3047,7 @@
   },
   {
    "id": "263-0050",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un homme de 74 ans, aux antécédents cardiovasculaires, présentant une insuffisance rénale chronique lentement progressive. Vous évoquez une néphroangiosclérose bénigne. Parmi les éléments suivants, lesquels attendez-vous si ce diagnostic est exact ? (une ou plusieurs réponses exactes)",
@@ -3047,10 +3082,10 @@
     },
     {
      "l": "E",
-     "t": "asymétrie de taille des reins",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'asymétrie de taille évoque une sténose de l'artère rénale ; la néphroangiosclérose bénigne donne des reins symétriques."
+     "t": "hypertrophie ventriculaire gauche",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'HTA ancienne et mal équilibrée a un retentissement, dont l'hypertrophie ventriculaire gauche et la rétinopathie hypertensive."
     }
    ],
    "n_attendu": 0,
@@ -3060,21 +3095,28 @@
     "libelle": "Connaître les modalités du diagnostic de l'infarctus rénal, de la néphroangiosclérose bénigne, de la maladie des emboles de cristaux de cholestérol"
    },
    "hors_objectifs": null,
-   "contexte": "Le diagnostic de néphroangiosclérose bénigne est souvent un diagnostic d'exclusion, fondé sur un faisceau d'arguments : terrain cardiovasculaire, HTA ancienne précédant l'insuffisance rénale, IRC lentement progressive, syndrome urinaire pauvre, reins symétriques sans sténose.",
-   "raisonnement": "Le piège est de confondre avec la sténose de l'artère rénale (asymétrie rénale) ou avec une glomérulopathie (hématurie, protéinurie abondante) : ici, tout est symétrique et pauvre en anomalies urinaires.",
+   "contexte": "Le diagnostic de néphroangiosclérose bénigne est souvent un diagnostic d'exclusion, fondé sur un faisceau d'arguments : terrain cardiovasculaire, HTA ancienne précédant l'insuffisance rénale avec retentissement (HVG, rétinopathie hypertensive), IRC lentement progressive, syndrome urinaire pauvre, reins symétriques sans sténose.",
+   "raisonnement": "Le piège est de confondre avec une glomérulopathie (protéinurie abondante) : ici, le syndrome urinaire est pauvre, et l'HTA ancienne laisse un retentissement sur les organes cibles.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "263-apprentissage",
     "n": 30,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "172",
  "titre": "Parasitoses digestives : giardiose, amoebose, téniasis, ascaridiose, oxyurose, anguillulose, cryptosporidiose",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -20,7 +20,7 @@
     "172-0090",
     "172-0091",
     "172-0092",
-    "172-0093",
+    "172-0105",
     "172-0094"
    ],
    "origine": {
@@ -50,7 +50,7 @@
    "questions": [
     "172-0099",
     "172-0100",
-    "172-0101"
+    "172-0106"
    ],
    "origine": {
     "serie": "172-entrainement-claude",
@@ -2220,7 +2220,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez une femme de 38 ans, de retour d’un séjour de plusieurs mois en pays tropical, pour des épisodes de selles striées de sang, sans fièvre. Quelle parasitose intestinale importée devez-vous évoquer en priorité ? (une seule réponse exacte)",
+   "enonce": "Vous recevez une femme de 38 ans, de retour d’un séjour de plusieurs mois en pays tropical, pour des épisodes de selles striées de sang, sans fièvre. Quelle parasitose intestinale devez-vous évoquer en priorité ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -2272,7 +2272,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2519,7 +2518,7 @@
   },
   {
    "id": "172-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quelles parasitoses se transmettent par ingestion d’œufs ou de kystes dans le cadre du péril fécal ? (une ou plusieurs réponses exactes)",
@@ -2547,17 +2546,17 @@
     },
     {
      "l": "D",
-     "t": "Anguillulose",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'anguillulose se transmet par pénétration transcutanée des larves lors de la marche pieds nus."
+     "t": "Cryptosporidiose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La cryptosporidiose fait partie des parasitoses transmises par le péril fécal."
     },
     {
      "l": "E",
-     "t": "Tæniasis à Taenia saginata",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le tæniasis à Taenia saginata se transmet par ingestion de larves dans la viande de bœuf crue ou peu cuite."
+     "t": "Cysticercose à Taenia solium",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La cysticercose résulte de l'ingestion d'œufs de Taenia solium dans le cadre du péril fécal, et non de larves dans la viande de porc."
     }
    ],
    "n_attendu": 0,
@@ -2568,20 +2567,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le péril fécal correspond à l'ingestion d'œufs ou de kystes souillant les mains, l'eau, les fruits et légumes ou la terre. Il concerne notamment l'amoebose, la giardiose, la cryptosporidiose, l'ascaridiose et la cysticercose à Taenia solium.",
-   "raisonnement": "La question précise « œufs ou kystes » et « péril fécal » : il faut exclure les parasitoses transmises par des larves, que ce soit par voie alimentaire ou transcutanée.",
+   "raisonnement": "La question précise « œufs ou kystes » et « péril fécal ». Le piège porte sur Taenia solium : l'ingestion de ses œufs donne la cysticercose (péril fécal), alors que le taeniasis vient des larves de la viande de porc.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 7,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0042",
@@ -2717,7 +2723,7 @@
   },
   {
    "id": "172-0044",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quelles manifestations ou circonstances de découverte sont compatibles avec une helminthose intestinale ? (une ou plusieurs réponses exactes)",
@@ -2731,10 +2737,10 @@
     },
     {
      "l": "B",
-     "t": "Syndrome de Löffler avec éosinophilie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La phase d'invasion de l'ascaridiose peut comporter un syndrome de Löffler avec toux, dyspnée et éosinophilie."
+     "t": "Selles décolorées et malodorantes avec ballonnements post-prandiaux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce tableau oriente vers la giardiose, une protozoose, et non vers une helminthose intestinale."
     },
     {
      "l": "C",
@@ -2765,21 +2771,28 @@
     "libelle": "Connaître les manifestations cliniques associées aux parasitoses intestinales (hors amoebose)"
    },
    "hors_objectifs": null,
-   "contexte": "Les helminthoses intestinales sont souvent asymptomatiques et peuvent être révélées par une éosinophilie. L'oxyurose provoque un prurit anal nocturne, tandis que l'ascaridiose peut débuter par un syndrome de Löffler.",
-   "raisonnement": "Il faut rattacher les signes spécifiques à l'helminthe correspondant et écarter les tableaux d'amoebose intestinale ou hépatique, qui ne font pas partie des helminthoses.",
+   "contexte": "Les helminthoses intestinales sont souvent asymptomatiques et peuvent être révélées par une éosinophilie. L'oxyurose provoque un prurit anal nocturne. Les protozooses ont des tableaux distincts : selles décolorées et malodorantes de la giardiose, dysenterie afébrile de l'amoebose intestinale, hépatomégalie fébrile de l'amoebose hépatique.",
+   "raisonnement": "Il faut rattacher les signes spécifiques à l'helminthe correspondant et écarter les tableaux des protozooses (giardiose, amoebose intestinale ou hépatique), qui ne font pas partie des helminthoses.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 10,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0045",
@@ -2992,14 +3005,14 @@
   },
   {
    "id": "172-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 64 ans, ayant séjourné en Guyane il y a trente ans, pour des douleurs épigastriques récurrentes. La numération formule sanguine ne montre pas d’éosinophilie. Une corticothérapie à faible dose est envisagée. Quels éléments de cette observation ou de l’évolution de l’anguillulose sont exacts ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez un homme de 64 ans, ayant séjourné en Guyane il y a trente ans, pour des douleurs épigastriques récurrentes. La numération formule sanguine ne montre pas d'éosinophilie. Une corticothérapie à faible dose est envisagée. Vous évoquez une anguillulose. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "Séjour tropical même très ancien",
+     "t": "Diagnostic possible malgré un séjour tropical très ancien",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Les réinfestations endogènes permettent une infection pendant plusieurs dizaines d'années, ce qui donne toute sa valeur à un séjour tropical ancien."
@@ -3046,7 +3059,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3056,11 +3069,19 @@
     "serie": "172-apprentissage",
     "n": 15,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "172-0050",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quelles sources de contamination sont associées à la cryptosporidiose ? (une ou plusieurs réponses exactes)",
@@ -3070,7 +3091,7 @@
      "t": "Eau contaminée",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La contamination peut survenir par l'eau du robinet en cas de défaut d'épuration, par la baignade, un puits ou la fréquentation de centres aquatiques."
+     "exp": "Vrai. La contamination survient notamment par l'eau du robinet en cas de défaut d'épuration, par un puits ou la fréquentation de centres aquatiques."
     },
     {
      "l": "B",
@@ -3084,21 +3105,21 @@
      "t": "Aliments souillés par des fèces de bovins",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les aliments souillés par des fèces d'animaux, surtout de bovins, peuvent transmettre la cryptosporidiose."
+     "exp": "Vrai. Les aliments souillés par des fèces d'animaux, surtout de bovins, transmettent la cryptosporidiose."
     },
     {
      "l": "D",
      "t": "Viande de bœuf peu cuite",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'ingestion de larves dans la viande de bœuf crue ou peu cuite transmet le tæniasis à Taenia saginata."
+     "exp": "Faux. L'ingestion de larves dans la viande de bœuf crue ou peu cuite transmet le tæniasis à Taenia saginata, pas la cryptosporidiose."
     },
     {
      "l": "E",
-     "t": "Viande de porc peu cuite",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'ingestion de larves dans la viande de porc transmet le tæniasis à Taenia solium."
+     "t": "Baignade",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La baignade fait partie des modes de contamination hydrique de la cryptosporidiose."
     }
    ],
    "n_attendu": 0,
@@ -3108,29 +3129,35 @@
     "libelle": "Connaître les circonstances cliniques et épidémiologiques devant faire évoquer une cryptosporidiose"
    },
    "hors_objectifs": null,
-   "contexte": "La cryptosporidiose se transmet par l'eau contaminée, les produits laitiers comme les fromages crus, et les aliments souillés par des fèces d'animaux, surtout de bovins. Les épidémies sont possibles, avec un pic de fréquence vers l'âge de 5 ans.",
-   "raisonnement": "Il faut distinguer les sources environnementales et alimentaires de Cryptosporidium des transmissions par ingestion de larves dans la viande, propres aux tæniasis.",
+   "contexte": "La cryptosporidiose se transmet par l'eau contaminée (robinet en cas de défaut d'épuration, baignade, puits, centres aquatiques), les produits laitiers comme les fromages crus, et les aliments souillés par des fèces d'animaux, surtout de bovins. Les épidémies sont possibles, avec un pic de fréquence vers l'âge de 5 ans.",
+   "raisonnement": "Il faut distinguer les sources hydriques et alimentaires de Cryptosporidium, dont les fèces de bovins, de la transmission par ingestion de larves dans la viande de bœuf, propre au tæniasis à Taenia saginata.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 16,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0051",
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous recevez un garçon de 5 ans, sans antécédent, pour une diarrhée aqueuse non sanglante de 5 selles par jour depuis quatre jours, avec des douleurs abdominales et une fièvre à 38,2 °C. Plusieurs enfants de son centre de loisirs présentent les mêmes symptômes. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous recevez un garçon de 5 ans, sans antécédent, pour une diarrhée aqueuse non sanglante de 5 selles par jour depuis une semaine, avec des douleurs abdominales et une fièvre à 38,2 °C. Plusieurs enfants de son centre de loisirs présentent les mêmes symptômes. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3153,7 +3180,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3366,7 +3392,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous recevez en consultation une femme de 29 ans, migrante, sans antécédent particulier. Elle rapporte deux épisodes de selles striées de sang en quelques semaines, sans fièvre, sans douleur abdominale intense et sans altération de l’état général. L’examen clinique est normal. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3375,7 +3400,7 @@
      "forme atténuée d’amoebose intestinale"
     ],
     "acceptables": [
-     "forme atténuée",
+     "amoebose intestinale",
      "amoebose atténuée"
     ],
     "numerique": false
@@ -3393,7 +3418,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -3919,7 +3943,7 @@
   },
   {
    "id": "172-0065",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quelles techniques permettent de rechercher spécifiquement des anguillules ? (une ou plusieurs réponses exactes)",
@@ -3929,21 +3953,21 @@
      "t": "technique de Baermann",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La technique de Baermann recherche les larves d’anguillules."
+     "exp": "Vrai. La technique de Baermann recherche les larves d’anguillules et doit être prescrite nommément."
     },
     {
      "l": "B",
-     "t": "coproculture parasitaire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La coproculture parasitaire fait partie des techniques de recherche de l’anguillulose."
+     "t": "examen parasitologique des selles standard",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L’EPS standard ne comprend pas la recherche d’anguillules ; il faut prescrire un « EPS avec recherche d’anguillules » ou une technique de Baermann."
     },
     {
      "l": "C",
-     "t": "PCR sur les selles",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une PCR peut également être utilisée pour rechercher des anguillules."
+     "t": "PCR multiplex des protozoaires",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PCR multiplex recherche les principaux protozoaires pathogènes ; l’anguillule est un helminthe, recherché par technique de Baermann, coproculture voire PCR dédiée."
     },
     {
      "l": "D",
@@ -3967,21 +3991,28 @@
     "libelle": "Connaître les modalités de prescription d'une recherche spécifique d'anguillulose"
    },
    "hors_objectifs": null,
-   "contexte": "La recherche d’anguillules repose sur la technique de Baermann, la coproculture parasitaire, voire une PCR. Les colorations spécifiques des oocystes concernent la cryptosporidiose.",
-   "raisonnement": "Distinguer les techniques propres à l’anguillulose de celles utilisées pour les cryptosporidies ou pour les parasites dont les œufs sont présents sur la marge anale.",
+   "contexte": "La recherche d’anguillules doit être prescrite nommément et repose sur la technique de Baermann, la coproculture parasitaire, voire une PCR. L’EPS standard ne la comprend pas, la PCR multiplex cible les protozoaires et les colorations spécifiques des oocystes concernent la cryptosporidiose.",
+   "raisonnement": "Distinguer la technique propre à l’anguillulose des examens qui ne la recherchent pas : EPS standard, PCR multiplex des protozoaires, colorations des cryptosporidies et scotch-test destiné aux œufs déposés sur la marge anale.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 31,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0066",
@@ -4249,24 +4280,24 @@
   },
   {
    "id": "172-0070",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous suivez un homme de 52 ans, transplanté rénal, pour une diarrhée aqueuse prolongée. Deux examens parasitologiques des selles standard sont négatifs. La suspicion de cryptosporidiose persiste. Quels éléments d’interprétation et de prescription sont exacts ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "interprétation non exclusive de l’EPS standard négatif",
+     "t": "EPS standard négatif n'éliminant pas le diagnostic",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L’EPS standard ne comprend pas la recherche de cryptosporidies ; sa négativité n’élimine donc pas le diagnostic."
     },
     {
      "l": "B",
-     "t": "renouvellement de la recherche spécifique si suspicion persistante",
+     "t": "prescription spécifique d’une recherche de cryptosporidies",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La recherche spécifique de cryptosporidies doit être renouvelée lorsque la suspicion clinique persiste."
+     "exp": "Vrai. La recherche de cryptosporidies doit être prescrite spécifiquement, par colorations spécifiques ou PCR, et répétée en cas de suspicion clinique."
     },
     {
      "l": "C",
@@ -4297,21 +4328,28 @@
     "libelle": "Connaître les modalités de prescription d'une recherche spécifique de cryptosporidiose"
    },
    "hors_objectifs": null,
-   "contexte": "L’EPS standard ne comprend pas la recherche de cryptosporidies. Cette recherche doit être prescrite spécifiquement et renouvelée en cas de suspicion clinique persistante. Chez le transplanté rénal, la diarrhée peut être prolongée.",
-   "raisonnement": "Le piège est de considérer deux EPS standard négatifs comme suffisants. La recherche de cryptosporidies nécessite une prescription spécifique et doit être répétée si la suspicion persiste.",
+   "contexte": "L’EPS standard ne comprend pas la recherche de cryptosporidies. Cette recherche doit être prescrite spécifiquement, par colorations spécifiques ou PCR. Chez le transplanté rénal, la cryptosporidiose donne une diarrhée prolongée.",
+   "raisonnement": "Le piège est de considérer deux EPS standard négatifs comme suffisants. La recherche de cryptosporidies n’en fait pas partie et doit être prescrite nommément.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 36,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "172-0071",
@@ -4355,7 +4393,7 @@
   },
   {
    "id": "172-0072",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un homme de 41 ans, sans antécédent, qui a constaté à deux reprises l’émission d’un fragment de ver. Il n’a ni fièvre ni douleur abdominale et son état général est conservé. L’aspect et la taille des fragments l’inquiètent. Quels caractères macroscopiques peuvent orienter vers Taenia saginata ? (une ou plusieurs réponses exactes)",
@@ -4369,10 +4407,10 @@
     },
     {
      "l": "B",
-     "t": "vers filiformes d’environ 1 cm",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Cet aspect correspond aux oxyures femelles adultes, et non aux fragments de Taenia saginata."
+     "t": "ver entier mesurant jusqu’à 10 m",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Taenia saginata est un ver rubané dont les chaînes d’anneaux atteignent jusqu’à 10 m."
     },
     {
      "l": "C",
@@ -4386,14 +4424,14 @@
      "t": "vers rosés et mobiles de 15 à 20 cm",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Cet aspect correspond à un ascaris adulte, qui peut être retrouvé dans les selles ou les vomissements."
+     "exp": "Faux. Cet aspect correspond à un ascaris adulte, retrouvé dans les selles ou les vomissements."
     },
     {
      "l": "E",
      "t": "segments de quelques dizaines de centimètres",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Des segments de quelques dizaines de centimètres peuvent être émis par un patient porteur de Taenia saginata."
+     "exp": "Vrai. Des segments de quelques dizaines de centimètres sont émis par un patient porteur de Taenia saginata."
     }
    ],
    "n_attendu": 0,
@@ -4403,21 +4441,28 @@
     "libelle": "Aspect macroscopique d'un Tænia sp"
    },
    "hors_objectifs": null,
-   "contexte": "L’examen macroscopique de Taenia saginata peut porter sur le ver entier, sur une chaîne d’anneaux ou sur un anneau isolé. Les oxyures et les ascaris ont des aspects très différents.",
-   "raisonnement": "L’aspect rubané et les dimensions des anneaux ou segments orientent vers Taenia saginata. Les vers filiformes d’environ 1 cm sont des oxyures ; les vers rosés de 15 à 20 cm sont des ascaris.",
+   "contexte": "L’examen macroscopique de Taenia saginata peut porter sur le ver entier, qui atteint jusqu’à 10 m, sur une chaîne d’anneaux ou sur un anneau isolé. Les ascaris ont un aspect très différent.",
+   "raisonnement": "L’aspect rubané, la longueur du ver et les dimensions des anneaux ou segments orientent vers Taenia saginata. Les vers rosés et mobiles de 15 à 20 cm sont des ascaris.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 38,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0073",
@@ -4660,7 +4705,7 @@
   },
   {
    "id": "172-0077",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quelles associations entre une parasitose et son traitement sont exactes ? (une ou plusieurs réponses exactes)",
@@ -4674,17 +4719,17 @@
     },
     {
      "l": "B",
-     "t": "giardiose : praziquantel en cure unique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La giardiose se traite par nitro-imidazolés ; le praziquantel en cure unique n’est pas son traitement."
+     "t": "taeniasis : praziquantel en cure unique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le taeniasis se traite par praziquantel en cure unique."
     },
     {
      "l": "C",
      "t": "ascaridiose : métronidazole pendant 7 à 10 jours",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’ascaridiose se traite par flubendazole, avec l’albendazole en alternative, et non par métronidazole pendant 7 à 10 jours."
+     "exp": "Faux. L’ascaridiose se traite par flubendazole, avec l’albendazole en alternative ; le métronidazole pendant 7 à 10 jours est l’amoebicide tissulaire de l’amoebose."
     },
     {
      "l": "D",
@@ -4708,25 +4753,32 @@
     "libelle": "Connaître les principes du traitement de la giardiose, oxyurose, Taeniasis, ascaridiose"
    },
    "hors_objectifs": null,
-   "contexte": "Les nitro-imidazolés sont utilisés dans la giardiose. Le flubendazole et l’albendazole sont les molécules des helminthoses traitées ici, avec des schémas propres à chaque parasitose.",
+   "contexte": "Les nitro-imidazolés sont utilisés dans la giardiose. Le flubendazole, avec l’albendazole en alternative, traite l’ascaridiose et l’oxyurose ; le taeniasis relève du praziquantel.",
    "raisonnement": "Chaque association doit être vérifiée dans son ensemble : parasite, molécule et éventuelle durée. Un traitement exact pour une autre parasitose rend l’association fausse.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 43,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0078",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un garçon de 6 ans pour un prurit anal nocturne avec troubles du sommeil. Une oxyurose est diagnostiquée. Sa sœur présente les mêmes symptômes et plusieurs épisodes sont déjà survenus dans la famille. Quels éléments doivent faire partie du traitement et de la prévention des récidives ? (une ou plusieurs réponses exactes)",
@@ -4761,10 +4813,10 @@
     },
     {
      "l": "E",
-     "t": "flubendazole en deux cures à 2–3 semaines d’intervalle",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le flubendazole est le traitement de première intention de l’oxyurose, en deux cures espacées de 2 à 3 semaines."
+     "t": "flubendazole en cure unique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L’oxyurose se traite par flubendazole en deux cures à 2–3 semaines d’intervalle ; la cure unique est le schéma du praziquantel dans le taeniasis."
     }
    ],
    "n_attendu": 0,
@@ -4775,13 +4827,12 @@
    },
    "hors_objectifs": null,
    "contexte": "L’oxyurose nécessite deux cures de flubendazole à 2–3 semaines d’intervalle, avec l’albendazole en alternative. Les mesures d’hygiène et le traitement de l’entourage sont obligatoires pour éviter les récidives.",
-   "raisonnement": "Le traitement médicamenteux ne suffit pas : toute la famille doit être traitée et la literie changée le jour du traitement. Le lavage à 30 °C est insuffisant ; vêtements et doudou se lavent à plus de 60 °C.",
+   "raisonnement": "Le traitement médicamenteux ne suffit pas : toute la famille doit être traitée et la literie changée le jour du traitement. Une cure unique de flubendazole est insuffisante, car il en faut deux à 2–3 semaines d’intervalle. Le lavage à 30 °C est insuffisant ; vêtements et doudou se lavent à plus de 60 °C.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -4789,7 +4840,15 @@
     "n": 44,
     "redacteur": "global.amazon.ergo-1.0"
    },
-   "melange": true
+   "melange": true,
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0079",
@@ -4925,7 +4984,7 @@
   },
   {
    "id": "172-0081",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous prenez en charge un homme de 45 ans pour une amoebose intestinale aiguë. Un traitement par métronidazole est débuté et vous ajoutez un amoebicide de contact. Le patient vous demande à quoi sert ce second médicament. Quel est son objectif principal ? (une seule réponse exacte)",
@@ -4939,7 +4998,7 @@
     },
     {
      "l": "B",
-     "t": "destruction des formes endoluminales, sources de rechutes et de contamination de l’entourage",
+     "t": "destruction des formes endoluminales",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L’amoebicide de contact détruit les formes endoluminales, sources de rechutes et de contamination de l’entourage."
@@ -4957,6 +5016,13 @@
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L’amoebicide de contact s’ajoute au métronidazole et ne le remplace pas."
+    },
+    {
+     "l": "E",
+     "t": "monothérapie de l'abcès amibien hépatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'amoebicide de contact, non absorbé, ne traite pas les formes tissulaires ; il s'associe à l'amoebicide tissulaire."
     }
    ],
    "n_attendu": 0,
@@ -4972,15 +5038,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 47,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0082",
@@ -5155,10 +5228,10 @@
   },
   {
    "id": "172-0085",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous suivez un homme de 32 ans traité pour une ascaridiose révélée par un syndrome de Löffler avec éosinophilie. Il tousse encore légèrement à l’effort. Une imagerie initiale avait montré des anomalies et un contrôle est prévu. Quels éléments doivent être évalués dans sa surveillance post-thérapeutique ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous suivez un homme de 32 ans traité pour une ascaridiose révélée par un syndrome de Löffler avec éosinophilie. Il tousse encore légèrement à l’effort. Quels éléments doivent être évalués dans sa surveillance post-thérapeutique ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -5176,10 +5249,10 @@
     },
     {
      "l": "C",
-     "t": "amélioration des images pathologiques, le cas échéant",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les images pathologiques sont contrôlées lorsqu’une imagerie initiale était anormale."
+     "t": "EPS de contrôle dès la fin du traitement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L’EPS de contrôle est réalisé 1 mois après la fin du traitement, puis répété."
     },
     {
      "l": "D",
@@ -5203,21 +5276,28 @@
     "libelle": "Connaître le principe de la surveillance post-thérapeutique des parasitoses intestinales"
    },
    "hors_objectifs": null,
-   "contexte": "La surveillance post-thérapeutique associe l’amélioration clinique et, le cas échéant, celle des images. La NFS vérifie la normalisation d’une éosinophilie ; d’autres contrôles dépendent du parasite en cause.",
-   "raisonnement": "L’ascaridiose avec éosinophilie rend la NFS pertinente, et l’imagerie anormale initiale justifie un contrôle. La recherche d’anneaux concerne Taenia saginata ; la sérologie amibienne n’est pas un examen de surveillance de l’ascaridiose.",
+   "contexte": "La surveillance post-thérapeutique associe l’amélioration clinique et, le cas échéant, celle des images. La NFS vérifie la normalisation d’une éosinophilie ; l’EPS de contrôle se fait 1 mois après la fin du traitement ; d’autres contrôles dépendent du parasite en cause.",
+   "raisonnement": "La toux résiduelle justifie le suivi clinique, et l’éosinophilie initiale rend la NFS pertinente. L’EPS de contrôle se fait 1 mois après la fin du traitement, pas dès la fin. La recherche d’anneaux concerne Taenia saginata ; la sérologie amibienne n’est pas un examen de surveillance de l’ascaridiose.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-apprentissage",
     "n": 51,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0086",
@@ -5287,7 +5367,7 @@
   },
   {
    "id": "172-0087",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un garçon de 5 ans pour un prurit anal nocturne avec troubles du sommeil. Sa sœur présente les mêmes symptômes. Le diagnostic d’oxyurose est retenu et un traitement par flubendazole est prescrit. Quelles mesures associez-vous à ce traitement ? (une ou plusieurs réponses exactes)",
@@ -5311,7 +5391,7 @@
      "t": "changement de toute la literie le jour du traitement",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Toute la literie doit être changée le jour du traitement et lavée à plus de 60 °C ; il faut aussi aspirer autour du lit."
+     "exp": "Vrai. Toute la literie doit être changée le jour du traitement et lavée à 60 °C ; il faut aussi aspirer autour du lit."
     },
     {
      "l": "D",
@@ -5322,10 +5402,10 @@
     },
     {
      "l": "E",
-     "t": "lavage des mains limité à la sortie des toilettes",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le lavage des mains doit avoir lieu avant chaque repas et après chaque passage aux toilettes."
+     "t": "port d’un pyjama",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le port d’un pyjama fait partie des mesures associées pour éviter les récidives."
     }
    ],
    "n_attendu": 0,
@@ -5336,27 +5416,34 @@
    },
    "hors_objectifs": null,
    "contexte": "L’oxyurose nécessite deux cures de flubendazole à 2–3 semaines d’intervalle, associées à des mesures de prévention obligatoires. Le traitement simultané de toute la famille et la décontamination de l’environnement domestique évitent les récidives.",
-   "raisonnement": "Les pièges portent sur le seuil de lavage et sur les moments du lavage des mains. Le caractère familial de l’infestation impose de ne pas limiter la prise en charge à l’enfant symptomatique.",
+   "raisonnement": "Le piège porte sur le seuil de température du lavage. Le caractère familial de l’infestation impose de ne pas limiter la prise en charge à l’enfant symptomatique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-entrainement-claude",
     "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0088",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": null,
-   "enonce": "Vous devez prescrire une recherche d’anguillules ou de cryptosporidies dans les selles. Quels sont les 2 examens dont le libellé doit nommément mentionner le parasite recherché ?",
+   "enonce": "Vous suspectez une anguillulose ou une cryptosporidiose. Quels sont les 2 libellés de prescription adaptés ?",
    "propositions": [
     {
      "l": "A",
@@ -5367,7 +5454,7 @@
     },
     {
      "l": "B",
-     "t": "EPS avec technique de Baermann",
+     "t": "EPS avec recherche d'anguillules",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. La recherche d’anguillules doit être demandée nommément, notamment par un EPS avec technique de Baermann."
@@ -5407,15 +5494,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-entrainement-claude",
     "n": 3,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "172-0089",
@@ -5685,7 +5779,7 @@
    "id": "172-0093",
    "v": 1,
    "type": "QROC",
-   "dossier": "172-D01",
+   "dossier": null,
    "enonce": "L’enfant va mieux sur le plan digestif. Vous revenez sur l’épisode respiratoire initial, associant toux, dyspnée transitoire et éosinophilie, qui a duré environ deux semaines. Comment appelle-t-on ce syndrome ? (réponse attendue en un à cinq mots, sans abréviation)",
    "propositions": [],
    "n_attendu": 0,
@@ -5714,10 +5808,19 @@
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
-    "serie": "172-entrainement-claude",
+    "serie": "172-entrainement-claude-retiree",
     "n": 8,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "retiree": true,
+   "historique": [
+    {
+     "v": 1,
+     "date": "2026-12-10",
+     "motif": "retrait",
+     "note": "Question réécrite dans sa série : retirée du dossier 172-D01."
+    }
+   ]
   },
   {
    "id": "172-0094",
@@ -5787,31 +5890,31 @@
   },
   {
    "id": "172-0095",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "172-D02",
-   "enonce": "Quels éléments du tableau sont compatibles avec une amoebose intestinale aiguë typique ? (une ou plusieurs réponses exactes)",
+   "enonce": "Quels éléments sont compatibles avec une amoebose intestinale aiguë typique ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
      "t": "diarrhée afécale glairo-sanglante",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La forme typique réalise un syndrome dysentérique avec diarrhée afécale, glaires et sang, souvent 10 à 15 selles par jour."
+     "exp": "Vrai. La forme typique réalise un syndrome dysentérique avec diarrhée afécale, glaires et sang, de 10 à 15 selles par jour."
     },
     {
      "l": "B",
-     "t": "épreintes et ténesme",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les épreintes et le ténesme font partie du syndrome dysentérique de l’amoebose intestinale aiguë."
+     "t": "fièvre en plateau à 39–40 °C",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L’amoebose intestinale aiguë typique est en général apyrétique ; une fièvre précoce, constante, en plateau à 39–40 °C caractérise l’amoebose hépatique."
     },
     {
      "l": "C",
-     "t": "absence de fièvre",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L’amoebose intestinale aiguë typique est généralement apyrétique, contrairement à l’amoebose hépatique."
+     "t": "douleur de l’hypocondre droit irradiant à l’épaule",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cette douleur est celle de l’amoebose hépatique ; dans la forme intestinale, l’abdomen est sensible surtout dans les fosses iliaques."
     },
     {
      "l": "D",
@@ -5825,7 +5928,7 @@
      "t": "début progressif sur plusieurs semaines",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’amoebose intestinale aiguë typique a un début brutal ; le début progressif caractérise plutôt l’amoebose hépatique."
+     "exp": "Faux. L’amoebose intestinale aiguë typique a un début brutal ; le début progressif caractérise l’amoebose hépatique."
     }
    ],
    "n_attendu": 0,
@@ -5835,42 +5938,49 @@
     "libelle": "Connaître les manifestations cliniques associées à l'amoebose intestinale et hépatique"
    },
    "hors_objectifs": null,
-   "contexte": "L’amoebose intestinale aiguë typique associe un début brutal, une dysenterie afécale glairo-sanglante, des épreintes et un ténesme. La fièvre est généralement absente et l’état général est initialement conservé. L’atteinte hépatique se distingue par sa fièvre constante et son hépatomégalie douloureuse.",
-   "raisonnement": "La question oppose les deux localisations de l’amoebose. Les signes hépatiques et le mode de début progressif sont des distracteurs empruntés à l’abcès amibien du foie.",
+   "contexte": "L’amoebose intestinale aiguë typique associe un début brutal, une dysenterie afécale glairo-sanglante, des épreintes et un ténesme. La fièvre est généralement absente, l’abdomen est sensible surtout dans les fosses iliaques et il n’y a pas d’hépatomégalie. L’atteinte hépatique se distingue par un début progressif, une fièvre constante en plateau, une douleur de l’hypocondre droit et une hépatomégalie douloureuse.",
+   "raisonnement": "La question oppose les deux localisations de l’amoebose. Tous les distracteurs sont empruntés à l’abcès amibien du foie : fièvre en plateau, douleur de l’hypocondre droit irradiant à l’épaule, hépatomégalie douloureuse et début progressif.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-entrainement-claude",
     "n": 10,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0096",
-   "v": 1,
+   "v": 2,
    "type": "QRPL",
    "dossier": "172-D02",
-   "enonce": "Des formes hématophages d’Entamoeba histolytica sont identifiées sur l’EPS, mais le patient n’a pas pris de traitement. Trois semaines plus tard, il revient avec une fièvre en plateau à 39,5 °C, une altération de l’état général et une douleur de l’hypocondre droit irradiant à l’épaule. L’examen retrouve une hépatomégalie lisse, douloureuse à l’ébranlement. Quels sont les 5 éléments de votre prise en charge diagnostique et thérapeutique ?",
+   "enonce": "... Quels sont les 4 éléments de votre prise en charge diagnostique et thérapeutique ?",
    "propositions": [
     {
      "l": "A",
-     "t": "échographie hépatique",
+     "t": "échographie et/ou TDM hépatique",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L’échographie recherche l’abcès amibien hépatique, qui apparaît hypo- ou anéchogène."
     },
     {
      "l": "B",
-     "t": "TDM abdominale",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La TDM peut montrer l’abcès sous la forme d’une image hypodense et participe au diagnostic avec l’échographie."
+     "t": "ponction diagnostique systématique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La ponction de l'abcès a habituellement peu d'intérêt diagnostique."
     },
     {
      "l": "C",
@@ -5943,7 +6053,7 @@
      "exp": "Faux. L’amoebose hépatique réalise un abcès sévère dont l’évolution est toujours défavorable sans traitement."
     }
    ],
-   "n_attendu": 5,
+   "n_attendu": 4,
    "objectif": {
     "code": "OIC-172-09",
     "rang": "B",
@@ -5956,29 +6066,36 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-entrainement-claude",
     "n": 11,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0097",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "172-D02",
    "enonce": "L’imagerie confirme un abcès amibien hépatique. La sérologie amibienne est négative à l’admission, alors que la suspicion clinique, épidémiologique et radiologique est forte. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "sérologie à refaire 7–10 jours plus tard",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une sérologie amibienne négative doit être contrôlée 7–10 jours plus tard."
+     "t": "sérologie à refaire 48 heures plus tard",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une sérologie amibienne négative se contrôle 7–10 jours plus tard, et non à 48 heures."
     },
     {
      "l": "B",
@@ -5989,17 +6106,17 @@
     },
     {
      "l": "C",
-     "t": "ponction réservée aux abcès volumineux peu améliorés",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La ponction évacuatrice concerne les abcès volumineux ne régressant pas suffisamment sous traitement médical."
+     "t": "ponction évacuatrice en première intention",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le traitement est d’abord médical ; la ponction évacuatrice est réservée aux abcès volumineux ne régressant pas suffisamment sous ce traitement."
     },
     {
      "l": "D",
      "t": "ponction de chaque abcès à visée diagnostique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La ponction a habituellement peu d’intérêt diagnostique et n’est pas réalisée pour chaque abcès ; elle est réservée à certaines situations volumineuses et insuffisamment améliorées."
+     "exp": "Faux. La ponction a habituellement peu d’intérêt diagnostique et n’est pas réalisée pour chaque abcès ; elle est réservée aux abcès volumineux insuffisamment améliorés."
     },
     {
      "l": "E",
@@ -6017,20 +6134,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La sérologie amibienne peut être négative au début d’une amoebose hépatique. Elle doit alors être répétée après 7–10 jours, sans retarder le traitement en cas de forte suspicion. La ponction évacuatrice n’est indiquée que pour un abcès volumineux ne régressant pas suffisamment.",
-   "raisonnement": "Les deux pièges sont l’attente d’une séroconversion avant de traiter et la ponction diagnostique systématique. Le raisonnement doit rester guidé par la forte probabilité clinique et radiologique.",
+   "raisonnement": "Les pièges sont l’attente d’une séroconversion avant de traiter, un délai de contrôle sérologique trop court et la ponction systématique, diagnostique ou évacuatrice. Le raisonnement doit rester guidé par la forte probabilité clinique et radiologique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-entrainement-claude",
     "n": 12,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "172-0098",
@@ -6051,7 +6175,7 @@
      "t": "sérologie amibienne à un mois",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La sérologie n’est pas l’examen de surveillance parasitologique de référence ; une sérologie initialement négative est contrôlée après 7–10 jours."
+     "exp": "Faux. La surveillance post-thérapeutique repose sur la clinique, l'imagerie le cas échéant et l'EPS de contrôle à 1 mois ; le contrôle de sérologie à 7–10 jours concerne une sérologie initialement négative au diagnostic."
     },
     {
      "l": "C",
@@ -6089,7 +6213,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -6100,18 +6223,19 @@
   },
   {
    "id": "172-0099",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": "172-D03",
    "enonce": "Quel est le parasite le plus probablement en cause ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "Strongyloides stercoralis",
-     "strongyloides stercoralis"
+     "anguillule"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "anguillulose"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -6126,15 +6250,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "172-entrainement-claude",
     "n": 14,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "172-0100",
@@ -6255,7 +6386,7 @@
    "id": "172-0101",
    "v": 1,
    "type": "QROC",
-   "dossier": "172-D03",
+   "dossier": null,
    "enonce": "Vous décidez de prescrire un examen parasitologique des selles avec recherche d’anguillules. Quelle technique utilisez-vous pour rechercher les larves ? (réponse attendue en un à cinq mots, sans abréviation)",
    "propositions": [],
    "n_attendu": 0,
@@ -6284,10 +6415,19 @@
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
-    "serie": "172-entrainement-claude",
+    "serie": "172-entrainement-claude-retiree",
     "n": 16,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "retiree": true,
+   "historique": [
+    {
+     "v": 1,
+     "date": "2026-12-10",
+     "motif": "retrait",
+     "note": "Question réécrite dans sa série : retirée du dossier 172-D03."
+    }
+   ]
   },
   {
    "id": "172-0102",
@@ -6337,10 +6477,9 @@
    "type": "TCS",
    "dossier": "172-D04",
    "enonce": "",
-   "propositions": [],
    "n_attendu": 0,
    "tcs": {
-    "hypothese": "prescrire un examen parasitologique des selles à trois reprises",
+    "hypothese": "compléter par deux autres EPS à 2–3 jours d'intervalle",
     "information": "Un premier EPS réalisé la veille est revenu négatif",
     "echelle": "examen",
     "panel": [
@@ -6358,13 +6497,12 @@
    },
    "hors_objectifs": null,
    "contexte": "L’EPS est réalisé trois fois, à 2–3 jours d’intervalle, pour le diagnostic des parasitoses intestinales. Un premier examen négatif ne remet pas en cause l’intérêt de compléter la série lorsque la suspicion clinique persiste.",
-   "raisonnement": "L’utilité de la prescription augmente modérément : le résultat négatif ne la rend pas moins indiquée et souligne l’intérêt de répéter les prélèvements. La clinique orientait toutefois déjà vers cette stratégie.",
+   "raisonnement": "L'EPS se réalise trois fois à 2–3 jours d'intervalle : un premier examen isolé négatif ne suffit pas et renforce l'utilité de compléter la série.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -6412,6 +6550,84 @@
    "origine": {
     "serie": "172-entrainement-claude",
     "n": 19,
+    "redacteur": "global.amazon.ergo-1.0"
+   }
+  },
+  {
+   "id": "172-0105",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "172-D01",
+   "enonce": "L'enfant va mieux sur le plan digestif. Vous revenez sur l'épisode respiratoire initial, associant toux, dyspnée transitoire de résolution spontanée et éosinophilie. Comment appelle-t-on ce syndrome ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "syndrome de Löffler",
+     "syndrome de Loeffler"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-172-04",
+    "rang": "A",
+    "libelle": "Connaître les manifestations cliniques associées aux parasitoses intestinales (hors amoebose)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Le syndrome de Löffler correspond à la phase d’invasion de certaines helminthoses. Il associe toux, dyspnée et éosinophilie, avec une résolution spontanée en 2–3 semaines. Il est plus fréquent dans l’ascaridiose que dans l’anguillulose.",
+   "raisonnement": "La réponse attendue est le nom du syndrome respiratoire, et non celui du parasite. La durée d’évolution et l’association à une éosinophilie sont caractéristiques.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "172-entrainement-claude",
+    "n": 8,
+    "redacteur": "global.amazon.ergo-1.0"
+   }
+  },
+  {
+   "id": "172-0106",
+   "v": 1,
+   "type": "QROC",
+   "dossier": "172-D03",
+   "enonce": "Vous prescrivez un « EPS avec recherche d'anguillules ». Quelle technique, pouvant figurer nommément dans le libellé de la prescription, recherche les larves ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "technique de Baermann",
+     "Baermann"
+    ],
+    "acceptables": [
+     "coproculture parasitaire"
+    ],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-172-11",
+    "rang": "B",
+    "libelle": "Connaître les modalités de prescription d'une recherche spécifique d'anguillulose"
+   },
+   "hors_objectifs": null,
+   "contexte": "La technique de Baermann recherche les larves d’anguillules dans les selles. La coproculture parasitaire et la PCR peuvent également être utilisées. La prescription doit nommément mentionner la recherche d’anguillules.",
+   "raisonnement": "La réponse attendue est la technique spécifique, et non l’EPS standard. La répétition des prélèvements reste nécessaire en raison de l’émission discontinue des larves.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "entrainement",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "172-entrainement-claude",
+    "n": 16,
     "redacteur": "global.amazon.ergo-1.0"
    }
   }

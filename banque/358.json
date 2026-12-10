@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "358",
  "titre": "Pancréatite aiguë",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -2026,7 +2026,7 @@
   },
   {
    "id": "358-0032",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous accueillez aux urgences un patient présentant une pancréatite aiguë. Parmi les éléments suivants, lesquels recherchez-vous dès l'admission pour évaluer la gravité immédiate ? (une ou plusieurs réponses exactes)",
@@ -2054,17 +2054,17 @@
     },
     {
      "l": "D",
-     "t": "taux de lipasémie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le taux de lipase n'est pas corrélé à la gravité et n'a aucune valeur pronostique."
+     "t": "hypoxie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypoxie, signe de détresse respiratoire, est à rechercher dès l'admission."
     },
     {
      "l": "E",
-     "t": "lithiase vésiculaire à l'échographie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'échographie a un objectif étiologique uniquement, pas de gravité."
+     "t": "oligurie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'oligurie ou l'anurie traduit une insuffisance rénale aiguë, défaillance d'organe à rechercher dès l'admission."
     }
    ],
    "n_attendu": 0,
@@ -2075,12 +2075,12 @@
    },
    "hors_objectifs": null,
    "contexte": "À l'admission, on recherche signes de choc, hypoxie, oligurie/anurie, SRIS, défaillances d'organes et terrain (antécédents à risque de décompensation, obésité = facteur de risque indépendant de gravité).",
-   "raisonnement": "Séparer ce qui évalue la gravité (clinique, terrain) de ce qui n'a pas de valeur pronostique (taux de lipase) ou qui est étiologique (échographie).",
+   "raisonnement": "Recenser tout ce qui évalue la gravité dès l'admission : défaillances d'organes (choc, hypoxie, oligurie), SRIS et terrain.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -2090,7 +2090,15 @@
     "serie": "358-apprentissage",
     "n": 4,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "358-0033",
@@ -2661,7 +2669,7 @@
      "t": "réascension de la lipasémie",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La lipase n'a pas de valeur pronostique ni de rôle dans le diagnostic d'infection de nécrose."
+     "exp": "Faux. La lipase ne fait pas partie des signes d'infection de nécrose (fièvre, SRIS, majoration de la CRP, bulles d'air au scanner) ; son taux n'a aucune valeur pronostique."
     },
     {
      "l": "D",
@@ -2692,7 +2700,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2703,31 +2710,31 @@
   },
   {
    "id": "358-0043",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Une femme de 60 ans est hospitalisée en réanimation, ventilée, avec un cathéter veineux central, pour une pancréatite aiguë sévère. Elle devient fébrile. Avant de conclure à une infection de nécrose, quels prélèvements réalisez-vous pour rechercher une autre infection ? (une ou plusieurs réponses exactes)",
+   "enonce": "Une femme de 60 ans est hospitalisée en réanimation, ventilée, avec un cathéter veineux central, pour une pancréatite aiguë sévère. Elle devient fébrile. Avant de conclure à une infection de nécrose, quel prélèvement réalisez-vous pour rechercher une autre infection ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "examen cytobactériologique des urines",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'infection urinaire est un diagnostic différentiel de l'infection de nécrose."
+     "exp": "Vrai. L'infection urinaire est un diagnostic différentiel de l'infection de nécrose, recherché par l'ECBU dans le cadre des prélèvements multisites."
     },
     {
      "l": "B",
-     "t": "écouvillon de cathéter",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'infection de cathéter est un diagnostic différentiel."
+     "t": "ponction-drainage de la coulée de nécrose",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle documente l'infection de nécrose elle-même ; les autres infections se recherchent par ECBU, écouvillon de cathéter et prélèvement pulmonaire."
     },
     {
      "l": "C",
-     "t": "prélèvement pulmonaire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La pneumopathie est un diagnostic différentiel de l'infection de nécrose."
+     "t": "dosage de la lipasémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La lipase sert au diagnostic positif de pancréatite et ne recherche aucune infection."
     },
     {
      "l": "D",
@@ -2744,7 +2751,7 @@
      "exp": "Faux. Elle ne fait pas partie des prélèvements multisites recommandés dans ce contexte."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 1,
    "objectif": {
     "code": "OIC-358-05",
     "rang": "B",
@@ -2752,20 +2759,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les diagnostics différentiels de l'infection de nécrose sont les autres infections : bactériémie, infection de cathéter, pneumopathie, infection urinaire. On fait des prélèvements multisites dès la phase initiale (ECBU, écouvillon de cathéter, prélèvement pulmonaire).",
-   "raisonnement": "Une fièvre en réanimation n'est pas forcément une infection de nécrose : les autres sources (urinaire, cathéter, pulmonaire) sont à documenter.",
+   "raisonnement": "Une fièvre en réanimation n'est pas forcément une infection de nécrose : les autres sources (urinaire, cathéter, pulmonaire) sont à documenter par des prélèvements multisites, distincts de la ponction de la coulée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "358-apprentissage",
     "n": 15,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "358-0044",
@@ -3082,7 +3096,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous voyez aux urgences à la 12e heure un homme de 49 ans pour une pancréatite aiguë typique (lipasémie à 25 N), sans doute diagnostique, hémodynamiquement stable. Votre interne souhaite un scanner pour évaluer la gravité. À quel moment le programmez-vous ? (une seule réponse exacte)",
+   "enonce": "Vous voyez aux urgences à la 12e heure de la douleur un homme de 49 ans pour une pancréatite aiguë typique (lipasémie à 25 N), sans doute diagnostique, hémodynamiquement stable. Votre interne souhaite un scanner pour évaluer la gravité. À quel moment, compté depuis le début de la douleur, le programmez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -3117,7 +3131,7 @@
      "t": "à 7 jours",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Trop tardif pour l'évaluation initiale de la gravité."
+     "exp": "Faux. Le scanner d'évaluation de la gravité se fait vers 72 h après le début de la douleur ; le score CTSI se calcule à 72 h."
     }
    ],
    "n_attendu": 0,
@@ -3134,7 +3148,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3148,8 +3161,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Quel est le seuil de CRP, dosée à 48 heures, défini comme critère de gravité d'une pancréatite aiguë (en mg/L) ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Quel est le seuil de CRP, dosée à 48 heures, défini comme critère de gravité d'une pancréatite aiguë ? (réponse attendue : une valeur numérique, en mg/L)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3359,31 +3371,31 @@
   },
   {
    "id": "358-0054",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous relisez le scanner abdomino-pelvien injecté d'une femme de 71 ans hospitalisée pour une pancréatite aiguë grave d'origine biliaire, avec insuffisance rénale aiguë. L'examen a été réalisé après dosage de la créatinine. Parmi les éléments suivants, lesquels sont attendus sur ce scanner ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous relisez le scanner abdomino-pelvien injecté réalisé à J3 d'une femme de 71 ans hospitalisée pour une pancréatite aiguë grave d'origine biliaire. L'examen a été réalisé après dosage de la créatinine. Parmi les anomalies suivantes, laquelle traduit une forme nécrosante ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "nécrose pancréatique de 25 à 50 %",
+     "t": "défaut de rehaussement pancréatique au temps précoce",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Dans une pancréatite grave, la nécrose se traduit par un défaut de rehaussement du parenchyme."
+     "exp": "Vrai. La nécrose pancréatique se manifeste par un défaut de rehaussement au temps précoce."
     },
     {
      "l": "B",
-     "t": "collections de nécrose péripancréatiques",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les collections de nécrose sont recherchées au scanner dans les formes graves."
+     "t": "élargissement pancréatique diffus",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'élargissement pancréatique est un critère d'inflammation dans le score CTSI ; la nécrose se traduit par un défaut de rehaussement."
     },
     {
      "l": "C",
-     "t": "extension des collections vers le hile hépatique et le mésentère",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les collections de nécrose peuvent s'étendre vers les fascias périrénaux, le hile hépatique et en avant dans le mésentère."
+     "t": "infiltration de la graisse péripancréatique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'infiltration de la graisse péripancréatique est un critère d'inflammation dans le score CTSI, distinct de la nécrose, qui se traduit par un défaut de rehaussement."
     },
     {
      "l": "D",
@@ -3397,10 +3409,10 @@
      "t": "bulles d'air dans les coulées de nécrose",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les bulles d'air traduisent une infection de nécrose, rare avant J10–15 et inconstante."
+     "exp": "Faux. Les bulles d'air dans les coulées de nécrose traduisent une infection de nécrose, rare avant J10–15 et inconstante ; elles ne sont pas attendues à J3."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 1,
    "objectif": {
     "code": "OIC-358-09",
     "rang": "B",
@@ -3408,20 +3420,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le scanner abdomino-pelvien injecté évalue la gravité. Il recherche une nécrose pancréatique ou péripancréatique (défaut de rehaussement) et des collections de nécrose, ainsi que des complications (ascite, épanchement pleural, hémorragie, perforation).",
-   "raisonnement": "Il faut décrire une PA grave nécrosante : défaut de rehaussement et collections. Les bulles d'air signent l'infection, complication secondaire.",
+   "raisonnement": "La nécrose se traduit par un défaut de rehaussement au temps précoce. L'élargissement pancréatique et l'infiltration de la graisse relèvent de l'inflammation dans le score CTSI ; les bulles d'air signent l'infection, complication secondaire.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "358-apprentissage",
     "n": 26,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "358-0055",
@@ -3557,17 +3576,17 @@
   },
   {
    "id": "358-0057",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez aux urgences une femme de 63 ans, tabagique, pour une douleur épigastrique transfixiante avec une lipasémie à 12 N. Elle a perdu 20 kg en 6 mois après une chirurgie bariatrique. Quels éléments de ce dossier orientent vers une origine biliaire ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez aux urgences une femme de 63 ans, multipare, pour une douleur épigastrique transfixiante avec une lipasémie à 12 N et des ALAT à 15 N. Elle a perdu 20 kg en 6 mois après une chirurgie bariatrique. Quels éléments de ce dossier orientent vers une origine biliaire ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
      "t": "sexe féminin",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La PA biliaire touche surtout la femme."
+     "exp": "Vrai. La PA biliaire touche surtout la femme, la PA alcoolique surtout l'homme."
     },
     {
      "l": "B",
@@ -3585,17 +3604,17 @@
     },
     {
      "l": "D",
-     "t": "tabagisme",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le tabac est un co-facteur de survenue et de sévérité de la PA alcoolique."
+     "t": "multiparité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La multiparité fait partie du terrain de la PA biliaire, comme la grossesse et le surpoids."
     },
     {
      "l": "E",
-     "t": "irradiation dorsale de la douleur",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'irradiation dorsale transfixiante est typique de toute douleur pancréatique et n'oriente pas vers la cause."
+     "t": "ALAT à 15 fois la normale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un pic précoce des transaminases, souvent supérieur à 10 N, traduit une migration lithiasique dans la voie biliaire principale."
     }
    ],
    "n_attendu": 0,
@@ -3605,21 +3624,28 @@
     "libelle": "Savoir identifier les deux principales causes de pancréatite aiguë"
    },
    "hors_objectifs": null,
-   "contexte": "La PA biliaire survient chez la femme de plus de 50 ans, avec surpoids ou variations pondérales (chirurgie bariatrique), grossesse, multiparité. La PA alcoolique concerne l'homme de 40–50 ans avec éthylisme chronique ; le tabac est un co-facteur.",
-   "raisonnement": "Trier les éléments de terrain spécifiques de la cause biliaire et écarter les signes communs à toute PA ou propres à l'alcool.",
+   "contexte": "La PA biliaire survient chez la femme de plus de 50 ans, avec surpoids ou variations pondérales (chirurgie bariatrique), grossesse, multiparité. Un pic précoce des transaminases, souvent > 10 N, traduit une migration lithiasique. La PA alcoolique concerne l'homme de 40–50 ans avec éthylisme chronique.",
+   "raisonnement": "Passer en revue le terrain (sexe, âge, variations pondérales, multiparité) et la biologie (pic de transaminases) : chaque élément est à confronter au profil de la PA biliaire et à celui de la PA alcoolique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "358-apprentissage",
     "n": 29,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "358-0058",
@@ -3757,7 +3783,7 @@
      "t": "IgG4",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elles évoquent une PA auto-immune, cause rare, sans urgence à les doser d'emblée."
+     "exp": "Faux. Les IgG4 peuvent être élevées dans la PA auto-immune, mais seuls les triglycérides et la calcémie sont à doser d'emblée."
     },
     {
      "l": "D",
@@ -3788,7 +3814,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -4340,31 +4365,31 @@
   },
   {
    "id": "358-0070",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous êtes appelé en soins intensifs pour un homme de 60 ans, hospitalisé depuis 18 jours pour une pancréatite aiguë nécrosante sévère. Il présente une fièvre à 39,5 °C, une hypotension persistant malgré le remplissage (choc septique) et une majoration de la CRP. Le scanner montre des bulles d'air dans une coulée de nécrose. Quelles mesures décidez-vous ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes appelé en soins intensifs pour un homme de 60 ans, hospitalisé depuis 18 jours pour une pancréatite aiguë nécrosante sévère. Il présente une fièvre à 39,5 °C, une hypotension persistant malgré le remplissage (choc septique) et une majoration de la CRP. Le scanner montre des bulles d'air dans une coulée de nécrose. Quelle mesure permet à la fois la documentation bactériologique et le traitement de l'infection de nécrose ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "ponction-drainage de la coulée de nécrose",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La suspicion d'infection impose une ponction-drainage (percutanée radioguidée ou endoscopique) pour documentation et traitement."
+     "exp": "Vrai. La ponction-drainage, percutanée radioguidée ou endoscopique, assure à la fois la documentation bactériologique et le traitement."
     },
     {
      "l": "B",
      "t": "antibiothérapie probabiliste à large spectre avant les résultats",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. En cas de choc septique, l'antibiothérapie probabiliste à large spectre précède les résultats bactériologiques."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est indiquée ici en raison du choc septique mais n'apporte aucune documentation ; c'est la ponction-drainage qui documente et traite."
     },
     {
      "l": "C",
      "t": "hémocultures",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'antibiothérapie est ensuite adaptée à la ponction et aux hémocultures."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elles servent à adapter l'antibiothérapie mais ne traitent pas la coulée ; c'est la ponction-drainage qui documente et traite."
     },
     {
      "l": "D",
@@ -4381,7 +4406,7 @@
      "exp": "Faux. L'infection de nécrose avec choc septique impose un traitement immédiat."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 1,
    "objectif": {
     "code": "OIC-358-14",
     "rang": "B",
@@ -4389,20 +4414,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Infection de nécrose : ponction-drainage, antibiothérapie adaptée à la ponction et aux hémocultures, probabiliste à large spectre avant les résultats si sepsis sévère ou choc septique. Nécrosectomie chirurgicale en dernier recours.",
-   "raisonnement": "Drainer et traiter, sans geste chirurgical d'emblée ni abstention.",
+   "raisonnement": "La ponction-drainage est la seule mesure qui documente et traite à la fois. L'antibiothérapie probabiliste, justifiée par le choc septique, ne documente pas, les hémocultures ne traitent pas, et la chirurgie reste un dernier recours.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "358-apprentissage",
     "n": 42,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "358-0071",
@@ -4618,7 +4650,7 @@
   },
   {
    "id": "358-0075",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous revoyez en consultation une femme de 50 ans, 6 semaines après une pancréatite aiguë alcoolique nécrosante. Elle a des douleurs épigastriques progressives. Le scanner montre une collection de 7 cm de la loge pancréatique, compatible avec une complication tardive. Quelles complications de cette collection sont à craindre ? (une ou plusieurs réponses exactes)",
@@ -4642,14 +4674,14 @@
      "t": "compression des voies biliaires",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La compression des voies biliaires, du duodénum ou des vaisseaux est une complication."
+     "exp": "Vrai. La compression des voies biliaires est une complication de la collection."
     },
     {
      "l": "D",
-     "t": "lithiase de la voie biliaire principale",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Ce n'est pas une complication de la collection."
+     "t": "compression du duodénum",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La collection peut comprimer le duodénum, comme les voies biliaires et les vaisseaux."
     },
     {
      "l": "E",
@@ -4667,20 +4699,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pseudokyste et collection nécrotique organisée sont symptomatiques (douleurs) ou non. Complications : rupture, hémorragie, compression (voies biliaires, duodénum, vaisseaux). Régression spontanée du pseudokyste dans moins de 50 % des cas.",
-   "raisonnement": "Retenir la triade rupture, hémorragie, compression.",
+   "raisonnement": "Retenir rupture, hémorragie et compression des organes de voisinage (voies biliaires, duodénum, vaisseaux), sans confondre avec un diagnostic différentiel de la PA.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "358-apprentissage",
     "n": 47,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "358-0076",
@@ -4816,7 +4855,7 @@
   },
   {
    "id": "358-0078",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les éléments suivants, lesquels caractérisent la douleur d'une pancréatite aiguë ? (une ou plusieurs réponses exactes)",
@@ -4837,10 +4876,10 @@
     },
     {
      "l": "C",
-     "t": "installation progressive sur plusieurs jours",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'installation est rapide, avec une intensité maximale en quelques heures."
+     "t": "intensité maximale en quelques heures",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'installation est rapide, avec une intensité maximale en quelques heures."
     },
     {
      "l": "D",
@@ -4865,20 +4904,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La douleur pancréatique est présente dans plus de 90 % des cas. Elle est épigastrique, d'installation rapide, très intense, à irradiation dorsale transfixiante. Elle s'accompagne d'une inhibition de l'inspiration et d'une position en chien de fusil.",
-   "raisonnement": "Reconnaître le tableau typique : épigastrique, rapide, transfixiant. Les pièges sont le siège de l'hypochondre droit (évoquant plutôt une autre origine) et l'installation lente.",
+   "raisonnement": "Reconnaître le tableau typique : épigastrique, rapide, transfixiant. Le piège est le siège dans l'hypochondre droit, qui évoque plutôt une autre origine.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "358-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "358-0079",
@@ -5053,7 +5099,7 @@
   },
   {
    "id": "358-0082",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "358-D01",
    "enonce": "Le scanner confirme une pancréatite aiguë œdémateuse sans nécrose. L'échographie abdominale ne montre ni lithiase vésiculaire ni dilatation de la voie biliaire principale. Vous débutez le bilan étiologique. Quels examens biologiques demandez-vous d'emblée ? (une ou plusieurs réponses exactes)",
@@ -5074,10 +5120,10 @@
     },
     {
      "l": "C",
-     "t": "hémocultures",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les hémocultures précèdent l'antibiothérapie probabiliste en cas d'angiocholite ; ce n'est pas un examen étiologique de la pancréatite."
+     "t": "bilirubine et PAL",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une élévation des marqueurs de cholestase est un argument en faveur d'une origine biliaire, que l'échographie, peu sensible pour la lithiase de la voie biliaire principale, n'écarte pas."
     },
     {
      "l": "D",
@@ -5102,20 +5148,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le bilan étiologique recherche d'abord la cause biliaire (échographie, transaminases, cholestase) et l'alcool. Triglycérides (> 10 mmol/L) et calcémie (> 3 mmol/L) sont à doser dès l'admission, car ces anomalies disparaissent rapidement. Les marqueurs de gravité (CRP) n'ont pas de rôle étiologique.",
-   "raisonnement": "Ne pas confondre bilan de cause et bilan de gravité. Les dosages qui s'effacent vite (triglycérides, transaminases) se demandent sans attendre.",
+   "raisonnement": "Ne pas confondre bilan de cause et bilan de gravité. Les dosages qui s'effacent vite (triglycérides, transaminases) se demandent sans attendre, et une échographie normale n'écarte pas la cause biliaire.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "358-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "358-0083",
@@ -5388,7 +5441,7 @@
   },
   {
    "id": "358-0087",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "358-D02",
    "enonce": "La sphinctérotomie endoscopique est réalisée avec extraction de calculs cholédociens. Deux jours plus tard, la patiente est apyrétique, la douleur et les vomissements ont disparu et aucun critère de gravité n'est apparu : la pancréatite est non sévère. Quelles sont les mesures à mettre en œuvre ? (une ou plusieurs réponses exactes)",
@@ -5409,10 +5462,10 @@
     },
     {
      "l": "C",
-     "t": "antibioprophylaxie de l'infection de nécrose",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il n'y a pas d'antibioprophylaxie de l'infection de nécrose."
+     "t": "hydratation par cristalloïdes",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les cristalloïdes, adaptés à la diurèse et au ionogramme, font partie du traitement symptomatique de la pancréatite non sévère."
     },
     {
      "l": "D",
@@ -5436,21 +5489,28 @@
     "libelle": "Connaître la prise en charge étiologique : connaître les principes de prise en charge d'une pancréatite biliaire"
    },
    "hors_objectifs": null,
-   "contexte": "Dans la pancréatite biliaire non sévère, la cholécystectomie systématique est faite dans la même hospitalisation, avant la reprise alimentaire le plus souvent. Elle est différée (souvent 3 à 6 semaines) si la pancréatite est sévère. Le traitement symptomatique comprend la prévention thromboembolique et une surveillance quotidienne.",
-   "raisonnement": "La sévérité décide du délai de cholécystectomie : même hospitalisation si non sévère, différée si sévère. Ne pas ajouter d'antibioprophylaxie.",
+   "contexte": "Dans la pancréatite biliaire non sévère, la cholécystectomie systématique est faite dans la même hospitalisation, avant la reprise alimentaire le plus souvent. Elle est différée (souvent 3 à 6 semaines) si la pancréatite est sévère. Le traitement symptomatique comprend l'hydratation par cristalloïdes, la prévention thromboembolique et une surveillance quotidienne.",
+   "raisonnement": "La sévérité décide du délai de cholécystectomie : même hospitalisation si non sévère, différée si sévère. Le traitement symptomatique de la forme non sévère se poursuit en parallèle.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "358-entrainement-claude",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "358-0088",
@@ -5649,7 +5709,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": "358-D04",
-   "enonce": "À l'examen complet, la pression artérielle est à 82/45 mmHg avec des marbrures des genoux, la SpO2 à 88 % en air ambiant, la fréquence respiratoire à 30/min. La patiente est confuse. La diurèse est de 100 mL sur les 12 dernières heures et la créatininémie à 210 µmol/L. Parmi les éléments suivants, lesquels constituent une défaillance d'organe ? (une ou plusieurs réponses exactes)",
+   "enonce": "Six heures après l'admission, l'état de la patiente s'aggrave : la pression artérielle est à 82/45 mmHg avec des marbrures des genoux, la SpO2 à 88 % en air ambiant, la fréquence respiratoire à 30/min. La patiente est confuse. La diurèse est de 100 mL depuis l'admission et la créatininémie à 210 µmol/L. Parmi les éléments suivants, lesquels constituent une défaillance d'organe ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "328",
  "titre": "Thérapeutiques non médicamenteuses et dispositifs médicaux",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1483,7 +1483,7 @@
   },
   {
    "id": "328-0025",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un patient pour lequel vous envisagez une thérapeutique non médicamenteuse. Avant la prescription, sur quels éléments le bilan initial fonde-t-il l'indication ? (une ou plusieurs réponses exactes)",
@@ -1493,32 +1493,32 @@
      "t": "déficiences",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les déficiences font partie des éléments que le bilan initial analyse pour poser l'indication."
+     "exp": "Vrai. Les déficiences font partie des éléments que le bilan initial analyse pour poser l'indication, avec les limitations d'activité, les restrictions de participation et les facteurs environnementaux."
     },
     {
      "l": "B",
-     "t": "restrictions de participation",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le bilan initial prend en compte les restrictions de participation, avec les déficiences, les limitations d'activité et les facteurs environnementaux."
+     "t": "tolérance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La tolérance, jugée sur les complications, s'évalue au cours du suivi, avec l'efficacité du dispositif."
     },
     {
      "l": "C",
-     "t": "facteurs environnementaux",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'environnement du patient entre dans le bilan qui pose l'indication."
+     "t": "entretien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'entretien du dispositif relève de l'évaluation au cours du suivi, pas du bilan initial."
     },
     {
      "l": "D",
-     "t": "observance du dispositif",
+     "t": "observance",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L'observance se juge au cours du suivi, après la mise en place du dispositif, et non dans le bilan initial."
     },
     {
      "l": "E",
-     "t": "renouvellement du dispositif",
+     "t": "renouvellement",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Le renouvellement relève de l'évaluation au cours du suivi, pas du bilan préalable à la prescription."
@@ -1537,19 +1537,26 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "328-apprentissage",
     "n": 1,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "328-0026",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous participez à la conception d'une étude évaluant une orthèse de posture. La randomisation individuelle classique est impossible dans ce contexte. Quels schémas d'étude pouvez-vous proposer à la place ? (une ou plusieurs réponses exactes)",
@@ -1577,10 +1584,10 @@
     },
     {
      "l": "D",
-     "t": "essai contre placebo",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il n'existe le plus souvent pas de comparateur pertinent : la plupart des essais de dispositifs médicaux sont sans placebo."
+     "t": "étude observationnelle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les études observationnelles font partie des alternatives quand l'essai randomisé classique est impossible."
     },
     {
      "l": "E",
@@ -1598,20 +1605,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'évaluation scientifique des dispositifs est difficile : randomisation souvent impossible, comparateur pertinent absent, double insu difficile. Des schémas alternatifs existent : essais à consentement randomisé (Zelen), play the winner, essais en cluster, études observationnelles.",
-   "raisonnement": "Cherchez ce qui remplace la randomisation classique. Placebo et double insu sont précisément ce qui fait défaut pour un dispositif.",
+   "raisonnement": "Cherchez ce qui remplace la randomisation classique. Le double insu est précisément ce qui fait défaut pour un dispositif.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "328-apprentissage",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "328-0027",
@@ -2023,7 +2037,7 @@
   },
   {
    "id": "328-0034",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les dispositifs suivants, lesquels relèvent du petit appareillage ? (une ou plusieurs réponses exactes)",
@@ -2037,17 +2051,17 @@
     },
     {
      "l": "B",
-     "t": "collier cervical",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le collier cervical figure parmi les exemples de petit appareillage."
+     "t": "synthèse vocale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La synthèse vocale est un exemple de grand appareillage, au titre des technologies sophistiquées."
     },
     {
      "l": "C",
-     "t": "ceinture lombaire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La ceinture lombaire est un exemple de petit appareillage."
+     "t": "chaussures orthopédiques sur mesure",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les chaussures orthopédiques sur mesure relèvent du grand appareillage, avec une première paire prescrite par un spécialiste."
     },
     {
      "l": "D",
@@ -2072,20 +2086,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le petit appareillage regroupe des dispositifs le plus souvent de série qui compensent une fonction organique déficiente : bas de contention, chaussure thérapeutique, ceinture lombaire, semelles, collier cervical. Le grand appareillage comprend les orthèses et prothèses sur mesure, y compris les technologies sophistiquées.",
-   "raisonnement": "Appuyez-vous sur le critère série ou sur mesure. Ce qui est fabriqué sur mesure (prothèse myoélectrique, orthèse articulée) relève du grand appareillage.",
+   "raisonnement": "Appuyez-vous sur le critère série ou sur mesure. Ce qui est fabriqué sur mesure (prothèse myoélectrique, orthèse articulée, chaussures orthopédiques) ou relève d'une technologie sophistiquée (synthèse vocale) appartient au grand appareillage.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "328-apprentissage",
     "n": 10,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "328-0035",
@@ -2866,7 +2887,7 @@
   },
   {
    "id": "328-0048",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge, dans les jours suivant l'amputation de cuisse, un homme de 62 ans amputé pour une artériopathie. Quelles sont les caractéristiques de l'appareillage à prévoir ? (une ou plusieurs réponses exactes)",
@@ -2894,17 +2915,17 @@
     },
     {
      "l": "D",
-     "t": "objectif esthétique prioritaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Au membre inférieur, le but est fonctionnel et rarement esthétique."
+     "t": "objectif fonctionnel prioritaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Au membre inférieur, le but de l'appareillage est fonctionnel et rarement esthétique."
     },
     {
      "l": "E",
-     "t": "prothèse définitive d'emblée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une prothèse provisoire précède la prothèse définitive."
+     "t": "choix adapté à la qualité du moignon",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La qualité du moignon (peau, amplitudes, force) fait partie des paramètres du choix, avec le niveau d'amputation, l'étiologie, les comorbidités, le projet et l'environnement."
     }
    ],
    "n_attendu": 0,
@@ -2915,20 +2936,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Chez le sujet amputé, l'appareillage est précoce, intégré à la rééducation en centre spécialisé, avec prothèse provisoire puis définitive. Le choix dépend du niveau d'amputation, de la qualité du moignon, de l'étiologie, des comorbidités, du projet de vie et de l'environnement.",
-   "raisonnement": "Le piège est l'objectif : membre inférieur = fonctionnel, rarement esthétique, contrairement au membre supérieur.",
+   "raisonnement": "Retenez le déroulement (précoce, en centre spécialisé, provisoire puis définitive) et les paramètres du choix, dont la qualité du moignon. Au membre inférieur, l'objectif est fonctionnel, rarement esthétique, contrairement au membre supérieur.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "328-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "328-0049",
@@ -3037,7 +3065,7 @@
   },
   {
    "id": "328-0051",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en médecine générale un homme de 68 ans présentant un œdème chronique des deux pieds avec troubles trophiques. Vous envisagez des chaussures thérapeutiques de série. Quelles sont les modalités de prescription et de prise en charge ? (une ou plusieurs réponses exactes)",
@@ -3065,10 +3093,10 @@
     },
     {
      "l": "D",
-     "t": "première paire prescrite par un spécialiste",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Cette règle concerne les chaussures orthopédiques sur mesure (grand appareillage)."
+     "t": "inscription à la LPPR",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le petit appareillage, dont les chaussures thérapeutiques de série, est inscrit à la LPPR."
     },
     {
      "l": "E",
@@ -3085,21 +3113,28 @@
     "libelle": "Connaître la définition du chaussage orthopédique"
    },
    "hors_objectifs": null,
-   "contexte": "Les chaussures thérapeutiques de série (CHUT, CHUP) sont du petit appareillage : tout médecin, ordonnance simple, 60 %. Les chaussures sur mesure sont du grand appareillage, première paire prescrite par un spécialiste, 60 à 100 % (100 % si ALD).",
-   "raisonnement": "Le piège est de transposer les règles du sur mesure (spécialiste, entente préalable, 100 % en ALD) aux chaussures de série.",
+   "contexte": "Les chaussures thérapeutiques de série (CHUT, CHUP) sont du petit appareillage, inscrit à la LPPR : tout médecin, ordonnance simple, 60 %. Les chaussures sur mesure sont du grand appareillage, première paire prescrite par un spécialiste, 60 à 100 % (100 % si ALD).",
+   "raisonnement": "Le piège est de transposer les règles du sur mesure (spécialiste, entente préalable, 100 % en ALD) aux chaussures de série, qui suivent les règles du petit appareillage.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "328-apprentissage",
     "n": 27,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "328-0052",
@@ -3235,7 +3270,7 @@
   },
   {
    "id": "328-0054",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous préparez le retour à domicile d'un patient de 70 ans présentant une pathologie neurologique. Parmi les dispositifs suivants, lesquels sont des aides techniques ? (une ou plusieurs réponses exactes)",
@@ -3256,10 +3291,10 @@
     },
     {
      "l": "C",
-     "t": "déambulateur",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le déambulateur est une aide à la déambulation."
+     "t": "collier cervical",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le collier cervical est une orthèse cervicale, appliquée au contact du corps, donc pas une aide technique."
     },
     {
      "l": "D",
@@ -3283,25 +3318,32 @@
     "libelle": "Connaître la définition et les indications des différentes aides techniques"
    },
    "hors_objectifs": null,
-   "contexte": "Les aides techniques ne sont pas appliquées sur le corps (cannes, déambulateur, fauteuil, lit médicalisé, matelas anti-escarre, lève-personne, domotique). Orthèses et bas de contention sont appliqués sur le corps.",
+   "contexte": "Les aides techniques ne sont pas appliquées sur le corps (cannes, déambulateur, fauteuil, lit médicalisé, matelas anti-escarre, lève-personne, domotique). Orthèses, dont le collier cervical, et bas de contention sont appliqués sur le corps.",
    "raisonnement": "Le piège est de classer comme aide technique un dispositif appliqué sur le corps parce qu'il aide à la fonction.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "328-apprentissage",
     "n": 30,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "328-0055",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin généraliste. Un patient de 70 ans a des difficultés de déplacement et vous décidez de prescrire un fauteuil roulant manuel. Quelles sont les modalités de prescription ? (une ou plusieurs réponses exactes)",
@@ -3336,10 +3378,10 @@
     },
     {
      "l": "E",
-     "t": "prescription initiale réservée au spécialiste",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Cette règle concerne le fauteuil roulant électrique."
+     "t": "choix entre achat et location",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'ordonnance du fauteuil manuel précise l'achat ou la location, avec sa durée ; le fauteuil électrique, lui, ne se loue pas."
     }
    ],
    "n_attendu": 0,
@@ -3350,20 +3392,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Fauteuil manuel : tout médecin, ordonnance simple, aucun préalable ni entente préalable, achat ou location, financé par l'assurance maladie.",
-   "raisonnement": "Opposez les deux fauteuils : le manuel n'a pas de formalités renforcées, contrairement à l'électrique.",
+   "raisonnement": "Opposez les deux fauteuils : le manuel n'a pas de formalités renforcées et peut être acheté ou loué, contrairement à l'électrique (achat uniquement, complément éventuel par la MDPH).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "328-apprentissage",
     "n": 31,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "328-0056",

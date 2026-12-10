@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "273",
  "titre": "Dysphagie",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1927,10 +1927,10 @@
   },
   {
    "id": "273-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 41 ans, immunodéprimé, pour une dysphagie avec une douleur rétrosternale. L'endoscopie œsogastroduodénale montre une œsophagite sévère. Quelles étiologies évoquez-vous ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez un homme de 41 ans, immunodéprimé, sans autre antécédent, pour une dysphagie avec une douleur rétrosternale. L'endoscopie œsogastroduodénale montre une œsophagite sévère. Quelles étiologies évoquez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1941,17 +1941,17 @@
     },
     {
      "l": "B",
-     "t": "œsophagite herpétique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'herpès est une cause virale d'œsophagite infectieuse."
+     "t": "œsophagite caustique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle suppose un antécédent d'ingestion de caustique, absent ici ; l'immunodépression oriente vers une œsophagite infectieuse."
     },
     {
      "l": "C",
-     "t": "œsophagite à cytomégalovirus",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le cytomégalovirus est une cause virale d'œsophagite infectieuse."
+     "t": "œsophagite à éosinophiles",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient sur un terrain atopique ou asthmatique du sujet jeune ; l'immunodépression oriente vers une œsophagite infectieuse."
     },
     {
      "l": "D",
@@ -1976,20 +1976,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les œsophagites sévères sont des dysphagies lésionnelles sans sténose. Les œsophagites infectieuses surviennent chez l'immunodéprimé : mycotiques (candidose) ou virales (herpès, cytomégalovirus).",
-   "raisonnement": "Immunodépression et œsophagite sévère à l'endoscopie orientent vers une cause infectieuse (candidose, herpès, cytomégalovirus). Les troubles moteurs n'ont pas de lésion muqueuse et la sténose post-radique suppose une radiothérapie.",
+   "raisonnement": "Immunodépression et œsophagite sévère à l'endoscopie orientent vers une cause infectieuse, ici la candidose. L'œsophagite caustique suppose une ingestion, l'œsophagite à éosinophiles un sujet jeune atopique, les troubles moteurs n'ont pas de lésion muqueuse et la sténose post-radique suppose une radiothérapie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "273-apprentissage",
     "n": 17,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "273-0032",
@@ -2439,10 +2446,10 @@
   },
   {
    "id": "273-0040",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Parmi les antécédents suivants, lesquels orientent vers une sténose cicatricielle de l'œsophage ? (une ou plusieurs réponses exactes)",
+   "enonce": "Parmi les antécédents suivants, lesquels orientent vers une sténose non tumorale de l'œsophage ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2453,10 +2460,10 @@
     },
     {
      "l": "B",
-     "t": "intoxication alcoolo-tabagique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'alcool et le tabac orientent vers un carcinome épidermoïde de l'œsophage ou ORL, non vers une sténose cicatricielle."
+     "t": "terrain atopique chez un sujet jeune",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atopie du sujet jeune oriente vers une œsophagite à éosinophiles, qui est une cause de sténose non tumorale."
     },
     {
      "l": "C",
@@ -2474,10 +2481,10 @@
     },
     {
      "l": "E",
-     "t": "traitement par bisphosphonates",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les bisphosphonates (comme les cyclines) orientent vers une œsophagite médicamenteuse."
+     "t": "chirurgie œsophagienne avec anastomose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La sténose post-opératoire anastomotique fait partie des sténoses non tumorales."
     }
    ],
    "n_attendu": 0,
@@ -2487,21 +2494,28 @@
     "libelle": "Connaître les éléments à l'interrogatoire orientant vers une dysphagie lésionnelle ou non lésionnelle"
    },
    "hors_objectifs": null,
-   "contexte": "À l'interrogatoire, le terrain oriente l'étiologie. Les antécédents d'ingestion de caustique, de radiothérapie ou de RGO orientent vers une sténose cicatricielle (caustique, radique, peptique).",
-   "raisonnement": "Il faut associer chaque antécédent à sa lésion : alcool-tabac renvoie au cancer épidermoïde, bisphosphonates à l'œsophagite médicamenteuse. Ce sont deux distracteurs de terrain réels mais hors question.",
+   "contexte": "À l'interrogatoire, le terrain oriente l'étiologie. Les antécédents d'ingestion de caustique, de radiothérapie ou de RGO orientent vers une sténose cicatricielle (caustique, radique, peptique). Le terrain atopique du sujet jeune oriente vers une œsophagite à éosinophiles, autre cause de sténose non tumorale, comme la sténose post-opératoire anastomotique.",
+   "raisonnement": "Il faut associer chaque antécédent à sa cause de sténose non tumorale : caustique, radique, peptique, œsophagite à éosinophiles et sténose anastomotique. Aucun de ces antécédents n'oriente vers une cause tumorale.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "273-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "273-0041",
@@ -3100,24 +3114,24 @@
   },
   {
    "id": "273-0050",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "273-D02",
    "enonce": "L'endoscopie est complète : pas de lésion muqueuse ni de sténose, mais une sensation de ressaut au passage du cardia. Les biopsies œsophagiennes étagées sont normales, sans éosinophile. Vous envisagez un examen de deuxième intention. Parmi les éléments suivants, lesquels justifient une manométrie œsophagienne haute résolution ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "dysphagie non expliquée par l'endoscopie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La manométrie est indiquée devant une dysphagie non expliquée par l'EOGD."
+     "t": "sténose peptique à l'endoscopie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une sténose visible explique la dysphagie ; la manométrie est réservée à une dysphagie non expliquée par l'EOGD."
     },
     {
      "l": "B",
-     "t": "biopsies œsophagiennes normales",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'absence d'œsophagite à éosinophiles sur les biopsies est une condition de l'indication de la manométrie."
+     "t": "éosinophiles sur les biopsies œsophagiennes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une œsophagite à éosinophiles écarte la manométrie, qui suppose des biopsies normales."
     },
     {
      "l": "C",
@@ -3149,20 +3163,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La manométrie œsophagienne haute résolution explore le péristaltisme et la relaxation du sphincter inférieur de l'œsophage. Elle est indiquée devant une dysphagie non expliquée par l'EOGD, avec biopsies normales et sans œsophagite à éosinophiles.",
-   "raisonnement": "Un trouble moteur est un diagnostic d'élimination : la manométrie n'a de sens qu'après EOGD et biopsies normales. Les distracteurs correspondent à d'autres examens de deuxième intention.",
+   "raisonnement": "Un trouble moteur est un diagnostic d'élimination : la manométrie n'a de sens qu'après EOGD et biopsies normales, et le ressaut au cardia évoque un trouble moteur. Une sténose peptique ou une œsophagite à éosinophiles explique la dysphagie et écarte la manométrie ; les autres distracteurs relèvent d'un autre examen ou d'une limite de l'EOGD.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "273-entrainement-claude",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "273-0051",

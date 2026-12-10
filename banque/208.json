@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "208",
  "titre": "Insuffisance respiratoire chronique",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1769,10 +1769,10 @@
   },
   {
    "id": "208-0029",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous revoyez en consultation de pneumologie un homme de 63 ans, ancien fumeur, à distance de tout épisode infectieux. Deux gazométries artérielles réalisées en air ambiant et au repos à six semaines d'intervalle retrouvent respectivement : PaO2 à 57 mmHg et PaCO2 à 48 mmHg, puis PaO2 à 58 mmHg et PaCO2 à 49 mmHg. Comment qualifiez-vous son état respiratoire ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous revoyez en consultation de pneumologie un homme de 63 ans, ancien fumeur, à distance de tout épisode infectieux. Deux gazométries artérielles réalisées en air ambiant et au repos à six semaines d'intervalle retrouvent respectivement : PaO2 à 63 mmHg et PaCO2 à 48 mmHg, puis PaO2 à 64 mmHg et PaCO2 à 49 mmHg. Comment qualifiez-vous son état respiratoire ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1793,21 +1793,21 @@
      "t": "insuffisance respiratoire chronique confirmée",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La PaO2 est inférieure à 70 mmHg en air ambiant, au repos et à l'état stable sur deux prélèvements espacés de six semaines."
+     "exp": "Vrai. La PaO2 est inférieure à 70 mmHg en air ambiant, au repos et à l'état stable, sur deux prélèvements espacés de six semaines."
     },
     {
      "l": "D",
      "t": "insuffisance respiratoire chronique hypoxémique pure",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La forme hypoxémique correspond à une PaCO2 normale ou basse, alors qu'ici la PaCO2 dépasse le seuil de 45 mmHg."
+     "exp": "Faux. La forme hypoxémique suppose une PaCO2 normale ou basse ; ici, la PaCO2 dépasse le seuil de 45 mmHg."
     },
     {
      "l": "E",
      "t": "insuffisance respiratoire chronique grave",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une PaO2 inférieure à 60 mmHg (8,0 kPa) à l'état stable définit une insuffisance respiratoire chronique grave."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'insuffisance respiratoire chronique grave est définie par une PaO2 inférieure à 60 mmHg (8,0 kPa) ; ici, la PaO2 reste supérieure à ce seuil."
     }
    ],
    "n_attendu": 0,
@@ -1818,20 +1818,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant deux gazométries stables espacées de deux semaines à trois mois, une PaO2 inférieure à 70 mmHg confirme l'insuffisance respiratoire chronique et une PaO2 inférieure à 60 mmHg définit sa forme grave. On distingue ensuite la forme hypoxémique (PaCO2 normale ou basse) de la forme hypercapnique (PaCO2 supérieure ou égale à 45 mmHg).",
-   "raisonnement": "Les conditions de prélèvement étant réunies (repos, air ambiant, état stable, deux mesures à six semaines), il suffit de confronter PaO2 = 57-58 mmHg aux seuils de 70 et 60 mmHg, puis PaCO2 = 48-49 mmHg au seuil de 45 mmHg.",
+   "raisonnement": "Les conditions de prélèvement sont réunies (repos, air ambiant, état stable, deux mesures à six semaines d'intervalle). Il suffit donc de confronter une PaO2 de 63-64 mmHg aux seuils de 70 et 60 mmHg, puis une PaCO2 de 48-49 mmHg au seuil de 45 mmHg.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-apprentissage",
     "n": 2,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0030",
@@ -1903,7 +1910,7 @@
   },
   {
    "id": "208-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les signes cliniques suivants recueillis à l'inspection et à l'auscultation, lesquels orientent vers une insuffisance respiratoire chronique d'origine obstructive ? (une ou plusieurs réponses exactes)",
@@ -1924,10 +1931,10 @@
     },
     {
      "l": "C",
-     "t": "thorax en tonneau avec augmentation du diamètre antéro-postérieur",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La distension thoracique se manifeste à l'inspection par un thorax en tonneau et une augmentation du diamètre antéro-postérieur dans les atteintes obstructives."
+     "t": "thorax étroit avec diminution du diamètre antéro-postérieur",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans l'atteinte obstructive, la distension donne au contraire un thorax en tonneau, avec un diamètre antéro-postérieur augmenté."
     },
     {
      "l": "D",
@@ -1951,21 +1958,28 @@
     "libelle": "Connaître les données cliniques permettant d'orienter vers une IRC obstructive et vers une IRC restrictive"
    },
    "hors_objectifs": null,
-   "contexte": "L'examen clinique oriente le mécanisme d'une insuffisance respiratoire chronique avant les explorations fonctionnelles. La forme obstructive s'annonce par une toux avec expectorations chroniques, des signes de distension thoracique (thorax en tonneau, signe de Hoover, segment sus-sternal raccourci, position du tripode) et à l'auscultation des sibilants, ronchi ou une baisse du murmure vésiculaire.",
-   "raisonnement": "Il faut opposer le tableau de distension et d'encombrement bronchique de l'obstruction aux signes de pneumopathie infiltrante diffuse (toux sèche, râles velcro, hippocratisme digital) ou d'atteinte pariétale de la restriction.",
+   "contexte": "L'examen clinique oriente le mécanisme d'une insuffisance respiratoire chronique avant les explorations fonctionnelles. La forme obstructive s'annonce par une toux avec expectorations chroniques, par des signes de distension thoracique (thorax en tonneau avec augmentation du diamètre antéro-postérieur, signe de Hoover, segment sus-sternal raccourci, position du tripode) et, à l'auscultation, par des sibilants, des ronchi ou une baisse du murmure vésiculaire.",
+   "raisonnement": "Il faut opposer la distension et l'encombrement bronchique de l'obstruction aux signes de pneumopathie infiltrante diffuse (râles velcro, hippocratisme digital) ou d'atteinte pariétale de la restriction, et connaître le sens des signes de distension.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-apprentissage",
     "n": 4,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0032",
@@ -2215,7 +2229,7 @@
   },
   {
    "id": "208-0036",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous suivez un patient de 70 ans atteint d'une bronchopneumopathie chronique obstructive sévère responsable d'une insuffisance respiratoire chronique documentée (PaO2 stable à 56 mmHg). L'échocardiographie transthoracique réalisée dans le cadre du bilan systématique estime la pression artérielle pulmonaire systolique à 43 mmHg. Quelles propositions s'appliquent à cette situation ? (une ou plusieurs réponses exactes)",
@@ -2225,7 +2239,7 @@
      "t": "confirmation formelle du diagnostic d'hypertension pulmonaire par la seule valeur échocardiographique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'échocardiographie permet uniquement de suspecter l'hypertension pulmonaire ; seul le cathétérisme droit pose un diagnostic hémodynamique formel."
+     "exp": "Faux. L'échocardiographie permet seulement de suspecter l'hypertension pulmonaire ; seul le cathétérisme droit en pose le diagnostic hémodynamique formel."
     },
     {
      "l": "B",
@@ -2250,10 +2264,10 @@
     },
     {
      "l": "E",
-     "t": "absence d'indication habituelle au cathétérisme cardiaque droit devant une insuffisance respiratoire chronique documentée",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Bien que le cathétérisme droit soit l'examen de référence pour affirmer l'hypertension pulmonaire, il est rarement indiqué lorsque l'insuffisance respiratoire chronique causale est déjà documentée."
+     "t": "indication systématique du cathétérisme cardiaque droit devant une insuffisance respiratoire chronique documentée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cathétérisme droit est l'examen de référence pour affirmer l'hypertension pulmonaire, mais il est rarement indiqué lorsque l'insuffisance respiratoire chronique causale est déjà documentée."
     }
    ],
    "n_attendu": 0,
@@ -2264,12 +2278,12 @@
    },
    "hors_objectifs": null,
    "contexte": "L'hypertension pulmonaire compliquant une insuffisance respiratoire chronique relève du groupe 3. Elle est dépistée et suspectée à l'échocardiographie devant une PAPS supérieure à 35 mmHg, sans recourir habituellement au cathétérisme cardiaque droit lorsque la maladie respiratoire chronique est documentée.",
-   "raisonnement": "Bien que la définition formelle repose sur le cathétérisme droit (PAPm > 20 mmHg), en pratique clinique chez l'insuffisant respiratoire chronique connu, on s'arrête le plus souvent à la suspicion échocardiographique (PAPS > 35 mmHg) d'une hypertension pulmonaire du groupe 3.",
+   "raisonnement": "La définition formelle repose sur le cathétérisme droit (PAPm > 20 mmHg). Pourtant, chez l'insuffisant respiratoire chronique connu, on s'arrête le plus souvent en pratique à la suspicion échocardiographique (PAPS > 35 mmHg) d'une hypertension pulmonaire du groupe 3.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -2279,7 +2293,15 @@
     "serie": "208-apprentissage",
     "n": 9,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0037",
@@ -2759,7 +2781,7 @@
   },
   {
    "id": "208-0045",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un patient de 53 ans dont l'indice de masse corporelle est de 39 kg/m². Les gaz du sang à l'état stable en air ambiant montrent : PaO2 à 64 mmHg, PaCO2 à 51 mmHg et bicarbonates plasmatiques à 32 mmol/L. Les explorations fonctionnelles respiratoires retrouvent un rapport VEMS/CV à 0,77 et une capacité pulmonaire totale à 85 % de la valeur théorique. Quelles conclusions retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -2769,7 +2791,7 @@
      "t": "profil compatible avec un syndrome obésité-hypoventilation",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le syndrome obésité-hypoventilation (IMC ≥ 30 kg/m² et PaCO2 diurne ≥ 45 mmHg sans autre cause) est la cause la plus fréquente d'insuffisance respiratoire chronique sans trouble obstructif ni restrictif, un syndrome restrictif n'étant présent que dans 20 % des cas."
+     "exp": "Vrai. Le syndrome obésité-hypoventilation (IMC ≥ 30 kg/m² et PaCO2 diurne ≥ 45 mmHg sans autre cause) est la cause la plus fréquente d'insuffisance respiratoire chronique sans trouble obstructif ni restrictif ; un syndrome restrictif n'y est présent que dans 20 % des cas."
     },
     {
      "l": "B",
@@ -2783,21 +2805,21 @@
      "t": "caractère chronique de l'hypercapnie attesté par l'élévation des bicarbonates",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Des bicarbonates élevés sur les gaz du sang témoignent de la compensation métabolique rénale d'une hypercapnie chronique."
+     "exp": "Vrai. Des bicarbonates élevés témoignent de la compensation métabolique d'une hypercapnie chronique."
     },
     {
      "l": "D",
      "t": "profil spirométrique et pléthysmographique sans trouble obstructif ni trouble restrictif",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le rapport VEMS/CV supérieur ou égal à 0,7 et la CPT supérieure ou égale à 80 % définissent un profil sans trouble ventilatoire obstructif ni restrictif."
+     "exp": "Vrai. Un rapport VEMS/CV supérieur ou égal à 0,7 et une CPT supérieure ou égale à 80 % définissent un profil sans trouble ventilatoire obstructif ni restrictif."
     },
     {
      "l": "E",
-     "t": "définition d'un trouble ventilatoire mixte débutant",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Un trouble mixte associe au contraire à la fois VEMS/CV < 0,7 et CPT < 80 % (mucoviscidose, dilatation des bronches, séquelles de tuberculose, pneumoconioses)."
+     "t": "hypoxémie avec hypercapnie traduisant une hypoventilation alvéolaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'association d'une hypoxémie et d'une hypercapnie est le profil gazométrique de l'hypoventilation alvéolaire, comme dans les atteintes de la pompe ventilatoire."
     }
    ],
    "n_attendu": 0,
@@ -2807,21 +2829,28 @@
     "libelle": "Connaître les modalités d'interprétation des explorations fonctionnelles permettant d'orienter vers une IRC obstructive et vers une IRC restrictive"
    },
    "hors_objectifs": null,
-   "contexte": "Certaines insuffisances respiratoires chroniques ne présentent ni trouble ventilatoire obstructif ni trouble restrictif aux explorations fonctionnelles : il s'agit le plus souvent du syndrome obésité-hypoventilation (restrictif dans 20 % des cas seulement) ou d'une maladie vasculaire pulmonaire. Sur la gazométrie, l'élévation des bicarbonates confirme l'ancienneté de l'hypercapnie.",
+   "contexte": "Certaines insuffisances respiratoires chroniques ne présentent ni trouble ventilatoire obstructif ni trouble restrictif aux explorations fonctionnelles : il s'agit le plus souvent du syndrome obésité-hypoventilation (restrictif dans 20 % des cas seulement) ou d'une maladie vasculaire pulmonaire. Sur la gazométrie, l'association d'une hypoxémie et d'une hypercapnie traduit une hypoventilation alvéolaire, et l'élévation des bicarbonates confirme l'ancienneté de l'hypercapnie.",
    "raisonnement": "Le piège classique est d'exiger un trouble restrictif pour retenir un syndrome obésité-hypoventilation, alors que 80 % de ces patients ont une CPT normale tout en présentant une hypoventilation alvéolaire chronique compensée (bicarbonates élevés).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-apprentissage",
     "n": 18,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0046",
@@ -3135,7 +3164,7 @@
   },
   {
    "id": "208-0051",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous évaluez le bilan de retentissement d'une patiente de 69 ans atteinte d'insuffisance respiratoire chronique hypercapnique (PaO2 à 55 mmHg, PaCO2 à 50 mmHg). Elle présente une somnolence diurne, des œdèmes des chevilles, une pression artérielle à 162/94 mmHg, une hémoglobine à 13,2 g/dL et des plaquettes à 490 G/L. Quelles affirmations concernant les conséquences de son insuffisance respiratoire chronique sont exactes ? (une ou plusieurs réponses exactes)",
@@ -3149,17 +3178,17 @@
     },
     {
      "l": "B",
-     "t": "œdèmes déclives explicables par une rétention hydrosodée liée à la dérégulation du facteur natriurétique ou à l'hypertension pulmonaire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La rétention hydrosodée responsable d'œdèmes déclives découle soit d'une dérégulation du facteur natriurétique, soit d'une hypertension pulmonaire."
+     "t": "œdèmes des chevilles étrangers aux conséquences de l'insuffisance respiratoire chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les œdèmes déclives relèvent d'une rétention hydrosodée liée à l'insuffisance respiratoire chronique, par dérégulation du facteur natriurétique ou par hypertension pulmonaire."
     },
     {
      "l": "C",
      "t": "thrombocytose réactionnelle constituant une conséquence hématologique classique de l'insuffisance respiratoire chronique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ni la thrombocytose ni le cancer ne sont des complications habituelles de l'insuffisance respiratoire chronique ; seule la polyglobulie (exposant à l'hyperviscosité et aux thromboses) en relève."
+     "exp": "Faux. Ni la thrombocytose ni le cancer ne sont des complications habituelles de l'insuffisance respiratoire chronique ; sur le plan hématologique, seule la polyglobulie en relève, avec un risque d'hyperviscosité et de thromboses."
     },
     {
      "l": "D",
@@ -3170,10 +3199,10 @@
     },
     {
      "l": "E",
-     "t": "caractère inconstant de la polyglobulie, que l'inflammation chronique peut contrecarrer",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La polyglobulie, adaptative par sécrétion rénale d'érythropoïétine, est inconstante : l'inflammation des maladies chroniques peut la contrecarrer."
+     "t": "caractère constant de la polyglobulie au cours de l'hypoxémie chronique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La polyglobulie, adaptative par sécrétion rénale d'érythropoïétine, est inconstante : l'inflammation des maladies chroniques peut la contrecarrer."
     }
    ],
    "n_attendu": 0,
@@ -3184,19 +3213,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les conséquences reconnues de l'insuffisance respiratoire chronique regroupent l'insuffisance respiratoire aiguë, la polyglobulie (inconstante), l'hypertension pulmonaire du groupe 3, la rétention hydrosodée et les signes d'hypercapnie (asthénie, somnolence, troubles cognitifs). En revanche, thrombocytose, hypertension artérielle systémique et cancer n'en sont pas des complications habituelles.",
-   "raisonnement": "Cette vignette réunit trois pièges classiques de QCM : l'absence de polyglobulie n'est pas surprenante (inflammation chronique), et ni la thrombocytose à 490 G/L ni l'hypertension artérielle systémique ne sont imputables à l'insuffisance respiratoire chronique.",
+   "raisonnement": "Il faut trier les éléments de la vignette. La somnolence (hypercapnie) et les œdèmes (rétention hydrosodée) relèvent de l'insuffisance respiratoire chronique. L'absence de polyglobulie n'a rien de surprenant, car celle-ci est inconstante. Ni la thrombocytose à 490 G/L ni l'hypertension artérielle systémique ne sont imputables à l'insuffisance respiratoire chronique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-apprentissage",
     "n": 24,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0052",
@@ -3987,7 +4024,7 @@
   },
   {
    "id": "208-0065",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous instaurez une oxygénothérapie chez un homme de 69 ans présentant une insuffisance respiratoire chronique hypercapnique (PaO2 à 50 mmHg, PaCO2 à 56 mmHg) associée à des céphalées matinales. Quels principes guident votre prise en charge et votre surveillance ? (une ou plusieurs réponses exactes)",
@@ -3997,35 +4034,35 @@
      "t": "surveillance rapprochée par gaz du sang artériels de l'effet de l'oxygène sur la PaCO2",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'introduction ou la modification d'une oxygénothérapie chez un patient hypercapnique impose un contrôle gazométrique rapproché de l'évolution de la PaCO2."
+     "exp": "Vrai. Chez un patient hypercapnique, toute mise en route ou modification de l'oxygénothérapie impose un contrôle gazométrique rapproché de la PaCO2."
     },
     {
      "l": "B",
-     "t": "remplacement de la ventilation non invasive par une pression positive continue isolée pour corriger l'hypercapnie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il faut distinguer la ventilation non invasive (qui délivre une aide inspiratoire augmentant la ventilation alvéolaire) de la pression positive continue réservée aux apnées obstructives du sommeil."
+     "t": "titration du débit d'oxygène pour une SpO2 comprise entre 88 et 92 %",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez le patient hypercapnique, la cible de saturation est comprise entre 88 % et 92 %."
     },
     {
      "l": "C",
      "t": "association d'une ventilation non invasive nocturne en cas d'hypoventilation alvéolaire significative",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Lorsqu'il existe une hypoventilation alvéolaire significative, une ventilation non invasive nocturne au masque nasal ou naso-buccal s'ajoute à l'oxygène pour augmenter le volume courant et la ventilation alvéolaire."
+     "exp": "Vrai. En cas d'hypoventilation alvéolaire significative, on ajoute à l'oxygène une ventilation non invasive nocturne au masque nasal ou naso-buccal, qui augmente le volume courant et la ventilation alvéolaire."
     },
     {
      "l": "D",
-     "t": "surveillance limitée à la seule oxymétrie pulsée transcutanée sans prélèvement artériel",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'oxymétrie pulsée permet de régler la cible 88-92 %, mais ne détecte pas l'élévation de la PaCO2 ni la baisse du pH : la surveillance gazométrique reste indispensable."
+     "t": "amélioration attendue de la survie et de la qualité de vie sous ventilation à domicile",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La ventilation à domicile corrige les gaz du sang et les symptômes d'hypoventilation, et améliore la survie et la qualité de vie."
     },
     {
      "l": "E",
      "t": "maintien de l'indication d'oxygénothérapie malgré la PaCO2 à 56 mmHg",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'hypercapnie, même sévère, ne constitue pas une contre-indication à l'administration d'oxygène chez un patient hypoxémique."
+     "exp": "Vrai. Même sévère, l'hypercapnie ne contre-indique pas l'oxygène chez un patient hypoxémique."
     }
    ],
    "n_attendu": 0,
@@ -4036,12 +4073,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant un malade hypercapnique hypoxémique, on prescrit de l'oxygène titré entre 88 % et 92 % de SpO2 avec surveillance gazométrique rapprochée de la PaCO2. Si l'hypoventilation alvéolaire est significative, on associe une ventilation non invasive nocturne (distincte de la pression positive continue), qui améliore les gaz du sang, les symptômes, la qualité de vie et la survie.",
-   "raisonnement": "L'oxymètre de pouls rassure sur l'oxygénation mais masque une éventuelle majoration de la capnie sous oxygène : d'où l'obligation du contrôle des gaz du sang et le recours à la ventilation non invasive (et non à la PPC) pour ventiler les alvéoles.",
+   "raisonnement": "L'hypercapnie ne prive pas le patient d'oxygène : on titre l'oxygène sur une cible de 88 à 92 %, on contrôle la PaCO2 par les gaz du sang et, si l'hypoventilation est significative, on ajoute une ventilation non invasive nocturne, qui améliore la survie et la qualité de vie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -4051,7 +4088,15 @@
     "serie": "208-apprentissage",
     "n": 38,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0066",
@@ -4233,7 +4278,7 @@
   },
   {
    "id": "208-0069",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous planifiez le bilan étiologique et le suivi au long cours d'un homme de 58 ans chez qui une insuffisance respiratoire chronique vient d'être diagnostiquée. Quelles propositions définissent exactement la place respective de l'imagerie et des explorations fonctionnelles ? (une ou plusieurs réponses exactes)",
@@ -4250,14 +4295,14 @@
      "t": "indication du scanner thoracique en complément selon l'orientation clinique et fonctionnelle",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La tomodensitométrie thoracique n'est pas substituée à la radiographie mais prescrite en complément, notamment en cas de suspicion de pneumopathie infiltrante diffuse."
+     "exp": "Vrai. La tomodensitométrie thoracique ne remplace pas la radiographie : elle la complète, notamment en cas de suspicion de pneumopathie infiltrante diffuse."
     },
     {
      "l": "C",
-     "t": "diagnostic étiologique parfois permis par la seule radiographie thoracique (déformation thoracique majeure, séquelles de tuberculose)",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Réalisée au diagnostic initial, la radiographie thoracique suffit dans certains cas évidents comme une cyphoscoliose majeure ou d'importantes séquelles de tuberculose."
+     "t": "radiographie thoracique toujours insuffisante à elle seule pour le diagnostic étiologique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Réalisée au diagnostic initial, la radiographie thoracique suffit dans certains cas évidents à confirmer la cause, par exemple une déformation thoracique majeure ou des séquelles de tuberculose."
     },
     {
      "l": "D",
@@ -4271,7 +4316,7 @@
      "t": "suivi évolutif de la fonction ventilatoire assuré par des scanners thoraciques semestriels en remplacement de la spirométrie",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le suivi repose avant tout sur les explorations fonctionnelles respiratoires et les gaz du sang, non sur la répétition de scanners thoraciques."
+     "exp": "Faux. Le suivi repose avant tout sur les explorations fonctionnelles respiratoires et les gaz du sang, et non sur la répétition de scanners thoraciques."
     }
    ],
    "n_attendu": 0,
@@ -4281,21 +4326,28 @@
     "libelle": "Connaître les indications des examens d'imagerie devant une insuffisance respiratoire chronique"
    },
    "hors_objectifs": null,
-   "contexte": "Dans l'insuffisance respiratoire chronique, l'imagerie ne remplace pas les explorations fonctionnelles respiratoires, qui restent le pivot du diagnostic étiologique et du suivi. La radiographie thoracique est demandée au diagnostic chez tout patient (suffisant parfois devant une déformation majeure ou des séquelles tuberculeuses), complétée si besoin par un scanner thoracique.",
-   "raisonnement": "Il faut articuler hiérarchiquement les trois outils : EFR en pivot étiologique et de suivi, radiographie thoracique pour tout nouveau diagnostic (parfois suffisante à elle seule), et scanner en complément ciblé.",
+   "contexte": "Dans l'insuffisance respiratoire chronique, l'imagerie ne remplace pas les explorations fonctionnelles respiratoires, qui restent le pivot du diagnostic étiologique et du suivi. La radiographie thoracique est demandée au diagnostic chez tout patient ; elle suffit dans certains cas à confirmer la cause (déformation majeure, séquelles tuberculeuses). Un scanner thoracique la complète si besoin.",
+   "raisonnement": "Il faut hiérarchiser les trois outils : les EFR comme pivot étiologique et de suivi, la radiographie thoracique pour tout nouveau diagnostic (parfois suffisante à elle seule) et le scanner en complément ciblé.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-apprentissage",
     "n": 42,
     "redacteur": "Gemini 4 Carbon (Medium)"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0070",
@@ -4365,7 +4417,7 @@
   },
   {
    "id": "208-0071",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les éléments suivants, lesquels sont des complications habituelles de l'insuffisance respiratoire chronique ? (une ou plusieurs réponses exactes)",
@@ -4396,14 +4448,14 @@
      "t": "hypertension artérielle systémique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'hypertension liée à l'insuffisance respiratoire chronique concerne la circulation pulmonaire, non la circulation systémique."
+     "exp": "Faux. L'hypertension liée à l'insuffisance respiratoire chronique touche la circulation pulmonaire, et non la circulation systémique."
     },
     {
      "l": "E",
-     "t": "insuffisance respiratoire aiguë",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La décompensation aiguë est le principal risque évolutif."
+     "t": "cancer",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cancer n'est pas une complication habituelle de l'insuffisance respiratoire chronique, dont le principal risque évolutif est l'insuffisance respiratoire aiguë."
     }
    ],
    "n_attendu": 0,
@@ -4414,20 +4466,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les conséquences de l'insuffisance respiratoire chronique sont l'insuffisance respiratoire aiguë, la polyglobulie, l'hypertension pulmonaire et la rétention hydrosodée. La thrombocytose, l'hypertension artérielle systémique et le cancer n'en sont pas des complications habituelles.",
-   "raisonnement": "Le piège repose sur des termes voisins : thrombocytose au lieu de polyglobulie, hypertension systémique au lieu d'hypertension pulmonaire.",
+   "raisonnement": "Le piège repose sur des termes voisins (thrombocytose au lieu de polyglobulie, hypertension systémique au lieu d'hypertension pulmonaire) et sur le cancer, qui ne fait pas partie des complications habituelles.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0072",
@@ -4541,7 +4600,7 @@
   },
   {
    "id": "208-0074",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "208-D01",
    "enonce": "Vous examinez M. R. Parmi les signes suivants, lesquels sont en faveur d'une distension thoracique ? (une ou plusieurs réponses exactes)",
@@ -4555,31 +4614,31 @@
     },
     {
      "l": "B",
-     "t": "raccourcissement du segment sus-sternal",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Il fait partie des signes de distension."
+     "t": "allongement du segment sus-sternal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la distension, le segment sus-sternal est raccourci, et non allongé."
     },
     {
      "l": "C",
-     "t": "augmentation du diamètre antéro-postérieur du thorax",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle traduit la distension, avec l'aspect de thorax en tonneau."
+     "t": "diminution du diamètre antéro-postérieur du thorax",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans la distension, le diamètre antéro-postérieur augmente, ce qui donne l'aspect de thorax en tonneau."
     },
     {
      "l": "D",
      "t": "cyphoscoliose",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. C'est une déformation squelettique qui oriente vers un trouble restrictif."
+     "exp": "Faux. Cette déformation squelettique oriente vers un trouble restrictif."
     },
     {
      "l": "E",
      "t": "crépitants télé-inspiratoires",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ils orientent vers une pneumopathie infiltrante diffuse, de profil restrictif."
+     "exp": "Faux. Ils orientent vers une pneumopathie infiltrante diffuse, dont le profil est restrictif."
     }
    ],
    "n_attendu": 0,
@@ -4590,20 +4649,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La toux avec expectorations chroniques oriente vers une maladie obstructive. La distension se traduit par un thorax en tonneau, un signe de Hoover, une augmentation du diamètre antéro-postérieur, un raccourcissement du segment sus-sternal et une position du tripode.",
-   "raisonnement": "Il faut séparer les signes de distension, propres au profil obstructif, des signes orientant vers un profil restrictif.",
+   "raisonnement": "Il faut connaître le sens exact des signes de distension (segment sus-sternal raccourci, diamètre antéro-postérieur augmenté) et les séparer des signes orientant vers un profil restrictif.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-entrainement-claude",
     "n": 5,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0075",
@@ -4739,7 +4805,7 @@
   },
   {
    "id": "208-0077",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "208-D01",
    "enonce": "Vous retenez une insuffisance respiratoire chronique grave hypoxémique. Vous discutez une oxygénothérapie de longue durée. Parmi les résultats suivants, lesquels, pris isolément, en poseraient l'indication chez M. R. ? (une ou plusieurs réponses exactes)",
@@ -4749,21 +4815,21 @@
      "t": "hématocrite à 58 %",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Entre 55 et 60 mmHg de PaO2, une polyglobulie avec un hématocrite supérieur à 55 % justifie l'oxygénothérapie."
+     "exp": "Vrai. Lorsque la PaO2 est comprise entre 55 et 60 mmHg, une polyglobulie avec un hématocrite supérieur à 55 % justifie l'oxygénothérapie."
     },
     {
      "l": "B",
-     "t": "SpO2 nocturne moyenne à 86 % sans apnées",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une désaturation nocturne non apnéique avec une SpO2 moyenne inférieure ou égale à 88 % est un critère."
+     "t": "SpO2 nocturne moyenne à 91 % sans apnées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le critère exige une SpO2 nocturne moyenne inférieure ou égale à 88 %, ce que 91 % n'atteint pas."
     },
     {
      "l": "C",
-     "t": "insuffisance ventriculaire droite à l'échocardiographie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'insuffisance ventriculaire droite est un signe d'hypoxie tissulaire retenu dans l'indication."
+     "t": "PaO2 à 51 mmHg lors de la dernière exacerbation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'indication repose sur des gaz du sang à l'état stable ; la PaO2 de la dernière exacerbation n'est pas un paramètre décisionnel."
     },
     {
      "l": "D",
@@ -4788,20 +4854,30 @@
    },
    "hors_objectifs": null,
    "contexte": "Dans l'insuffisance respiratoire chronique obstructive, l'oxygénothérapie de longue durée est indiquée si la PaO2 est inférieure à 55 mmHg, ou comprise entre 55 et 60 mmHg avec un hématocrite supérieur à 55 %, une insuffisance ventriculaire droite ou une SpO2 nocturne moyenne inférieure ou égale à 88 %.",
-   "raisonnement": "La PaO2 de ce patient est entre 55 et 60 mmHg : un signe d'hypoxie tissulaire est nécessaire. La sévérité de l'obstruction et la désaturation d'effort ne comptent pas.",
+   "raisonnement": "La PaO2 de ce patient se situe entre 55 et 60 mmHg : il faut un signe d'hypoxie tissulaire, et vérifier que la SpO2 nocturne moyenne atteint bien le seuil de 88 %. Ni la PaO2 d'une exacerbation, ni la sévérité de l'obstruction, ni la désaturation d'effort ne comptent.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
+   "prio": [
+    "dose_seuil"
+   ],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-entrainement-claude",
     "n": 8,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0078",
@@ -4993,7 +5069,7 @@
   },
   {
    "id": "208-0080",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "208-D02",
    "enonce": "Le diagnostic de syndrome obésité-hypoventilation est retenu. Parmi les mécanismes suivants, lesquels participent à ce syndrome ? (une ou plusieurs réponses exactes)",
@@ -5021,17 +5097,17 @@
     },
     {
      "l": "D",
-     "t": "atteinte des nerfs phréniques",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. C'est une cause neurologique d'atteinte de la pompe, distincte de ce syndrome."
+     "t": "obstruction des petites bronches",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'obstruction des petites bronches fait partie des mécanismes du syndrome obésité-hypoventilation."
     },
     {
      "l": "E",
-     "t": "épaississement de la membrane alvéolo-capillaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'atteinte de la membrane relève des pneumopathies infiltrantes diffuses."
+     "t": "baisse de la compliance thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le syndrome obésité-hypoventilation est classé parmi les atteintes de la pompe par baisse de la compliance thoracique."
     }
    ],
    "n_attendu": 0,
@@ -5041,21 +5117,28 @@
     "libelle": "Différencier les IRC selon leur mécanisme physiopathologique (liées à l'échangeur vs pompe ventilatoire ou commande centrale vs vascularisation pulmonaire)"
    },
    "hors_objectifs": null,
-   "contexte": "Le syndrome obésité-hypoventilation associe une baisse de la réponse ventilatoire au CO2, une charge mécanique accrue, des atélectasies des bases et une obstruction des petites bronches. Il se traduit par une hypoventilation alvéolaire.",
-   "raisonnement": "Les distracteurs décrivent des mécanismes réels d'insuffisance respiratoire chronique, mais appartenant à d'autres maladies.",
+   "contexte": "Le syndrome obésité-hypoventilation associe une baisse de la réponse ventilatoire au CO2, une charge mécanique accrue liée à la baisse de la compliance thoracique, des atélectasies des bases et une obstruction des petites bronches. Il se traduit par une hypoventilation alvéolaire.",
+   "raisonnement": "Il faut connaître l'ensemble des mécanismes du syndrome, qui en combine plusieurs : atteinte de la commande (réponse au CO2), atteinte de la pompe (compliance thoracique, charge mécanique) et facteurs pulmonaires (atélectasies, petites bronches).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "208-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "208-0081",

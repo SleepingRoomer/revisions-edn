@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "67",
  "titre": "Troubles du neurodéveloppement. (voir items 55, 118, 121, 122, 138)",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -976,10 +976,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
-    "serie": "67-apprentissage",
+    "serie": "67-apprentissage-retiree",
     "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "67-0015",
@@ -1087,7 +1088,7 @@
   },
   {
    "id": "67-0017",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous venez de poser le diagnostic de trouble du spectre de l'autisme chez un garçon de 6 ans, scolarisé avec des difficultés d'adaptation. Quelles comorbidités devez-vous rechercher dans le cadre de ce diagnostic ? (une ou plusieurs réponses exactes)",
@@ -1115,17 +1116,17 @@
     },
     {
      "l": "D",
-     "t": "surdité",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La surdité est un diagnostic différentiel du TSA chez l'enfant, à éliminer, et non une comorbidité à rechercher comme telle."
+     "t": "troubles anxieux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les troubles anxieux, comme les phobies, l'anxiété sociale ou le trouble anxieux généralisé, font partie des troubles psychiatriques coexistants du TSA."
     },
     {
      "l": "E",
-     "t": "trouble bipolaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les troubles de l'humeur, notamment le trouble bipolaire, sont des diagnostics différentiels du TDAH, pas une comorbidité principale du TSA."
+     "t": "troubles du sommeil",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les troubles du sommeil sont une comorbidité du TSA ; ils relèvent d'un traitement symptomatique par mélatonine."
     }
    ],
    "n_attendu": 0,
@@ -1136,20 +1137,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les principales comorbidités du TSA sont le trouble du développement intellectuel, le TDAH, les troubles du langage, d'autres troubles du neurodéveloppement et l'épilepsie. Des troubles anxieux, dépressifs, des TOC, des troubles du sommeil ou une catatonie peuvent aussi coexister. Le diagnostic doit spécifier les troubles coexistants.",
-   "raisonnement": "La question porte sur les comorbidités, non sur les diagnostics différentiels. La surdité et le trouble bipolaire sont des pièges de confusion avec les différentiels respectifs du TSA et du TDAH.",
+   "raisonnement": "La question porte sur les comorbidités, non sur les diagnostics différentiels. Les comorbidités du TSA sont la règle et associent troubles du neurodéveloppement, épilepsie et troubles psychiatriques, dont les troubles anxieux et du sommeil ; la surdité reste en revanche un diagnostic différentiel à éliminer.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "67-apprentissage",
     "n": 5,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "67-0018",
@@ -1484,10 +1492,10 @@
   },
   {
    "id": "67-0023",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez en consultation un garçon de 8 ans signalé par son enseignant. Il répond avant la fin des questions, ne peut pas attendre son tour, se met en colère à la moindre frustration, se lève souvent en classe et perd régulièrement ses affaires. Quels signes relèvent de l'impulsivité ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez en consultation un garçon de 8 ans signalé par son enseignant. Il répond avant la fin des questions, ne peut pas attendre son tour, fait de nombreuses fautes d'étourderie, se lève souvent en classe et perd régulièrement ses affaires. Quels signes relèvent de l'impulsivité ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1505,10 +1513,10 @@
     },
     {
      "l": "C",
-     "t": "colère à la moindre frustration",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'intolérance à la frustration et l'impulsivité émotionnelle se traduisent par des colères, une irritabilité ou des sautes d'humeur."
+     "t": "faire des fautes d'étourderie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les fautes d'étourderie relèvent de l'inattention, avec la difficulté à maintenir la concentration."
     },
     {
      "l": "D",
@@ -1532,21 +1540,28 @@
     "libelle": "Connaître la définition et la sémiologie d'un trouble déficit de l'attention hyperactivité (TDAH)"
    },
    "hors_objectifs": null,
-   "contexte": "La sémiologie du TDAH se répartit en inattention, hyperactivité et impulsivité. L'impulsivité comporte le fait de répondre avant la fin de la question, l'incapacité à attendre son tour, les prises de risque et une impulsivité émotionnelle avec intolérance à la frustration. L'hyperactivité se manifeste par une activité excessive et désordonnée.",
+   "contexte": "La sémiologie du TDAH se répartit en inattention, hyperactivité et impulsivité. L'impulsivité comporte le fait de répondre avant la fin de la question, l'incapacité à attendre son tour, les prises de risque et une impulsivité émotionnelle avec intolérance à la frustration. L'inattention comporte notamment les fautes d'étourderie et les oublis ou pertes d'objets. L'hyperactivité se manifeste par une activité excessive et désordonnée.",
    "raisonnement": "La vignette mélange volontairement les trois dimensions. Il faut classer chaque signe dans son domaine, sans cocher les manifestations d'inattention ou d'hyperactivité.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "67-apprentissage",
     "n": 11,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "67-0024",
@@ -1999,7 +2014,7 @@
   },
   {
    "id": "67-0032",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "À propos des critères diagnostiques du TDAH, quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
@@ -2027,10 +2042,10 @@
     },
     {
      "l": "D",
-     "t": "début des symptômes après 12 ans",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le début des symptômes doit être constaté avant l'âge de 12 ans."
+     "t": "début des symptômes avant 12 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le début des symptômes doit être constaté avant l'âge de 12 ans."
     },
     {
      "l": "E",
@@ -2048,20 +2063,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le TDAH est un mode persistant d'inattention et/ou d'hyperactivité-impulsivité, excessif pour l'âge et associé à un retentissement. Son diagnostic repose sur la trajectoire développementale, les symptômes dans différents contextes et leur retentissement.",
-   "raisonnement": "Les seuils à retenir sont un début avant 12 ans, une durée supérieure à six mois et au moins deux contextes de retentissement. Le seuil de cinq symptômes concerne les personnes à partir de 17 ans ; les tests neuropsychologiques ne confirment pas le diagnostic.",
+   "raisonnement": "Les seuils à retenir sont un début avant 12 ans, une durée supérieure à six mois et au moins deux contextes de retentissement, avec un seuil allégé à cinq symptômes à partir de 17 ans. Les tests neuropsychologiques ne confirment pas le diagnostic, qui reste clinique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "67-entrainement-claude",
     "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "67-0033",
@@ -2173,7 +2195,7 @@
   },
   {
    "id": "67-0035",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "67-D01",
    "enonce": "Vous précisez les comportements inhabituels lors de l'entretien. Quels signes, parmi les suivants, appartiennent au domaine des comportements, intérêts et activités restreints et répétitifs ? (une ou plusieurs réponses exactes)",
@@ -2194,10 +2216,10 @@
     },
     {
      "l": "C",
-     "t": "détresse au moindre changement",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'adhésion aux routines et la détresse lors d'un changement traduisent l'intolérance au changement du second domaine."
+     "t": "absence d'attention conjointe",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence d'attention conjointe relève de la réciprocité socio-émotionnelle, donc du domaine de la communication et des interactions sociales."
     },
     {
      "l": "D",
@@ -2222,22 +2244,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le second domaine du TSA comprend les comportements répétitifs et stéréotypés, l'intolérance au changement, les intérêts restreints et les particularités sensorielles. Le premier domaine regroupe les anomalies de communication et d'interactions sociales.",
-   "raisonnement": "Il faut classer chaque signe dans son domaine. Le sourire-réponse et le langage figuré sont des éléments du premier domaine, même s'ils contribuent également au diagnostic de TSA.",
+   "raisonnement": "Il faut classer chaque signe dans son domaine. L'absence d'attention conjointe, le sourire-réponse et le langage figuré sont des éléments du premier domaine, même s'ils contribuent également au diagnostic de TSA.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [
-    "urgence"
-   ],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "67-entrainement-claude",
     "n": 5,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "67-0036",
@@ -2595,7 +2622,7 @@
   },
   {
    "id": "67-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "67-D02",
    "enonce": "Vous complétez l'évaluation avant de retenir le diagnostic. Quels éléments sont utiles à la démarche diagnostique ? (une ou plusieurs réponses exactes)",
@@ -2623,10 +2650,10 @@
     },
     {
      "l": "D",
-     "t": "tests neuropsychologiques à visée diagnostique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les tests neuropsychologiques caractérisent le profil cognitif mais n'ont pas de valeur diagnostique dans le TDAH."
+     "t": "questionnaires ADHD-RS et Conners",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les questionnaires ADHD-RS et Conners servent à recueillir les symptômes actuels dans le cadre du diagnostic clinique."
     },
     {
      "l": "E",
@@ -2644,20 +2671,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le diagnostic de TDAH est clinique : examen, anamnèse développementale, symptômes actuels, informations des parents et des enseignants, observation dans différents contextes et analyse du retentissement. Les questionnaires ADHD-RS et Conners peuvent étayer ce recueil.",
-   "raisonnement": "Les éléments utiles décrivent la trajectoire, les contextes et le retentissement. Les tests neuropsychologiques et le QI peuvent compléter le profil cognitif, mais ne doivent pas être utilisés comme examens de confirmation.",
+   "raisonnement": "Les éléments utiles décrivent la trajectoire, les symptômes actuels, les contextes et le retentissement ; les questionnaires ADHD-RS et Conners étayent ce recueil. Le QI et les tests neuropsychologiques peuvent compléter le profil cognitif, mais ne doivent pas être utilisés comme examens de confirmation.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "67-entrainement-claude",
     "n": 11,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "67-0042",
@@ -3138,6 +3172,72 @@
    "origine": {
     "serie": "67-entrainement-claude",
     "n": 19,
+    "redacteur": "global.amazon.ergo-1.0"
+   }
+  },
+  {
+   "id": "67-0050",
+   "v": 1,
+   "type": "QRM",
+   "dossier": null,
+   "enonce": "Vous recevez en consultation de pédiatrie un garçon de 30 mois, amené pour un retard de langage. Il ne pointe pas du doigt pour montrer un objet, mais fait au revoir de la main, soutient le regard, sourit en réponse aux sourires de ses parents et fait semblant de nourrir sa poupée. Quels signes appartiennent à la sémiologie d'un trouble du spectre de l'autisme ? (une ou plusieurs réponses exactes)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "absence de pointage pour montrer",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence de pointage, surtout protodéclaratif, c'est-à-dire montrer pour partager, est un signe évocateur de TSA."
+    },
+    {
+     "l": "B",
+     "t": "geste d'au revoir acquis",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le manque ou le retard des gestes sociaux, comme faire au revoir, qui est évocateur d'un TSA."
+    },
+    {
+     "l": "C",
+     "t": "contact oculaire soutenu",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un contact oculaire rare ou fluctuant qui fait partie des anomalies de communication non verbale du TSA."
+    },
+    {
+     "l": "D",
+     "t": "sourire-réponse constant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est au contraire la rareté ou l'absence de sourire-réponse qui est évocatrice d'un TSA."
+    },
+    {
+     "l": "E",
+     "t": "jeu de faire semblant élaboré",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'absence de jeu de faire semblant est un signe de TSA ; un jeu de faire semblant élaboré ne l'évoque pas."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-067-01",
+    "rang": "A",
+    "libelle": "Connaître la définition et la sémiologie des troubles du spectre de l'autisme"
+   },
+   "hors_objectifs": null,
+   "contexte": "La sémiologie du TSA comporte des signes de communication non verbale, comme l'absence de pointage protodéclaratif, le manque de gestes sociaux et un contact oculaire rare ou fluctuant. Elle comporte aussi une rareté du sourire-réponse et l'absence de jeu de faire semblant. Le retard de langage peut être associé, mais il ne résume pas le trouble.",
+   "raisonnement": "La vignette juxtapose un signe évocateur et plusieurs acquisitions sociales dont l'absence, et non la présence, serait évocatrice. Il faut cocher uniquement le signe décrit comme pathologique, sans se laisser guider par le retard de langage.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "67-apprentissage",
+    "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
    }
   }

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "311",
  "titre": "Tumeurs du rein de l'adulte",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -899,7 +899,7 @@
      "t": "incidence en diminution en France",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'incidence est en augmentation, en partie grâce aux découvertes fortuites sur imagerie."
+     "exp": "Faux. L'incidence est en augmentation (15 300 nouveaux cas par an, environ 17 000 en 2023)."
     },
     {
      "l": "E",
@@ -923,7 +923,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1330,7 +1329,7 @@
   },
   {
    "id": "311-0021",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous lisez le compte rendu d'une néphrectomie élargie réalisée pour un carcinome à cellules rénales chez une femme de 59 ans : grade nucléolaire ISUP 3. Vous interprétez ce résultat. Parmi les affirmations suivantes, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
@@ -1351,10 +1350,10 @@
     },
     {
      "l": "C",
-     "t": "principal facteur histopronostique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le grade ISUP est le principal facteur histopronostique."
+     "t": "critère du score IMDC",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le score IMDC du stade métastatique repose sur l'indice de Karnofsky, le délai avant traitement systémique, l'hémoglobine, la calcémie, les plaquettes et les neutrophiles. Le grade ISUP n'en fait pas partie, c'est le principal facteur histopronostique."
     },
     {
      "l": "D",
@@ -1378,21 +1377,28 @@
     "libelle": "Connaître les principaux types histologiques des tumeurs"
    },
    "hors_objectifs": null,
-   "contexte": "Le grade nucléolaire ISUP (ex-Fuhrman) va de 1 à 4 : les grades 1 et 2 sont de bas grade, les grades 3 et 4 de haut grade. Plus le grade est élevé, plus le pronostic est défavorable. C'est le principal facteur histopronostique, mais il ne s'applique pas au carcinome chromophobe.",
-   "raisonnement": "Les pièges portent sur l'échelle (1 à 4), la limite bas grade/haut grade, et le domaine d'application (non applicable au chromophobe).",
+   "contexte": "Le grade nucléolaire ISUP (ex-Fuhrman) va de 1 à 4 : les grades 1 et 2 sont de bas grade, les grades 3 et 4 de haut grade. Plus le grade est élevé, plus le pronostic est défavorable. C'est le principal facteur histopronostique, mais il ne s'applique pas au carcinome chromophobe ; il ne fait pas partie du score IMDC, utilisé au stade métastatique.",
+   "raisonnement": "Les pièges portent sur l'échelle (1 à 4), la limite bas grade/haut grade, le domaine d'application (non applicable au chromophobe) et la confusion avec le score pronostique IMDC du stade métastatique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "311-apprentissage",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "311-0022",
@@ -1753,7 +1759,7 @@
   },
   {
    "id": "311-0028",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les signes échographiques suivants, lesquels sont observés dans un kyste rénal simple ? (une ou plusieurs réponses exactes)",
@@ -1777,21 +1783,21 @@
      "t": "renforcement postérieur des échos",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'absence d'atténuation du faisceau par le liquide produit un renforcement en arrière."
+     "exp": "Vrai. Le renforcement postérieur des échos fait partie des critères échographiques du kyste rénal simple."
     },
     {
      "l": "D",
-     "t": "septa internes",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Un kyste simple n'a ni septa ni membrane."
+     "t": "contours bien limités",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le kyste simple apparaît comme une image ronde et bien limitée."
     },
     {
      "l": "E",
      "t": "bourgeon pariétal",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Un bourgeon est un signe de kyste complexe, à explorer par scanner."
+     "exp": "Faux. Un kyste simple n'a ni bourgeon, ni septa, ni membrane ; un bourgeon est un signe de kyste complexe, à explorer par scanner."
     }
    ],
    "n_attendu": 0,
@@ -1802,20 +1808,27 @@
    },
    "hors_objectifs": null,
    "contexte": "À l'échographie, le kyste rénal simple est une image ronde, bien limitée, au contenu homogène et anéchogène (noir), à paroi fine, avec renforcement postérieur des échos. Il n'a ni membrane, ni septa, ni bourgeon. Un kyste simple (Bosniak I) est bénin et ne nécessite pas de suivi.",
-   "raisonnement": "Reconnaître l'image typique : liquide pur (noir), paroi fine, renforcement en arrière. Toute cloison ou végétation fait sortir du kyste simple et impose un scanner.",
+   "raisonnement": "Reconnaître l'image typique : liquide pur (noir), bien limité, paroi fine, renforcement en arrière. Toute cloison ou végétation fait sortir du kyste simple et impose un scanner.",
    "remarque": "Les questions de cet objectif s'appuient sur la description de l'image donnée dans la source et sur la classification de Bosniak qui la complète.",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "311-apprentissage",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "311-0029",
@@ -1888,8 +1901,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous interprétez le scanner d'une femme de 70 ans : kyste du rein gauche à cloisons multiples fines, avec minime rehaussement de ces cloisons, sans végétation ni épaississement irrégulier ; il contient en outre une zone hyperdense intrarénale de 4 cm. Quelle est la catégorie de Bosniak ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous interprétez le scanner d'une femme de 70 ans : kyste du rein gauche à cloisons multiples fines, avec minime rehaussement de ces cloisons, sans épaississement irrégulier ni végétation. Quelle est la catégorie de Bosniak ? (réponse attendue en un à trois mots)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1910,13 +1922,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Bosniak II : fine cloison, petites calcifications ou kyste hyperdense de moins de 3 cm (bénin, sans suivi). Bosniak IIF : cloisons multiples fines, minime épaississement ou rehaussement, kyste hyperdense intrarénal de plus de 3 cm ; risque faible, surveillance d'environ 5 ans. Bosniak III : paroi ou cloisons épaisses et irrégulières.",
-   "raisonnement": "Le piège est le seuil de 3 cm et la présence de cloisons multiples avec léger rehaussement : on dépasse la catégorie II sans atteindre la III, car il n'y a ni épaississement irrégulier ni végétation.",
+   "raisonnement": "Des cloisons multiples fines avec un léger rehaussement dépassent la catégorie II (une fine cloison) sans atteindre la III, puisqu'il n'y a ni paroi ni cloison épaisse et irrégulière, ni végétation.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1993,7 +2004,7 @@
   },
   {
    "id": "311-0032",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les manifestations suivantes, lesquelles constituent un syndrome paranéoplasique associé au cancer du rein ? (une ou plusieurs réponses exactes)",
@@ -2017,14 +2028,14 @@
      "t": "hypercalcémie",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La sécrétion de PTHrp par la tumeur peut provoquer une hypercalcémie, même sans métastase osseuse."
+     "exp": "Vrai. La sécrétion de PTHrp par la tumeur entraîne une hypercalcémie, même sans métastase osseuse."
     },
     {
      "l": "D",
-     "t": "hémoptysie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. C'est un signe de métastase pulmonaire, non un phénomène lié à une sécrétion tumorale."
+     "t": "fièvre",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La fièvre, avec sueurs et amaigrissement, fait partie des syndromes paranéoplasiques du cancer du rein."
     },
     {
      "l": "E",
@@ -2042,20 +2053,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les syndromes paranéoplasiques concernent environ 30 % des formes symptomatiques du cancer du rein. On y trouve anémie, polyglobulie (EPO), hypercalcémie (PTHrp), fièvre, syndrome inflammatoire, syndrome de Stauffer et HTA (rénine).",
-   "raisonnement": "Un syndrome paranéoplasique est une conséquence à distance d'une sécrétion tumorale, sans envahissement de l'organe concerné. Il faut distinguer ce mécanisme des signes d'extension locale (thrombus) ou métastatique (hémoptysie).",
+   "raisonnement": "Un syndrome paranéoplasique est une conséquence à distance d'une sécrétion tumorale ou d'un retentissement général, sans envahissement de l'organe concerné. Il faut distinguer ce mécanisme des signes d'extension locale, comme le thrombus veineux lié au tropisme veineux de la tumeur.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "311-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "311-0033",
@@ -2292,24 +2310,24 @@
   },
   {
    "id": "311-0037",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "311-D01",
-   "enonce": "Le scanner décrit une tumeur solide corticale hétérogène du rein gauche, avec un rehaussement de 45 UH par rapport au temps sans injection, une nécrose centrale et un thrombus de la veine rénale gauche. Il n'y a pas de graisse intralésionnelle. Parmi les éléments suivants, lesquels sont des critères de malignité ? (une ou plusieurs réponses exactes)",
+   "enonce": "Le scanner décrit une tumeur solide corticale hétérogène du pôle supérieur du rein gauche, avec un rehaussement de 45 UH par rapport au temps sans injection, une nécrose centrale et un thrombus de la veine rénale gauche, sans dilatation des cavités. Il n'y a pas de graisse intralésionnelle. Parmi les éléments suivants, lesquels sont des critères de malignité ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
      "t": "rehaussement de 45 UH après injection",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Un rehaussement supérieur à 15 UH par rapport au temps sans injection signe une tumeur maligne."
+     "exp": "Vrai. Un rehaussement supérieur à 15 UH par rapport au temps sans injection est un critère scanographique de malignité."
     },
     {
      "l": "B",
-     "t": "siège au pôle supérieur du rein",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La localisation au sein du rein n'est pas un critère de malignité."
+     "t": "caractère hétérogène",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tumeur maligne est une masse solide corticale souvent hétérogène, et l'hétérogénéité est un argument de malignité."
     },
     {
      "l": "C",
@@ -2320,10 +2338,10 @@
     },
     {
      "l": "D",
-     "t": "absence de dilatation des cavités",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. C'est un élément réel mais non discriminant, qui ne renseigne pas sur la nature de la tumeur."
+     "t": "nature solide corticale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une tumeur solide corticale est le premier critère scanographique de malignité."
     },
     {
      "l": "E",
@@ -2341,20 +2359,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les critères scanographiques de malignité sont : tumeur solide corticale, souvent hétérogène, rehaussée de plus de 15 UH, nécrose ou calcifications, adénopathies rétropéritonéales, extension extra-rénale et thrombus veineux. Le thrombus explique la varicocèle récente gauche qui ne se vide pas en décubitus.",
-   "raisonnement": "Trier les éléments qui définissent la malignité de ceux qui décrivent simplement la tumeur. Siège et état des cavités sont des détails crédibles mais sans valeur diagnostique.",
+   "raisonnement": "Confronter chaque élément du compte rendu à la liste des critères scanographiques de malignité. Ici, chacun des éléments proposés en fait partie ; l'absence de graisse écarte par ailleurs un angiomyolipome.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "311-entrainement-claude",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "311-0038",
@@ -2410,7 +2435,7 @@
      "t": "calcémie corrigée",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Elle dépiste une hypercalcémie, paranéoplasique ou osseuse, et sert à apprécier le pronostic."
+     "exp": "Vrai. Elle dépiste une hypercalcémie, paranéoplasique ou osseuse (qui serait un point d'appel pour la scintigraphie), et une calcémie élevée est de mauvais pronostic en situation métastatique."
     },
     {
      "l": "H",
@@ -2448,7 +2473,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -2567,7 +2591,7 @@
   },
   {
    "id": "311-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "311-D02",
    "enonce": "Le diagnostic de maladie de von Hippel-Lindau est évoqué. Parmi les éléments suivants de la situation de cette patiente, lesquels justifient une consultation d'oncogénétique ? (une ou plusieurs réponses exactes)",
@@ -2595,10 +2619,10 @@
     },
     {
      "l": "D",
-     "t": "absence de tabagisme",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'absence de facteur de risque n'est pas un critère d'indication ; le tabac est un facteur de risque, mais n'intervient pas dans cette décision."
+     "t": "antécédent d'hémangioblastome cérébelleux",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est une manifestation extra-rénale syndromique de la maladie de von Hippel-Lindau, qui est une indication."
     },
     {
      "l": "E",
@@ -2616,20 +2640,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les indications d'oncogénétique sont : tumeur rénale avant 45 ans, histologie autre que le carcinome à cellules claires, tumeurs multiples ou bilatérales, antécédent familial de tumeur rénale, manifestations extra-rénales syndromiques chez le patient ou ses apparentés.",
-   "raisonnement": "Passer en revue la liste des critères et vérifier lesquels sont présents. Les caractéristiques générales (sexe, tabac) ne font pas partie des critères.",
+   "raisonnement": "Passer en revue la liste des critères et vérifier lesquels sont présents, y compris les antécédents extra-rénaux de la patiente. Les caractéristiques générales comme le sexe ne font pas partie des critères.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "311-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "311-0042",

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "348",
  "titre": "Insuffisance rénale aiguë - Anurie",
- "maj": "2026-12-06",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -323,7 +323,7 @@
   },
   {
    "id": "348-0005",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge en réanimation un homme de 62 ans en choc septique depuis 4 jours. Il est anurique malgré un remplissage vasculaire adapté. L'échographie ne montre pas de dilatation des cavités pyélo-calicielles et une nécrose tubulaire aiguë est retenue. Quels mécanismes expliquent cette anurie ? (une ou plusieurs réponses exactes)",
@@ -340,7 +340,7 @@
      "t": "obstruction tubulaire par des débris cellulaires",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les cellules nécrosées obstruent la lumière tubulaire et augmentent la pression intra-tubulaire, ce qui diminue encore la filtration."
+     "exp": "Vrai. Les cellules nécrosées obstruent la lumière tubulaire, ce qui participe à l'anurie."
     },
     {
      "l": "C",
@@ -358,10 +358,10 @@
     },
     {
      "l": "E",
-     "t": "baisse de la surface de filtration par lésion glomérulaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La baisse du Kf caractérise les glomérulonéphrites et microangiopathies, pas la NTA."
+     "t": "hausse de la pression intra-tubulaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les débris nécrosés dans la lumière tubulaire élèvent la pression intra-tubulaire, ce qui diminue encore la filtration."
     }
    ],
    "n_attendu": 0,
@@ -371,21 +371,28 @@
     "libelle": "Connaître les principaux types et les mécanismes d'insuffisance rénale aiguë"
    },
    "hors_objectifs": null,
-   "contexte": "Dans les NTA, souvent associées à une ischémie, une inflammation et une toxicité, la zone externe de la médullaire est ischémiée lors de la baisse du flux rénal. Les débris cellulaires obstruent les tubules. L'anurie des formes sévères combine trois phénomènes.",
-   "raisonnement": "Écarter les mécanismes d'autres types d'IRA (obstacle des voies excrétrices, atteinte glomérulaire) et retenir les trois phénomènes propres aux NTA sévères.",
+   "contexte": "Dans les NTA, souvent associées à une ischémie, une inflammation et une toxicité, la zone externe de la médullaire est ischémiée lors de la baisse du flux rénal. Les débris cellulaires obstruent les tubules et élèvent la pression intra-tubulaire, ce qui diminue encore la filtration. L'anurie des formes sévères associe baisse de la filtration, obstruction tubulaire et rétrodiffusion de l'urine.",
+   "raisonnement": "Retenir les mécanismes propres aux NTA sévères (baisse de filtration, obstruction tubulaire avec hausse de la pression intra-tubulaire, rétrodiffusion) et écarter celui de l'IRA obstructive, exclu par l'échographie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 5,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0006",
@@ -813,7 +820,7 @@
   },
   {
    "id": "348-0013",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Dans quelles situations demandez-vous un avis néphrologique urgent devant une insuffisance rénale aiguë ? (une ou plusieurs réponses exactes)",
@@ -827,17 +834,17 @@
     },
     {
      "l": "B",
-     "t": "myélome responsable de l'insuffisance rénale",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Il fait partie des situations nécessitant un avis néphrologique urgent."
+     "t": "NTA après choc hémorragique en réanimation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans ce contexte simple, la NTA est expliquée par le choc et son diagnostic se fait sur l'analyse du dossier, sans biopsie."
     },
     {
      "l": "C",
-     "t": "syndrome hémolytique et urémique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Il figure parmi les situations nécessitant un avis spécialisé."
+     "t": "syndrome cardio-rénal de type 1",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une IRA fonctionnelle expliquée par l'insuffisance cardiaque aiguë ; elle se traite en restaurant le débit cardiaque et par déplétion sodée."
     },
     {
      "l": "D",
@@ -862,20 +869,30 @@
    },
    "hors_objectifs": null,
    "contexte": "Un avis néphrologique urgent est demandé devant une IRA non expliquée ou associée à un syndrome glomérulaire ou tubulo-interstitiel aigu, pour discuter une biopsie rénale. Cela inclut la glomérulonéphrite rapidement progressive, le myélome, le syndrome hémolytique et urémique et la néphrite interstitielle aiguë.",
-   "raisonnement": "Distinguer les IRA à cause évidente et traitable (hypovolémie, obstacle) des IRA organiques inexpliquées ou systémiques.",
+   "raisonnement": "Distinguer les IRA à cause évidente et traitable (hypovolémie, insuffisance cardiaque, obstacle, NTA d'un contexte simple de choc) des IRA organiques inexpliquées ou systémiques, qui relèvent d'un avis urgent pour discuter une biopsie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
+   "prio": [
+    "urgence"
+   ],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 13,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0014",
@@ -1120,17 +1137,17 @@
   },
   {
    "id": "348-0018",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous enseignez aux externes les mécanismes de l'IRA obstructive. Dans quelles situations un obstacle de la voie excrétrice explique-t-il une insuffisance rénale aiguë ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "calcul urétéral unilatéral sur rein unique fonctionnel",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Un obstacle unilatéral n'entraîne une IRA que s'il porte sur le seul rein fonctionnel."
+     "t": "calcul urétéral sur un rein non fonctionnel, rein controlatéral fonctionnel et libre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seul rein fonctionnel n'est pas obstrué et assure la filtration. Un obstacle unilatéral n'explique une IRA que s'il porte sur le rein unique fonctionnel."
     },
     {
      "l": "B",
@@ -1148,10 +1165,10 @@
     },
     {
      "l": "D",
-     "t": "compression urétérale unilatérale par cancer de l'ovaire sur rein unique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les cancers pelviens, dont celui de l'ovaire, sont des causes tumorales d'obstacle ; l'IRA s'explique ici par le rein unique."
+     "t": "fibrose rétropéritonéale engainant un seul uretère, deux reins fonctionnels",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fibrose rétropéritonéale est bien une cause d'obstacle, mais une atteinte unilatérale avec un rein controlatéral fonctionnel n'explique pas une IRA."
     },
     {
      "l": "E",
@@ -1169,20 +1186,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Une IRA obstructive résulte d'un obstacle urétéral bilatéral, ou unilatéral sur rein unique fonctionnel, ou d'un obstacle vésical ou urétral. Lithiases et tumeurs en sont les causes classiques, ainsi que la fibrose rétropéritonéale.",
-   "raisonnement": "Piège : l'obstacle unilatéral ne suffit pas, même d'origine tumorale ou lithiasique. Rechercher une atteinte bilatérale ou un rein unique.",
+   "raisonnement": "Piège : un obstacle unilatéral, quelle qu'en soit la cause (lithiase, tumeur, fibrose), n'explique une IRA que s'il porte sur le seul rein fonctionnel. Un obstacle sur un rein déjà non fonctionnel laisse le rein controlatéral filtrer normalement.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 18,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0019",
@@ -1255,7 +1279,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une femme de 62 ans suivie pour une cirrhose décompensée avec ascite, sans diarrhée ni vomissement et sans prise d'anti-inflammatoire. La créatininémie est passée de 70 à 160 µmol/L en une semaine ; l'échographie rénale est normale. Quel mécanisme est le plus probable ? (une seule réponse exacte)",
+   "enonce": "Vous recevez en consultation une femme de 62 ans suivie pour une cirrhose décompensée avec ascite, sans diarrhée ni vomissement, sans fièvre ni éruption, et sans aucun traitement en cours. La créatininémie est passée de 70 à 160 µmol/L en une semaine ; l'échographie rénale est normale. Quel mécanisme est le plus probable ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -1307,7 +1331,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1425,7 +1448,7 @@
   },
   {
    "id": "348-0023",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un homme de 58 ans atteint d'un myélome, traité par aciclovir intraveineux pour un zona, avec une créatininémie en hausse rapide. Une nécrose tubulaire aiguë est suspectée. Quelles causes de nécrose tubulaire relèvent d'une précipitation intra-tubulaire ? (une ou plusieurs réponses exactes)",
@@ -1446,10 +1469,10 @@
     },
     {
      "l": "C",
-     "t": "myoglobine de la rhabdomyolyse",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La myoglobine libérée par la lyse musculaire précipite dans les tubules."
+     "t": "cisplatine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le cisplatine agit par toxicité tubulaire directe, non par précipitation."
     },
     {
      "l": "D",
@@ -1474,20 +1497,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les NTA relèvent de trois mécanismes : ischémie ou inflammation (sepsis, CIVD, chocs), toxicité tubulaire directe (aminosides, produits de contraste iodés, cisplatine, certains AINS) et précipitation intra-tubulaire (aciclovir, chaînes légères, myoglobine, lyse tumorale).",
-   "raisonnement": "Classer chaque cause selon son mécanisme : la vignette réunit deux causes de précipitation, tandis que les distracteurs sont des toxiques directs.",
+   "raisonnement": "Il faut classer chaque cause selon son mécanisme : la vignette réunit deux causes de précipitation, tandis que les distracteurs sont des toxiques directs.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 23,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0024",
@@ -1731,7 +1761,7 @@
   },
   {
    "id": "348-0028",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les médicaments suivants, lesquels sont responsables d'une néphrite interstitielle aiguë immuno-allergique ? (une ou plusieurs réponses exactes)",
@@ -1766,10 +1796,10 @@
     },
     {
      "l": "E",
-     "t": "cisplatine",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le cisplatine est un toxique tubulaire direct, à l'origine de nécrose tubulaire aiguë."
+     "t": "fluindione",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La fluindione figure parmi les médicaments responsables de néphrite interstitielle immuno-allergique."
     }
    ],
    "n_attendu": 0,
@@ -1780,20 +1810,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les néphrites interstitielles aiguës ont deux grands mécanismes : infectieux et immuno-allergique médicamenteux. Les médicaments en cause incluent sulfamides, bêtalactamines, AINS, fluoroquinolones, rifampicine, fluindione, IPP et certaines immunothérapies.",
-   "raisonnement": "Il faut distinguer l'allergie interstitielle de la toxicité tubulaire directe. Aminosides et cisplatine sont néphrotoxiques par action directe sur le tubule, ce qui définit la nécrose tubulaire, pas la néphrite interstitielle.",
+   "raisonnement": "Il faut distinguer l'allergie interstitielle de la toxicité tubulaire directe. Les aminosides sont néphrotoxiques par action directe sur le tubule, ce qui définit la nécrose tubulaire, pas la néphrite interstitielle.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 28,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0029",
@@ -1929,7 +1966,7 @@
   },
   {
    "id": "348-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les causes suivantes d'insuffisance rénale aiguë, lesquelles atteignent les petites artères et les capillaires rénaux ? (une ou plusieurs réponses exactes)",
@@ -1957,10 +1994,10 @@
     },
     {
      "l": "D",
-     "t": "dissection des artères rénales",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle touche les artères rénales principales."
+     "t": "crise rénale sclérodermique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des atteintes des petites artères et capillaires rénaux."
     },
     {
      "l": "E",
@@ -1978,20 +2015,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les néphropathies vasculaires aiguës se répartissent selon le calibre. Les petites artères et capillaires sont atteints dans le SHU, la crise rénale sclérodermique, les emboles de cristaux de cholestérol et l'HTA maligne. Les artères et veines principales le sont par embolie, thrombose, dissection ou thrombose veineuse.",
-   "raisonnement": "Il faut classer chaque cause par calibre du vaisseau atteint. Embolie, dissection et thrombose athéromateuse concernent les gros troncs, à l'inverse des microangiopathies.",
+   "raisonnement": "Il faut classer chaque cause selon le calibre du vaisseau atteint. La thrombose athéromateuse touche les gros troncs, contrairement aux atteintes des petits vaisseaux.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 31,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0032",
@@ -2281,8 +2325,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Quel germe est responsable du syndrome hémolytique et urémique typique (post-diarrhéique) de l'enfant ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Quel germe est responsable du syndrome hémolytique et urémique typique (post-diarrhéique) de l'enfant ? (réponse attendue en un à cinq mots)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2295,7 +2338,7 @@
      "Escherichia coli",
      "E. coli",
      "colibacille",
-     "E. coli entérohémorragique"
+     "STEC"
     ],
     "numerique": false
    },
@@ -2312,7 +2355,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2389,7 +2431,7 @@
   },
   {
    "id": "348-0039",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous conseillez les parents d'un enfant de 2 ans sur la prévention du syndrome hémolytique et urémique. Quelles mesures recommandez-vous ? (une ou plusieurs réponses exactes)",
@@ -2424,10 +2466,10 @@
     },
     {
      "l": "E",
-     "t": "contact avec les bovins et les ovins",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Ce contact et leur environnement sont à éviter avant 3 ans."
+     "t": "absence de contact avec les bovins et les ovins",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le contact avec les bovins, les ovins et leur environnement est à éviter avant 3 ans."
     }
    ],
    "n_attendu": 0,
@@ -2438,20 +2480,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La prévention du SHU repose sur des mesures alimentaires et d'hygiène : pas de laitage non pasteurisé ni de viande bovine peu cuite avant 3 ans, eau traitée, fruits et légumes lavés, lavage des mains, ustensiles lavés. Il faut aussi éviter les baignades publiques en cas de gastro-entérite et le contact avec bovins et ovins avant 3 ans.",
-   "raisonnement": "Les mesures visent la contamination par les STEC : aliments, eau, mains, animaux. Les distracteurs inversent des recommandations réelles.",
+   "raisonnement": "Les mesures visent la contamination par les STEC : aliments, eau, mains, animaux. Le distracteur inverse une recommandation réelle (éviter les baignades publiques en cas de gastro-entérite).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 39,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0040",
@@ -2500,7 +2549,7 @@
    "v": 1,
    "type": "QRP",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 60 ans, anurique depuis 12 heures après une rhabdomyolyse traumatique. Quelles sont les 3 complications qui apparaissent très vite chez l'anurique et qui imposent une surveillance en milieu spécialisé ? (3 réponses exactes)",
+   "enonce": "Vous recevez un homme de 60 ans, anurique depuis 12 heures après une rhabdomyolyse traumatique. Quelles sont les 3 complications qui peuvent apparaître très vite chez l'anurique ? (3 réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2528,14 +2577,14 @@
      "t": "dénutrition",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle relève d'un hypercatabolisme azoté des formes sévères, installé plus lentement."
+     "exp": "Faux. Défaut d'anabolisme et hypercatabolisme azoté des formes sévères ; elle ne fait pas partie des complications très rapides de l'anurie."
     },
     {
      "l": "E",
      "t": "infection nosocomiale",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. C'est une complication des formes graves à distance, non une complication rapide de l'anurie."
+     "exp": "Faux. C'est une complication des formes graves, non citée parmi les complications très rapides de l'anurie."
     }
    ],
    "n_attendu": 3,
@@ -2552,7 +2601,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2563,10 +2611,10 @@
   },
   {
    "id": "348-0042",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 70 ans en insuffisance rénale aiguë oligurique, avec une kaliémie à 6,2 mmol/L et un pH à 7,25. Il est traité par spironolactone, triméthoprime-sulfaméthoxazole et gentamicine. Quels éléments majorent le risque d'hyperkaliémie ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez un homme de 70 ans hospitalisé pour une rhabdomyolyse après une chute avec station prolongée au sol. Il est en insuffisance rénale aiguë oligurique, avec une kaliémie à 6,2 mmol/L et un pH à 7,25. Il est traité par spironolactone, triméthoprime-sulfaméthoxazole et un inhibiteur de l'enzyme de conversion. Quels éléments majorent le risque d'hyperkaliémie ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2591,17 +2639,17 @@
     },
     {
      "l": "D",
-     "t": "gentamicine",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle est néphrotoxique par toxicité tubulaire directe, mais ne figure pas parmi les médicaments hyperkaliémiants."
+     "t": "inhibiteur de l'enzyme de conversion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les IEC figurent parmi les médicaments qui aggravent l'hyperkaliémie de l'IRA."
     },
     {
      "l": "E",
-     "t": "perfusion de NaCl isotonique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle n'est pas citée parmi les facteurs aggravant l'hyperkaliémie."
+     "t": "rhabdomyolyse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rhabdomyolyse fait partie des situations qui aggravent l'hyperkaliémie."
     }
    ],
    "n_attendu": 0,
@@ -2612,20 +2660,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'hyperkaliémie est une complication grave, potentiellement mortelle, de l'IRA, par baisse de la sécrétion tubulaire de potassium. Elle est aggravée par l'acidose, la rhabdomyolyse, l'hémolyse, la lyse tumorale et certains médicaments (anti-aldostérone, IEC, ARA2, triméthoprime-sulfaméthoxazole). Il faut doser la kaliémie et réaliser un ECG.",
-   "raisonnement": "Un médicament néphrotoxique n'est pas forcément hyperkaliémiant. Il faut retenir la liste précise des médicaments et des situations qui majorent le potassium.",
+   "raisonnement": "Il faut connaître la liste précise des médicaments (anti-aldostérone, IEC, ARA2, triméthoprime-sulfaméthoxazole) et des situations (acidose, rhabdomyolyse, hémolyse, lyse tumorale) qui majorent la kaliémie au cours d'une IRA.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 42,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0043",
@@ -3147,31 +3202,31 @@
   },
   {
    "id": "348-0051",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une femme de 28 ans pour une gastro-entérite évoluant depuis 2 jours. Elle boit sans difficulté, la tension artérielle est à 118/72 mmHg, la fréquence cardiaque à 84/min, le poids a baissé de 1,5 kg. La créatininémie est à 110 µmol/L (valeur habituelle 65). Il s'agit d'une forme peu sévère. Quelles mesures proposez-vous ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez en consultation une femme de 28 ans pour une gastro-entérite évoluant depuis 2 jours. Elle boit sans difficulté, la pression artérielle est à 118/72 mmHg, la fréquence cardiaque à 84/min, le poids a baissé de 1,5 kg. La créatininémie est à 110 µmol/L (valeur habituelle 65). Quel traitement proposez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "réhydratation orale",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Dans les formes peu sévères de déshydratation extracellulaire, la réhydratation orale suffit."
+     "exp": "Vrai. Dans les formes peu sévères de déshydratation extracellulaire, la réhydratation orale (régime salé, boissons abondantes) suffit."
     },
     {
      "l": "B",
-     "t": "régime salé",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La réhydratation orale associe régime salé et boissons abondantes."
+     "t": "perfusion intraveineuse de NaCl 9 ‰",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La forme est peu sévère chez une patiente qui boit sans difficulté : la réhydratation orale suffit, la perfusion étant réservée aux formes plus sévères."
     },
     {
      "l": "C",
-     "t": "boissons abondantes",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les apports hydriques doivent être abondants pour restaurer la volémie."
+     "t": "diurétique de l'anse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les diurétiques de l'anse servent à la déplétion sodée du syndrome cardio-rénal ; ici, ils aggraveraient la déshydratation."
     },
     {
      "l": "D",
@@ -3196,20 +3251,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les formes peu sévères de déshydratation extracellulaire se traitent par réhydratation orale (régime salé, boissons abondantes). La surveillance repose sur la courbe de poids, la fréquence cardiaque, la tension artérielle, la reprise de la diurèse et les ionogrammes sanguin et urinaire.",
-   "raisonnement": "Hypovolémie vraie peu sévère : voie orale et sel. Les mesures de déplétion (désodé, restriction) sont celles de la surcharge, pas de la déshydratation.",
+   "raisonnement": "L'hypovolémie vraie est peu sévère chez une patiente qui boit : la voie orale suffit. Le NaCl IV est réservé aux formes plus sévères, et les mesures de déplétion (diurétique, désodé, restriction) relèvent de la surcharge, pas de la déshydratation.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 51,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "348-0052",
@@ -3258,10 +3320,10 @@
   },
   {
    "id": "348-0053",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous prenez en charge une femme de 76 ans, atteinte d'insuffisance cardiaque chronique, hospitalisée pour dyspnée et œdèmes des membres inférieurs avec prise de 5 kg en 10 jours. La créatininémie est à 180 µmol/L (valeur habituelle 80), la natrémie à 138 mmol/L, une turgescence jugulaire est notée. Elle ne prend aucun diurétique. Quelles mesures proposez-vous ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous prenez en charge une femme de 76 ans, atteinte d'insuffisance cardiaque chronique, hospitalisée pour dyspnée et œdèmes des membres inférieurs avec prise de 5 kg en 10 jours. La créatininémie est à 180 µmol/L (valeur habituelle 80), la natrémie à 128 mmol/L, une turgescence jugulaire est notée. Elle ne prend aucun diurétique. Quelles mesures proposez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3293,10 +3355,10 @@
     },
     {
      "l": "E",
-     "t": "restriction hydrique stricte",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle n'est indiquée qu'en cas d'hyponatrémie, ce qui n'est pas le cas ici (natrémie normale)."
+     "t": "restriction hydrique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle est indiquée en cas d'hyponatrémie, présente ici (natrémie à 128 mmol/L)."
     }
    ],
    "n_attendu": 0,
@@ -3307,12 +3369,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le syndrome cardio-rénal de type 1 (insuffisance cardiaque aiguë) ou 2 (chronique) associe baisse du débit cardiaque et pressions de remplissage élevées transmises à la veine rénale. La prise en charge corrige l'hémodynamique et réalise une déplétion sodée progressive.",
-   "raisonnement": "Ici le rein souffre de la congestion et du bas débit, pas d'un manque de volume : on déplète, on ne remplit pas. La restriction hydrique est réservée à l'hyponatrémie.",
+   "raisonnement": "Ici le rein souffre de la congestion et du bas débit, pas d'un manque de volume : on déplète, on ne remplit pas. L'hyponatrémie justifie en plus une restriction hydrique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3322,7 +3384,15 @@
     "serie": "348-apprentissage",
     "n": 53,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0054",
@@ -3435,7 +3505,7 @@
   },
   {
    "id": "348-0056",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes interne en néphrologie. Un homme de 58 ans présente une nécrose tubulaire aiguë anurique après un choc septique, désormais stabilisé sur le plan hémodynamique. Une hémodialyse intermittente est prévue. Parmi les éléments suivants, lesquels caractérisent cette technique ? (une ou plusieurs réponses exactes)",
@@ -3463,17 +3533,17 @@
     },
     {
      "l": "D",
-     "t": "échanges uniquement convectifs",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. C'est la caractéristique de l'hémofiltration continue, pas de l'hémodialyse intermittente."
+     "t": "anticoagulation du circuit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hémodialyse nécessite une anticoagulation du circuit par héparine ou citrate, ainsi qu'un abord vasculaire."
     },
     {
      "l": "E",
-     "t": "dialysat circulant à co-courant",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le dialysat circule à contre-courant du sang."
+     "t": "dialysat circulant à contre-courant",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le dialysat circule à contre-courant du sang de part et d'autre de la membrane semi-perméable."
     }
    ],
    "n_attendu": 0,
@@ -3484,20 +3554,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'hémodialyse intermittente est la technique principale de l'IRA. Elle utilise un circuit extracorporel, une membrane semi-perméable et un dialysat à contre-courant, avec des échanges diffusifs et convectifs. Elle nécessite une anticoagulation du circuit et un abord vasculaire.",
-   "raisonnement": "Distinguer les trois techniques : seule l'hémofiltration est uniquement convective ; le contre-courant est un détail de l'hémodialyse.",
+   "raisonnement": "Reconnaître les caractéristiques de l'hémodialyse intermittente : circuit extracorporel, dialysat à contre-courant, échanges diffusifs et convectifs, séances de 4 à 6 heures, anticoagulation du circuit. Ne pas la confondre avec l'hémofiltration, seule technique uniquement convective.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-apprentissage",
     "n": 56,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0057",
@@ -3851,7 +3928,7 @@
   },
   {
    "id": "348-0063",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous évaluez en réanimation une femme de 69 ans, atteinte d'une insuffisance rénale chronique modérée, qui présente une IRA sévère dans un contexte de choc septique avec défaillances viscérales. Parmi les éléments suivants, lesquels conditionnent le pronostic rénal ? (une ou plusieurs réponses exactes)",
@@ -3865,17 +3942,17 @@
     },
     {
      "l": "B",
-     "t": "type d'IRA",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le type d'IRA (surtout parenchymateuse) conditionne le risque de séquelle."
+     "t": "acidose métabolique compliquant l'IRA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'acidose est une complication de l'IRA ; les complications pèsent sur le pronostic vital, le pronostic rénal dépendant de la fonction rénale antérieure et du type d'IRA."
     },
     {
      "l": "C",
-     "t": "sévérité de l'IRA",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le risque d'altération définitive de la fonction rénale est d'autant plus grand que l'IRA est sévère."
+     "t": "hyperkaliémie compliquant l'IRA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperkaliémie est une complication grave qui engage le pronostic vital, non le pronostic rénal."
     },
     {
      "l": "D",
@@ -3900,12 +3977,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le pronostic rénal dépend de la fonction rénale antérieure et du type d'IRA ; le risque d'IRC est d'autant plus grand que l'IRA est sévère. Le pronostic vital dépend du choc septique, des défaillances viscérales associées, des complications et du terrain.",
-   "raisonnement": "Séparer pronostic rénal et pronostic vital : les éléments de la vignette (choc, défaillances) relèvent du vital.",
+   "raisonnement": "Séparer pronostic rénal et pronostic vital : le choc, les défaillances viscérales et les complications de l'IRA (hyperkaliémie, acidose) relèvent du vital ; parmi les éléments proposés, seule la fonction rénale antérieure détermine le pronostic rénal.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -3915,7 +3992,15 @@
     "serie": "348-apprentissage",
     "n": 63,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0064",
@@ -4383,25 +4468,24 @@
   },
   {
    "id": "348-0071",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": "348-D01",
    "enonce": "Le bilan biologique montre : hémoglobine 7,2 g/dL, plaquettes 62 G/L, créatininémie 95 µmol/L, haptoglobine effondrée, schizocytes à 4 %, test de Coombs négatif. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "syndrome hémolytique et urémique",
+     "syndrome hémolytique urémique",
      "syndrome hémolytique et urémique typique",
      "syndrome hémolytique et urémique post-diarrhéique",
+     "syndrome hémolytique et urémique à STEC",
      "SHU",
      "SHU typique",
-     "SHU post-diarrhéique",
-     "syndrome hémolytique et urémique à STEC"
+     "SHU post-diarrhéique"
     ],
     "acceptables": [
-     "microangiopathie thrombotique",
-     "syndrome hémolytique urémique"
+     "microangiopathie thrombotique"
     ],
     "numerique": false
    },
@@ -4417,15 +4501,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-entrainement-claude",
     "n": 5,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "348-0072",
@@ -4629,7 +4720,7 @@
   },
   {
    "id": "348-0075",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "348-D01",
    "enonce": "L'enfant sort à J15 avec une fonction rénale en amélioration. Les parents vous demandent quelles mesures appliquer à la maison pour prévenir un nouveau cas, notamment chez son petit frère de 2 ans. Lesquelles recommandez-vous ? (une ou plusieurs réponses exactes)",
@@ -4650,10 +4741,10 @@
     },
     {
      "l": "C",
-     "t": "lavage des mains avant la préparation des repas",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le lavage des mains avant la préparation du repas et en sortant des toilettes fait partie des mesures d'hygiène."
+     "t": "consommation d'eau de puits non traitée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prévention impose de consommer de l'eau traitée."
     },
     {
      "l": "D",
@@ -4678,24 +4769,31 @@
    },
    "hors_objectifs": null,
    "contexte": "Les mesures de prévention du SHU sont alimentaires et d'hygiène : pas de laitage non pasteurisé ni de viande bovine peu cuite avant 3 ans, fruits et légumes lavés, eau traitée, lavage des mains, pas de baignade publique en cas de gastro-entérite, pas de contact avec bovins et ovins avant 3 ans.",
-   "raisonnement": "Les deux distracteurs sont des expositions classiques à éviter ; il faut reconnaître que ce sont des situations à risque et non des mesures de prévention.",
+   "raisonnement": "Les trois distracteurs sont des expositions classiques à éviter ; il faut reconnaître que ce sont des situations à risque et non des mesures de prévention.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-entrainement-claude",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0076",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "348-D02",
    "enonce": "Que recherchez-vous à l'interrogatoire et à l'examen clinique en faveur d'une cause obstructive ? (une ou plusieurs réponses exactes)",
@@ -4723,17 +4821,17 @@
     },
     {
      "l": "D",
-     "t": "hémoptysie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'hémoptysie évoque une hémorragie intra-alvéolaire d'un syndrome de Goodpasture, cause glomérulaire."
+     "t": "douleur lombaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une douleur lombaire, uni- ou bilatérale, fait partie des signes d'obstacle à rechercher."
     },
     {
      "l": "E",
-     "t": "éruption cutanée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le rash cutané oriente vers une néphrite interstitielle immuno-allergique."
+     "t": "troubles mictionnels",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les troubles mictionnels orientent vers un obstacle, ici sous-vésical dans un contexte de prostatisme."
     }
    ],
    "n_attendu": 0,
@@ -4744,20 +4842,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant une IRA, on cherche à l'interrogatoire et à l'examen des signes d'obstacle : douleur lombaire, hématurie macroscopique avec caillots, troubles mictionnels, globe vésical, blindage pelvien au toucher rectal ou vaginal.",
-   "raisonnement": "Les distracteurs sont des signes réels d'autres IRA parenchymateuses. Le contexte de prostatisme oriente vers l'obstacle.",
+   "raisonnement": "Le contexte de prostatisme oriente vers l'obstacle ; chaque proposition est un élément d'interrogatoire ou d'examen à rechercher en faveur d'une IRA obstructive.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "348-entrainement-claude",
     "n": 10,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "348-0077",
