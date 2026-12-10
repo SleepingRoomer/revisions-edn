@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "339",
  "titre": "Syndromes coronariens aigus",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -183,7 +183,7 @@
   },
   {
    "id": "339-0003",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous préparez avec un externe la classification de l'infarctus du myocarde. Parmi les situations suivantes, lesquelles relèvent d'un infarctus de type 2 ? (une ou plusieurs réponses exactes)",
@@ -218,10 +218,10 @@
     },
     {
      "l": "E",
-     "t": "angioplastie coronaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'angioplastie est à l'origine d'un infarctus de type 4, iatrogène."
+     "t": "dissection coronaire spontanée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La dissection coronaire spontanée est rattachée au type 2, sans instabilité de plaque."
     }
    ],
    "n_attendu": 0,
@@ -232,20 +232,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le type 2 est dû à un déséquilibre entre apport et demande en oxygène, sans instabilité de plaque : anémie, hypoxie, troubles du rythme, hypo ou hypertension, tachycardie ou bradycardie. D'autres mécanismes y sont rattachés : spasme, dissection coronaire spontanée, embolie coronaire, dysfonction microvasculaire.",
-   "raisonnement": "Chercher si une plaque instable est en cause (type 1), si un geste est en cause (types 4-5), ou si une cause extra-coronaire ou fonctionnelle déséquilibre apport et besoin (type 2).",
+   "raisonnement": "Chercher si une plaque instable est en cause (type 1) ou si une cause extra-coronaire, fonctionnelle ou coronaire sans plaque instable déséquilibre apport et besoin (type 2).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "339-apprentissage",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0004",
@@ -253,16 +260,13 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quel terme désigne le syndrome coronarien aigu sans sus-décalage persistant du segment ST et sans élévation de la troponine ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "angor instable",
      "l'angor instable"
     ],
-    "acceptables": [
-     "angor"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -278,7 +282,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -355,7 +358,7 @@
   },
   {
    "id": "339-0006",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin aux urgences et classez des SCA selon l'ECG initial. Parmi les tracés suivants, chez un patient présentant une douleur angineuse, lesquels correspondent à un SCA ST− ? (une ou plusieurs réponses exactes)",
@@ -365,21 +368,21 @@
      "t": "ECG normal",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'ST− est défini par l'absence de sus-décalage persistant, y compris avec un ECG normal."
+     "exp": "Vrai. Le SCA ST− est défini par l'absence de sus-décalage persistant, y compris avec un ECG normal."
     },
     {
      "l": "B",
-     "t": "sous-décalage du ST",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le sous-décalage fait partie des anomalies du SCA ST−."
+     "t": "bloc de branche droit avec douleur évocatrice",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le bloc de branche droit avec douleur évocatrice est un équivalent de ST+."
     },
     {
      "l": "C",
-     "t": "ondes T négatives",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les ondes T négatives ou biphasiques s'observent dans le SCA ST−."
+     "t": "sous-décalage en V1–V3 miroir d'un sus-décalage en V7–V9",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le sus-décalage en V7–V9 signe un ST+ postérieur ; le sous-décalage antérieur n'en est que le miroir."
     },
     {
      "l": "D",
@@ -403,21 +406,28 @@
     "libelle": "Connaître la définition d'un syndrome coronarien aigu (SCA) non ST+ et ST+"
    },
    "hors_objectifs": null,
-   "contexte": "Le SCA ST+ associe douleur et sus-décalage persistant du ST (un bloc de branche gauche avec douleur évocatrice a la même valeur). Tous les autres cas sont classés ST−, y compris un ECG strictement normal.",
-   "raisonnement": "Ne pas réserver le ST− aux ECG anormaux : un ECG normal ou peu modifié reste un ST−. Le piège est le bloc de branche gauche douloureux, équivalent ST+.",
+   "contexte": "Le SCA ST+ associe douleur et sus-décalage persistant du ST, y compris dans le territoire postérieur (V7–V9), dont le sous-décalage en V1–V3 est le miroir ; un bloc de branche gauche ou droit avec douleur évocatrice a la même valeur. Tous les autres cas sont classés ST−, y compris un ECG strictement normal.",
+   "raisonnement": "Ne pas réserver le ST− aux ECG anormaux : un ECG normal reste un ST−. Les pièges sont les équivalents ST+ : bloc de branche douloureux et miroir d'un infarctus postérieur.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "339-apprentissage",
     "n": 6,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0007",
@@ -527,14 +537,14 @@
   },
   {
    "id": "339-0009",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous êtes interne en cardiologie et un collègue s'étonne que les femmes semblent peu représentées parmi les patients adressés pour SCA avant 60 ans. Parmi les affirmations suivantes sur l'influence du sexe et de l'âge, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes interne en cardiologie. Parmi les affirmations suivantes sur l'influence du sexe et de l'âge dans les SCA, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "risque multiplié par 4 chez l'homme avant 60 ans",
+     "t": "fréquence 4 fois plus élevée chez l'homme avant 60 ans",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Avant 60 ans, les SCA sont environ quatre fois plus fréquents chez l'homme."
@@ -562,10 +572,10 @@
     },
     {
      "l": "E",
-     "t": "SCA ST+ plus fréquent chez le sujet âgé",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le ST+ est plus fréquent chez l'homme et le sujet jeune."
+     "t": "SCA ST+ plus fréquent chez l'homme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le ST+ est plus fréquent chez l'homme et chez le sujet jeune."
     }
    ],
    "n_attendu": 0,
@@ -576,20 +586,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les SCA sont environ quatre fois plus fréquents chez l'homme avant 60 ans, puis plus fréquents chez la femme après 75 ans. La coronaropathie survient 7 à 10 ans plus tard chez la femme, avec des symptômes plus souvent atypiques et une prise en charge plus tardive mais identique. Le ST+ est plus fréquent chez l'homme et le sujet jeune.",
-   "raisonnement": "Le piège est d'inverser les tranches d'âge et de supposer une stratégie thérapeutique différente selon le sexe : seul le retard de prise en charge diffère.",
+   "raisonnement": "Le piège est de supposer une stratégie thérapeutique différente selon le sexe : seul le retard de prise en charge diffère.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "339-apprentissage",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0010",
@@ -1203,14 +1220,14 @@
   },
   {
    "id": "339-0020",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous êtes médecin au SMUR. Une femme de 66 ans a une douleur thoracique de repos depuis 50 minutes. L'ECG montre un sus-décalage persistant du ST de V1 à V4. Une troponine peut être dosée aux urgences. Quelle est votre attitude vis-à-vis de ce dosage ? (une seule réponse exacte)",
+   "enonce": "Vous êtes médecin au SMUR. Une femme de 66 ans a une douleur thoracique de repos depuis 50 minutes. L'ECG montre un sus-décalage persistant du ST de V1 à V4. Une troponine peut être dosée aux urgences. Quelle conduite adoptez-vous pour décider de la revascularisation ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "décision de revascularisation sans attendre le résultat",
+     "t": "décision sans attendre la troponine",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Dans le ST+, l'ECG suffit : la troponine ne doit pas retarder la prise en charge."
@@ -1257,22 +1274,29 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "339-apprentissage",
     "n": 20,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "339-0021",
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez aux urgences un homme de 64 ans pour un angor crescendo depuis 10 jours, avec une douleur de repos typique de 15 minutes survenue ce matin. L'ECG est normal. La troponine ultrasensible est négative à H0 et à H1. Quelle est votre conclusion ? (une seule réponse exacte)",
+   "enonce": "Vous recevez aux urgences un homme de 64 ans pour un angor crescendo depuis 10 jours, avec une douleur de repos typique de 15 minutes survenue il y a 1 heure. L'ECG est normal. La troponine ultrasensible est négative à H0 et à H1. Quelle est votre conclusion ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -1324,7 +1348,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1409,14 +1432,14 @@
      "t": "coronarographie suivie d'une angioplastie",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Aucune sténose n'est démontrée ; un geste thérapeutique est prématuré."
+     "exp": "Faux. La coronarographie est réservée au sujet âgé, à l'athérome connu ou à la probabilité forte."
     },
     {
      "l": "E",
      "t": "aucun examen complémentaire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La probabilité n'est pas assez basse pour s'abstenir d'explorer les coronaires."
+     "exp": "Faux. Chez le sujet jeune à probabilité non élevée, le coroscanner est indiqué."
     }
    ],
    "n_attendu": 0,
@@ -1433,7 +1456,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1513,7 +1535,7 @@
    "v": 1,
    "type": "QRP",
    "dossier": null,
-   "enonce": "Vous êtes médecin régulateur et analysez les situations d'un SCA nécessitant une prise en charge urgente. Quels sont les 3 signes de gravité ? (3 réponses exactes)",
+   "enonce": "Vous êtes médecin régulateur. Parmi les éléments suivants, lesquels sont des signes de gravité d'un SCA ? (3 réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1538,7 +1560,7 @@
     },
     {
      "l": "D",
-     "t": "douleur brève résolutive sous trinitrine",
+     "t": "douleur résolutive sous trinitrine",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Une douleur disparue ne fait pas partie des signes de gravité ; c'est la douleur persistante qui en est un."
@@ -1822,7 +1844,7 @@
   },
   {
    "id": "339-0030",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un homme de 70 ans pour un SCA ST+ éloigné d'un centre interventionnel. Parmi ses antécédents, lesquels sont des contre-indications absolues à la fibrinolyse ? (une ou plusieurs réponses exactes)",
@@ -1836,10 +1858,10 @@
     },
     {
      "l": "B",
-     "t": "AVC ischémique il y a 8 mois",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le seuil est de 6 mois : au-delà, ce n'est plus une contre-indication absolue."
+     "t": "AVC hémorragique il y a 10 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un AVC hémorragique, même ancien, est une contre-indication absolue."
     },
     {
      "l": "C",
@@ -1850,10 +1872,10 @@
     },
     {
      "l": "D",
-     "t": "hémorragie digestive il y a 3 mois",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le seuil est de 1 mois pour l'hémorragie digestive."
+     "t": "hémorragie digestive il y a 2 semaines",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une hémorragie digestive de moins de 1 mois contre-indique la fibrinolyse."
     },
     {
      "l": "E",
@@ -1871,27 +1893,34 @@
    },
    "hors_objectifs": null,
    "contexte": "Les contre-indications absolues de la fibrinolyse sont : AVC hémorragique ancien, AVC ischémique de moins de 6 mois, malformation artérioveineuse ou tumeur cérébrale, traumatisme cérébral de moins de 1 mois, hémorragie digestive de moins de 1 mois, dissection aortique, ponction non compressible de moins de 24 heures, troubles de l'hémostase connus.",
-   "raisonnement": "Comparer chaque antécédent à son seuil de durée : les distracteurs reprennent la bonne pathologie mais avec une date au-delà du seuil.",
+   "raisonnement": "Comparer chaque antécédent à son seuil de durée ; l'AVC hémorragique contre-indique la fibrinolyse quelle que soit son ancienneté.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "339-apprentissage",
     "n": 30,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous êtes médecin du SMUR et prenez en charge un SCA ST+ confirmé à l'ECG. La SpO2 est à 97 % et la salle de cathétérisme est accessible en 60 minutes. Quels traitements administrez-vous avant l'arrivée en salle ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes médecin du SMUR et prenez en charge un SCA ST+ confirmé à l'ECG. Le patient est très douloureux, la SpO2 est à 97 % et la salle de cathétérisme est accessible en 60 minutes. Quels traitements administrez-vous avant l'arrivée en salle ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1916,10 +1945,10 @@
     },
     {
      "l": "D",
-     "t": "oxygénothérapie à 6 L/min",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'oxygène n'est indiqué que si la SpO2 est inférieure à 90 %."
+     "t": "titration de morphine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Chez un patient douloureux, l'antalgie associe paracétamol et titration de morphine dès la prise en charge préhospitalière."
     },
     {
      "l": "E",
@@ -1936,13 +1965,13 @@
     "libelle": "Connaître les principes et stratégie thérapeutiques depuis la prise en charge par le SAMU du SCA ST+, non ST+, de l'angor stable"
    },
    "hors_objectifs": null,
-   "contexte": "Dans le ST+, le traitement du SAMU comprend voie veineuse, scope, aspirine 250 mg IV, un inhibiteur de P2Y12 (prasugrel 60 mg ou ticagrélor 180 mg ; clopidogrel 600 mg si contre-indication) et un anticoagulant IV. Une antalgie est donnée si besoin. L'oxygène n'est donné que si la SpO2 est inférieure à 90 %, et la fibrinolyse seulement si le délai jusqu'à l'angioplastie dépasse 120 minutes.",
-   "raisonnement": "Le temps est court : bithérapie antiplaquettaire plus anticoagulant, orientation directe en salle de cathétérisme. Les pièges sont l'oxygène sans hypoxémie et la fibrinolyse alors que l'angioplastie est rapide.",
+   "contexte": "Dans le ST+, le traitement du SAMU comprend voie veineuse, scope, aspirine 250 mg IV, un inhibiteur de P2Y12 (prasugrel 60 mg ou ticagrélor 180 mg ; clopidogrel 600 mg si contre-indication) et un anticoagulant IV. Une antalgie par paracétamol et titration de morphine est donnée si besoin. L'oxygène n'est donné que si la SpO2 est inférieure à 90 %, et la fibrinolyse seulement si le délai jusqu'à l'angioplastie dépasse 120 minutes.",
+   "raisonnement": "Le temps est court : bithérapie antiplaquettaire plus anticoagulant, antalgie chez ce patient douloureux, orientation directe en salle de cathétérisme. Le piège est la fibrinolyse alors que l'angioplastie est rapide.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -1952,7 +1981,15 @@
     "serie": "339-apprentissage",
     "n": 31,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0032",
@@ -2024,7 +2061,7 @@
   },
   {
    "id": "339-0033",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous préparez la sortie d'un homme de 58 ans hospitalisé 4 jours pour un SCA ST+ traité par angioplastie avec stent. Sa FEVG est à 55 %, il n'est pas diabétique et son LDL-c est à 0,70 g/L. Quelles prescriptions de sortie retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -2059,10 +2096,10 @@
     },
     {
      "l": "E",
-     "t": "arrêt de travail de 2 semaines",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'arrêt de travail est d'un mois après un ST+ ; 1 à 2 semaines concernent le ST−."
+     "t": "arrêt de travail d'un mois",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'arrêt de travail est d'un mois après un ST+ ; 1 à 2 semaines concernent le ST−."
     }
    ],
    "n_attendu": 0,
@@ -2078,7 +2115,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -2088,7 +2125,15 @@
     "serie": "339-apprentissage",
     "n": 33,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0034",
@@ -2333,7 +2378,7 @@
   },
   {
    "id": "339-0038",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les mécanismes suivants, lesquels peuvent être à l'origine d'un infarctus du myocarde de type 2 ? (une ou plusieurs réponses exactes)",
@@ -2361,17 +2406,17 @@
     },
     {
      "l": "D",
-     "t": "érosion d'une plaque d'athérome",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'érosion ou la rupture d'une plaque avec thrombus définit le type 1."
+     "t": "hypoxie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'hypoxie réduit l'apport en oxygène au myocarde sans instabilité de plaque : mécanisme de type 2."
     },
     {
      "l": "E",
-     "t": "angioplastie coronaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Un infarctus lié à une angioplastie est de type 4, iatrogène."
+     "t": "embolie coronaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'embolie coronaire est rattachée au type 2, sans rupture ni érosion de plaque."
     }
    ],
    "n_attendu": 0,
@@ -2381,21 +2426,28 @@
     "libelle": "Connaître la définition de l'infarctus myocardique"
    },
    "hors_objectifs": null,
-   "contexte": "L'infarctus est une nécrose myocardique d'origine ischémique avec troponine au-dessus du 99e percentile. Le type 1 vient d'une plaque rompue ou érodée avec thrombus ; le type 2 d'un déséquilibre apport/demande en oxygène ; le type 3 est une mort subite ; les types 4 et 5 sont liés à l'angioplastie et au pontage.",
-   "raisonnement": "Cherchez l'absence de thrombus sur plaque instable. Les gestes de revascularisation et la rupture de plaque renvoient à d'autres types.",
+   "contexte": "L'infarctus est une nécrose myocardique d'origine ischémique avec troponine au-dessus du 99e percentile. Le type 1 vient d'une plaque rompue ou érodée avec thrombus ; le type 2 d'un déséquilibre apport/demande en oxygène, auquel se rattachent spasme, dissection coronaire spontanée, embolie coronaire et dysfonction microvasculaire ; le type 3 est une mort subite ; les types 4 et 5 sont liés à l'angioplastie et au pontage.",
+   "raisonnement": "Cherchez l'absence de thrombus sur plaque instable : causes extra-coronaires (anémie, hypoxie, trouble du rythme) et mécanismes coronaires sans plaque instable (spasme, embolie) relèvent tous du type 2.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "339-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0039",
@@ -2835,7 +2887,7 @@
   },
   {
    "id": "339-0045",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "339-D01",
    "enonce": "L'angioplastie avec pose d'un stent sur la coronaire droite a été réalisée. L'évolution en unité de soins intensifs est favorable, la FEVG est à 55 %. Au 4e jour, vous préparez la sortie. Quelles prescriptions retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -2856,10 +2908,10 @@
     },
     {
      "l": "C",
-     "t": "réadaptation cardiaque",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle fait partie du traitement de sortie, avec l'éducation et la prise en charge des facteurs de risque."
+     "t": "arrêt de travail de 2 semaines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Après un ST+, l'arrêt de travail est d'un mois ; 1 à 2 semaines concernent le ST−."
     },
     {
      "l": "D",
@@ -2883,13 +2935,13 @@
     "libelle": "Connaître les principes et stratégie thérapeutiques depuis la prise en charge par le SAMU du SCA ST+, non ST+, de l'angor stable"
    },
    "hors_objectifs": null,
-   "contexte": "À la sortie après tout SCA : double antiagrégation 12 mois puis aspirine à vie, statine forte dose, bêtabloquant, IEC selon le terrain, inhibiteur de la pompe à protons, éducation, réadaptation cardiaque, traitement des facteurs de risque, arrêt de travail, prise en charge à 100 %.",
-   "raisonnement": "Les distracteurs reprennent le bon médicament avec une mauvaise durée ou dose. Omettre la double antiagrégation ou la statine est une faute grave.",
+   "contexte": "À la sortie après tout SCA : double antiagrégation 12 mois puis aspirine à vie, statine forte dose, bêtabloquant, IEC selon le terrain, inhibiteur de la pompe à protons, éducation, réadaptation cardiaque, traitement des facteurs de risque, arrêt de travail (1 mois après un ST+, 1 à 2 semaines après un ST−), prise en charge à 100 %.",
+   "raisonnement": "Les distracteurs reprennent la bonne prescription avec une mauvaise durée ou dose. Omettre la double antiagrégation ou la statine est une faute grave.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -2899,7 +2951,15 @@
     "serie": "339-entrainement-claude",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0046",
@@ -2950,7 +3010,7 @@
   },
   {
    "id": "339-0047",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "339-D02",
    "enonce": "Vous décidez de réaliser une fibrinolyse et recherchez les contre-indications absolues à l'interrogatoire. Parmi les antécédents rapportés par le patient, lesquels contre-indiquent la fibrinolyse ? (une ou plusieurs réponses exactes)",
@@ -2964,17 +3024,17 @@
     },
     {
      "l": "B",
-     "t": "hémorragie digestive datant de 2 semaines",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une hémorragie digestive de moins d'un mois est une contre-indication absolue."
+     "t": "hémorragie digestive datant de 2 mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Seule une hémorragie digestive de moins d'un mois est une contre-indication absolue."
     },
     {
      "l": "C",
-     "t": "biopsie hépatique réalisée il y a 12 heures",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une ponction non compressible de moins de 24 heures contre-indique la fibrinolyse."
+     "t": "biopsie hépatique réalisée il y a 3 jours",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une ponction non compressible ne contre-indique la fibrinolyse que si elle date de moins de 24 heures."
     },
     {
      "l": "D",
@@ -3004,15 +3064,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "339-entrainement-claude",
     "n": 15,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "339-0048",
@@ -3374,7 +3441,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": "339-D04",
-   "enonce": "La patiente reste indolore, hémodynamiquement stable, sans aucun signe de gravité. Quels traitements administrez-vous à ce stade, avant la coronarographie ? (une ou plusieurs réponses exactes)",
+   "enonce": "La patiente reste indolore, hémodynamiquement stable, sans aucun signe de gravité. Une coronarographie est programmée dans les 24 heures. Quels traitements administrez-vous à ce stade, avant la coronarographie ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3395,7 +3462,7 @@
      "t": "ticagrélor 180 mg avant la coronarographie",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Dans le ST−, l'inhibiteur de P2Y12 est ajouté en salle, après visualisation des coronaires, pour limiter les saignements et ne pas gêner un pontage éventuel."
+     "exp": "Faux. Dans le ST−, sans prétraitement lorsque la coronarographie a lieu dans les 24 h, l'inhibiteur de P2Y12 est ajouté en salle après visualisation des coronaires (moins de saignements, pontage possible)."
     },
     {
      "l": "D",
@@ -3419,7 +3486,7 @@
     "libelle": "Connaître les principes et stratégie thérapeutiques depuis la prise en charge par le SAMU du SCA ST+, non ST+, de l'angor stable"
    },
    "hors_objectifs": null,
-   "contexte": "Dans le SCA ST− sans signe de gravité, on administre aspirine 250 mg IV seule et un anticoagulant. Le P2Y12 est ajouté en salle de cathétérisme, sans prétraitement. La coronarographie est ensuite réalisée dans les 24–48 h.",
+   "contexte": "Dans le SCA ST− sans signe de gravité, on administre aspirine 250 mg IV seule et un anticoagulant. Le P2Y12 est ajouté en salle de cathétérisme, sans prétraitement (sauf coronarographie > 24 h). Un IDM ST− confirmé par la troponine est à haut risque : coronarographie en moins de 24 h.",
    "raisonnement": "Le ST− se distingue du ST+ par un seul antiplaquettaire avant la coronarographie. Les distracteurs appliquent le schéma du ST+ (bithérapie, fibrinolyse).",
    "remarque": "",
    "src": [

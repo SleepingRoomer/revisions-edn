@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "334",
  "titre": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications chez : un brûlé, un polytraumatisé, un traumatisé thoracique, un traumatisé abdominal, un traumatisé des membres et/ou du bassin, un traumatisé du rachis ou vertébro-médullaire, un traumatisé crânien ou crânio-encéphalique",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -6763,7 +6763,7 @@
   },
   {
    "id": "334-0108",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin au SMUR et prenez en charge un traumatisé sévère. Parmi les situations suivantes, chacune étant isolée, lesquelles sont des indications d'intubation orotrachéale ? (une ou plusieurs réponses exactes)",
@@ -6791,17 +6791,17 @@
     },
     {
      "l": "D",
-     "t": "Glasgow à 10",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le seuil d'intubation pour détresse neurologique est un Glasgow ≤ 8 ; un score de 10 correspond à un traumatisme crânien modéré (9 à 12)."
+     "t": "détresse respiratoire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La détresse respiratoire est une indication d'intubation orotrachéale chez le traumatisé sévère."
     },
     {
      "l": "E",
-     "t": "SpO2 à 97 % sous oxygène",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une saturation correcte sans signe de détresse ne constitue pas une détresse respiratoire, qui seule justifie l'intubation sur le plan respiratoire."
+     "t": "chirurgie urgente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les lésions traumatiques douloureuses ou une chirurgie urgente font partie des indications d'intubation."
     }
    ],
    "n_attendu": 0,
@@ -6812,12 +6812,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les indications de l'intubation orotrachéale chez le traumatisé sévère sont : détresse respiratoire, détresse circulatoire, détresse neurologique avec Glasgow ≤ 8, lésions traumatiques douloureuses ou chirurgie urgente, agitation aiguë.",
-   "raisonnement": "Retenir la liste des indications et le seuil de Glasgow ≤ 8. Un Glasgow plus élevé, sans autre défaillance, n'impose pas l'intubation.",
+   "raisonnement": "Retenir la liste des indications et le seuil de Glasgow ≤ 8 ; chaque situation proposée en fait partie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -6827,7 +6827,15 @@
     "serie": "334-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0109",
@@ -6938,45 +6946,45 @@
   },
   {
    "id": "334-0111",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": "334-D01",
-   "enonce": "Parmi les éléments suivants, lesquels sont en faveur d'une inhalation de fumées chez ce patient ? (une ou plusieurs réponses exactes)",
+   "enonce": "Parmi les éléments suivants, lequel est en faveur d'une inhalation de fumées chez ce patient ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "incendie en espace clos",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'incendie en espace clos (immeuble, voiture) est une circonstance qui fait suspecter l'inhalation de fumées."
-    },
-    {
-     "l": "B",
-     "t": "voix rauque",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La dysphonie, avec toux sèche, wheezing ou détresse respiratoire, évoque l'atteinte des voies aériennes."
-    },
-    {
-     "l": "C",
-     "t": "brûlure des vibrisses",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La brûlure des vibrisses, comme les suies dans l'oropharynx, fait suspecter une inhalation."
-    },
-    {
-     "l": "D",
      "t": "tachycardie à 125/min",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La tachycardie est réelle mais non spécifique : elle ne renseigne pas sur l'atteinte des voies aériennes."
     },
     {
-     "l": "E",
+     "l": "B",
+     "t": "brûlure des vibrisses",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La brûlure des vibrisses, comme les suies dans l'oropharynx, fait suspecter une inhalation."
+    },
+    {
+     "l": "C",
      "t": "brûlure du thorax",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Une brûlure cutanée thoracique ne signe pas l'inhalation ; l'atteinte est celle des voies aériennes."
+    },
+    {
+     "l": "D",
+     "t": "brûlure des deux membres supérieurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une brûlure cutanée des membres ne renseigne pas sur l'atteinte des voies aériennes."
+    },
+    {
+     "l": "E",
+     "t": "délai de 20 minutes depuis l'extraction",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le délai de prise en charge ne fait pas partie des éléments qui orientent vers une inhalation ; ce sont l'espace clos, les suies, les vibrisses et les signes respiratoires."
     }
    ],
    "n_attendu": 0,
@@ -6987,20 +6995,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'inhalation de fumées se suspecte devant : incendie en espace clos, suies dans l'oropharynx ou les expectorations, brûlure des vibrisses, toux sèche, voix rauque, wheezing, détresse respiratoire aiguë. La confirmation repose sur la fibroscopie bronchique.",
-   "raisonnement": "Séparer les éléments propres à l'atteinte des voies aériennes (contexte, vibrisses, voix) des signes généraux ou cutanés non spécifiques, comme la tachycardie et la brûlure du thorax.",
+   "raisonnement": "Séparer les éléments propres à l'atteinte des voies aériennes (ici, les vibrisses brûlées) des signes généraux, cutanés ou chronologiques non spécifiques, comme la tachycardie, les brûlures du tronc et des membres ou le délai de prise en charge.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "334-entrainement-claude",
     "n": 5,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "334-0112",
@@ -7451,7 +7466,7 @@
   },
   {
    "id": "334-0118",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "334-D02",
    "enonce": "Le bilan confirme une fracture ouverte des deux os de la jambe avec une lésion artérielle. Vous préparez le transfert au bloc opératoire. Quelles mesures prenez-vous en urgence ? (une ou plusieurs réponses exactes)",
@@ -7465,17 +7480,17 @@
     },
     {
      "l": "B",
-     "t": "parage chirurgical dans les 6 heures",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La fracture ouverte est une urgence thérapeutique : détersion, lavage et parage en moins de 6 h."
+     "t": "parage chirurgical dans les 24 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fracture ouverte est une urgence thérapeutique : détersion, lavage et parage en moins de 6 h."
     },
     {
      "l": "C",
-     "t": "immunoglobulines humaines 250 UI et vaccin antitétanique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La plaie est majeure et souillée de terre et la vaccination n'est pas à jour : immunoglobulines dans un bras et vaccin dans l'autre."
+     "t": "immunoglobulines humaines 250 UI seules",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Pour une blessure majeure ou souillée chez un patient non à jour, on injecte les immunoglobulines dans un bras et le vaccin dans l'autre."
     },
     {
      "l": "D",
@@ -7500,12 +7515,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Fracture ouverte : urgence thérapeutique < 6 h, antibioprophylaxie IV forte dose par amoxicilline-acide clavulanique (allergie : clindamycine + gentamicine), parage et lavage, pontage vasculaire si Gustilo IIIc. Tétanos : blessure majeure ou souillée non à jour = immunoglobulines humaines 250 UI + vaccin.",
-   "raisonnement": "Les distracteurs sont la bonne molécule dans la mauvaise situation (alternative réservée à l'allergie) ou une prophylaxie tétanique trop légère. Le patient n'est pas allergique, sa plaie est souillée et sa vaccination n'est pas à jour.",
+   "raisonnement": "Les distracteurs sont la bonne molécule dans la mauvaise situation (l'alternative réservée à l'allergie), un délai chirurgical trop long et une prophylaxie tétanique incomplète, soit sans immunoglobulines, soit sans vaccin. Le patient n'est pas allergique, sa plaie est souillée, sa vaccination n'est pas à jour et le parage doit se faire en moins de 6 h.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -7515,7 +7530,15 @@
     "serie": "334-entrainement-claude",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0119",
@@ -7929,7 +7952,7 @@
   },
   {
    "id": "334-0127",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin régulateur du SAMU. Un témoin appelle pour une collision frontale entre deux véhicules sur une route départementale ; il décrit plusieurs victimes. Vous recueillez les circonstances de l'accident. Parmi les éléments suivants, lesquels relèvent de la cinétique ? (une ou plusieurs réponses exactes)",
@@ -7950,10 +7973,10 @@
     },
     {
      "l": "C",
-     "t": "déclenchement des airbags",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le déclenchement d'airbag est un élément de cinétique recueilli auprès des témoins."
+     "t": "nombre de victimes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le nombre de victimes est recueilli avec l'âge et les antécédents, pas avec la cinétique de l'accident."
     },
     {
      "l": "D",
@@ -7978,20 +8001,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le recueil des circonstances comprend la cinétique (vitesse estimée, état et type des véhicules, décès d'une autre victime, déclenchement d'airbag), le port du casque ou de la ceinture, puis le nombre de victimes, l'âge et les antécédents.",
-   "raisonnement": "Séparer ce qui décrit l'énergie de l'accident (cinétique) de ce qui décrit la victime (âge, antécédents). Un mécanisme à haute énergie fait retenir un traumatisé sévère.",
+   "raisonnement": "Séparer ce qui décrit l'énergie de l'accident (cinétique) de ce qui décrit les victimes (nombre, âge, antécédents). Un mécanisme à haute énergie fait retenir un traumatisé sévère.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0128",
@@ -8320,7 +8350,7 @@
   },
   {
    "id": "334-0133",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez aux urgences une femme de 28 ans, piétonne renversée par une voiture, se plaignant de douleurs pelviennes. Vous caractérisez cliniquement les lésions de l'abdomen et du bassin. Quels éléments recherchez-vous ? (une ou plusieurs réponses exactes)",
@@ -8341,10 +8371,10 @@
     },
     {
      "l": "C",
-     "t": "matité abdominale",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Distension et matité sont recherchées dans l'abdomen."
+     "t": "asymétrie auscultatoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'asymétrie auscultatoire est un signe thoracique ; pour l'abdomen, on recherche distension et matité."
     },
     {
      "l": "D",
@@ -8374,15 +8404,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 8,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0134",
@@ -8491,10 +8528,10 @@
   },
   {
    "id": "334-0136",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous prenez en charge, en préhospitalier, un jeune homme inconscient après une chute de 6 mètres. Vous réalisez l'évaluation ABCDE des détresses vitales. Quels éléments recherchez-vous à l'étape D (Disability, neurologique) ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous prenez en charge, en préhospitalier, un jeune homme inconscient après une chute de 6 mètres. Vous réalisez l'évaluation ABCDE des détresses vitales. Quels éléments recherchez-vous aux étapes B (Breathing, ventilation) et D (Disability, neurologique) ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -8520,16 +8557,16 @@
     {
      "l": "D",
      "t": "saturation en oxygène",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La SpO2 se recherche à l'étape B (ventilation)."
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La SpO2 se recherche à l'étape B (ventilation)."
     },
     {
      "l": "E",
      "t": "pression artérielle",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La PA se recherche à l'étape C (circulation)."
+     "exp": "Faux. La PA se recherche à l'étape C (circulation), avec la FC, les pouls et l'hémorragie active."
     }
    ],
    "n_attendu": 0,
@@ -8540,20 +8577,27 @@
    },
    "hors_objectifs": null,
    "contexte": "ABCDE : A obstruction des voies aériennes ; B SpO2, fréquence respiratoire, cyanose ; C PA, FC, pouls, hémorragie active, choc ; D Glasgow, pupilles, tonicité du sphincter anal ; E plaies et fractures.",
-   "raisonnement": "Associer chaque donnée à son étape : SpO2 et PA sont des éléments respiratoires et circulatoires, non neurologiques.",
+   "raisonnement": "Associer chaque donnée à son étape : la SpO2 relève de B, le Glasgow, les pupilles et le sphincter anal de D ; la PA relève de C, hors de la question.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0137",
@@ -8624,7 +8668,7 @@
   },
   {
    "id": "334-0138",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin du SMUR et prenez en charge un homme de 35 ans, victime d'un accident de la route, avec une fracture ouverte de cuisse et un saignement actif. Quelles mesures mettez-vous en œuvre en préhospitalier devant ces lésions ? (une ou plusieurs réponses exactes)",
@@ -8659,10 +8703,10 @@
     },
     {
      "l": "E",
-     "t": "bilan lésionnel exhaustif",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le bilan lésionnel exhaustif se fait à l'arrivée ; en préhospitalier, seules les thérapeutiques strictement nécessaires sont faites."
+     "t": "lutte contre l'hypothermie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La lutte contre l'hypothermie fait partie des mesures préhospitalières devant les lésions."
     }
    ],
    "n_attendu": 0,
@@ -8673,20 +8717,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant les lésions, le préhospitalier comprend hémostase, immobilisation des foyers de fracture, analgésie et lutte contre l'hypothermie. Les examens d'imagerie et le bilan exhaustif sont réalisés à l'hôpital.",
-   "raisonnement": "Distinguer ce qui se fait sur place (gestes thérapeutiques de sauvegarde) de ce qui relève de l'arrivée à l'hôpital (imagerie, bilan exhaustif).",
+   "raisonnement": "Distinguer ce qui se fait sur place (gestes thérapeutiques de sauvegarde) de ce qui relève de l'arrivée à l'hôpital (imagerie).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 13,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0139",
@@ -8891,7 +8942,7 @@
   },
   {
    "id": "334-0143",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge, en préhospitalier, un homme de 25 ans, traumatisé crânien avec Glasgow à 6. Quels sont les facteurs d'agression cérébrale secondaire d'origine systémique (ACSOS) à prévenir dès le préhospitalier ? (une ou plusieurs réponses exactes)",
@@ -8905,17 +8956,17 @@
     },
     {
      "l": "B",
-     "t": "hypoxie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'oxygénation doit être maintenue."
+     "t": "hypertension intracrânienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est d'origine intracrânienne ; les ACSOS sont des agressions systémiques comme l'hypotension, l'hypoxie ou les troubles de la glycémie."
     },
     {
      "l": "C",
-     "t": "trouble de la glycémie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La glycémie fait partie des paramètres à contrôler."
+     "t": "normocapnie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La normocapnie est un objectif de prise en charge ; ce sont les troubles de la capnie qui constituent un ACSOS."
     },
     {
      "l": "D",
@@ -8940,24 +8991,31 @@
    },
    "hors_objectifs": null,
    "contexte": "Les lésions secondaires, à distance, sont favorisées par les ACSOS (hypotension, hypoxie, troubles de la capnie, de la température, de la natrémie et de la glycémie), à prévenir dès le préhospitalier.",
-   "raisonnement": "Les ACSOS sont systémiques et évitables ; les lésions primaires surviennent à l'impact et ne le sont pas.",
+   "raisonnement": "Les ACSOS sont systémiques et évitables ; l'hypertension intracrânienne est un mécanisme intracrânien, la normocapnie un objectif, et les lésions primaires surviennent à l'impact.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 18,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0144",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous accueillez en salle de déchocage un homme de 40 ans, polytraumatisé après un accident de la route, pris en charge par le SMUR. Quels examens réalisez-vous en salle de déchocage ? (une ou plusieurs réponses exactes)",
@@ -8978,10 +9036,10 @@
     },
     {
      "l": "C",
-     "t": "radiographie du bassin de face",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle est réalisée en salle de déchocage."
+     "t": "scanner cérébral sans injection",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le scanner n'est pas un examen du déchocage : il est réalisé après stabilisation, dans le cadre du scanner corps entier."
     },
     {
      "l": "D",
@@ -9006,20 +9064,27 @@
    },
    "hors_objectifs": null,
    "contexte": "À l'arrivée : examen clinique ABCDE répété puis bilan lésionnel exhaustif. En salle de déchocage : FAST, radiographie de thorax et de bassin de face. Le scanner corps entier injecté suit dès que possible après stabilisation.",
-   "raisonnement": "Trois examens rapides au déchocage ; le scanner corps entier vient ensuite, après stabilisation.",
+   "raisonnement": "Au déchocage, on ne fait que des examens rapides au lit (FAST et radiographies). Les scanners et l'IRM viennent ensuite, une fois le patient stabilisé.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 19,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0145",
@@ -9289,10 +9354,10 @@
   },
   {
    "id": "334-0149",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous accueillez au déchocage un homme de 28 ans, victime d'un accident de la voie publique : fracas ouvert très douloureux de jambe, agitation, Glasgow 14, fréquence respiratoire 18/min, SpO2 98 % en air ambiant, PA 70/40 mmHg, FC 130/min. Quelles sont les indications d'intubation orotrachéale retenues ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous accueillez au déchocage un homme de 28 ans, victime d'un accident de la voie publique : fracas ouvert très douloureux de jambe, agitation, Glasgow 14, fréquence respiratoire 34/min, SpO2 86 % en air ambiant, PA 70/40 mmHg, FC 130/min. Quelles sont les indications d'intubation orotrachéale retenues ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -9318,9 +9383,9 @@
     {
      "l": "D",
      "t": "détresse respiratoire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Fréquence respiratoire de 18/min et SpO2 98 % : pas de détresse respiratoire."
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Fréquence respiratoire de 34/min et SpO2 86 % en air ambiant : la détresse respiratoire est une indication d'intubation."
     },
     {
      "l": "E",
@@ -9338,12 +9403,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Indications de l'intubation orotrachéale : détresse respiratoire, circulatoire, neurologique avec Glasgow ≤ 8, lésions traumatiques douloureuses ou chirurgie urgente, agitation aiguë.",
-   "raisonnement": "Confronter chaque indication aux données : SpO2 et fréquence respiratoire normales, Glasgow 14 (seuil ≤ 8).",
+   "raisonnement": "Confronter chaque indication aux données : polypnée et désaturation traduisent une détresse respiratoire, mais le Glasgow est à 14 (seuil ≤ 8).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -9353,11 +9418,19 @@
     "serie": "334-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0150",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes réanimateur et prenez en charge un traumatisé sévère. Parmi les complications suivantes, lesquelles surviennent à court terme ? (une ou plusieurs réponses exactes)",
@@ -9385,10 +9458,10 @@
     },
     {
      "l": "D",
-     "t": "douleur persistante",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La douleur est une complication à long terme."
+     "t": "hémorragie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les hémorragies font partie des complications à court terme du traumatisé sévère."
     },
     {
      "l": "E",
@@ -9406,20 +9479,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les complications du traumatisé sévère se classent selon leur délai. À court terme : défaillance multiviscérale, infections (fracture ouverte, perforation d'organe creux, inhalation), hémorragies, thromboses et embolies, décès (mort encéphalique, défaillance multiviscérale). À long terme : séquelles physiques, séquelles psychiques et douleur.",
-   "raisonnement": "Placez chaque complication sur la chronologie. Ce qui survient dans les premiers jours (défaillance, infection initiale, thrombose) s'oppose aux séquelles qui s'installent après la réanimation.",
+   "raisonnement": "Placez chaque complication sur la chronologie. Ce qui survient dans les premiers jours (défaillance, infection initiale, hémorragie, thrombose) s'oppose aux séquelles qui s'installent après la réanimation.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 25,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0151",
@@ -9655,7 +9735,7 @@
   },
   {
    "id": "334-0155",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un adulte brûlé à l'avant-bras par un liquide chaud. La zone est blanchâtre, piquetée de rouge, peu hémorragique, partiellement anesthésique, avec des phanères adhérents. Quelles sont les évolutions attendues de cette brûlure ? (une ou plusieurs réponses exactes)",
@@ -9665,7 +9745,7 @@
      "t": "cicatrisation lente et aléatoire",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le 2e degré profond cicatrise lentement et de façon aléatoire (21 à 35 jours)."
+     "exp": "Vrai. Le 2e degré profond cicatrise lentement et de façon aléatoire."
     },
     {
      "l": "B",
@@ -9690,10 +9770,10 @@
     },
     {
      "l": "E",
-     "t": "guérison spontanée en 2 à 3 jours",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Ce délai correspond au 1er degré, après desquamation."
+     "t": "cicatrisation en 21 à 35 jours",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est le délai de cicatrisation du 2e degré profond."
     }
    ],
    "n_attendu": 0,
@@ -9709,15 +9789,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 30,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0156",
@@ -9933,7 +10020,7 @@
   },
   {
    "id": "334-0160",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un adulte de 35 ans brûlé par flammes sur 40 % de la surface corporelle. À la 6e heure, il est hypotendu, tachycarde et oligurique. Quels mécanismes expliquent ce tableau ? (une ou plusieurs réponses exactes)",
@@ -9961,17 +10048,17 @@
     },
     {
      "l": "D",
-     "t": "lésion endothéliale diffuse",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle caractérise la phase systémique, de H12 à 48-72 h, et non les 12 premières heures."
+     "t": "destruction de la matrice extracellulaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle ouvre la phase locale des 12 premières heures et entraîne la chute de la pression interstitielle."
     },
     {
      "l": "E",
-     "t": "infection de la brûlure",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La perte de la barrière cutanée expose à l'infection, mais ce n'est pas le mécanisme du choc précoce."
+     "t": "hypovolémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La fuite plasmatique locale entraîne une hypovolémie, avec un choc dès 30 % de surface brûlée."
     }
    ],
    "n_attendu": 0,
@@ -9982,20 +10069,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La phase locale, avant la 12e heure, associe destruction de la matrice extracellulaire, chute de la pression interstitielle, hyperperméabilité locale et exsudat. Elle conduit à l'œdème et à l'hypovolémie, avec un choc si la surface brûlée est d'au moins 30 %.",
-   "raisonnement": "Un choc à la 6e heure d'une brûlure de 40 % est un choc hypovolémique par fuite plasmatique locale. Les mécanismes de la phase systémique et l'infection surviennent plus tard.",
+   "raisonnement": "Un choc à la 6e heure d'une brûlure de 40 % est un choc hypovolémique par fuite plasmatique locale ; toutes les propositions appartiennent à cette phase locale.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 35,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0161",
@@ -10065,7 +10159,7 @@
   },
   {
    "id": "334-0162",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Concernant la physiopathologie du syndrome d'inhalation de fumées d'incendie, quels mécanismes constituent l'atteinte locale de l'arbre respiratoire ? (une ou plusieurs réponses exactes)",
@@ -10089,14 +10183,14 @@
      "t": "obstruction bronchique",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'obstruction bronchique fait partie de l'atteinte locale, qui peut aboutir à une atteinte du parenchyme (SDRA)."
+     "exp": "Vrai. L'obstruction bronchique fait partie de l'atteinte locale."
     },
     {
      "l": "D",
-     "t": "inflammation systémique majeure",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle constitue l'atteinte systémique, et non l'atteinte locale."
+     "t": "atteinte du parenchyme pulmonaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'atteinte du parenchyme fait partie de l'atteinte locale et peut aboutir à un SDRA."
     },
     {
      "l": "E",
@@ -10114,20 +10208,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'inhalation de fumées comporte une atteinte locale (agression thermique et chimique de la muqueuse, obstruction bronchique, atteinte du parenchyme pouvant aboutir à un SDRA) et une atteinte systémique (inflammation majeure). S'y associe une intoxication par gaz, CO et cyanure.",
-   "raisonnement": "Séparez ce qui agit sur l'arbre respiratoire (local), l'inflammation de l'organisme entier (systémique) et la toxicité des gaz, qui est une intoxication associée.",
+   "raisonnement": "Séparez ce qui agit sur l'arbre respiratoire et le parenchyme (local) de la toxicité des gaz, qui est une intoxication associée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 37,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0163",
@@ -10438,7 +10539,7 @@
   },
   {
    "id": "334-0168",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les signes cliniques suivants, lesquels sont en faveur d'une brûlure du 3e degré ? (une ou plusieurs réponses exactes)",
@@ -10466,10 +10567,10 @@
     },
     {
      "l": "D",
-     "t": "grosses phlyctènes",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les phlyctènes sont propres au 2e degré."
+     "t": "phanères non adhérents",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les phanères ne sont plus adhérents au 3e degré, alors qu'ils le restent au 2e degré profond."
     },
     {
      "l": "E",
@@ -10487,20 +10588,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le 3e degré détruit entièrement le derme : la peau est blanche, brune ou noire, sèche, cartonnée, indolore, non hémorragique, sans blanchiment à la vitropression, avec des phanères non adhérents. La guérison spontanée est impossible et la chirurgie obligatoire.",
-   "raisonnement": "Retenez les trois signes du 3e degré : sec et cartonné, indolore, sans blanchiment à la vitropression. Les phlyctènes sont réservées au 2e degré.",
+   "raisonnement": "Retenez les signes du 3e degré : sec et cartonné, indolore, sans blanchiment à la vitropression, phanères non adhérents. L'érythème douloureux est celui du 1er degré.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 43,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0169",
@@ -10604,7 +10712,7 @@
   },
   {
    "id": "334-0171",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin régulateur du SAMU. Parmi les situations suivantes concernant un adulte brûlé, lesquelles constituent des signes de gravité ? (une ou plusieurs réponses exactes)",
@@ -10639,10 +10747,10 @@
     },
     {
      "l": "E",
-     "t": "brûlure du 2e degré superficiel de l'avant-bras sur 3 % de SCB",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'avant-bras ne figure pas parmi les localisations de gravité (face, mains, pieds, périnée) et la surface est inférieure aux seuils."
+     "t": "brûlure profonde des mains",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une brûlure profonde de la face, des mains, des pieds ou du périnée est un critère de gravité de localisation."
     }
    ],
    "n_attendu": 0,
@@ -10658,15 +10766,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 46,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0172",
@@ -11748,7 +11863,7 @@
   },
   {
    "id": "334-0190",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge au SAMU une conductrice de 30 ans, ceinturée, victime d'un choc frontal. Elle se plaint de douleur thoracique et de dyspnée. Quels signes recherchés à l'inspection orientent vers un traumatisme thoracique ? (une ou plusieurs réponses exactes)",
@@ -11762,17 +11877,17 @@
     },
     {
      "l": "B",
-     "t": "volet costal",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Il se recherche à l'inspection du thorax."
+     "t": "asymétrie auscultatoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle oriente vers un traumatisme thoracique mais se recherche à l'auscultation, non à l'inspection."
     },
     {
      "l": "C",
-     "t": "hémoptysie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle fait partie des signes d'inspection évocateurs."
+     "t": "urétrorragie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle relève du bilan de l'abdomen et du bassin."
     },
     {
      "l": "D",
@@ -11797,20 +11912,27 @@
    },
    "hors_objectifs": null,
    "contexte": "À l'inspection d'un traumatisé thoracique, on recherche signe de la ceinture, plaies, contusions, volet costal et hémoptysie.",
-   "raisonnement": "Trier les signes selon la région explorée : ceux du thorax contre ceux de l'abdomen et de la face.",
+   "raisonnement": "Trier les signes selon la région explorée et le temps de l'examen : l'asymétrie auscultatoire est thoracique mais relève de l'auscultation, les autres signes appartiennent à l'abdomen, au bassin ou à la face.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 65,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0191",
@@ -11986,7 +12108,7 @@
   },
   {
    "id": "334-0194",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous analysez la radiographie de thorax debout d'un homme de 30 ans, polypnéique et hypotendu après un accident de moto. Elle montre une hyperclarté de tout l'hémichamp gauche. Quels signes radiographiques témoignent d'un pneumothorax sous tension ? (une ou plusieurs réponses exactes)",
@@ -12007,10 +12129,10 @@
     },
     {
      "l": "C",
-     "t": "poumon rétracté au hile",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le poumon est rétracté au hile, sous forme d'une opacité dense."
+     "t": "ligne de Damoiseau",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est le bord supérieur concave de l'opacité déclive d'un hémothorax ; le pneumothorax sous tension rétracte le poumon au hile."
     },
     {
      "l": "D",
@@ -12035,20 +12157,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pneumothorax : hyperclarté périphérique (à l'apex debout) ou d'un hémichamp, ligne pleurale viscérale fine. Sous tension : poumon rétracté au hile (opacité dense), déviation médiastinale controlatérale, coupole homolatérale aplatie.",
-   "raisonnement": "Le piège est la latéralité : la déviation du médiastin est controlatérale, la coupole aplatie homolatérale. Un niveau hydroaérique évoque un hémopneumothorax.",
+   "raisonnement": "Le piège est la latéralité : la déviation du médiastin est controlatérale, la coupole aplatie homolatérale. La ligne de Damoiseau signe un hémothorax, un niveau hydroaérique un hémopneumothorax.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 69,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0195",
@@ -12261,17 +12390,17 @@
   },
   {
    "id": "334-0199",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous accueillez aux urgences un homme de 28 ans victime d'une plaie thoracique par arme blanche. Il est très dyspnéique, PA 80/50 mmHg, FC 130/min. La radiographie de thorax assis montre une hyperclarté de tout l'hémichamp droit. Quels signes radiographiques recherchez-vous pour affirmer un pneumothorax sous tension ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous accueillez aux urgences un homme de 28 ans victime d'une plaie thoracique par arme blanche. Il est très dyspnéique, PA 80/50 mmHg, FC 130/min. La radiographie de thorax assis montre une hyperclarté de tout l'hémichamp droit. Quel signe radiographique recherchez-vous pour affirmer un pneumothorax sous tension ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "poumon rétracté au hile en opacité dense",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le poumon rétracté au hile, dense, est un signe du pneumothorax sous tension."
+     "t": "coupole homolatérale surélevée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans le pneumothorax sous tension, la coupole homolatérale est aplatie, pas surélevée."
     },
     {
      "l": "B",
@@ -12282,10 +12411,10 @@
     },
     {
      "l": "C",
-     "t": "coupole homolatérale aplatie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'aplatissement de la coupole du côté atteint fait partie des signes de gravité."
+     "t": "niveau hydroaérique horizontal",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le niveau hydroaérique horizontal signe un hémopneumothorax, pas la tension d'un pneumothorax."
     },
     {
      "l": "D",
@@ -12309,21 +12438,28 @@
     "libelle": "Radiographies d'hémothorax et de pneumothorax"
    },
    "hors_objectifs": null,
-   "contexte": "Un pneumothorax est dit sous tension quand le poumon est rétracté au hile (opacité dense), le médiastin dévié du côté controlatéral et la coupole homolatérale aplatie. L'hémothorax compressif associe aussi une déviation médiastinale controlatérale.",
-   "raisonnement": "Les trois signes de tension doivent être connus. Le piège est de choisir le côté du refoulement du médiastin ou de confondre avec les signes de l'hémothorax.",
+   "contexte": "Un pneumothorax est dit sous tension quand le poumon est rétracté au hile (opacité dense), le médiastin dévié du côté controlatéral et la coupole homolatérale aplatie. L'hémothorax compressif associe aussi une déviation médiastinale controlatérale ; l'hémopneumothorax se reconnaît à un niveau hydroaérique horizontal.",
+   "raisonnement": "Il faut connaître les signes de tension, avec le bon côté de la déviation du médiastin et le bon aspect de la coupole. Les autres propositions sont des pièges : la déviation du mauvais côté, une coupole surélevée au lieu d'aplatie, ou des signes de l'hémothorax et de l'hémopneumothorax.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 74,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "334-0200",
@@ -12564,7 +12700,7 @@
   },
   {
    "id": "334-0204",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les éléments suivants, lesquels imposent une surveillance continue chez un traumatisé thoracique ? (une ou plusieurs réponses exactes)",
@@ -12585,10 +12721,10 @@
     },
     {
      "l": "C",
-     "t": "trouble de la coagulation",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Un trouble de la coagulation fait partie des terrains imposant la surveillance continue."
+     "t": "deux fractures de côtes sans comorbidité",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le seuil est de plus de 2 fractures de côtes ; deux fractures sans terrain ni détresse n'imposent pas de surveillance continue."
     },
     {
      "l": "D",
@@ -12613,20 +12749,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La surveillance continue d'un traumatisé thoracique est indiquée devant plus de 2 fractures de côtes, un âge supérieur à 65 ans, une maladie respiratoire ou cardiovasculaire chronique, un trouble de la coagulation, une détresse respiratoire ou un choc.",
-   "raisonnement": "Retenir les trois blocs : nombre de côtes, terrain (âge, maladies chroniques, coagulation) et gravité clinique. Attention aux seuils décalés.",
+   "raisonnement": "Retenir les trois blocs : nombre de côtes, terrain (âge, maladies chroniques, coagulation) et gravité clinique. Attention aux seuils décalés, pour le nombre de côtes comme pour l'âge.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 79,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0205",
@@ -12800,7 +12943,7 @@
   },
   {
    "id": "334-0208",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez aux urgences un motard de 40 ans après une chute à haute vitesse avec arrêt brutal contre un obstacle. Quelles lésions abdominales redoutez-vous au titre du mécanisme de décélération ? (une ou plusieurs réponses exactes)",
@@ -12817,7 +12960,7 @@
      "t": "désinsertion de la rate et du foie",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La décélération peut désinsérer la rate et le foie."
+     "exp": "Vrai. La décélération désinsère la rate et le foie."
     },
     {
      "l": "C",
@@ -12835,10 +12978,10 @@
     },
     {
      "l": "E",
-     "t": "atteinte directe de tous les organes sur un trajet",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'atteinte directe sur un trajet caractérise le traumatisme pénétrant."
+     "t": "ischémie digestive retardée avec perforation",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'arrachement des organes pédiculés expose à une ischémie retardée avec perforation."
     }
    ],
    "n_attendu": 0,
@@ -12854,15 +12997,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 83,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0209",
@@ -12970,7 +13120,7 @@
   },
   {
    "id": "334-0211",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous examinez aux urgences une femme de 30 ans conductrice d'un véhicule lors d'un choc frontal, ceinture bouclée, qui se plaint de douleurs abdominales. Quels éléments de l'examen orientent vers un traumatisme abdominal ? (une ou plusieurs réponses exactes)",
@@ -12998,10 +13148,10 @@
     },
     {
      "l": "D",
-     "t": "emphysème sous-cutané",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'emphysème sous-cutané évoque un traumatisme thoracique."
+     "t": "tympanisme",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le tympanisme à la percussion évoque un pneumopéritoine."
     },
     {
      "l": "E",
@@ -13019,20 +13169,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le traumatisme abdominal se suspecte à l'inspection (signe de la ceinture, contusions, plaies), à la palpation (douleur provoquée, défense, contracture) et à la percussion (matité concave vers le haut, tympanisme). Il peut s'associer à un choc hémorragique.",
-   "raisonnement": "Trier les signes par région : l'emphysème sous-cutané et l'asymétrie auscultatoire sont des signes thoraciques.",
+   "raisonnement": "Trier les signes par région : l'asymétrie auscultatoire est un signe thoracique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 86,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0212",
@@ -13300,7 +13457,7 @@
   },
   {
    "id": "334-0216",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les critères suivants, lesquels définissent l'instabilité hémodynamique d'un traumatisé sévère, adulte ou enfant ? (une ou plusieurs réponses exactes)",
@@ -13314,17 +13471,17 @@
     },
     {
      "l": "B",
-     "t": "recours aux vasopresseurs",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La nécessité de vasopresseurs traduit une instabilité hémodynamique."
+     "t": "PAM < 85 mmHg",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une PAM ≥ 85 mmHg est l'objectif tensionnel du blessé médullaire ; l'instabilité se définit par une PAS < 90 mmHg."
     },
     {
      "l": "C",
-     "t": "transfusion préhospitalière",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une transfusion réalisée dès la phase préhospitalière fait partie des critères d'instabilité."
+     "t": "réponse durable au remplissage",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une réponse absente ou transitoire au remplissage qui définit l'instabilité hémodynamique."
     },
     {
      "l": "D",
@@ -13349,12 +13506,12 @@
    },
    "hors_objectifs": null,
    "contexte": "L'instabilité hémodynamique conditionne le recours à une hémostase en urgence. Elle est définie, chez l'adulte comme chez l'enfant, par une PAS < 90 mmHg, le recours aux vasopresseurs, une transfusion préhospitalière ou une réponse absente ou transitoire au remplissage.",
-   "raisonnement": "Il faut connaître les critères exacts ; le piège est un seuil de PAS décalé ou une tachycardie, signe réel mais non retenu dans la définition.",
+   "raisonnement": "Il faut connaître les critères exacts ; les pièges sont un seuil de PAS décalé, un seuil de PAM emprunté aux objectifs du blessé médullaire, une réponse durable au remplissage ou une tachycardie, signe réel mais non retenu dans la définition.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -13364,7 +13521,15 @@
     "serie": "334-apprentissage",
     "n": 91,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0217",
@@ -13613,7 +13778,7 @@
   },
   {
    "id": "334-0221",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Dans la prise en charge d'un traumatisme abdominal, dans quelles situations une antibioprophylaxie ou une antibiothérapie est-elle indiquée ? (une ou plusieurs réponses exactes)",
@@ -13627,10 +13792,10 @@
     },
     {
      "l": "B",
-     "t": "chirurgie en urgence",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une antibioprophylaxie péri-opératoire est prévue."
+     "t": "urétrorragie isolée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'urétrorragie impose un avis urologique avant tout sondage urinaire ; les antibiotiques sont indiqués en péri-opératoire, si le traumatisme est pénétrant ou s'il y a une perforation digestive."
     },
     {
      "l": "C",
@@ -13662,22 +13827,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Antibioprophylaxie en péri-opératoire ou si le traumatisme est pénétrant ; antibiothérapie en cas de perforation digestive.",
-   "raisonnement": "Distinguer prophylaxie (chirurgie, plaie pénétrante) et traitement curatif (perforation). Un traumatisme fermé stable non opéré n'en relève pas.",
+   "raisonnement": "Distinguer prophylaxie (chirurgie, plaie pénétrante) et traitement curatif (perforation). Un traumatisme fermé stable non opéré n'en relève pas, et une urétrorragie appelle un avis urologique, pas un antibiotique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [
-    "urgence"
-   ],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 96,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0222",
@@ -14199,7 +14369,7 @@
   },
   {
    "id": "334-0231",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les signes suivants, lesquels constituent des signes d'alerte d'une complication ischémique d'une fracture d'un membre ? (une ou plusieurs réponses exactes)",
@@ -14227,17 +14397,17 @@
     },
     {
      "l": "D",
-     "t": "instabilité hémodynamique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle évoque une complication hémorragique."
+     "t": "hématome compressif",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un hématome expansif ou compressif est un signe d'alerte de complication ischémique."
     },
     {
      "l": "E",
-     "t": "déficit de la sensibilité épicritique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il évoque une complication nerveuse."
+     "t": "IPS cheville-bras abaissé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'IPS cheville-bras fait partie des signes d'alerte de la complication ischémique."
     }
    ],
    "n_attendu": 0,
@@ -14248,20 +14418,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Complication ischémique : pâleur, temps de recoloration allongé, pouls diminués ou abolis, IPS cheville-bras, hématome expansif ou compressif ; examens : Doppler, angioscanner. Hémorragique : instabilité hémodynamique. Nerveuse : déficit sensitif ou moteur.",
-   "raisonnement": "Rattacher chaque signe à sa complication : perfusion pour l'ischémie, hémodynamique pour l'hémorragie, sensibilité pour le nerf.",
+   "raisonnement": "Rattacher chaque signe à la perfusion du membre : la couleur, la recoloration, les pouls, l'IPS et un hématome qui comprime l'axe vasculaire relèvent tous de l'ischémie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 106,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0232",
@@ -14529,10 +14706,10 @@
   },
   {
    "id": "334-0236",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une femme de 45 ans après une entorse du genou lors d'une chute à ski. Elle a pu faire 4 pas. Selon les critères d'Ottawa pour le genou, quels éléments suffisent à eux seuls à justifier une radiographie ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez en consultation une femme de 45 ans après une entorse du genou lors d'une chute à ski. Selon les critères d'Ottawa pour le genou, quels éléments suffisent à eux seuls à justifier une radiographie ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -14564,10 +14741,10 @@
     },
     {
      "l": "E",
-     "t": "gonflement articulaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il ne fait pas partie des critères d'Ottawa pour le genou."
+     "t": "impossibilité d'appui et de faire 4 pas",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un critère d'Ottawa pour le genou, également présent pour la cheville."
     }
    ],
    "n_attendu": 0,
@@ -14578,20 +14755,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Critères d'Ottawa pour le genou : âge > 55 ans, douleur de la patella, douleur de la tête de la fibula, flexion impossible au-delà de 90°, impossibilité d'appui et de faire 4 pas. Un seul critère suffit.",
-   "raisonnement": "Connaître la liste exacte : le seuil d'âge est de 55 ans, et le gonflement, signe réel mais non spécifique, n'est pas un critère.",
+   "raisonnement": "Connaître la liste exacte : le seuil d'âge est de 55 ans, et l'impossibilité d'appui associée à l'impossibilité de faire 4 pas est un critère commun au genou et à la cheville.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 111,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0237",
@@ -14767,7 +14951,7 @@
   },
   {
    "id": "334-0240",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous apprenez à décrire une fracture d'os long sur une radiographie standard. Quels éléments font partie de la description d'une fracture diaphysaire ? (une ou plusieurs réponses exactes)",
@@ -14788,10 +14972,10 @@
     },
     {
      "l": "C",
-     "t": "Délai de consolidation attendu",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il ne fait pas partie de la description radiologique de la fracture."
+     "t": "Type de trait",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le trait est décrit, simple ou complexe : transversal, oblique, spiroïde, aile de papillon."
     },
     {
      "l": "D",
@@ -14816,20 +15000,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Une fracture diaphysaire se décrit dans l'ordre : os, côté, portion (tiers), extrémité, trait, atteinte articulaire, déplacement (translation), stade, ouverte ou fermée.",
-   "raisonnement": "Rattacher chaque proposition à la lecture de l'image. Le délai de consolidation et la position de fonction relèvent du traitement, pas de la description.",
+   "raisonnement": "Rattacher chaque proposition à la lecture de l'image. La position de fonction relève du traitement, pas de la description.",
    "remarque": "L'objectif ne s'évalue qu'avec une image : les questions portent sur la description de l'image donnée par la source, sans image.",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 115,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0241",
@@ -15005,10 +15196,10 @@
   },
   {
    "id": "334-0244",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous prenez en charge un homme de 40 ans, dégagé de décombres après un écrasement des deux cuisses. Vous suspectez une rhabdomyolyse. Quels examens demandez-vous ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous prenez en charge un homme de 40 ans, dégagé de décombres après un écrasement des deux cuisses. Vous suspectez une rhabdomyolyse. Parmi les examens suivants, lesquels sont destinés à rechercher la rhabdomyolyse ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -15019,17 +15210,17 @@
     },
     {
      "l": "B",
-     "t": "Kaliémie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'ionogramme sanguin avec la kaliémie fait partie du bilan."
+     "t": "Prise de pression des loges",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La prise de pression dans toutes les loges est l'examen du syndrome des loges ; la rhabdomyolyse se recherche par CPK, myoglobine, ionogramme et créatinine."
     },
     {
      "l": "C",
-     "t": "Créatininémie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La créatinine évalue le retentissement rénal."
+     "t": "Doppler artériel des membres inférieurs",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le Doppler explore une complication ischémique ; la rhabdomyolyse se recherche par CPK, myoglobine, ionogramme et créatinine."
     },
     {
      "l": "D",
@@ -15054,20 +15245,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Un crush ou un écrasement fait rechercher une rhabdomyolyse : CPK, myoglobine, ionogramme sanguin et urinaire (kaliémie), sédiment urinaire et créatinine.",
-   "raisonnement": "Associer l'examen à la complication. Les deux distracteurs sont les examens d'autres complications précoces (embolie graisseuse, ischémie).",
+   "raisonnement": "Associer l'examen à la complication. Les distracteurs sont les examens d'autres complications précoces des fractures (syndrome des loges, ischémie, embolie graisseuse).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 119,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0245",
@@ -15137,7 +15335,7 @@
   },
   {
    "id": "334-0246",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quels sont les principes communs de prise en charge initiale d'une fracture ? (une ou plusieurs réponses exactes)",
@@ -15151,17 +15349,17 @@
     },
     {
      "l": "B",
-     "t": "Analgésie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'analgésie est prévue, la réduction et l'immobilisation y participant."
+     "t": "Antibioprophylaxie de toute fracture fermée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'antibioprophylaxie en urgence est indiquée en cas de fracture ouverte."
     },
     {
      "l": "C",
-     "t": "Avis spécialisé",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Il fait partie des principes communs."
+     "t": "Vaccin antitétanique systématique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez un blessé à jour de ses vaccinations, on ne fait rien et on note la date du prochain rappel ; le vaccin est réservé au blessé non à jour."
     },
     {
      "l": "D",
@@ -15186,20 +15384,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Principes communs : alignement, réduction si déplacement, immobilisation, analgésie, antibioprophylaxie en urgence si fracture ouverte, prévention du tétanos, avis spécialisé.",
-   "raisonnement": "Retenir la liste des gestes initiaux ; les distracteurs sont un geste chirurgical prématuré et l'absence d'immobilisation.",
+   "raisonnement": "Retenir la liste des gestes initiaux et leurs conditions : l'antibioprophylaxie est réservée à la fracture ouverte, et la vaccination antitétanique dépend du statut vaccinal ; les autres distracteurs sont un geste chirurgical prématuré et l'absence d'immobilisation.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 121,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0247",
@@ -15447,7 +15652,7 @@
   },
   {
    "id": "334-0251",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge au bloc opératoire un homme de 45 ans présentant une fracture ouverte de jambe après un écrasement, plaie délabrée, pouls pédieux abolis, classée Gustilo IIIc. Quels gestes locaux et chirurgicaux sont indiqués ? (une ou plusieurs réponses exactes)",
@@ -15482,10 +15687,10 @@
     },
     {
      "l": "E",
-     "t": "Plâtre circulaire sans geste chirurgical",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une fracture ouverte Gustilo IIIc impose un traitement chirurgical urgent du foyer et des vaisseaux."
+     "t": "Ostéosynthèse du foyer",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le traitement d'une fracture ouverte comporte une ostéosynthèse adaptée à la sévérité."
     }
    ],
    "n_attendu": 0,
@@ -15496,20 +15701,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Fracture ouverte : ablation des corps étrangers et tissus dévitalisés, détersion, lavage, parage ; suture sans tension ou lambeau ; ostéosynthèse selon la sévérité ; pontage vasculaire si Gustilo IIIc.",
-   "raisonnement": "Gustilo IIIc signe l'atteinte vasculaire, donc le pontage. Les distracteurs inversent la règle de fermeture (sans tension) ou omettent la chirurgie.",
+   "raisonnement": "Gustilo IIIc signe l'atteinte vasculaire, donc le pontage, en plus du geste local et de la stabilisation osseuse. Le distracteur inverse la règle de fermeture (sans tension).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 126,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0252",
@@ -15552,7 +15764,7 @@
   },
   {
    "id": "334-0253",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin en réanimation et accueillez un homme de 38 ans, dégagé après 6 heures sous des décombres, avec écrasement des deux jambes. Le diagnostic de rhabdomyolyse (crush syndrome) est retenu. Quelles mesures mettez-vous en place ? (une ou plusieurs réponses exactes)",
@@ -15580,17 +15792,17 @@
     },
     {
      "l": "D",
-     "t": "Restriction hydrique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le traitement repose sur un remplissage agressif."
+     "t": "Admission en soins intensifs",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rhabdomyolyse se prend en charge en soins intensifs."
     },
     {
      "l": "E",
-     "t": "Acidification des urines",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il faut alcaliniser pour un pH urinaire supérieur à 6."
+     "t": "Surveillance de la diurèse et du pH urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. On surveille la diurèse, le pH urinaire et la volémie pour guider le remplissage et l'alcalinisation."
     }
    ],
    "n_attendu": 0,
@@ -15601,12 +15813,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Rhabdomyolyse : soins intensifs, remplissage agressif par cristalloïdes (500 mL/h), alcalinisation (bicarbonate) pour un pH urinaire supérieur à 6, surveillance de la diurèse, du pH urinaire, de la volémie, de K, Ca, P, et traitement de l'hyperkaliémie et de l'hypocalcémie.",
-   "raisonnement": "Le principe est de remplir et d'alcaliniser. Les distracteurs prennent le contre-pied de ces deux mesures.",
+   "raisonnement": "Le principe est de remplir et d'alcaliniser en soins intensifs, en surveillant l'efficacité de ces mesures (diurèse, pH urinaire) et les troubles ioniques (K, Ca, P).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -15617,7 +15829,15 @@
     "n": 128,
     "redacteur": "claude-sonnet-5-5"
    },
-   "melange": true
+   "melange": true,
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0254",
@@ -15988,17 +16208,17 @@
   },
   {
    "id": "334-0260",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Un patient de 35 ans, tétraplégique complet par lésion médullaire C6, est hospitalisé en réanimation. Il respire spontanément mais présente un encombrement bronchique. Quelles anomalies ventilatoires sont attendues ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "capacité vitale réduite",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La perte des intercostaux et des abdominaux ramène la capacité vitale à environ 50 %."
+     "t": "capacité vitale normale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La perte des intercostaux et des abdominaux ramène la capacité vitale à environ 50 %."
     },
     {
      "l": "B",
@@ -16009,10 +16229,10 @@
     },
     {
      "l": "C",
-     "t": "atélectasies",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'encombrement et la toux inefficace exposent aux atélectasies."
+     "t": "capacité résiduelle fonctionnelle augmentée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La capacité résiduelle fonctionnelle est diminuée dans ce tableau ; c'est le volume résiduel qui augmente."
     },
     {
      "l": "D",
@@ -16037,20 +16257,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pour les lésions C4-C7 et thoraciques hautes, le diaphragme est conservé, mais les muscles intercostaux et abdominaux sont perdus : capacité vitale ≈ 50 %, volume résiduel augmenté de 50 %, capacité résiduelle fonctionnelle diminuée, toux inefficace, atélectasies.",
-   "raisonnement": "Lésion C6 : diaphragme conservé, donc pas de dépendance ventilatoire complète ; en revanche la perte des muscles expiratoires explique la toux inefficace et l'encombrement. Le volume résiduel augmente, il ne diminue pas.",
+   "raisonnement": "Lésion C6 : le diaphragme est conservé, il n'y a donc pas de dépendance ventilatoire complète. En revanche, la perte des muscles expiratoires rend la toux inefficace et explique l'encombrement. Il faut aussi connaître le sens des volumes : la capacité vitale est réduite de moitié, le volume résiduel augmente et la CRF diminue.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 135,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0261",
@@ -16252,7 +16479,7 @@
   },
   {
    "id": "334-0264",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quels signes appartiennent au syndrome sous-lésionnel d'une atteinte médullaire ? (une ou plusieurs réponses exactes)",
@@ -16266,17 +16493,17 @@
     },
     {
      "l": "B",
-     "t": "réflexes ostéotendineux vifs diffusés",
+     "t": "réflexes ostéotendineux vifs sous la lésion",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Ils font partie du syndrome pyramidal sous-lésionnel."
+     "exp": "Vrai. Les ROT vifs diffusés font partie du syndrome pyramidal sous-lésionnel."
     },
     {
      "l": "C",
-     "t": "troubles sphinctériens",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Ils figurent parmi les signes sous-lésionnels."
+     "t": "atteinte sensitive au niveau atteint",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'atteinte sensitive au niveau atteint appartient au syndrome lésionnel, dont le premier métamère atteint définit le niveau lésionnel."
     },
     {
      "l": "D",
@@ -16301,20 +16528,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le syndrome lésionnel (siège) est périphérique : paralysie flasque, atteinte sensitive, ROT abolis au niveau atteint. Le syndrome sous-lésionnel associe syndrome pyramidal (ROT vifs diffusés, Babinski, Hoffman, spasticité, clonus), déficit moteur, syndromes cordonal postérieur et spinothalamique, troubles sphinctériens.",
-   "raisonnement": "Distinguer le niveau atteint (flasque, ROT abolis) de ce qui se passe en dessous (pyramidal, spasticité, troubles sphinctériens).",
+   "raisonnement": "Distinguer le niveau atteint (flasque, ROT abolis, atteinte sensitive) de ce qui se passe en dessous (pyramidal, spasticité, troubles sphinctériens).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 139,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0265",
@@ -16911,7 +17145,7 @@
   },
   {
    "id": "334-0275",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge sur les lieux d'un accident un blessé avec suspicion de lésion médullaire cervicale, intubé et ventilé. Quelles mesures visent à éviter une aggravation neurologique ? (une ou plusieurs réponses exactes)",
@@ -16932,10 +17166,10 @@
     },
     {
      "l": "C",
-     "t": "contrôle de la température",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La température fait partie des facteurs aggravants à maîtriser."
+     "t": "objectif de SpO2 à 88 %",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il faut éviter toute hypoxie, avec un objectif de SpO2 ≥ 94 %."
     },
     {
      "l": "D",
@@ -16959,21 +17193,28 @@
     "libelle": "Connaître les principes de prise en charge des traumatismes du rachis"
    },
    "hors_objectifs": null,
-   "contexte": "En préhospitalier, on évite toute aggravation neurologique : immobilisation et lutte contre les facteurs aggravants (glycémie, absence d'hypoxie, normocapnie si ventilé, température). La corticothérapie neuroprotectrice n'est pas recommandée.",
-   "raisonnement": "Les mesures sont le contrôle des facteurs systémiques aggravants. Le piège est de proposer une corticothérapie neuroprotectrice, non recommandée.",
+   "contexte": "En préhospitalier, on évite toute aggravation neurologique : immobilisation et lutte contre les facteurs aggravants (glycémie, absence d'hypoxie, normocapnie si ventilé, température), avec une SpO2 ≥ 94 %. La corticothérapie neuroprotectrice n'est pas recommandée.",
+   "raisonnement": "Les mesures sont le contrôle des facteurs systémiques aggravants. Les pièges sont une corticothérapie neuroprotectrice, non recommandée, et des objectifs d'oxygénation ou de capnie décalés.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 150,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0276",
@@ -17416,7 +17657,7 @@
   },
   {
    "id": "334-0283",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez aux urgences un homme de 24 ans, conducteur de scooter, victime d'une chute à 40 km/h. Il décrit une amnésie des faits et des céphalées. Parmi les éléments suivants, lesquels font partie de l'examen clinique d'un traumatisme crânien ? (une ou plusieurs réponses exactes)",
@@ -17444,10 +17685,10 @@
     },
     {
      "l": "D",
-     "t": "Recherche d'un signe de la ceinture",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. C'est un signe de l'inspection thoracique et abdominale, non du traumatisme crânien."
+     "t": "Recherche d'une otorrhée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La rhinorrhée et l'otorrhée de LCS sont recherchées à l'examen du traumatisé crânien."
     },
     {
      "l": "E",
@@ -17464,21 +17705,28 @@
     "libelle": "Savoir suspecter et diagnostiquer un traumatisme crânien"
    },
    "hors_objectifs": null,
-   "contexte": "L'examen d'un traumatisé crânien recherche les pupilles, un déficit focal, un Glasgow répété et détaillé, une plaie du scalp hémorragique et des lésions de la face. Le signe de la ceinture et l'emphysème sous-cutané appartiennent au bilan thoracique et abdominal.",
+   "contexte": "L'examen d'un traumatisé crânien recherche les pupilles, un déficit focal, un Glasgow répété et détaillé, une plaie du scalp hémorragique, des lésions de la face, une rhinorrhée ou une otorrhée de LCS. L'emphysème sous-cutané appartient au bilan thoracique.",
    "raisonnement": "Il s'agit de reconnaître ce qui appartient à l'examen de la région céphalique ; les signes thoraciques sont réels mais hors de la question.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 158,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0284",
@@ -18376,7 +18624,7 @@
   },
   {
    "id": "334-0299",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge en réanimation un homme de 45 ans, traumatisé crânien avec un Glasgow à 6 et des signes d'hypertension intracrânienne. Quelles mesures mettez-vous en œuvre ? (une ou plusieurs réponses exactes)",
@@ -18404,17 +18652,17 @@
     },
     {
      "l": "D",
-     "t": "Remplissage par glucosé 5 %",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le soluté préconisé est le NaCl 0,9 % ; la glycémie est contrôlée."
+     "t": "Tête surélevée à 30° dans l'axe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La tête à 30° dans l'axe fait partie de la prise en charge du traumatisé crânien grave."
     },
     {
      "l": "E",
-     "t": "Hypothermie à 32 °C",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'objectif d'ACSOS est la normothermie."
+     "t": "Maintien de la normothermie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La normothermie est l'un des objectifs de prévention des ACSOS."
     }
    ],
    "n_attendu": 0,
@@ -18425,20 +18673,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Chez le traumatisé crânien grave : intubation, tête à 30° dans l'axe, NaCl 0,9 %, contrôle de la glycémie, mannitol en cas d'HTIC. On vise la normothermie, la normotension, la normocapnie et une oxygénation correcte.",
-   "raisonnement": "Le soluté de choix est le NaCl 0,9 % (pas de glucosé) et la température cible est la normothermie, non l'hypothermie.",
+   "raisonnement": "Chaque mesure proposée appartient à la prise en charge du traumatisé crânien grave avec HTIC et à la prévention des ACSOS.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "334-apprentissage",
     "n": 174,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "334-0300",

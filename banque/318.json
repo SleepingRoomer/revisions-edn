@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "318",
  "titre": "Leucémie lymphoïde chronique",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1132,7 +1132,7 @@
   },
   {
    "id": "318-0019",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les circonstances cliniques suivantes, lesquelles peuvent conduire au diagnostic de leucémie lymphoïde chronique ? (une ou plusieurs réponses exactes)",
@@ -1160,17 +1160,17 @@
     },
     {
      "l": "D",
-     "t": "altération de l'état général au premier plan",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les patients sont majoritairement asymptomatiques et les signes généraux sont rares."
+     "t": "anémie hémolytique auto-immune",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'anémie hémolytique auto-immune fait partie des complications qui peuvent révéler la maladie."
     },
     {
      "l": "E",
-     "t": "adénopathies douloureuses",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les adénopathies de LLC sont fermes et indolores."
+     "t": "purpura thrombopénique immunologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le PTI, cytopénie auto-immune, fait partie des complications révélatrices."
     }
    ],
    "n_attendu": 0,
@@ -1180,21 +1180,28 @@
     "libelle": "Connaître les circonstances cliniques du diagnostic de la LLC"
    },
    "hors_objectifs": null,
-   "contexte": "Cliniquement, les patients sont majoritairement asymptomatiques avec un examen clinique normal. Une minorité est explorée pour des polyadénopathies et/ou une splénomégalie. Une complication peut aussi révéler la maladie, notamment infectieuse.",
-   "raisonnement": "Retenir les trois portes d'entrée cliniques (adénopathies, splénomégalie, complication) et écarter les signes qui ne sont pas typiques : signes généraux et douleur ganglionnaire.",
+   "contexte": "Cliniquement, les patients sont majoritairement asymptomatiques avec un examen clinique normal. Une minorité est explorée pour des polyadénopathies et/ou une splénomégalie. Une complication peut aussi révéler la maladie : infectieuse, mais aussi anémie hémolytique auto-immune, purpura thrombopénique immunologique ou insuffisance médullaire.",
+   "raisonnement": "Retenir toutes les portes d'entrée cliniques : syndrome tumoral (polyadénopathies, splénomégalie) et complications révélatrices, infectieuses comme auto-immunes (AHAI, PTI).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "318-apprentissage",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "318-0020",
@@ -1436,10 +1443,10 @@
   },
   {
    "id": "318-0024",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez un patient de 75 ans dont le diagnostic de leucémie lymphoïde chronique n'était pas connu et qui n'a jamais reçu de traitement. Parmi les complications suivantes, lesquelles peuvent être à l'origine de la révélation de la maladie ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez un patient de 75 ans dont le diagnostic de leucémie lymphoïde chronique n'était pas connu et qui n'a jamais reçu de traitement. Parmi les complications suivantes, laquelle peut être à l'origine de la révélation de la maladie ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -1450,17 +1457,17 @@
     },
     {
      "l": "B",
-     "t": "purpura thrombopénique immunologique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Il fait partie des cytopénies auto-immunes révélatrices."
+     "t": "zona",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le zona relève du déficit T ajouté par les traitements ; ce patient n'a jamais été traité."
     },
     {
      "l": "C",
-     "t": "hypogammaglobulinémie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle peut révéler la maladie, par les infections qu'elle favorise."
+     "t": "infection herpétique",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les infections à herpès relèvent du déficit T induit par les traitements, absent chez ce patient non traité."
     },
     {
      "l": "D",
@@ -1484,21 +1491,28 @@
     "libelle": "Connaître les circonstances biologiques du diagnostic de la LLC"
    },
    "hors_objectifs": null,
-   "contexte": "Rarement, la LLC est révélée par une complication : cytopénies auto-immunes (anémie hémolytique auto-immune, purpura thrombopénique immunologique) ou hypogammaglobulinémie. Le déficit T (herpès, zona, Pneumocystis) est ajouté par les traitements.",
-   "raisonnement": "Piège : relier chaque complication à son moment. Les complications auto-immunes et l'hypogammaglobulinémie peuvent être révélatrices ; Richter et les infections par déficit T surviennent sous traitement ou tardivement.",
+   "contexte": "Rarement, la LLC est révélée par une complication : cytopénies auto-immunes (anémie hémolytique auto-immune, purpura thrombopénique immunologique) ou hypogammaglobulinémie. Le déficit T (herpès, zona, Pneumocystis) est ajouté par les traitements ; le syndrome de Richter est tardif, chez des patients multitraités.",
+   "raisonnement": "Piège : relier chaque complication à son moment. Chez un patient jamais traité, seule une complication auto-immune ou liée à l'hypogammaglobulinémie peut révéler la maladie ; les infections par déficit T (herpès, zona, Pneumocystis) surviennent sous traitement et le Richter est tardif.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "318-apprentissage",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "318-0025",
@@ -1634,7 +1648,7 @@
   },
   {
    "id": "318-0027",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez le frottis sanguin d'un patient de 72 ans, asymptomatique, adressé pour une hyperlymphocytose persistante à 9 G/L. Son hémoglobine est à 135 g/L, ses plaquettes à 190 G/L et son examen clinique est normal. Quels éléments cytologiques attendez-vous si le diagnostic est une leucémie lymphoïde chronique ? (une ou plusieurs réponses exactes)",
@@ -1658,7 +1672,7 @@
      "t": "chromatine mature et dense",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. C'est la chromatine des lymphocytes de LLC, avec un rapport nucléocytoplasmique élevé."
+     "exp": "Vrai. C'est la chromatine des petits lymphocytes matures de LLC."
     },
     {
      "l": "D",
@@ -1669,10 +1683,10 @@
     },
     {
      "l": "E",
-     "t": "rapport nucléocytoplasmique bas",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le rapport nucléocytoplasmique est élevé."
+     "t": "rapport nucléocytoplasmique élevé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les lymphocytes de LLC ont un rapport nucléocytoplasmique élevé."
     }
    ],
    "n_attendu": 0,
@@ -1683,20 +1697,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Au frottis, les lymphocytes de LLC sont d'aspect banal, monomorphes, de petite taille, avec une chromatine mature et dense et un rapport nucléocytoplasmique élevé. Les lymphocytes atypiques sont inférieurs ou égaux à 10 %. Les ombres de Gumprecht sont très évocatrices.",
-   "raisonnement": "Piège : ne pas inverser le rapport nucléocytoplasmique ni décaler le seuil de lymphocytes atypiques (≤ 10 %). Les ombres de Gumprecht sont un artefact d'étalement très évocateur.",
+   "raisonnement": "Piège : ne pas décaler le seuil de lymphocytes atypiques (≤ 10 %). Le reste décrit le petit lymphocyte mature de LLC (monomorphe, chromatine dense, rapport nucléocytoplasmique élevé) et les ombres de Gumprecht, artefact d'étalement très évocateur.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "318-apprentissage",
     "n": 15,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "318-0028",

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "223",
  "titre": "Dyslipidémies",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1360,7 +1360,7 @@
   },
   {
    "id": "223-0022",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les patients suivants, pour lesquels faut-il recourir à une autre approche que SCORE2 pour estimer le risque cardiovasculaire ? (une ou plusieurs réponses exactes)",
@@ -1395,10 +1395,10 @@
     },
     {
      "l": "E",
-     "t": "diabétique de type 2",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le diabète fait partie des situations où SCORE2 ne s'utilise pas."
+     "t": "patient de 50 ans à HDL-cholestérol bas",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un HDL-cholestérol bas n'exclut pas SCORE2 ; seuls le diabète, l'insuffisance rénale chronique, l'hypercholestérolémie familiale et l'athérome avéré l'excluent."
     }
    ],
    "n_attendu": 0,
@@ -1409,20 +1409,27 @@
    },
    "hors_objectifs": null,
    "contexte": "SCORE2 ne s'utilise pas en cas de diabète, d'insuffisance rénale chronique, d'hypercholestérolémie familiale ou de pathologie athéromateuse avérée. Des tableaux dédiés existent pour ces situations.",
-   "raisonnement": "Chercher d'abord les exclusions : un facteur de risque comme le tabac ou l'HTA n'empêche pas le calcul.",
+   "raisonnement": "Chercher d'abord les exclusions : un facteur de risque comme le tabac, l'HTA ou un HDL-cholestérol bas n'empêche pas le calcul.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "223-apprentissage",
     "n": 2,
     "redacteur": "claude-sonnet-5.5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "223-0023",
@@ -1857,7 +1864,7 @@
   },
   {
    "id": "223-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Chez quels patients le dépistage d'une dyslipidémie est-il impératif ? (une ou plusieurs réponses exactes)",
@@ -1885,10 +1892,10 @@
     },
     {
      "l": "D",
-     "t": "homme de 35 ans sans facteur de risque",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le dépistage n'est conseillé qu'à partir de 40 ans."
+     "t": "homme de 35 ans fumeur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le tabagisme est un facteur de risque cardiovasculaire qui impose le dépistage, quel que soit l'âge."
     },
     {
      "l": "E",
@@ -1911,14 +1918,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "223-apprentissage",
     "n": 11,
     "redacteur": "claude-sonnet-5.5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "223-0032",
@@ -2647,17 +2662,17 @@
   },
   {
    "id": "223-0044",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les associations examen-cause suivantes, lesquelles sont exactes dans le bilan d'une dyslipidémie secondaire ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "phosphatases alcalines et cholestase",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les phosphatases alcalines recherchent une cholestase."
+     "t": "phosphatases alcalines et hypothyroïdie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les phosphatases alcalines recherchent une cholestase ; l'hypothyroïdie se recherche par la TSH."
     },
     {
      "l": "B",
@@ -2682,10 +2697,10 @@
     },
     {
      "l": "E",
-     "t": "créatininémie et insuffisance rénale",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La créatininémie recherche une insuffisance rénale."
+     "t": "créatininémie et cholestase",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La créatininémie recherche une insuffisance rénale ; la cholestase se recherche par les phosphatases alcalines."
     }
    ],
    "n_attendu": 0,
@@ -2701,15 +2716,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "223-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5.5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "223-0045",
@@ -2954,7 +2976,7 @@
   },
   {
    "id": "223-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Un patient de 50 ans en surpoids a une hypertriglycéridémie modérée à 3 g/L. Quelles mesures hygiéno-diététiques lui conseillez-vous ? (une ou plusieurs réponses exactes)",
@@ -2968,10 +2990,10 @@
     },
     {
      "l": "B",
-     "t": "augmentation des graisses saturées",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les graisses saturées doivent rester inférieures à 10 % de l'apport calorique."
+     "t": "activité physique régulière",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle participe à la réduction pondérale et abaisse les triglycérides ; on recommande 5 fois 30 minutes par semaine."
     },
     {
      "l": "C",
@@ -3008,15 +3030,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "223-apprentissage",
     "n": 29,
     "redacteur": "claude-sonnet-5.5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "223-0050",
@@ -3152,7 +3181,7 @@
   },
   {
    "id": "223-0052",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Une femme de 49 ans consulte pour une hypercholestérolémie récemment apparue : LDL-cholestérol à 2,20 g/L sur deux bilans, alors qu'il était normal il y a deux ans. Elle ne prend aucun médicament. Parmi les examens biologiques suivants, lesquels prescrivez-vous à la recherche d'une cause secondaire ? (une ou plusieurs réponses exactes)",
@@ -3187,10 +3216,10 @@
     },
     {
      "l": "E",
-     "t": "homocystéinémie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle ne fait pas partie du bilan étiologique ; son élévation est un effet des fibrates."
+     "t": "créatininémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle recherche une insuffisance rénale, l'une des maladies rénales en cause."
     }
    ],
    "n_attendu": 0,
@@ -3206,15 +3235,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "223-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "223-0053",
@@ -3329,24 +3365,24 @@
   },
   {
    "id": "223-0055",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "223-D01",
    "enonce": "À l'examen clinique, vous palpez des tendons d'Achille épaissis et nodulaires. Parmi les éléments suivants, lesquels orientent vers une hypercholestérolémie familiale ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "LDL-cholestérol à 3,30 g/L",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Un LDL-cholestérol supérieur à 1,90 g/L fait évoquer une forme familiale ; la forme hétérozygote se situe entre 1,90 et 4 g/L."
+     "t": "créatininémie normale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La créatininémie sert à rechercher une insuffisance rénale ; la forme familiale est évoquée sur le LDL-cholestérol, les xanthomes tendineux, l'arc cornéen ou le xanthélasma et les antécédents familiaux précoces."
     },
     {
      "l": "B",
-     "t": "infarctus paternel à 47 ans",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les antécédents familiaux d'accident cardiovasculaire précoce orientent vers une forme familiale."
+     "t": "absence de tabagisme",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le statut tabagique n'est pas un argument d'hypercholestérolémie familiale ; il intervient dans l'estimation du risque cardiovasculaire."
     },
     {
      "l": "C",
@@ -3378,12 +3414,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Une forme familiale est évoquée devant un LDL-cholestérol supérieur à 1,90 g/L, des xanthomes tendineux, un arc cornéen ou un xanthélasma avant 60 ans et des antécédents familiaux précoces. La forme hétérozygote est monogénique, le plus souvent liée au récepteur du LDL.",
-   "raisonnement": "Il faut réunir les arguments biologiques, cliniques et familiaux. Les données normales du dossier n'orientent pas.",
+   "raisonnement": "Il faut reconnaître les arguments biologiques, cliniques et familiaux. Les données normales du dossier n'orientent pas.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3393,7 +3429,15 @@
     "serie": "223-entrainement-claude",
     "n": 5,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "223-0056",
@@ -3885,7 +3929,7 @@
   },
   {
    "id": "223-0063",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "223-D02",
    "enonce": "M. B. demande pourquoi vous visez d'abord son LDL-cholestérol alors que ses triglycérides sont élevés et son HDL-cholestérol bas. Quelles informations sont exactes ? (une ou plusieurs réponses exactes)",
@@ -3913,17 +3957,17 @@
     },
     {
      "l": "D",
-     "t": "rôle causal démontré du HDL-cholestérol bas",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le HDL-cholestérol bas est un marqueur de risque puissant mais probablement non causal."
+     "t": "HDL-cholestérol bas comme marqueur de risque sans rôle causal démontré",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le HDL-cholestérol bas est un marqueur de risque puissant mais probablement non causal."
     },
     {
      "l": "E",
-     "t": "élévation du HDL-cholestérol comme second objectif thérapeutique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le HDL-cholestérol n'est plus une cible thérapeutique."
+     "t": "absence d'objectif thérapeutique sur le HDL-cholestérol",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le HDL-cholestérol n'est plus une cible thérapeutique."
     }
    ],
    "n_attendu": 0,
@@ -3934,20 +3978,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le LDL-cholestérol est directement causal dans l'athérosclérose et sa baisse réduit les événements cardiovasculaires. Le lien est seulement probable pour les triglycérides, et le HDL-cholestérol bas est surtout un marqueur.",
-   "raisonnement": "Il faut hiérarchiser les niveaux de preuve et ne pas confondre marqueur de risque et cible thérapeutique.",
+   "raisonnement": "Il faut hiérarchiser les niveaux de preuve et distinguer marqueur de risque et cible thérapeutique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "223-entrainement-claude",
     "n": 13,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "223-0064",

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "12",
  "titre": "Violences sexuelles",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1858,10 +1858,10 @@
     },
     {
      "l": "C",
-     "t": "viol exclusivement féminin",
+     "t": "victimes de viol exclusivement féminines",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les hommes sont aussi victimes de viol (0,5 % au cours de la vie), tous les sexes et tous les âges sont touchés."
+     "exp": "Faux. Les hommes sont aussi victimes de viol (0,5 % au cours de la vie) ; tous les âges et les deux sexes sont touchés."
     },
     {
      "l": "D",
@@ -1892,7 +1892,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2494,7 +2493,7 @@
     },
     {
      "l": "B",
-     "t": "femme majeure autonome mutilée, refusant le signalement",
+     "t": "femme majeure mutilée, sans danger imminent",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Chez une femme majeure mutilée, le signalement n'est fait qu'avec son accord, sauf danger imminent."
@@ -2504,11 +2503,11 @@
      "t": "mineure avec mutilation sexuelle constatée",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Tout constat de mutilation sexuelle chez une mineure impose un signalement."
+     "exp": "Vrai. Tout constat de mutilation sexuelle chez une mineure relève d'un signalement."
     },
     {
      "l": "D",
-     "t": "majeure autonome victime d'agression sexuelle, refusant le signalement",
+     "t": "majeure non vulnérable victime d'agression sexuelle",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Une victime majeure non vulnérable n'est signalée qu'avec son accord ; elle peut accepter un signalement même sans plainte."
@@ -2518,7 +2517,7 @@
      "t": "fillette à risque imminent de mutilation (voyage)",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Un risque imminent de mutilation impose un signalement en urgence au procureur."
+     "exp": "Vrai. Un risque imminent de mutilation relève d'un signalement en urgence au procureur (copie à la CRIP)."
     }
    ],
    "n_attendu": 0,
@@ -2529,13 +2528,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le signalement judiciaire est indiqué, en informant la victime si possible, pour une victime mineure, une victime majeure non en mesure de se protéger, ainsi que pour une mutilation sexuelle chez une mineure ou un risque imminent de mutilation (en urgence au procureur). Une victime majeure non vulnérable n'est signalée qu'avec son accord ; une femme majeure mutilée aussi, sauf danger imminent.",
-   "raisonnement": "Le signalement s'impose quand la victime ne peut pas se protéger (mineure, vulnérable) ou en cas de mutilation sexuelle chez une mineure ou de risque imminent. La majeure autonome garde la maîtrise de la démarche.",
+   "raisonnement": "Le signalement est indiqué pour une victime mineure ou vulnérable, pour une mutilation sexuelle chez une mineure et en cas de risque imminent de mutilation. La victime majeure non vulnérable n'est signalée qu'avec son accord ; il n'y a pas d'obligation légale de signalement pour le médecin.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2633,7 +2631,7 @@
     },
     {
      "l": "C",
-     "t": "signalement toute maltraitance sur mineur recommandé par l'Ordre",
+     "t": "signalement de toute maltraitance sur mineur selon l'Ordre",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le Conseil national de l'Ordre estime que le médecin doit signaler toute maltraitance sur mineur."
@@ -2667,7 +2665,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2678,7 +2675,7 @@
   },
   {
    "id": "12-0043",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les éléments suivants de la prise en charge d'une victime d'agression sexuelle, lesquels relèvent du volet médico-légal ? (une ou plusieurs réponses exactes)",
@@ -2713,10 +2710,10 @@
     },
     {
      "l": "E",
-     "t": "évaluation d'une mise à l'abri",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'hébergement d'urgence ou l'hospitalisation relèvent du volet social."
+     "t": "information sur un signalement avec accord si victime majeure",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Informer une victime majeure de la possibilité d'un signalement avec son accord fait partie du volet médico-légal."
     }
    ],
    "n_attendu": 0,
@@ -2727,20 +2724,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La prise en charge d'une victime d'agression sexuelle comporte cinq versants : médical, médico-légal, psychologique, social et associatif. Le versant médico-légal comprend l'information systématique sur la possibilité de porter plainte, l'information sur le signalement avec accord (majeur) ou le signalement (mineur), et le certificat médical initial systématique.",
-   "raisonnement": "Il faut ranger chaque action dans son versant. Les éléments sociaux (mise à l'abri) et associatifs (coordonnées d'associations) sont réels mais ne sont pas médico-légaux.",
+   "raisonnement": "Il faut ranger chaque action dans son versant. La remise des coordonnées d'associations est une action réelle, mais elle relève du volet associatif et non du volet médico-légal.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "12-apprentissage",
     "n": 19,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "12-0044",
@@ -2988,21 +2992,21 @@
    "propositions": [
     {
      "l": "A",
-     "t": "encoche cicatrisée",
+     "t": "aspect cicatrisé",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Une déchirure ancienne est cicatrisée."
     },
     {
      "l": "B",
-     "t": "encoche complète jusqu'à la paroi vaginale",
+     "t": "extension jusqu'à la paroi vaginale",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'encoche d'une déchirure ancienne est complète, jusqu'à la paroi vaginale."
     },
     {
      "l": "C",
-     "t": "encoche située sous la ligne 3 h-9 h",
+     "t": "siège sous la ligne 3 h-9 h",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. La localisation sous la ligne 3 h-9 h en position gynécologique est décrite pour une déchirure ancienne."
@@ -3036,7 +3040,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3087,10 +3090,10 @@
   },
   {
    "id": "12-0050",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez aux urgences une femme de 29 ans, 80 heures après une pénétration vaginale pénienne sans préservatif ni contraception par un agresseur inconnu. Elle n'est pas immunisée contre l'hépatite B. Il n'y a pas d'urgence médico-chirurgicale. Quelles mesures médicales proposez-vous à ce stade ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez aux urgences une femme de 29 ans, 80 heures après une pénétration vaginale pénienne sans préservatif ni contraception par un agresseur inconnu. Elle est immunisée contre l'hépatite B. Il n'y a pas d'urgence médico-chirurgicale. Quelles mesures médicales proposez-vous à ce stade ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3109,9 +3112,9 @@
     {
      "l": "C",
      "t": "sérovaccination contre l'hépatite B",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle est indiquée en cas d'exposition potentielle chez une personne non immunisée."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sérovaccination n'est indiquée que chez une personne non immunisée, ce qui n'est pas le cas ici."
     },
     {
      "l": "D",
@@ -3136,12 +3139,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les risques médicaux sont la grossesse (β-hCG, contraception d'urgence), le VIH (PPE si moins de 48 h), l'hépatite B (sérovaccination si non immunisée) et les autres IST (bilan initial puis contrôle). Le lévonorgestrel est utilisable jusqu'à 72 h, l'ulipristal et le DIU au cuivre jusqu'à 120 h.",
-   "raisonnement": "Il faut confronter chaque mesure à son délai : à 80 h, la PPE VIH (48 h) et le lévonorgestrel (72 h) sont hors délai ; l'hépatite B, la grossesse et les IST restent à évaluer.",
+   "raisonnement": "Il faut confronter chaque mesure à son délai et au statut de la patiente : à 80 h, la PPE VIH (48 h) et le lévonorgestrel (72 h) sont hors délai ; la patiente étant immunisée, la sérovaccination contre l'hépatite B n'est pas indiquée ; la grossesse et les IST restent à évaluer.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3151,7 +3154,15 @@
     "serie": "12-apprentissage",
     "n": 26,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "12-0051",
@@ -3262,10 +3273,10 @@
   },
   {
    "id": "12-0053",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous examinez une femme de 24 ans, 24 heures après une agression sexuelle. Vous constatez des ecchymoses des deux poignets, des ecchymoses de la face interne des cuisses, et des excoriations des coudes et des genoux. Quels mécanismes lésionnels ces lésions évoquent-elles ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous examinez une femme de 24 ans, 24 heures après une agression sexuelle. Vous constatez des ecchymoses du bord interne des avant-bras, des ecchymoses des deux poignets, des ecchymoses de la face interne des cuisses, et des excoriations des coudes et des genoux. Quels mécanismes lésionnels ces lésions évoquent-elles ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3291,9 +3302,9 @@
     {
      "l": "D",
      "t": "défense",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les lésions de défense siègent au bord interne des avant-bras et aux mains, non décrites ici."
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les lésions du bord interne des avant-bras sont des lésions de défense."
     },
     {
      "l": "E",
@@ -3311,20 +3322,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les lésions tégumentaires se recherchent par zones : défense (bord interne des avant-bras, mains), prise ou préhension (poignets, épaules, face interne des bras, hanches), écartement (face interne des cuisses), connotation sexuelle (bouche, seins, pubis, vulve, fesses) et chute (coudes, genoux, saillies osseuses).",
-   "raisonnement": "On associe chaque localisation à son mécanisme : poignets pour la préhension, face interne des cuisses pour l'écartement, coudes et genoux pour la chute.",
+   "raisonnement": "On associe chaque localisation à son mécanisme : bord interne des avant-bras pour la défense, poignets pour la préhension, face interne des cuisses pour l'écartement, coudes et genoux pour la chute.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "12-apprentissage",
     "n": 29,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "12-0054",
@@ -3526,7 +3544,7 @@
   },
   {
    "id": "12-0057",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous recevez en consultation de gynécologie une femme de 32 ans pour un suivi gynécologique. À l'examen, vous constatez un rétrécissement de l'orifice vaginal par accolement des lèvres, avec ablation du clitoris. Elle dit avoir été mutilée dans l'enfance et refuse tout signalement. Elle ne présente pas de danger imminent. Quelle est votre conduite ? (une seule réponse exacte)",
@@ -3561,10 +3579,10 @@
     },
     {
      "l": "E",
-     "t": "signalement obligatoire car la mutilation est un crime",
+     "t": "signalement systématique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il n'y a pas de signalement obligatoire pour une femme majeure mutilée sans danger imminent."
+     "exp": "Faux. La mutilation sexuelle est un crime, mais chez une femme majeure sans danger imminent le signalement se fait seulement avec son accord."
     }
    ],
    "n_attendu": 0,
@@ -3580,7 +3598,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -3590,7 +3608,15 @@
     "serie": "12-apprentissage",
     "n": 33,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "12-0058",
@@ -3833,7 +3859,7 @@
   },
   {
    "id": "12-0062",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les actes suivants, imposés à une personne majeure par violence, contrainte, menace ou surprise, lesquels constituent un viol ? (une ou plusieurs réponses exactes)",
@@ -3847,10 +3873,10 @@
     },
     {
      "l": "B",
-     "t": "cunnilingus",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Tout acte bucco-génital (cunnilingus, anulingus, pénétration buccale) est un viol lorsqu'il est commis avec violence, contrainte, menace ou surprise."
+     "t": "attouchement des organes génitaux",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un attouchement est un contact de nature sexuelle sans pénétration : imposé par violence, contrainte, menace ou surprise, il constitue une agression sexuelle, délit, et non un viol."
     },
     {
      "l": "C",
@@ -3868,10 +3894,10 @@
     },
     {
      "l": "E",
-     "t": "pénétration de l'auteur par la victime contrainte",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le viol vise la pénétration commise sur la personne d'autrui ou sur celle de l'auteur."
+     "t": "propos à connotation sexuelle répétés",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Des propos à connotation sexuelle imposés de façon répétée relèvent du harcèlement sexuel, qui est un délit. Sans pénétration ni acte bucco-génital, il n'y a pas viol."
     }
    ],
    "n_attendu": 0,
@@ -3882,20 +3908,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le viol est tout acte de pénétration sexuelle, de quelque nature que ce soit, ou tout acte bucco-génital, commis sur la personne d'autrui ou sur celle de l'auteur, par violence, contrainte, menace ou surprise. C'est un crime, jugé en cour d'assises.",
-   "raisonnement": "Posez-vous deux questions : y a-t-il pénétration ou acte bucco-génital ? Sur qui (la victime ou l'auteur) ? Sans pénétration, on parle d'agression sexuelle. Les pièges sont la pénétration digitale ou instrumentale et la pénétration de l'auteur.",
+   "raisonnement": "Posez-vous une question : y a-t-il pénétration, quel que soit le corps pénétrant, ou acte bucco-génital ? Sans cela, il s'agit d'une agression sexuelle, d'un harcèlement ou d'une autre infraction, pas d'un viol. Le piège est la pénétration digitale ou instrumentale, qui constitue bien un viol.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "12-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "12-0063",
@@ -4069,7 +4102,7 @@
   },
   {
    "id": "12-0066",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "12-D01",
    "enonce": "La patiente consent oralement à l'examen et aux prélèvements. Quelles sont les modalités exactes des prélèvements vaginaux à visée génétique ? (une ou plusieurs réponses exactes)",
@@ -4079,14 +4112,14 @@
      "t": "écouvillons secs étiquetés",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les prélèvements génétiques se font sur écouvillons secs, étiquetés (identité, localisation), en conditions stériles."
+     "exp": "Vrai. Les prélèvements génétiques se font sur écouvillons secs, étiquetés (identité, localisation)."
     },
     {
      "l": "B",
-     "t": "écouvillons en milieu de transport liquide",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les écouvillons doivent être secs, puis séchés, pour garantir la qualité du prélèvement."
+     "t": "conditions stériles de prélèvement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les prélèvements génétiques sont réalisés en conditions stériles, sur écouvillons secs étiquetés."
     },
     {
      "l": "C",
@@ -4118,20 +4151,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les prélèvements génétiques recherchent l'ADN de l'agresseur sur les zones de contact et d'éjaculation selon l'interrogatoire. Ils offrent une garantie scientifique (numérotés, localisés, séchés, congelés, à l'abri de la lumière) et juridique (scellés immédiats sur réquisition). L'ADN est recherché jusqu'à 7 jours après une pénétration vaginale.",
-   "raisonnement": "Chaque modalité d'un prélèvement conserve la preuve : sec, double, froid, à l'abri de la lumière. Les distracteurs inversent la modalité (liquide, température ambiante).",
+   "raisonnement": "Chaque modalité d'un prélèvement conserve la preuve : stérile, sec, double, froid, à l'abri de la lumière. Le piège est la conservation à température ambiante.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "12-entrainement-claude",
     "n": 6,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "12-0067",
@@ -4450,17 +4490,17 @@
   },
   {
    "id": "12-0071",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "12-D02",
-   "enonce": "Elle vous confie que son mari l'a menacée de mort avec un couteau hier soir. Elle craint pour sa vie et n'ose plus rien lui refuser. Elle refuse tout signalement. Quelles conditions doivent être réunies pour un signalement judiciaire sans son accord ? (une ou plusieurs réponses exactes)",
+   "enonce": "Elle vous confie que son mari l'a menacée de mort avec un couteau hier soir. Elle craint pour sa vie et n'ose plus rien lui refuser. Malgré vos efforts pour obtenir son accord, elle refuse tout signalement. Quelles autres conditions doivent être réunies pour un signalement judiciaire sans son accord ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "effort préalable pour obtenir son accord",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le médecin doit s'être efforcé d'obtenir l'accord de la victime."
+     "t": "violences sexuelles répétées dans le temps",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les viols conjugaux sont souvent répétés, mais ce n'est pas une condition du signalement sans accord : il faut un danger immédiat pour la vie de la victime et une emprise de l'auteur."
     },
     {
      "l": "B",
@@ -4474,7 +4514,7 @@
      "t": "victime sous l'emprise de l'auteur",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La victime doit être sous l'emprise de l'auteur. Les trois conditions de la loi du 30 juillet 2020 sont cumulatives."
+     "exp": "Vrai. La victime doit être sous l'emprise de l'auteur. Ces conditions s'ajoutent à l'effort pour obtenir son accord et sont cumulatives (loi du 30 juillet 2020)."
     },
     {
      "l": "D",
@@ -4499,20 +4539,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Chez une victime majeure de violences conjugales, le signalement se fait avec son accord. Sans accord (loi du 30 juillet 2020), il est possible en informant la victime, si trois conditions cumulatives sont réunies : effort d'obtenir son accord, danger immédiat pour sa vie, emprise de l'auteur.",
-   "raisonnement": "Les conditions sont cumulatives : danger immédiat ET emprise, après effort pour obtenir l'accord. Le piège est de croire que la gravité seule suffit ou que la plainte est préalable.",
+   "raisonnement": "L'effort pour obtenir l'accord est déjà fait ; restent le danger immédiat ET l'emprise, conditions cumulatives. Le piège est de croire que la répétition des violences, la présence d'enfants ou une plainte préalable sont exigées.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "12-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "12-0072",
@@ -4770,7 +4817,7 @@
   },
   {
    "id": "12-0076",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "12-D03",
    "enonce": "Le signalement est en cours. La mère s'y oppose et vous reproche de violer le secret médical. Quels sont les éléments exacts que vous lui opposez ? (une ou plusieurs réponses exactes)",
@@ -4784,10 +4831,10 @@
     },
     {
      "l": "B",
-     "t": "mutilation sexuelle féminine constituant un crime",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La mutilation sexuelle féminine est un crime : tout constat chez une mineure ou risque imminent relève du signalement."
+     "t": "mutilation sexuelle féminine constituant un délit",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La mutilation sexuelle féminine est un crime : tout constat chez une mineure ou tout risque imminent relève du signalement."
     },
     {
      "l": "C",
@@ -4798,10 +4845,10 @@
     },
     {
      "l": "D",
-     "t": "absence de poursuite du médecin de bonne foi",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le médecin qui signale n'est pas poursuivi, sauf mauvaise foi."
+     "t": "signalement réservé à une mutilation déjà constatée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un risque imminent de mutilation, comme un voyage au pays d'origine, impose un signalement en urgence au procureur, sans attendre la mutilation."
     },
     {
      "l": "E",
@@ -4818,21 +4865,28 @@
     "libelle": "Connaître la définition d'un signalement judiciaire et d'une réquisition judiciaire"
    },
    "hors_objectifs": null,
-   "contexte": "Le signalement judiciaire est une dérogation légale au secret médical (art. 226-14 du Code pénal), sans poursuite sauf mauvaise foi. Il n'existe pas d'obligation légale pour le médecin, mais le Conseil national de l'Ordre estime qu'il doit signaler toute maltraitance sur mineur.",
-   "raisonnement": "Le secret médical est la règle, le signalement une exception encadrée. Pour une mineure, l'accord des parents n'est pas exigé. Attention au piège de l'obligation légale, qui n'existe pas.",
+   "contexte": "Le signalement judiciaire est une dérogation légale au secret médical (art. 226-14 du Code pénal), sans poursuite sauf mauvaise foi. Il n'existe pas d'obligation légale pour le médecin, mais le Conseil national de l'Ordre estime qu'il doit signaler toute maltraitance sur mineur. La mutilation sexuelle féminine est un crime ; un risque imminent impose un signalement en urgence au procureur.",
+   "raisonnement": "Le secret médical est la règle, le signalement une exception encadrée par la loi. Pour une mineure, l'accord des parents n'est pas exigé et un risque imminent suffit à signaler. Attention aux pièges : l'obligation légale n'existe pas, et la mutilation sexuelle féminine est un crime, pas un délit.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "12-entrainement-claude",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "12-0077",

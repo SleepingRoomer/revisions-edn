@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "296",
  "titre": "Agranulocytose médicamenteuse : conduite à tenir",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1500,7 +1500,7 @@
   },
   {
    "id": "296-0024",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous suivez une femme de 60 ans traitée par chimiothérapie pour un cancer du sein, dernière cure il y a 8 jours. Elle est apyrétique. L'hémogramme montre : hémoglobine 8,5 g/dL, plaquettes 25 G/L, PNN 0,3 G/L. Parmi les propositions suivantes, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
@@ -1535,10 +1535,10 @@
     },
     {
      "l": "E",
-     "t": "neutropénie de grade II",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Avec des PNN à 0,3 G/L, il s'agit du grade IV."
+     "t": "aplasie post-chimiothérapie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une pancytopénie quelques jours après une chimiothérapie correspond à une aplasie toxique post-chimiothérapie."
     }
    ],
    "n_attendu": 0,
@@ -1549,20 +1549,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le terme d'agranulocytose, classiquement isolé, s'emploie aussi par extension au sein d'une pancytopénie comme l'aplasie post-chimiothérapie. Le seuil est de 0,5 G/L (grade IV). Le risque majeur est infectieux, avec une mortalité d'environ 5 % par choc septique.",
-   "raisonnement": "Ne pas écarter le mot « agranulocytose » parce que les autres lignées sont atteintes. Le détail de la thrombopénie est un leurre pour le risque dominant.",
+   "raisonnement": "Ne pas écarter le mot « agranulocytose » parce que les autres lignées sont atteintes : la pancytopénie après chimiothérapie est une aplasie. Le détail de la thrombopénie est un leurre pour le risque dominant.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "296-apprentissage",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0025",
@@ -1768,45 +1775,45 @@
   },
   {
    "id": "296-0028",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Quelles sont les circonstances de découverte d'une agranulocytose médicamenteuse ? (une ou plusieurs réponses exactes)",
+   "enonce": "Parmi les propositions suivantes, quel est le mode de révélation clinique d'une agranulocytose médicamenteuse ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "hémogramme systématique fortuit",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La découverte peut être fortuite, sur un hémogramme systématique."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une circonstance de découverte biologique ; le mode de révélation clinique est le syndrome infectieux."
     },
     {
      "l": "B",
      "t": "hémogramme de surveillance d'un traitement à risque",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle est découverte lors de la surveillance, par exemple d'un antithyroïdien ou d'une chimiothérapie."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une découverte biologique, lors de la surveillance d'un antithyroïdien ou d'une chimiothérapie ; le mode clinique est le syndrome infectieux."
     },
     {
      "l": "C",
      "t": "syndrome infectieux",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. C'est le mode de révélation clinique le plus évocateur."
+     "exp": "Vrai. C'est le mode de révélation clinique de l'agranulocytose médicamenteuse."
     },
     {
      "l": "D",
      "t": "adénopathies diffuses",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les adénopathies ne sont pas une circonstance de découverte citée."
+     "exp": "Faux. Les adénopathies ne sont pas une circonstance de découverte ; le mode clinique est le syndrome infectieux."
     },
     {
      "l": "E",
      "t": "splénomégalie douloureuse",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La splénomégalie n'est pas un mode de révélation de l'agranulocytose médicamenteuse."
+     "exp": "Faux. La splénomégalie n'est pas un mode de révélation de l'agranulocytose médicamenteuse ; c'est le syndrome infectieux."
     }
    ],
    "n_attendu": 0,
@@ -1816,21 +1823,28 @@
     "libelle": "Connaître les circonstances de découverte d'une agranulocytose médicamenteuse"
    },
    "hors_objectifs": null,
-   "contexte": "L'agranulocytose est découverte soit de façon fortuite sur un hémogramme, soit lors de la surveillance d'un traitement à risque (antithyroïdiens de synthèse, chimiothérapie), soit devant un syndrome infectieux.",
-   "raisonnement": "Trois portes d'entrée : fortuite, surveillance, infection. Les signes de prolifération (adénopathies, splénomégalie) évoquent d'autres diagnostics.",
+   "contexte": "L'agranulocytose est découverte soit de façon fortuite sur un hémogramme, soit lors de la surveillance d'un traitement à risque (antithyroïdiens de synthèse, chimiothérapie), soit devant un syndrome infectieux. Seule cette dernière circonstance est clinique.",
+   "raisonnement": "Trois portes d'entrée : fortuite, surveillance, infection ; les deux premières sont biologiques, seule l'infection est clinique. Les signes de prolifération (adénopathies, splénomégalie) évoquent d'autres diagnostics.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "296-apprentissage",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "296-0029",
@@ -2015,7 +2029,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous prenez en charge à l'hôpital un homme de 58 ans traité par antithyroïdien, fébrile à 39 °C depuis la veille, avec des PNN à 0,1 G/L. L'examen ne retrouve aucun foyer. Quelle est la situation la plus fréquente pour la documentation de la fièvre dans l'agranulocytose ? (une seule réponse exacte)",
+   "enonce": "Dans l'agranulocytose fébrile, quelle est la situation la plus fréquente pour la documentation de la fièvre ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -2043,7 +2057,7 @@
      "t": "infection virale documentée",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ce n'est pas la situation habituelle ; le risque est surtout bactérien."
+     "exp": "Faux. La fièvre est non documentée dans environ 60 % des cas, documentée microbiologiquement dans 30 % et cliniquement dans 10 %."
     },
     {
      "l": "E",
@@ -2067,7 +2081,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2078,7 +2091,7 @@
   },
   {
    "id": "296-0033",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous examinez une femme de 66 ans, fébrile à 38,7 °C, dont les PNN sont à 0,2 G/L. Quelles localisations infectieuses sont des marqueurs de gravité chez un neutropénique fébrile ? (une ou plusieurs réponses exactes)",
@@ -2092,10 +2105,10 @@
     },
     {
      "l": "B",
-     "t": "pulmonaire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une localisation pulmonaire est un signe de gravité."
+     "t": "urinaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les localisations de gravité sont cutanée, pulmonaire et périnéale."
     },
     {
      "l": "C",
@@ -2109,14 +2122,14 @@
      "t": "articulaire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle ne figure pas parmi les localisations de gravité."
+     "exp": "Faux. Les localisations de gravité sont cutanée, pulmonaire et périnéale."
     },
     {
      "l": "E",
      "t": "oculaire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle ne figure pas parmi les localisations de gravité."
+     "exp": "Faux. Les localisations de gravité sont cutanée, pulmonaire et périnéale."
     }
    ],
    "n_attendu": 0,
@@ -2132,15 +2145,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "296-apprentissage",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0034",
@@ -2586,7 +2606,7 @@
   },
   {
    "id": "296-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un homme de 71 ans hospitalisé pour une agranulocytose aiguë isolée, sans blastes, avec suspicion de cause médicamenteuse. Quelles démarches faites-vous pour l'enquête étiologique ? (une ou plusieurs réponses exactes)",
@@ -2603,21 +2623,21 @@
      "t": "discussion avec le centre régional de pharmacovigilance",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Elle permet d'apprécier l'imputabilité."
+     "exp": "Vrai. Elle permet d'apprécier l'imputabilité, avec déclaration obligatoire."
     },
     {
      "l": "C",
-     "t": "déclaration de pharmacovigilance",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La déclaration est obligatoire."
+     "t": "exclusion des médicaments récemment introduits",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Au contraire, tout médicament nouveau est suspect."
     },
     {
      "l": "D",
      "t": "dosage sanguin du médicament suspect",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il n'est pas prévu dans l'enquête étiologique."
+     "exp": "Faux. Il n'est pas prévu dans l'enquête étiologique, qui repose sur l'interrogatoire et la pharmacovigilance."
     },
     {
      "l": "E",
@@ -2635,20 +2655,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'identification du médicament repose sur l'interrogatoire du patient et de son entourage et sur la discussion avec le centre régional de pharmacovigilance, avec déclaration obligatoire. Les médicaments en cause sont très nombreux, et tout médicament nouveau est suspect.",
-   "raisonnement": "L'enquête est clinique et pharmacologique ; la réintroduction à titre de test est dangereuse, car elle entraîne une récidive.",
+   "raisonnement": "L'enquête est clinique et pharmacologique ; tout médicament nouveau est suspect, et la réintroduction à titre de test est dangereuse, car elle entraîne une récidive.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "296-apprentissage",
     "n": 20,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0042",
@@ -2760,42 +2787,42 @@
   },
   {
    "id": "296-0044",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez aux urgences une femme de 23 ans traitée par carbimazole depuis 3 mois, fébrile à 39,5 °C, hémodynamiquement stable, avec des PNN à 0 G/L. Quelles mesures prenez-vous immédiatement ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "hospitalisation immédiate en chambre seule",
+     "t": "hospitalisation en chambre seule",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'urgence impose une hospitalisation avec isolement protecteur."
     },
     {
      "l": "B",
-     "t": "hémocultures",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elles sont prélevées avant l'antibiothérapie, sans la retarder."
+     "t": "poursuite du carbimazole",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le médicament suspect, ici le carbimazole, est arrêté immédiatement."
     },
     {
      "l": "C",
-     "t": "antibiothérapie intraveineuse sans attendre les résultats",
+     "t": "antibiothérapie intraveineuse probabiliste",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'antibiothérapie probabiliste est immédiate."
+     "exp": "Vrai. L'antibiothérapie probabiliste est immédiate, sans attendre les résultats."
     },
     {
      "l": "D",
-     "t": "antibiothérapie orale en ambulatoire",
+     "t": "antibiothérapie orale ambulatoire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ce n'est possible que pour une neutropénie post-chimiothérapie de faible risque."
+     "exp": "Faux. Elle est réservée à la neutropénie post-chimiothérapie de faible risque ; ici, l'hospitalisation est immédiate."
     },
     {
      "l": "E",
-     "t": "antibiothérapie après le myélogramme",
+     "t": "antibiothérapie après myélogramme",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. L'antibiothérapie précède toute exploration."
@@ -2809,20 +2836,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Une agranulocytose fébrile impose une hospitalisation immédiate en chambre seule avec isolement protecteur, des hémocultures, d'autres prélèvements, une radiographie de thorax, une antibiothérapie veineuse immédiate et l'arrêt du médicament suspect.",
-   "raisonnement": "Rien ne doit retarder l'antibiothérapie : ni les hémocultures, ni le myélogramme. L'ambulatoire est réservé à la neutropénie post-chimiothérapie de faible risque.",
+   "raisonnement": "Rien ne doit retarder l'antibiothérapie : ni les hémocultures, ni le myélogramme. Le médicament suspect est arrêté. L'ambulatoire est réservé à la neutropénie post-chimiothérapie de faible risque.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "296-apprentissage",
     "n": 23,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0045",
@@ -2892,7 +2926,7 @@
   },
   {
    "id": "296-0046",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes interne en hématologie. Un homme de 28 ans, en aplasie depuis 9 jours après l'induction d'une leucémie aiguë, est fébrile. Parmi les propositions suivantes, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
@@ -2906,17 +2940,17 @@
     },
     {
      "l": "B",
-     "t": "risque fongique en plus du risque bactérien",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Après la phase bactérienne vient le risque fongique (candidose, aspergillose)."
+     "t": "risque infectieux uniquement bactérien",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans une aplasie longue, le risque est bactérien puis fongique (candidose, aspergillose)."
     },
     {
      "l": "C",
-     "t": "chambre à air filtré",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle est justifiée par le risque fongique (pression positive ou flux laminaire)."
+     "t": "antibiothérapie orale ambulatoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ambulatoire est réservé aux neutropénies post-chimiothérapie de faible risque, de moins de 7 jours, sans gravité."
     },
     {
      "l": "D",
@@ -2940,21 +2974,28 @@
     "libelle": "Connaître le pronostic de l'agranulocytose dans le cadre d'une aplasie médullaire post-chimiothérapique"
    },
    "hors_objectifs": null,
-   "contexte": "L'aplasie post-chimiothérapie dure de quelques jours à quelques semaines selon l'intensité du traitement. Au-delà de 7 jours (induction de leucémie aiguë, allogreffe), le risque est bactérien puis fongique, avec une chambre à air filtré.",
-   "raisonnement": "La durée de plus de 7 jours est le critère clé : elle ajoute le risque fongique et justifie l'environnement protégé.",
+   "contexte": "L'aplasie post-chimiothérapie dure de quelques jours à quelques semaines selon l'intensité du traitement. Au-delà de 7 jours (induction de leucémie aiguë, allogreffe), le risque est bactérien puis fongique, avec une chambre à air filtré. L'ambulatoire est réservé aux neutropénies de faible risque, de moins de 7 jours.",
+   "raisonnement": "La durée de plus de 7 jours est le critère clé : elle qualifie l'aplasie de longue, ajoute le risque fongique et exclut toute prise en charge ambulatoire.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "296-apprentissage",
     "n": 26,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0047",
@@ -3160,10 +3201,10 @@
   },
   {
    "id": "296-0050",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une femme de 44 ans sous psychotrope, présentant une pancytopénie d'installation progressive. Parmi les propositions suivantes concernant l'aplasie médicamenteuse accidentelle toxique, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez en consultation une femme de 44 ans traitée par un psychotrope, dont l'hémogramme montre une pancytopénie. Parmi les propositions suivantes concernant l'aplasie médicamenteuse accidentelle toxique, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3188,17 +3229,17 @@
     },
     {
      "l": "D",
-     "t": "installation en quelques heures",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une disparition des PNN en quelques heures est typique de la forme immunoallergique."
+     "t": "arrêt définitif du médicament en cause",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'arrêt du médicament en cause est immédiat et définitif."
     },
     {
      "l": "E",
-     "t": "mécanisme immunoallergique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il s'agit d'un mécanisme central, par toxicité médullaire."
+     "t": "mécanisme par toxicité médullaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il s'agit d'un mécanisme central, par toxicité médullaire, et non immunoallergique."
     }
    ],
    "n_attendu": 0,
@@ -3208,21 +3249,28 @@
     "libelle": "Connaître le pronostic de l'agranulocytose dans le cadre d'une aplasie médullaire médicamenteuse accidentelle"
    },
    "hors_objectifs": null,
-   "contexte": "L'aplasie toxique accidentelle est de mécanisme central, d'installation progressive, souvent avec pancytopénie. Certains psychotropes donnent des formes imprévisibles sans régression spontanée. Le G-CSF est controversé.",
-   "raisonnement": "Ne pas confondre les caractères de la forme toxique (progressive, pancytopénie) avec ceux de la forme immunoallergique (brutale, isolée).",
+   "contexte": "L'aplasie toxique accidentelle est de mécanisme central, par toxicité médullaire, d'installation progressive, souvent avec pancytopénie. Certains psychotropes donnent des formes imprévisibles sans régression spontanée. Le médicament en cause est arrêté immédiatement et définitivement ; le G-CSF est controversé.",
+   "raisonnement": "Bien connaître les caractères de la forme toxique (centrale, progressive, pancytopénie) pour ne pas les confondre avec ceux de la forme immunoallergique (périphérique, brutale, isolée).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "296-apprentissage",
     "n": 30,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0051",
@@ -3230,7 +3278,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Après l'arrêt du médicament responsable d'une agranulocytose immunoallergique, en combien de jours les PNN dépassent-ils habituellement 0,5 G/L ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3240,9 +3287,8 @@
      "entre 8 et 10 jours"
     ],
     "acceptables": [
-     "environ une semaine",
      "10 jours",
-     "une semaine à dix jours"
+     "environ 10 jours"
     ],
     "numerique": false
    },
@@ -3253,13 +3299,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Après l'arrêt du médicament, les PNN remontent au-dessus de 0,5 G/L habituellement en 8 à 10 jours. Cette remontée peut être précédée d'une monocytose, d'une myélémie et d'une polynucléose de rebond.",
-   "raisonnement": "Ce délai permet d'anticiper la durée de l'isolement et de l'antibiothérapie jusqu'à la sortie d'agranulocytose.",
+   "raisonnement": "Ce délai annonce la sortie d'agranulocytose (PNN > 0,5 G/L), qui conditionne l'arrêt de l'antibiothérapie d'une fièvre non documentée, avec l'apyrexie stable.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3270,14 +3315,14 @@
   },
   {
    "id": "296-0052",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Une femme de 23 ans, traitée par carbimazole depuis 3 mois, a présenté une agranulocytose fébrile avec PNN à 0 G/L. Elle est apyrétique et ses PNN dépassent 0,5 G/L à J9 de l'arrêt. Quelles mesures de suite prenez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "remise d'un certificat au patient",
+     "t": "remise d'un certificat à la patiente",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. La remise d'un certificat est obligatoire."
@@ -3291,24 +3336,24 @@
     },
     {
      "l": "C",
-     "t": "information du prescripteur, ici l'endocrinologue",
+     "t": "information du prescripteur",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le prescripteur est prévenu pour adapter le traitement de l'hyperthyroïdie."
+     "exp": "Vrai. Le prescripteur, ici l'endocrinologue, est prévenu de la contre-indication définitive au carbimazole."
     },
     {
      "l": "D",
      "t": "réintroduction du carbimazole à demi-dose",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La réintroduction provoque une récidive."
+     "exp": "Faux. L'effet est indépendant de la dose et la réintroduction provoque une récidive."
     },
     {
      "l": "E",
-     "t": "transfusion de granulocytes",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle n'est pas indiquée, d'autant que les PNN remontent."
+     "t": "changement du traitement de l'hyperthyroïdie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le carbimazole étant définitivement proscrit, le traitement de l'hyperthyroïdie doit être changé."
     }
    ],
    "n_attendu": 0,
@@ -3318,13 +3363,13 @@
     "libelle": "Connaître les principes de prise en charge de l'agranulocytose aiguë médicamenteuse"
    },
    "hors_objectifs": null,
-   "contexte": "La prise en charge de l'agranulocytose immunoallergique associe l'arrêt immédiat et définitif du médicament, la remise obligatoire d'un certificat, la déclaration à la pharmacovigilance et l'information du prescripteur. Il n'y a pas de transfusion de granulocytes et le G-CSF est controversé.",
+   "contexte": "La prise en charge de l'agranulocytose immunoallergique associe l'arrêt immédiat et définitif du médicament, la remise obligatoire d'un certificat, la déclaration à la pharmacovigilance et l'information du prescripteur, avec changement du traitement de l'hyperthyroïdie. Il n'y a pas de transfusion de granulocytes et le G-CSF est controversé.",
    "raisonnement": "La suite est une démarche de prévention de la récidive : certificat, déclaration, information du prescripteur, changement de traitement.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3334,7 +3379,15 @@
     "serie": "296-apprentissage",
     "n": 32,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0053",
@@ -3588,7 +3641,7 @@
    "v": 1,
    "type": "QRP",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une femme de 52 ans, traitée depuis 3 semaines par tramadol, adressée pour une fièvre brutale. Le diagnostic d'agranulocytose aiguë immunoallergique est retenu. Quels sont les 2 éléments attendus à l'hémogramme ?",
+   "enonce": "Vous recevez en consultation une femme de 52 ans, traitée depuis 3 semaines par tramadol, adressée pour une fièvre brutale. Le diagnostic d'agranulocytose aiguë immunoallergique est retenu. Quels sont les 2 éléments attendus à l'hémogramme ? (2 réponses attendues)",
    "propositions": [
     {
      "l": "A",
@@ -3902,7 +3955,7 @@
   },
   {
    "id": "296-0061",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "296-D01",
    "enonce": "Un myélogramme est réalisé après le début du traitement : moelle de richesse diminuée, absence de lignée granuleuse mature, présence de myéloblastes et de promyélocytes d'aspect normal, sans corps d'Auer. Quelles interprétations retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -3937,10 +3990,10 @@
     },
     {
      "l": "E",
-     "t": "biopsie ostéomédullaire nécessaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle est exceptionnelle dans l'agranulocytose isolée, et le myélogramme est ici concluant."
+     "t": "atteinte de la lignée granuleuse",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence de lignée granuleuse mature confirme l'atteinte granuleuse, rôle diagnostique du myélogramme."
     }
    ],
    "n_attendu": 0,
@@ -3950,25 +4003,32 @@
     "libelle": "Connaître l'indication du myélogramme"
    },
    "hors_objectifs": null,
-   "contexte": "Dans la forme immunoallergique, la moelle est pauvre, sans lignée granuleuse ou avec seulement des myéloblastes et promyélocytes : c'est un pseudo-blocage au stade promyélocyte, signe de début de régénération. L'absence de corps d'Auer le distingue d'une LAM3.",
-   "raisonnement": "Les promyélocytes normaux ont une valeur pronostique favorable. Il ne faut pas les confondre avec un blocage leucémique.",
+   "contexte": "Dans la forme immunoallergique, la moelle est pauvre, sans lignée granuleuse ou avec seulement des myéloblastes et promyélocytes : c'est un pseudo-blocage au stade promyélocyte, signe de début de régénération. Le myélogramme confirme l'atteinte de la lignée granuleuse, et l'absence de corps d'Auer le distingue d'une LAM3.",
+   "raisonnement": "Le myélogramme a ici un rôle diagnostique (atteinte granuleuse) et pronostique (promyélocytes normaux, valeur favorable). Il ne faut pas confondre ces promyélocytes avec un blocage leucémique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "296-entrainement-claude",
     "n": 8,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0062",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "296-D01",
    "enonce": "L'apyrexie est obtenue en 72 heures. À J9 après l'arrêt du carbimazole, les PNN sont à 0,7 G/L. Vous préparez la sortie. Quelles mesures mettez-vous en œuvre ? (une ou plusieurs réponses exactes)",
@@ -4003,10 +4063,10 @@
     },
     {
      "l": "E",
-     "t": "réintroduction du carbimazole après normalisation de l'hémogramme",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'interdiction est définitive, même après normalisation des PNN."
+     "t": "proscription de toute molécule de même principe actif",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le certificat proscrit définitivement le médicament responsable et toute molécule de même principe actif."
     }
    ],
    "n_attendu": 0,
@@ -4017,12 +4077,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Après une agranulocytose immunoallergique, un certificat proscrivant définitivement le médicament et toute molécule de même principe actif est remis au patient. L'accident est déclaré à la pharmacovigilance et le prescripteur est prévenu.",
-   "raisonnement": "Le mécanisme est indépendant de la dose : toute réintroduction expose à une récidive, même à faible dose ou à distance.",
+   "raisonnement": "Le mécanisme est indépendant de la dose : toute réintroduction expose à une récidive, même à faible dose, d'où la proscription étendue aux molécules de même principe actif.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -4032,7 +4092,15 @@
     "serie": "296-entrainement-claude",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "296-0063",
@@ -4634,23 +4702,19 @@
   },
   {
    "id": "296-0073",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "De combien de temps le G-CSF réduit-il en moyenne la durée de la neutropénie après chimiothérapie ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "48 heures",
      "environ 48 heures",
      "2 jours",
-     "deux jours",
-     "48 h"
+     "deux jours"
     ],
-    "acceptables": [
-     "quelques jours"
-    ],
+    "acceptables": [],
     "numerique": true
    },
    "objectif": {
@@ -4665,15 +4729,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "296-apprentissage",
     "n": 25,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   }
  ]
 }

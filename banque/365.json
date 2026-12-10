@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "365",
  "titre": "Surveillance d'un malade sous plâtre/résine",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1474,8 +1474,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous revoyez aux urgences une femme de 35 ans, porteuse depuis 5 jours d'une botte plâtrée sans appui pour une fracture de cheville. Elle se plaint d'une douleur du mollet sous la contention. Vous notez une tachycardie à 105/min et une température à 37,8 °C. La contention est propre et sans odeur, les pouls pédieux sont perçus et la sensibilité est conservée. Quelle cause de la douleur évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous revoyez aux urgences une femme de 35 ans, porteuse depuis 5 jours d'une botte plâtrée sans appui pour une fracture de cheville. Elle se plaint d'une douleur du mollet sous la contention, calmée par le paracétamol. Vous notez une tachycardie à 105/min et une température à 37,8 °C. La contention est propre et sans odeur, les loges ne sont pas tendues, les pouls pédieux sont perçus et la sensibilité est conservée. Quelle cause de la douleur évoquez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1484,7 +1483,9 @@
      "thrombose veineuse",
      "la phlébothrombose"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "complication thrombo-embolique"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -1500,7 +1501,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1577,7 +1577,7 @@
   },
   {
    "id": "365-0026",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous expliquez à un patient comment lutter contre l'œdème après la pose d'un plâtre du membre supérieur. Quelles mesures lui conseillez-vous ? (une ou plusieurs réponses exactes)",
@@ -1612,10 +1612,10 @@
     },
     {
      "l": "E",
-     "t": "main à plat sur le drap couché",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Couché, la main est surélevée sur un coussin."
+     "t": "surélévation de la main dès les premiers jours",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La surélévation du membre est particulièrement importante les premiers jours."
     }
    ],
    "n_attendu": 0,
@@ -1626,20 +1626,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La lutte contre l'œdème repose sur la surélévation du membre, surtout les premiers jours, et sur le glaçage dans un sac imperméable. Au membre supérieur : écharpe et main surélevée debout, main sur un coussin couché.",
-   "raisonnement": "Toutes les bonnes réponses visent à surélever la main et à garder le plâtre au sec. Éliminez toute position déclive ou à plat.",
+   "raisonnement": "Les bonnes réponses visent à surélever la main, dès les premiers jours, et à glacer sans mouiller le plâtre. Éliminez toute position déclive.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "365-apprentissage",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "365-0027",
@@ -1709,7 +1716,7 @@
   },
   {
    "id": "365-0028",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous suivez un enfant prépubère de 9 ans, porteur d'une botte plâtrée sans appui pour une fracture de jambe. Quelles mesures de prévention des complications mettez-vous en place ? (une ou plusieurs réponses exactes)",
@@ -1723,24 +1730,24 @@
     },
     {
      "l": "B",
-     "t": "mobilisation des articulations libres sus- et sous-jacentes",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les articulations sus- et sous-jacentes libres sont mobilisées."
+     "t": "immobilisation des articulations libres sus- et sous-jacentes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les articulations sus- et sous-jacentes laissées libres doivent être mobilisées."
     },
     {
      "l": "C",
-     "t": "contention gardée au sec",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La contention se garde au sec et s'inspecte régulièrement."
+     "t": "membre en déclive en position assise",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Au membre inférieur, l'extrémité est surélevée en position assise ou couchée pour lutter contre l'œdème."
     },
     {
      "l": "D",
      "t": "HBPM préventive quotidienne",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il n'y a pas d'anticoagulation chez l'enfant prépubère."
+     "exp": "Faux. Il n'y a pas d'anticoagulation chez l'enfant prépubère ; l'HBPM est réservée au patient pubère."
     },
     {
      "l": "E",
@@ -1757,34 +1764,41 @@
     "libelle": "Savoir prévenir les complications à la mise en place d'une contention"
    },
    "hors_objectifs": null,
-   "contexte": "La prévention associe confection rigoureuse, information du patient ou des parents, contractions isométriques, mobilisation des articulations libres, contention gardée au sec et consultations de suivi. L'HBPM concerne le patient pubère avec une contention du membre inférieur.",
-   "raisonnement": "Le piège est le terrain : le membre inférieur plâtré évoque l'HBPM, mais pas chez l'enfant prépubère. Les autres mesures valent pour tous.",
+   "contexte": "La prévention associe confection rigoureuse, information du patient ou des parents, lutte contre l'œdème par surélévation du membre, contractions isométriques, mobilisation des articulations libres, contention gardée au sec et consultations de suivi, la contention étant portée jusqu'à la fin du protocole. L'HBPM concerne le patient pubère avec une contention du membre inférieur.",
+   "raisonnement": "Le piège est le terrain : le membre inférieur plâtré évoque l'HBPM, mais pas chez l'enfant prépubère. Les autres distracteurs contredisent les consignes : mobiliser les articulations libres, surélever le membre, porter la contention jusqu'à la fin du protocole.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "365-apprentissage",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "365-0029",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Une contention du rachis cervical comporte un appui occipito-mentonnier et un bandeau frontal. Comment nomme-t-on cet élément ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Une contention du rachis comporte un appui occipito-mentonnier et un bandeau frontal. Comment nomme-t-on cette contention ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "minerve",
-     "la minerve"
+     "la minerve",
+     "corset-minerve"
     ],
     "acceptables": [
      "corset-minerve"
@@ -1798,20 +1812,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les contentions du rachis sont le corset thoraco-lombaire et le corset-minerve. La minerve comporte un appui occipito-mentonnier et un bandeau frontal.",
-   "raisonnement": "L'appui occipito-mentonnier et le bandeau frontal caractérisent la minerve, qui protège le rachis cervical.",
+   "raisonnement": "L'appui occipito-mentonnier et le bandeau frontal caractérisent la minerve (corset-minerve), contention du rachis.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "365-apprentissage",
     "n": 10,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "365-0030",
@@ -1947,7 +1968,7 @@
   },
   {
    "id": "365-0032",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous expliquez à un patient qui sort avec un plâtre ce qu'il doit savoir. Quels éléments devez-vous lui expliquer en vérifiant sa compréhension ? (une ou plusieurs réponses exactes)",
@@ -1978,14 +1999,14 @@
      "t": "retrait du plâtre au domicile",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. En cas de problème, le patient consulte en urgence ; il ne retire pas lui-même la contention."
+     "exp": "Faux. La contention est portée jusqu'à la fin du protocole prévu ; en cas de problème, le patient consulte en urgence."
     },
     {
      "l": "E",
-     "t": "contrôles cliniques sans radiographie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les contrôles sont cliniques et radiologiques."
+     "t": "mobilisation des articulations libres",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La mobilisation des articulations libres, avec les contractions isométriques, fait partie des conseils."
     }
    ],
    "n_attendu": 0,
@@ -1996,20 +2017,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les conseils au porteur d'un plâtre portent sur la durée de l'immobilisation, la lutte contre l'œdème, la mobilisation des articulations libres, les contractions isométriques, la prévention de la thrombose (membre inférieur) et la nécessité de contrôles cliniques et radiologiques.",
-   "raisonnement": "Retenez les conseils de la liste. Écartez les propositions qui remplacent la consultation ou les radiographies.",
+   "raisonnement": "Retenez les conseils de la liste. Écartez la proposition qui interrompt la contention : elle est portée jusqu'à la fin du protocole prévu.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "365-apprentissage",
     "n": 13,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "365-0033",
@@ -2076,7 +2104,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Les parents d'un enfant de 10 ans, porteur depuis 3 jours d'un plâtre brachio-antébrachio-palmaire, vous appellent. Le rendez-vous de contrôle est prévu dans 5 jours. L'enfant a de la fièvre, sans autre signe. Quel délai de consultation leur conseillez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2085,7 +2112,11 @@
      "consulter en urgence",
      "urgence"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "sans délai",
+     "immédiatement",
+     "consultation immédiate"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -2117,11 +2148,11 @@
    "v": 1,
    "type": "QRP",
    "dossier": null,
-   "enonce": "Quels sont les 2 éléments qui orientent vers un syndrome compartimental plutôt que vers une ischémie de membre sous plâtre ?",
+   "enonce": "Quels sont les 2 éléments qui orientent vers un syndrome compartimental plutôt que vers une ischémie de membre sous plâtre ? (2 réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "douleur majorée par l'étirement passif des muscles",
+     "t": "douleur à l'étirement passif",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'étirement passif des muscles de la loge majore la douleur, ce qui est un signe du syndrome compartimental."
@@ -2169,7 +2200,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2378,45 +2408,45 @@
   },
   {
    "id": "365-0039",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous prenez en charge aux urgences une femme de 45 ans dont le plâtre de l'avant-bras, posé hier pour une fracture du radius, vient d'être ouvert largement devant des douleurs croissantes. Quels éléments réalisez-vous ensuite ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous prenez en charge aux urgences une femme de 45 ans qui consulte pour des douleurs croissantes sous le plâtre de l'avant-bras posé hier pour une fracture du radius. Quels éléments de prise en charge réalisez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
+     "t": "ouverture large du plâtre en urgence",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Toute suspicion de complication impose au minimum une ouverture large (bivalve) de la contention en urgence."
+    },
+    {
+     "l": "B",
      "t": "inspection de la zone immobilisée",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'inspection de la zone immobilisée suit l'ouverture de la contention."
     },
     {
-     "l": "B",
+     "l": "C",
+     "t": "examen des extrémités",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les extrémités sont examinées une fois la contention ouverte ou retirée."
+    },
+    {
+     "l": "D",
      "t": "examen locorégional",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'examen locorégional fait partie de la suite de la prise en charge."
     },
     {
-     "l": "C",
+     "l": "E",
      "t": "recherche de signes généraux",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les signes généraux sont recherchés après l'ouverture."
-    },
-    {
-     "l": "D",
-     "t": "refermeture du plâtre",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Devant une suspicion de complication, la contention est ouverte ou retirée, pas refermée."
-    },
-    {
-     "l": "E",
-     "t": "fasciotomie d'emblée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La fasciotomie traite un syndrome des loges dont le diagnostic est clinique : elle suit l'examen."
+     "exp": "Vrai. Les signes généraux sont recherchés après l'ouverture de la contention."
     }
    ],
    "n_attendu": 0,
@@ -2426,21 +2456,31 @@
     "libelle": "Connaître les grands principes de la prise en charge en urgence d'une complication sous plâtre"
    },
    "hors_objectifs": null,
-   "contexte": "Après l'ouverture large ou l'ablation de la contention, on réalise l'inspection de la zone immobilisée, l'examen des extrémités, l'examen locorégional et la recherche de signes généraux. Le traitement dépend ensuite de la complication identifiée.",
-   "raisonnement": "Chronologie : lever la contention, puis examiner, puis traiter la complication retrouvée. Un geste thérapeutique lourd d'emblée saute l'étape diagnostique.",
+   "contexte": "Toute suspicion de complication sous plâtre impose en urgence l'ouverture large, au minimum, de la contention. On réalise ensuite l'inspection de la zone immobilisée, l'examen des extrémités, l'examen locorégional et la recherche de signes généraux. Le traitement dépend ensuite de la complication identifiée.",
+   "raisonnement": "Chronologie : lever la contention d'abord, car le plâtre masque l'examen et peut lui-même comprimer. Ensuite, examiner la zone immobilisée, les extrémités, la région et l'état général avant de traiter la complication retrouvée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
+   "prio": [
+    "urgence"
+   ],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "365-apprentissage",
     "n": 20,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "365-0040",
@@ -2942,10 +2982,10 @@
   },
   {
    "id": "365-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": null,
-   "enonce": "Vous suspectez une thrombose veineuse chez un patient porteur d'une botte plâtrée. Quels sont les 2 éléments à appliquer pour la contention et l'examen du mollet ?",
+   "enonce": "Vous suspectez une thrombose veineuse chez un patient porteur d'une botte plâtrée. Quels sont les 2 éléments de la conduite à tenir ? (2 réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2956,7 +2996,7 @@
     },
     {
      "l": "B",
-     "t": "examen sans recherche du signe de Homans",
+     "t": "abstention de la manœuvre de Homans",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le signe de Homans n'est pas recherché sous plâtre, car il risque de déplacer la fracture."
@@ -2996,15 +3036,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "365-apprentissage",
     "n": 30,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   }
  ]
 }

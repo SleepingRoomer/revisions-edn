@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "11",
  "titre": "Violences et santé",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1466,24 +1466,24 @@
   },
   {
    "id": "11-0023",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez une patiente de 41 ans pour des douleurs pelviennes chroniques. Vous suspectez des violences et lui avez posé la question. Elle détourne le regard, change de sujet et dit ne pas vouloir en parler. Quelles attitudes adoptez-vous ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez une patiente de 41 ans pour des douleurs pelviennes chroniques. Vous suspectez des violences et lui avez posé la question. Elle détourne le regard, change de sujet et dit ne pas vouloir en parler. Quelle attitude adoptez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "ne pas insister",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le but n'est pas de faire avouer mais de signifier que le médecin est disponible."
+     "t": "reprise de la question en présence de son conjoint",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'entretien avec la femme seule est fortement recommandé. On n'aborde pas la question des violences devant le conjoint."
     },
     {
      "l": "B",
-     "t": "indication des aides existantes",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. On indique à la patiente les aides existantes pour qu'elle puisse y recourir quand elle le souhaite."
+     "t": "information sur les aides réservée aux victimes avérées",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Même sans révélation, on indique à la patiente les aides existantes pour qu'elle puisse y recourir quand elle le souhaite."
     },
     {
      "l": "C",
@@ -1497,14 +1497,14 @@
      "t": "signalement immédiat au procureur",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Pour une majeure non vulnérable, le signalement sans accord exige un danger immédiat pour sa vie et une emprise."
+     "exp": "Faux. Pour une majeure non vulnérable, le signalement sans accord exige à la fois un danger immédiat pour sa vie et une emprise."
     },
     {
      "l": "E",
      "t": "insister jusqu'à obtenir une réponse",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il faut respecter sa temporalité et lui laisser le temps."
+     "exp": "Faux. Il ne faut pas insister : on respecte sa temporalité et on lui laisse le temps."
     }
    ],
    "n_attendu": 0,
@@ -1515,20 +1515,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Si la patiente ne souhaite pas parler, il ne faut pas insister : on lui laisse le temps, on indique les aides existantes et on note dans le dossier les éléments de doute et les réactions observées (traçabilité). On respecte sa temporalité.",
-   "raisonnement": "Le piège est de vouloir faire avouer ou d'agir sans son accord. Le but est de signifier la disponibilité du médecin tout en gardant une trace utile pour plus tard.",
+   "raisonnement": "Les pièges consistent à vouloir faire avouer, à agir sans son accord ou à attendre un aveu pour informer. Le médecin signifie qu'il est disponible et garde une trace qui servira plus tard.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "11-apprentissage",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "11-0024",
@@ -1735,7 +1742,7 @@
   },
   {
    "id": "11-0028",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin généraliste et suivez Mme K., 31 ans, née en Guinée, excisée, mère d'une fille de 4 ans. Elle vous apprend que sa demande d'asile a été rejetée et qu'un retour dans son pays est envisagé. Quelles prises en charge proposez-vous ? (une ou plusieurs réponses exactes)",
@@ -1770,10 +1777,10 @@
     },
     {
      "l": "E",
-     "t": "signalement de la fille sans évaluation du risque",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il faut évaluer le risque pour la fille puis signaler si besoin."
+     "t": "suivi régulier pour instaurer la confiance",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un suivi est recommandé pour instaurer la confiance et réévaluer les conséquences."
     }
    ],
    "n_attendu": 0,
@@ -1784,20 +1791,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le médecin généraliste doit dépister et organiser le parcours des femmes mutilées et de leurs filles. La HAS recommande d'évaluer le risque pour les filles et de signaler si besoin, une prise en charge pluridisciplinaire globale, un suivi pour instaurer la confiance et l'orientation vers les associations et les pairs. Les filles de demandeuses d'asile déboutées renvoyées dans leur pays sont particulièrement à risque.",
-   "raisonnement": "Ici le risque est pour la fille : l'évaluation précède le signalement, qui n'est fait que si besoin. La prise en charge ne se limite pas à la mère.",
+   "raisonnement": "Ici, le risque concerne la fille : on l'évalue, puis on signale si besoin. La prise en charge ne se limite pas à la mère et s'inscrit dans un suivi au long cours.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "11-apprentissage",
     "n": 14,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "11-0029",
@@ -1969,7 +1983,7 @@
   },
   {
    "id": "11-0032",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin aux urgences. Une patiente alcoolisée vous a giflé puis menacé avec un couteau, sans blessure notable. Quelles démarches sont adaptées ? (une ou plusieurs réponses exactes)",
@@ -2004,10 +2018,10 @@
     },
     {
      "l": "E",
-     "t": "renoncement à toute plainte car la patiente est alcoolisée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'alcoolisation est une circonstance aggravante, et le dépôt de plainte reste possible."
+     "t": "dépôt de plainte contre la patiente",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le dépôt de plainte fait partie des démarches ouvertes au soignant agressé. L'alcoolisation de l'auteur est une circonstance aggravante et ne l'empêche pas."
     }
    ],
    "n_attendu": 0,
@@ -2018,20 +2032,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Après une agression d'un soignant : déclaration d'accident du travail, déclaration d'événement indésirable, dépôt de plainte possible, signalement sur la plateforme de l'ONVS. Alcoolisation, arme et qualité de professionnel de santé de la victime sont des circonstances aggravantes : il s'agit d'un délit quel que soit l'ITT (tribunal correctionnel).",
-   "raisonnement": "Le piège est de croire que l'état d'alcoolisation de l'auteur ou l'absence de blessure grave évite la qualification pénale : les circonstances aggravantes la rendent délictuelle quelle que soit l'ITT.",
+   "raisonnement": "Le piège est de croire que l'alcoolisation de l'auteur ou l'absence de blessure grave empêche la qualification pénale. Les circonstances aggravantes en font un délit quel que soit l'ITT, et la plainte reste ouverte au soignant.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "11-apprentissage",
     "n": 18,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "11-0033",
@@ -2101,7 +2122,7 @@
   },
   {
    "id": "11-0034",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez une patiente de 24 ans pour une première consultation de gynécologie. Elle est très anxieuse et redoute l'examen au spéculum, qu'elle imagine douloureux. Quelles attitudes limitent le risque que l'examen soit vécu comme une violence ? (une ou plusieurs réponses exactes)",
@@ -2129,17 +2150,17 @@
     },
     {
      "l": "D",
-     "t": "examen immédiat sans commentaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il faut prendre le temps d'expliquer et respecter la temporalité de la patiente."
+     "t": "respect de sa temporalité",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Respecter la temporalité de la patiente fait partie de la prévention des violences liées au soin."
     },
     {
      "l": "E",
-     "t": "information limitée pour éviter de l'inquiéter",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'information doit être claire, adaptée (modalités, finalité, risques) et répétée."
+     "t": "vérification de sa bonne compréhension",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Après avoir expliqué l'examen et sa nécessité, il faut s'assurer de la bonne compréhension."
     }
    ],
    "n_attendu": 0,
@@ -2150,20 +2171,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pour prévenir la violence inhérente au soin : expliquer l'examen et sa nécessité, s'assurer de la bonne compréhension, écouter les craintes, réexpliquer et rassurer, obtenir un consentement oral (écrit pour certains actes), respecter la temporalité et expliquer les étapes de l'examen.",
-   "raisonnement": "Un geste invasif ou inattendu peut être vécu comme violent même bien réalisé : l'information claire, répétée et adaptée, l'écoute et le consentement sont les leviers.",
+   "raisonnement": "Un geste invasif ou inattendu peut être vécu comme violent même s'il est bien réalisé. Les leviers sont une information claire, répétée et adaptée, la vérification de la compréhension, l'écoute, le consentement et le respect du rythme de la patiente.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "11-apprentissage",
     "n": 20,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "11-0035",
@@ -2340,7 +2368,7 @@
   },
   {
    "id": "11-0038",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes pédopsychiatre et intervenez dans un foyer d'enfants. Un éducateur rapporte que les enfants subissent des changements incessants de référents et des règles rigides appliquées sans tenir compte de leur situation, sans aucune brutalité. Quels éléments caractérisent la violence institutionnelle ? (une ou plusieurs réponses exactes)",
@@ -2361,10 +2389,10 @@
     },
     {
      "l": "C",
-     "t": "prééminence des intérêts de l'institution sur la personne",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. C'est la définition de Corbet."
+     "t": "ordre social local imposé comme allant de soi",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Cela définit la violence symbolique, dimension culturelle ou communautaire de la violence structurelle. La violence institutionnelle donne prééminence aux intérêts de l'institution sur ceux de la personne."
     },
     {
      "l": "D",
@@ -2389,20 +2417,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La violence institutionnelle est toute action ou absence d'action, dans ou par une institution, qui cause une souffrance physique ou psychologique inutile et/ou entrave l'évolution de la personne (Tomkiewicz) ; c'est tout ce qui donne prééminence aux intérêts de l'institution sur ceux de la personne (Corbet). Elle est définie par ses conséquences, des mini-ruptures du quotidien aux brutalités avérées.",
-   "raisonnement": "Le piège est de la réduire aux brutalités ou à une intention de nuire : les omissions et les violences « en creux » en font partie.",
+   "raisonnement": "Le piège est de la réduire aux brutalités ou à une intention de nuire : les omissions et les violences « en creux » en font partie. Il ne faut pas non plus la confondre avec la violence symbolique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "11-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "11-0039",
@@ -2472,7 +2507,7 @@
   },
   {
    "id": "11-0040",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un garçon de 13 ans, adressé par sa mère pour des douleurs abdominales matinales et un refus d'aller au collège. Il raconte que ses camarades l'excluent de leur groupe et font circuler des rumeurs sur lui sur les réseaux sociaux, et que l'un d'eux a cassé son téléphone. Quelles formes de violence scolaire décrit-il ? (une ou plusieurs réponses exactes)",
@@ -2493,17 +2528,17 @@
     },
     {
      "l": "C",
-     "t": "violence matérielle",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La dégradation du téléphone relève de la forme matérielle (vol, dégradation)."
+     "t": "violence sexuelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La violence sexuelle est bien l'une des 6 formes de violence scolaire, mais aucun acte sexuel n'est rapporté. Le téléphone cassé relève de la forme matérielle (vol, dégradation)."
     },
     {
      "l": "D",
      "t": "violence économique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La violence économique est une nature de violence décrite surtout dans le couple ; ce n'est pas l'une des 6 formes de violence scolaire (verbale, physique, sociale, matérielle, sexuelle, cyberviolence)."
+     "exp": "Faux. La violence économique est une nature de violence décrite surtout dans le couple. Ce n'est pas l'une des 6 formes de violence scolaire (verbale, physique, sociale, matérielle, sexuelle, cyberviolence)."
     },
     {
      "l": "E",
@@ -2521,20 +2556,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La violence scolaire regroupe les paroles, attitudes, gestes et actes qui blessent moralement ou physiquement. Elle comprend 6 formes : verbale, physique, sociale (exclusion, rumeurs), matérielle (vol, dégradation), sexuelle et cyberviolence. Elle est souvent publique dans le groupe mais méconnue des adultes ; son retentissement comprend chute des résultats et phobie scolaire.",
-   "raisonnement": "Repérer dans le récit chaque acte et le rattacher à l'une des 6 formes. Les propositions économique et administrative sont des natures de violence existantes mais hors de la liste des formes scolaires.",
+   "raisonnement": "Repérer dans le récit chaque acte et le rattacher à l'une des 6 formes. La violence sexuelle fait partie des 6 formes mais rien dans le récit ne l'évoque. Les propositions économique et administrative sont des natures de violence existantes mais hors de la liste des formes scolaires.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "11-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "11-0041",
@@ -2645,38 +2687,38 @@
   },
   {
    "id": "11-0043",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": "11-D01",
-   "enonce": "Quels éléments de cette situation constituent des signes d'alerte de violences ? (une ou plusieurs réponses exactes)",
+   "enonce": "Parmi les éléments de cette situation, lequel est un signe d'alerte de violences relevant de la santé sexuelle et reproductive ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "consultations répétées pour des plaintes vagues",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les plaintes multiples, vagues et chroniques inexpliquées (asthénie, douleurs) et les consultations fréquentes sont des signes d'alerte."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les plaintes vagues et chroniques inexpliquées et les consultations fréquentes sont bien des signes d'alerte, mais elles relèvent des plaintes et des comportements, pas de la santé sexuelle et reproductive."
     },
     {
      "l": "B",
      "t": "conjoint qui répond à sa place",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Un conjoint trop présent, qui répond à la place de la patiente, est un signe d'alerte comportemental en consultation."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le conjoint trop présent, qui répond à la place de la patiente, est un signe d'alerte comportemental en consultation, pas un signe de santé sexuelle et reproductive."
     },
     {
      "l": "C",
      "t": "demandes répétées de dépistage d'IST",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Une demande de bilan IST ou des IST répétées relèvent des signes d'alerte en santé sexuelle et reproductive."
+     "exp": "Vrai. Une demande de bilan IST ou des IST répétées font partie des signes d'alerte en santé sexuelle et reproductive."
     },
     {
      "l": "D",
      "t": "âge de la patiente",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. À 29 ans, la patiente n'est pas à un âge extrême, qui est un facteur de risque, et un âge n'est pas un signe d'alerte."
+     "exp": "Faux. À 29 ans, la patiente n'est pas à un âge extrême, qui serait un facteur de risque, et un âge n'est pas un signe d'alerte."
     },
     {
      "l": "E",
@@ -2693,21 +2735,28 @@
     "libelle": "Connaître le dépistage des situations de violence interpersonnelle"
    },
    "hors_objectifs": null,
-   "contexte": "Les signes d'alerte ne sont pas des facteurs explicatifs mais des situations qui doivent faire rechercher des violences. Ils comprennent les plaintes vagues et chroniques, les consultations fréquentes, les demandes de bilan IST ou IST répétées, et les signes comportementaux comme le conjoint trop présent qui répond à la place de la patiente. La violence conjugale est indépendante du milieu social.",
-   "raisonnement": "Trois éléments de la vignette sont des signes d'alerte reconnus. Deux détails crédibles mais non discriminants (âge, profession) servent de distracteurs : ils ne doivent pas rassurer.",
+   "contexte": "Les signes d'alerte ne sont pas des facteurs explicatifs mais des situations qui doivent faire rechercher des violences. Ils se répartissent en domaines : plaintes vagues et chroniques, comportements (consultations fréquentes), santé sexuelle et reproductive (grossesses non désirées, IVG répétées, demande de bilan IST ou IST répétées, mauvais suivi de grossesse) et signes comportementaux en consultation, comme le conjoint trop présent qui répond à la place de la patiente. La violence conjugale est indépendante du milieu social.",
+   "raisonnement": "Trois éléments de la vignette sont des signes d'alerte reconnus, mais un seul relève de la santé sexuelle et reproductive. Deux détails crédibles mais non discriminants (âge, profession) ne sont pas des signes d'alerte et ne doivent pas rassurer.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "11-entrainement-claude",
     "n": 5,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "11-0044",
@@ -3083,7 +3132,7 @@
   },
   {
    "id": "11-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "11-D02",
    "enonce": "Vous décidez de réaliser le frottis aujourd'hui. Quelles mesures prenez-vous pour éviter que cet examen soit à son tour vécu comme une violence ? (une ou plusieurs réponses exactes)",
@@ -3097,10 +3146,10 @@
     },
     {
      "l": "B",
-     "t": "recueil de son consentement oral",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Un consentement oral est obtenu (et écrit pour certains actes), après une information claire et adaptée sur les modalités, la finalité et les risques."
+     "t": "dispense de consentement pour un geste de dépistage",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le soin n'est licite qu'avec une justification médicale et le consentement du patient. Un consentement oral est donc obtenu ; seules l'urgence vitale et l'incapacité à consentir font exception."
     },
     {
      "l": "C",
@@ -3114,14 +3163,14 @@
      "t": "examen réalisé sans commentaire pour limiter l'anxiété",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il faut au contraire expliquer le geste et s'assurer de la bonne compréhension ; réaliser l'examen en silence rend le geste inattendu."
+     "exp": "Faux. Il faut au contraire expliquer le geste et s'assurer de la bonne compréhension. Réaliser l'examen en silence rend le geste inattendu."
     },
     {
      "l": "E",
      "t": "poursuite de l'examen malgré ses hésitations",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il faut respecter la temporalité de la patiente et son consentement ; un geste poursuivi malgré ses hésitations serait vécu comme violent."
+     "exp": "Faux. Il faut respecter la temporalité de la patiente et son consentement. Un geste poursuivi malgré ses hésitations serait vécu comme violent."
     }
    ],
    "n_attendu": 0,
@@ -3132,20 +3181,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pour prévenir les violences liées au soin : expliquer l'examen ou le geste et sa nécessité, s'assurer de la bonne compréhension, écouter les craintes, réexpliquer et rassurer, et obtenir un consentement oral (écrit pour certains actes). On respecte la temporalité de la patiente et on explique les étapes de l'examen.",
-   "raisonnement": "La patiente a vécu un geste inattendu et non expliqué. La prévention est l'inverse : information, écoute, consentement et respect du rythme. Les distracteurs reprennent l'idée erronée qu'on protège en dissimulant ou en accélérant.",
+   "raisonnement": "La patiente a vécu un geste inattendu et non expliqué. La prévention en est l'inverse : information, écoute, consentement et respect du rythme. Les distracteurs reprennent l'idée erronée qu'on la protège en dissimulant, en accélérant ou en se passant de son consentement pour un geste de routine.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "11-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "11-0050",

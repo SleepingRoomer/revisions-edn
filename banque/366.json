@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "366",
  "titre": "Exposition accidentelle aux liquides biologiques : conduite à tenir",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1387,7 +1387,7 @@
      "t": "30 %",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les valeurs de 30 à 50 % concernent le VHB lors d'une exposition sexuelle d'un exposé non vacciné."
+     "exp": "Faux. 30 % correspond au VHB chez l'exposé non vacciné (30–40 % après AES, 30 à 50 % après exposition sexuelle), pas au VHC."
     },
     {
      "l": "D",
@@ -1418,7 +1418,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1519,7 +1518,7 @@
      "t": "aiguille creuse intravasculaire",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Une aiguille creuse ayant été placée dans un vaisseau contient du sang et majore le risque."
+     "exp": "Vrai. L'aiguille creuse intravasculaire est un facteur de risque de transmission lors d'un AES."
     },
     {
      "l": "D",
@@ -1544,13 +1543,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Lors d'un AES, le risque de transmission augmente avec la profondeur de la blessure, un matériel visiblement souillé de sang et une aiguille creuse intravasculaire. Le risque dépend aussi du niveau de réplication virale chez la source.",
-   "raisonnement": "Le risque résulte de l'importance de l'inoculum : ne retenir que les facteurs qui augmentent la quantité de sang inoculé, pas les caractéristiques démographiques ou biologiques de l'exposé.",
+   "raisonnement": "Lors d'un AES, les facteurs de risque liés à l'exposé tiennent à l'importance de l'inoculum : profondeur de la blessure, matériel visiblement souillé de sang, aiguille creuse intravasculaire. Le sexe et le groupe sanguin n'en font pas partie.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1620,10 +1618,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
-    "serie": "366-apprentissage",
+    "serie": "366-apprentissage-retiree",
     "n": 8,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "366-0027",
@@ -1837,7 +1836,7 @@
      "t": "rinçage au sérum physiologique pendant 5 minutes",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ce rinçage est réservé aux projections muqueuses, pas à une piqûre cutanée."
+     "exp": "Faux. Le rinçage au sérum physiologique pendant 5 minutes est la conduite en cas de projection muqueuse ; après une piqûre, nettoyage immédiat à l'eau et au savon, rinçage, puis antisepsie."
     }
    ],
    "n_attendu": 0,
@@ -1854,7 +1853,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1865,45 +1863,45 @@
   },
   {
    "id": "366-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous êtes médecin référent des AES dans un hôpital. Un soignant vient de se piquer avec une aiguille ayant servi à un patient hospitalisé. Quelles sérologies demandez-vous en urgence chez la personne source ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes médecin référent des AES dans un hôpital. Un soignant vient de se piquer avec une aiguille ayant servi à un patient hospitalisé. Que mettez-vous en œuvre chez la personne source ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
      "t": "sérologie VIH",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La sérologie VIH de la source est demandée en urgence, de préférence par test rapide."
+     "exp": "Vrai. La sérologie VIH de la personne source est demandée en urgence ; si elle est positive, on mesure la charge virale VIH."
     },
     {
      "l": "B",
      "t": "Ag HBs",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'Ag HBs de la source fait partie des sérologies à réaliser pour l'AES et conditionne la séro-vaccination VHB."
+     "exp": "Vrai. L'Ag HBs de la personne source fait partie des sérologies urgentes et conditionne la séro-vaccination VHB de la personne exposée."
     },
     {
      "l": "C",
      "t": "sérologie VHC",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La sérologie VHC de la source est demandée en urgence avec celles du VIH et du VHB."
+     "exp": "Vrai. La sérologie VHC de la personne source est demandée en urgence avec celles du VIH et du VHB."
     },
     {
      "l": "D",
-     "t": "sérologie de la syphilis",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les sérologies de la source portent sur le VIH, le VHB (Ag HBs) et le VHC."
+     "t": "information orale préalable de la personne source",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les sérologies de la personne source sont réalisées après son information orale."
     },
     {
      "l": "E",
-     "t": "PCR Chlamydia et gonocoque",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Cette PCR n'est pas une sérologie de la source ; elle relève du bilan de la victime d'un viol."
+     "t": "recours aux tests rapides",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les tests rapides sont privilégiés et le laboratoire est prévenu que les résultats sont urgents."
     }
    ],
    "n_attendu": 0,
@@ -1913,21 +1911,28 @@
     "libelle": "Connaître les modalités de prescription des sérologies à réaliser chez la personne source au cours des EALB"
    },
    "hors_objectifs": null,
-   "contexte": "Chez la personne source, on demande en urgence et sans délai les sérologies VIH, VHB (Ag HBs) et VHC, de préférence par tests rapides. Si la sérologie VIH est positive, on mesure la charge virale VIH.",
-   "raisonnement": "Les trois virus de l'item sont VIH, VHB et VHC : ce sont les trois sérologies de la source. Le bilan de syphilis et les PCR relèvent d'un autre contexte, celui du viol.",
+   "contexte": "Chez la personne source, après information orale, on demande en urgence et sans délai les sérologies VIH, VHB (Ag HBs) et VHC, de préférence par tests rapides, en prévenant le laboratoire. Si la sérologie VIH est positive, on mesure la charge virale VIH.",
+   "raisonnement": "Les trois virus de l'item sont le VIH, le VHB et le VHC. Leurs sérologies sont faites en urgence chez la personne source, après information orale, de préférence par tests rapides. Le but est d'éviter un traitement inutile chez la personne exposée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "366-apprentissage",
     "n": 13,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "366-0032",
@@ -2075,7 +2080,7 @@
   },
   {
    "id": "366-0035",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous êtes médecin aux urgences. Une infirmière de 29 ans s'est piquée profondément il y a 2 heures avec une aiguille creuse intravasculaire ayant servi chez un patient transféré dans un autre établissement. Son statut VIH est inconnu et aucune sérologie n'est disponible. Les soins locaux sont faits. Quelle est votre décision vis-à-vis du risque VIH ? (une seule réponse exacte)",
@@ -2110,10 +2115,10 @@
     },
     {
      "l": "E",
-     "t": "TPE VIH réservé aux expositions intermédiaires",
+     "t": "TPE VIH si sérologie de l'exposée positive",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'exposition importante, avec source de statut inconnu, justifie le TPE alors que l'exposition intermédiaire ne le justifie pas dans ce cas."
+     "exp": "Faux. Le TPE se décide selon le statut de la source et le type d'exposition : ici exposition importante et source de statut inconnu, donc TPE sans attendre."
     }
    ],
    "n_attendu": 0,
@@ -2129,15 +2134,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "366-apprentissage",
     "n": 17,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "366-0036",
@@ -2246,7 +2258,7 @@
   },
   {
    "id": "366-0038",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous accueillez aux urgences une femme de 24 ans, agressée sexuellement il y a 5 heures par un inconnu, sans préservatif. Elle n'a pas encore déposé plainte. Ses dernières règles datent de 12 jours. Quels éléments incluez-vous dans la prise en charge du risque infectieux et gynécologique ? (une ou plusieurs réponses exactes)",
@@ -2270,7 +2282,7 @@
      "t": "bilan syphilis, VIH, VHB et VHC",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le bilan comporte la syphilis, le VIH, le VHB et le VHC, avec organisation du suivi sérologique."
+     "exp": "Vrai. Le bilan infectieux de la victime comporte la syphilis, le VIH, le VHB et le VHC."
     },
     {
      "l": "D",
@@ -2281,10 +2293,10 @@
     },
     {
      "l": "E",
-     "t": "bilan limité à la sérologie VIH",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le bilan inclut aussi la syphilis, le VHB, le VHC et la PCR Chlamydia et gonocoque."
+     "t": "organisation du suivi sérologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'organisation du suivi sérologique fait partie du volet infectieux de la prise en charge de la victime."
     }
    ],
    "n_attendu": 0,
@@ -2295,12 +2307,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le volet infectieux et gynécologique est assuré par l'urgentiste et/ou l'infectiologue. Il comprend la date des dernières règles, la contraception d'urgence, le bilan syphilis, VIH, VHB, VHC, la PCR Chlamydia et gonocoque, le TPE VIH et la séro-vaccination VHB si indiqués, et le suivi sérologique.",
-   "raisonnement": "Ne pas attendre la plainte pour soigner : seule la partie médicolégale en dépend. Le piège est un bilan trop restreint, limité au VIH.",
+   "raisonnement": "Il ne faut pas attendre la plainte pour soigner : seul le volet médicolégal en dépend. Le bilan est large (syphilis, VIH, VHB, VHC, PCR Chlamydia et gonocoque) et s'accompagne d'un suivi sérologique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -2310,7 +2322,15 @@
     "serie": "366-apprentissage",
     "n": 20,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "366-0039",
@@ -2442,7 +2462,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez aux urgences un étudiant en médecine de 22 ans, qui s'est coupé avec un scalpel il y a 1 heure en bloc opératoire. Il n'a jamais été vacciné contre l'hépatite B. Le patient opéré a quitté le bloc et son Ag HBs n'est pas encore connu. Quelle prophylaxie anti-VHB proposez-vous ? (une seule réponse exacte)",
+   "enonce": "Vous recevez aux urgences un étudiant en médecine de 22 ans, qui s'est coupé avec un scalpel il y a 1 heure en bloc opératoire. Il n'a jamais été vacciné contre l'hépatite B. Le statut Ag HBs du patient opéré est inconnu et ne peut pas être obtenu. Quelle prophylaxie anti-VHB proposez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -2487,7 +2507,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2564,17 +2583,17 @@
   },
   {
    "id": "366-0043",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous êtes médecin du travail et vous présentez à une équipe les principales mesures de prévention des AES en milieu de soin. Parmi les mesures suivantes, lesquelles en font partie ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes médecin du travail et vous présentez à une équipe les principales mesures de prévention des AES en milieu de soin. Parmi les mesures suivantes, laquelle en fait partie ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "formation des soignants pendant toute la carrière",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La formation des soignants se fait pendant les études et tout au long de la carrière."
+     "t": "formation des soignants limitée aux études initiales",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La formation des soignants se fait pendant les études et tout au long de la carrière."
     },
     {
      "l": "B",
@@ -2585,24 +2604,24 @@
     },
     {
      "l": "C",
-     "t": "vaccination obligatoire des soignants contre l'hépatite B",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle protège du risque majeur lié aux AES."
+     "t": "vaccination facultative des soignants contre l'hépatite B",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vaccination des soignants contre l'hépatite B est obligatoire ; elle protège du risque majeur lié aux AES."
     },
     {
      "l": "D",
-     "t": "formation limitée aux études initiales",
+     "t": "recapuchonnage des aiguilles après usage",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La formation se poursuit pendant toute la carrière."
+     "exp": "Faux. Il ne faut jamais recapuchonner les aiguilles ; on les jette immédiatement dans un conteneur adapté."
     },
     {
      "l": "E",
      "t": "port de gants réservé aux patients infectés connus",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les précautions standard s'appliquent lors des gestes à risque, indépendamment du statut infectieux connu du patient."
+     "exp": "Faux. Le port de gants fait partie des précautions standard lors de tout geste à risque."
     }
    ],
    "n_attendu": 0,
@@ -2613,20 +2632,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La prévention des AES repose sur la formation, les précautions standard (gants, lunettes), la gestion des objets piquants, les matériels sécurisés, les consignes écrites et la vaccination des soignants contre l'hépatite B.",
-   "raisonnement": "Les précautions standard sont systématiques lors des gestes à risque : elles ne dépendent pas du statut connu du patient. La formation est continue, pas limitée aux études.",
+   "raisonnement": "Les précautions standard (gants, lunettes) s'appliquent à tout geste à risque. La formation dure toute la carrière, la vaccination contre l'hépatite B est obligatoire et on ne recapuchonne jamais les aiguilles.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "366-apprentissage",
     "n": 25,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "366-0044",
@@ -2637,14 +2663,14 @@
    "propositions": [
     {
      "l": "A",
-     "t": "ne jamais recapuchonner les aiguilles",
+     "t": "absence de recapuchonnage des aiguilles",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Le recapuchonnage des aiguilles est à proscrire en prévention des AES."
     },
     {
      "l": "B",
-     "t": "jeter immédiatement l'aiguille dans un conteneur à portée de main",
+     "t": "élimination immédiate dans un conteneur à portée de main",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Les objets piquants ou tranchants sont à jeter immédiatement dans un conteneur adapté à portée de main."
@@ -2759,6 +2785,72 @@
    "origine": {
     "serie": "366-apprentissage",
     "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "366-0046",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous animez une séance de prévention dans un centre de santé sexuelle. Un participant vous demande quel type de rapport expose la personne exposée au risque de transmission du VIH le plus élevé. Que répondez-vous ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "pénétration anale réceptive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La pénétration anale réceptive est le rapport le plus à risque, avec un risque de transmission du VIH de 1 %."
+    },
+    {
+     "l": "B",
+     "t": "pénétration vaginale insertive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le rapport vaginal insertif est au bas de l'échelle (0,1 %) ; la pénétration anale réceptive est la plus à risque."
+    },
+    {
+     "l": "C",
+     "t": "pénétration vaginale réceptive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La pénétration anale réceptive est le rapport le plus à risque, devant le rapport vaginal."
+    },
+    {
+     "l": "D",
+     "t": "fellation réceptive avec éjaculation",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La pénétration anale réceptive est le rapport le plus à risque, devant la fellation."
+    },
+    {
+     "l": "E",
+     "t": "fellation insertive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La fellation insertive ne justifie jamais de TPE ; la pénétration anale réceptive est le rapport le plus à risque."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-366-03",
+    "rang": "A",
+    "libelle": "Connaître les facteurs de risque de transmission liés aux EALB"
+   },
+   "hors_objectifs": null,
+   "contexte": "Pour l'exposition sexuelle, les facteurs de risque chez la personne exposée sont les lésions génitales, une IST préalable et la pénétration anale réceptive, la plus à risque. Le risque VIH va de 0,1 % (vaginal insertif) à 1 % (anal réceptif).",
+   "raisonnement": "La pénétration anale réceptive est le rapport le plus à risque (1 % pour le VIH), le rapport vaginal insertif le moins à risque parmi les pénétrations (0,1 %). Chez la personne exposée, les lésions génitales et une IST préalable majorent aussi le risque.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "366-apprentissage",
+    "n": 8,
     "redacteur": "claude-sonnet-5-5"
    }
   }

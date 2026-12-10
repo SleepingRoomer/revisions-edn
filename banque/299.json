@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "299",
  "titre": "Tumeurs intracrâniennes",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1347,14 +1347,13 @@
     "libelle": "Connaître les principaux types et localisations des tumeurs intracrâniennes"
    },
    "hors_objectifs": null,
-   "contexte": "Par ordre de fréquence décroissante : métastases, puis gliomes (8/100 000/an), puis méningiomes et adénomes hypophysaires (5/100 000/an chacun). Les tumeurs primitives sont moins fréquentes que les métastases.",
+   "contexte": "Par ordre de fréquence décroissante : métastases (tumeurs intracrâniennes les plus fréquentes), puis gliomes (8/100 000/an), puis méningiomes et adénomes hypophysaires (5/100 000/an chacun).",
    "raisonnement": "Le piège classique est de répondre glioblastome ou gliome, parce que ce sont les tumeurs primitives malignes les plus connues. Il faut distinguer la fréquence des tumeurs primitives de la fréquence de l'ensemble des tumeurs intracrâniennes.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2169,7 +2168,7 @@
      "t": "radiographie du crâne",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle n'apporte aucune information utile sur une lésion intracrânienne."
+     "exp": "Faux. Elle ne fait pas partie de la stratégie d'imagerie d'une tumeur cérébrale (scanner en urgence, puis IRM)."
     }
    ],
    "n_attendu": 2,
@@ -2186,7 +2185,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2568,7 +2566,7 @@
   },
   {
    "id": "299-0042",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin aux urgences. Une femme de 60 ans, suivie pour des métastases cérébrales d'un mélanome, présente en quelques minutes une céphalée violente et un déficit moteur du membre supérieur droit. Elle est vigilante, sans mouvement anormal. Quelles actions retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -2599,14 +2597,14 @@
      "t": "exérèse chirurgicale en urgence",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La chirurgie est exceptionnelle dans l'hémorragie intra-tumorale."
+     "exp": "Faux. La chirurgie est exceptionnelle dans l'hémorragie intra-tumorale ; le traitement est symptomatique."
     },
     {
      "l": "E",
-     "t": "ponction lombaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le bilan repose sur l'imagerie et l'EEG ; la ponction lombaire n'a pas sa place dans cette situation."
+     "t": "surveillance du score de Glasgow",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le saignement intra-tumoral est une cause d'HTIC ; il faut surveiller la vigilance, car le risque est le coma et le décès par engagement."
     }
    ],
    "n_attendu": 0,
@@ -2616,13 +2614,13 @@
     "libelle": "Savoir évoquer une hypertension intracrânienne (HTIC) et une épilepsie chez un patient porteur d'une tumeur intra-cérébrale"
    },
    "hors_objectifs": null,
-   "contexte": "Un déficit, une céphalée ou une HTIC brutaux chez un patient porteur d'une tumeur doivent faire évoquer une hémorragie intra-tumorale, notamment dans les métastases de mélanome et de cancer du rein. Le bilan associe imagerie sans injection et EEG ; le traitement est symptomatique (corticoïdes).",
-   "raisonnement": "Penser à l'hémorragie devant un tableau brutal et au diagnostic différentiel de crise d'épilepsie. Le piège est de proposer une chirurgie d'emblée, réservée à des cas exceptionnels.",
+   "contexte": "Un déficit, une céphalée ou une HTIC brutaux chez un patient porteur d'une tumeur doivent faire évoquer une hémorragie intra-tumorale, notamment dans les métastases de mélanome et de cancer du rein. Le bilan associe imagerie sans injection et EEG ; le traitement est symptomatique (corticoïdes). Le saignement intra-tumoral est une cause d'HTIC, qui impose de surveiller la vigilance.",
+   "raisonnement": "Penser à l'hémorragie devant un tableau brutal, au diagnostic différentiel de crise d'épilepsie et au risque d'HTIC avec engagement. Le piège est de proposer une chirurgie d'emblée, réservée à des cas exceptionnels.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -2632,7 +2630,15 @@
     "serie": "299-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "299-0043",
@@ -2705,7 +2711,7 @@
   },
   {
    "id": "299-0044",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Une femme de 45 ans, suivie pour une tumeur de la fosse postérieure, est hospitalisée pour des céphalées et des vomissements d'aggravation rapide, avec une baisse d'acuité visuelle. L'IRM montre une hydrocéphalie obstructive. Quelles mesures sont adaptées ? (une ou plusieurs réponses exactes)",
@@ -2715,7 +2721,7 @@
      "t": "ventriculocisternostomie endoscopique",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Elle dérive le liquide cérébrospinal dans le traitement de l'hydrocéphalie obstructive."
+     "exp": "Vrai. C'est l'un des traitements de l'hydrocéphalie obstructive, à côté des dérivations interne ou externe du liquide cérébrospinal."
     },
     {
      "l": "B",
@@ -2736,14 +2742,14 @@
      "t": "ponction lombaire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle est contre-indiquée en cas d'hydrocéphalie obstructive."
+     "exp": "Faux. Elle est contre-indiquée en cas d'hydrocéphalie obstructive ; elle n'est possible que dans l'hydrocéphalie communicante."
     },
     {
      "l": "E",
-     "t": "antiépileptique préventif",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Sans crise, aucun traitement antiépileptique préventif n'est indiqué, et il n'agit pas sur l'hydrocéphalie."
+     "t": "examen du fond d'œil",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Devant une HTIC avec baisse visuelle, on dépiste une atteinte du nerf optique, avec un œdème papillaire bilatéral de stase et un risque de cécité."
     }
    ],
    "n_attendu": 0,
@@ -2753,25 +2759,32 @@
     "libelle": "Connaître les principes de la prise en charge de l'HTIC et de l'épilepsie chez un patient porteur d'une tumeur intra-cérébrale."
    },
    "hors_objectifs": null,
-   "contexte": "En cas d'hydrocéphalie obstructive, on réalise une ventriculocisternostomie endoscopique ou une dérivation interne ou externe du liquide cérébrospinal (dérivation ventriculaire externe, ventriculopéritonéale). La ponction lombaire est contre-indiquée. Dans l'hydrocéphalie communicante (méningite tumorale), elle reste possible.",
-   "raisonnement": "Identifier le mécanisme (obstacle sur les voies du LCS) pour choisir une dérivation. Le piège est la ponction lombaire, tentante pour décomprimer mais dangereuse en cas d'obstacle.",
+   "contexte": "En cas d'hydrocéphalie obstructive, on réalise une ventriculocisternostomie endoscopique ou une dérivation interne ou externe du liquide cérébrospinal (dérivation ventriculaire externe, ventriculopéritonéale). La ponction lombaire est contre-indiquée. Dans l'hydrocéphalie communicante (méningite tumorale), elle reste possible. Devant une HTIC, on dépiste une atteinte du nerf optique (œdème papillaire au fond d'œil).",
+   "raisonnement": "Identifier le mécanisme (obstacle sur les voies du LCS) pour choisir une dérivation, sans oublier le retentissement ophtalmologique de l'HTIC. Le piège est la ponction lombaire, tentante pour décomprimer mais dangereuse en cas d'obstacle.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "299-apprentissage",
     "n": 26,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "299-0045",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez aux urgences un homme de 63 ans suivi pour un glioblastome sous chimiothérapie, qui a présenté hier une première crise focale de 1 minute, avec récupération complète. Il est vigilant, sans déficit nouveau. Quelles mesures retenez-vous ? (une ou plusieurs réponses exactes)",
@@ -2799,17 +2812,17 @@
     },
     {
      "l": "D",
-     "t": "attente d'une deuxième crise avant tout traitement",
+     "t": "benzodiazépine intraveineuse en réanimation",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Dans une tumeur cérébrale, le traitement est débuté dès la première crise."
+     "exp": "Faux. Elle est réservée à l'état de mal épileptique, absent ici."
     },
     {
      "l": "E",
-     "t": "hospitalisation en soins intensifs",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une crise isolée sans gravité ne justifie pas d'hospitalisation ; celle-ci est réservée aux crises graves ou au doute diagnostique."
+     "t": "éducation du patient",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une crise isolée sans gravité se prend en charge sans hospitalisation, avec une éducation du patient et un ajustement du traitement."
     }
    ],
    "n_attendu": 0,
@@ -2819,21 +2832,31 @@
     "libelle": "Connaître les principes de la prise en charge de l'HTIC et de l'épilepsie chez un patient porteur d'une tumeur intra-cérébrale."
    },
    "hors_objectifs": null,
-   "contexte": "Chez un patient porteur d'une tumeur cérébrale, on ne donne pas d'antiépileptique préventif en l'absence de crise, mais on traite dès la première crise. On choisit une molécule de nouvelle génération, efficace sur les crises focales et non inductrice enzymatique : lévétiracétam en première intention, ou lacosamide.",
-   "raisonnement": "Distinguer l'absence de traitement préventif (pas de crise) du traitement dès la première crise. Le choix de la molécule tient compte des anticancéreux associés.",
+   "contexte": "Chez un patient porteur d'une tumeur cérébrale, on ne donne pas d'antiépileptique préventif en l'absence de crise, mais on traite dès la première crise. On choisit une molécule de nouvelle génération, efficace sur les crises focales et non inductrice enzymatique : lévétiracétam en première intention, ou lacosamide. Une crise isolée sans gravité ne nécessite pas d'hospitalisation ; elle justifie une éducation du patient.",
+   "raisonnement": "Distinguer l'absence de traitement préventif (pas de crise) du traitement dès la première crise. Le choix de la molécule tient compte des anticancéreux associés, et la gravité de la crise guide le lieu de prise en charge.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
+   "prio": [
+    "urgence"
+   ],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "299-apprentissage",
     "n": 27,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "299-0046",
@@ -3488,45 +3511,45 @@
   },
   {
    "id": "299-0056",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": "299-D02",
-   "enonce": "La crise est contrôlée en réanimation. Vous expliquez à la famille la gravité de l'état de mal épileptique. Parmi les complications suivantes, lesquelles peuvent compliquer un état de mal ? (une ou plusieurs réponses exactes)",
+   "enonce": "La crise est contrôlée en réanimation. Vous expliquez à la famille la gravité de l'état de mal épileptique. Parmi les complications suivantes, laquelle peut compliquer un état de mal ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "collapsus cardiovasculaire",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Il fait partie des risques de l'état de mal."
+     "exp": "Vrai. Il fait partie des risques de l'état de mal, avec l'hypoxie, la rhabdomyolyse, l'ischémie cérébrale et le décès."
     },
     {
      "l": "B",
      "t": "radionécrose",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. C'est un effet tardif de la radiothérapie."
+     "exp": "Faux. C'est un effet tardif de la radiothérapie, sans lien avec l'état de mal."
     },
     {
      "l": "C",
-     "t": "rhabdomyolyse",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les contractions musculaires prolongées l'exposent."
+     "t": "diabète insipide",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il traduit une insuffisance post-hypophysaire due à une tumeur de la région sellaire, et non une complication de l'état de mal."
     },
     {
      "l": "D",
      "t": "polyglobulie",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle évoque un hémangioblastome par sécrétion d'érythropoïétine, sans lien avec l'état de mal."
+     "exp": "Faux. Elle évoque un hémangioblastome qui sécrète de l'érythropoïétine, sans lien avec l'état de mal."
     },
     {
      "l": "E",
-     "t": "ischémie cérébrale",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle fait partie des risques, avec l'hypoxie et le décès."
+     "t": "leucoencéphalopathie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est un effet tardif de la radiothérapie, alors que l'état de mal expose à l'ischémie cérébrale."
     }
    ],
    "n_attendu": 0,
@@ -3542,15 +3565,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "299-entrainement-claude",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "299-0057",
@@ -3958,11 +3988,11 @@
      "t": "exérèse chirurgicale en urgence",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La chirurgie de résection s'adresse à une tumeur volumineuse ou hémorragique ; ici le mécanisme est l'œdème, avec plusieurs lésions."
+     "exp": "Faux. La chirurgie de résection s'adresse à une tumeur volumineuse ou hémorragique ; ici le mécanisme est l'œdème vasogénique."
     },
     {
      "l": "E",
-     "t": "corticothérapie par voie intraveineuse à forte dose",
+     "t": "corticothérapie à forte dose",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Les corticoïdes agissent rapidement sur l'œdème vasogénique, avant une décroissance vers la dose minimale efficace."
@@ -3999,7 +4029,7 @@
    "v": 1,
    "type": "QRM",
    "dossier": "299-D04",
-   "enonce": "Le scanner thoraco-abdomino-pelvien montre une masse du lobe supérieur droit avec des adénopathies médiastinales. La biopsie de la masse pulmonaire est préférée à celle d'une lésion cérébrale. L'origine pulmonaire est confirmée. Quelles analyses demandez-vous sur la pièce pour orienter le traitement ? (une ou plusieurs réponses exactes)",
+   "enonce": "Le scanner thoraco-abdomino-pelvien montre une masse du lobe supérieur droit avec des adénopathies médiastinales. La biopsie de la masse pulmonaire est préférée à celle d'une lésion cérébrale. Quelles analyses demandez-vous sur la pièce devant cette origine pulmonaire suspectée ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -4044,14 +4074,13 @@
     "libelle": "Décrire la recherche systématique de cancer primitif à effectuer devant une métastase cérébrale"
    },
    "hors_objectifs": null,
-   "contexte": "Pour une métastase sans primitif connu, on analyse la pièce selon l'origine suspectée : RE, RP et HER2 pour le sein ; TTF1, EGFR, ALK et ROS1 pour le poumon ; BRAF pour le mélanome. Ces résultats permettent de choisir les thérapies ciblées.",
+   "contexte": "Pour une métastase sans primitif connu, on analyse la pièce selon l'origine suspectée : RE, RP et HER2 pour le sein ; TTF1, EGFR, ALK et ROS1 pour le poumon ; BRAF pour le mélanome.",
    "raisonnement": "Associer chaque marqueur à son organe d'origine. Tous les distracteurs sont de vrais marqueurs, mais d'un autre cancer que celui du patient.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {

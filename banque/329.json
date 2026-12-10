@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "329",
  "titre": "Connaître les caractéristiques des produits sanguins labiles (PSL) et leur spécificité",
- "maj": "2026-12-08",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -2075,10 +2075,10 @@
   },
   {
    "id": "329-0034",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous prescrivez des CGR à une femme de 34 ans, de groupe O RhD négatif, jamais transfusée, dont la RAI est négative. Quels antigènes érythrocytaires doivent être respectés, en plus de l'ABO, dans le choix des CGR ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous prescrivez des CGR à une femme de 34 ans, de groupe O RhD négatif, ayant eu deux grossesses, jamais transfusée, dont la RAI met en évidence un anti-Fya et un anti-Jka. Quels antigènes érythrocytaires doivent être respectés, en plus de l'ABO, dans le choix des CGR ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2103,17 +2103,17 @@
     },
     {
      "l": "D",
-     "t": "antigènes Fya et Fyb",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La compatibilité FY, JK et MNS (phénotype étendu) n'est réglementaire que chez un patient ayant développé un allo-anticorps correspondant, ce que la RAI négative exclut ici."
+     "t": "antigène Fya (FY1)",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La compatibilité FY devient réglementaire chez une patiente ayant développé l'allo-anticorps correspondant, ici un anti-Fya : les CGR doivent être dépourvus de Fya."
     },
     {
      "l": "E",
-     "t": "antigènes Jka et Jkb",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Même raison : le phénotype étendu n'est réglementaire qu'en présence d'un anticorps correspondant."
+     "t": "antigène Jka (JK1)",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Même règle pour le système JK : l'anti-Jka impose des CGR dépourvus de l'antigène Jka."
     }
    ],
    "n_attendu": 0,
@@ -2123,14 +2123,13 @@
     "libelle": "Connaître les règles immunologiques de transfusion des produits sanguins labiles (PSL)"
    },
    "hors_objectifs": null,
-   "contexte": "Avant toute transfusion de CGR : groupage ABO-RH1, phénotype RH-KEL1 et RAI. Le phénotype étendu est réservé aux patients ayant un allo-anticorps ; il est recommandé chez le drépanocytaire.",
-   "raisonnement": "Identifier le terrain (femme avant 50 ans, RAI négative) pour distinguer ce qui est réglementaire (RH1, RH-KEL1) de ce qui ne l'est pas (FY, JK, MNS).",
+   "contexte": "Avant toute transfusion de CGR : groupage ABO-RH1, phénotype RH-KEL1 et RAI. La compatibilité FY, JK et MNS (phénotype étendu) est réglementaire chez le patient ayant développé l'allo-anticorps correspondant ; elle est recommandée chez le drépanocytaire.",
+   "raisonnement": "Identifier le terrain (femme avant 50 ans, D négatif, allo-anticorps anti-Fya et anti-Jka acquis par grossesse) : RH1 et RH-KEL1 sont réglementaires du fait de l'âge et du sexe, FY1 et JK1 du fait des anticorps correspondants.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2138,7 +2137,15 @@
     "n": 5,
     "redacteur": "claude-sonnet-5-5"
    },
-   "melange": true
+   "melange": true,
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "329-0035",
@@ -2247,7 +2254,7 @@
   },
   {
    "id": "329-0037",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prescrivez un mélange de concentrés plaquettaires à un patient en aplasie thrombopénique. L'infirmière vous interroge sur les caractéristiques de ce produit. Lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
@@ -2278,14 +2285,14 @@
      "t": "conservation à +2/+6 °C",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Cette température est celle des CGR."
+     "exp": "Faux. Cette température est celle des CGR ; les plaquettes se conservent à +20/+24 °C sous agitation."
     },
     {
      "l": "E",
-     "t": "prélèvement chez un seul donneur par aphérèse",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le prélèvement unique par aphérèse définit le concentré de plaquettes d'aphérèse (CPA), pas le MCP."
+     "t": "même efficacité hémostatique que le CPA",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le MCP et le CPA ont la même efficacité hémostatique ; le CPA n'est préféré qu'en cas d'anticorps anti-HLA ou anti-HPA."
     }
    ],
    "n_attendu": 0,
@@ -2296,20 +2303,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le MCP provient de plusieurs dons de sang total ; le CPA provient d'un seul donneur et n'a qu'un seul phénotype HLA/HPA. L'efficacité hémostatique est la même.",
-   "raisonnement": "Ne pas confondre MCP (plusieurs donneurs) et CPA (un seul donneur), ni la température des plaquettes avec celle des CGR.",
+   "raisonnement": "Le MCP et le CPA diffèrent par leur origine, pas par leur efficacité hémostatique ; ne pas confondre la température de conservation des plaquettes avec celle des CGR.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "329-apprentissage",
     "n": 8,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "329-0038",
@@ -2965,7 +2979,7 @@
   },
   {
    "id": "329-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge aux urgences un homme de 60 ans en hémorragie digestive aiguë. Parmi les résultats biologiques suivants, lesquels justifient une transfusion de plasma ? (une ou plusieurs réponses exactes)",
@@ -3000,10 +3014,10 @@
     },
     {
      "l": "E",
-     "t": "TP à 55 %",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le seuil est un TP inférieur à 40 % ; une altération modérée ne justifie pas de plasma."
+     "t": "TP à 35 %",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un TP inférieur à 40 % définit une anomalie profonde ; associé à l'hémorragie aiguë, il justifie le plasma."
     }
    ],
    "n_attendu": 0,
@@ -3019,7 +3033,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3029,7 +3043,15 @@
     "serie": "329-apprentissage",
     "n": 20,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "329-0050",
@@ -3883,31 +3905,31 @@
   },
   {
    "id": "329-0064",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin dans un service de médecine. Un homme de 40 ans reçoit un premier CGR. Dix minutes après le début de la pose, il présente une fièvre à 39,6 °C, des frissons, des vomissements et une PA à 80/40 mmHg. Vous avez pris les premières mesures et recherché une erreur de patient ou de produit. Quels prélèvements réalisez-vous immédiatement ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "hémocultures du patient",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elles sont prélevées en cas de suspicion de contamination bactérienne."
+     "t": "dosage de la ferritinémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle sert à surveiller la surcharge en fer du polytransfusé, au-delà de 20 CGR ; ici, on prélève bilan d'hémolyse, TDA, bilan immuno-hématologique, hémocultures et culture de la poche."
     },
     {
      "l": "B",
      "t": "culture de la poche",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La poche est cultivée, sans contamination rétrograde."
+     "exp": "Vrai. Devant une suspicion de contamination bactérienne, la poche est cultivée, sans contamination rétrograde, en plus des hémocultures du patient."
     },
     {
      "l": "C",
-     "t": "test direct à l'antiglobuline",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le TDA fait partie du bilan d'hémolyse et immuno-hématologique."
+     "t": "recherche d'anticorps anti-IgA",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les anticorps anti-IgA concernent les réactions allergiques du déficitaire en IgA ; ce tableau fébrile avec choc évoque une contamination bactérienne ou une hémolyse aiguë."
     },
     {
      "l": "D",
@@ -3932,24 +3954,31 @@
    },
    "hors_objectifs": null,
    "contexte": "Après l'arrêt, prélever : bilan d'hémolyse, TDA, bilan immuno-hématologique, hémocultures et culture de la poche. Les cartes de contrôle et les poches sont récupérées. L'événement est signalé sans délai.",
-   "raisonnement": "Une fièvre ≥ 39 °C précoce avec choc évoque contamination bactérienne ou hémolyse aiguë : on prélève pour les deux.",
+   "raisonnement": "Une fièvre ≥ 39 °C précoce avec choc évoque contamination bactérienne ou hémolyse aiguë : on prélève pour les deux, notamment la culture de la poche. Les autres examens proposés relèvent d'autres situations (TACO, allergie, surcharge en fer, infection d'expression retardée).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "329-apprentissage",
     "n": 35,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "329-0065",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes médecin dans un service de médecine. Trente minutes après le début d'un CGR, la température d'une femme de 50 ans passe de 37,1 à 38,1 °C. Il n'y a ni frissons, ni prurit, ni éruption ; la PA et la SpO2 sont normales. Quelles mesures prenez-vous à ce stade ? (une ou plusieurs réponses exactes)",
@@ -3984,10 +4013,10 @@
     },
     {
      "l": "E",
-     "t": "adrénaline",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle est réservée à l'anaphylaxie."
+     "t": "reprise à vitesse lente sous surveillance directe",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans la RFNH minime, la transfusion reprend à vitesse lente sous surveillance directe, une fois l'hémolyse éliminée et l'antipyrétique donné."
     }
    ],
    "n_attendu": 0,
@@ -4003,15 +4032,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "329-apprentissage",
     "n": 36,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "329-0066",

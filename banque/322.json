@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "322",
  "titre": "La décision thérapeutique personnalisée : bon usage dans des situations à risque",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -2976,7 +2976,7 @@
   },
   {
    "id": "322-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les informations à donner au patient au moment de la prescription d'un médicament, lesquelles faut-il communiquer ? (une ou plusieurs réponses exactes)",
@@ -3011,10 +3011,10 @@
     },
     {
      "l": "E",
-     "t": "origine ethnique du patient",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'origine ethnique est un élément du terrain que le prescripteur prend en compte, à cause de certains métabolismes. Ce n'est pas une information à donner au patient."
+     "t": "bénéfice attendu du traitement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'objectif du traitement et le bénéfice attendu font partie des informations à donner au patient au moment de la prescription."
     }
    ],
    "n_attendu": 0,
@@ -3030,15 +3030,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "322-apprentissage",
     "n": 22,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "322-0050",
@@ -3644,45 +3651,45 @@
   },
   {
    "id": "322-0060",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous êtes anesthésiste-réanimateur. Un homme de 70 ans, atteint d'insuffisance cardiaque, est programmé pour une chirurgie. Il est traité par bêtabloquant, IEC, diurétique de l'anse et corticothérapie au long cours. Quels traitements maintenez-vous le jour de l'intervention ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes anesthésiste-réanimateur. Un homme de 70 ans, atteint d'insuffisance cardiaque, est programmé pour une chirurgie. Il est traité par bêtabloquant, IEC, diurétique de l'anse et corticothérapie au long cours. Quel traitement n'administrez-vous pas le matin de l'intervention ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "bêtabloquant",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les bêtabloquants sont poursuivis aux doses et horaires habituels, pour éviter décompensation cardiaque ou ischémie."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les bêtabloquants sont poursuivis aux doses et horaires habituels, pour éviter une décompensation cardiaque ou une ischémie myocardique."
     },
     {
      "l": "B",
      "t": "IEC",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Dans l'insuffisance cardiaque, les IEC et ARA2 sont poursuivis, en raison du risque de décompensation. Dans l'HTA, ils sont souvent arrêtés 12 à 24 h avant."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans l'insuffisance cardiaque, les IEC et ARA2 sont poursuivis en raison du risque de décompensation. C'est dans l'HTA qu'ils sont souvent arrêtés 12 à 24 h avant."
     },
     {
      "l": "C",
      "t": "corticothérapie au long cours",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La corticothérapie au long cours est poursuivie, avec supplémentation par hydrocortisone, pour éviter l'insuffisance surrénalienne aiguë."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La corticothérapie au long cours est poursuivie, avec supplémentation par hydrocortisone, pour éviter l'insuffisance surrénalienne aiguë."
     },
     {
      "l": "D",
      "t": "diurétique de l'anse",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les diurétiques sont généralement non administrés le matin de l'intervention."
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les diurétiques ne sont généralement pas administrés le matin de l'intervention."
     },
     {
      "l": "E",
      "t": "aucun traitement",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Plusieurs traitements chroniques doivent être poursuivis."
+     "exp": "Faux. Le diurétique n'est pas administré le matin de l'intervention, alors que les autres traitements sont poursuivis."
     }
    ],
    "n_attendu": 0,
@@ -3693,20 +3700,27 @@
    },
    "hors_objectifs": null,
    "contexte": "En périopératoire : bêtabloquants, inhibiteurs calciques et statines poursuivis ; diurétiques non administrés le matin ; IEC et ARA2 arrêtés dans l'HTA mais poursuivis dans l'insuffisance cardiaque ; corticothérapie au long cours poursuivie avec supplémentation.",
-   "raisonnement": "Le piège est l'IEC : son arrêt avant l'intervention vaut pour l'HTA. L'indication, ici l'insuffisance cardiaque, change la conduite.",
+   "raisonnement": "Le piège est l'IEC : son arrêt avant l'intervention vaut pour l'HTA. L'indication, ici l'insuffisance cardiaque, change la conduite : l'IEC est poursuivi, et seul le diurétique n'est pas donné le matin.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "322-apprentissage",
     "n": 33,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "322-0061",

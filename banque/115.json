@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "115",
  "titre": "Toxidermies",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1579,7 +1579,7 @@
   },
   {
    "id": "115-0025",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un homme de 62 ans pour une éruption survenue huit jours après le début d’un antibiotique. Il prend aussi un traitement chronique, un gel anti-inflammatoire et un antalgique occasionnel. Quels principes appliquez-vous pour l’enquête médicamenteuse et la déclaration ? (une ou plusieurs réponses exactes)",
@@ -1614,10 +1614,10 @@
     },
     {
      "l": "E",
-     "t": "exclusion des traitements topiques",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Un médicament administré par voie topique peut provoquer une toxidermie et doit donc être inclus dans l’enquête."
+     "t": "inclusion des traitements topiques",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une toxidermie survient quelle que soit la voie d’administration, topique comprise ; le gel doit donc être inclus dans l’enquête."
     }
    ],
    "n_attendu": 0,
@@ -1633,15 +1633,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 3,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0026",
@@ -1713,7 +1720,7 @@
   },
   {
    "id": "115-0027",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un homme de 56 ans trois semaines après le début d’un traitement par anticomitial. Il présente une fièvre élevée, un œdème du visage, des adénopathies diffuses et une hyperéosinophilie. Un DRESS est diagnostiqué. Quelles propositions mécanistiques et chronologiques sont exactes ? (une ou plusieurs réponses exactes)",
@@ -1748,10 +1755,10 @@
     },
     {
      "l": "E",
-     "t": "effet pharmacodynamique dose-dépendant",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le DRESS est une réaction immunologique non dose-dépendante, et non un effet pharmacodynamique prévisible."
+     "t": "réaction non dose-dépendante",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les réactions immunologiques comme le DRESS ne sont pas dose-dépendantes, contrairement aux effets pharmacodynamiques du médicament."
     }
    ],
    "n_attendu": 0,
@@ -1762,12 +1769,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le DRESS est une toxidermie immunologique retardée, survenant classiquement deux à six semaines après le début du traitement. Les réactions immunologiques sont peu fréquentes, imprévisibles et généralement identifiées après la mise sur le marché.",
-   "raisonnement": "Le délai de trois semaines et le tableau de DRESS orientent vers la voie lymphocytaire retardée. L’urticaire immédiate et l’effet pharmacodynamique dose-dépendant appartiennent à d’autres mécanismes.",
+   "raisonnement": "Le délai de trois semaines et le tableau de DRESS orientent vers la voie lymphocytaire retardée, non dose-dépendante. L’urticaire immédiate IgE-médiée relève d’un autre mécanisme.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -1777,7 +1784,15 @@
     "serie": "115-apprentissage",
     "n": 5,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0028",
@@ -2191,7 +2206,7 @@
   },
   {
    "id": "115-0035",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quels éléments sont des facteurs favorisants reconnus de toxidermie ? (une ou plusieurs réponses exactes)",
@@ -2205,17 +2220,17 @@
     },
     {
      "l": "B",
-     "t": "immunosuppression, quelle qu’en soit la cause",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L’immunosuppression est un facteur favorisant de toxidermie, indépendamment de sa cause."
+     "t": "infection à Mycoplasma pneumoniae",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Mycoplasma pneumoniae est une cause rare d’érythème polymorphe, diagnostic différentiel de la nécrolyse ; les infections qui favorisent les toxidermies sont le VIH et les réactivations du groupe herpès."
     },
     {
      "l": "C",
-     "t": "HLA-B*57:01 après introduction de l’abacavir",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. HLA-B*57:01 est associé à l’hypersensibilité de l’abacavir et sa recherche doit être systématique avant la prescription, non après son introduction."
+     "t": "HLA-B*57:01 sous abacavir",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. HLA-B*57:01 est un facteur génétique favorisant l'hypersensibilité à l'abacavir ; sa recherche est systématique avant prescription."
     },
     {
      "l": "D",
@@ -2240,20 +2255,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le VIH et l’immunosuppression, quelle qu’en soit la cause, favorisent les toxidermies. Le DRESS est associé à des réactivations virales du groupe herpès et le terrain HLA-B*57:01 impose une recherche systématique avant prescription d’abacavir.",
-   "raisonnement": "La chronologie est déterminante pour le facteur HLA : le dépistage précède l’abacavir. Les confusions entre VIH et VHB ou entre allèles HLA constituent des distracteurs de terrain.",
+   "raisonnement": "Le VIH et le terrain HLA-B*57:01 sous abacavir sont des facteurs favorisants. Les confusions entre VIH et VHB, entre allèles HLA ou avec une cause d’érythème polymorphe constituent des distracteurs.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 13,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0036",
@@ -2496,10 +2518,10 @@
   },
   {
    "id": "115-0040",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous examinez un adulte jeune adressé pour une suspicion de nécrolyse épidermique toxique au décours d’un herpès récurrent. L’éruption est stable et il n’existe pas d’altération majeure de l’état général. Quels éléments recherchez-vous en faveur d’un érythème polymorphe majeur ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous examinez un adulte jeune adressé pour une suspicion de nécrolyse épidermique toxique au décours d'un herpès récurrent. Quels éléments recherchez-vous en faveur d'un érythème polymorphe majeur ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2513,14 +2535,14 @@
      "t": "topographie acrale et symétrique",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les lésions d’érythème polymorphe majeur sont acrales et symétriques, contrairement à l’atteinte multifocale de la nécrolyse."
+     "exp": "Vrai. Les cocardes de l'érythème polymorphe majeur sont acrales et symétriques."
     },
     {
      "l": "C",
      "t": "lésions monomorphes",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L’érythème polymorphe majeur comporte des lésions monomorphes et volontiers récidivantes."
+     "exp": "Vrai. L’érythème polymorphe majeur comporte des lésions monomorphes."
     },
     {
      "l": "D",
@@ -2531,10 +2553,10 @@
     },
     {
      "l": "E",
-     "t": "nécrose bronchique avec hypoxémie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La nécrose de l’épithélium bronchique avec polypnée et hypoxémie est une atteinte viscérale de nécrolyse épidermique de pronostic très défavorable."
+     "t": "épisodes antérieurs récidivants",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L’érythème polymorphe majeur récidive volontiers, notamment au gré des récurrences herpétiques."
     }
    ],
    "n_attendu": 0,
@@ -2545,20 +2567,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L’érythème polymorphe majeur touche surtout l’enfant et l’adulte jeune et récidive volontiers. Il est lié dans 50 à 60 % des cas à un herpès récurrent et se caractérise par des cocardes typiques à trois zones, acrales, symétriques et monomorphes.",
-   "raisonnement": "L’herpès récurrent et la recherche de cocardes acrales orientent vers l’érythème polymorphe. Les vastes décollements et l’atteinte bronchique appartiennent au tableau de nécrolyse épidermique toxique.",
+   "raisonnement": "L’herpès récurrent, les épisodes récidivants et la recherche de cocardes acrales orientent vers l’érythème polymorphe. Les vastes décollements appartiennent au tableau de nécrolyse épidermique toxique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 18,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0041",
@@ -2600,7 +2629,7 @@
      "t": "bulles douloureuses avec signe de Nikolsky",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ces signes évoquent une nécrolyse épidermique et imposent de rechercher une atteinte muqueuse."
+     "exp": "Faux. Bulles et signe de Nikolsky évoquent une nécrolyse épidermique, et non une urticaire."
     }
    ],
    "n_attendu": 0,
@@ -2617,7 +2646,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2628,7 +2656,7 @@
   },
   {
    "id": "115-0042",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un homme de 34 ans qui, 40 minutes après une première prise d’ibuprofène, présente des papules œdémateuses prurigineuses migratrices, sans atteinte muqueuse ni malaise. Il n’a jamais reçu d’AINS auparavant et ne prend aucun autre médicament. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
@@ -2642,10 +2670,10 @@
     },
     {
      "l": "B",
-     "t": "sensibilisation préalable indispensable",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une urticaire pharmacologique non immunologique est compatible avec une première prise ; les réactions sont inconstantes et dose-dépendantes."
+     "t": "compatibilité avec une première prise",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une urticaire pharmacologique non immunologique survient dès la première prise, contrairement à l’urticaire IgE-médiée qui exige une sensibilisation préalable."
     },
     {
      "l": "C",
@@ -2663,10 +2691,10 @@
     },
     {
      "l": "E",
-     "t": "réintroduction diagnostique après disparition des lésions",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La disparition des lésions ne justifie pas de réintroduction volontaire à visée diagnostique."
+     "t": "récidive avec les autres AINS",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L’urticaire pharmacologique récidive avec tous les produits ayant le même effet pharmacologique, donc avec les autres AINS."
     }
    ],
    "n_attendu": 0,
@@ -2677,12 +2705,12 @@
    },
    "hors_objectifs": null,
    "contexte": "L’urticaire pharmacologique non immunologique repose sur une activation non IgE des médiateurs de l’inflammation. Elle est compatible avec une première prise, inconstante et dose-dépendante. La récidive concerne les produits ayant le même effet pharmacologique.",
-   "raisonnement": "La première exposition aux AINS oriente vers un mécanisme pharmacologique plutôt qu’IgE-médié. L’arrêt du médicament suspect s’impose et la réintroduction diagnostique est proscrite.",
+   "raisonnement": "La première exposition aux AINS oriente vers un mécanisme pharmacologique plutôt qu’IgE-médié, dose-dépendant et récidivant avec toute la classe. L’arrêt du médicament suspect s’impose.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -2692,7 +2720,15 @@
     "serie": "115-apprentissage",
     "n": 20,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0043",
@@ -2762,20 +2798,23 @@
   },
   {
    "id": "115-0044",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Comment appelle-t-on une urticaire profonde touchant volontiers les muqueuses ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "angiœdème",
      "angioœdème",
+     "angio-œdème",
+     "angioedème",
+     "angio-oedème",
      "l’angiœdème",
      "l’angioœdème",
      "l'angiœdème",
-     "l'angioœdème"
+     "l'angioœdème",
+     "l'angio-œdème"
     ],
     "acceptables": [],
     "numerique": false
@@ -2792,15 +2831,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 22,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "115-0045",
@@ -2843,7 +2889,7 @@
   },
   {
    "id": "115-0046",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez une femme de 67 ans traitée par ramipril depuis trois semaines pour un œdème de la langue et des lèvres évoluant depuis 30 heures, sans urticaire. Elle signale des douleurs abdominales et une diarrhée. Un antihistaminique et un corticoïde n’ont pas amélioré les symptômes. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
@@ -2878,10 +2924,10 @@
     },
     {
      "l": "E",
-     "t": "induction par les AINS via la bradykinine",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L’angiœdème aux AINS passe par la voie des leucotriènes."
+     "t": "arrêt immédiat du ramipril",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le médicament suspect doit être arrêté immédiatement et contre-indiqué par écrit."
     }
    ],
    "n_attendu": 0,
@@ -2892,20 +2938,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L’angiœdème bradykinique est associé aux IEC et aux gliptines. Il persiste plus de 24 h et peut s’accompagner de douleurs abdominales et de diarrhée. Les antihistaminiques et les corticoïdes sont inefficaces.",
-   "raisonnement": "La durée supérieure à 24 h, les signes digestifs et l’échec des antihistaminiques et corticoïdes doivent faire évoquer le mécanisme bradykinique sous IEC. Les AINS relèvent d’un autre mécanisme.",
+   "raisonnement": "La durée supérieure à 24 h, les signes digestifs et l’échec des antihistaminiques et corticoïdes doivent faire évoquer le mécanisme bradykinique sous IEC, ce qui impose l’arrêt du ramipril. Le mécanisme IgE-médié est le piège.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 24,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0047",
@@ -3041,7 +3094,7 @@
   },
   {
    "id": "115-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez une femme de 63 ans, trois jours après le début de pristinamycine, pour une éruption brutale avec fièvre élevée. Un érythème scarlatiniforme des grands plis s’est couvert en quelques heures de nombreuses pustules de 1 mm, non folliculaires. Elle n’a aucun antécédent de psoriasis. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
@@ -3062,10 +3115,10 @@
     },
     {
      "l": "C",
-     "t": "hyperleucocytose à polynucléaires neutrophiles attendue",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une hyperleucocytose à polynucléaires neutrophiles accompagne classiquement la PEAG."
+     "t": "régression lente sur plusieurs semaines après l’arrêt",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La PEAG régresse rapidement après l’arrêt, avec desquamation ; la régression lente sur des semaines caractérise le DRESS."
     },
     {
      "l": "D",
@@ -3095,15 +3148,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 27,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0050",
@@ -3173,10 +3233,10 @@
   },
   {
    "id": "115-0051",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous prenez en charge aux urgences une femme de 54 ans pour une nécrolyse épidermique apparue dix jours après le début d’un traitement anticomitial. Elle prend également de la lévothyroxine depuis douze ans, de la metformine depuis cinq ans et de l’amlodipine depuis deux ans, sans changement récent. Quel médicament a l’imputabilité chronologique la plus forte ? (une seule réponse exacte)",
+   "enonce": "Vous prenez en charge aux urgences une femme de 54 ans pour une nécrolyse épidermique apparue dix jours après le début de lamotrigine. Elle prend également de la lévothyroxine depuis douze ans, de la metformine depuis cinq ans et de l’amlodipine depuis deux ans, sans changement récent. Quel médicament a l’imputabilité chronologique la plus forte ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -3201,10 +3261,17 @@
     },
     {
      "l": "D",
-     "t": "traitement anticomitial",
+     "t": "lamotrigine",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Son introduction dix jours avant la nécrolyse est compatible avec le délai de 4 à 28 jours et lui donne la chronologie la plus forte."
+    },
+    {
+     "l": "E",
+     "t": "imputabilité chronologique équivalente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Seul l’anticomitial a été introduit dans le délai compatible de 4 à 28 jours ; les traitements anciens et stables ont une chronologie moins compatible."
     }
    ],
    "n_attendu": 0,
@@ -3220,29 +3287,36 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 29,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0052",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous examinez un garçon de 6 ans amené pour une éruption apparue 24 heures après le début d’une amoxicilline prescrite pour une angine fébrile. Il existe un contage infectieux, un syndrome infectieux net, un énanthème et une éruption monomorphe. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "élimination d’une cause infectieuse",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L’élimination des autres causes, notamment infectieuses, fait partie de l’imputabilité intrinsèque."
+     "t": "majorité médicamenteuse des exanthèmes de l’enfant",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Chez l’enfant, 70 à 80 % des exanthèmes sont infectieux ; la part médicamenteuse n’est que de 10 à 20 %."
     },
     {
      "l": "B",
@@ -3253,10 +3327,10 @@
     },
     {
      "l": "C",
-     "t": "énanthème en faveur d’une infection",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L’énanthème oriente vers une infection et manque dans l’exanthème maculopapuleux médicamenteux."
+     "t": "énanthème en faveur d’une toxidermie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L’énanthème oriente vers une infection ; il manque dans l’exanthème maculopapuleux médicamenteux."
     },
     {
      "l": "D",
@@ -3281,37 +3355,45 @@
    },
    "hors_objectifs": null,
    "contexte": "L’infection est un diagnostic différentiel majeur des toxidermies. Chez l’enfant, 70 à 80 % des exanthèmes sont infectieux. Un antibiotique peut ainsi être imputé par excès alors que l’infection est responsable de l’éruption.",
-   "raisonnement": "Le contage, le syndrome infectieux, l’énanthème et le monomorphisme orientent vers une cause infectieuse. La notoriété de l’amoxicilline ne suffit pas à conclure et ne justifie aucune réintroduction diagnostique.",
+   "raisonnement": "Le contage, le syndrome infectieux, l’énanthème et le monomorphisme orientent vers une cause infectieuse, majoritaire chez l’enfant. La notoriété de l’amoxicilline ne suffit pas à conclure et ne justifie aucune réintroduction diagnostique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 30,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0053",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Quel est le délai classique d’apparition d’un DRESS après le début du traitement inducteur ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "2 à 6 semaines",
      "2-6 semaines",
-     "deux à six semaines"
+     "deux à six semaines",
+     "entre 2 et 6 semaines",
+     "entre deux et six semaines"
     ],
     "acceptables": [],
-    "numerique": true
+    "numerique": false
    },
    "objectif": {
     "code": "OIC-115-11",
@@ -3325,15 +3407,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-apprentissage",
     "n": 31,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "115-0054",
@@ -3603,7 +3692,7 @@
   },
   {
    "id": "115-0058",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un homme de 45 ans traité depuis dix jours par un sulfamide antibactérien. Il présente une éruption étendue. Quels signes imposent une hospitalisation ? (une ou plusieurs réponses exactes)",
@@ -3617,17 +3706,17 @@
     },
     {
      "l": "B",
-     "t": "purpura infiltré",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Un purpura infiltré, comme une nécrose ou une peau grisâtre, témoigne d’une souffrance épidermique et impose l’hospitalisation."
+     "t": "purpura pétéchial déclive",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le purpura pétéchial déclive fait partie du polymorphisme de l’exanthème maculopapuleux ; c’est le purpura infiltré, avec nécrose ou peau grisâtre, qui impose l’hospitalisation."
     },
     {
      "l": "C",
-     "t": "fièvre élevée",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une fièvre élevée fait partie des signes de gravité, au même titre qu’une polyadénopathie ou une instabilité hémodynamique."
+     "t": "fièvre modérée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une fièvre modérée ou absente accompagne l’exanthème maculopapuleux ; seule une fièvre élevée constitue un signe de gravité."
     },
     {
      "l": "D",
@@ -3652,20 +3741,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les signes de gravité comprennent les érosions muqueuses, les bulles, le signe de Nikolsky, les pustules, l’œdème du visage, les douleurs intenses, le purpura infiltré, la nécrose, la fièvre élevée, les adénopathies et l’instabilité hémodynamique. Leur présence impose l’hospitalisation.",
-   "raisonnement": "Il faut distinguer les signes de souffrance épidermique ou d’atteinte systémique des manifestations banales d’un exanthème. Le prurit et la desquamation de guérison n’ont pas la même valeur d’alerte.",
+   "raisonnement": "Il faut distinguer les signes de souffrance épidermique ou d’atteinte systémique des manifestations banales d’un exanthème. Le purpura pétéchial déclive, la fièvre modérée, le prurit et la desquamation de guérison n’ont pas la même valeur d’alerte.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-entrainement-claude",
     "n": 3,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0059",
@@ -3772,17 +3868,17 @@
   },
   {
    "id": "115-0061",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "115-D01",
    "enonce": "Quelques heures plus tard, des bulles apparaissent sur le tronc et les membres. Quels éléments cliniques recherchez-vous pour confirmer la nécrolyse et en évaluer la gravité ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "érosions muqueuses multifocales",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les érosions muqueuses multifocales appartiennent à la phase d’état de la nécrolyse épidermique toxique."
+     "t": "décollement sous-corné péri-orificiel",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Un décollement superficiel sous-corné, péri-orificiel et des plis, sans érosion muqueuse, oriente vers une épidermolyse staphylococcique du nourrisson."
     },
     {
      "l": "B",
@@ -3821,24 +3917,31 @@
    },
    "hors_objectifs": null,
    "contexte": "À la phase d’état, la nécrolyse associe des érosions muqueuses multifocales, des bulles et un signe de Nikolsky. La surface décollée ou décollable permet de classer la forme et d’évaluer le pronostic.",
-   "raisonnement": "La recherche sémiologique doit porter sur les lésions de nécrolyse et leur étendue. Les cocardes acrales et les pustules des grands plis appartiennent à deux diagnostics différentiels.",
+   "raisonnement": "La recherche sémiologique porte sur le signe de Nikolsky et l’étendue du décollement. Le décollement sous-corné péri-orificiel, les cocardes acrales et les pustules des grands plis appartiennent à des diagnostics différentiels.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-entrainement-claude",
     "n": 6,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0062",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": "115-D01",
    "enonce": "Le diagnostic de nécrolyse épidermique toxique est retenu. Quels sont les 2 examens paracliniques utiles au diagnostic et à l’évaluation biologique ?",
@@ -3873,10 +3976,10 @@
     },
     {
      "l": "E",
-     "t": "phototests",
+     "t": "recherche d'HLA-B*57:01",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les phototests explorent une photosensibilité et n’ont pas d’utilité pour confirmer une nécrolyse épidermique toxique."
+     "exp": "Faux. La recherche d'HLA-B*57:01 est systématique avant la prescription d'abacavir. Elle n'a pas de place dans le diagnostic d'une nécrolyse à l'allopurinol."
     }
    ],
    "n_attendu": 2,
@@ -3892,7 +3995,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3902,7 +4005,15 @@
     "serie": "115-entrainement-claude",
     "n": 7,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "115-0063",
@@ -4086,7 +4197,7 @@
      "t": "exanthème maculopapuleux",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’exanthème maculopapuleux ne comporte habituellement ni infiltration marquée, ni œdème du visage, ni polyadénopathie."
+     "exp": "Faux. L'exanthème maculopapuleux survient en 4 à 14 jours avec une fièvre modérée ou absente. L'œdème du visage et des extrémités, les adénopathies diffuses et le délai de quatre semaines orientent vers un DRESS."
     },
     {
      "l": "D",
@@ -4117,7 +4228,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -4326,17 +4436,18 @@
   },
   {
    "id": "115-0069",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": "115-D03",
    "enonce": "Quel est votre diagnostic ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "anaphylaxie",
      "anaphylaxie médicamenteuse",
+     "anaphylaxie à l'amoxicilline",
      "réaction anaphylactique",
+     "réaction anaphylactique médicamenteuse",
      "choc anaphylactique"
     ],
     "acceptables": [],
@@ -4354,7 +4465,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -4364,7 +4475,15 @@
     "serie": "115-entrainement-claude",
     "n": 14,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "115-0070",
@@ -4493,7 +4612,7 @@
   },
   {
    "id": "115-0071",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "115-D03",
    "enonce": "L’évolution est favorable après traitement. Avant la sortie, la patiente demande si une autre pénicilline peut être prescrite. Quelles propositions s’appliquent à l’hypersensibilité IgE-médiée aux pénicillines ? (une ou plusieurs réponses exactes)",
@@ -4507,10 +4626,10 @@
     },
     {
      "l": "B",
-     "t": "survenue lors de la première prise",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une réaction dès la première prise oriente vers un mécanisme pharmacologique non immunologique, et non vers une réaction IgE-médiée."
+     "t": "risque d’anaphylaxie à la réexposition",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une réexposition expose à une anaphylaxie, ce qui justifie la contre-indication formelle du médicament."
     },
     {
      "l": "C",
@@ -4521,10 +4640,10 @@
     },
     {
      "l": "D",
-     "t": "mécanisme pharmacologique non IgE",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le mécanisme pharmacologique non IgE correspond à une activation non IgE des médiateurs, notamment avec les AINS, l’aspirine ou la codéine."
+     "t": "prick-tests au bilan allergologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les prick-tests font partie des rares tests validés, pour l’hypersensibilité immédiate aux pénicillines et aux curares."
     },
     {
      "l": "E",
@@ -4542,20 +4661,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L’urticaire IgE-médiée nécessite une sensibilisation préalable. Elle peut récidiver avec le médicament et les molécules proches et impose une contre-indication formelle en raison du risque d’anaphylaxie.",
-   "raisonnement": "Le mécanisme IgE-médié se distingue du mécanisme pharmacologique par la sensibilisation préalable et les réactions croisées. La première prise sans exposition antérieure n’est pas compatible avec ce mécanisme.",
+   "raisonnement": "Le mécanisme IgE-médié suppose une sensibilisation préalable, expose à des réactions croisées et à l’anaphylaxie, et impose une contre-indication formelle. Les prick-tests aux pénicillines font partie des rares tests validés pour le bilan allergologique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "115-entrainement-claude",
     "n": 16,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "115-0072",

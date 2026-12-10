@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "349",
  "titre": "Infection aiguë des parties molles (abcès, panaris, phlegmon des gaines)",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -620,7 +620,7 @@
   },
   {
    "id": "349-0011",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Une femme de 34 ans a été mordue à la main droite par son chat il y a 18 heures. Elle consulte pour une douleur vive, un œdème et une rougeur de la base du pouce, sans fièvre. Vous suspectez une infection due au germe le plus fréquent dans ce contexte. Quelles sont ses caractéristiques ? (une ou plusieurs réponses exactes)",
@@ -648,10 +648,10 @@
     },
     {
      "l": "D",
-     "t": "infection tardive après plusieurs semaines",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le délai est court, inférieur à 24 heures."
+     "t": "germe le plus fréquent après morsure de chien",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pasteurella multocida est le germe le plus fréquent après morsure de chat ou de chien."
     },
     {
      "l": "E",
@@ -669,20 +669,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pasteurella multocida, bacille à Gram négatif, est le germe le plus fréquent après morsure de chat ou de chien. L'infection est rapide, dans les 24 heures, et le germe est sensible à l'amoxicilline.",
-   "raisonnement": "Le délai court entre la morsure et les signes (18 heures) cadre avec Pasteurella. Écarter le coque à Gram positif, qui correspond au staphylocoque, et le délai tardif.",
+   "raisonnement": "Le délai court entre la morsure et les signes (18 heures) cadre avec Pasteurella, germe le plus fréquent après morsure de chat comme de chien. Écarter le coque à Gram positif, qui correspond au staphylocoque.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-apprentissage",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "349-0012",
@@ -789,31 +796,31 @@
   },
   {
    "id": "349-0014",
-   "v": 2,
-   "type": "QRM",
+   "v": 3,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez un menuisier de 44 ans pour un panaris pulpaire du majeur. Il rapporte une écharde de bois enfoncée dans la pulpe quatre jours auparavant. Parmi les circonstances suivantes, lesquelles réalisent une inoculation directe ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez un menuisier de 44 ans pour un panaris pulpaire du majeur. Il rapporte une écharde de bois enfoncée dans la pulpe quatre jours auparavant. Par quel mécanisme le germe a-t-il été inoculé chez ce patient ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "bactériémie d'un foyer à distance",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'ensemencement par le sang est une contamination hématogène, pas directe."
+     "exp": "Faux. L'ensemencement par le sang est une contamination hématogène ; ici l'écharde a inoculé directement le germe."
     },
     {
      "l": "B",
-     "t": "plaie cutanée",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une plaie est une porte d'entrée directe du germe."
+     "t": "morsure",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La morsure est une inoculation directe, mais ce patient s'est enfoncé une écharde et n'a pas été mordu."
     },
     {
      "l": "C",
      "t": "ensemencement par voie sanguine",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. C'est le mode hématogène, possible mais moins fréquent que l'inoculation directe."
+     "exp": "Faux. C'est le mode hématogène, moins fréquent que l'inoculation directe réalisée ici par l'écharde."
     },
     {
      "l": "D",
@@ -824,10 +831,10 @@
     },
     {
      "l": "E",
-     "t": "morsure",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La morsure fait partie des circonstances d'inoculation directe."
+     "t": "extension d'une infection de voisinage",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'extension d'une infection de voisinage avec cloisonnement décrit l'abcès sous-cutané ; ici le germe a été inoculé directement par l'écharde."
     }
    ],
    "n_attendu": 0,
@@ -838,7 +845,7 @@
    },
    "hors_objectifs": null,
    "contexte": "L'inoculation directe est le mode le plus fréquent : le germe pénètre par une plaie, un traumatisme pénétrant ou une morsure. La voie hématogène est possible mais moins fréquente.",
-   "raisonnement": "Rechercher une effraction cutanée dans l'histoire. Tout ce qui passe par le sang est hématogène.",
+   "raisonnement": "Rechercher l'effraction cutanée dans l'histoire : l'écharde enfoncée dans la pulpe est un traumatisme pénétrant. Tout ce qui passe par le sang est hématogène, et l'extension d'une infection de voisinage décrit la constitution d'un abcès.",
    "remarque": "",
    "src": [
     "S1"
@@ -857,6 +864,12 @@
      "date": "2026-12-03",
      "motif": "relecture",
      "note": "Correction après relecture (clé)."
+    },
+    {
+     "v": 3,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
     }
    ]
   },
@@ -1296,7 +1309,7 @@
   },
   {
    "id": "349-0022",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les complications suivantes des infections aiguës des parties molles de la main, lesquelles sont les plus fréquentes ? (une ou plusieurs réponses exactes)",
@@ -1313,7 +1326,7 @@
      "t": "fistulisation",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. C'est une complication fréquente."
+     "exp": "Vrai. C'est une complication fréquente, au même titre que la propagation locale ou à distance et la récidive."
     },
     {
      "l": "C",
@@ -1324,17 +1337,17 @@
     },
     {
      "l": "D",
-     "t": "récidive",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La récidive est une complication fréquente."
+     "t": "nécrose tendineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La nécrose tendineuse est une complication rare, qui engage le pronostic fonctionnel."
     },
     {
      "l": "E",
-     "t": "lymphangite",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle correspond à une propagation à distance, fréquente."
+     "t": "raideur séquellaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La raideur séquellaire fait partie des complications fonctionnelles rares ; les fréquentes sont la fistulisation, la propagation locale ou à distance et la récidive."
     }
    ],
    "n_attendu": 0,
@@ -1350,15 +1363,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-apprentissage",
     "n": 22,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "349-0023",
@@ -2154,7 +2174,7 @@
   },
   {
    "id": "349-0035",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Un cuisinier de 32 ans, coupé avec un couteau sur son lieu de travail, est opéré d'un panaris péri-unguéal collecté. Quelles mesures associées mettez-vous en place ? (une ou plusieurs réponses exactes)",
@@ -2182,10 +2202,10 @@
     },
     {
      "l": "D",
-     "t": "soins locaux au Dakin",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le Dakin est proscrit dans le panaris."
+     "t": "vérification du statut tabagique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le statut tabagique est vérifié pour toute infection de la main, comme le statut antitétanique."
     },
     {
      "l": "E",
@@ -2203,20 +2223,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pour toute infection de la main, on vérifie le statut antitétanique et le statut tabagique, et on s'informe de la profession. Une porte d'entrée professionnelle impose une déclaration en accident du travail, et l'alimentation ou la restauration impose l'éviction jusqu'à guérison.",
-   "raisonnement": "Les mesures associées dépendent du métier. Les pièges sont l'antibiotique après l'excision et le Dakin, tous deux exclus du panaris.",
+   "raisonnement": "Les vérifications du tétanos et du tabac valent pour toute infection de la main ; les autres mesures associées dépendent du métier. Le piège est l'antibiotique après l'excision, exclu du panaris.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-apprentissage",
     "n": 36,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "349-0036",
@@ -2477,7 +2504,7 @@
   },
   {
    "id": "349-0040",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un homme de 50 ans pour un panaris pulpaire du pouce négligé depuis trois semaines. Parmi les complications suivantes, lesquelles sont fréquentes dans l'évolution d'un panaris non traité ? (une ou plusieurs réponses exactes)",
@@ -2505,17 +2532,17 @@
     },
     {
      "l": "D",
-     "t": "amputation du doigt",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'amputation reste une complication rare, réservée à une infection non contrôlée."
+     "t": "récidive",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La récidive fait partie des complications fréquentes."
     },
     {
      "l": "E",
-     "t": "dystrophie unguéale",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle fait partie des séquelles fonctionnelles rares, à connaître mais non fréquentes."
+     "t": "arthrite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'arthrite est une propagation locale, complication fréquente du panaris négligé."
     }
    ],
    "n_attendu": 0,
@@ -2526,20 +2553,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les complications fréquentes d'un panaris sont la fistulisation, la propagation locale (phlegmon, cellulite, arthrite, ostéite), la propagation à distance (lymphangite, septicémie) et la récidive. Sont plus rares l'amputation, la nécrose tendineuse, la raideur séquellaire et la dystrophie de l'ongle.",
-   "raisonnement": "Distinguer les complications fréquentes des séquelles rares mais à connaître. L'énoncé demande les fréquentes : l'amputation et la dystrophie unguéale sont des pièges de gravité ou de séquelle.",
+   "raisonnement": "Distinguer les complications fréquentes des séquelles rares : ranger chaque proposition dans l'une des quatre familles fréquentes (fistulisation, propagation locale, propagation à distance, récidive) ou parmi les séquelles rares.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "349-0041",
@@ -2921,24 +2955,24 @@
   },
   {
    "id": "349-0047",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "349-D01",
    "enonce": "Le patient est opéré avec ablation partielle de la tablette unguéale. Quelles mesures sont adaptées pour la suite ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "pansement quotidien pendant une semaine puis tous les 2 jours",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. C'est le rythme de pansements après excision d'un panaris."
+     "t": "pansement une fois par semaine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Après excision d'un panaris, le pansement est quotidien pendant une semaine, puis tous les 2 jours."
     },
     {
      "l": "B",
-     "t": "éviction du travail jusqu'à guérison",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Dans le secteur de l'alimentation ou de la restauration, l'éviction est nécessaire en raison du risque de contamination collective."
+     "t": "éviction du travail limitée à 48 heures",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans le secteur de l'alimentation ou de la restauration, l'éviction dure jusqu'à guérison, en raison du risque de contamination collective."
     },
     {
      "l": "C",
@@ -2969,21 +3003,28 @@
     "libelle": "Connaître les principes de la prise en charge médico-chirurgicale d'un abcès et d'un panaris"
    },
    "hors_objectifs": null,
-   "contexte": "Pour toute infection de la main, on vérifie statut antitétanique et statut tabagique, et on s'informe de la profession. Une porte d'entrée professionnelle impose la déclaration en accident du travail, et le secteur alimentaire impose l'éviction jusqu'à guérison.",
-   "raisonnement": "Intégrer le contexte professionnel du patient : cuisinier, plaie survenue en service. Le piège est de prescrire un antibiotique par habitude après la chirurgie.",
+   "contexte": "Pour toute infection de la main, on vérifie statut antitétanique et statut tabagique, et on s'informe de la profession. Une porte d'entrée professionnelle impose la déclaration en accident du travail, et le secteur alimentaire impose l'éviction jusqu'à guérison. Après excision d'un panaris, le pansement est quotidien pendant une semaine puis tous les 2 jours, sans antibiotique.",
+   "raisonnement": "Intégrer le contexte professionnel du patient : cuisinier, plaie survenue en service. Les pièges sont l'antibiotique prescrit par habitude après la chirurgie, une éviction écourtée et des pansements trop espacés.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-entrainement-claude",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "349-0048",
@@ -3053,7 +3094,7 @@
   },
   {
    "id": "349-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "349-D02",
    "enonce": "Parmi les éléments suivants concernant cette patiente, lesquels sont des critères de gravité ? (une ou plusieurs réponses exactes)",
@@ -3067,10 +3108,10 @@
     },
     {
      "l": "B",
-     "t": "fièvre à 38,4 °C",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La fièvre est un signe général marquant de gravité."
+     "t": "point douloureux à la projection palmaire de la métacarpo-phalangienne",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est la douleur caractéristique du cul-de-sac proximal de la gaine, qui oriente vers le phlegmon ; sans attitude vicieuse, elle signe la forme de début, pas la gravité."
     },
     {
      "l": "C",
@@ -3101,21 +3142,28 @@
     "libelle": "Connaître les critères cliniques de gravité et les indications de l'hospitalisation"
    },
    "hors_objectifs": null,
-   "contexte": "Les critères de gravité associent : signes généraux (fièvre, hypotension, tachycardie, désaturation, troubles de la vigilance), signes locaux (lymphangite, cellulite étendue, exposition osseuse ou tendineuse), cinétique rapide et terrain à risque. Dans le phlegmon, le doigt en crochet signe la gravité.",
-   "raisonnement": "Passer en revue les domaines : général, local, évolution, terrain. Les éléments fournis par la vignette qui n'entrent dans aucun de ces domaines (âge, métier) sont des distracteurs.",
+   "contexte": "Les critères de gravité associent : signes généraux (fièvre, hypotension, tachycardie, désaturation, troubles de la vigilance), signes locaux (lymphangite, cellulite étendue, exposition osseuse ou tendineuse), cinétique rapide et terrain à risque. Dans le phlegmon, le doigt en crochet signe la gravité, alors que la douleur typique au cul-de-sac de la gaine sans attitude vicieuse correspond à la forme de début.",
+   "raisonnement": "Passer en revue les domaines : général, local, évolution, terrain. Le point douloureux au cul-de-sac de la gaine sert au diagnostic du phlegmon, pas à sa gravité ; l'âge et le métier n'entrent dans aucun domaine.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "349-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "349-0050",

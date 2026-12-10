@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "342",
  "titre": "Malaise, perte de connaissance, crise comitiale chez l'adulte. (voir item 105)",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -251,8 +251,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Quel est le mécanisme d'une crise comitiale ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Quel est le mécanisme d'une crise comitiale ? (réponse attendue en un à six mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -283,7 +282,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -419,7 +417,7 @@
   },
   {
    "id": "342-0007",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous interrogez un patient adressé pour une perte de connaissance. Parmi les éléments suivants, lesquels relèvent de l'évaluation du terrain cardiaque ? (une ou plusieurs réponses exactes)",
@@ -454,10 +452,10 @@
     },
     {
      "l": "E",
-     "t": "crises convulsives antérieures",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elles relèvent du terrain neurologique et orientent vers une crise d'épilepsie."
+     "t": "cardiomyopathie connue",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une cardiomyopathie primitive ou secondaire fait partie du terrain cardiaque à rechercher."
     }
    ],
    "n_attendu": 0,
@@ -468,20 +466,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'interrogatoire explore l'épisode (durée, prodromes, circonstances, mouvements), le terrain cardiaque, le terrain neurologique et autre, les traitements et les signes associés.",
-   "raisonnement": "Classer chaque élément dans le bon terrain. Les antécédents psychiatriques et les crises antérieures sont recherchés, mais ils n'appartiennent pas au terrain cardiaque.",
+   "raisonnement": "Classer chaque élément dans le bon terrain. Les antécédents psychiatriques sont recherchés, mais ils appartiennent au terrain neurologique et autre, pas au terrain cardiaque.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0008",
@@ -555,7 +560,7 @@
      "t": "crise d'absence",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Une absence ne comporte pas de chute avec perte du tonus suivie de secousses."
+     "exp": "Faux. La chute, les myoclonies débutant après la perte de connaissance et le réveil rapide sur place sans confusion caractérisent une syncope."
     },
     {
      "l": "D",
@@ -586,7 +591,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -601,7 +605,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Comment nomme-t-on une syncope survenant sans aucun prodrome ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -609,9 +612,7 @@
      "à l'emporte-pièce",
      "syncope à l'emporte pièce"
     ],
-    "acceptables": [
-     "syncope brutale"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -627,7 +628,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -735,14 +735,14 @@
      "t": "électroencéphalogramme en urgence",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Rien n'évoque une crise d'épilepsie, et l'EEG n'est pas un examen de première intention devant une syncope."
+     "exp": "Faux. Rien n'évoque une crise d'épilepsie, et l'EEG n'est pas systématique."
     },
     {
      "l": "E",
      "t": "test d'inclinaison en première intention",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le test d'inclinaison est un examen de seconde intention, non indiqué avant l'avis cardiologique."
+     "exp": "Faux. Le test d'inclinaison est un examen de seconde intention des syncopes."
     }
    ],
    "n_attendu": 0,
@@ -952,17 +952,17 @@
   },
   {
    "id": "342-0016",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quels signes sont observés pendant la phase tonique d'une crise tonico-clonique généralisée ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "perte de connaissance brutale avec chute",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La phase tonique débute par une perte de connaissance brutale et une chute, parfois avec un cri."
+     "t": "perte d'urines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle survient pendant la phase résolutive, avec l'hypotonie et la respiration stertoreuse."
     },
     {
      "l": "B",
@@ -1006,15 +1006,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0017",
@@ -1056,7 +1063,7 @@
      "t": "morsure latérale de la langue",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. C'est un signe de crise épileptique clonique, pas de pseudo-crise."
+     "exp": "Faux. La morsure latérale de langue survient à la phase clonique de la crise tonico-clonique généralisée."
     }
    ],
    "n_attendu": 2,
@@ -1067,13 +1074,12 @@
    },
    "hors_objectifs": null,
    "contexte": "La crise non épileptique psychogène survient chez l'adolescent ou le sujet jeune, avec des mouvements spectaculaires, prolongés et désordonnés. Les yeux sont fermés avec résistance à l'ouverture, la respiration est une hyperventilation sans cyanose, et le réveil est rapide, sans confusion.",
-   "raisonnement": "Les distracteurs sont des signes d'une vraie crise épileptique : mydriase, errance oculaire, morsure latérale. Les signes de la pseudo-crise sont l'inverse.",
+   "raisonnement": "La pseudo-crise se reconnaît aux yeux fermés résistant à l'ouverture et à l'hyperventilation sans cyanose ; elle ne comporte ni errance oculaire ni mydriase, et la morsure latérale de langue appartient à la crise tonico-clonique généralisée.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1143,10 +1149,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "342-apprentissage",
+    "serie": "342-apprentissage-retiree",
     "n": 18,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "342-0019",
@@ -1254,7 +1261,7 @@
      "t": "âge de 64 ans",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'âge seul n'est pas un élément d'orientation cardiaque dans la source ; il évoque plutôt la vigilance vis-à-vis de l'hypotension orthostatique chez le sujet âgé."
+     "exp": "Faux. L'âge seul n'oriente pas vers une cause cardiaque ; le sujet âgé appelle plutôt la vigilance vis-à-vis de l'hypotension orthostatique."
     }
    ],
    "n_attendu": 2,
@@ -1271,7 +1278,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1282,7 +1288,7 @@
   },
   {
    "id": "342-0021",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez une femme de 24 ans, sans antécédent, après une perte de connaissance survenue lors d'une prise de sang, précédée de chaleur et de nausées, avec reprise de conscience rapide. L'examen cardiovasculaire, sans souffle, et l'ECG sont normaux ; elle n'a pas de dyspnée. Quels éléments sont en faveur d'une syncope réflexe ? (une ou plusieurs réponses exactes)",
@@ -1310,10 +1316,10 @@
     },
     {
      "l": "D",
-     "t": "survenue à l'effort",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Une perte de connaissance à l'effort oriente vers une cause cardiaque et n'est pas présente ici."
+     "t": "absence de dyspnée",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La dyspnée est un élément d'orientation cardiaque ; son absence fait partie de l'absence de gravité attendue dans la syncope réflexe."
     },
     {
      "l": "E",
@@ -1331,28 +1337,34 @@
    },
    "hors_objectifs": null,
    "contexte": "La syncope réflexe est bénigne : elle repose sur des circonstances déclenchantes, sans aucun élément de gravité cardiaque. Elle contraste avec la syncope cardiaque, grave, et avec l'hypotension orthostatique, liée au passage debout.",
-   "raisonnement": "Le piège est de croire qu'un sujet jeune est forcément à faible risque. Il faut vérifier l'absence d'éléments de gravité cardiaque et la présence d'un déclencheur.",
+   "raisonnement": "La syncope réflexe associe une circonstance déclenchante et l'absence de tout élément de gravité cardiaque (ECG normal, absence de souffle, absence de dyspnée, pas d'effort, pas de mort subite familiale).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 21,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0022",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous recevez aux urgences un patient épileptique connu, adressé pour une nouvelle crise généralisée. Quelle cause recherchez-vous en premier ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1363,10 +1375,10 @@
      "arrêt du traitement antiépileptique",
      "inobservance",
      "oubli du traitement",
-     "défaut d'observance du traitement antiépileptique"
+     "défaut d'observance du traitement antiépileptique",
+     "modification du traitement"
     ],
     "acceptables": [
-     "modification du traitement",
      "problème de traitement"
     ],
     "numerique": false
@@ -1383,15 +1395,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 22,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "342-0023",
@@ -1433,7 +1452,7 @@
      "t": "intoxication médicamenteuse",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Une intoxication ne s'accompagne pas d'un début focal avec anomalie pupillaire asymétrique."
+     "exp": "Faux. Un début focal et une anomalie pupillaire orientent vers une lésion structurelle."
     }
    ],
    "n_attendu": 0,
@@ -1444,13 +1463,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant une crise, la cause fait le pronostic. Un début focal, des signes focaux ou une anomalie pupillaire orientent vers une lésion structurelle. L'examen général recherche en parallèle une infection, une intoxication ou un traumatisme, et la glycémie est contrôlée d'emblée.",
-   "raisonnement": "Les signes focaux et la mydriase asymétrique sont les indices discriminants ; la glycémie normale élimine la cause métabolique la plus urgente. Le piège serait de se laisser guider par l'absence d'antécédent vers une cause toxique.",
+   "raisonnement": "Début focal (déviation de la tête) et anomalie pupillaire orientent vers une lésion structurelle ; devant une crise inaugurale, l'imagerie est indispensable. La glycémie normale écarte l'hypoglycémie.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1778,7 +1796,7 @@
    "v": 1,
    "type": "QRP",
    "dossier": null,
-   "enonce": "Vous recevez une patiente de 84 ans pour une syncope survenue au lever. Sa pression artérielle passe de 150/80 mmHg couchée à 118/70 mmHg à la deuxième minute debout. Son traitement antihypertenseur a été renforcé il y a dix jours. L'ECG est normal. Quelles sont les 2 mesures de prise en charge à retenir ? (deux réponses exactes)",
+   "enonce": "Vous recevez une patiente de 84 ans pour une syncope survenue au lever. Sa pression artérielle passe de 150/80 mmHg couchée à 118/70 mmHg à la deuxième minute debout. Son traitement antihypertenseur a été renforcé il y a dix jours. L'ECG est normal. Quelles sont les 2 mesures de prise en charge à retenir ? (2 réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1830,7 +1848,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2173,11 +2190,10 @@
   },
   {
    "id": "342-0035",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous recevez aux urgences une jeune femme de 19 ans dont les crises, prolongées, désordonnées et non stéréotypées, ne cèdent pas aux antiépileptiques. Elle garde les yeux fermés en résistant à l'ouverture et se réveille rapidement, sans confusion, en pleurs. Les CPK sont normales. Quel examen demandez-vous en urgence pour lever le doute diagnostique ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2185,10 +2201,11 @@
      "électro-encéphalogramme",
      "électroencéphalographie",
      "électro-encéphalographie",
-     "EEG en urgence"
+     "électroencéphalogramme en urgence"
     ],
     "acceptables": [
-     "EEG"
+     "EEG",
+     "EEG en urgence"
     ],
     "numerique": false
    },
@@ -2204,7 +2221,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "urgence"
    ],
@@ -2214,21 +2231,29 @@
     "serie": "342-apprentissage",
     "n": 36,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "342-0036",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les examens suivants, lesquels sont des examens de seconde intention devant une syncope ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "électroencéphalogramme",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il n'est pas un examen de seconde intention de la syncope ; il est réservé à des doutes sur une crise."
+     "t": "ionogramme sanguin avec créatininémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un examen de seconde intention devant une syncope."
     },
     {
      "l": "B",
@@ -2267,20 +2292,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les examens de seconde intention devant une syncope ou une lipothymie sont le ionogramme sanguin avec la créatininémie, le test d'inclinaison, le monitoring ECG (y compris implantable) et l'étude électrophysiologique endocavitaire.",
-   "raisonnement": "Les examens de seconde intention d'une syncope explorent le rythme cardiaque ou la réponse à l'orthostatisme. Les examens neurologiques n'en font pas partie.",
+   "raisonnement": "Les examens de seconde intention d'une syncope sont le ionogramme avec la créatininémie, le test d'inclinaison, le monitoring ECG et l'étude électrophysiologique endocavitaire. L'imagerie cérébrale n'en fait pas partie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 37,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0037",
@@ -2322,7 +2354,7 @@
      "t": "ionogramme sanguin et créatininémie",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Ces examens sont de seconde intention après une syncope, utiles chez une patiente sous diurétique."
+     "exp": "Vrai. Ce sont les examens biologiques de seconde intention après une syncope."
     }
    ],
    "n_attendu": 0,
@@ -2339,7 +2371,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2482,10 +2513,10 @@
   },
   {
    "id": "342-0040",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 42 ans pour une perte de connaissance brève survenue au travail, sans effort. Il a repris conscience seul au bout de quelques minutes et se sent bien. L'examen clinique et l'ECG sont normaux. Vous interrogez les témoins. Parmi les éléments suivants, lesquels justifient un avis neurologique dans les 2 semaines ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez un homme de 42 ans pour une perte de connaissance brève survenue au travail, sans effort. Parmi les éléments suivants, lesquels justifient un avis neurologique dans les 2 semaines ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -2510,10 +2541,10 @@
     },
     {
      "l": "D",
-     "t": "dyspnée inexpliquée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle relève d'un avis cardiologique dans les 24 heures."
+     "t": "posture inhabituelle pendant l'épisode",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie des éléments qui justifient un avis neurologique dans les 2 semaines."
     },
     {
      "l": "E",
@@ -2536,15 +2567,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 41,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0041",
@@ -2704,17 +2742,17 @@
   },
   {
    "id": "342-0044",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous accueillez aux urgences une femme de 28 ans, sans antécédent, amenée par les pompiers après une crise tonico-clonique généralisée de 2 minutes survenue à son domicile. Elle est installée en position latérale de sécurité, somnolente et confuse. Les constantes sont stables et il n'y a pas de récidive. Quelles mesures réalisez-vous ensuite ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous accueillez aux urgences une femme de 28 ans, sans antécédent, amenée par les pompiers après une crise tonico-clonique généralisée de 2 minutes survenue à son domicile. Elle est installée en position latérale de sécurité, somnolente et confuse. Les constantes sont stables et il n'y a pas de récidive. Parmi les mesures suivantes, laquelle réalisez-vous ensuite ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "glycémie capillaire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La glycémie capillaire est systématique devant tout trouble de conscience."
+     "t": "valproate de sodium par voie veineuse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une crise tonico-clonique isolée de moins de 5 minutes ne relève d'aucun traitement antiépileptique ; le valproate est une deuxième ligne de l'état de mal."
     },
     {
      "l": "B",
@@ -2728,14 +2766,14 @@
      "t": "perfusion systématique de sérum glucosé",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le glucosé n'est réservé qu'aux cas d'hypoglycémie."
+     "exp": "Faux. Le glucosé est réservé aux cas d'hypoglycémie."
     },
     {
      "l": "D",
-     "t": "surveillance des paramètres vitaux",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. On vérifie les paramètres vitaux, l'absence de détresse et de récidive."
+     "t": "intubation orotrachéale",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Il n'y a ni détresse respiratoire ni état de mal ; la somnolence et la confusion sont attendues après la crise."
     },
     {
      "l": "E",
@@ -2753,20 +2791,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Après la crise, on surveille les paramètres vitaux, on mesure la glycémie capillaire et on pose une voie veineuse avec du sérum salé isotonique. Le glucosé n'est utilisé qu'en cas d'hypoglycémie. On vérifie l'absence de détresse et de récidive.",
-   "raisonnement": "La phase suivant la crise associe bilan minimal (glycémie, constantes) et voie veineuse au soluté neutre. Le piège classique est le glucosé systématique ou le traitement antiépileptique préventif d'une crise isolée brève.",
+   "raisonnement": "La phase suivant la crise associe bilan minimal et voie veineuse au soluté neutre. Une crise isolée de moins de 5 minutes ne relève d'aucun traitement antiépileptique, et rien ici ne justifie une intubation. Le piège classique est le glucosé systématique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 45,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "342-0045",
@@ -2840,7 +2885,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous êtes médecin de garde dans un stade. Un spectateur de 50 ans, conscient, se plaint d'un malaise avec sensation de faiblesse ; sa pression artérielle est mesurée à 80/50 mmHg. Quel geste simple réalisez-vous pour traiter l'hypotension ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2850,10 +2894,7 @@
      "jambes surélevées",
      "la surélévation des jambes"
     ],
-    "acceptables": [
-     "position de Trendelenburg",
-     "décubitus dorsal"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -2869,7 +2910,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2950,7 +2990,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Chez un patient suivi après une syncope de cause rythmique, quel risque vital cherche-t-on à prévenir ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2960,8 +2999,7 @@
      "risque de mort subite"
     ],
     "acceptables": [
-     "arrêt cardiaque",
-     "décès"
+     "arrêt cardiaque"
     ],
     "numerique": false
    },
@@ -2991,7 +3029,7 @@
   },
   {
    "id": "342-0049",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes de garde aux urgences. Un homme de 72 ans a fait une syncope au repos, sans prodromes, avec reprise de conscience rapide. Il n'y a pas de traumatisme et les constantes sont stables. L'ECG montre un bloc auriculo-ventriculaire. Quelles mesures décidez-vous ? (une ou plusieurs réponses exactes)",
@@ -3019,17 +3057,17 @@
     },
     {
      "l": "D",
-     "t": "retour à domicile avec éducation",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'éducation seule correspond à la syncope réflexe bénigne, non à une cause rythmique."
+     "t": "prévention du risque de mort subite",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La syncope de cause rythmique expose à la mort subite, dont la prévention fait partie de la prise en charge."
     },
     {
      "l": "E",
-     "t": "avis neurologique sous 2 semaines",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il est réservé aux signes évoquant une crise (morsure de langue, confusion, début focal...), absents ici."
+     "t": "suivi cardiologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une cause rythmique impose un suivi cardiologique."
     }
    ],
    "n_attendu": 0,
@@ -3039,21 +3077,28 @@
     "libelle": "Connaître les recommandations et l'organisation du suivi d'un patient vu pour malaise, syncope ou lipothymie de cause rythmique"
    },
    "hors_objectifs": null,
-   "contexte": "Une syncope d'origine cardiaque est grave. Elle impose l'hospitalisation avec surveillance continue du rythme cardiaque. Toute anomalie significative de l'ECG, dont un BAV de tout degré, justifie un avis cardiologique dans les 24 heures.",
-   "raisonnement": "Le BAV est une anomalie ECG décisive : cause rythmique probable, donc hospitalisation sous scope et avis cardiologique. L'avis neurologique n'est justifié par aucun signe évocateur de crise ici.",
+   "contexte": "Une syncope d'origine cardiaque est grave. Elle impose l'hospitalisation avec surveillance continue du rythme cardiaque, un avis cardiologique et la prévention de la mort subite ; le suivi est cardiologique. Toute anomalie significative de l'ECG, dont un BAV de tout degré, justifie un avis cardiologique dans les 24 heures.",
+   "raisonnement": "Le BAV est une anomalie ECG décisive : cause rythmique probable, donc hospitalisation sous scope, avis cardiologique dans les 24 heures, puis suivi cardiologique centré sur la prévention de la mort subite.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 50,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0050",
@@ -3264,7 +3309,7 @@
      "t": "scanner cérébral en urgence",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'imagerie en urgence est réservée aux prodromes focaux ou aux signes neurologiques."
+     "exp": "Faux. Il s'agit d'une syncope convulsivante, sans prodrome focal ni signe neurologique."
     },
     {
      "l": "E",
@@ -3305,7 +3350,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Dans le suivi d'une hypotension artérielle orthostatique, chez quelle population la vigilance est-elle particulière ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3316,9 +3360,7 @@
      "patient âgé",
      "patients âgés"
     ],
-    "acceptables": [
-     "personnes polymédiquées"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -3334,7 +3376,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3546,8 +3587,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous êtes appelé pour un homme de 70 kg en crise tonico-clonique généralisée depuis 6 minutes, sans reprise de conscience. Une voie veineuse est en place. Quelle dose de clonazépam administrez-vous en intraveineux direct ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous êtes appelé pour un homme de 70 kg en crise tonico-clonique généralisée depuis 6 minutes, sans reprise de conscience. Une voie veineuse est en place. Quelle dose de clonazépam administrez-vous en intraveineux direct ? (réponse numérique, en mg)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3655,7 +3695,7 @@
   },
   {
    "id": "342-0060",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge, en préhospitalier, un patient de 60 ans en état de mal tonico-clonique généralisé. Parmi les mesures suivantes, lesquelles réalisez-vous dès le diagnostic ? (une ou plusieurs réponses exactes)",
@@ -3690,10 +3730,10 @@
     },
     {
      "l": "E",
-     "t": "perfusion de sérum glucosé",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le soluté est le sérum salé isotonique ; le glucosé n'est utilisé qu'en cas d'hypoglycémie."
+     "t": "prélèvement du bilan biologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le bilan est prélevé dès la prise en charge initiale de l'état de mal."
     }
    ],
    "n_attendu": 0,
@@ -3704,27 +3744,34 @@
    },
    "hors_objectifs": null,
    "contexte": "Dans l'état de mal tonico-clonique généralisé, on pose 2 voies veineuses (dont une dédiée aux antiépileptiques), on administre de l'oxygène systématiquement, on place un scope, on surveille étroitement la respiration et on prélève le bilan. La cause est recherchée en parallèle du traitement.",
-   "raisonnement": "Le traitement est chronométré et ne doit pas attendre l'enquête étiologique : l'imagerie avant tout traitement est une erreur. Le soluté de perfusion est le sérum salé isotonique, sauf hypoglycémie.",
+   "raisonnement": "Le traitement est chronométré et ne doit pas attendre l'enquête étiologique : l'imagerie avant tout traitement est une erreur. Le bilan est prélevé d'emblée, en même temps que les autres mesures initiales.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-apprentissage",
     "n": 61,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0061",
    "v": 1,
    "type": "QRP",
    "dossier": null,
-   "enonce": "Vous êtes médecin au SAMU. Une femme de 45 ans en état de mal tonico-clonique généralisé a reçu deux injections de clonazépam à 5 minutes d'intervalle. Les convulsions persistent 5 minutes après la deuxième injection. Quelles sont les 2 mesures à ce stade ? (2 réponses exactes)",
+   "enonce": "Vous êtes médecin au SAMU. Une femme de 45 ans en état de mal tonico-clonique généralisé a reçu deux injections de clonazépam à 5 minutes d'intervalle. Les convulsions persistent 5 minutes après la deuxième injection. La SpO₂ est normale sous oxygène, sans détresse respiratoire. Quelles sont les 2 mesures à ce stade ? (2 réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3759,7 +3806,7 @@
      "t": "intubation et ventilation immédiates",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elles accompagnent le coma thérapeutique de l'état de mal réfractaire, non la deuxième ligne."
+     "exp": "Faux. Sans détresse respiratoire, une intubation précoce est une erreur : elle accompagne le coma thérapeutique de l'état de mal réfractaire."
     }
    ],
    "n_attendu": 2,
@@ -3776,7 +3823,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3818,7 +3864,7 @@
      "t": "intubation après 60 minutes d'échec de la deuxième ligne",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le coma thérapeutique est décidé dès 30 minutes d'échec de la deuxième ligne."
+     "exp": "Faux. Chez ce patient non épileptique, le coma thérapeutique avec intubation est décidé dès 30 minutes d'échec de la deuxième ligne."
     },
     {
      "l": "E",
@@ -3842,7 +3888,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3919,7 +3964,7 @@
   },
   {
    "id": "342-0064",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les éléments suivants, lesquels orientent vers une crise tonico-clonique généralisée plutôt que vers une syncope ? (une ou plusieurs réponses exactes)",
@@ -3940,10 +3985,10 @@
     },
     {
      "l": "C",
-     "t": "élévation des CPK",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les CPK et les lactates sont élevés après une crise tonico-clonique généralisée, ce qui n'est pas le cas dans une syncope."
+     "t": "perte de connaissance brève",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une perte de connaissance brève caractérise la syncope ; dans la crise généralisée, elle est prolongée, d'une dizaine à quelques dizaines de minutes."
     },
     {
      "l": "D",
@@ -3968,20 +4013,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le critère majeur pour distinguer syncope et crise généralisée est la durée de la perte de connaissance. La crise tonico-clonique associe une séquence stéréotypée, une perte de connaissance prolongée, une confusion postcritique et des signes biologiques. La syncope laisse un examen neurologique normal sans confusion.",
-   "raisonnement": "Cherchez les éléments propres à la crise : confusion, morsure latérale, biologie musculaire. Les mouvements anormaux ne tranchent pas, car les myoclonies existent dans la syncope.",
+   "raisonnement": "Cherchez les éléments propres à la crise : confusion postcritique, morsure latérale. Une perte de connaissance brève avec réveil sur les lieux oriente au contraire vers la syncope. Les mouvements anormaux ne tranchent pas, car les myoclonies existent dans la syncope.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0065",
@@ -4357,17 +4409,15 @@
   },
   {
    "id": "342-0071",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": "342-D01",
    "enonce": "Le traitement de deuxième ligne a été administré. Les crises persistent 30 minutes après lui, malgré une prise en charge adaptée. Quel est le nom de cet état de mal ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "état de mal épileptique réfractaire",
      "état de mal réfractaire",
-     "EME réfractaire",
      "état de mal épileptique tonico-clonique généralisé réfractaire"
     ],
     "acceptables": [
@@ -4387,15 +4437,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-entrainement-claude",
     "n": 9,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "342-0072",
@@ -4465,7 +4522,7 @@
   },
   {
    "id": "342-0073",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "342-D02",
    "enonce": "Le diagnostic de syncope est retenu. Que réalisez-vous en première intention ? (une ou plusieurs réponses exactes)",
@@ -4500,10 +4557,10 @@
     },
     {
      "l": "E",
-     "t": "électroencéphalogramme",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'EEG n'est pas systématique ; le diagnostic de crise est clinique et rien ici n'évoque une crise."
+     "t": "auscultation cardiaque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'examen cardiovasculaire recherche un souffle, signe de gravité qui imposerait un avis cardiologique dans les 24 heures."
     }
    ],
    "n_attendu": 0,
@@ -4513,21 +4570,28 @@
     "libelle": "Connaître les indications et connaître les anomalies décisives de l'électrocardiogramme (ECG) en cas de syncope ou lipothymie"
    },
    "hors_objectifs": null,
-   "contexte": "Devant une syncope, la démarche initiale associe interrogatoire, examen avec pression artérielle couchée puis debout, glycémie capillaire et ECG. Les examens de seconde intention sont le test d'inclinaison, le monitoring ECG (y compris implantable), l'étude électrophysiologique endocavitaire, l'ionogramme et la créatininémie.",
-   "raisonnement": "Séparez ce qui est systématique et immédiat de ce qui relève de la seconde intention. Un EEG n'a pas d'indication sans élément en faveur d'une crise.",
+   "contexte": "Devant une syncope, la démarche initiale associe interrogatoire, examen avec pression artérielle couchée puis debout et examen cardiovasculaire, glycémie capillaire et ECG. Les examens de seconde intention sont le test d'inclinaison, le monitoring ECG (y compris implantable), l'étude électrophysiologique endocavitaire, l'ionogramme et la créatininémie.",
+   "raisonnement": "Séparez ce qui est systématique et immédiat (examen clinique, glycémie capillaire, ECG) de ce qui relève de la seconde intention, comme le test d'inclinaison.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "342-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "342-0074",
@@ -5074,7 +5138,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous accueillez aux urgences un homme de 22 ans retrouvé somnolent à la fin d'une soirée, avec une perte de connaissance partielle rapportée par ses amis. Il reconnaît avoir consommé de l'alcool et des stupéfiants. Pression artérielle, ECG et glycémie capillaire sont normaux. Quelle cause de malaise suspectez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -5087,8 +5150,7 @@
     ],
     "acceptables": [
      "alcool",
-     "stupéfiants",
-     "trouble métabolique"
+     "stupéfiants"
     ],
     "numerique": false
    },
@@ -5099,7 +5161,72 @@
    },
    "hors_objectifs": null,
    "contexte": "Les malaises avec perte de connaissance partielle ou totale peuvent relever d'une cause métabolique (dont l'hypoglycémie), d'une hypoxie ou d'une intoxication. La glycémie capillaire est contrôlée devant tout trouble de la conscience.",
-   "raisonnement": "La glycémie normale écarte l'hypoglycémie et l'ECG normal rend une cause cardiaque peu probable. Les consommations rapportées orientent vers un malaise d'origine toxique.",
+   "raisonnement": "La glycémie normale écarte l'hypoglycémie. Les consommations rapportées d'alcool et de stupéfiants orientent vers une intoxication, cause de malaise avec perte de connaissance partielle ou totale.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "usage": "apprentissage",
+   "cree": "2026-12-03",
+   "origine": {
+    "serie": "342-apprentissage",
+    "n": 27,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "342-0083",
+   "v": 1,
+   "type": "QRU",
+   "dossier": null,
+   "enonce": "Vous voyez aux urgences une femme de 21 ans, amenée après un épisode à début brutal, avec chute et contusion du genou. Sa mère décrit une raideur des quatre membres suivie de secousses ; une perte d'urines est constatée. À l'arrivée, elle est lucide, pleure et ne présente aucune confusion. Parmi les éléments suivants, lequel va à l'encontre d'une crise tonico-clonique généralisée ? (une seule réponse exacte)",
+   "propositions": [
+    {
+     "l": "A",
+     "t": "raideur suivie de secousses",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une phase tonique suivie d'une phase clonique correspond à la séquence stéréotypée de la crise tonico-clonique généralisée."
+    },
+    {
+     "l": "B",
+     "t": "réveil rapide sans confusion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Un réveil rapide sans confusion rend une crise tonico-clonique généralisée très improbable."
+    },
+    {
+     "l": "C",
+     "t": "perte d'urines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La perte d'urines survient pendant la phase résolutive de la crise tonico-clonique généralisée."
+    },
+    {
+     "l": "D",
+     "t": "traumatisme lié à la chute",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une chute avec lésion traumatique se voit dans toute perte de connaissance ou crise : ce n'est pas discriminant."
+    },
+    {
+     "l": "E",
+     "t": "début brutal de l'épisode",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le début brutal et paroxystique est un caractère général des crises et n'oriente pas vers la pseudo-crise."
+    }
+   ],
+   "n_attendu": 0,
+   "objectif": {
+    "code": "OIC-342-06",
+    "rang": "A",
+    "libelle": "Connaître les caractéristiques d'un événement épileptique et non épileptique (pseudo-crise)"
+   },
+   "hors_objectifs": null,
+   "contexte": "Une vraie crise tonico-clonique généralisée comporte une séquence stéréotypée, une confusion postcritique, et des lactates et CPK élevés. Un réveil rapide sans confusion la rend très improbable et fait évoquer une crise psychogène, mais un EEG ou un avis peut être nécessaire en cas de doute.",
+   "raisonnement": "Trier les éléments discriminants (absence de confusion au réveil) et ceux qui sont compatibles avec la crise ou non spécifiques (séquence tonique puis clonique, perte d'urines, chute, traumatisme, début brutal).",
    "remarque": "",
    "src": [
     "S1"
@@ -5107,10 +5234,10 @@
    "confiance": "non_relue",
    "prio": [],
    "usage": "apprentissage",
-   "cree": "2026-12-03",
+   "cree": "2026-12-10",
    "origine": {
     "serie": "342-apprentissage",
-    "n": 27,
+    "n": 18,
     "redacteur": "claude-sonnet-5-5"
    }
   }

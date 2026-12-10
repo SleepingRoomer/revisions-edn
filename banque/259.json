@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "259",
  "titre": "Protéinurie et syndrome néphrotique chez l'adulte et de l'enfant",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1489,7 +1489,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quelle est la valeur maximale de l'albuminurie physiologique de l'adulte, exprimée en milligrammes par jour ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1511,7 +1510,7 @@
    },
    "hors_objectifs": null,
    "contexte": "La protéinurie physiologique de l'adulte est de 100 à 150 mg/j. L'albumine n'y contribue que très peu : l'albuminurie normale reste inférieure à un seuil bien plus bas que la protéinurie totale.",
-   "raisonnement": "Ne pas confondre le seuil de la protéinurie totale (150 mg/j) avec celui de l'albuminurie, dix fois moins élevé que le seuil de la microalbuminurie haute (300 mg/j).",
+   "raisonnement": "Ne pas confondre le seuil de la protéinurie physiologique totale (100 à 150 mg/j) avec celui de l'albuminurie physiologique (< 30 mg/j), qui est aussi la borne basse de la microalbuminurie (30 à 300 mg/j).",
    "remarque": "",
    "src": [
     "S1"
@@ -1596,10 +1595,10 @@
   },
   {
    "id": "259-0025",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 45 ans asymptomatique, adressé pour un bilan de médecine du travail. La protéinurie des 24 h est à 130 mg/j. Le biologiste vous demande de préciser quelles protéines composent normalement la protéinurie physiologique. Lesquelles en font partie ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez un homme de 45 ans asymptomatique, adressé pour un bilan de médecine du travail. La protéinurie des 24 h est à 130 mg/j. Le biologiste vous interroge sur l'origine des protéines qui composent la protéinurie physiologique. Quelle protéine, normalement présente dans ces urines, est sécrétée par le tubule ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -1611,16 +1610,16 @@
     {
      "l": "B",
      "t": "Lysozyme",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. C'est une protéine de faible poids moléculaire, filtrée puis incomplètement réabsorbée."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est une protéine de faible poids moléculaire filtrée par le glomérule puis incomplètement réabsorbée, non sécrétée par le tubule."
     },
     {
      "l": "C",
      "t": "β2-microglobuline",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Protéine de faible poids moléculaire normalement filtrée, elle contribue à la protéinurie physiologique."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle appartient à la protéinurie physiologique comme protéine de faible poids moléculaire filtrée, et non sécrétée."
     },
     {
      "l": "D",
@@ -1631,34 +1630,41 @@
     },
     {
      "l": "E",
-     "t": "Albumine majoritaire",
+     "t": "Albumine",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'albuminurie physiologique est inférieure à 30 mg/j ; une albumine supérieure à 60 % de la protéinurie traduit une atteinte glomérulaire."
+     "exp": "Faux. L'albumine est quasi absente des urines normales (< 30 mg/j) ; la fraction sécrétée par le tubule correspond à l'uromoduline."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 1,
    "objectif": {
     "code": "OIC-259-01",
     "rang": "A",
     "libelle": "Connaître la définition de la protéinurie physiologique"
    },
    "hors_objectifs": null,
-   "contexte": "La protéinurie physiologique associe des protéines de faible poids moléculaire filtrées (lysozyme, β2-microglobuline, chaînes légères kappa et lambda) et des protéines sécrétées (uromoduline). L'albumine y est quasi absente (< 30 mg/j).",
-   "raisonnement": "Distinguer ce qui est physiologique (petites protéines filtrées, sécrétions tubulaires) de ce qui signe une pathologie (albumine dominante, myoglobine, chaînes légères en excès).",
+   "contexte": "La protéinurie physiologique associe des protéines de faible poids moléculaire filtrées et incomplètement réabsorbées (lysozyme, β2-microglobuline, chaînes légères kappa et lambda), soit 60 %, et des protéines sécrétées par le tubule (uromoduline) ou par l'urothélium, soit 40 %. L'albumine y est quasi absente (< 30 mg/j).",
+   "raisonnement": "Distinguer, dans la protéinurie physiologique, les petites protéines filtrées (lysozyme, β2-microglobuline) de la protéine sécrétée par le tubule (uromoduline), et écarter ce qui signe une pathologie (myoglobine, albumine dominante).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "259-apprentissage",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "259-0026",
@@ -2093,7 +2099,7 @@
      "t": "Protéinurie orthostatique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle est modérée, intermittente, sans œdème ni hypoalbuminémie."
+     "exp": "Faux. Elle est intermittente (≤ ++), absente le matin, sans œdème ni HTA, chez l'adolescent."
     }
    ],
    "n_attendu": 0,
@@ -2110,7 +2116,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2121,7 +2126,7 @@
   },
   {
    "id": "259-0034",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un homme de 45 ans adressé pour une protéinurie à 4,5 g/24 h découverte en médecine du travail. Il n'a pas d'œdème, la pression artérielle est à 125/75 mmHg, l'albuminémie est à 22 g/L. La créatininémie est légèrement élevée, attribuée à une insuffisance rénale fonctionnelle de phase initiale. Il n'y a pas d'hématurie microscopique. Quelles affirmations sont exactes ? (une ou plusieurs réponses exactes)",
@@ -2156,10 +2161,10 @@
     },
     {
      "l": "E",
-     "t": "Absence de syndrome néphrotique faute d'œdèmes",
+     "t": "Œdèmes nécessaires au diagnostic",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les œdèmes ne font pas partie de la définition du syndrome néphrotique."
+     "exp": "Faux. La définition du syndrome néphrotique est strictement biologique ; les œdèmes n'en font pas partie."
     }
    ],
    "n_attendu": 0,
@@ -2175,15 +2180,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "259-apprentissage",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "259-0035",
@@ -2692,7 +2704,7 @@
   },
   {
    "id": "259-0043",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous suivez une femme de 40 ans ayant un syndrome néphrotique par glomérulonéphrite extramembraneuse, traitée par corticoïdes. L'albuminémie est à 17 g/L, stable depuis 2 mois. Quelles mesures de prévention des complications mettez-vous en place ? (une ou plusieurs réponses exactes)",
@@ -2709,7 +2721,7 @@
      "t": "Vaccination antipneumococcique",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les vaccins antigrippal et antipneumococcique préviennent les infections à germes encapsulés."
+     "exp": "Vrai. Elle prévient les infections à bactéries encapsulées, favorisées par l'hypogammaglobulinémie."
     },
     {
      "l": "C",
@@ -2720,10 +2732,10 @@
     },
     {
      "l": "D",
-     "t": "Antibioprophylaxie par pénicilline",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il n'y a pas d'antibioprophylaxie dans le syndrome néphrotique, malgré l'hypogammaglobulinémie."
+     "t": "Vaccination antigrippale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le vaccin antigrippal est recommandé avec le vaccin antipneumococcique pour prévenir les infections."
     },
     {
      "l": "E",
@@ -2741,20 +2753,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La prévention des thromboses repose sur la mobilité, les bas de contention, l'évitement de la déplétion brutale et l'anticoagulation si l'albuminémie est inférieure à 20 g/L et durable. Contre les infections : vaccins antigrippal et antipneumococcique, sans antibioprophylaxie ni vaccin vivant sous corticoïdes.",
-   "raisonnement": "Reconnaître le seuil (< 20 g/L durable), puis trier les mesures : vaccins inertes oui, antibioprophylaxie et vaccins vivants non.",
+   "raisonnement": "Reconnaître le seuil (< 20 g/L durable) qui justifie l'anticoagulation, puis trier les mesures anti-infectieuses : vaccins antigrippal et antipneumococcique oui, vaccins vivants non sous corticoïdes.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "259-apprentissage",
     "n": 21,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "259-0044",
@@ -2998,17 +3017,17 @@
   },
   {
    "id": "259-0048",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous suivez un homme de 60 ans ayant un syndrome néphrotique avec œdèmes, traité par furosémide en 3 prises par jour. Il perd 2 kg par jour depuis 3 jours, est fatigué et sa créatininémie augmente. Que faites-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "Réduire la posologie pour une perte inférieure à 1 kg/j",
+     "t": "Réduire la posologie du furosémide",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La réponse natriurétique doit rester progressive (perte inférieure à 1 kg/j) pour éviter hypovolémie et thromboses favorisées par l'hémoconcentration."
+     "exp": "Vrai. La réponse natriurétique doit rester progressive, avec une perte inférieure à 1 kg/j, pour éviter hypovolémie et thromboses favorisées par l'hémoconcentration."
     },
     {
      "l": "B",
@@ -3052,7 +3071,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3062,14 +3081,22 @@
     "serie": "259-apprentissage",
     "n": 26,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "259-0049",
    "v": 1,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous suivez un adulte atteint de syndrome néphrotique dont les œdèmes résistent à une posologie croissante de furosémide. La natrémie est à 139 mmol/L. Quelles mesures proposez-vous, avec une surveillance étroite de la kaliémie et de la volémie ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous suivez un adulte atteint de syndrome néphrotique dont les œdèmes résistent à une posologie croissante de furosémide. La natrémie est à 139 mmol/L. Quelles mesures proposez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3090,7 +3117,7 @@
      "t": "Restriction hydrique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle n'est pas indiquée en l'absence d'hyponatrémie, car le trouble concerne l'hydratation intracellulaire."
+     "exp": "Faux. La restriction hydrique n'est indiquée qu'en cas d'hyponatrémie (trouble de l'hydratation intracellulaire) ; la natrémie est ici normale."
     },
     {
      "l": "D",
@@ -3121,7 +3148,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -3240,7 +3266,7 @@
   },
   {
    "id": "259-0052",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un garçon de 7 ans ayant un syndrome néphrotique pur, sans signe extrarénal, traité par corticoïdes. Quels éléments, s'ils apparaissaient, vous feraient poser l'indication d'une biopsie rénale ? (une ou plusieurs réponses exactes)",
@@ -3254,17 +3280,17 @@
     },
     {
      "l": "B",
-     "t": "C3 bas prolongé",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Un C3 bas prolongé est une atypie justifiant la biopsie."
+     "t": "Hypercholestérolémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hyperlipidémie est fréquente dans le syndrome néphrotique et fait partie du tableau habituel ; elle ne constitue pas une atypie."
     },
     {
      "l": "C",
-     "t": "Insuffisance rénale organique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'insuffisance rénale organique est une atypie qui impose la biopsie."
+     "t": "Insuffisance rénale fonctionnelle",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est fréquente à la phase initiale, liée à l'hypovolémie efficace, et ne rend pas le syndrome impur ; seule l'insuffisance rénale organique est une atypie."
     },
     {
      "l": "D",
@@ -3289,62 +3315,69 @@
    },
    "hors_objectifs": null,
    "contexte": "Chez l'enfant de 1 à 10 ans, la biopsie est évitée dans le syndrome néphrotique pur sans signe extrarénal. Elle devient nécessaire en cas d'atypie (insuffisance rénale organique, hématurie macroscopique, signes extrarénaux, C3 bas prolongé), d'âge inférieur à 1 an ou supérieur à 12 ans, ou de corticorésistance.",
-   "raisonnement": "Distinguer les signes de gravité ou d'atypie des éléments cliniques habituels du syndrome néphrotique idiopathique, qui ne modifient pas la conduite.",
+   "raisonnement": "Distinguer les signes d'atypie qui imposent la biopsie des éléments habituels du syndrome néphrotique idiopathique, qui ne modifient pas la conduite. Piège : confondre l'insuffisance rénale fonctionnelle, fréquente à la phase initiale, avec l'insuffisance rénale organique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "259-apprentissage",
     "n": 30,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "259-0053",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Parmi les causes suivantes, lesquelles sont des causes de syndrome néphrotique primitif de l'adulte ? (une ou plusieurs réponses exactes)",
+   "enonce": "Parmi les causes suivantes, lesquelles sont des causes de syndrome néphrotique secondaire de l'adulte ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "Glomérulopathie extramembraneuse",
+     "t": "Amylose",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. C'est l'une des principales causes de syndrome néphrotique primitif de l'adulte."
+     "exp": "Vrai. Les amyloses sont des maladies générales responsables d'un syndrome néphrotique secondaire."
     },
     {
      "l": "B",
-     "t": "Lésions glomérulaires minimes",
+     "t": "Infection par le virus de l'hépatite C",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Elles font partie des causes primitives de l'adulte."
+     "exp": "Vrai. Le VHC, comme le VHB et le VIH, est une cause infectieuse de syndrome néphrotique secondaire."
     },
     {
      "l": "C",
      "t": "Hyalinose segmentaire et focale primitive",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle est classée parmi les causes primitives."
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Elle est classée parmi les causes primitives de l'adulte, avec la glomérulopathie extramembraneuse et les lésions glomérulaires minimes."
     },
     {
      "l": "D",
      "t": "Néphropathie diabétique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le diabète est une cause secondaire, par maladie générale."
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diabète est une cause secondaire, par maladie générale."
     },
     {
      "l": "E",
      "t": "Glomérulonéphrite lupique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le lupus est une maladie générale responsable d'un syndrome néphrotique secondaire."
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le lupus est une maladie générale responsable d'un syndrome néphrotique secondaire."
     }
    ],
    "n_attendu": 0,
@@ -3355,20 +3388,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Un syndrome néphrotique est primitif quand l'enquête étiologique est négative ; il est classé selon l'histologie : glomérulopathie extramembraneuse, lésions glomérulaires minimes ou hyalinose segmentaire et focale chez l'adulte. Il est secondaire quand il découle d'une maladie générale, infectieuse, toxique, tumorale ou génétique.",
-   "raisonnement": "Séparer les trois causes histologiques primitives des causes secondaires (diabète, lupus, amylose, infections, cancers, médicaments).",
+   "raisonnement": "Reconnaître les causes secondaires (maladies générales comme le diabète, le lupus ou l'amylose, infections virales, cancers, médicaments) et les séparer des causes histologiques primitives (glomérulopathie extramembraneuse, lésions glomérulaires minimes, hyalinose segmentaire et focale primitive).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "259-apprentissage",
     "n": 31,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "259-0054",
@@ -3570,7 +3610,7 @@
   },
   {
    "id": "259-0057",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un garçon de 14 ans, longiligne, adressé par la médecine scolaire pour une protéinurie à 2+ à la bandelette. Il est asymptomatique, sans œdème, sa pression artérielle est normale. La bandelette réalisée sur les urines du matin est négative. Vous évoquez une protéinurie orthostatique. Quelles propositions sont exactes ? (une ou plusieurs réponses exactes)",
@@ -3584,10 +3624,10 @@
     },
     {
      "l": "B",
-     "t": "Biopsie rénale pour confirmer le diagnostic",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Entité non pathologique : aucun examen complémentaire n'est nécessaire une fois le diagnostic confirmé."
+     "t": "Absence d'examen complémentaire une fois le diagnostic confirmé",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Entité non pathologique : aucun examen n'est nécessaire une fois le caractère orthostatique confirmé."
     },
     {
      "l": "C",
@@ -3598,10 +3638,10 @@
     },
     {
      "l": "D",
-     "t": "Traitement néphroprotecteur au long cours",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il n'y a pas d'atteinte rénale à protéger : la situation est bénigne et ne justifie aucun traitement."
+     "t": "Caractère non pathologique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il s'agit d'une protéinurie transitoire bénigne, sans atteinte rénale sous-jacente."
     },
     {
      "l": "E",
@@ -3619,34 +3659,41 @@
    },
    "hors_objectifs": null,
    "contexte": "La protéinurie orthostatique touche l'adolescent longiligne à la période pubertaire (12 à 16 ans). Elle est intermittente (≤ ++), absente le matin, sans œdème ni HTA, et disparaît en clinostatisme. Elle est non pathologique et s'efface avant 20 ans.",
-   "raisonnement": "Absence le matin, morphotype longiligne, âge pubertaire et absence de signe d'accompagnement : on confirme par un recueil en décubitus et on s'arrête là. Piège : proposer biopsie ou traitement par excès de prudence.",
+   "raisonnement": "Absence le matin, morphotype longiligne, âge pubertaire et absence de signe d'accompagnement : on confirme par un recueil en décubitus et on s'arrête là. Il faut connaître chacun des caractères de cette entité bénigne : disparition en clinostatisme, régression avant 20 ans, absence de caractère pathologique et d'exploration une fois confirmée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "259-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "259-0058",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les situations suivantes, lesquelles donnent une bandelette urinaire faussement positive pour les protéines ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "Urines diluées",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La dilution des urines expose à un faux négatif, pas à un faux positif."
+     "t": "Contamination par la chlorhexidine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La chlorhexidine fait partie des causes de faux positif de la bandelette."
     },
     {
      "l": "B",
@@ -3674,7 +3721,7 @@
      "t": "pH urinaire supérieur à 8",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Un pH alcalin élevé est une cause connue de faux positif, comme la contamination par la chlorhexidine."
+     "exp": "Vrai. Un pH alcalin supérieur à 8 est une cause connue de faux positif."
     }
    ],
    "n_attendu": 0,
@@ -3690,15 +3737,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "259-entrainement-claude",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "259-0059",
@@ -4126,7 +4180,7 @@
   },
   {
    "id": "259-0066",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "259-D02",
    "enonce": "Le syndrome néphrotique est confirmé et pur. Avant la biopsie rénale, vous recherchez une cause secondaire. Quels éléments de l'enquête étiologique sont justifiés ? (une ou plusieurs réponses exactes)",
@@ -4140,10 +4194,10 @@
     },
     {
      "l": "B",
-     "t": "Recherche d'une protéinurie d'effort",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La protéinurie est abondante et associée à une hypoalbuminémie : ce n'est pas une protéinurie transitoire."
+     "t": "Recherche d'un diabète",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le diabète est la première des maladies générales responsables d'un syndrome néphrotique secondaire."
     },
     {
      "l": "C",
@@ -4175,13 +4229,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Un syndrome néphrotique est primitif si l'enquête étiologique est négative, secondaire s'il résulte d'une maladie générale, infectieuse, toxique ou tumorale, ou d'un médicament. Causes secondaires : diabète, lupus, cryoglobulinémie, amylose, VHB, VHC, VIH, tumeurs solides, hémopathies, AINS, lithium, anti-VEGF.",
-   "raisonnement": "Rechercher systématiquement médicaments, virus et hémopathie avant de conclure à une forme primitive. Les protéinuries transitoires (effort, orthostatisme) sont hors sujet devant un syndrome néphrotique.",
+   "raisonnement": "Rechercher systématiquement diabète, médicaments, virus et hémopathie avant de conclure à une forme primitive. La protéinurie orthostatique, transitoire et propre à l'adolescent, est hors sujet devant un syndrome néphrotique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -4189,7 +4242,15 @@
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
    },
-   "melange": true
+   "melange": true,
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "259-0067",
@@ -4538,42 +4599,42 @@
   },
   {
    "id": "259-0071",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": "259-D03",
    "enonce": "L'INR réalisé en urgence est à 5,2 alors que la cible est de 2 à 3 et que la posologie de l'antivitamine K n'a pas changé. Quel mécanisme explique principalement ce surdosage ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "Diminution de l'élimination rénale de l'antivitamine K par insuffisance rénale organique",
+     "t": "Insuffisance rénale organique",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La créatininémie est à 88 µmol/L et l'élimination des AVK ne relève pas de ce mécanisme ici."
     },
     {
      "l": "B",
-     "t": "Augmentation de la fraction libre de l'antivitamine K par hypoalbuminémie",
+     "t": "Hausse de la fraction libre par hypoalbuminémie",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Les médicaments liés à l'albumine voient leur fraction libre augmenter quand l'albuminémie baisse, d'où un risque de surdosage et de toxicité."
     },
     {
      "l": "C",
-     "t": "Augmentation de la synthèse hépatique des facteurs de coagulation par le syndrome néphrotique",
+     "t": "Synthèse accrue de procoagulants",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. La synthèse accrue de procoagulants favorise les thromboses et ne ferait pas monter l'INR."
     },
     {
      "l": "D",
-     "t": "Perte urinaire de l'antivitamine K par la protéinurie",
+     "t": "Perte urinaire du médicament",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Une perte urinaire du médicament diminuerait son effet, sans l'augmenter."
     },
     {
      "l": "E",
-     "t": "Diminution de l'absorption digestive de l'antivitamine K par les œdèmes",
+     "t": "Malabsorption digestive liée aux œdèmes",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Une moindre absorption réduirait l'effet anticoagulant, alors que l'INR est supérieur à la cible."
@@ -4592,15 +4653,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "259-entrainement-claude",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "259-0072",

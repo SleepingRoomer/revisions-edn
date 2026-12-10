@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "53",
  "titre": "Retard de croissance staturo-pondérale",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -713,18 +713,18 @@
   },
   {
    "id": "53-0011",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une fille de 8 ans dont la courbe staturale est régulière. Son père mesure 178 cm et sa mère 160 cm. Vous souhaitez comparer sa taille à son potentiel génétique. Quelle est sa taille cible ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous recevez en consultation une fille de 8 ans dont la courbe staturale est régulière. Son père mesure 178 cm et sa mère 160 cm. Vous souhaitez comparer sa taille à son potentiel génétique. Quelle est sa taille cible, en centimètres ? (réponse numérique attendue)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "162,5 cm",
      "162.5 cm",
      "162,5",
-     "162.5"
+     "162.5",
+     "162,5 centimètres"
     ],
     "acceptables": [],
     "numerique": true
@@ -735,21 +735,28 @@
     "libelle": "Connaître la définition de la croissance normale de l'enfant"
    },
    "hors_objectifs": null,
-   "contexte": "La taille cible correspond à la moyenne des tailles parentales, à laquelle on retranche 6,5 cm pour une fille et on ajoute 6,5 cm pour un garçon. Elle estime le potentiel génétique de croissance. La plupart des enfants se situent à plus ou moins 1,5 DS de cette taille cible.",
+   "contexte": "La taille cible correspond à la moyenne des tailles parentales, à laquelle on retranche 6,5 cm pour une fille et on ajoute 6,5 cm pour un garçon. Elle estime le potentiel génétique de croissance. 95 % des enfants se situent à ± 1,5 DS de leur taille cible.",
    "raisonnement": "Le calcul est : (178 + 160) / 2 = 169 cm, puis 169 − 6,5 = 162,5 cm. Le piège est d’ajouter 6,5 cm au lieu de les retrancher chez une fille.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "53-apprentissage",
     "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "53-0012",
@@ -888,15 +895,18 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous suivez un enfant de 3 ans dont le poids décroche progressivement depuis plusieurs mois, alors que la taille poursuit sa courbe. Aux dernières mensurations, l’IMC est inférieur à la courbe IOTF 18,5 et la taille reste dans son couloir. Quel mécanisme explique le mieux ce profil ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous suivez un enfant de 3 ans dont le poids décroche progressivement depuis plusieurs mois, alors que la taille poursuit sa courbe. Aux dernières mensurations, l'IMC est inférieur à la courbe IOTF 18,5 et la taille reste dans son couloir. Vers quelle orientation physiopathologique globale ce profil de courbe oriente-t-il ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "déséquilibre de la balance énergétique",
      "Déséquilibre de la balance énergétique"
     ],
-    "acceptables": [],
+    "acceptables": [
+     "déséquilibre énergétique",
+     "balance énergétique négative",
+     "déséquilibre de balance énergétique"
+    ],
     "numerique": false
    },
    "objectif": {
@@ -912,7 +922,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -989,7 +998,7 @@
   },
   {
    "id": "53-0016",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quelles situations peuvent être à l’origine d’un retard pondéral isolé ou antérieur au retard statural ? (une ou plusieurs réponses exactes)",
@@ -1017,10 +1026,10 @@
     },
     {
      "l": "D",
-     "t": "hypothyroïdie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L’hypothyroïdie entraîne plutôt un ralentissement statural avec prise de poids, et non un retard pondéral initial isolé."
+     "t": "allergie aux protéines du lait de vache",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L’allergie aux protéines du lait de vache est une cause de malabsorption, à l’origine d’un retard pondéral initial."
     },
     {
      "l": "E",
@@ -1037,21 +1046,28 @@
     "libelle": "Connaître les modalités du diagnostic d'un retard pondéral isolé ou antérieur au retard statural"
    },
    "hors_objectifs": null,
-   "contexte": "Le retard pondéral initial relève de quatre mécanismes : carence d’apports, malabsorption, dépense énergétique accrue et pertes excessives. Le végétalisme, la maladie cœliaque et les cardiopathies en sont des exemples. Les causes endocriniennes et osseuses donnent plutôt un retard statural prédominant.",
-   "raisonnement": "Il faut raisonner par mécanisme et par chronologie de l’atteinte pondérale puis staturale. Le piège est de choisir une cause de retard statural prédominant avec poids conservé ou excessif.",
+   "contexte": "Le retard pondéral initial relève de quatre mécanismes : carence d’apports, malabsorption, dépense énergétique accrue et pertes excessives. Le végétalisme, la maladie cœliaque, l’allergie aux protéines du lait de vache et les cardiopathies en sont des exemples. Les causes osseuses donnent plutôt un retard statural prédominant.",
+   "raisonnement": "Il faut raisonner par mécanisme et par chronologie de l’atteinte pondérale puis staturale. Le piège est de choisir une cause de retard statural prédominant avec poids proportionné.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "53-apprentissage",
     "n": 7,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "53-0017",
@@ -1124,8 +1140,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Une fille de 13 ans consulte pour une perte de poids. Sa courbe montre une accélération de la croissance staturale sur la même période, alors que ses apports alimentaires sont conservés. Elle ne présente ni diarrhée ni vomissements. Quel diagnostic explique cette association ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Une fille de 7 ans, prépubère, consulte pour une perte de poids. Sa courbe montre une accélération de la croissance staturale sur la même période, alors que ses apports alimentaires sont conservés. Elle ne présente ni diarrhée ni vomissements. Quel diagnostic explique cette association ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1149,7 +1164,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1226,7 +1240,7 @@
   },
   {
    "id": "53-0020",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Une fille de 12 ans est adressée pour une taille inférieure à −2 DS et une absence de développement pubertaire. Elle présente un cou court et large, un écartement mamelonnaire et un cubitus valgus. Sa scolarité se déroule normalement. Quelles propositions concernant le syndrome évoqué sont exactes ? (une ou plusieurs réponses exactes)",
@@ -1254,17 +1268,17 @@
     },
     {
      "l": "D",
-     "t": "déficience intellectuelle habituelle",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le syndrome de Turner ne s’accompagne habituellement pas de déficience intellectuelle."
+     "t": "fréquence d’environ 1 fille sur 2 500",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le syndrome de Turner touche environ 1 fille sur 2 500."
     },
     {
      "l": "E",
-     "t": "taille adulte d’environ 165 cm sans traitement",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La taille adulte sans traitement est d’environ 142 cm ; 165 cm correspond à la taille adulte féminine moyenne de la population générale."
+     "t": "taille adulte d’environ 142 cm sans traitement",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Sans traitement, la taille adulte est d’environ 142 cm, bien en deçà de la taille adulte féminine moyenne de 165 cm."
     }
    ],
    "n_attendu": 0,
@@ -1274,21 +1288,28 @@
     "libelle": "Connaître les modalités du diagnostic d'un retard statural prédominant"
    },
    "hors_objectifs": null,
-   "contexte": "Le syndrome de Turner touche environ 1 fille sur 2 500 et résulte d’une monosomie X ou d’une mosaïque. Il associe un retard statural, une insuffisance ovarienne et des signes morphologiques variables. Les formes pauci-symptomatiques justifient un caryotype chez toute fille avec retard statural.",
-   "raisonnement": "Le retard statural, l’impubérisme et la morphologie orientent vers un syndrome de Turner. Les pièges sont de réserver le caryotype aux formes malformatives et de supposer une déficience intellectuelle ou une taille adulte normale.",
+   "contexte": "Le syndrome de Turner touche environ 1 fille sur 2 500 et résulte d’une monosomie X ou d’une mosaïque. Il associe un retard statural, une taille adulte d’environ 142 cm sans traitement, une insuffisance ovarienne et des signes morphologiques variables. Les formes pauci-symptomatiques justifient un caryotype chez toute fille avec retard statural.",
+   "raisonnement": "Le retard statural, l’impubérisme et la morphologie orientent vers un syndrome de Turner. Les pièges sont de réserver le caryotype aux formes malformatives, de méconnaître sa fréquence et de surestimer la taille adulte spontanée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "53-apprentissage",
     "n": 11,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "53-0021",
@@ -1886,10 +1907,10 @@
   },
   {
    "id": "53-0030",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "53-D01",
-   "enonce": "Vous prescrivez un bilan biologique. Quels résultats seraient compatibles avec le diagnostic suspecté et sa principale cause ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous prescrivez un bilan. Quels résultats seraient compatibles avec le diagnostic suspecté et sa principale cause ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1921,10 +1942,10 @@
     },
     {
      "l": "E",
-     "t": "GH ponctuelle effondrée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le dosage ponctuel de GH est inutile en raison de la sécrétion pulsatile et ne fait pas le diagnostic d'hypothyroïdie."
+     "t": "thyroïde hétérogène à l'échographie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une thyroïde hétérogène à l'échographie fait partie du tableau de la thyroïdite de Hashimoto."
     }
    ],
    "n_attendu": 0,
@@ -1934,21 +1955,28 @@
     "libelle": "Connaître les modalités du diagnostic d'un retard statural prédominant"
    },
    "hors_objectifs": null,
-   "contexte": "L'hypothyroïdie acquise est le plus souvent due à une thyroïdite de Hashimoto. Son profil associe TSH élevée, T4L basse et anticorps anti-TPO positifs.",
-   "raisonnement": "Il faut distinguer les marqueurs diagnostiques de l'hypothyroïdie et ceux de sa cause. Un dosage isolé de GH n'a pas de valeur dans ce contexte.",
+   "contexte": "L'hypothyroïdie acquise est le plus souvent due à une thyroïdite de Hashimoto. Son profil associe TSH élevée, T4L basse, anticorps anti-TPO positifs et thyroïde hétérogène à l'échographie.",
+   "raisonnement": "Il faut distinguer les marqueurs diagnostiques de l'hypothyroïdie et ceux de sa cause. Le piège est de confondre avec le profil inverse de l'hyperthyroïdie.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "53-entrainement-claude",
     "n": 6,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "53-0031",
@@ -2173,7 +2201,7 @@
   },
   {
    "id": "53-0034",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "53-D02",
    "enonce": "Vous évoquez un syndrome de Turner. Quels éléments cliniques ou évolutifs appartiennent à ce syndrome ? (une ou plusieurs réponses exactes)",
@@ -2187,17 +2215,17 @@
     },
     {
      "l": "B",
-     "t": "cou court et large",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le cou court et large est un signe morphologique classique, tout comme l'implantation basse des cheveux."
+     "t": "fentes palpébrales en haut et en dehors",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Dans le syndrome de Turner, les fentes palpébrales sont orientées en bas et en dehors."
     },
     {
      "l": "C",
-     "t": "écartement mamelonnaire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'écartement mamelonnaire appartient au morphotype turnérien, avec notamment le cubitus valgus."
+     "t": "rapprochement mamelonnaire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le morphotype turnérien comporte au contraire un écartement mamelonnaire, avec notamment le cubitus valgus."
     },
     {
      "l": "D",
@@ -2222,20 +2250,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le syndrome de Turner associe une petite taille à des signes morphologiques parfois discrets et à une insuffisance ovarienne. Les mosaïques peuvent être particulièrement pauci-symptomatiques.",
-   "raisonnement": "L'absence de déficience intellectuelle habituelle et l'impubérisme sont deux points distinctifs. La normalité de la scolarité ne doit pas faire écarter le diagnostic.",
+   "raisonnement": "L'absence de déficience intellectuelle habituelle et l'impubérisme sont deux points distinctifs. Il faut aussi connaître précisément le morphotype : fentes palpébrales en bas et en dehors, écartement mamelonnaire. La normalité de la scolarité ne doit pas faire écarter le diagnostic.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "53-entrainement-claude",
     "n": 10,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "53-0035",
@@ -2453,11 +2488,11 @@
    "v": 1,
    "type": "QRPL",
    "dossier": "53-D03",
-   "enonce": "Quels sont les 4 éléments à réaliser ou à rechercher dans l'évaluation urgente et initiale ?",
+   "enonce": "Quels sont les 4 éléments à réaliser ou à rechercher en urgence ?",
    "propositions": [
     {
      "l": "A",
-     "t": "imagerie hypothalamo-hypophysaire en urgence",
+     "t": "imagerie hypothalamo-hypophysaire",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. L'IRM ou le scanner hypothalamo-hypophysaire doit être réalisé en urgence, sans attendre les dosages hormonaux."
@@ -2492,21 +2527,21 @@
     },
     {
      "l": "F",
-     "t": "test de stimulation de GH avant imagerie",
+     "t": "test de stimulation de GH",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Les explorations hormonales dynamiques ne doivent pas précéder ni retarder l'imagerie en urgence."
     },
     {
      "l": "G",
-     "t": "dosage d'IGF-1 avant imagerie",
+     "t": "dosage d'IGF-1",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Le dosage d'IGF-1 appartient à l'évaluation hors urgence du déficit en GH et ne doit pas retarder l'imagerie."
     },
     {
      "l": "H",
-     "t": "cortisol libre urinaire avant imagerie",
+     "t": "cortisol libre urinaire des 24 h",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Cet examen explore un hypercorticisme et n'a pas sa place avant l'imagerie urgente de cette tumeur."
@@ -2554,9 +2589,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [
-    "urgence"
-   ],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -2567,7 +2599,7 @@
   },
   {
    "id": "53-0040",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "53-D03",
    "enonce": "Le diagnostic de craniopharyngiome est confirmé par l'imagerie. Quels éléments doivent faire partie de l'exploration des lignées hypophysaires ? (une ou plusieurs réponses exactes)",
@@ -2602,10 +2634,10 @@
     },
     {
      "l": "E",
-     "t": "cortisol libre urinaire des 24 h",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Cet examen recherche un hypercorticisme et ne remplace pas l'exploration méthodique des différentes lignées hypophysaires."
+     "t": "axe lactotrope",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La lignée lactotrope fait partie des lignées à explorer devant tout déficit hypophysaire."
     }
    ],
    "n_attendu": 0,
@@ -2616,20 +2648,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Un déficit hypophysaire impose d'explorer les lignées thyréotrope, corticotrope, lactotrope et gonadotrope, ainsi que la possibilité d'un diabète insipide. Le dosage ponctuel de GH n'est pas contributif.",
-   "raisonnement": "Le piège est de limiter le bilan à l'hormone de croissance. L'exploration doit être globale, tout en évitant les examens réservés à d'autres situations.",
+   "raisonnement": "Le piège est de limiter le bilan à l'hormone de croissance ou de se fier à un dosage ponctuel de GH. L'exploration doit être globale et porter sur toutes les lignées.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "53-entrainement-claude",
     "n": 16,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "53-0041",

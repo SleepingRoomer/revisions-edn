@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "326",
  "titre": "Cadre réglementaire de la prescription thérapeutique et recommandations pour le bon usage",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -979,7 +979,7 @@
   },
   {
    "id": "326-0016",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prescrivez en médecine générale un traitement chronique, conditionné en boîtes d'un mois, à un patient de 62 ans stable depuis plusieurs années, sans situation particulière. Quelles règles de durée s'appliquent ? (une ou plusieurs réponses exactes)",
@@ -1000,10 +1000,10 @@
     },
     {
      "l": "C",
-     "t": "présentation en pharmacie dans les 3 mois",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Passé 3 mois après la date de prescription, l'ordonnance est caduque."
+     "t": "présentation en pharmacie dans le mois",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'ordonnance doit être présentée dans les 3 mois suivant la date de prescription, sinon elle est caduque."
     },
     {
      "l": "D",
@@ -1028,20 +1028,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Durée prescrite : 1 an maximum. Délivrance : 4 semaines ou 30 jours selon le conditionnement, jusqu'à 3 mois pour un grand conditionnement. Ordonnance caduque si non présentée dans les 3 mois suivant la prescription.",
-   "raisonnement": "Les trois durées de 1 an, 1 mois et 3 mois ne portent pas sur le même objet : prescription, délivrance, présentation. Le conditionnement d'un mois exclut la délivrance sur 3 mois.",
+   "raisonnement": "Les durées de 1 an, 1 mois et 3 mois ne portent pas sur le même objet : prescription, délivrance, présentation. Le conditionnement d'un mois exclut la délivrance sur 3 mois, et le délai de présentation en pharmacie est de 3 mois, pas d'un mois.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "326-apprentissage",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "326-0017",
@@ -1523,7 +1530,7 @@
   },
   {
    "id": "326-0025",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Un patient subit un préjudice après une erreur de posologie figurant sur une ordonnance de ville, non détectée par le pharmacien qui a délivré le traitement. Quelles responsabilités peuvent être engagées ? (une ou plusieurs réponses exactes)",
@@ -1558,10 +1565,10 @@
     },
     {
      "l": "E",
-     "t": "responsabilité pénale réservée au secteur public",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La responsabilité pénale sanctionne une infraction, dans le secteur privé comme public."
+     "t": "responsabilité disciplinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La responsabilité disciplinaire relève de l'Ordre professionnel et sanctionne le non-respect des codes de déontologie, en plus de la réparation civile."
     }
    ],
    "n_attendu": 0,
@@ -1572,24 +1579,31 @@
    },
    "hors_objectifs": null,
    "contexte": "Trois types de responsabilité : civile ou administrative (réparation du préjudice, ville ou hôpital), pénale (infraction, secteur privé ou public) et disciplinaire (Ordre professionnel). L'exécution d'une prescription engage les acteurs en aval, pas seulement le prescripteur.",
-   "raisonnement": "Le piège est de croire le prescripteur seul responsable. Les responsabilités se cumulent le long de la chaîne prescripteur, pharmacien, infirmier.",
+   "raisonnement": "Le piège est de croire le prescripteur seul responsable. Les responsabilités se cumulent le long de la chaîne prescripteur, pharmacien, infirmier, et la réparation civile du préjudice n'exclut pas la responsabilité disciplinaire devant l'Ordre.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "326-apprentissage",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "326-0026",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les indices de mesure du bénéfice d'un traitement, lesquels sont des indices relatifs ? (une ou plusieurs réponses exactes)",
@@ -1617,17 +1631,17 @@
     },
     {
      "l": "D",
-     "t": "différence de risque",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La différence de risque (r1 – r0) est absolue et dépend du risque de base."
+     "t": "réduction relative du risque",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La réduction relative du risque (1 – RR) est un indice relatif, indépendant du risque de base."
     },
     {
      "l": "E",
      "t": "nombre de sujets à traiter",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le nombre de sujets à traiter (1/|DR|) est un indice absolu."
+     "exp": "Faux. Le nombre de sujets à traiter (1/|DR|) est un indice absolu, qui dépend du risque de base."
     }
    ],
    "n_attendu": 0,
@@ -1643,15 +1657,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "326-apprentissage",
     "n": 13,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "326-0027",
@@ -1865,24 +1886,24 @@
   },
   {
    "id": "326-0031",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous êtes médecin hospitalier et complétez votre déclaration publique d'intérêts avant d'intervenir comme formateur. Vous avez réalisé un travail de conseil rémunéré pour une firme pharmaceutique il y a 3 ans. Quelles sont les règles de cette déclaration ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes médecin hospitalier et complétez votre déclaration publique d'intérêts avant d'intervenir comme formateur. Vous avez réalisé un travail de conseil rémunéré pour une firme pharmaceutique il y a 3 ans. Quelle règle s'applique à cette déclaration ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
-     "t": "liens directs avec les entreprises de produits de santé",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les liens directs sont à déclarer."
+     "t": "liens directs uniquement",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La déclaration porte sur les liens directs ou indirects avec les entreprises de produits de santé."
     },
     {
      "l": "B",
-     "t": "liens indirects avec les entreprises de produits de santé",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les liens directs ou indirects sont concernés."
+     "t": "déclaration facultative",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La déclaration publique d'intérêts est une obligation légale depuis la loi du 1er juillet 1998."
     },
     {
      "l": "C",
@@ -1914,20 +1935,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La déclaration publique d'intérêts porte sur les liens directs ou indirects avec les entreprises de produits de santé, actuels et des 5 dernières années. Elle est actualisée, publique, obligatoire depuis la loi du 1er juillet 1998 (L. 5323-4 CSP). Omission ou mensonge : amende de 30 000 €.",
-   "raisonnement": "Le lien datant de 3 ans reste dans la fenêtre de 5 ans. Ne réduisez pas la déclaration aux seuls liens du moment.",
+   "raisonnement": "Le lien datant de 3 ans reste dans la fenêtre de 5 ans. Ne réduisez pas la déclaration aux seuls liens du moment ni aux seuls liens directs, et n'oubliez pas qu'elle est obligatoire et publique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "326-apprentissage",
     "n": 18,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "326-0032",

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "257",
  "titre": "Œdèmes des membres inférieurs localisés ou généralisés",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1129,7 +1129,7 @@
   },
   {
    "id": "257-0018",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes interne en médecine vasculaire. Parmi les mécanismes suivants, lesquels expliquent un œdème localisé ? (une ou plusieurs réponses exactes)",
@@ -1164,10 +1164,10 @@
     },
     {
      "l": "E",
-     "t": "rétention primaire de sodium par le rein",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle caractérise l'insuffisance rénale et donne des œdèmes généralisés."
+     "t": "excès de bradykinine",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il est à l'origine des angio-œdèmes bradykiniques, qui sont des œdèmes localisés."
     }
    ],
    "n_attendu": 0,
@@ -1178,20 +1178,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les œdèmes localisés ont une cause locale : hausse de la pression veineuse, obstacle lymphatique, inflammation avec hyperperméabilité capillaire, ou médicament. Les angio-œdèmes sont liés à un excès d'histamine ou de bradykinine.",
-   "raisonnement": "Séparer les mécanismes locaux des mécanismes généraux (pression oncotique, rétention rénale de sodium).",
+   "raisonnement": "Séparer les mécanismes locaux (veineux, lymphatique, inflammatoire, angio-œdème) des mécanismes généraux comme la baisse de la pression oncotique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "257-apprentissage",
     "n": 4,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0019",
@@ -1462,8 +1469,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous prenez en charge une femme de 74 ans en insuffisance cardiaque globale avec œdèmes. La baisse du débit cardiaque réduit le débit sanguin rénal et active les systèmes antinatriurétiques. Quel système hormonal est principalement stimulé ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous prenez en charge une femme de 74 ans en insuffisance cardiaque globale avec œdèmes. La baisse du débit cardiaque réduit le débit sanguin rénal et active les systèmes antinatriurétiques. Quel système hormonal antinatriurétique est stimulé ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -1472,9 +1478,8 @@
      "système rénine angiotensine aldostérone"
     ],
     "acceptables": [
-     "SRAA",
-     "aldostérone",
-     "rénine angiotensine"
+     "rénine angiotensine",
+     "aldostérone"
     ],
     "numerique": false
    },
@@ -1484,14 +1489,13 @@
     "libelle": "Connaître la physiopathologie des œdèmes généralisés"
    },
    "hors_objectifs": null,
-   "contexte": "Dans l'insuffisance cardiaque, la baisse du débit cardiaque diminue le débit rénal et crée une hypovolémie efficace. Cela stimule les systèmes antinatriurétiques, en premier lieu le SRAA, d'où la réabsorption de sodium et d'eau.",
+   "contexte": "Dans l'insuffisance cardiaque, la baisse du débit cardiaque diminue le débit sanguin rénal et crée une hypovolémie efficace. Cela stimule les systèmes antinatriurétiques, dont le SRAA, d'où la réabsorption de sodium et d'eau.",
    "raisonnement": "Le rein réagit à une hypovolémie efficace en réabsorbant le sodium via le SRAA.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1526,7 +1530,7 @@
      "t": "creux poplité",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Zone non adaptée : la pression doit s'appuyer sur le plan osseux du tibia."
+     "exp": "Faux. Le signe du godet se recherche par pression contre la face interne du tibia."
     },
     {
      "l": "D",
@@ -1540,7 +1544,7 @@
      "t": "face externe de la cuisse",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'œdème déclive se recherche aux membres inférieurs distaux, au contact du tibia."
+     "exp": "Faux. Le signe du godet se recherche par pression contre la face interne du tibia."
     }
    ],
    "n_attendu": 0,
@@ -1557,7 +1561,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1624,10 +1627,10 @@
   },
   {
    "id": "257-0026",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous examinez une femme de 59 ans pour une augmentation de volume de la jambe gauche seule, avec une peau ferme, sensible et rouge. La pression du doigt contre le tibia laisse une empreinte peu profonde. Quels éléments sont en faveur d'un œdème localisé ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous examinez une femme de 59 ans pour une augmentation de volume des membres inférieurs. Parmi les éléments suivants, lesquels sont en faveur d'un œdème localisé ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -1645,10 +1648,10 @@
     },
     {
      "l": "C",
-     "t": "godet peu marqué",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les œdèmes localisés prennent moins bien le godet que ceux de rétention hydrosodée."
+     "t": "aspect blanc et mou",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est l'aspect des œdèmes de rétention hydrosodée, blancs, mous et indolores."
     },
     {
      "l": "D",
@@ -1673,24 +1676,31 @@
    },
    "hors_objectifs": null,
    "contexte": "Les œdèmes de rétention sont bilatéraux, symétriques, blancs, mous, indolores et prennent le godet. Les œdèmes localisés peuvent être unilatéraux, durs, inflammatoires et prennent moins bien le godet.",
-   "raisonnement": "Opposer point par point les signes de la rétention hydrosodée à ceux de l'œdème local, notamment la profondeur du godet.",
+   "raisonnement": "Opposer point par point les signes de la rétention hydrosodée (aspect blanc et mou, marques des chaussettes, prise de poids) à ceux de l'œdème local (asymétrie, aspect dur ou inflammatoire).",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "257-apprentissage",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0027",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous enseignez la sémiologie à un externe. Quels sont les caractères attendus des œdèmes liés à une rétention hydrosodée ? (une ou plusieurs réponses exactes)",
@@ -1711,10 +1721,10 @@
     },
     {
      "l": "C",
-     "t": "déclives",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Ils siègent aux chevilles en orthostatisme ou aux lombes après alitement."
+     "t": "prenant mal le godet",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les œdèmes de rétention hydrosodée prennent le godet ; ce sont les œdèmes localisés qui le prennent moins bien."
     },
     {
      "l": "D",
@@ -1744,15 +1754,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "257-apprentissage",
     "n": 13,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0028",
@@ -1865,7 +1882,7 @@
   },
   {
    "id": "257-0030",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Un patient présente des œdèmes généralisés par rétention hydrosodée. Parmi les anomalies biologiques suivantes, lesquelles sont attendues ? (une ou plusieurs réponses exactes)",
@@ -1879,10 +1896,10 @@
     },
     {
      "l": "B",
-     "t": "baisse de la protidémie",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L'hémodilution abaisse aussi la protidémie."
+     "t": "élévation de la protidémie",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'hémodilution abaisse la protidémie, comme l'hématocrite."
     },
     {
      "l": "C",
@@ -1893,17 +1910,17 @@
     },
     {
      "l": "D",
-     "t": "élévation de l'hématocrite",
+     "t": "épanchements de type exsudat",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Une hémoconcentration signe une déshydratation ou un excès de diurétiques, non une rétention."
+     "exp": "Faux. Les épanchements des séreuses sont des transudats (protéines < 20 g/L)."
     },
     {
      "l": "E",
      "t": "natriurèse supérieure à 100 mmol/j",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'élimination de sodium est inférieure aux apports dans la rétention hydrosodée."
+     "exp": "Faux. La natriurèse est effondrée (< 20 mmol/j) dans la rétention hydrosodée."
     }
    ],
    "n_attendu": 0,
@@ -1919,7 +1936,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -1929,7 +1946,15 @@
     "serie": "257-apprentissage",
     "n": 16,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0031",
@@ -2016,7 +2041,7 @@
      "t": "balance sodée plus positive que la balance hydrique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Cela conduirait à une natrémie élevée ou normale."
+     "exp": "Faux. L'hyponatrémie suppose une balance hydrique plus positive que la balance sodée."
     },
     {
      "l": "C",
@@ -2054,7 +2079,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2263,7 +2287,7 @@
   },
   {
    "id": "257-0036",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous débutez un traitement par furosémide chez un homme de 79 ans, diabétique, présentant des œdèmes généralisés. Quels éléments de surveillance prévoyez-vous ? (une ou plusieurs réponses exactes)",
@@ -2291,10 +2315,10 @@
     },
     {
      "l": "D",
-     "t": "calcémie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle ne fait pas partie de la surveillance de tolérance citée (urée, créatinine, kaliémie, natrémie, hématocrite, protidémie)."
+     "t": "créatininémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Avec l'urée, elle dépiste une insuffisance rénale aiguë fonctionnelle induite par le diurétique."
     },
     {
      "l": "E",
@@ -2317,15 +2341,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "257-apprentissage",
     "n": 23,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0037",
@@ -2367,7 +2398,7 @@
      "t": "hydrochlorothiazide",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Aucune contre-indication rénale sévère n'est citée pour ce thiazidique, utilisé en synergie avec l'anse."
+     "exp": "Faux. Le thiazidique s'utilise en synergie avec un diurétique de l'anse ; la contre-indication en cas d'insuffisance rénale sévère concerne la spironolactone et l'amiloride."
     }
    ],
    "n_attendu": 2,
@@ -2378,13 +2409,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les diurétiques de l'anse (furosémide, bumétanide) sont les plus puissants et leurs doses augmentent avec l'altération de la fonction rénale. Spironolactone et amiloride sont contre-indiqués en cas d'insuffisance rénale sévère.",
-   "raisonnement": "Piège : le risque d'hyperkaliémie des diurétiques distaux contre-indique leur emploi, alors que les diurétiques de l'anse restent la base du traitement.",
+   "raisonnement": "Spironolactone et amiloride sont contre-indiqués en cas d'insuffisance rénale sévère, alors que les diurétiques de l'anse restent utilisés à doses croissantes.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -2461,24 +2491,24 @@
   },
   {
    "id": "257-0039",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous examinez Mme T., 59 ans, venue consulter pour un gonflement des deux jambes évoluant depuis un mois. Parmi les éléments suivants, lesquels orientent vers des œdèmes de rétention hydrosodée ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "œdèmes bilatéraux et symétriques",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La rétention hydrosodée donne des œdèmes généralisés, bilatéraux et symétriques, alors que les œdèmes localisés sont parfois unilatéraux ou asymétriques."
+     "t": "œdèmes asymétriques",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'asymétrie oriente vers un œdème localisé ; la rétention hydrosodée donne des œdèmes bilatéraux et symétriques."
     },
     {
      "l": "B",
-     "t": "aspect blanc, mou et indolore",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. C'est l'aspect typique de l'œdème de rétention, par opposition à l'œdème localisé inflammatoire, dur ou douloureux."
+     "t": "godet peu marqué",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les œdèmes localisés prennent moins bien le godet ; les œdèmes de rétention hydrosodée le prennent."
     },
     {
      "l": "C",
@@ -2510,20 +2540,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les œdèmes de rétention hydrosodée sont bilatéraux, symétriques, déclives, blancs, mous, indolores et prennent le godet. Ils s'accompagnent d'une prise de poids. Les œdèmes localisés peuvent être unilatéraux, inflammatoires ou durs, avec des signes veineux associés.",
-   "raisonnement": "Il faut raisonner en deux colonnes : généralisé contre localisé. Les signes de maladie veineuse (dermite ocre) et l'aspect dur ou cartonné reviennent aux œdèmes localisés et constituent les pièges.",
+   "raisonnement": "Il faut raisonner en deux colonnes : généralisé contre localisé. Ici, seule la déclivité (sillon rétromalléolaire effacé debout) revient à la rétention hydrosodée ; l'asymétrie, le godet peu marqué, la dermite ocre et l'aspect cartonné appartiennent aux œdèmes localisés et constituent les pièges.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "257-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0040",
@@ -2678,7 +2715,7 @@
      "t": "cirrhose décompensée",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle suppose une ascite, une intoxication éthylique ou une hépatopathie connue, absentes ici ; la turgescence jugulaire n'est pas un signe hépatique."
+     "exp": "Faux. Aucun argument hépatique (ascite, intoxication éthylique, hépatite connue) ; turgescence jugulaire et reflux hépato-jugulaire orientent vers le cœur."
     },
     {
      "l": "C",
@@ -2710,13 +2747,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Devant des œdèmes généralisés, on cherche l'organe responsable : cœur, foie, rein ou hypoalbuminémie. L'origine cardiaque se reconnaît à la turgescence jugulaire, au reflux hépato-jugulaire, à la dyspnée et aux facteurs de risque cardiovasculaires.",
-   "raisonnement": "Le patient cumule plusieurs arguments cardiaques. Le diabète ou l'âge sont des détails non discriminants : ne pas évoquer une cause rénale sans protéinurie ni HTA.",
+   "raisonnement": "Le patient cumule plusieurs arguments cardiaques (turgescence jugulaire, reflux hépato-jugulaire, dyspnée d'effort, antécédent d'infarctus). Le diabète et l'âge ne sont pas discriminants ; la pression artérielle et la créatininémie normales n'orientent pas vers le rein.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -2727,7 +2763,7 @@
   },
   {
    "id": "257-0043",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "257-D01",
    "enonce": "Vous suspectez une insuffisance cardiaque. Quels examens complémentaires d'orientation prescrivez-vous ? (une ou plusieurs réponses exactes)",
@@ -2762,10 +2798,10 @@
     },
     {
      "l": "E",
-     "t": "TDM thoraco-abdomino-pelvienne",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle est réservée à la recherche d'un obstacle néoplasique lymphatique ou veineux, non à l'orientation cardiaque."
+     "t": "radiographie thoracique",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie du bilan d'orientation cardiaque et recherche une surcharge alvéolaire."
     }
    ],
    "n_attendu": 0,
@@ -2781,15 +2817,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "257-entrainement-claude",
     "n": 6,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0044",
@@ -3085,7 +3128,7 @@
   },
   {
    "id": "257-0048",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "257-D02",
    "enonce": "Vous évoquez une cause rénale. Quels examens complémentaires prescrivez-vous en première intention pour l'explorer ? (une ou plusieurs réponses exactes)",
@@ -3113,17 +3156,17 @@
     },
     {
      "l": "D",
-     "t": "dosage du NT-proBNP",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il oriente vers une cause cardiaque, qu'aucun signe clinique ne suggère ici."
+     "t": "sédiment urinaire",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Il complète l'analyse urinaire du bilan d'orientation rénale, à la recherche d'une hématurie."
     },
     {
      "l": "E",
-     "t": "TP et facteur V",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Ils explorent la fonction hépatique, utiles pour une cause hépatique, non pour confirmer l'atteinte rénale."
+     "t": "protidémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Elle fait partie du bilan d'orientation rénale, avec l'albuminémie."
     }
    ],
    "n_attendu": 0,
@@ -3134,20 +3177,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pour une orientation rénale, le bilan comprend la créatininémie avec estimation du DFG, la protéinurie (bandelette puis dosage), le sédiment urinaire, la protidémie et l'albuminémie.",
-   "raisonnement": "Chaque organe a son bilan : BNP pour le cœur, TP et facteur V pour le foie, créatinine, protéinurie et albumine pour le rein. Il faut choisir les examens de l'organe suspecté.",
+   "raisonnement": "Le bilan rénal de première intention associe la fonction rénale (créatinine, DFG), l'analyse urinaire (dosage de la protéinurie, sédiment) et le retentissement protidique (protidémie, albuminémie). Les examens cardiaques (BNP) ou hépatiques (TP, facteur V) ne répondent pas à l'hypothèse rénale.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "257-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0049",
@@ -3217,31 +3267,31 @@
   },
   {
    "id": "257-0050",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "257-D02",
    "enonce": "Le furosémide oral est débuté avec un régime désodé. Après une semaine, le poids est inchangé. L'ionogramme urinaire montre une natriurèse basse, avec un rapport Na/K urinaire inférieur à 1. Quelles mesures prenez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "augmentation de la dose de diurétique de l'anse",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une natriurèse basse sous traitement traduit un traitement inefficace ; augmenter la dose est une réponse."
+     "t": "perfusion d'albumine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L'albumine a des indications très limitées, comme la ponction d'ascite de la cirrhose ; une natriurèse basse appelle à renforcer le traitement diurétique."
     },
     {
      "l": "B",
      "t": "association d'un diurétique distal",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Les diurétiques distaux ont une synergie natriurétique avec les diurétiques de l'anse ; la fonction rénale est normale ici."
+     "exp": "Vrai. Une natriurèse basse traduit un traitement inefficace ; les diurétiques distaux ont une synergie natriurétique avec les diurétiques de l'anse, et la fonction rénale est normale ici."
     },
     {
      "l": "C",
-     "t": "vérification de l'observance",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une natriurèse basse peut traduire une prise irrégulière du traitement."
+     "t": "arrêt du diurétique de l'anse",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une natriurèse basse traduit un traitement inefficace : on augmente la dose du diurétique de l'anse au lieu de l'arrêter."
     },
     {
      "l": "D",
@@ -3266,22 +3316,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Sans perte de poids sous diurétique, on réalise un ionogramme urinaire. Si la natriurèse est basse (Na/K urinaire < 1), le traitement est inefficace : on augmente la dose, on associe un diurétique distal et on vérifie l'observance. Si la natriurèse est rétablie, des apports sodés persistent.",
-   "raisonnement": "Interpréter la natriurèse : basse, le problème est le diurétique ou son observance ; normale, c'est l'apport en sel. Le piège est de confondre les deux situations.",
+   "raisonnement": "Interpréter la natriurèse : basse, le traitement diurétique est inefficace et doit être renforcé ; normale, c'est l'apport en sel. Les pièges sont de confondre les deux situations, d'arrêter le diurétique ou de recourir à l'albumine, dont les indications sont très limitées.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [
-    "dose_seuil"
-   ],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "257-entrainement-claude",
     "n": 13,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "257-0051",
@@ -3616,7 +3671,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous accueillez aux urgences un homme de 60 ans fébrile à 39 °C avec frissons. La jambe droite est rouge, tendue et douloureuse, avec une adénopathie inguinale et un intertrigo interorteils. Quel est le diagnostic le plus probable ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -3625,8 +3679,7 @@
      "dermohypodermite bactérienne"
     ],
     "acceptables": [
-     "dermohypodermite",
-     "grosse jambe rouge aiguë"
+     "dermohypodermite"
     ],
     "numerique": false
    },
@@ -3637,13 +3690,12 @@
    },
    "hors_objectifs": null,
    "contexte": "L'érysipèle est une dermohypodermite bactérienne : fièvre, frissons, placard rouge douloureux (grosse jambe rouge aiguë) et adénopathie. On recherche la porte d'entrée : plaie, piqûre, morsure, intertrigo interorteils.",
-   "raisonnement": "L'association du placard inflammatoire, de la fièvre et de la porte d'entrée oriente vers un œdème localisé inflammatoire.",
+   "raisonnement": "Fièvre, frissons, placard rouge douloureux, adénopathie et porte d'entrée (intertrigo interorteils) : tableau d'érysipèle, œdème localisé inflammatoire.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {

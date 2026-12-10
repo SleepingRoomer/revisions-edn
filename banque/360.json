@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "360",
  "titre": "Pneumothorax",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1132,17 +1132,18 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "360-apprentissage",
+    "serie": "360-apprentissage-retiree",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "360-0018",
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez en consultation une femme de 58 ans, asymptomatique. Une radiographie de thorax réalisée avant une intervention programmée découvre un épanchement pleural de faible abondance. Quelle est l'attitude adaptée à ce stade ? (une seule réponse exacte)",
+   "enonce": "Vous recevez en consultation une femme de 58 ans, asymptomatique. Une radiographie de thorax réalisée avant une intervention programmée découvre un épanchement pleural liquidien de faible abondance. Quelle est l'attitude adaptée à ce stade ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -1156,7 +1157,7 @@
      "t": "surveillance clinique simple",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Un épanchement pleural n'est jamais physiologique : il doit être exploré, même s'il est de faible abondance et asymptomatique."
+     "exp": "Faux. Tout épanchement pleural est pathologique et doit être exploré, même s'il est de faible abondance et asymptomatique."
     },
     {
      "l": "C",
@@ -1194,7 +1195,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1205,7 +1205,7 @@
   },
   {
    "id": "360-0019",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les caractéristiques suivantes de l'espace pleural normal, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
@@ -1222,7 +1222,7 @@
      "t": "pression négative",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Cette pression négative (« vide pleural ») maintient le poumon expandu."
+     "exp": "Vrai. La pression pleurale est négative : c'est le « vide pleural »."
     },
     {
      "l": "C",
@@ -1240,10 +1240,10 @@
     },
     {
      "l": "E",
-     "t": "contenu gazeux physiologique",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'espace pleural est virtuel ; la présence d'air y est pathologique (pneumothorax)."
+     "t": "maintien du poumon en expansion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le vide pleural maintient le poumon expandu ; lors d'une brèche de la plèvre viscérale, le poumon se rétracte par son élasticité."
     }
    ],
    "n_attendu": 0,
@@ -1254,20 +1254,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'espace pleural est une cavité virtuelle située entre la plèvre pariétale et la plèvre viscérale (scissures comprises). Sa pression est négative (« vide pleural ») et maintient le poumon expandu. Une brèche de la plèvre viscérale aspire l'air et le poumon se rétracte par son élasticité.",
-   "raisonnement": "Il faut connaître l'état normal pour comprendre le pneumothorax : cavité virtuelle, pression négative, entre les deux plèvres. La pression positive n'apparaît que dans le pneumothorax compressif.",
+   "raisonnement": "Il faut connaître l'état normal pour comprendre le pneumothorax : cavité virtuelle, pression négative qui maintient le poumon expandu, entre les deux plèvres. La pression positive n'apparaît que dans le pneumothorax compressif.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-apprentissage",
     "n": 4,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "360-0020",
@@ -1403,7 +1410,7 @@
   },
   {
    "id": "360-0022",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous examinez un patient présentant un pneumothorax complet de l'hémithorax gauche. Parmi les signes d'examen physique suivants, lesquels sont attendus ? (une ou plusieurs réponses exactes)",
@@ -1424,10 +1431,10 @@
     },
     {
      "l": "C",
-     "t": "murmure vésiculaire aboli",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le murmure vésiculaire est diminué ou aboli à l'auscultation."
+     "t": "hémithorax gauche rétracté",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. À l'inspection, l'hémithorax atteint est distendu et peu mobile, et non rétracté."
     },
     {
      "l": "D",
@@ -1452,20 +1459,27 @@
    },
    "hors_objectifs": null,
    "contexte": "À l'examen d'un pneumothorax, l'hémithorax atteint est distendu et peu mobile. Les vibrations vocales sont diminuées ou abolies, la percussion montre un tympanisme franc et le murmure vésiculaire est diminué ou aboli. L'imagerie thoracique reste indispensable.",
-   "raisonnement": "Le pneumothorax associe tympanisme et abolition des transmissions (vibrations, murmure). La matité oriente vers un épanchement liquidien.",
+   "raisonnement": "Le pneumothorax associe un hémithorax distendu, un tympanisme et l'abolition des transmissions (vibrations, murmure). La matité oriente vers un épanchement liquidien.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-apprentissage",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "360-0023",
@@ -1707,7 +1721,7 @@
   },
   {
    "id": "360-0027",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes interne aux urgences et revoyez la place du scanner thoracique devant un pneumothorax. Parmi les situations suivantes, lesquelles justifient un scanner thoracique ? (une ou plusieurs réponses exactes)",
@@ -1742,10 +1756,10 @@
     },
     {
      "l": "E",
-     "t": "contrôle après exsufflation",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Après ponction ou drainage, le contrôle est une radiographie de thorax."
+     "t": "clinique évocatrice avec radiographie normale",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. En cas de doute, notamment une clinique évocatrice avec une radiographie normale, le scanner confirme le diagnostic."
     }
    ],
    "n_attendu": 0,
@@ -1756,20 +1770,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le scanner thoracique n'est pas systématique et jamais de première intention. Il est utile en cas de doute (clinique évocatrice et radiographie normale, doute avec une bulle), pour guider le drainage d'un décollement partiel et en cas de récidive. Il est indispensable pour un pneumothorax traumatique, le bilan d'un pneumothorax secondaire et avant symphyse chirurgicale.",
-   "raisonnement": "Le scanner répond à des indications précises (doute, traumatisme, terrain pathologique, chirurgie). Un premier épisode typique et le contrôle après geste relèvent de la radiographie.",
+   "raisonnement": "Le scanner répond à des indications précises (doute diagnostique, traumatisme, terrain pathologique, chirurgie). Un premier épisode typique relève de la radiographie seule.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-apprentissage",
     "n": 12,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "360-0028",
@@ -1842,7 +1863,7 @@
      "t": "niveau hydro-aérique horizontal",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il traduit un épanchement liquidien associé (hydropneumothorax), absent d'un pneumothorax simple."
+     "exp": "Faux. Il traduit un épanchement liquidien associé (hydropneumothorax), qui ne fait pas partie de la description de ce cliché."
     },
     {
      "l": "E",
@@ -1866,7 +1887,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1917,7 +1937,7 @@
   },
   {
    "id": "360-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Un homme de 30 ans est amené pour une douleur thoracique brutale. Voici sa radiographie de face, debout, en inspiration : pneumothorax complet droit. Quels éléments radiologiques attendez-vous ? (une ou plusieurs réponses exactes)",
@@ -1945,17 +1965,17 @@
     },
     {
      "l": "D",
-     "t": "décollement limité à l'apex",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Dans le pneumothorax complet, le décollement s'étend sur toute la hauteur."
+     "t": "décollement sur toute la hauteur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le pneumothorax complet se définit par un décollement sur toute la hauteur de l'hémithorax."
     },
     {
      "l": "E",
-     "t": "poumon au contact de la paroi en axillaire",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Cela caractérise un pneumothorax partiel, alors que le poumon est ici décollé de la paroi."
+     "t": "poumon rétracté sur son hile",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Dans le pneumothorax complet, le poumon se rétracte autour du hile en un moignon."
     }
    ],
    "n_attendu": 0,
@@ -1966,13 +1986,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le pneumothorax complet associe un décollement sur toute la hauteur et une rétraction du poumon autour du hile. On observe un abaissement de la coupole, un élargissement des espaces intercostaux et un hémithorax hyperclair sans trame. Une petite réaction liquidienne est possible.",
-   "raisonnement": "Les signes du pneumothorax complet traduisent la perte de volume pulmonaire et l'air occupant l'hémithorax. Le contact du poumon avec la paroi en axillaire ou un décollement apical orientent vers un pneumothorax partiel.",
+   "raisonnement": "Les signes du pneumothorax complet traduisent la perte de volume pulmonaire, rétracté sur son hile, et l'air qui occupe l'hémithorax sur toute sa hauteur.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1980,18 +1999,24 @@
     "n": 17,
     "redacteur": "claude-sonnet-5-5"
    },
-   "images": [
-    {
-     "item": "334",
-     "ref": "O3"
-    }
-   ],
    "historique": [
     {
      "v": 1,
      "date": "2026-12-09",
      "motif": "image",
      "note": "Forme : image libre ajoutée (O3 de la fiche 334) ; énoncé adapté pour s'appuyer sur elle."
+    },
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ],
+   "images": [
+    {
+     "item": "334",
+     "ref": "O3"
     }
    ]
   },
@@ -2249,7 +2274,7 @@
   },
   {
    "id": "360-0036",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les éléments suivants, lesquels sont des éléments de gravité d'un pneumothorax ? (une ou plusieurs réponses exactes)",
@@ -2263,17 +2288,17 @@
     },
     {
      "l": "B",
-     "t": "cyanose",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Elle traduit une désaturation et une détresse respiratoire."
+     "t": "douleur thoracique intense",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La douleur n'est pas un signe de gravité. La gravité repose sur la détresse respiratoire, le retentissement hémodynamique et neurologique, et le terrain."
     },
     {
      "l": "C",
-     "t": "survenue sous ventilation mécanique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. C'est un terrain de gravité, invasive ou non."
+     "t": "décollement de grande abondance",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La gravité n'est pas corrélée à l'abondance : le pneumothorax grave est un diagnostic clinique, quelle que soit la taille du décollement."
     },
     {
      "l": "D",
@@ -2297,21 +2322,28 @@
     "libelle": "Connaître les éléments du diagnostic de gravité d'un pneumothorax"
    },
    "hors_objectifs": null,
-   "contexte": "Le pneumothorax grave est un diagnostic clinique, quelle que soit la taille du décollement. Les signes de gravité sont respiratoires (détresse, désaturation, FR > 30/min, cyanose, balancement thoraco-abdominal), hémodynamiques, neurologiques, et liés au terrain (insuffisance respiratoire chronique, ventilation mécanique, bilatéralité, poumon unique).",
-   "raisonnement": "Il faut séparer les signes de diagnostic positif (toux sèche, tympanisme), qui ne renseignent pas sur la tolérance, des signes de détresse et du terrain.",
+   "contexte": "Le pneumothorax grave est un diagnostic clinique, quelle que soit la taille du décollement. Les signes de gravité sont respiratoires (détresse, désaturation, FR > 30/min, cyanose, balancement thoraco-abdominal), hémodynamiques, neurologiques, et liés au terrain (insuffisance respiratoire chronique, ventilation mécanique, bilatéralité, poumon unique). La douleur n'est pas un signe de gravité.",
+   "raisonnement": "Il faut séparer les signes de diagnostic positif (toux sèche, tympanisme) et les éléments sans valeur de gravité (douleur, taille du décollement) des signes de détresse respiratoire et du terrain.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-apprentissage",
     "n": 22,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "360-0037",
@@ -2430,7 +2462,7 @@
    },
    "hors_objectifs": null,
    "contexte": "La tamponnade gazeuse se manifeste par une défaillance cardiaque droite (turgescence jugulaire), une hypotension (PAS < 90 mmHg), une FC > 120/min, des troubles du rythme, un état de choc. La douleur n'est pas un signe de gravité et la gravité n'est pas corrélée à l'abondance.",
-   "raisonnement": "Le piège est de retenir la douleur intense et la grande taille du pneumothorax, qui ne sont pas des signes de gravité. Seuls les signes hémodynamiques et respiratoires comptent.",
+   "raisonnement": "Le piège est de retenir la douleur intense et la grande taille du pneumothorax, qui ne sont pas des signes de gravité. La gravité est clinique : ici, ce sont les signes hémodynamiques de tamponnade gazeuse.",
    "remarque": "",
    "src": [
     "S1"
@@ -2484,10 +2516,11 @@
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
-    "serie": "360-apprentissage",
+    "serie": "360-apprentissage-retiree",
     "n": 25,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "retiree": true
   },
   {
    "id": "360-0040",
@@ -2557,17 +2590,17 @@
   },
   {
    "id": "360-0041",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous devez décompresser en urgence un homme de 40 ans présentant une tamponnade gazeuse avec mauvaise tolérance hémodynamique. Quelles sont les caractéristiques du geste à réaliser ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "cathéter de gros calibre",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La ponction en urgence se fait avec un cathéter de gros calibre."
+     "t": "cathéter de fin calibre",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La ponction en grande urgence se fait avec un cathéter de gros calibre."
     },
     {
      "l": "B",
@@ -2606,20 +2639,27 @@
    },
    "hors_objectifs": null,
    "contexte": "En grande urgence, la ponction se fait en asepsie chirurgicale avec un cathéter de gros calibre, par voie antérieure, au 2e espace intercostal sur la ligne médioclaviculaire, au ras du bord supérieur de la côte inférieure (le pédicule vasculo-nerveux longe le bord inférieur de la côte supérieure). Le succès se confirme par le « pchit » et l'amélioration clinique immédiate.",
-   "raisonnement": "Le geste n'est pas retardé : en détresse, on n'attend pas le bilan d'hémostase. Le piège sur le trajet est de longer la mauvaise côte.",
+   "raisonnement": "Le geste n'est pas retardé : en détresse, on n'attend pas le bilan d'hémostase. La ponction utilise un cathéter de gros calibre, et le piège sur le trajet est de longer la mauvaise côte.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-apprentissage",
     "n": 27,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "360-0042",
@@ -2825,19 +2865,20 @@
   },
   {
    "id": "360-0045",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Quelle est la seule mesure non chirurgicale qui réduit le risque de récidive d'un pneumothorax ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "arrêt du tabac",
      "l'arrêt du tabac",
      "arrêt du tabac et du cannabis",
+     "arrêt du tabagisme",
      "sevrage tabagique",
-     "le sevrage tabagique"
+     "le sevrage tabagique",
+     "sevrage tabagique et cannabique"
     ],
     "acceptables": [],
     "numerique": false
@@ -2854,15 +2895,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-apprentissage",
     "n": 31,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "360-0046",
@@ -3168,7 +3216,7 @@
   },
   {
    "id": "360-0051",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": null,
    "enonce": "Vous interprétez la radiographie de thorax de face, debout, en inspiration, d'un patient dyspnéique : elle montre une hyperclarté sans trame vasculaire de l'hémithorax gauche. Vous recherchez des signes de pneumothorax sous tension. Quels sont les 3 signes radiologiques attendus ?",
@@ -3196,17 +3244,17 @@
     },
     {
      "l": "D",
-     "t": "ascension de la coupole homolatérale",
+     "t": "niveau hydro-aérique horizontal",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Dans le pneumothorax sous tension, la coupole homolatérale est aplatie ou abaissée, non ascensionnée."
+     "exp": "Faux. Un niveau hydro-aérique horizontal traduit un épanchement liquidien associé (hydropneumothorax), et non un signe de tension."
     },
     {
      "l": "E",
-     "t": "attraction du médiastin du côté atteint",
+     "t": "emphysème sous-cutané",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le médiastin est refoulé du côté opposé, et non attiré vers le côté du pneumothorax."
+     "exp": "Faux. L'emphysème sous-cutané est un signe indirect de pneumothorax, et non un signe de tension."
     }
    ],
    "n_attendu": 3,
@@ -3217,20 +3265,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les signes radiologiques de pneumothorax sous tension sont la rétraction du parenchyme sur son hile, l'aplatissement de la coupole homolatérale et le refoulement du médiastin du côté opposé. La gravité reste cependant clinique.",
-   "raisonnement": "Les distracteurs inversent le sens de la coupole et du médiastin : il suffit de se rappeler que l'hyperpression repousse les structures loin du côté atteint.",
+   "raisonnement": "Il faut connaître les trois signes radiologiques de tension et les distinguer des signes indirects (emphysème sous-cutané) ou d'un épanchement liquidien associé (niveau hydro-aérique). La gravité reste clinique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-entrainement-claude",
     "n": 4,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "360-0052",
@@ -3300,10 +3355,10 @@
   },
   {
    "id": "360-0053",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "360-D01",
-   "enonce": "La radiographie de thorax de face, debout, en inspiration, montre un décollement partiel apical droit sur un poumon emphysémateux. Parmi les éléments suivants, lesquels témoignent de la gravité de ce pneumothorax ? (une ou plusieurs réponses exactes)",
+   "enonce": "La radiographie de thorax de face, debout, en inspiration, montre un décollement partiel apical droit sur un poumon emphysémateux. Quelques minutes plus tard, le patient devient cyanosé, avec un balancement thoraco-abdominal. Parmi les éléments suivants, lesquels témoignent de la gravité de ce pneumothorax ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3328,17 +3383,17 @@
     },
     {
      "l": "D",
-     "t": "douleur thoracique brutale",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La douleur n'est pas un signe de gravité."
+     "t": "cyanose",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La cyanose est un signe de détresse respiratoire aiguë."
     },
     {
      "l": "E",
-     "t": "décollement partiel à la radiographie",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La gravité n'est pas corrélée à l'abondance, et la radiographie seule ne permet pas de juger de la gravité."
+     "t": "balancement thoraco-abdominal",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. C'est un signe de lutte, donc de détresse respiratoire aiguë."
     }
    ],
    "n_attendu": 0,
@@ -3348,21 +3403,28 @@
     "libelle": "Connaître les éléments du diagnostic de gravité d'un pneumothorax"
    },
    "hors_objectifs": null,
-   "contexte": "La gravité du pneumothorax est clinique, quelle que soit la taille du décollement. Elle repose sur la détresse respiratoire (FR > 30/min, désaturation, cyanose), le retentissement hémodynamique et le terrain (insuffisance respiratoire chronique, ventilation mécanique, bilatéralité, poumon unique).",
-   "raisonnement": "Un petit pneumothorax peut être grave chez l'insuffisant respiratoire : il ne faut pas être rassuré par la taille radiologique. La douleur, bien que bruyante, ne fait pas partie des critères de gravité.",
+   "contexte": "La gravité du pneumothorax est clinique, quelle que soit la taille du décollement. Elle repose sur la détresse respiratoire (FR > 30/min, désaturation, cyanose, signes de lutte comme le balancement thoraco-abdominal), le retentissement hémodynamique et le terrain (insuffisance respiratoire chronique, ventilation mécanique, bilatéralité, poumon unique).",
+   "raisonnement": "Un petit pneumothorax peut être grave chez l'insuffisant respiratoire : il ne faut pas être rassuré par la taille radiologique. Il faut relever chaque signe de détresse respiratoire et le terrain, qui suffisent à affirmer la gravité.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-entrainement-claude",
     "n": 6,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "360-0054",
@@ -3676,7 +3738,7 @@
   },
   {
    "id": "360-0058",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "360-D02",
    "enonce": "La radiographie montre un décollement du poumon sur toute la hauteur, mesuré à 3 cm en ligne axillaire, sans niveau liquide ni refoulement du médiastin. L'état clinique reste stable (SpO2 98 %, FR 16/min). Quelles prises en charge sont recevables ? (une ou plusieurs réponses exactes)",
@@ -3686,21 +3748,21 @@
      "t": "exsufflation à la seringue",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Dans le pneumothorax primitif complet de grande abondance bien toléré, l'exsufflation est une option de première intention, ambulatoire possible."
+     "exp": "Vrai. Dans le pneumothorax primitif complet de grande abondance bien toléré, l'exsufflation est une option de première intention, réalisable en ambulatoire."
     },
     {
      "l": "B",
-     "t": "petit drain sur valve antiretour",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le petit drain ambulatoire sur valve antiretour est une option équivalente."
+     "t": "petit drain avec aspiration d'emblée",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le drain est mis en évacuation passive, sans aspiration initiale (douleur, œdème de réexpansion) ; une aspiration douce n'est ajoutée que si le poumon ne se réexpand pas."
     },
     {
      "l": "C",
-     "t": "petit drain en hospitalisation",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. C'est aussi une option ; les techniques sont équivalentes et on préfère la moins invasive."
+     "t": "symphyse pleurale dès ce premier épisode",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La symphyse se discute dès la première récidive, ou d'emblée en cas de forme grave ou à risque, de fuite persistante, de pneumothorax secondaire ou de profession à risque, ce qui n'est pas le cas ici."
     },
     {
      "l": "D",
@@ -3724,21 +3786,28 @@
     "libelle": "Connaître les grands principes de l'exsufflation pleurale et ses indications"
    },
    "hors_objectifs": null,
-   "contexte": "Un pneumothorax complet avec décollement supérieur à 2 cm en axillaire est de grande abondance et doit être évacué. Bien toléré, il relève de l'exsufflation, du petit drain sur valve antiretour ou du petit drain hospitalier : techniques équivalentes, on préfère la moins invasive.",
-   "raisonnement": "Le seuil de 2 cm sépare abstention et évacuation : ici 3 cm, donc évacuation. L'état stable permet de choisir la voie la moins invasive et ambulatoire.",
+   "contexte": "Un pneumothorax complet avec décollement supérieur à 2 cm en axillaire est de grande abondance et doit être évacué. Bien toléré, il relève de l'exsufflation, du petit drain sur valve antiretour ou du petit drain hospitalier, la technique la moins invasive étant préférée. Les drains sont de petit calibre, sans aspiration initiale. La symphyse pleurale se discute dès la récidive, ou d'emblée en cas de forme grave ou à risque, de fuite persistante, de pneumothorax secondaire ou de profession à risque.",
+   "raisonnement": "Le seuil de 2 cm sépare abstention et évacuation : ici 3 cm, donc évacuation. L'état stable permet de choisir le geste le moins invasif, en ambulatoire. Un premier épisode primaire sans gravité ne justifie pas de symphyse.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "360-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "360-0059",
@@ -4078,7 +4147,6 @@
    "type": "TCS",
    "dossier": "360-D04",
    "enonce": "",
-   "propositions": [],
    "n_attendu": 0,
    "tcs": {
     "hypothese": "un pneumothorax cataménial",
@@ -4099,13 +4167,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le pneumothorax cataménial, lié à une endométriose pleurale, survient chez la femme au moment des règles. La récidive est plus fréquente chez la femme.",
-   "raisonnement": "Un début au deuxième jour des règles est un argument en faveur d'un pneumothorax cataménial, mais un seul épisode sans antécédent de récidive n'est pas suffisant pour l'affirmer ; l'hypothèse devient plus probable (+1) sans être certaine.",
+   "raisonnement": "Chez une femme, une survenue au moment des règles doit faire penser à un pneumothorax cataménial (endométriose pleurale). L'hypothèse devient plus probable (+1), sans que cette seule coïncidence permette de l'affirmer.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
@@ -4200,10 +4267,10 @@
   },
   {
    "id": "360-0067",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Un homme de 19 ans consulte pour une douleur thoracique gauche brutale. Vous cherchez un pneumothorax de très faible abondance sur la radiographie de face, debout, en inspiration. Où le signe radiologique est-il visible seulement ? (une seule réponse exacte)",
+   "enonce": "Un homme de 19 ans consulte pour une douleur thoracique gauche brutale. Vous cherchez un pneumothorax de faible abondance sur la radiographie de face, debout, en inspiration. À quel endroit est-il seulement visible ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -4214,10 +4281,10 @@
     },
     {
      "l": "B",
-     "t": "sur toute la hauteur de l'hémithorax",
+     "t": "dans l'hémithorax controlatéral",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Un décollement sur toute la hauteur définit un pneumothorax complet."
+     "exp": "Faux. Le décollement siège du côté atteint ; un pneumothorax de faible abondance n'est visible qu'à l'apex."
     },
     {
      "l": "C",
@@ -4231,7 +4298,7 @@
      "t": "dans le cul-de-sac costodiaphragmatique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Ce n'est pas le siège du décollement de faible abondance ; l'air se collecte d'abord à l'apex sur le cliché debout."
+     "exp": "Faux. Un pneumothorax de faible abondance n'est visible qu'à l'apex."
     },
     {
      "l": "E",
@@ -4254,13 +4321,100 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "360-apprentissage",
     "n": 15,
+    "redacteur": "claude-sonnet-5-5"
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
+  },
+  {
+   "id": "360-0068",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "Un homme de 68 ans, emphysémateux, est amené aux urgences pour une douleur thoracique droite brutale. Il est dyspnéique, sa pression artérielle est à 80/50 mmHg, sa fréquence cardiaque à 130/min, avec une turgescence jugulaire. L'examen montre un tympanisme et une abolition du murmure vésiculaire à droite. Comment nomme-t-on le retentissement du pneumothorax sur les cavités cardiaques, responsable de cette défaillance hémodynamique ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "tamponnade gazeuse",
+     "la tamponnade gazeuse"
+    ],
+    "acceptables": [],
+    "numerique": false
+   },
+   "objectif": {
+    "code": "OIC-360-01",
+    "rang": "A",
+    "libelle": "Connaître la définition du pneumothorax"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un pneumothorax peut retentir sur les cavités cardiaques et entraîner une défaillance hémodynamique : on parle de tamponnade gazeuse. Le pneumothorax suffocant, sous tension, correspond à cette tamponnade gazeuse.",
+   "raisonnement": "Hypotension, tachycardie et turgescence jugulaire traduisent une défaillance hémodynamique liée au retentissement cardiaque du pneumothorax. Ce retentissement porte le nom de tamponnade gazeuse.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "360-apprentissage",
+    "n": 2,
+    "redacteur": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "id": "360-0069",
+   "v": 1,
+   "type": "QROC",
+   "dossier": null,
+   "enonce": "À partir de quel décollement, mesuré sur toute la hauteur en ligne axillaire, un pneumothorax complet bien toléré relève-t-il d'une évacuation ? (réponse attendue : une valeur chiffrée avec son unité)",
+   "propositions": [],
+   "n_attendu": 0,
+   "qroc": {
+    "exactes": [
+     "2 cm",
+     "2 centimètres",
+     "deux centimètres",
+     "plus de 2 cm",
+     "supérieur à 2 cm",
+     "> 2 cm"
+    ],
+    "acceptables": [],
+    "numerique": true
+   },
+   "objectif": {
+    "code": "OIC-360-09",
+    "rang": "A",
+    "libelle": "Connaître les grands principes de l'exsufflation pleurale et ses indications"
+   },
+   "hors_objectifs": null,
+   "contexte": "Un pneumothorax complet de faible abondance (< 2 cm en axillaire) bien toléré ne nécessite aucune évacuation. Au-delà de 2 cm sur toute la hauteur, il est de grande abondance et l'évacuation est indiquée ; l'exsufflation est une option de première intention dans le pneumothorax spontané primaire.",
+   "raisonnement": "Le seuil de 2 cm sur toute la ligne axillaire sépare l'abstention de l'évacuation.",
+   "remarque": "",
+   "src": [
+    "S1"
+   ],
+   "confiance": "non_relue",
+   "prio": [],
+   "usage": "apprentissage",
+   "cree": "2026-12-10",
+   "origine": {
+    "serie": "360-apprentissage",
+    "n": 25,
     "redacteur": "claude-sonnet-5-5"
    }
   }

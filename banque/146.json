@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "146",
  "titre": "Vaccinations",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -1252,7 +1252,7 @@
   },
   {
    "id": "146-0019",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quelles associations entre une intervention et ses caractéristiques sont exactes ? (une ou plusieurs réponses exactes)",
@@ -1266,17 +1266,17 @@
     },
     {
      "l": "B",
-     "t": "sérothérapie — immunité passive, immédiate et transitoire",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La sérothérapie apporte directement des anticorps, avec une défense immédiate mais transitoire."
+     "t": "sérothérapie — immunité passive, différée et durable",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sérothérapie confère bien une immunité passive, mais la défense est immédiate et transitoire."
     },
     {
      "l": "C",
-     "t": "vaccination — objectif d’immunité de groupe",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le seuil d’immunité de groupe correspond au pourcentage de la population immunisée nécessaire pour interrompre la transmission."
+     "t": "vaccination — défense curative d’une infection déjà présente",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vaccination relève de l’immunoprophylaxie. C’est la sérothérapie qui neutralise un agent infectieux déjà présent dans l’organisme."
     },
     {
      "l": "D",
@@ -1300,21 +1300,28 @@
     "libelle": "Connaître la définition (vaccin et sérothérapie), les différents types de vaccins, les principaux objectifs de la vaccination, de primovaccination, rappel et rattrapage"
    },
    "hors_objectifs": null,
-   "contexte": "La vaccination confère une immunité active, différée mais durable, tandis que la sérothérapie confère une immunité passive, immédiate mais transitoire. La vaccination protège l’individu, réduit la transmission et peut permettre d’atteindre l’immunité de groupe. Elle contribue aussi à diminuer la circulation des agents infectieux dans un objectif d’élimination.",
-   "raisonnement": "Le point décisif est l’origine des anticorps : produits par l’organisme après vaccination ou apportés directement par la sérothérapie. Le piège est d’attribuer à la sérothérapie une stimulation immunitaire durable.",
+   "contexte": "La vaccination confère une immunité active, différée mais durable, et relève de l’immunoprophylaxie. La sérothérapie confère une immunité passive, immédiate mais transitoire, et sert à neutraliser un agent infectieux déjà présent dans l’organisme. La vaccination protège l’individu, réduit la transmission et peut permettre d’atteindre l’immunité de groupe.",
+   "raisonnement": "Le point décisif est l’origine des anticorps : produits par l’organisme après vaccination ou apportés directement par la sérothérapie. Il en découlent le délai, la durée de la protection et l’usage, préventif ou curatif. Le piège est d’attribuer à la sérothérapie les propriétés de la vaccination, ou l’inverse.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "146-apprentissage",
     "n": 1,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "146-0020",
@@ -1349,7 +1356,7 @@
      "t": "vaccin à ARNm",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les vaccins à ARNm cités sont dirigés contre le SARS-CoV-2 ; le vaccin actuel contre le zona est recombinant adjuvanté."
+     "exp": "Faux. Les vaccins à ARNm sont des vaccins anti-SARS-CoV-2 ; le vaccin actuel contre le zona est recombinant adjuvanté."
     },
     {
      "l": "E",
@@ -1373,7 +1380,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1384,18 +1390,20 @@
   },
   {
    "id": "146-0021",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous revoyez un adulte qui a achevé sa primovaccination complète contre l’hépatite B selon le calendrier. Il vous demande quand programmer l’injection suivante pour maintenir sa protection. Quelle réponse lui donnez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous revoyez un adulte qui a reçu un schéma complet contre l'hépatite B, premier rappel compris. Il vous demande quand programmer l'injection suivante pour maintenir sa protection. Quelle réponse lui donnez-vous ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "aucun",
      "aucune",
      "aucun rappel",
-     "pas de rappel"
+     "pas de rappel",
+     "aucune injection",
+     "pas d'injection",
+     "aucune nouvelle injection"
     ],
     "acceptables": [],
     "numerique": false
@@ -1406,21 +1414,28 @@
     "libelle": "Connaître la définition (vaccin et sérothérapie), les différents types de vaccins, les principaux objectifs de la vaccination, de primovaccination, rappel et rattrapage"
    },
    "hors_objectifs": null,
-   "contexte": "La primovaccination correspond aux premières injections nécessaires pour obtenir une protection. Le rappel entretient cette protection, tandis que le rattrapage consiste à administrer les doses non réalisées. Pour l’hépatite B, il n’est pas prévu de rappel au-delà de la primovaccination.",
+   "contexte": "La primovaccination correspond aux premières injections nécessaires pour obtenir une protection ; le rappel la maintient ; le rattrapage administre les doses non réalisées. Pour l'hépatite B, il n'y a pas de rappel au-delà du premier.",
    "raisonnement": "Le mot « primovaccination » ne doit pas conduire à programmer automatiquement un rappel d’entretien. La particularité de l’hépatite B doit être restituée sans proposer de nouvelle injection.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "146-apprentissage",
     "n": 3,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "146-0022",
@@ -1664,17 +1679,17 @@
   },
   {
    "id": "146-0026",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Vous recevez un nourrisson de quatre mois pour les vaccins hexavalent et pneumococcique, ainsi que le rotavirus. Les deux premiers sont injectables et le rotavirus est buvable. Quelles modalités d’administration et de conservation retenez-vous ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous recevez un nourrisson de quatre mois pour les vaccins hexavalent et pneumococcique, ainsi que le rotavirus. Quelles modalités d'administration et de conservation retenez-vous ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "réalisation des vaccins injectables le même jour",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Plusieurs vaccins peuvent être administrés le même jour, en utilisant des sites différents."
+     "t": "injection dans le deltoïde",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Avant l’âge de la marche, l’injection se fait dans la face antéro-externe de la cuisse. Le deltoïde est utilisé ensuite."
     },
     {
      "l": "B",
@@ -1685,10 +1700,10 @@
     },
     {
      "l": "C",
-     "t": "sites d’injection distincts d’au moins 2,5 cm",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Les injections simultanées doivent être réalisées sur des sites différents, espacés d’au moins 2,5 cm."
+     "t": "regroupement des injections sur un même site",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Les injections simultanées doivent être réalisées sur des sites différents, espacés d’au moins 2,5 cm."
     },
     {
      "l": "D",
@@ -1712,28 +1727,35 @@
     "libelle": "Vacciner en pratique courante, adulte et enfants : modalités pratiques d'administration des vaccins (voie d'administration, nombre simultané de doses) ; effets indésirables ; rapport bénéfice/risque ; contre-indications ; informations aux parents ; les principaux acteurs pratiquant la vaccination"
    },
    "hors_objectifs": null,
-   "contexte": "Plusieurs vaccins injectables peuvent être administrés le même jour sur des sites distincts, espacés d’au moins 2,5 cm. L’injection intramusculaire se fait à 90°, sans pincer ni aspirer. Le rotavirus s’administre par voie orale et les vaccins se conservent entre 2 et 8 °C.",
-   "raisonnement": "Chaque proposition doit être vérifiée séparément : simultanéité, espacement des sites, technique d’injection, voie propre au rotavirus et température de conservation. Le détail « buvable » oriente vers la voie orale sans dispenser de contrôler les autres modalités.",
+   "contexte": "Plusieurs vaccins injectables peuvent être administrés le même jour sur des sites distincts, espacés d’au moins 2,5 cm. Avant l’âge de la marche, l’injection se fait dans la face antéro-externe de la cuisse, et l’injection intramusculaire se fait à 90°, sans pincer ni aspirer. Le rotavirus s’administre par voie orale et les vaccins se conservent entre 2 et 8 °C.",
+   "raisonnement": "Chaque proposition doit être vérifiée séparément : site d'injection selon l'âge, technique d'injection, espacement des sites, voie propre au rotavirus et température de conservation.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "146-apprentissage",
     "n": 8,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "146-0027",
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez un nourrisson de neuf mois pour sa première dose de ROR. Il présente une rhinopharyngite avec une fièvre peu élevée, sans altération de l’état général. Sa mère demande si la vaccination doit être reportée. Quelle conduite adoptez-vous ? (une seule réponse exacte)",
+   "enonce": "Vous recevez un nourrisson de douze mois pour sa première dose de ROR. Il présente une rhinopharyngite avec une fièvre peu élevée, sans altération de l'état général. Sa mère demande si la vaccination doit être reportée. Quelle conduite adoptez-vous ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -1864,17 +1886,17 @@
   },
   {
    "id": "146-0029",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Au cours d’une même journée, vous vaccinez un nourrisson selon le calendrier, un patient asplénique contre le pneumocoque et un égoutier contre la leptospirose. Quelles associations entre la situation et la logique vaccinale sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "nourrisson — exposition professionnelle au risque infectieux",
+     "t": "nourrisson — population particulièrement exposée",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le nourrisson vacciné selon le calendrier relève de la population générale et d’objectifs de santé publique."
+     "exp": "Faux. Le nourrisson vacciné selon le calendrier relève de la population générale, avec des objectifs de santé publique."
     },
     {
      "l": "B",
@@ -1899,10 +1921,10 @@
     },
     {
      "l": "E",
-     "t": "égoutier — réduction du risque de contage",
+     "t": "égoutier — exposition professionnelle au risque de contage",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La profession d’égoutier expose à la leptospirose ; la vaccination vise à réduire les conséquences de cette exposition."
+     "exp": "Vrai. Les égoutiers font partie de la population particulièrement exposée, ciblée par certains vaccins en raison d'un risque de contage lié à la profession."
     }
    ],
    "n_attendu": 0,
@@ -1918,15 +1940,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "146-apprentissage",
     "n": 11,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "146-0030",
@@ -2104,7 +2133,7 @@
   },
   {
    "id": "146-0033",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous recevez une enfant de huit ans, récemment arrivée en France. Ses parents ne disposent d’aucun carnet et ne peuvent préciser les vaccins reçus. Elle est en bonne santé. Quelle conduite adoptez-vous pour son rattrapage vaccinal ? (une seule réponse exacte)",
@@ -2125,17 +2154,17 @@
     },
     {
      "l": "C",
-     "t": "schéma complet selon l’âge, en considérant l’enfant comme non vaccinée",
+     "t": "schéma complet selon l'âge",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Lorsque le statut vaccinal est inconnu, l’enfant est considérée comme non vaccinée et reçoit un schéma complet adapté à son âge, en respectant les délais minimaux entre les doses."
     },
     {
      "l": "D",
-     "t": "reprise à la dernière dose consignée dans le carnet",
+     "t": "reprise à la dernière dose déclarée par les parents",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Aucune dose n’est documentée de façon fiable ; le statut inconnu conduit à vacciner selon un schéma complet adapté à l’âge."
+     "exp": "Faux. Les parents ne peuvent préciser aucune dose ; un statut inconnu conduit à un schéma complet selon l'âge."
     },
     {
      "l": "E",
@@ -2158,7 +2187,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -2168,7 +2197,15 @@
     "serie": "146-apprentissage",
     "n": 15,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "146-0034",
@@ -2221,13 +2258,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le calendrier 2026 du nourrisson associe hexavalent et pneumocoque à 2, 4 et 11 mois, méningocoque B à 3, 5 et 12 mois, méningocoque ACWY à 6 et 12 mois, et ROR à 12 puis 16–18 mois. Le rotavirus se donne par voie orale. Les enfants nés depuis 2025 ont 13 vaccins obligatoires.",
-   "raisonnement": "Il faut restituer les âges propres à chaque vaccin sans les mélanger. Les pièges sont l’application à tous les nourrissons du schéma renforcé des prématurés et la persistance de l’ancien schéma méningococcique.",
+   "raisonnement": "Il faut restituer les âges propres à chaque vaccin sans les mélanger. Le rotavirus se distingue par sa voie orale et son schéma en 2 ou 3 doses à terminer tôt.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2745,7 +2781,7 @@
   },
   {
    "id": "146-0043",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quels moyens peuvent être utilisés pour contrôler la douleur liée à une injection vaccinale chez le nourrisson ? (une ou plusieurs réponses exactes)",
@@ -2773,10 +2809,10 @@
     },
     {
      "l": "D",
-     "t": "Distraction par chanson ou dessin animé",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La distraction adaptée à l’âge, par exemple une chanson ou un dessin animé, fait partie des moyens de contrôle de la douleur."
+     "t": "Séparation de l’enfant et du parent",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Installer l’enfant sur les genoux du parent fait partie des moyens de distraction qui contribuent au contrôle de la douleur."
     },
     {
      "l": "E",
@@ -2793,21 +2829,28 @@
     "libelle": "Vacciner en pratique courante : connaître les modalités de contrôle de la douleur liée à l'injection vaccinale ; connaître les modalités de notification qu'une vaccination a bien été effectuée ; connaître l'intérêt du carnet de vaccination électronique"
    },
    "hors_objectifs": null,
-   "contexte": "Le contrôle de la douleur associe anesthésie locale par lidocaïne-prilocaïne une heure avant, solution sucrée, allaitement ou biberon pendant l’injection et distraction. L’association de l’anesthésie locale et du saccharose semble plus efficace que chaque moyen utilisé seul chez le nourrisson.",
-   "raisonnement": "Les modalités et surtout le moment d’application font la différence. Le piège est de connaître les moyens sans retenir que l’anesthésique local se pose avant et que l’allaitement se poursuit pendant l’injection.",
+   "contexte": "Le contrôle de la douleur associe anesthésie locale par lidocaïne-prilocaïne une heure avant, solution sucrée, allaitement ou biberon pendant l’injection et distraction, notamment avec l’enfant sur les genoux du parent. L’association de l’anesthésie locale et du saccharose semble plus efficace que chaque moyen utilisé seul chez le nourrisson.",
+   "raisonnement": "Les modalités et surtout le moment d’application font la différence. Le piège est de connaître les moyens sans retenir que l’anesthésique local se pose avant, que l’allaitement se poursuit pendant l’injection et que la distraction passe par la présence du parent.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "146-apprentissage",
     "n": 25,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "146-0044",
@@ -2984,7 +3027,7 @@
   },
   {
    "id": "146-0047",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quels vaccins sont des vaccins vivants atténués ? (une ou plusieurs réponses exactes)",
@@ -2998,17 +3041,17 @@
     },
     {
      "l": "B",
-     "t": "ROR",
+     "t": "rougeole",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Le ROR contient des virus vivants atténués et se fait en deux doses."
+     "exp": "Vrai. Le vaccin contre la rougeole, inclus dans le ROR, est un vaccin vivant atténué."
     },
     {
      "l": "C",
-     "t": "Shingrix",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Shingrix est un vaccin recombinant adjuvanté, donc inerte ; il ne doit pas être classé parmi les vivants atténués."
+     "t": "varicelle",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le vaccin contre la varicelle est un vaccin vivant atténué. Il ne faut pas le confondre avec le vaccin actuel contre le zona, Shingrix, qui est recombinant et inerte."
     },
     {
      "l": "D",
@@ -3019,10 +3062,10 @@
     },
     {
      "l": "E",
-     "t": "hépatite B",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le vaccin contre l’hépatite B appartient aux vaccins inertes."
+     "t": "oreillons",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Le vaccin contre les oreillons, inclus dans le ROR, est un vaccin vivant atténué."
     }
    ],
    "n_attendu": 0,
@@ -3033,20 +3076,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les vaccins vivants atténués contiennent un agent infectieux dont la virulence est atténuée. Ils sont contre-indiqués chez l’immunodéprimé et pendant la grossesse. Les vaccins inertes comprennent notamment les vaccins sous-unitaires, recombinants et polysaccharidiques.",
-   "raisonnement": "Le principal piège est le vaccin actuel contre le zona : son caractère recombinant adjuvanté en fait un vaccin inerte. Le BCG, le ROR et la fièvre jaune appartiennent au groupe des vivants atténués.",
+   "raisonnement": "Il faut reconnaître chaque vaccin vivant atténué : BCG, rougeole, oreillons, rubéole, varicelle et fièvre jaune. Le piège est de soupçonner un vaccin inerte dans la liste, en confondant par exemple le vaccin contre la varicelle avec le vaccin actuel contre le zona, recombinant et donc inerte.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "146-entrainement-claude",
     "n": 2,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "146-0048",
@@ -3223,10 +3273,10 @@
   },
   {
    "id": "146-0051",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRP",
    "dossier": "146-D01",
-   "enonce": "Vous choisissez un rattrapage par DTCaP, selon le schéma applicable à un enfant de 6 ans n’ayant reçu qu’une dose à 2 mois. Quels sont les 3 éléments de ce schéma ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous choisissez un rattrapage par DTCaP, selon le schéma applicable à un enfant de 6 ans n'ayant reçu qu'une dose à 2 mois. Quels sont les 3 éléments de ce schéma ?",
    "propositions": [
     {
      "l": "A",
@@ -3264,7 +3314,7 @@
      "exp": "Faux. Le schéma de rattrapage prévoit une dose à M0, une dose à M8–12, puis un rappel à 11–13 ans."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 3,
    "objectif": {
     "code": "OIC-146-05",
     "rang": "B",
@@ -3277,7 +3327,7 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3287,7 +3337,15 @@
     "serie": "146-entrainement-claude",
     "n": 6,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "146-0052",
@@ -3528,10 +3586,10 @@
   },
   {
    "id": "146-0055",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRP",
    "dossier": "146-D02",
-   "enonce": "Quels sont les 3 vaccins à réaliser ou à programmer pendant cette grossesse ? (une ou plusieurs réponses exactes)",
+   "enonce": "Quels sont les 3 vaccins à réaliser ou à programmer pendant cette grossesse ?",
    "propositions": [
     {
      "l": "A",
@@ -3545,7 +3603,7 @@
      "t": "ROR",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le ROR est un vaccin vivant contre-indiqué pendant la grossesse ; sa mise à jour doit être réalisée après l’accouchement."
+     "exp": "Faux. Le ROR est un vaccin vivant, contre-indiqué pendant la grossesse."
     },
     {
      "l": "C",
@@ -3569,7 +3627,7 @@
      "exp": "Faux. Le vaccin contre la varicelle est vivant et contre-indiqué pendant la grossesse."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 3,
    "objectif": {
     "code": "OIC-146-07",
     "rang": "A",
@@ -3582,15 +3640,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "146-entrainement-claude",
     "n": 10,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "146-0056",
@@ -3731,7 +3796,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": "146-D02",
-   "enonce": "Après l’accouchement, Mme L. reçoit le ROR avant sa sortie de maternité. Quelle durée d’éviction d’une grossesse lui conseillez-vous après cette injection ? (une seule réponse exacte)",
+   "enonce": "Après l'accouchement, Mme L., sans antécédent de varicelle, reçoit le vaccin vivant contre la varicelle avant sa sortie de maternité. Quelle durée d'éviction d'une grossesse lui conseillez-vous après cette injection ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -3752,7 +3817,7 @@
      "t": "4 semaines",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le délai de quatre semaines concerne l’intervalle entre deux vaccins vivants non administrés le même jour, pas la contraception après ROR."
+     "exp": "Faux. Le délai de quatre semaines concerne l'intervalle entre deux vaccins vivants non administrés le même jour, pas l'éviction d'une grossesse."
     },
     {
      "l": "D",
@@ -3777,13 +3842,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les vaccins vivants sont contre-indiqués pendant la grossesse. Après leur administration, une grossesse doit être évitée pendant 2 à 3 mois. L’allaitement, en revanche, ne constitue pas une contre-indication vaccinale.",
-   "raisonnement": "Le ROR vient d’être administré après l’accouchement. Le piège est de confondre le délai de contraception après vaccin vivant avec l’intervalle de quatre semaines entre deux vaccins vivants.",
+   "raisonnement": "Un vaccin vivant vient d'être administré après l'accouchement. Le piège est de confondre le délai d'éviction d'une grossesse avec l'intervalle de quatre semaines entre deux vaccins vivants.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -3951,10 +4015,10 @@
   },
   {
    "id": "146-0061",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRP",
    "dossier": "146-D03",
-   "enonce": "Quels sont les 2 mécanismes respectivement mis en jeu par la vaccination et par l’administration d’immunoglobulines anti-HBs ? (une ou plusieurs réponses exactes)",
+   "enonce": "Quels sont les 2 mécanismes respectivement mis en jeu par la vaccination et par l'administration d'immunoglobulines anti-HBs ?",
    "propositions": [
     {
      "l": "A",
@@ -3992,7 +4056,7 @@
      "exp": "Faux. La sérothérapie apporte directement des anticorps sans stimuler les lymphocytes B du nouveau-né."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 2,
    "objectif": {
     "code": "OIC-146-01",
     "rang": "A",
@@ -4005,15 +4069,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "146-entrainement-claude",
     "n": 16,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "146-0062",

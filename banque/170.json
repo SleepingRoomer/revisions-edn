@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "170",
  "titre": "Paludisme",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -47,7 +47,7 @@
   {
    "id": "170-D03",
    "type": "KFP",
-   "enonce": "Vous êtes médecin aux urgences. Un homme de 46 ans, revenu huit jours plus tôt d’un séjour en Côte d’Ivoire, est amené pour fièvre à 39,8 °C, confusion et prostration. Il n’a pris aucune chimioprophylaxie. La pression artérielle est à 85/50 mmHg et la fréquence respiratoire à 30/min. Le frottis objective P. falciparum avec une parasitémie à 8 %. La créatinine est à 210 µmol/L et la glycémie à 3,1 mmol/L.",
+   "enonce": "Vous êtes médecin aux urgences. Un homme de 46 ans, revenu huit jours plus tôt d'un séjour en Côte d'Ivoire, est amené pour fièvre à 39,8 °C, confusion et prostration. Il n'a pris aucune chimioprophylaxie. La pression artérielle est à 85/50 mmHg et la fréquence respiratoire à 30/min. Le frottis objective P. falciparum avec une parasitémie à 8 %. La créatinine est à 210 µmol/L et la glycémie à 2,0 mmol/L.",
    "questions": [
     "170-0074",
     "170-0075",
@@ -1576,7 +1576,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Quelle publication annuelle détaille les modalités de prévention du paludisme et la chimioprophylaxie adaptée à la destination ? (une seule réponse exacte)",
+   "enonce": "Quelle publication détaille les modalités de prévention du paludisme et la chimioprophylaxie adaptée à la destination ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -1628,7 +1628,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -1837,7 +1836,7 @@
     },
     {
      "l": "D",
-     "t": "recherche de paludisme en urgence",
+     "t": "recherche parasitologique en urgence",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Ni une chimioprophylaxie correctement prise ni une autre infection documentée n’éliminent un paludisme associé."
@@ -1915,7 +1914,7 @@
   },
   {
    "id": "170-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quels signes biologiques orientent vers un accès palustre ? (une ou plusieurs réponses exactes)",
@@ -1936,10 +1935,10 @@
     },
     {
      "l": "C",
-     "t": "LDH diminuées",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les LDH sont augmentées en cas d’hémolyse associée à l’accès palustre."
+     "t": "thrombopénie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La thrombopénie est une anomalie très fréquente au cours de l’accès palustre et doit faire rechercher un séjour en zone d’endémie."
     },
     {
      "l": "D",
@@ -1964,20 +1963,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les signes biologiques d’orientation comprennent une thrombopénie, une anémie et l’absence d’hyperleucocytose. L’hémolyse se traduit par une augmentation des LDH et de la bilirubine libre et par une diminution de l’haptoglobine. L’haptoglobine est l’examen le plus sensible de l’hémolyse.",
-   "raisonnement": "La question porte sur le profil d’hémolyse. Le principal piège est d’inverser le sens de variation de l’haptoglobine ou des LDH.",
+   "raisonnement": "La question porte sur le profil d’hémolyse, associé à la thrombopénie très fréquente. Le principal piège est d’inverser le sens de variation de l’haptoglobine.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-apprentissage",
     "n": 7,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "170-0032",
@@ -2085,7 +2091,7 @@
   },
   {
    "id": "170-0034",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quels terrains exposent à un risque accru d’accès palustre grave ? (une ou plusieurs réponses exactes)",
@@ -2113,10 +2119,10 @@
     },
     {
      "l": "D",
-     "t": "antécédents psychiatriques",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les antécédents psychiatriques constituent une contre-indication à la méfloquine, mais ne figurent pas parmi les terrains à risque d’accès grave."
+     "t": "migrant retournant au pays",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les voyageurs VFR, migrants retournant au pays, sont à haut risque de forme grave."
     },
     {
      "l": "E",
@@ -2133,21 +2139,28 @@
     "libelle": "Identifier un accès palustre grave"
    },
    "hors_objectifs": null,
-   "contexte": "Les terrains à risque d’accès grave comprennent les âges extrêmes, la grossesse, la splénectomie ou l’asplénie fonctionnelle, les comorbidés et l’immunodépression. Les nourrissons et enfants non prémunis ainsi que les voyageurs VFR sont également à risque.",
-   "raisonnement": "Il ne faut pas confondre les terrains à risque d’accès grave avec les effets indésirables ou les contre-indications des antipaludiques utilisés en prophylaxie.",
+   "contexte": "Les terrains à risque d'accès grave comprennent les âges extrêmes, la grossesse, la splénectomie ou l'asplénie fonctionnelle, les comorbidités et l'immunodépression. Les nourrissons et enfants non prémunis ainsi que les voyageurs VFR sont également à risque.",
+   "raisonnement": "Il ne faut pas confondre les terrains à risque d’accès grave avec les effets indésirables des antipaludiques utilisés en prophylaxie. Les migrants retournant au pays font partie des terrains à risque.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-apprentissage",
     "n": 10,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "170-0035",
@@ -2236,7 +2249,7 @@
      "t": "Plasmodium vivax",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. P. vivax est surtout associé aux accès de reviviscence et n’est pas retenu comme espèce responsable d’accès grave dans cette question."
+     "exp": "Faux. P. vivax est associé aux accès de reviviscence ; les formes graves sont dues à P. falciparum et, plus rarement, à P. knowlesi."
     },
     {
      "l": "C",
@@ -2274,7 +2287,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2591,7 +2603,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez une femme de 41 ans pour fièvre persistante au retour d’Amazonie. Un test de diagnostic rapide du paludisme est négatif. La parasitémie est faible et une infection à espèce non falciparum est envisagée. Quelle association d’examens est recommandée pour allier sensibilité, identification de l’espèce et mesure de la parasitémie ? (une seule réponse exacte)",
+   "enonce": "Vous recevez une femme de 41 ans pour fièvre persistante au retour d'Amazonie. Un test de diagnostic rapide du paludisme est négatif. Une infection à espèce non falciparum est envisagée. Quelle stratégie de confirmation est recommandée ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -2623,7 +2635,7 @@
     },
     {
      "l": "E",
-     "t": "goutte épaisse ou recherche d’ADN plasmodial, associée au frottis",
+     "t": "goutte épaisse ou PCR, associée au frottis",
      "statut": "vrai",
      "ok": true,
      "exp": "Vrai. Cette association combine la sensibilité de la goutte épaisse ou de la biologie moléculaire aux apports du frottis : espèce et parasitémie."
@@ -2643,7 +2655,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
@@ -2654,7 +2665,7 @@
   },
   {
    "id": "170-0043",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": null,
    "enonce": "Avant le traitement curatif d’un accès palustre, quels sont les 2 gestes à réaliser ?",
@@ -2675,10 +2686,10 @@
     },
     {
      "l": "C",
-     "t": "identification préalable de l’espèce",
+     "t": "dosage de l'haptoglobine",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’identification de l’espèce guide le choix thérapeutique, mais ne doit pas retarder la prise en charge d’une urgence thérapeutique."
+     "exp": "Faux. L'haptoglobine explore l'hémolyse ; ce n'est pas un préalable au traitement curatif."
     },
     {
      "l": "D",
@@ -2708,15 +2719,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-apprentissage",
     "n": 19,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "170-0044",
@@ -2819,7 +2837,7 @@
      "t": "admission en unité de soins continus",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’unité de soins continus est destinée à l’accès grave ; ce patient nécessite une hospitalisation initiale sans signe de gravité."
+     "exp": "Faux. Aucun signe de gravité n'est décrit : ce patient relève d'une hospitalisation initiale, pas d'une prise en charge en USC."
     },
     {
      "l": "E",
@@ -2959,7 +2977,7 @@
   },
   {
    "id": "170-0048",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous prenez en charge un garçon de 4 ans, hospitalisé pour un accès palustre simple à Plasmodium falciparum. Un traitement oral de première intention est prescrit, sans vomissement initial. Quelles mesures pratiques appliquez-vous avant et pendant ce traitement ? (une ou plusieurs réponses exactes)",
@@ -2987,10 +3005,10 @@
     },
     {
      "l": "D",
-     "t": "électrocardiogramme après trois jours de traitement",
+     "t": "quinine orale en première intention",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’ECG doit être réalisé avant le traitement ; un contrôle tardif ne remplace pas cet examen initial."
+     "exp": "Faux. Dans l'accès simple à P. falciparum, la quinine n'est que de troisième intention ; la première intention repose sur un ACT."
     },
     {
      "l": "E",
@@ -3008,12 +3026,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les comprimés sont écrasés avant 6 ans et toute dose vomie dans l’heure est redonnée. Un ECG est réalisé avant tout antipaludique en raison du risque d’allongement du QT. L’intolérance digestive de l’enfant oriente vers un traitement intraveineux en USC ou en réanimation.",
-   "raisonnement": "L’âge de 4 ans impose l’écrasement des comprimés et l’ECG est systématique avant traitement. La conduite en cas de vomissement précoce doit être connue, tandis que l’absence d’intolérance digestive ne justifie pas la voie intraveineuse.",
+   "raisonnement": "L'âge de 4 ans impose l'écrasement des comprimés et l'ECG est systématique avant traitement. La conduite en cas de vomissement précoce doit être connue ; la quinine n'est pas de première intention et l'absence d'intolérance digestive ne justifie pas la voie intraveineuse.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3023,7 +3041,15 @@
     "serie": "170-apprentissage",
     "n": 24,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "170-0049",
@@ -3093,18 +3119,17 @@
   },
   {
    "id": "170-0050",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Vous suivez en consultation un adulte de 31 ans traité en ambulatoire pour un accès palustre simple. L’apyrexie est obtenue, les vomissements ont disparu et les anomalies biologiques initiales se normalisent. Le traitement est bien toléré. À quels jours faut-il programmer les contrôles parasitologiques ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous suivez en consultation un adulte de 31 ans traité en ambulatoire pour un accès palustre simple. L'apyrexie est obtenue, les vomissements ont disparu et les anomalies biologiques initiales se normalisent. Le traitement est bien toléré. À quels jours faut-il programmer les contrôles parasitologiques ? (réponse attendue en un à cinq mots)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "J3, J7 et J28",
      "J3, J7, J28",
      "J3 J7 J28",
-     "jour 3, jour 7 et jour 28"
+     "jours 3, 7 et 28"
     ],
     "acceptables": [],
     "numerique": false
@@ -3121,15 +3146,22 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-apprentissage",
     "n": 26,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "170-0051",
@@ -3331,7 +3363,7 @@
   },
   {
    "id": "170-0054",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous revoyez en consultation un homme de 52 ans, 18 jours après le début du traitement de première intention d’un accès palustre grave. Le relais oral a été effectué et la parasitémie était négative à J7. Il signale une fatigue et un subictère. Quels examens prescrivez-vous pour rechercher une anémie hémolytique retardée ? (une ou plusieurs réponses exactes)",
@@ -3366,10 +3398,10 @@
     },
     {
      "l": "E",
-     "t": "électrocardiogramme",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L’ECG est réalisé avant traitement puis quotidiennement pendant la prise en charge ; il ne recherche pas une hémolyse retardée."
+     "t": "bilirubine libre",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L’augmentation de la bilirubine libre est un marqueur d’hémolyse, cohérent avec le subictère du patient."
     }
    ],
    "n_attendu": 0,
@@ -3379,28 +3411,35 @@
     "libelle": "Connaître le traitement et les principes de la surveillance d'un accès palustre grave"
    },
    "hors_objectifs": null,
-   "contexte": "Après le traitement initial de référence de l’accès grave, une anémie hémolytique retardée peut survenir 14 à 21 jours plus tard. Sa surveillance repose sur la NFS, l’haptoglobine et les LDH. L’ECG est réalisé avant traitement puis quotidiennement, et la glycémie est particulièrement surveillée sous quinine.",
-   "raisonnement": "Le délai de 18 jours place le patient dans la fenêtre de l’hémolyse retardée. Il faut choisir les examens qui explorent cette complication et écarter ceux destinés à la surveillance cardiaque ou glycémique.",
+   "contexte": "Après le traitement initial de référence de l’accès grave, une anémie hémolytique retardée peut survenir 14 à 21 jours plus tard. Sa surveillance repose sur la NFS, l’haptoglobine et les LDH ; l’hémolyse augmente aussi la bilirubine libre. La glycémie est particulièrement surveillée sous quinine.",
+   "raisonnement": "Le délai de 18 jours place le patient dans la fenêtre de l’hémolyse retardée, et le subictère oriente vers une hémolyse. Il faut choisir les examens qui explorent cette complication et écarter la surveillance glycémique propre à la quinine.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-apprentissage",
     "n": 30,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "170-0055",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
-   "enonce": "Quels sont les moyens les plus efficaces de protection personnelle antivectorielle pour un séjour en zone d’endémie palustre ? (une ou plusieurs réponses exactes)",
+   "enonce": "Quelles recommandations de protection personnelle antivectorielle sont exactes pour un séjour en zone d’endémie palustre ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
@@ -3425,17 +3464,17 @@
     },
     {
      "l": "D",
-     "t": "répulsifs cutanés sur les zones couvertes",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Les répulsifs cutanés doivent être appliqués sur les zones découvertes, et non sur les zones déjà couvertes par les vêtements."
+     "t": "indication pour tout séjour en zone d’endémie",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La protection personnelle antivectorielle est systématiquement recommandée pour tout séjour en zone d’endémie, quel que soit le risque."
     },
     {
      "l": "E",
-     "t": "protection limitée à la journée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La protection est nécessaire dès la tombée de la nuit et pendant toute la nuit, car l’anophèle femelle pique essentiellement la nuit."
+     "t": "protection dès la tombée de la nuit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La protection est nécessaire dès la tombée de la nuit et pendant toute la nuit, car l’anophèle femelle pique essentiellement la nuit."
     }
    ],
    "n_attendu": 0,
@@ -3446,20 +3485,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La protection personnelle antivectorielle est systématiquement recommandée pour tout séjour en zone d’endémie. Elle doit être appliquée dès la tombée de la nuit et pendant toute la nuit. Les moyens les plus efficaces sont la moustiquaire imprégnée, les vêtements couvrants et les répulsifs cutanés sur les zones découvertes.",
-   "raisonnement": "La question porte sur les moyens de protection et leurs modalités. Le site d’application des répulsifs et l’horaire de protection permettent d’écarter les deux propositions incorrectes.",
+   "raisonnement": "La question porte sur les moyens de protection et leurs modalités : indication systématique, horaire nocturne lié au comportement de l’anophèle et site d’application des répulsifs.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-apprentissage",
     "n": 31,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "170-0056",
@@ -3529,14 +3575,16 @@
   },
   {
    "id": "170-0057",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
    "enonce": "Vous préparez le départ d’un enfant de 18 mois pour un séjour en zone d’endémie palustre. Ses parents utiliseront une moustiquaire imprégnée et des vêtements couvrants. Ils souhaitent ajouter un répulsif cutané adapté et demandent quelle fréquence ne pas dépasser. Quel est le nombre maximal d’applications quotidiennes ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
+     "1",
+     "une",
+     "une application",
      "1 application par jour",
      "une application par jour",
      "1 application quotidienne",
@@ -3557,19 +3605,26 @@
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-apprentissage",
     "n": 33,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "170-0058",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Quelles associations entre une chimioprophylaxie et sa durée de poursuite après le retour sont exactes ? (une ou plusieurs réponses exactes)",
@@ -3583,17 +3638,17 @@
     },
     {
      "l": "B",
-     "t": "atovaquone–proguanil – 1 semaine",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. L’atovaquone–proguanil, pris quotidiennement depuis le jour du départ, est poursuivi une semaine après le retour."
+     "t": "atovaquone–proguanil – 3 semaines",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. L’atovaquone–proguanil n’est poursuivi qu’une semaine après le retour ; la durée de trois semaines correspond à la méfloquine."
     },
     {
      "l": "C",
-     "t": "méfloquine – 3 semaines",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La méfloquine hebdomadaire, débutée dix jours avant le séjour, est poursuivie trois semaines après le retour."
+     "t": "méfloquine – 1 semaine",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La méfloquine hebdomadaire, débutée dix jours avant le séjour, est poursuivie trois semaines après le retour."
     },
     {
      "l": "D",
@@ -3618,20 +3673,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La prévention associe toujours la protection antivectorielle et, selon le risque, une chimioprophylaxie choisie notamment selon la destination. Les rythmes et les durées de poursuite diffèrent entre doxycycline, atovaquone–proguanil et méfloquine. Aucune prophylaxie n’est efficace à 100 %.",
-   "raisonnement": "Les distracteurs échangent les durées de poursuite de la doxycycline et de l’atovaquone–proguanil. La méfloquine se distingue par sa prise hebdomadaire et son début avant le séjour.",
+   "raisonnement": "Les distracteurs échangent les durées de poursuite des trois molécules : quatre semaines pour la doxycycline, une semaine pour l’atovaquone–proguanil, trois semaines pour la méfloquine. Il faut connaître chaque durée pour n’en retenir que l’association correcte.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-apprentissage",
     "n": 34,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "170-0059",
@@ -3875,7 +3937,7 @@
   },
   {
    "id": "170-0063",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez aux urgences une femme de 30 ans, revenue il y a trois semaines d’un séjour au Cameroun. Elle présente une fièvre à 39 °C, des frissons et des sueurs. Quelles anomalies biologiques orientent vers un accès palustre ? (une ou plusieurs réponses exactes)",
@@ -3896,10 +3958,10 @@
     },
     {
      "l": "C",
-     "t": "hyperleucocytose à 18 G/L",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L’accès palustre s’accompagne plutôt d’une absence d’hyperleucocytose ou d’une lymphopénie."
+     "t": "leucocytes à 5 G/L",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L’accès palustre s’accompagne d’une absence d’hyperleucocytose, voire d’une lymphopénie ; un taux de leucocytes normal est donc cohérent."
     },
     {
      "l": "D",
@@ -3924,12 +3986,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Les signes biologiques d’orientation associent thrombopénie, anémie, absence d’hyperleucocytose, syndrome inflammatoire et hémolyse. Une cytolyse inférieure à 10 N, surtout ALAT, est également décrite.",
-   "raisonnement": "Les distracteurs utilisent deux seuils inversés : l’hyperleucocytose est inhabituelle et la cytolyse reste inférieure à 10 N. Les marqueurs d’hémolyse doivent être reconnus ensemble.",
+   "raisonnement": "Le distracteur repose sur un seuil inversé : la cytolyse d’orientation reste inférieure à 10 N. Une numération leucocytaire normale correspond à l’absence d’hyperleucocytose attendue, et les marqueurs d’hémolyse doivent être reconnus ensemble.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -3939,7 +4001,15 @@
     "serie": "170-entrainement-claude",
     "n": 3,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "170-0064",
@@ -4121,7 +4191,7 @@
    "v": 1,
    "type": "QRP",
    "dossier": "170-D01",
-   "enonce": "Le patient est hospitalisé en service de médecine. Aucun signe de gravité n’est retenu. Quels sont les 2 traitements de première intention de cet accès simple à P. falciparum ?",
+   "enonce": "Le patient est hospitalisé en service de médecine. Les vomissements ont cédé et aucun signe de gravité n'est retenu. Quels sont les 2 traitements de première intention de cet accès simple à P. falciparum ?",
    "propositions": [
     {
      "l": "A",
@@ -4173,7 +4243,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -4253,8 +4322,7 @@
    "v": 1,
    "type": "QROC",
    "dossier": "170-D01",
-   "enonce": "Le traitement est bien toléré. Le patient devient apyrétique et la biologie se normalise. À quelles dates contrôlez-vous la parasitémie après le début du traitement ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Le traitement est bien toléré. Le patient devient apyrétique et la biologie se normalise. À quelles dates contrôlez-vous la parasitémie après le début du traitement ? (réponse attendue en un à cinq mots)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -4280,7 +4348,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -4454,7 +4521,7 @@
      "t": "atovaquone-proguanil pendant 7 jours après vérification de la G6PD",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L’atovaquone-proguanil est une chimioprophylaxie poursuivie une semaine après le retour ; elle ne prévient pas les reviviscences hépatiques de P. vivax."
+     "exp": "Faux. L'atovaquone-proguanil est une chimioprophylaxie poursuivie une semaine après le retour ; la prévention des reviviscences repose sur la primaquine."
     },
     {
      "l": "E",
@@ -4478,7 +4545,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
@@ -4489,7 +4555,7 @@
   },
   {
    "id": "170-0073",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "170-D02",
    "enonce": "L’évolution est favorable. Le patient prépare un nouveau séjour en Inde et vous interroge sur la prévention. Quelles mesures lui recommandez-vous ? (une ou plusieurs réponses exactes)",
@@ -4517,17 +4583,17 @@
     },
     {
      "l": "D",
-     "t": "répulsif cutané uniquement en journée",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La protection doit couvrir la nuit, car l’anophèle femelle pique essentiellement la nuit."
+     "t": "protection dès la tombée de la nuit",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La protection doit débuter dès la tombée de la nuit et durer toute la nuit, car l’anophèle femelle pique essentiellement la nuit."
     },
     {
      "l": "E",
-     "t": "chimioprophylaxie en remplacement de la protection antivectorielle",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La protection personnelle antivectorielle est recommandée pour tout séjour en zone d’endémie ; la chimioprophylaxie s’y associe selon le risque."
+     "t": "vêtements couvrants imprégnés d’insecticide",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les vêtements couvrants, si possible imprégnés d’insecticide, font partie des moyens de protection les plus efficaces."
     }
    ],
    "n_attendu": 0,
@@ -4538,34 +4604,39 @@
    },
    "hors_objectifs": null,
    "contexte": "La prévention associe une protection personnelle antivectorielle pour tout séjour en zone d’endémie et, selon le risque, une chimioprophylaxie adaptée à la destination. Les mesures vectorielles doivent protéger dès la tombée de la nuit et pendant toute la nuit.",
-   "raisonnement": "Le piège consiste à opposer protection médicamenteuse et protection contre les piqûres. Les deux sont complémentaires, et une application diurne isolée du répulsif méconnaît le comportement nocturne de l’anophèle.",
+   "raisonnement": "Protection médicamenteuse et protection contre les piqûres sont complémentaires. La protection antivectorielle associe moustiquaire, vêtements et répulsifs, et doit tenir compte du comportement nocturne de l’anophèle.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-entrainement-claude",
     "n": 13,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "170-0074",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": "170-D03",
-   "enonce": "Quel antipaludique de première intention administrez-vous, et par quelle voie ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
+   "enonce": "Vous retenez un accès palustre grave. Quel antipaludique de première intention administrez-vous, et par quelle voie ? (réponse attendue en un à cinq mots, sans abréviation)",
    "n_attendu": 0,
    "qroc": {
     "exactes": [
      "artésunate intraveineux",
-     "artésunate par voie intraveineuse",
-     "artésunate IV"
+     "artésunate par voie intraveineuse"
     ],
     "acceptables": [
      "artésunate"
@@ -4579,20 +4650,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L’accès palustre grave relève d’une prise en charge en réanimation ou en unité de soins continus. Le traitement de première intention est l’artésunate administré par voie intraveineuse pendant au minimum 24 heures.",
-   "raisonnement": "La confusion, la prostration, l’hypotension, l’atteinte rénale et la parasitémie élevée imposent de reconnaître l’accès grave. La réponse doit comporter la molécule et sa voie d’administration.",
+   "raisonnement": "Devant un accès palustre grave, le traitement de première intention est l'artésunate intraveineux. La réponse doit comporter la molécule et sa voie d'administration.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-entrainement-claude",
     "n": 14,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (réponse QROC)."
+    }
+   ]
   },
   {
    "id": "170-0075",
@@ -4620,7 +4698,7 @@
      "t": "correction de l’hypoglycémie",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. La glycémie à 3,1 mmol/L impose une correction de l’hypoglycémie dans le cadre du traitement symptomatique."
+     "exp": "Vrai. L'hypoglycémie impose une correction dans le cadre du traitement symptomatique."
     },
     {
      "l": "D",
@@ -4713,7 +4791,7 @@
   },
   {
    "id": "170-0076",
-   "v": 1,
+   "v": 2,
    "type": "QRPL",
    "dossier": "170-D03",
    "enonce": "L’artésunate intraveineux est débuté. Quels sont les 5 éléments de sa surveillance et du relais thérapeutique ?",
@@ -4783,10 +4861,10 @@
     },
     {
      "l": "J",
-     "t": "glycémie pour hypoglycémie sous artésunate",
+     "t": "électrocardiogramme uniquement avant traitement",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. La surveillance de la glycémie est particulièrement requise sous quinine, qui peut provoquer une hypoglycémie ; ce n’est pas le motif spécifique sous artésunate."
+     "exp": "Faux. L'ECG est réalisé avant traitement puis quotidiennement, en raison de la toxicité cardiaque des antipaludiques."
     },
     {
      "l": "K",
@@ -4811,20 +4889,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Après artésunate, la surveillance porte sur la clinique, l’électrocardiogramme, la parasitémie et les signes d’hémolyse. Une anémie hémolytique retardée peut survenir 14 à 21 jours après le traitement. Le relais oral par ACT est indispensable dès que possible.",
-   "raisonnement": "Les principaux pièges sont l’arrêt prématuré de l’artésunate, l’oubli du relais oral et la confusion entre les calendriers parasitologique et hématologique. La surveillance glycémique spécifique concerne la quinine.",
+   "raisonnement": "Les principaux pièges sont l'arrêt prématuré de l'artésunate, l'oubli du relais oral, l'arrêt de la surveillance ECG et la confusion entre les calendriers parasitologique et hématologique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {
     "serie": "170-entrainement-claude",
     "n": 16,
     "redacteur": "global.amazon.ergo-1.0"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (proposition)."
+    }
+   ]
   },
   {
    "id": "170-0077",
@@ -4832,7 +4917,6 @@
    "type": "TCS",
    "dossier": "170-D04",
    "enonce": "",
-   "propositions": [],
    "n_attendu": 0,
    "tcs": {
     "hypothese": "un paludisme",
@@ -4853,13 +4937,12 @@
    },
    "hors_objectifs": null,
    "contexte": "Le test de diagnostic rapide fournit un résultat en moins de 30 minutes, mais sa sensibilité est inférieure à celle de la goutte épaisse et de la biologie moléculaire. Ses performances sont plus modestes pour les espèces non falciparum et dépendent de la parasitémie.",
-   "raisonnement": "Chez cet enfant fébrile au retour d’une zone d’endémie, un test rapide négatif ne modifie que faiblement la probabilité de paludisme. Il ne permet pas d’interrompre la démarche diagnostique.",
+   "raisonnement": "Le frottis et la goutte épaisse étant déjà négatifs, un TDR, moins sensible que la goutte épaisse, n'apporte pas d'information supplémentaire : la probabilité de paludisme n'est pas modifiée.",
    "remarque": "",
    "src": [
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "entrainement",
    "cree": "2026-12-03",
    "origine": {

@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "314",
  "titre": "Tumeurs vésicales",
- "maj": "2026-12-03",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -79,7 +79,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quel est le type histologique de loin le plus fréquent des tumeurs de la vessie ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -90,8 +89,7 @@
     ],
     "acceptables": [
      "tumeur urothéliale",
-     "carcinome transitionnel",
-     "carcinome"
+     "carcinome transitionnel"
     ],
     "numerique": false
    },
@@ -108,7 +106,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -251,31 +248,31 @@
   },
   {
    "id": "314-0004",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Parmi les données épidémiologiques suivantes concernant les tumeurs de la vessie, lesquelles sont exactes ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "sex-ratio de 6 hommes pour 1 femme",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La maladie touche très majoritairement les hommes."
+     "t": "sex-ratio équilibré entre hommes et femmes",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Le sex-ratio est de 6 hommes pour 1 femme."
     },
     {
      "l": "B",
      "t": "âge médian au diagnostic de 75 ans",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. C'est une maladie du sujet âgé."
+     "exp": "Vrai. C'est une maladie du sujet âgé, avec un âge médian de 75 ans au diagnostic."
     },
     {
      "l": "C",
-     "t": "2e cancer urologique après la prostate",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. La vessie vient en deuxième position des cancers urologiques."
+     "t": "1er cancer urologique devant la prostate",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La vessie est le 2e cancer urologique, après la prostate."
     },
     {
      "l": "D",
@@ -289,7 +286,7 @@
      "t": "âge médian au diagnostic de 55 ans",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. L'âge médian est de 75 ans."
+     "exp": "Faux. L'âge médian au diagnostic est de 75 ans."
     }
    ],
    "n_attendu": 0,
@@ -300,20 +297,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Le cancer de vessie occupe le 4e rang en incidence et le 7e rang des décès par cancer, avec environ 5 000 décès par an. Il touche surtout l'homme âgé.",
-   "raisonnement": "Retenir le profil : homme, 75 ans, tabac. Les distracteurs reposent sur un âge décalé et une tendance inversée.",
+   "raisonnement": "Retenir le profil : homme, 75 ans, tabac, 2e cancer urologique. Les distracteurs reposent sur un sex-ratio faux, un rang urologique faux, un âge décalé et une tendance inversée.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "314-apprentissage",
     "n": 4,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "314-0005",
@@ -462,7 +466,7 @@
     },
     {
      "l": "E",
-     "t": "épisode isolé de cystite bactérienne simple",
+     "t": "cystite bactérienne aiguë",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. C'est une inflammation aiguë et transitoire ; seules les cystites chroniques sont citées comme pouvant évoluer vers un cancer."
@@ -482,7 +486,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -496,7 +499,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous suivez un homme de 55 ans, paraplégique, porteur d'une sonde vésicale à demeure depuis 25 ans, qui présente une cystite chronique. Vous craignez une évolution maligne. Quels types histologiques de cancer de la vessie peuvent compliquer cette cystite chronique ? (une seule réponse exacte)",
+   "enonce": "Vous suivez un homme de 55 ans, paraplégique, porteur d'une sonde vésicale à demeure depuis 25 ans, qui présente une cystite chronique. Vous craignez une évolution maligne. Quelle évolution histologique est possible ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -548,7 +551,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -628,7 +630,7 @@
    "v": 1,
    "type": "QRU",
    "dossier": null,
-   "enonce": "Vous recevez un homme de 62 ans pour une hématurie macroscopique. Il a travaillé pendant 30 ans dans une usine de fabrication de pneus. Une tumeur de vessie est confirmée et vous suspectez une exposition aux amines aromatiques. Quel tableau de maladie professionnelle devez-vous envisager ? (une seule réponse exacte)",
+   "enonce": "Vous recevez un homme de 62 ans pour une hématurie macroscopique. Il a travaillé pendant 30 ans dans une usine de fabrication de pneus. Une tumeur de vessie est confirmée. Quel tableau de maladie professionnelle devez-vous envisager ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
@@ -673,7 +675,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -928,7 +929,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quel geste endoscopique, réalisé au bloc opératoire, est indispensable devant toute tumeur de vessie suspectée en cystoscopie ou en imagerie ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -940,8 +940,7 @@
     ],
     "acceptables": [
      "résection de la tumeur",
-     "résection",
-     "résection vésicale"
+     "résection endoscopique de vessie"
     ],
     "numerique": false
    },
@@ -958,7 +957,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -969,7 +967,7 @@
   },
   {
    "id": "314-0016",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation un homme de 70 ans chez qui la cystoscopie a montré une tumeur papillaire de vessie. Vous programmez une résection transurétrale. Parmi les propositions suivantes, lesquelles constituent un intérêt de ce geste ? (une ou plusieurs réponses exactes)",
@@ -986,28 +984,28 @@
      "t": "distinction entre tumeur infiltrant ou non le muscle",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'examen de la pièce détermine l'envahissement du détrusor, donc le stade et le grade."
+     "exp": "Vrai. L'examen de la pièce précise l'envahissement du détrusor, qui sépare les tumeurs infiltrant le muscle de celles qui ne l'infiltrent pas."
     },
     {
      "l": "C",
      "t": "seul traitement chirurgical d'une tumeur n'infiltrant pas le muscle",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Pour ces tumeurs, la résection suffit sur le plan chirurgical, avec éventuellement des instillations endovésicales."
+     "exp": "Vrai. Pour ces tumeurs, la résection est le seul traitement chirurgical nécessaire, avec ou sans instillations endovésicales selon le risque."
     },
     {
      "l": "D",
-     "t": "recherche d'une lésion synchrone du haut appareil",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Elle relève de l'uro-TDM, la résection n'explorant que la vessie."
+     "t": "détermination du grade tumoral",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'analyse de la pièce de résection définit le grade, bas ou haut, en plus du stade."
     },
     {
      "l": "E",
-     "t": "bilan d'extension ganglionnaire à distance",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le bilan d'extension relève de l'imagerie, pas de la résection."
+     "t": "évaluation du risque de récidive ou de progression",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Pour une tumeur n'infiltrant pas le muscle, la résection définit ce risque à partir du nombre, de la taille, de la multifocalité et d'un carcinome in situ associé."
     }
    ],
    "n_attendu": 0,
@@ -1018,20 +1016,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La résection transurétrale de vessie est à la fois diagnostique (histologie), pronostique (stade, grade, risque de récidive ou de progression) et thérapeutique (seul traitement chirurgical des tumeurs n'infiltrant pas le muscle).",
-   "raisonnement": "Rattacher chaque proposition à un des trois rôles du geste. Rechercher le haut appareil ou une extension à distance relève de l'imagerie.",
+   "raisonnement": "Rattacher chaque proposition à un des trois rôles du geste : diagnostique, pronostique ou thérapeutique.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "314-apprentissage",
     "n": 17,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "314-0017",
@@ -1066,7 +1071,7 @@
      "t": "méconnaissance d'une lésion synchrone du haut appareil",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Le haut appareil se explore par l'imagerie, non par la résection."
+     "exp": "Faux. Le haut appareil s'explore par l'imagerie, non par la résection."
     },
     {
      "l": "E",
@@ -1090,7 +1095,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
@@ -1226,17 +1230,17 @@
   },
   {
    "id": "314-0020",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez un homme de 68 ans pour une hématurie macroscopique. L'échographie montre une volumineuse lésion exophytique endovésicale, et la cytologie urinaire est négative. Parmi les propositions suivantes, lesquelles sont exactes à ce stade ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "cystoscopie devenue optionnelle",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Une imagerie qui évoque fortement une tumeur de vessie permet de passer directement à la résection."
+     "t": "cystoscopie indispensable avant la résection",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Une imagerie qui évoque fortement une tumeur de vessie rend la cystoscopie optionnelle : on passe directement à la résection."
     },
     {
      "l": "B",
@@ -1247,24 +1251,24 @@
     },
     {
      "l": "C",
-     "t": "cytologie négative n'excluant pas le diagnostic",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Sa sensibilité est faible : une cytologie normale n'élimine pas un carcinome urothélial."
+     "t": "cytologie négative excluant un carcinome urothélial",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. La sensibilité de la cytologie est faible : une cytologie normale n'élimine pas un carcinome urothélial."
     },
     {
      "l": "D",
      "t": "biopsies de cystoscopie remplaçant la résection",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Les biopsies en consultation ne remplacent pas le tissu de la résection."
+     "exp": "Faux. Les biopsies faites en consultation ne remplacent pas le tissu de la résection."
     },
     {
      "l": "E",
      "t": "cytologie négative dispensant de la résection",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Une cytologie négative n'écarte pas la tumeur et ne dispense d'aucun contrôle endoscopique ni de la résection."
+     "exp": "Faux. Une cytologie négative n'écarte pas la tumeur et ne dispense ni des contrôles endoscopiques ni de la résection."
     }
    ],
    "n_attendu": 0,
@@ -1275,20 +1279,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La cystoscopie devient optionnelle quand l'imagerie évoque fortement une tumeur de vessie, mais la résection reste indispensable. La cytologie normale n'exclut pas le diagnostic, et les biopsies de consultation ne remplacent pas la résection.",
-   "raisonnement": "Deux pièges : croire une cytologie négative rassurante, et croire que la cystoscopie optionnelle dispense aussi de la résection. Seule la cystoscopie est facultative.",
+   "raisonnement": "Trois pièges : croire une cytologie négative rassurante, croire la cystoscopie encore obligatoire malgré une imagerie évidente, et croire que des biopsies dispensent de la résection. Seule la résection est indispensable.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "314-apprentissage",
     "n": 21,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "314-0021",
@@ -1424,7 +1435,7 @@
   },
   {
    "id": "314-0023",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous êtes urologue et suivez plusieurs patients opérés d'une tumeur n'infiltrant pas le muscle. Dans lesquelles de ces situations demandez-vous un uro-TDM, à la recherche d'une lésion synchrone du haut appareil ? (une ou plusieurs réponses exactes)",
@@ -1434,7 +1445,7 @@
      "t": "tumeur du trigone",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. C'est un critère justifiant l'uro-TDM."
+     "exp": "Vrai. Une tumeur du trigone est un critère qui justifie l'uro-TDM."
     },
     {
      "l": "B",
@@ -1452,17 +1463,17 @@
     },
     {
      "l": "D",
-     "t": "pTa unique de bas grade, sans hématurie macroscopique",
+     "t": "pTa unique de bas grade sans critère de risque",
      "statut": "faux",
      "ok": false,
      "exp": "Faux. Sans critère de risque, l'uro-TDM n'est pas indiqué dans les tumeurs n'infiltrant pas le muscle."
     },
     {
      "l": "E",
-     "t": "allergie connue à l'iode",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Il s'agit d'une contre-indication à l'uro-TDM, remplacé par l'uro-IRM."
+     "t": "cytologie urinaire de haut grade",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Une cytologie de haut grade fait partie des critères qui imposent l'uro-TDM à la recherche d'une lésion du haut appareil."
     }
    ],
    "n_attendu": 0,
@@ -1473,20 +1484,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Pour les tumeurs n'infiltrant pas le muscle, l'uro-TDM est recommandé en cas d'hématurie macroscopique, de tumeurs multiples, de tumeur du trigone, de haut risque (pT1, haut grade, carcinome in situ) ou de cytologie de haut grade. L'uro-IRM remplace l'uro-TDM en cas de contre-indication à l'iode.",
-   "raisonnement": "L'uro-TDM n'est pas systématique dans ce groupe : il dépend de critères de risque. Un terrain allergique à l'iode modifie le choix de l'examen.",
+   "raisonnement": "L'uro-TDM n'est pas systématique dans ce groupe : il dépend de critères de risque. En leur absence, comme dans une tumeur pTa unique de bas grade, il n'est pas indiqué.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "314-apprentissage",
     "n": 24,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "314-0024",
@@ -1556,7 +1574,7 @@
   },
   {
    "id": "314-0025",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous recevez en consultation d'urologie un homme de 66 ans adressé par son médecin traitant pour une hématurie macroscopique. Vous recherchez les facteurs de risque d'une tumeur de vessie. Parmi les éléments suivants, lesquels sont des facteurs de risque reconnus ? (une ou plusieurs réponses exactes)",
@@ -1577,17 +1595,17 @@
     },
     {
      "l": "C",
-     "t": "radiothérapie pelvienne il y a 2 ans",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le risque lié à l'irradiation pelvienne s'observe après un délai supérieur à 5 ans."
+     "t": "radiothérapie pelvienne il y a 10 ans",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'irradiation pelvienne est un facteur de risque reconnu au-delà d'un délai de 5 ans, ce qui est le cas ici."
     },
     {
      "l": "D",
      "t": "traitement anticoagulant",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Un anticoagulant n'est pas un facteur de risque de cancer vésical ; il ne doit pas non plus être tenu pour responsable d'une hématurie sans bilan urologique."
+     "exp": "Faux. Un anticoagulant n'est pas un facteur de risque de cancer vésical. Il ne faut pas non plus le tenir pour responsable d'une hématurie sans bilan urologique."
     },
     {
      "l": "E",
@@ -1605,20 +1623,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Les facteurs de risque reconnus sont le tabac (risque multiplié par 3), les carcinogènes industriels (HAP, amines aromatiques), l'arsenic, l'inflammation chronique de la vessie (bilharziose, sondage prolongé), l'irradiation pelvienne au-delà de 5 ans et le cyclophosphamide au long cours.",
-   "raisonnement": "Passer chaque exposition en revue. Piège sur le délai de l'irradiation (plus de 5 ans) et sur l'anticoagulant, qui révèle parfois l'hématurie mais ne la cause pas.",
+   "raisonnement": "Passer chaque exposition en revue. L'irradiation pelvienne compte comme facteur de risque au-delà d'un délai de 5 ans. Piège sur l'anticoagulant : il peut révéler l'hématurie mais n'en est pas la cause.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "314-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "314-0026",
@@ -2676,7 +2701,6 @@
    "type": "QROC",
    "dossier": null,
    "enonce": "Quel tableau de maladie professionnelle du régime général reconnaît le cancer de vessie lié aux hydrocarbures aromatiques polycycliques ? (réponse attendue en un à cinq mots, sans abréviation)",
-   "propositions": [],
    "n_attendu": 0,
    "qroc": {
     "exactes": [
@@ -2684,10 +2708,7 @@
      "tableau 16 bis",
      "tableau numéro 16 bis"
     ],
-    "acceptables": [
-     "35 bis",
-     "tableau 35 bis"
-    ],
+    "acceptables": [],
     "numerique": false
    },
    "objectif": {
@@ -2703,7 +2724,6 @@
     "S1"
    ],
    "confiance": "non_relue",
-   "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-03",
    "origine": {

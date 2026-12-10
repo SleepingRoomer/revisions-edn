@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "321",
  "titre": "Principe du bon usage du médicament et des thérapeutiques non médicamenteuses",
- "maj": "2026-12-02",
+ "maj": "2026-12-10",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -547,31 +547,31 @@
   },
   {
    "id": "321-0008",
-   "v": 1,
-   "type": "QRM",
+   "v": 2,
+   "type": "QRU",
    "dossier": null,
-   "enonce": "Vous êtes oncologue en centre hospitalier universitaire. Une patiente de 58 ans, atteinte d'un cancer métastatique, n'a plus d'alternative thérapeutique. Une molécule dont l'AMM ne couvre pas cette indication a montré un bénéfice dans des publications. Vous décidez de la prescrire hors AMM, en dehors de tout accès précoce ou compassionnel. Quelles conditions devez-vous respecter ? (une ou plusieurs réponses exactes)",
+   "enonce": "Vous êtes oncologue en centre hospitalier universitaire. Une patiente de 58 ans, atteinte d'un cancer métastatique, n'a plus d'alternative thérapeutique. Une molécule dont l'AMM ne couvre pas cette indication a montré un bénéfice dans des publications. Vous décidez de la prescrire hors AMM, en dehors de tout accès précoce ou compassionnel. Quelle condition devez-vous respecter ? (une seule réponse exacte)",
    "propositions": [
     {
      "l": "A",
      "t": "mention « hors AMM » sur l'ordonnance",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. L'ordonnance doit porter la mention « hors AMM »."
+     "exp": "Vrai. L'ordonnance doit porter la mention « hors AMM », avec information du patient et du pharmacien."
     },
     {
      "l": "B",
-     "t": "information du pharmacien qui délivre",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. Le patient et le pharmacien qui délivre doivent être informés."
+     "t": "autorisation préalable de l'ANSM",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. C'est dans l'accès compassionnel que l'ANSM évalue et statue ; la prescription hors AMM relève de la responsabilité du prescripteur, justifiée par les données de la science."
     },
     {
      "l": "C",
-     "t": "absence d'alternative thérapeutique",
-     "statut": "vrai",
-     "ok": true,
-     "exp": "Vrai. C'est une condition de la prescription hors AMM, qui reste exceptionnelle."
+     "t": "recueil de données sous la responsabilité du laboratoire",
+     "statut": "faux",
+     "ok": false,
+     "exp": "Faux. Ce recueil de données, suivi d'une réévaluation annuelle par la HAS, concerne l'accès précoce ; la prescription hors AMM est tracée dans le dossier du patient."
     },
     {
      "l": "D",
@@ -588,7 +588,7 @@
      "exp": "Faux. Cet engagement concerne l'accès précoce pré-AMM, pas la prescription hors AMM."
     }
    ],
-   "n_attendu": 0,
+   "n_attendu": 1,
    "objectif": {
     "code": "OIC-321-01",
     "rang": "A",
@@ -596,20 +596,27 @@
    },
    "hors_objectifs": null,
    "contexte": "Une prescription hors AMM, en dehors de l'accès précoce ou compassionnel, est exceptionnelle et encadrée par l'article L. 5121-12-1 du code de la santé publique. Elle exige l'absence d'alternative thérapeutique, une justification par les données de la science, la mention « hors AMM » sur l'ordonnance, l'information du patient et du pharmacien. Elle n'est pas remboursée.",
-   "raisonnement": "Reprendre les conditions de l'encadrement légal. Les pièges sont le remboursement, qui est refusé faute d'évaluation par la commission de la transparence, et l'engagement de demander l'AMM dans les 2 ans, propre à l'accès précoce pré-AMM.",
+   "raisonnement": "Reprendre les conditions de l'encadrement légal et écarter ce qui appartient aux autres régimes. L'autorisation de l'ANSM relève de l'accès compassionnel ; le recueil de données sous la responsabilité du laboratoire et l'engagement de demander l'AMM dans les 2 ans relèvent de l'accès précoce ; le remboursement est refusé faute d'évaluation par la commission de la transparence.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "apprentissage",
    "cree": "2026-12-02",
    "origine": {
     "serie": "321-apprentissage",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (type)."
+    }
+   ]
   },
   {
    "id": "321-0009",
@@ -1283,7 +1290,7 @@
   },
   {
    "id": "321-0020",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": null,
    "enonce": "Vous participez à l'analyse d'un événement indésirable médicamenteux survenu à domicile chez un patient polymédiqué. Parmi les éléments suivants, lesquels constituent des pratiques à risque d'erreur à la prescription ? (une ou plusieurs réponses exactes)",
@@ -1318,10 +1325,10 @@
     },
     {
      "l": "E",
-     "t": "mention de l'âge et du poids du patient",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. L'identification du patient (nom, prénom, sexe, âge, taille, poids) est exigée sur l'ordonnance ; elle sécurise la prescription."
+     "t": "absence des coordonnées du prescripteur",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. L'absence des coordonnées du prescripteur est un risque d'erreur à la prescription ; l'ordonnance doit identifier le prescripteur, avec signature et date."
     }
    ],
    "n_attendu": 0,
@@ -1332,20 +1339,27 @@
    },
    "hors_objectifs": null,
    "contexte": "La prescription doit être écrite ou informatique, lisible, avec identification du prescripteur (signature, date), du patient (âge, taille, poids), produit ou DCI, posologie, voie et durée. Les risques d'erreur sont la prescription orale, les coordonnées absentes, le patient mal identifié, l'illisibilité, les abréviations, le libellé imprécis, le mauvais choix et la surveillance non prescrite.",
-   "raisonnement": "Distinguez les mentions qui sécurisent l'ordonnance (DCI, âge, poids) des défauts qui causent des erreurs. Les avis téléphoniques et la prescription orale sont des pratiques à risque.",
+   "raisonnement": "Distinguez les mentions qui sécurisent l'ordonnance (DCI, identification du prescripteur et du patient) des défauts qui causent des erreurs. Les avis téléphoniques et la prescription orale sont des pratiques à risque.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "321-entrainement-claude",
     "n": 2,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "321-0021",
@@ -1823,17 +1837,17 @@
   },
   {
    "id": "321-0029",
-   "v": 1,
+   "v": 2,
    "type": "QRM",
    "dossier": "321-D02",
    "enonce": "Vous évoquez une cause médicamenteuse et arrêtez le nouveau médicament. Vous souhaitez évaluer son imputabilité selon la méthode française. Quels éléments sont pris en compte ? (une ou plusieurs réponses exactes)",
    "propositions": [
     {
      "l": "A",
-     "t": "coût du traitement",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. Le coût n'intervient pas dans l'imputabilité, qui estime le lien de causalité."
+     "t": "existence d'une autre explication à la confusion",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. La recherche d'une autre explication est un critère sémiologique de l'imputabilité."
     },
     {
      "l": "B",
@@ -1858,10 +1872,10 @@
     },
     {
      "l": "E",
-     "t": "gravité de l'effet",
-     "statut": "faux",
-     "ok": false,
-     "exp": "Faux. La gravité intervient dans la déclaration et dans les mesures prises, pas dans les critères d'imputabilité (chronologiques, sémiologiques, bibliographiques)."
+     "t": "facteurs favorisants",
+     "statut": "vrai",
+     "ok": true,
+     "exp": "Vrai. Les facteurs favorisants font partie des critères sémiologiques, avec l'autre explication et l'examen complémentaire."
     }
    ],
    "n_attendu": 0,
@@ -1872,20 +1886,27 @@
    },
    "hors_objectifs": null,
    "contexte": "L'imputabilité estime, cas par cas, le lien de causalité entre le médicament et l'effet. La méthode française combine des critères chronologiques (délai, évolution à l'arrêt, réintroduction), sémiologiques (facteurs favorisants, autre explication, examen complémentaire) et bibliographiques (effet décrit ou non).",
-   "raisonnement": "Classez chaque élément dans l'un des trois groupes de critères. La gravité et le coût ne figurent dans aucun : ils relèvent de la déclaration et des mesures de gestion.",
+   "raisonnement": "Classez chaque élément dans l'un des trois groupes de critères : chronologiques, sémiologiques ou bibliographiques. Chaque élément proposé relève de l'un d'eux.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
-   "prio": [],
+   "confiance": "corrigee",
    "usage": "entrainement",
    "cree": "2026-12-02",
    "origine": {
     "serie": "321-entrainement-claude",
     "n": 11,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-10",
+     "motif": "relecture",
+     "note": "Correction après relecture (clé)."
+    }
+   ]
   },
   {
    "id": "321-0030",
