@@ -377,8 +377,8 @@ body.in-exam .wrap{max-width:none;padding:0}
 .sq.ans{background:var(--bar);color:var(--bar-ink);border-color:var(--bar)}
 .sq.cur{outline:3px solid var(--salmon);outline-offset:1px}
 .sq.p1{background:var(--ok-bar);color:#fff;border-color:var(--ok-bar)}
-.sq.p5{background:var(--mid-soft);color:var(--mid);border-color:var(--mid)}
-.sq.p0{background:var(--bad-bar);color:#fff;border-color:var(--bad-bar)}
+.sq.p5{background:linear-gradient(to top,var(--mid) 50%,var(--surface) 50%);color:var(--ink);border:2px solid var(--mid)}
+.sq.p0{background:repeating-linear-gradient(135deg,var(--bad-bar) 0 6px,color-mix(in srgb,var(--bad-bar) 55%,var(--surface)) 6px 12px);color:#fff;border-color:var(--bad-bar);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .xcollapse{position:absolute;top:50vh;right:276px;width:34px;height:52px;border-radius:26px 0 0 26px;background:var(--bar);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;z-index:5}
 .exam.side-left .xcollapse{right:auto;left:276px;border-radius:0 26px 26px 0}
 .exam.nav-hidden .xcollapse{right:0}
@@ -2745,15 +2745,18 @@ function examHeader(ex){var tot=totalQ(ex),done=ex.finished?tot:doneQ(ex),p=tot?
       h("button",{class:"xpause"+(ex.paused?" on":""),"aria-label":ex.paused?"Reprendre":"Mettre en pause",title:ex.paused?"Reprendre":"Mettre en pause : ta progression est gardée, tu peux quitter et reprendre plus tard",onclick:function(){ex.paused=!ex.paused;persistExam(ex);render()}},svg(ex.paused?ICON_PLAY:ICON_PAUSE),h("span",{class:"xpause-t"},ex.paused?"Reprendre":"Pause")),
       h("button",{class:"xend",onclick:function(){S.confirm=true;render()}},"Terminer",h("br"),"l'épreuve"))}
   return head}
+/* Résultat d'une case de navigation (10/12) : la forme double la couleur, pour rester lisible avec un daltonisme
+   rouge-vert. Juste : pleine ; en partie juste : remplie à moitié ; fausse : hachurée. */
+var SQ_RES={p1:["p1","juste"],p5:["p5","en partie juste"],p0:["p0","fausse"]};
 function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation dans l'épreuve"});
   nav.append(examSettings(ex));
   ex.sids.forEach(function(sid,bi){var s=gs(sid);var it=S.items[s.item]||{};var n=s.questions.length,d=doneIn(ex,sid);
     var cls="blk"+(ex.finished?" done":d===0?"":d<n?" started":" done");
     nav.append(h("button",{class:cls,onclick:function(){moveTo(ex,bi,bi===ex.b?ex.i:0)}},h("span",{},s.essai?"Essai sans compte":s.item==="carnet"?"Mes erreurs":s.seance?(S.seanceTitre||"Séance"):"QI "+(bi+1)+" · Item "+(it.num||s.item)+" "+s.serie),h("span",{class:"q"},"Questions "+(ex.finished?n:d)+"/"+n)));
     if(bi===ex.b)nav.append(h("div",{class:"sqs"},s.questions.map(function(q,qi){var a=getAns(ex,sid,q.n);var c="sq"+(qi===ex.i?" cur":"");
-      if(ex.finished||(ex.mode==="entrainement"&&a.done)){var sc=scoreA(q,a);c+=sc.pts===1?" p1":sc.pts>0?" p5":" p0"}else if(a.done)c+=" ans";
+      var res=null;if(ex.finished||(ex.mode==="entrainement"&&a.done)){var sc=scoreA(q,a);res=sc.pts===1?SQ_RES.p1:sc.pts>0?SQ_RES.p5:SQ_RES.p0;c+=" "+res[0]}else if(a.done)c+=" ans";
       if(q.bloc)c+=" inbloc";var gate=blocGate(ex,sid,s,qi);
-      return h("button",{class:c,disabled:!gate,title:q.bloc?(blocLabel(blocOf(s,q)||{})+(gate?"":" : valide d'abord la question précédente")):QT_SHORT[qtype(q)],"aria-label":"Question "+(qi+1),onclick:function(){moveTo(ex,bi,qi)}},String(qi+1))})))});
+      return h("button",{class:c,disabled:!gate,title:q.bloc?(blocLabel(blocOf(s,q)||{})+(gate?"":" : valide d'abord la question précédente")):QT_SHORT[qtype(q)],"aria-label":"Question "+(qi+1)+(res?" : "+res[1]:""),onclick:function(){moveTo(ex,bi,qi)}},String(qi+1))})))});
   if(!window.matchMedia("(hover:none)").matches)nav.append(h("div",{class:"xkeys"},h("b",{},"Clavier"),h("div",{},h("kbd",{},"A"),"–",h("kbd",{},"E")," cocher une réponse"),h("div",{},h("kbd",{},"Entrée")," valider ou passer à la suite"),h("div",{},h("kbd",{},"←")," ",h("kbd",{},"→")," question précédente ou suivante")));
   return nav}
 /* Réglages de l'épreuve (10/12) : navigation, thème, durée et correction présentés de la même façon,
