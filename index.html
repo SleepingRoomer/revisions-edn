@@ -362,11 +362,10 @@ body.in-exam .wrap{max-width:none;padding:0}
 .xnav{width:290px;flex:none;border-left:1px solid var(--line);background:var(--surface);padding:18px 0 40px;overflow-y:auto}
 .exam.side-left .xnav{border-left:0;border-right:1px solid var(--line)}
 .exam.nav-hidden .xnav{display:none}
-.xtools{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px 16px;font-size:15px}
-.xcorr{display:flex;flex-direction:column;gap:6px;padding:0 16px 16px}.xcorr .seg{display:flex}.xcorr .seg button{flex:1;padding:7px 8px;font-size:13px}
-.switch{width:52px;height:30px;border-radius:999px;background:var(--bar);border:0;position:relative;cursor:pointer;flex:none}
-.switch::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
-.switch.right::after{left:26px}
+.xset{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;padding:0 16px 16px}
+.xset-l{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.xset .seg{display:flex;width:100%;box-sizing:border-box}
+.xset .seg button{flex:1;min-width:0;padding:6px 6px;font-size:13px}
 .eye{width:40px;height:40px;border:2px solid var(--ink);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink)}
 .eye[aria-pressed="true"]{background:var(--sky)}
 .blk{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:20px 16px;border:1px solid var(--line);border-left:0;border-right:0;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;text-align:left;margin-top:-1px}
@@ -933,7 +932,7 @@ label.orow{cursor:pointer}.orow .grow{min-width:200px}
 .tbar nav.tabs a:hover{background:var(--surface-2)}
 .tbar nav.tabs a[aria-current="page"]{background:var(--bar);color:var(--bar-ink);font-weight:600}
 .tbar nav.tabs .nb{margin-left:2px}
-#who{display:flex;align-items:center;gap:8px}.tthm{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;flex:none}.tthm:hover{color:var(--ink);background:var(--surface-2)}.eye.thm{margin-left:2px}.xtools{flex-wrap:wrap;row-gap:8px}
+#who{display:flex;align-items:center;gap:8px}.tthm{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;flex:none}.tthm:hover{color:var(--ink);background:var(--surface-2)}
 .tav{width:44px;height:44px;border-radius:50%;background:var(--surface-2);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600;border:0;cursor:pointer;font-size:15px;text-decoration:none}
 .tav[aria-expanded="true"]{box-shadow:0 0 0 2px var(--bar)}
 .wrap{max-width:1320px;padding:0 var(--gut)}
@@ -2747,10 +2746,7 @@ function examHeader(ex){var tot=totalQ(ex),done=ex.finished?tot:doneQ(ex),p=tot?
       h("button",{class:"xend",onclick:function(){S.confirm=true;render()}},"Terminer",h("br"),"l'épreuve"))}
   return head}
 function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation dans l'épreuve"});
-  nav.append(h("div",{class:"xtools"},h("span",{},"Gauche"),h("button",{class:"switch"+(S.side==="right"?" right":""),"aria-label":"Position de la navigation : "+(S.side==="right"?"droite":"gauche"),
-      onclick:function(){S.side=S.side==="right"?"left":"right";LS.set("edn-side",S.side);render()}}),h("span",{},"Droite"),
-    ex.finished?null:h("button",{class:"eye","aria-pressed":String(!!ex.hideTime),"aria-label":"Masquer la durée",title:"Masquer la durée",onclick:function(){ex.hideTime=!ex.hideTime;persistExam(ex);render()}},svg(ICON_EYE)),themeBtn("eye thm")));
-  if(!ex.finished&&!ex.modeFixe&&!ex.appr&&!ex.essai)nav.append(corrPicker(ex));
+  nav.append(examSettings(ex));
   ex.sids.forEach(function(sid,bi){var s=gs(sid);var it=S.items[s.item]||{};var n=s.questions.length,d=doneIn(ex,sid);
     var cls="blk"+(ex.finished?" done":d===0?"":d<n?" started":" done");
     nav.append(h("button",{class:cls,onclick:function(){moveTo(ex,bi,bi===ex.b?ex.i:0)}},h("span",{},s.essai?"Essai sans compte":s.item==="carnet"?"Mes erreurs":s.seance?(S.seanceTitre||"Séance"):"QI "+(bi+1)+" · Item "+(it.num||s.item)+" "+s.serie),h("span",{class:"q"},"Questions "+(ex.finished?n:d)+"/"+n)));
@@ -2760,11 +2756,18 @@ function examNav(ex){var nav=h("aside",{class:"xnav","aria-label":"Navigation da
       return h("button",{class:c,disabled:!gate,title:q.bloc?(blocLabel(blocOf(s,q)||{})+(gate?"":" : valide d'abord la question précédente")):QT_SHORT[qtype(q)],"aria-label":"Question "+(qi+1),onclick:function(){moveTo(ex,bi,qi)}},String(qi+1))})))});
   if(!window.matchMedia("(hover:none)").matches)nav.append(h("div",{class:"xkeys"},h("b",{},"Clavier"),h("div",{},h("kbd",{},"A"),"–",h("kbd",{},"E")," cocher une réponse"),h("div",{},h("kbd",{},"Entrée")," valider ou passer à la suite"),h("div",{},h("kbd",{},"←")," ",h("kbd",{},"→")," question précédente ou suivante")));
   return nav}
-/* Correction à la fin ou après chaque question, réglable pendant la séance (08/12, retour étudiant). Le choix devient
-   aussi celui des prochaines séances (edn-mode). En repassant à « à la fin », les réponses déjà corrigées sont figées (a.vu). */
-function corrPicker(ex){return h("div",{class:"xcorr"},h("span",{class:"small muted"},"Correction"),
-  h("div",{class:"seg",role:"radiogroup","aria-label":"Moment de la correction"},[["epreuve","À la fin"],["entrainement","Après chaque question"]].map(function(o){
-    return h("button",{type:"button",role:"radio","aria-checked":String(ex.mode===o[0]),onclick:function(){setExamMode(ex,o[0])}},o[1])})))}
+/* Réglages de l'épreuve (10/12) : navigation, thème, durée et correction présentés de la même façon,
+   un libellé et un choix à deux options par ligne. La correction (08/12, retour étudiant) devient aussi
+   celle des prochaines séances (edn-mode) ; en repassant à « à la fin », les réponses déjà corrigées sont figées (a.vu). */
+function xSeg(lab,opts,cur,on){return [h("span",{class:"xset-l",id:"xs-"+lab},lab),
+  h("div",{class:"seg",role:"radiogroup","aria-labelledby":"xs-"+lab},opts.map(function(o){
+    return h("button",{type:"button",role:"radio","aria-checked":String(cur===o[0]),title:o[2]||null,onclick:function(){if(cur!==o[0])on(o[0])}},o[1])}))]}
+function examSettings(ex){var box=h("div",{class:"xset"});
+  box.append.apply(box,xSeg("Navigation",[["left","Gauche"],["right","Droite"]],S.side==="right"?"right":"left",function(v){S.side=v;LS.set("edn-side",v);render()}));
+  box.append.apply(box,xSeg("Thème",[["clair","Clair"],["sombre","Sombre"]],isDark()?"sombre":"clair",function(v){setPrefs({theme:v});renderShell()}));
+  if(!ex.finished)box.append.apply(box,xSeg("Durée",[["voir","Affichée"],["cacher","Masquée"]],ex.hideTime?"cacher":"voir",function(v){ex.hideTime=v==="cacher";persistExam(ex);render()}));
+  if(!ex.finished&&!ex.modeFixe&&!ex.appr&&!ex.essai)box.append.apply(box,xSeg("Correction",[["epreuve","À la fin"],["entrainement","Immédiate","Après chaque question"]],ex.mode,function(v){setExamMode(ex,v)}));
+  return box}
 function setExamMode(ex,m){if(ex.mode===m)return;
   if(m==="epreuve"&&ex.mode==="entrainement")ex.sids.forEach(function(sid){var as=ex.answers[sid]||{};Object.keys(as).forEach(function(n){if(as[n]&&as[n].done)as[n].vu=true})});
   ex.mode=m;S.mode=m;LS.set("edn-mode",m);persistExam(ex);render()}
@@ -4279,9 +4282,8 @@ function bqMeta(Q){if(!Q||!Q._qid)return null;var f=BQ.files[Q._item]||{},k=sbKe
   if(e&&e.s>0)c=["Signalée","bad",plural(e.s,"signalement")+" en cours d'examen : garde un œil critique."];
   else if(Q.confiance!=="corrigee"&&Q.confiance!=="confirmee"&&e&&e.r>0)c=BQ_CONF.confirmee;
   var nb=e?Math.max(0,e.c-e.r):0;
-  var src=(Q.src||[]).map(function(x){var s=(f.sources||{})[x];return s?s.titre+(s.edition?" ("+s.edition+")":""):null}).filter(Boolean);
   return h("div",{class:"small muted",style:"margin:12px 0"},
-    h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},c[0]?h("span",{class:"tag "+c[1]},c[0]):null,h("span",{},c[2]),nb?h("span",{},plural(nb,"étudiant")+(nb>1?" la jugent juste.":" la juge juste.")):null,srcShown(src).length?h("span",{},"Sources : "+srcShown(src).join(" ; ")+"."):null,h("code",{},Q._qid)),
+    h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},c[0]?h("span",{class:"tag "+c[1]},c[0]):null,h("span",{},c[2]),nb?h("span",{},plural(nb,"étudiant")+(nb>1?" la jugent juste.":" la juge juste.")):null,h("code",{},Q._qid)),
     h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"},
       mine?[h("span",{},"Tu as signalé cette question."),h("button",{class:"btn sm",onclick:function(){sigDrop(k,mine.id)}},"Retirer mon signalement")]:
         [h("button",{class:"btn sm",onclick:function(){sigOpen(Q)}},"Signaler une erreur"),
