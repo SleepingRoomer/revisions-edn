@@ -1011,6 +1011,9 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .t-row-t small{display:block;font-size:14px;font-weight:400;color:var(--ink-2);margin-top:2px}
 .t-row .t-chev{color:var(--ink-3);display:flex;flex:none}
 .t-row.soon{opacity:.62}
+.t-row.sel{background:var(--surface-2)}.t-check{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--bar-ink)}.t-row.sel .t-check{background:var(--bar);border-color:var(--bar)}
+.t-multi-spec:empty,.t-multi-puces:empty{display:none}.t-multi-puces .chips{flex-wrap:wrap;align-items:center}
+.t-multi-bar{position:sticky;bottom:12px;z-index:10;display:flex;align-items:center;gap:16px;padding:12px 16px 12px 22px;border-radius:16px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow)}.t-multi-bar[hidden]{display:none}.t-multi-bar-t{flex:1 1 0;min-width:0}.t-multi-bar-t small{display:block;font-size:13px;color:var(--ink-2)}
 .t-dots{display:flex;align-items:center;gap:5px;flex:none}
 .t-dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:var(--surface)}
 .t-dots i.on{background:var(--bar);border-color:var(--bar)}
@@ -1836,6 +1839,9 @@ function bqDay(s){var p=String(s||today()).slice(0,10).split("-");return Math.ro
 function bqDate(n){return new Date(n*864e5).toISOString().slice(0,10)}
 function bqItemOf(code){var m=/^OIC-(\d{3})-/.exec(code||"");return m?String(+m[1]):null}
 function bqFileOf(qid){return String(qid).split("-")[0]}
+/* Alternance entre items (entraînement sur plusieurs items, 11/12/2026) : le premier élément de chaque item, puis le deuxième, etc. ;
+   dans un même tour, l'ordre d'origine (les plus urgents d'abord). */
+function bqAlterne(list,key){var n={};return list.map(function(x,i){var k=key(x);n[k]=(n[k]||0)+1;return {x:x,r:n[k],i:i}}).sort(function(a,b){return (a.r-b.r)||(a.i-b.i)}).map(function(o){return o.x})}
 function bqKey(qid){return String(qid).slice(bqFileOf(qid).length+1)}
 /* Intervalle avant la prochaine révision après « niv » réussites d'affilée. Les premiers viennent du rythme de « Mes outils »
    (1, 7, 30 donne 1, 6 puis 23 jours), les suivants sont multipliés par 2,5, sans dépasser 180 jours. */
@@ -1927,6 +1933,7 @@ function bqCompose(files,mem,cands,jour,taille,seed,opt){opt=opt||{};var byObj={
   if(opt.remplir&&singles.length<room){var pris={};singles.concat(dq).forEach(function(q){pris[q.id]=1});var rest=[];
     Object.keys(byObj).forEach(function(c){byObj[c].forEach(function(q){if(!pris[q.id])rest.push(q)})});
     rest.sort(function(a,b){var sa=bqSeen(mem,a.id),sb=bqSeen(mem,b.id);return ((sa?1:0)-(sb?1:0))||((sa?sa[0]:0)-(sb?sb[0]:0))||((a.objectif.rang==="A"?0:1)-(b.objectif.rang==="A"?0:1))||(a.id<b.id?-1:1)});
+    if(opt.equilibre)rest=bqAlterne(rest,function(q){return bqItemOf(q.objectif.code)});
     rest.slice(0,room-singles.length).forEach(function(q){singles.push(q);counts.autre++})}
   if(prog)singles=singles.map(function(q,i){return {q:q,i:i}}).sort(function(a,b){return (bqHard(a.q)-bqHard(b.q))||(a.i-b.i)}).map(function(x){return x.q});
   var rnd=bqRand(seed);for(var i=prog?0:singles.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=singles[i];singles[i]=singles[j];singles[j]=t}
@@ -5442,13 +5449,13 @@ function tStepDoc(pc,rep,rid){var id=String(pc.item);var cur=parcoursOf(id);var 
 function seanceEnCours(){var p=LS.get("edn-seance");return p&&Array.isArray(p.qids)&&p.qids.length?p:null}
 function tLaunch(o){if(BQ.busy)return;if(BQ.state!=="on"){toast("La banque de questions n'est pas encore chargée. Réessaie dans un instant.");render();return}
   if(seanceEnCours()&&!confirm("Une séance est déjà en cours. La remplacer par celle-ci ? Les réponses déjà données ne seront pas enregistrées."))return;
-  var items=o.items.filter(function(it){return BQ.index.items[it]});if(!items.length){toast("Pas encore de questions dans la banque pour cet item.");render();return}
+  var items=o.items.filter(function(it){return BQ.index.items[it]});if(!items.length){toast(o.items.length>1?"Pas encore de questions dans la banque pour ces items.":"Pas encore de questions dans la banque pour cet item.");render();return}
   var jour=bqDay(),t=o.taille||prefs().seance.taille,opt={rang:"tous",mode:o.mode||"jour",keep:null,dossiers:o.dossiers||"auto",complete:o.complete!==false,ordre:"",filtre:false};
   if(o.reglages)opt=bqOpt();else if(o.types){var f=bqFiltre(!!o.rang);opt.remplir=!!o.rang;opt.keep=f.keep;opt.dossiers=f.dossiers;opt.mixte=f.mixte;opt.filtre=f.filtre}
-  var cands=bqCands(BQ.index,S.mem,items,jour,opt);var load=items.length<=6?items:bqPlan(cands,items,opt.filtre?Math.max(t*4,40):t,jour);BQ.busy=true;render();
+  if(o.equilibre&&items.length>1)opt.equilibre=true;var cands=bqCands(BQ.index,S.mem,items,jour,opt);if(opt.equilibre)cands=bqAlterne(cands,function(c){return c.item});var load=items.length<=6?items:bqPlan(cands,items,opt.filtre?Math.max(t*4,40):t,jour);BQ.busy=true;render();
   bqLoad(load).then(function(){var files={};load.forEach(function(it){if(BQ.files[it])files[it]=BQ.files[it]});
     var sel=bqCompose(files,S.mem,cands,jour,t,(jour*1000+Date.now()%1000)|0,opt);BQ.busy=false;
-    if(!sel.qs.length){toast(o.reglages&&(opt.filtre||opt.mode!=="jour")?"Aucune question ne correspond à tes réglages pour l'instant ("+bqResume()+"). Élargis le rang, les types ou le mode.":opt.filtre?"Aucune question ne correspond à tes réglages pour cet item ("+[o.rang&&prefs().seance.rang!=="tous"?bqLabel(BQ_RANGS,prefs().seance.rang):null,bqTypesLabel()||null].filter(Boolean).join(" · ")+"). Élargis le rang ou les types de questions.":o.vide||"Aucune question à proposer pour l'instant.");render();return}
+    if(!sel.qs.length){toast(o.reglages&&(opt.filtre||opt.mode!=="jour")?"Aucune question ne correspond à tes réglages pour l'instant ("+bqResume()+"). Élargis le rang, les types ou le mode.":opt.filtre?"Aucune question ne correspond à tes réglages pour "+(o.items.length>1?"ces items":"cet item")+" ("+[o.rang&&prefs().seance.rang!=="tous"?bqLabel(BQ_RANGS,prefs().seance.rang):null,bqTypesLabel()||null].filter(Boolean).join(" · ")+"). Élargis le rang ou les types de questions.":o.vide||"Aucune question à proposer pour l'instant.");render();return}
     LS.del(examKey(["__seance"]));LS.set("edn-seance",{jour:jour,qids:sel.qs.map(function(q){return q.id}),parcours:o.parcours||null,mode:o.examMode||null,titre:o.titre||null});S.exam=null;S.seanceSerie=null;go("#epreuve/__seance")},
   function(e){BQ.busy=false;toast("La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
 function tStepLaunch(id){var pl=tPlan(id);if(!pl||!pl.next)return;tLaunch({items:[id],taille:tNbQ(id,pl),mode:"intensif",parcours:{item:id,etape:pl.next.lab},titre:"Item "+id+" · "+pl.next.lab})}
@@ -5742,15 +5749,15 @@ function ficheSoonView(id){var root=h("div",{class:"fread"});root.append(ficheHe
 function recentSeances(n){return S.results.filter(function(r){return r.max&&(r.reponses||[]).length}).sort(function(a,b){return a.date<b.date?1:-1}).slice(0,n)}
 function seanceName(r){if(r.titre)return r.titre;if(r.seance)return "Séance";var s=S.series[r.serie_id]||{};var it=S.items[s.item]||{};return "Item "+(it.num||s.item||"")+" · "+(r.serie||s.serie||"")}
 function relDay(iso){var d=dkey(new Date(iso)),n=-daysUntil(d);return n===0?"Aujourd'hui":n===1?"Hier":n<7?capital(fdate(d,{weekday:"long"})):capital(fdate(d,{day:"numeric",month:"short"}))}
-function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="apprendre")return itemPickView(true);var root=h("div",{class:"t-stack"});root.append(tHead("Entraînement"));
+function entrainementView(arg){if(arg==="item")return multiPickView();if(arg==="apprendre")return itemPickView(true);var root=h("div",{class:"t-stack"});root.append(tHead("Entraînement"));
   if(waiting())return root.append(loadingCard()),root;var t=prefs().seance.taille,sv=seanceEnCours();
   root.append(h("section",{class:"t-hero"},h("div",{class:"grow"},h("div",{class:"t-eyebrow"},"Séance du jour"),h("div",{class:"tbig"},plural(t,"question")),h("p",{},startedIds().length?"Choisies pour toi : ce que tu dois revoir, puis du nouveau.":"Tirées de toute la banque, en attendant tes premières fiches."),
     (function(){var res=bqResume();return res?h("p",{class:"t-hero-reg"},"Réglée : "+res+" · ",h("a",{href:"#seance"},"modifier")):null})(),modePicker(),
     h("div",{class:"t-hero-go"},sv?h("a",{class:"t-btn light",href:"#epreuve/__seance"},"Reprendre la séance en cours"):h("button",{class:"t-btn light",disabled:BQ.busy||BQ.state!=="on",onclick:tDayLaunch},BQ.busy?"Préparation…":"Commencer"))),
     h("div",{class:"t-hero-ill","aria-hidden":"true"},svg(ILL_REV))));
-  /* Nombre de questions, rang et temps par question réglables ici (retours de bêta, 07/12/2026) : ils valent pour la séance du jour et « Sur un item ». */
+  /* Nombre de questions, rang et temps par question réglables ici (retours de bêta, 07/12/2026) : ils valent pour la séance du jour et « Sur des items ». */
   var z0=prefs().seance;
-  root.append(h("section",{class:"t-card t-types"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Personnaliser l'entraînement"),h("span",{class:"small muted"},"Pour la séance du jour et « Sur un item »")),
+  root.append(h("section",{class:"t-card t-types"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Personnaliser l'entraînement"),h("span",{class:"small muted"},"Pour la séance du jour et « Sur des items »")),
     h("div",{class:"t-types-b"},h("div",{class:"bq-pick",style:"margin-bottom:10px"},
         h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Questions"),bqSizePicker()),
         h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Rang"),bqChips("Rang",BQ_RANGS,z0.rang,"rang")),
@@ -5760,7 +5767,7 @@ function entrainementView(arg){if(arg==="item")return itemPickView();if(arg==="a
   function opt(k,t,s,on){return h(on.href?"a":"button",{class:"t-row",href:on.href||null,type:on.href?null:"button",disabled:on.dis||null,onclick:on.fn||null},h("span",{class:"t-picto"},tIcon(k,24)),h("span",{class:"t-row-t"},t,h("small",{},s)),chev())}
   root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Ou choisis toi-même")),
     opt("fiche","Synapse","Un bloc de cours, puis ses questions : la façon d'apprendre de Thalamus",{href:"#entrainement/apprendre"}),
-    opt("fiche","Sur un item","Tu choisis un item, la plateforme pose ses questions",{href:"#entrainement/item"}),
+    opt("fiche","Sur des items","Un ou plusieurs items, ou toute une spécialité : la plateforme pose leurs questions",{href:"#entrainement/item"}),
     tool("flashcards")?opt("cartes","Flashcards",FC.got?(function(){var n=fcDueToday(),t=fcAll().length;return t?(n?plural(n,"carte")+" à réviser aujourd'hui":"Rien à réviser aujourd'hui")+" · "+plural(t,"carte"):"Tes cartes en répétition espacée, et tes paquets Anki"})():"Tes cartes en répétition espacée, et tes paquets Anki",{href:"#cartes"}):null,
     opt("croix","Mes erreurs",nl||nc?[nl?plural(nl,"objectif")+" à reprendre":null,nc?plural(nc,"élément")+" dans ton carnet":null].filter(Boolean).join(" · "):"Rien à reprendre pour l'instant",{href:"#carnet"}),
     opt("carnet","Épreuve blanche","Dans les conditions des EDN, chronométrée : 60 questions",{fn:tMockLaunch,dis:BQ.busy||BQ.state!=="on"})));
@@ -5776,6 +5783,36 @@ function itemPickView(appr){var root=h("div",{class:"t-stack"});root.append(appr
   var inp=h("input",{type:"search",placeholder:"Un numéro, un titre",oninput:function(e){S.pickQ=e.target.value;paint()}});inp.value=S.pickQ||"";
   root.append(h("div",{class:"t-tools"},h("label",{class:"t-search"},"Chercher un item",inp),specBar(ids)),list);paint();return root}
 
+/* ---- Sur des items (11/12/2026, demande d'un utilisateur) : plusieurs items à la fois, ou toute une spécialité.
+   Toucher une ligne coche l'item ; les items choisis sont en puces au-dessus de la liste et gardés dans le navigateur (edn-items-choisis).
+   Les questions alternent d'un item à l'autre (bqAlterne), les objectifs les plus fragiles de chaque item d'abord ; mêmes réglages que la séance du jour.
+   Comme « Sur un item » avant : la mémoire de chaque objectif est mise à jour, le parcours des items n'avance pas. ---- */
+function multiGet(){if(!S.multi){var a=LS.get("edn-items-choisis");S.multi=Array.isArray(a)?a.map(String):[]}return S.multi}
+function multiSet(a){S.multi=a;LS.set("edn-items-choisis",a)}
+function multiFiltres(){var R=prefs().seance.rang;return [R!=="tous"?bqLabel(BQ_RANGS,R):null,bqTypesLabel()||null].filter(Boolean).join(" · ")}
+function multiTitre(ids){var ty=multiFiltres(),sp=tSpec(ids[0]),all=sp?progIds().filter(function(id){return tBank(id)&&tSpec(id)===sp}):[];
+  var t=ids.length===1?"Item "+ids[0]:sp&&all.length===ids.length&&ids.every(function(id){return tSpec(id)===sp})?sp:ids.length<=4?"Items "+ids.slice().sort(function(a,b){return a-b}).join(", "):plural(ids.length,"item");
+  return t+" · entraînement"+(ty?" · "+ty:"")}
+function tMultiLaunch(ids){if(!ids.length)return;tLaunch({items:ids,taille:prefs().seance.taille,mode:"intensif",types:true,rang:true,equilibre:true,titre:multiTitre(ids)})}
+function multiPickView(){var root=h("div",{class:"t-stack"});root.append(tHead("Sur des items","Choisis un ou plusieurs items, ou toute une spécialité : la plateforme pose leurs questions, en alternant d'un item à l'autre, les objectifs les plus fragiles d'abord.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")));
+  if(BQ.state!=="on"||!PROG)return root.append(loadingCard()),root;var ids=progIds().filter(function(id){return tBank(id)});var ok={};ids.forEach(function(id){ok[id]=1});
+  var st={};startedIds().forEach(function(k){st[k]=1});ids.sort(function(a,b){return (st[b]?1:0)-(st[a]?1:0)||a-b});
+  multiSet(multiGet().filter(function(id){return ok[id]}));
+  var puces=h("div",{class:"t-multi-puces"}),tools=h("div",{class:"t-multi-spec"}),list=h("section",{class:"t-card"}),bar=h("div",{class:"t-multi-bar"});
+  function toggle(id){var m=multiGet().slice(),i=m.indexOf(id);if(i>=0)m.splice(i,1);else m.push(id);multiSet(m);paint()}
+  function paint(){var m=multiGet(),on={};m.forEach(function(id){on[id]=1});
+    puces.replaceChildren();if(m.length)puces.append(h("div",{class:"chips",role:"group","aria-label":"Items choisis"},m.map(function(id){return h("button",{class:"chip",type:"button","aria-pressed":"true",title:"Retirer : "+tTitre(id),onclick:function(){toggle(id)}},"Item "+id+" ×")}),
+      h("button",{class:"t-link",type:"button",onclick:function(){multiSet([]);paint()}},"Tout retirer")));
+    tools.replaceChildren();if(S.spec){var sp=ids.filter(function(id){return tSpec(id)===S.spec}),tous=sp.length&&sp.every(function(id){return on[id]});
+      tools.append(h("button",{class:"t-btn sm ghost",type:"button",onclick:function(){var a=multiGet().filter(function(id){return tSpec(id)!==S.spec});if(!tous)a=a.concat(sp);multiSet(a);paint()}},tous?"Retirer toute la spécialité":"Toute la spécialité ("+plural(sp.length,"item")+")"))}
+    list.replaceChildren();var q=fold(S.pickQ||"").trim();var sel=ids.filter(function(id){return specOk(id)&&(!q||id===q||fold(id+" "+tTitre(id)+" "+tSpec(id)).indexOf(q)>=0)});
+    list.append(h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},(S.spec?S.spec+" · ":"")+plural(sel.length,"item")+" avec des questions")));
+    sel.slice(0,150).forEach(function(id){list.append(h("button",{class:"t-row"+(on[id]?" sel":""),type:"button","aria-pressed":String(!!on[id]),onclick:function(){toggle(id)}},picto(id),h("span",{class:"t-row-t"},tTitre(id),h("small",{},"Item "+id+" · "+plural(tBank(id).q,"question")+(st[id]?" · dans tes révisions":""))),h("span",{class:"t-check","aria-hidden":"true"},on[id]?"✓":"")))});
+    bar.replaceChildren();bar.hidden=!m.length;if(m.length){var ty=multiFiltres();
+      bar.append(h("div",{class:"t-multi-bar-t"},h("b",{},plural(m.length,"item")+" · "+plural(prefs().seance.taille,"question")),h("small",{},ty||"Tous les rangs et tous les formats"," · ",h("a",{href:"#entrainement"},"régler"))),
+        h("button",{class:"t-btn sm",type:"button",disabled:BQ.busy||null,onclick:function(){tMultiLaunch(multiGet())}},BQ.busy?"Préparation…":"Lancer"))}}
+  var inp=h("input",{type:"search",placeholder:"Un numéro, un titre, une spécialité",oninput:function(e){S.pickQ=e.target.value;paint()}});inp.value=S.pickQ||"";
+  root.append(h("div",{class:"t-tools"},h("label",{class:"t-search"},"Chercher un item",inp),specBar(ids),tools),puces,list,bar);paint();return root}
 /* ---- Suivi ---- */
 function ring(v,col,lab){var c=2*Math.PI*46,x=v==null?0:Math.max(0,Math.min(1,v));
   return h("div",{class:"t-ring"},svg('<svg width="104" height="104" viewBox="0 0 112 112" role="img" aria-label="'+lab+' : '+(v==null?"pas encore de données":pct(x))+'"><circle cx="56" cy="56" r="46" fill="none" stroke="var(--surface-2)" stroke-width="12"/>'+(x>0?'<circle cx="56" cy="56" r="46" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(c*x).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 56 56)"/>':'')+'<text x="56" y="63" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="24" fill="currentColor">'+(v==null?"–":Math.round(x*100)+" %")+'</text></svg>'),
