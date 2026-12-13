@@ -4221,7 +4221,11 @@ function sbMemMerge(a,b){var z=sbRaz(a,b);a=z.a;b=z.b;var out={v:1,o:{},q:{}};if
 function sbParcMerge(a,b){var z=sbRaz(a,b);if(z.r&&(!z.a||!z.b)){var k=z.a||z.b;return k?Object.assign({},k,{raz:z.r}):{item:String((a||b||{}).item||""),j0:null,etapes:[],raz:z.r,maj:z.r}}a=z.a;b=z.b;var na=((a&&a.maj)||"")>=((b&&b.maj)||""),hi=na?a:b,lo=na?b:a,out=Object.assign({},lo||{},hi||{}),m={},ord=[];
   [lo,hi].forEach(function(d){((d&&d.etapes)||[]).forEach(function(e){var k=e.rid||(e.e+"|"+e.date);if(!m[k])ord.push(k);m[k]=Object.assign({},m[k]||{},e)})});
   out.etapes=ord.map(function(k){return m[k]}).sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:0});
-  var j=[a&&a.j0,b&&b.j0].filter(Boolean).sort();if(j.length)out.j0=j[0];if(z.r)out.raz=z.r;return out}
+  /* j0m = moment où l'étudiant a fixé (ou retiré) son J0 : la décision la plus récente gagne ; sinon, le J0 le plus ancien. */
+  var jm=[a,b].filter(function(d){return d&&d.j0m}).sort(function(x,y){return x.j0m<y.j0m?-1:1});
+  if(jm.length){out.j0=jm[jm.length-1].j0||null;out.j0m=jm[jm.length-1].j0m}
+  else{var j=[a&&a.j0,b&&b.j0].filter(Boolean).sort();if(j.length)out.j0=j[0]}
+  if(z.r)out.raz=z.r;return out}
 function sbBank(){return new Promise(function(res,rej){var n=0;(function wait(){if(BQ.state==="on"){res();return}if(BQ.state==="off"||n++>60){rej(new Error("banque indisponible"));return}bqInit();setTimeout(wait,250)})()})}
 /* Les questions du carnet reçues du compte retrouvent leur texte dans la banque. */
 function sbHydrate(){var s=sbSt(),ps=Object.keys(s.hold);if(!ps.length)return Promise.resolve();
@@ -5419,9 +5423,21 @@ function tNbQ(id,pl){var b=tBank(id);if(!b)return 0;pl=pl||tPlan(id);var nq=b.q|
 function stepColor(e){var n=tNote(e);if(n==null)return "done";return n>=.8?"ok":n>=.6?"mid":"bad"}
 function parcWrite(id,fn){if(!S.db)return Promise.reject(new Error("base indisponible"));var cur=parcoursOf(id);var d=cur?JSON.parse(JSON.stringify(cur)):{item:String(id),etapes:[]};delete d.ancien;(d.etapes||[]).forEach(function(e){delete e.ancien});fn(d);d.maj=new Date().toISOString();S.parc[id]=d;render();
   return S.db.doc("parcours/"+id).set(d).catch(function(e){toast("Ton parcours n'a pas été enregistré ("+((e&&e.message)||"erreur")+").");throw e})}
-function tMarkRead(id){var b0=bdgCounts();var pr=parcWrite(id,function(d){d.j0=today();d.etapes=d.etapes||[]});bdgNote(b0);render();pr.catch(function(){})}
+function tMarkRead(id,date){var b0=bdgCounts();var pr=parcWrite(id,function(d){d.j0=date||today();d.j0m=new Date().toISOString();d.etapes=d.etapes||[]});bdgNote(b0);render();pr.catch(function(){})}
 function tRelu(id){var pl=tPlan(id);if(!pl||!pl.next)return;parcWrite(id,function(d){d.etapes.push({e:pl.next.lab,date:today(),relu:true})}).catch(function(){})}
-function tUndoStart(id){if(!confirm("Retirer cet item de tes révisions ? Ses résultats restent dans ton suivi."))return;parcWrite(id,function(d){d.j0=null;d.etapes=[]}).catch(function(){})}
+function tUndoStart(id){if(!confirm("Retirer cet item de tes révisions ? Ses résultats restent dans ton suivi."))return;parcWrite(id,function(d){d.j0=null;d.j0m=new Date().toISOString();d.etapes=[]}).catch(function(){})}
+/* Date du J0 choisie par l'étudiant (retour de bêta, 13/12/2026) : fiche lue un autre jour, ou J0 à déplacer.
+   Bornes : pas dans le futur, pas après la première étape faite, pas plus d'un an en arrière. Les étapes à venir se recalent (tPlan part de j0). */
+function j0Bornes(pl){var max=today();if(pl&&pl.E.length&&pl.E[0].date<max)max=pl.E[0].date;return {min:addDays(today(),-365),max:max}}
+function j0Form(id,pl){var b=j0Bornes(pl);
+  var inp=h("input",{type:"date",class:"cin",min:b.min,max:b.max,"aria-label":"Date à laquelle tu as lu la fiche"});inp.value=pl?pl.p.j0:today();
+  var msg=h("p",{class:"small muted",style:"margin:0"},pl?(pl.E.length?"Les étapes à venir se recalent sur cette date ; les séries déjà faites gardent la leur. Le J0 ne peut pas être après ta première série ("+fdate(b.max,{day:"numeric",month:"long"})+").":"Tes étapes J"+pl.off.join(", J")+" se recalent sur cette date."):"Tes révisions se programment à partir de ce jour-là.");
+  function ok(){var v=inp.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||v<b.min||v>b.max){msg.textContent="Choisis une date entre le "+fdate(b.min,{day:"numeric",month:"long",year:"numeric"})+" et le "+fdate(b.max,{day:"numeric",month:"long",year:"numeric"})+".";msg.className="small";msg.style.color="var(--late)";return}
+    S.j0Edit=null;if(pl){if(v===pl.p.j0){render();return}parcWrite(id,function(d){d.j0=v;d.j0m=new Date().toISOString()}).catch(function(){})}else tMarkRead(id,v)}
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")ok()});
+  setTimeout(function(){inp.focus()},30);
+  return h("div",{class:"t-todo"},h("div",{class:"grow"},h("b",{},pl?"Date de ton J0":"Quel jour as-tu lu la fiche ?"),
+    h("div",{class:"row wrapok",style:"gap:8px;margin:10px 0"},inp,h("button",{class:"t-btn",onclick:ok},"Enregistrer"),h("button",{class:"t-btn ghost",onclick:function(){S.j0Edit=null;render()}},"Annuler")),msg))}
 /* Remise à zéro de la progression d'un item (06/12/2026) : mémoire des séances (objectifs, questions) et parcours (J0, étapes).
    Les documents sont réécrits vides avec la date de la remise (« raz ») plutôt que supprimés : voir sbRaz. Le reste (historique des séances, Mes erreurs,
    flashcards, confirmations, avis, signalements) n'est pas touché. */
@@ -5717,7 +5733,9 @@ function fichesTView(f){var root=h("div",{class:"t-stack"});if(waiting()||!PROG)
 function stepsT(id,pl){var box=h("section",{class:"t-steps","aria-label":"Ton parcours sur cet item"});
   function st(on,c,lab,txt,fut){return h("div",{class:"t-step"+(on?" on":"")+(fut?" fut":"")},h("span",{class:"c "+c},c&&c!=="cur"?svg('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'):null),h("b",{},lab),h("span",{},txt))}
   if(!pl){box.append(st(false,"cur","J0","Lis la fiche"));offsets().forEach(function(n,i){box.append(st(false,"","J"+n,(i<offsets().length-1&&n<=prefs().relec?"Relecture et série":"Série sans relire")+", "+n+" jour"+(n>1?"s":"")+" après",true))});box.append(st(false,"","Ensuite","De plus en plus espacé, selon tes notes",true));return box}
-  box.append(st(true,"done","J0","Fiche lue le "+fdate(pl.p.j0,{day:"numeric",month:"long"})));
+  var s0=st(true,"done","J0","Fiche lue le "+fdate(pl.p.j0,{day:"numeric",month:"long"}));
+  if(!pl.p.ancien&&S.db&&S.j0Edit!==String(id))s0.append(h("button",{class:"t-link",style:"align-self:flex-start;min-height:32px;font-size:14px",onclick:function(){S.j0Edit=String(id);render()}},"Changer la date"));
+  box.append(s0);
   pl.off.forEach(function(n,i){var e=pl.E[i];if(e){box.append(st(true,stepColor(e),e.e,e.max?(e.relu?"Relue, série : ":"Série : ")+sur20(e.pts,e.max):"Relecture faite, le "+fdate(e.date,{day:"numeric",month:"short"})));return}
     var cur=i===pl.k,nx=pl.next;var d=cur&&nx?nx.due:addDays(pl.p.j0,n);var rel=n<=prefs().relec&&i<pl.off.length-1;
     box.append(st(cur,cur?"cur":"","J"+n,(cur?capital(typeof whenTxt(d)==="string"?whenTxt(d):"en retard"):"Le "+fdate(d,{day:"numeric",month:"long"}))+" : "+(rel?"relecture et série":"série sans relire"),!cur))});
@@ -5735,7 +5753,8 @@ function ficheHeadT(id){var pl=tPlan(id),e=tEtat(id,pl),bank=tBank(id);var box=h
       S.db&&razHas(id)?h("button",{class:"t-link",onclick:function(){S.raz={id:String(id)};render();setTimeout(function(){var c=document.querySelector("[data-raz-annuler]");if(c)c.focus()},30)}},"Remettre à zéro ma progression"):null)));
   if(S.raz&&S.raz.id===String(id))box.append(razModal(id));
   add(box,apprPicker(id));box.append(stepsT(id,pl));
-  if(!pl&&tHasFiche(id))box.append(h("div",{class:"t-todo"},h("div",{class:"grow"},h("b",{},"J0 : lis la fiche"),h("p",{},"Quand tu as fini, dis-le : tes révisions de l'item se programment toutes seules, à J"+offsets().join(", J")+".")),h("button",{class:"t-btn",onclick:function(){tMarkRead(id)}},"J'ai lu la fiche")));
+  if(S.j0Edit===String(id)&&S.db&&(pl?!pl.p.ancien:tHasFiche(id)))box.append(j0Form(id,pl));
+  else if(!pl&&tHasFiche(id))box.append(h("div",{class:"t-todo"},h("div",{class:"grow"},h("b",{},"J0 : lis la fiche"),h("p",{},"Quand tu as fini, dis-le : tes révisions de l'item se programment toutes seules, à J"+offsets().join(", J")+".")),h("div",{class:"row wrapok",style:"gap:8px 16px"},h("button",{class:"t-btn",onclick:function(){tMarkRead(id)}},"J'ai lu la fiche"),S.db?h("button",{class:"t-link",onclick:function(){S.j0Edit=String(id);render()}},"Je l'ai lue un autre jour"):null)));
   else if(pl&&pl.next&&pl.next.due<=today()){var rel=pl.next.relire;
     box.append(h("div",{class:"t-todo"},h("div",{class:"grow"},h("b",{},pl.next.lab+" : "+(rel?"relis la fiche, puis fais la série":"fais la série, sans relire")),h("p",{},bank?plural(tNbQ(id,pl),"question")+" tirées de la banque, sur tous les objectifs de l'item.":"Les questions de cet item arrivent bientôt : pour l'instant, la relecture compte comme l'étape.")),
       bank?h("button",{class:"t-btn",disabled:BQ.busy,onclick:function(){tStepLaunch(id)}},"Faire le QCM"):h("button",{class:"t-btn",onclick:function(){tRelu(id)}},"Relecture faite")))}
