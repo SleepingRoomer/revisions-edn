@@ -2,7 +2,7 @@
  "banque": 1,
  "item": "154",
  "titre": "Infections bronchopulmonaires communautaires de l'adulte et de l'enfant",
- "maj": "2026-12-10",
+ "maj": "2026-12-13",
  "sources": {
   "S1": {
    "type": "lisa",
@@ -6535,10 +6535,10 @@
   },
   {
    "id": "154-0103",
-   "v": 1,
+   "v": 2,
    "type": "QRP",
    "dossier": "154-D04",
-   "enonce": "Lors de l'examen, vous constatez que Mme L. est désorientée dans le temps, ce qui n'est pas habituel d'après sa fille. Sa fréquence respiratoire est de 24/min et sa pression artérielle de 130/75 mmHg. Quels sont les 2 critères du score CRB65 présents chez cette patiente ? (2 réponses exactes)",
+   "enonce": "Lors de l'examen, vous constatez que Mme L. est désorientée dans le temps, ce qui n'est pas habituel d'après sa fille. Quels sont les 2 critères du score CRB65 présents chez cette patiente ?",
    "propositions": [
     {
      "l": "A",
@@ -6549,31 +6549,31 @@
     },
     {
      "l": "B",
-     "t": "âge physiologique supérieur à 65 ans",
+     "t": "âge",
      "statut": "vrai",
      "ok": true,
-     "exp": "Vrai. Mme L. a 74 ans, ce qui remplit le critère d'âge."
+     "exp": "Vrai. Mme L. a 74 ans : le critère d'âge (65 ans ou plus, en tenant compte de l'âge physiologique) est rempli."
     },
     {
      "l": "C",
-     "t": "fréquence respiratoire supérieure à 30/min",
+     "t": "fréquence respiratoire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Sa fréquence respiratoire est de 24/min, sous le seuil de 30/min."
+     "exp": "Faux. Le critère est une fréquence respiratoire d'au moins 30/min ; elle est ici à 24/min."
     },
     {
      "l": "D",
-     "t": "pression artérielle systolique inférieure à 90 mmHg",
+     "t": "pression artérielle",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle est à 130 mmHg."
+     "exp": "Faux. Le critère est une PAS inférieure à 90 mmHg ou une PAD inférieure ou égale à 60 mmHg ; elle est ici à 130/75 mmHg."
     },
     {
      "l": "E",
-     "t": "pression artérielle diastolique inférieure ou égale à 60 mmHg",
+     "t": "comorbidités (diabète de type 2, hypertension artérielle)",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Elle est à 75 mmHg."
+     "exp": "Faux. Les comorbidités pèsent dans la décision d'hospitaliser mais ne font pas partie du score CRB65."
     }
    ],
    "n_attendu": 2,
@@ -6583,13 +6583,13 @@
     "libelle": "Savoir rechercher et reconnaître les signes de gravité cliniques et paracliniques"
    },
    "hors_objectifs": null,
-   "contexte": "Le CRB65 est un score purement clinique : Confusion, Respiration (FR > 30/min), Blood pressure (PAS < 90 ou PAD ≤ 60 mmHg), âge physiologique > 65 ans. Avec 0 critère, le maintien à domicile est possible ; avec au moins 1 critère, une évaluation hospitalière est nécessaire.",
-   "raisonnement": "Reprendre chaque critère avec ses seuils exacts. La fréquence respiratoire de 24/min est élevée mais n'atteint pas le seuil du score. Le score est ici à 2 : hospitalisation.",
+   "contexte": "Le CRB65 est un score purement clinique : Confusion, Respiration (FR ≥ 30/min), Blood pressure (PAS < 90 ou PAD ≤ 60 mmHg), âge ≥ 65 ans (âge physiologique plutôt que civil). Avec 0 critère, le maintien à domicile est possible ; avec au moins 1 critère, une évaluation hospitalière est nécessaire.",
+   "raisonnement": "Reprendre chaque critère avec ses seuils exacts. La fréquence respiratoire de 24/min est élevée mais n'atteint pas le seuil du score, et les comorbidités n'en font pas partie. Le score est ici à 2 : évaluation à l'hôpital.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -6599,7 +6599,15 @@
     "serie": "154-entrainement-claude",
     "n": 7,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-13",
+     "motif": "avis",
+     "note": "Question jugée trop facile : seuils retirés des propositions, comorbidités ajoutées en distracteur, seuils alignés (FR ≥ 30/min, âge ≥ 65 ans)."
+    }
+   ]
   },
   {
    "id": "154-0104",
