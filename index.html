@@ -817,14 +817,14 @@ body.fiche-full .fr-toc{top:64px;max-height:calc(100vh - 80px)}
 body.fiche-full .fsec p,body.fiche-full .fsec ul.fl,body.fiche-full .fsec ol.fl{max-width:110ch}
 .fsec-act{display:flex;gap:12px;font-size:13px;opacity:.55;margin-left:auto}.fsec:hover .fsec-act,.fsec-act:focus-within{opacity:1}
 mark.hl{color:inherit;border-radius:2px;padding:1px 0;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-mark.hl.c-j{background:#ffe566}mark.hl.c-v{background:#b6ecb0}mark.hl.c-r{background:#ffc2d4}mark.hl.c-b{background:#b9dcff}
+mark.hl.c-j{background:#ffe566}mark.hl.c-v{background:#b6ecb0}mark.hl.c-r{background:#ffc2d4}mark.hl.c-b{background:#b9dcff}mark.hl.c-o{background:#ffcf99}mark.hl.c-p{background:#dcc8ff}
 mark.hl,mark.hl b{color:#1a2233}
 mark.hl.noted{border-bottom:2px solid var(--accent)}
 mark.hl.noted::after{content:"✎";font-size:.72em;vertical-align:super;margin-left:2px;color:var(--accent);font-weight:700}
 .fa-tb,.fa-pop{position:fixed;z-index:150;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:0 6px 24px rgba(10,20,40,.22)}
 .fa-tb{display:flex;align-items:center;gap:8px;padding:7px 10px}
 .fa-dot{width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
-.fa-dot.c-j{background:#ffe566}.fa-dot.c-v{background:#b6ecb0}.fa-dot.c-r{background:#ffc2d4}.fa-dot.c-b{background:#b9dcff}
+.fa-dot.c-j{background:#ffe566}.fa-dot.c-v{background:#b6ecb0}.fa-dot.c-r{background:#ffc2d4}.fa-dot.c-b{background:#b9dcff}.fa-dot.c-o{background:#ffcf99}.fa-dot.c-p{background:#dcc8ff}
 .fa-dot.on{outline:2px solid var(--accent);outline-offset:2px}
 .fa-btn{border:0;border-left:1px solid var(--line);background:none;padding:4px 4px 4px 12px;font:inherit;font-size:13.5px;font-weight:700;color:var(--accent);cursor:pointer}
 .fa-pop{width:min(340px,calc(100vw - 16px));padding:12px}
@@ -3281,7 +3281,7 @@ function zoneEditor(itemId,g){var it=S.items[itemId]||{};var ic=(it.iconographie
    annotations/<id> : {item,a:[{id,p,s,e,q,c,note,date}]} : surlignages et commentaires de l'étudiant.
    p = chemin du texte (« s4/0/2 » : section, bloc, élément) ; s, e = positions dans ce texte ; q = texte surligné (sert à le retrouver si la fiche change) ;
    c = couleur (j, v, r, b) ; note = commentaire. Une note de section a p = id de la section, sans s, e ni q. */
-var HLC=[["j","Jaune"],["v","Vert"],["r","Rose"],["b","Bleu"]];
+var HLC=[["j","Jaune"],["v","Vert"],["r","Rose"],["b","Bleu"],["o","Orange"],["p","Violet"]];
 var FA={tb:null,pop:null,ctx:null};
 function ficheHref(id){return S.fiches[id]?"#fiche/"+encodeURIComponent(id):safeUrl((S.items[id]||{}).fiche_url)}
 function ficheBtn(it,cls){var id=it.id;if(S.fiches[id])return h("a",{class:cls||"btn sm navy",href:"#fiche/"+encodeURIComponent(id)},"Ouvrir la fiche");return ext(it.fiche_url,"Ouvrir la fiche",cls||"btn sm navy")}
@@ -3521,7 +3521,7 @@ function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.f
       h("i",{class:"dot "+(x?x.k:"none"),title:x?x.t:""}),h("span",{},s.titre||"Introduction"),s.rang?h("small",{},s.rang):null)}));
   var body=h("div",{class:"fr-body"});var fcOn=!!(FC.pick&&S.db&&tool("flashcards")&&!E);var fcQ=!!(!FC.pick&&S.db&&tool("flashcards")&&!E);
   if(can&&!fcOn&&!E&&(S.hlAide||(!nHl&&!nNote&&!LS.get("edn-hl-vu")))){body.append(h("div",{class:"fc-hint hl-hint",role:"note"},
-    h("div",{class:"grow"},h("b",{},"Surligne ta fiche. "),"Sélectionne un passage (appui long sur téléphone) : une barre apparaît pour le surligner en 4 couleurs ou y ajouter un commentaire. Touche un surlignage pour le modifier ou l'effacer. Tout reste dans ton compte."),
+    h("div",{class:"grow"},h("b",{},"Surligne ta fiche. "),"Sélectionne un passage (appui long sur téléphone) : une barre apparaît pour le surligner en 6 couleurs ou y ajouter un commentaire. Touche un surlignage pour le modifier ou l'effacer. Tout reste dans ton compte."),
     h("button",{class:"btn sm",type:"button",onclick:function(){LS.set("edn-hl-vu",true);S.hlAide=false;render()}},"Compris")))}
   if(fcOn){var fcN=fcAll().filter(function(x){return x.c.src&&x.c.src.f===String(id)}).length;body.append(h("div",{class:"fc-hint"},h("div",{class:"grow"},h("b",{},"Touche un bloc pour en faire une carte. "),"Un titre emporte toute sa sous-partie. Tu peux aussi sélectionner un passage, puis « Flashcard » : il devient le trou d'une carte à trous."),
     fcN?h("button",{class:"btn sm navy",onclick:function(){fcRevStart("f:"+id)}},fcN>1?"Réviser les "+fcN+" cartes de cette fiche":"Réviser la carte de cette fiche"):null))}
