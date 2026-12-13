@@ -2837,7 +2837,9 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
   if(bl){var mem=s.questions.filter(function(x){return x.bloc===bl.id});
     box.append(h("div",{class:"xbloc"},h("div",{class:"xbloc-h"},blocLabel(bl)+" · question "+(mem.indexOf(Q)+1)+" sur "+mem.length),bl.enonce?h("p",{},bl.enonce):null,figures(qImgs(bl,imgItem),showCorr)))}
   var pt=isPoint(Q);var right=hasProps(Q)?(Q.propositions.length+" propositions de réponse"):t==="TCS"?"Échelle à 5 ancrages":pt?"Zone à pointer":"Réponse courte";
-  box.append(h("div",{class:"xqhead"},h("span",{},"Question "+(ex.i+1)+" - "+QT[t]),h("span",{class:"r"},right)));
+  /* Rang de l'objectif de la question (retour de bêta, 13/12/2026) : visible en entraînement ; en mode épreuve, seulement à la correction, comme aux EDN. */
+  var rg=Q.objectif&&Q.objectif.rang&&(ex.mode!=="epreuve"||showCorr)?rangTag(Q.objectif.rang):null;if(rg){rg.title=Q.objectif.libelle||"";rg.style.marginLeft="10px";rg.style.verticalAlign="2px"}
+  box.append(h("div",{class:"xqhead"},h("span",{},"Question "+(ex.i+1)+" - "+QT[t],rg),h("span",{class:"r"},right)));
   if(t==="TCS"){var T=Q.tcs||{};if(Q.enonce)box.append(h("p",{class:"xenonce"},Q.enonce));
     box.append(h("div",{class:"xtcs"},h("p",{},h("b",{},"Si votre hypothèse est : "),T.hypothese||""),h("p",{},h("b",{},"Et que vous trouvez : "),T.information||""),
       h("p",{class:"small muted"},"Influence de la nouvelle information sur l'hypothèse de départ")))}
