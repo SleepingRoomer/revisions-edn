@@ -1143,6 +1143,7 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .xcours .fsec h2{font-size:calc(21px*var(--tz,1))}
 .xcours .fsec p,.xcours .fsec ul.fl,.xcours .fsec ol.fl{max-width:none}
 .xappr-rev .xcours{max-width:1100px}
+.xappr-fin{margin-top:34px;max-width:1100px}.xappr-fin>h2{margin-bottom:4px}.xappr-fin>p{margin:0 0 14px}
 @media(max-width:640px){.xcours .fsec{padding:14px 14px 8px;border:0;border-radius:0;margin:0 -16px}}.xappr-rev{margin:14px 0 4px}.xappr-rev .fsec{margin-top:10px}
 .t-appr p{margin:6px 0 0}
 .syn-logo{display:inline-flex}.syn-logo svg{display:block}
@@ -2113,7 +2114,12 @@ function bqResultsPanel(ex){var R=ex.sres,box=h("div",{});box.append(h("div",{cl
   if(S.db&&wrong.length&&tool("carnet"))box.append(h("div",{class:"cbox",style:"margin-top:16px"},h("div",{class:"grow"},h("b",{},"Mes erreurs"),h("div",{class:"small muted"},plural(wrong.length,"question")+" sans la totalité des points. Tu peux aussi les ajouter une par une depuis la correction.")),
     h("button",{class:"btn sm salmon",onclick:function(){addMany(wrong)}},"Garder "+(wrong.length>1?"les "+wrong.length:"la question")+" dans Mes erreurs")));
   box.append(h("div",{class:"xactions"},h("a",{class:"btn navy left",href:"#today"},"Retour à l'accueil"),h("button",{class:"xvalid",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction")));
+  var fin=apprFin(ex);if(fin)box.append(fin);
   return box}
+/* Fin d'une séance Synapse par blocs (14/12) : les parties de synthèse de la fiche, qu'aucun bloc ne montre (raisonnement, précisions et divergences, pour aller plus loin, à retenir), dans l'ordre de la fiche. */
+function apprFin(ex){var A=ex.appr;if(!A||A.variante==="fiche")return null;var f=apprFiche(A.item).f;if(!f)return null;
+  var ss=(f.sections||[]).filter(function(s){return s.type&&s.blocs&&s.blocs.length});if(!ss.length)return null;
+  return h("div",{class:"xappr-fin"},h("h2",{},"Pour finir l'item"),h("p",{class:"small muted"},"Les blocs de la séance sont faits. Voici les dernières parties de la fiche : "+ss.map(function(s){return (s.titre||"").replace(/^./,function(c){return c.toLowerCase()})}).join(", ").replace(/, ([^,]*)$/," et $1")+"."),fsecsView(A.fiche,A.item,ss,A.rangA))}
 function aideTxt(n){return n?" · "+plural(n,"question")+" aidée"+(n>1?"s":""):""}
 function srcShown(src){return (src||[]).filter(function(x){return !/lisa/i.test(String(x))})}
 function bqTitre(ex,Q,corr){var e=BQ.index&&BQ.index.items[Q._item];return (S.seanceTitre||"Séance")+(corr?" — Item "+Q._item+(e&&e.titre?" · "+e.titre:""):"")}
