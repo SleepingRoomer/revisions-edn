@@ -1783,12 +1783,17 @@ function normTxt(s){s=String(s||"").toLowerCase().replace(/œ/g,"oe").replace(/�
   var w=s.split(" ").filter(Boolean);while(w.length>1&&/^(le|la|les|l|un|une|des|du|de|d)$/.test(w[0]))w.shift();
   return w.map(function(x){return x.length>3?x.replace(/(s|x)$/,""):x}).join(" ")}
 function wordCount(s){return String(s||"").trim().split(/\s+/).filter(Boolean).length}
+/* Unités collées à un nombre (« 20G/L », « 5MG ») : pas des sigles. */
+var UNITES_OK="G GL MG ML UI KG MMOL MOL MMHG CMH2O MEQ MCG UG NG PG DL CM MM KPA MSV GY MUI".split(" ");
 function badAbbrev(q,txt){var Q=q.qroc||{};if(Q.abreviations===true)return [];
   var okList=ABREV_OK.concat((Q.exactes||[]).concat(Q.acceptables||[]).join(" ").split(/\s+/).map(function(t){return t.replace(/[^A-Za-z0-9]/g,"").toUpperCase()}));
-  return String(txt||"").split(/[\s,;\/]+/).map(function(t){return t.replace(/[^A-Za-z0-9-]/g,"")}).filter(function(t){var u=t.replace(/-/g,"").toUpperCase(),v=u.replace(/^\d+(?=[A-Z])/,"");
+  return String(txt||"").split(/[\s,;\/]+/).map(function(t){return t.replace(/[^A-Za-z0-9-]/g,"")}).filter(function(t){var u=t.replace(/-/g,"").toUpperCase(),v=u.replace(/^\d+(?=[A-Z])/,"");if(/^\d/.test(u)&&(v.length<2||UNITES_OK.indexOf(v)>=0))return false;
     return t.length>=2&&/[A-Z]/.test(t)&&t===t.toUpperCase()&&/^[A-Z0-9-]+$/.test(t)&&!/^\d+$/.test(t)&&okList.indexOf(u)<0&&okList.indexOf(v)<0})}
+/* Lit la valeur d'une réponse numérique : « <20 G/L », « ≤ 20 », « 1 500 », « 20 x 10^9/L », « 0,5 mg ». Premier nombre, séparateurs de milliers retirés, puissance de dix ignorée. */
+function qrocNombre(txt){var s=String(txt).replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g,"$1").replace(/\s*[x×*.·]\s*10\s*(\^|e|E|\*\*)\s*-?\d+/g,"");
+  var m=s.match(/-?\d+(?:[.,]\d+)?/);return m?parseFloat(m[0].replace(",",".")):NaN}
 function qrocMatch(q,txt){var Q=q.qroc||{};if(!String(txt||"").trim())return 0;
-  if(Q.numerique){var v=parseFloat(String(txt).replace(",",".").replace(/[^0-9.\-]/g,""));if(isNaN(v))return 0;var tol=Q.tolerance||0;
+  if(Q.numerique){var v=qrocNombre(txt);if(isNaN(v))return 0;var tol=Q.tolerance||0;
     function hit(a){return (a||[]).some(function(x){return Math.abs(parseFloat(String(x).replace(",","."))-v)<=tol+1e-9})}
     return hit(Q.exactes)?1:hit(Q.acceptables)?.5:0}
   var n=normTxt(txt);function eq(a){return (a||[]).some(function(x){return normTxt(x)===n})}
