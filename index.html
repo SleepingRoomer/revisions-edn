@@ -4503,8 +4503,9 @@ function sbExport(){if(SB.exp||!sbSes())return;SB.exp=true;render();var u="user_
     function(e){SB.exp=false;toast("Tes données n'ont pas pu être préparées ("+sbMsg(e)+").");render()})}
 
 /* ---------- Tableau de bord de l'équipe (#tableau, 13/12) : chiffres agrégés de la bêta, recalculés par la base toutes les 5 minutes
-   (docs/migrations/20261213_tableau_equipe.sql). Réservé aux administrateurs et aux membres de equipe_tableau ; aucune donnée individuelle. ---------- */
-var TB={state:"",d:null,err:"",at:0,facTout:false};
+   (docs/migrations/20261213_tableau_equipe.sql). Réservé aux administrateurs et aux membres de equipe_tableau ; des totaux seulement,
+   sauf les commentaires écrits des étudiants, montrés avec leur pseudo (choix du 14/12). ---------- */
+var TB={state:"",d:null,err:"",at:0,facTout:false,avFiltre:"",avTout:false};
 function tbLoad(force){if(!sbSes()||(TB.state==="run")||(!force&&TB.state&&Date.now()-TB.at<60000))return;TB.state="run";
   sbApi("/rest/v1/rpc/tableau_equipe",{method:"POST",body:{}}).then(function(r){TB.d=r||null;TB.state="ok";TB.at=Date.now();if(route().tab==="tableau")sbPaint()},
     function(e){TB.state="err";TB.at=Date.now();TB.err=/reserve_equipe/.test(e&&e.message||"")?"reserve":sbMsg(e);if(route().tab==="tableau")sbPaint()})}
@@ -4532,6 +4533,42 @@ function tbBarres(rows){var m=Math.max.apply(null,rows.map(function(r){return r.
     h("span",{class:"small",style:"white-space:nowrap;font-variant-numeric:tabular-nums"},h("b",{},r.comptes),r.venus_7j?h("span",{class:"muted"}," · dont "+r.venus_7j):null)]}))}
 function tbTable(cols,rows){return h("div",{style:"overflow-x:auto"},h("table",{class:"grid"},h("thead",{},h("tr",{},cols.map(function(c){return h("th",{style:c.n?"text-align:right":null},c.t)}))),
   h("tbody",{},rows.map(function(r){return h("tr",{},cols.map(function(c){var v=c.f?c.f(r):r[c.k];return h("td",{style:c.n?"text-align:right;font-variant-numeric:tabular-nums":null},v==null||v===""?"—":typeof v==="number"?tbN(v):v)}))}))))}
+/* Section « Avis et notes » (14/12) : clé avis de l'instantané (docs/migrations/20261214_tableau_avis.sql). */
+function tbMotif(c,m){var l=(AV_MOTIFS[c]||[]).concat(AV_APP).filter(function(x){return x[0]===m})[0];return l?l[1]:m}
+function tbNotes(rep){var m=Math.max.apply(null,(rep||[]).map(function(r){return r.n}).concat([1]));
+  return h("div",{style:"display:grid;grid-template-columns:repeat(11,1fr);gap:4px;align-items:end;height:150px"},(rep||[]).map(function(r){var c=r.note>=9?"var(--accent)":r.note>=7?"var(--silver)":"var(--bad)";
+    return h("div",{title:"Note "+r.note+" : "+plural(r.n,"réponse"),style:"display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px"},
+      h("span",{class:"small",style:"font-variant-numeric:tabular-nums"},r.n||""),h("div",{style:"width:100%;max-width:34px;border-radius:3px 3px 0 0;background:"+c+";height:"+(r.n?Math.max(2,100*r.n/m):0)+"px"}),
+      h("span",{class:"small muted"},r.note))}))}
+var TB_CIBLES=[["","Tous"],["sondage","Sondage"],["question","Questions"],["fiche","Fiches"],["site","Site"]];
+function tbAvis(a,k){var so=a.sondage||{},pc={};(a.pouces||[]).forEach(function(r){pc[r.cible]=r});var q=pc.question||{},f=pc.fiche||{};
+  var out=[h("h2",{},"Avis et notes"),h("div",{class:"kpis"},
+    tbKpi("Note du sondage",so.moyenne!=null?String(so.moyenne).replace(".",",")+" / 10":null,plural(so.reponses||0,"réponse")+" en fin de séance"),
+    tbKpi("Score de recommandation",so.nps!=null?(so.nps>0?"+":"")+so.nps:null,tbN(so.promoteurs)+" notes de 9-10, "+tbN(so.detracteurs)+" de 0 à 6"),
+    tbKpi("Questions",q.pour!=null?q.pour+" 👍 / "+(q.contre||0)+" 👎":null,q.pour!=null?tbPct(q.pour,(q.pour||0)+(q.contre||0))+" d'avis positifs":null),
+    tbKpi("Fiches",f.pour!=null?f.pour+" 👍 / "+(f.contre||0)+" 👎":null,f.pour!=null?tbPct(f.pour,(f.pour||0)+(f.contre||0))+" d'avis positifs":null))];
+  out.push(h("div",{style:"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px"},
+    h("div",{class:"card pad"},h("b",{},"Répartition des notes du sondage"),h("div",{style:"margin-top:10px"},tbNotes(so.repartition)),
+      h("p",{class:"small muted",style:"margin-bottom:0"},"« Recommanderais-tu Thalamus ? », de 0 à 10. Score de recommandation : part des 9-10 moins part des 0-6. Une appli : "+tbN(so.app_oui)+" «\u00a0oui, sûrement\u00a0», "+tbN(so.app_peutetre)+" «\u00a0peut-être\u00a0».")),
+    h("div",{class:"card pad"},h("b",{},"Note moyenne par jour"),h("div",{style:"display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:6px 10px;align-items:center;margin-top:10px"},
+        (so.par_jour||[]).map(function(r){return [h("span",{class:"small muted",style:"font-variant-numeric:tabular-nums"},r.t.slice(8,10)+"/"+r.t.slice(5,7)),
+          h("div",{style:"height:12px;border-radius:3px;background:var(--surface-2)"},h("div",{style:"height:100%;border-radius:3px;background:var(--accent);width:"+(10*(+r.moyenne||0))+"%"})),
+          h("span",{class:"small",style:"white-space:nowrap;font-variant-numeric:tabular-nums"},h("b",{},String(r.moyenne).replace(".",",")),h("span",{class:"muted"}," · "+plural(r.n,"réponse")))]})),
+      h("p",{class:"small muted",style:"margin-bottom:0"},"Barre pleine : 10 / 10. Les jours avec peu de réponses varient beaucoup."))));
+  var mo=(a.motifs||[]);if(mo.length)out.push(h("p",{class:"small",style:"margin-top:10px"},h("b",{},"Motifs cochés : "),mo.map(function(r){return ({question:"question",fiche:"fiche",site:"site"}[r.cible])+" «\u00a0"+tbMotif(r.cible,r.motif)+"\u00a0» "+r.n}).join(", ")+"."));
+  var cs=(a.commentaires||[]).filter(function(c){return !TB.avFiltre||c.cible===TB.avFiltre}),vis=TB.avTout?cs:cs.slice(0,15);
+  out.push(h("div",{class:"card pad",style:"margin-top:10px"},h("div",{style:"display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"},h("b",{},"Commentaires écrits"),
+      h("div",{class:"chips"},TB_CIBLES.map(function(t){var n=t[0]?(a.commentaires||[]).filter(function(c){return c.cible===t[0]}).length:(a.commentaires||[]).length;
+        return h("button",{class:"chip","aria-pressed":String(TB.avFiltre===t[0]),onclick:function(){TB.avFiltre=t[0];TB.avTout=false;render()}},t[1]+" "+n)}))),
+    cs.length?h("div",{style:"display:flex;flex-direction:column;gap:12px;margin-top:12px"},vis.map(function(c){var lib=c.cible==="sondage"?"Sondage":c.cible==="question"?"Question "+(c.ref||""):c.cible==="fiche"?"Fiche "+(c.ref||""):"Site";
+        var note=c.cible==="sondage"&&c.note!=null?c.note+" / 10":c.note>0?"👍":c.note<0?"👎":null;
+        return h("div",{style:"border-top:1px solid var(--line);padding-top:10px"},h("div",{class:"small",style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},h("b",{},c.pseudo||"Sans pseudo"),
+            c.cible==="fiche"&&c.ref?h("a",{class:"tag",href:"#fiche/"+c.ref},lib):h("span",{class:"tag"},lib),note?h("span",{class:"tag"},note):null,
+            (c.motifs||[]).map(function(m){return h("span",{class:"tag"},tbMotif(c.cible,m))}),h("span",{class:"muted"},tbHeure(c.le))),
+          h("p",{style:"margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere"},c.texte))})):h("p",{class:"small muted"},"Aucun commentaire de ce type."),
+    cs.length>15?h("button",{class:"btn sm ghost",style:"margin-top:12px",onclick:function(){TB.avTout=!TB.avTout;render()}},TB.avTout?"N'afficher que les 15 derniers":"Voir les "+cs.length+" commentaires"):null,
+    h("p",{class:"small muted",style:"margin-bottom:0"},"Depuis le début de la bêta, les plus récents d'abord (300 au plus). Les adresses e-mail et numéros de téléphone écrits dans le texte sont masqués.")));
+  return out}
 function tbView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Tableau de bord"));
   if(!sbSes()||!SB.profil)return root.append(h("div",{class:"card pad"},"Connecte-toi à ton compte pour voir le tableau de bord. ",h("a",{href:"#compte"},"Mon compte"))),root;
   tbLoad();
@@ -4539,7 +4576,7 @@ function tbView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Tabl
   if(!TB.d)return root.append(h("div",{class:"empty"},"Chargement des chiffres…")),root;
   var d=TB.d,k=(d.kpis||[])[0]||{},p=(d.presence||[])[0]||{},age=d.calcule_le?(Date.now()-new Date(d.calcule_le).getTime())/60000:0;
   add(root,[h("p",{class:"lead"},"Depuis l'envoi des invitations le 6 décembre, ",h("b",{},tbN(k.comptes))," comptes ont été créés sur ",h("b",{},tbN(k.invites))," invités, et ",h("b",{},tbN(k.actifs))," ont commencé à réviser."),
-    h("p",{class:"small muted"},"Chiffres du "+tbHeure(d.genere_le)+" (heure de Paris), recalculés par la base toutes les 5 minutes. Seulement des totaux, sans aucune donnée individuelle."),
+    h("p",{class:"small muted"},"Chiffres du "+tbHeure(d.genere_le)+" (heure de Paris), recalculés par la base toutes les 5 minutes. Des totaux seulement, sauf les commentaires écrits, montrés avec le pseudo de leur auteur."),
     age>20?h("div",{class:"notice",style:"background:var(--bad-soft);color:var(--bad)"},"Ces chiffres ont plus de "+Math.round(age)+" minutes : le recalcul automatique semble arrêté."):null]);
   root.append(h("h2",{},"Fréquentation du jour"),h("div",{class:"kpis"},tbKpi("En ligne maintenant",p.en_ligne,"dont "+tbN(p.etudient)+" en train d'étudier"),tbKpi("Venus aujourd'hui",p.venus_aujourdhui,tbN(p.ont_etudie_aujourdhui)+" ont étudié"),
       tbKpi("Heures d'étude aujourd'hui",p.heures_etude_aujourdhui,"tous étudiants confondus"),tbKpi("Pic du jour",p.pic_aujourdhui,p.pic_heure?"en même temps, à "+p.pic_heure:null)),
@@ -4558,7 +4595,8 @@ function tbView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Tabl
   root.append(h("div",{style:"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:24px"},
     h("div",{},h("h2",{style:"margin-top:0"},"Où en sont les inscrits"),h("div",{class:"card"},tbTable([{t:"Statut",k:"statut"},{t:"Comptes",k:"comptes",n:1}],d.statuts||[]))),
     h("div",{},h("h2",{style:"margin-top:0"},"Places et codes d'accès"),h("div",{class:"card"},tbTable([{t:"Canal",k:"canal"},{t:"Places",k:"places",n:1},{t:"Utilisées",k:"utilisees",n:1},{t:"Restantes",k:"restantes",n:1},{t:"Expire le",f:function(r){return r.expire_le?r.expire_le+(r.valide?"":" (expiré)"):"Pas d'expiration"}}],d.codes||[])))));
-  root.append(h("h2",{},"Retours des étudiants"),h("div",{class:"kpis"},tbKpi("👍 questions et fiches",k.pouces_haut),tbKpi("👎 questions et fiches",k.pouces_bas),tbKpi("Réponses au sondage",k.sondages,k.sondage_moyenne!=null?"moyenne "+k.sondage_moyenne+" / 10":null),tbKpi("Avis libres",k.avis_site)));
+  if(d.avis)add(root,tbAvis(d.avis,k));
+  else root.append(h("h2",{},"Retours des étudiants"),h("div",{class:"kpis"},tbKpi("👍 questions et fiches",k.pouces_haut),tbKpi("👎 questions et fiches",k.pouces_bas),tbKpi("Réponses au sondage",k.sondages,k.sondage_moyenne!=null?"moyenne "+k.sondage_moyenne+" / 10":null),tbKpi("Avis libres",k.avis_site)));
   var its=d.items||[];
   root.append(h("details",{class:"card pad",style:"margin-top:24px"},h("summary",{style:"cursor:pointer"},h("b",{},"Items travaillés et Synapse"),h("span",{class:"small muted"}," · "+plural(its.length,"item"))),
     tbTable([{t:"Item",f:function(r){return "Item "+r.item}},{t:"Étudiants",k:"etudiants",n:1},{t:"Questions",k:"questions",n:1},{t:"Score moyen",f:function(r){return r.score_moyen_pct==null?null:r.score_moyen_pct+" %"},n:1},{t:"À 0 %",k:"questions_a_zero",n:1},{t:"Synapse",k:"via_synapse",n:1}],its),
