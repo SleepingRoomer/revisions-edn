@@ -1967,7 +1967,7 @@ function flLoad(id){if(FL.files[id])return Promise.resolve(FL.files[id]);if(!flE
    Entrée {t, k:"sigle"|"terme", l, d, x, v, sp, it, vu, n}. Les sigles sont repérés tels quels (majuscules), les termes sans
    tenir compte de la casse ; chacun est souligné à sa première apparition dans chaque section. Un clic ouvre une petite fenêtre (glOpen). ---------- */
 var GL={state:"",list:[],by:{},pop:null};
-function glInit(){if(GL.state)return;GL.state="loading";fetch("glossaire/glossaire.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){GL.list=(d&&d.entrees)||[];GL.state="on";var r=route();if(r.tab==="fiche"||r.tab==="fiches"||r.tab==="fiche-essai")rerender();else if(r.tab==="epreuve"&&S.exam&&S.exam.appr)render()},function(){GL.state="off"})}
+function glInit(){if(GL.state)return;GL.state="loading";fetch("glossaire/glossaire.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){GL.list=(d&&d.entrees)||[];GL.state="on";var r=route();if(r.tab==="fiche"||r.tab==="fiches"||r.tab==="fiche-essai")rerender();else if(r.tab==="epreuve"&&S.exam||r.tab==="carnet"||r.tab==="essai")render()},function(){GL.state="off"})}
 function glFor(item){item=String(item||"");if(GL.by[item])return GL.by[item];var sp=tSpec(item),A={},T={};
   GL.list.forEach(function(e,i){var ok=e.it||e.sp?(e.it||[]).indexOf(item)>=0||(e.sp||[]).indexOf(sp)>=0:true;if(!ok||(e.ex&&e.ex.indexOf(item)>=0))return;var M=e.k==="sigle"?A:T;
     [e.t].concat(e.v||[]).forEach(function(f){var key=e.k==="sigle"?f:f.toLowerCase();if(!(key in M))M[key]=i})});
@@ -2890,9 +2890,9 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
       h("span",{class:"grow"}),aidee?h("span",{class:"tag hl",title:"Tu as ouvert le point de cours avant de répondre"},"Aidée"):null,isValidante(Q)?h("span",{class:"tag A",title:"Compte pour la note validante (rang A, QRU, QRP, QROC)"},"Validante"):null,
       obj?h("span",{class:"row wrapok",style:"gap:6px"},rangTag(obj.rang),h("span",{class:"small muted"},obj.libelle||""),h("code",{class:"small muted"},obj.code||"")):h("span",{class:"tag hl"},"Hors objectifs listés")));
     if(t==="QROC")box.append(qrocCorr(ex,sid,Q,a,sc));
-    if(pt&&Q.raisonnement&&!Q.contexte)box.append(h("div",{class:"xctx"},h("div",{},h("b",{},"Ce qu'il fallait voir"),h("p",{},Q.raisonnement))));
+    if(pt&&Q.raisonnement&&!Q.contexte)box.append(h("div",{class:"xctx"},h("div",{},h("b",{},"Ce qu'il fallait voir"),ctxP(Q.raisonnement,ctxItem(Q,sid)))));
     if(Q.remarque)box.append(h("p",{class:"small muted"},Q.remarque));
-    add(box,ctxBox(Q));if(ak>=0)box.append(apprRevoir(ex,ak));else add(box,coursBox(ex,sid,Q));add(box,bqMeta(Q));add(box,carnetBox(sid,Q,a))}
+    add(box,ctxBox(Q,ctxItem(Q,sid)));if(ak>=0)box.append(apprRevoir(ex,ak));else add(box,coursBox(ex,sid,Q));add(box,bqMeta(Q));add(box,carnetBox(sid,Q,a))}
   var act=h("div",{class:"xactions"});
   var first=ex.b===0&&ex.i===0;
   act.append(h("button",{class:"btn ghost left",disabled:first,onclick:function(){step(ex,-1)}},"‹ Question précédente"));
@@ -3682,10 +3682,14 @@ function erreursBox(it){if(!S.got.results||!tool("erreurs"))return null;var gr=e
   if(nDone&&showDone)box.append(h("div",{class:"errlist"},done.map(function(g){return errGroupCard(g,st)})));
   return box}
 /* ---------- Contexte, raisonnement, carnet d'erreurs ---------- */
-function ctxBox(Q){if((!Q.contexte&&!Q.raisonnement)||(isPoint(Q)&&!Q.contexte))return null;
-  return h("div",{class:"xctx"},Q.contexte?h("div",{},h("b",{},"Contexte"),h("p",{},Q.contexte)):null,Q.raisonnement?h("div",{},h("b",{},"Raisonnement"),h("p",{},Q.raisonnement)):null)}
+/* Le dictionnaire (glMark) s'applique aussi au contexte et au raisonnement (14/12) : chaque paragraphe à part, pour qu'un terme
+   soit cliquable dans les deux. item = l'item de la question (banque : Q._item ; série : celle de la série ; carnet : e.item). */
+function ctxItem(Q,sid){var it=Q&&(Q._item||Q._gli||(sid?(gs(sid)||{}).item:null));it=it==null?"":String(it);return it==="carnet"||it==="banque"?"":it}
+function ctxP(txt,item){var p=h("p",{},txt);return item?glMark(p,item):p}
+function ctxBox(Q,item){if((!Q.contexte&&!Q.raisonnement)||(isPoint(Q)&&!Q.contexte))return null;
+  return h("div",{class:"xctx"},Q.contexte?h("div",{},h("b",{},"Contexte"),ctxP(Q.contexte,item)):null,Q.raisonnement?h("div",{},h("b",{},"Raisonnement"),ctxP(Q.raisonnement,item)):null)}
 function carnetId(sid,n){return sid+"__q"+n}
-function cleanQ(Q){var q=JSON.parse(JSON.stringify(Q));delete q._cid;delete q._origin;if(q._qid){var bd=q.bloc&&((BQ.files[q._item]||{}).dossiers||[]).filter(function(d){return d.id===q.bloc})[0];if(bd&&bd.enonce)q.enonce=bd.enonce+(q.enonce?" "+q.enonce:"");delete q._qid;delete q._item;q.bloc=null}return q}
+function cleanQ(Q){var q=JSON.parse(JSON.stringify(Q));delete q._cid;delete q._origin;delete q._gli;if(q._qid){var bd=q.bloc&&((BQ.files[q._item]||{}).dossiers||[]).filter(function(d){return d.id===q.bloc})[0];if(bd&&bd.enonce)q.enonce=bd.enonce+(q.enonce?" "+q.enonce:"");delete q._qid;delete q._item;q.bloc=null}return q}
 function originLabel(e){if(e.serie_id==="banque")return "Item "+e.item+" · banque · "+e.n;var it=S.items[e.item]||{};return "Item "+(it.num||e.item)+" · "+e.serie+" · question "+e.n}
 function cwrite(id,fn,optimistic){if(!S.db||S.carnetBusy[id])return;var prev=S.carnet[id]?JSON.parse(JSON.stringify(S.carnet[id])):null;
   if(optimistic===null)delete S.carnet[id];else if(optimistic)S.carnet[id]=optimistic;S.carnetBusy[id]=true;render();
@@ -3792,7 +3796,7 @@ function itemCard(e){var it=e.item?S.items[e.item]:null;var last=e.revues&&e.rev
     h("div",{class:"small muted",style:"margin-top:2px"},"Ajouté le "+fdShort(e.ajoute)+(e.revues&&e.revues.length?" · "+plural(e.revues.length,"révision"):"")),
     links,also,h("div",{style:"margin-top:12px"},noteControls(e.id,e,revu)))}
 function buildCarnetSerie(){var es=carnetEntries().filter(function(e){return e.statut!=="maitrisee"}).sort(function(a,b){return (a.ajoute||"")<(b.ajoute||"")?-1:1});
-  return {item:"carnet",serie:"Carnet",virtual:true,questions:es.map(function(e,i){return Object.assign(JSON.parse(JSON.stringify(e.question)),{n:i+1,_cid:e.id,_origin:originLabel(e)})})}}
+  return {item:"carnet",serie:"Carnet",virtual:true,questions:es.map(function(e,i){return Object.assign(JSON.parse(JSON.stringify(e.question)),{n:i+1,_cid:e.id,_origin:originLabel(e),_gli:e.item!=null?String(e.item):""})})}}
 function saveCarnetReviews(ex){if(!S.db)return;var now=new Date().toISOString();var chain=Promise.resolve();ex.csaved="saving";
   ex.cres.forEach(function(r){var id=r.q._cid;chain=chain.then(function(){var e=S.carnet[id];if(!e)return;var rv=(e.revues||[]).concat([{date:now,pts:r.sc.pts}]);
     return S.db.doc("carnet/"+id).update({revues:rv,derniere_revue:now,dernier_pts:r.sc.pts})})});
@@ -3843,7 +3847,7 @@ function carnetCard(e){var q=e.question;var sc=scoreQ(q,e.choix||"");var qp=hasP
     qp||isPoint(q)?null:h("div",{class:"xqcorr",style:"margin-top:10px"},qtype(q)==="TCS"?[h("div",{},h("b",{},"Hypothèse : "),(q.tcs||{}).hypothese||""),h("div",{},h("b",{},"Information : "),(q.tcs||{}).information||""),h("div",{},h("b",{},"Panel : "),((q.tcs||{}).panel||[]).map(function(v,k){return TCS_ANCH[k]+" : "+v}).join(" · "))]:[h("div",{},h("b",{},"Réponses exactes : "),((q.qroc||{}).exactes||[]).join(" · ")),((q.qroc||{}).acceptables||[]).length?h("div",{},h("b",{},"Acceptables (0,5) : "),q.qroc.acceptables.join(" · ")):null]),
     h("div",{class:"xprops",style:"margin-top:10px"},(q.propositions||[]).map(function(p){var sel=(e.choix||"").indexOf(p.l)>=0;var ok=isTrue(p);var c="pc lock"+(ok&&sel?" c-good":ok&&!sel?" c-miss":!ok&&sel?" c-wrong":"");var st=propStatut(p);
       return h("div",{class:c},h("div",{class:"ph"},"Réponse "+p.l,h("span",{class:"flag"},ok?(st==="indispensable"?"Vraie · indispensable":"Vraie"):(st==="inacceptable"?"Fausse · inacceptable":"Fausse")),propKeep(e.serie_id,Object.assign({},q,{n:e.n}),p,e.choix||"",!!e.choix)),h("div",{class:"pb"},p.t,h("div",{class:"exp"},p.exp)))})),
-    ctxBox(q),q.objectif?h("div",{class:"row wrapok small",style:"gap:6px;margin-top:10px"},rangTag(q.objectif.rang),h("code",{},q.objectif.code),h("span",{class:"muted"},q.objectif.libelle||"")):h("div",{class:"small muted",style:"margin-top:10px"},"Hors objectifs listés"));
+    ctxBox(q,ctxItem(q)||(e.item!=null&&e.item!=="carnet"?String(e.item):"")),q.objectif?h("div",{class:"row wrapok small",style:"gap:6px;margin-top:10px"},rangTag(q.objectif.rang),h("code",{},q.objectif.code),h("span",{class:"muted"},q.objectif.libelle||"")):h("div",{class:"small muted",style:"margin-top:10px"},"Hors objectifs listés"));
   return h("div",{class:"card pad"},h("div",{class:"row wrapok",style:"gap:8px"},h("b",{class:"grow"},e.serie+" · question "+e.n+" · "+QT_SHORT[qtype(q)]),statutTag(e),
       last?h("span",{class:"tag "+(last.pts===1?"ok":last.pts>0?"mid":"bad")},"Dernière révision "+fmtPts(last.pts)):h("span",{class:"tag hl"},"Pas encore révisée")),
     h("div",{class:"small muted",style:"margin-top:2px"},"Ajoutée le "+fdShort(e.ajoute)+(e.revues&&e.revues.length?" · "+e.revues.length+" révision"+(e.revues.length>1?"s":""):"")),
