@@ -5819,17 +5819,26 @@ function apprFiche(id){var fids=fichesOf(id),fid=fids[0];function got(x){return 
   APPR_MULTI[key]={fs:fs,f:f};return {fid:fid,f:f,miss:[]}}
 function apprLoad(a){return Promise.all((a.miss||[]).map(flLoad))}
 function apprPlan(id,f,onlyA){id=String(id);var bank=BQ.files[id],ix=tBank(id);if(!bank||!f)return {etapes:[],sans:0};
-  var by={};(bank.questions||[]).forEach(function(q){if(q.retiree||q.dossier||!q.objectif||!q.objectif.code||q.usage==="entrainement")return;(by[q.objectif.code]=by[q.objectif.code]||[]).push(q)});
+  /* 15/12 : une question peut viser une section de la fiche (« section » : identifiant de la section, ex. "s5"). Elle est alors posée après cette section
+     et non après la première section qui porte son objectif (signalement 29 : 216-0047 posée avant la section qui l'explique). La visée ne compte que si
+     la section existe et porte l'objectif de la question ; sinon la question suit la règle générale. */
+  var secObj={};(f.sections||[]).forEach(function(s){if(!s.type&&s.blocs&&s.blocs.length)secObj[s.id]=s.objectifs||[]});
+  var by={},cible={};(bank.questions||[]).forEach(function(q){if(q.retiree||q.dossier||!q.objectif||!q.objectif.code||q.usage==="entrainement")return;
+    if(q.section&&secObj[q.section]&&secObj[q.section].indexOf(q.objectif.code)>=0){(cible[q.section]=cible[q.section]||[]).push(q);return}
+    (by[q.objectif.code]=by[q.objectif.code]||[]).push(q)});
   function rk(q){var s=bqSeen(S.mem,q.id);return (!s?0:(s[2]!=null&&s[2]<80?1:2))*2+(q.usage==="apprentissage"?0:1)}
   var used={},etapes=[],sans=0;
   (f.sections||[]).forEach(function(s){if(s.type||!s.blocs||!s.blocs.length)return;
     var mine=(s.objectifs||[]).filter(function(c){if(bqItemOf(c)!==id)return false;var o=ix&&ix.objectifs&&ix.objectifs[c];var r=o?o.rang:s.rang;return !onlyA||r==="A"});
     var codes=mine.filter(function(c){return !used[c]});
     /* 05/12 : une section dont tous les objectifs ont déjà leur bloc (ex. 144 « Deuil pathologique », même OIC que « Deuil normal ») rejoint ce bloc au lieu d'être sautée. */
-    if(mine.length&&!codes.length){var e0=etapes[used[mine[0]]-1];if(e0&&e0.secs.indexOf(s.id)<0)e0.secs.push(s.id);return}
-    if(!codes.length)return;var qs=[];
+    var visees=(cible[s.id]||[]).filter(function(q){return mine.indexOf(q.objectif.code)>=0});
+    if(!visees.length&&mine.length&&!codes.length){var e0=etapes[used[mine[0]]-1];if(e0&&e0.secs.indexOf(s.id)<0)e0.secs.push(s.id);return}
+    if(!codes.length&&!visees.length)return;var qs=[];
     /* 05/12 : chaque objectif du bloc a d'abord une question, puis on complète jusqu'à APPR_Q_SEC (avant, au-delà de 2 objectifs, les suivants n'étaient jamais évalués). */
-    var L=codes.map(function(c){return (by[c]||[]).slice().sort(function(a,b){return (rk(a)-rk(b))||(a.id<b.id?-1:1)}).slice(0,APPR_Q_OBJ)});
+    function tri(l){return l.slice().sort(function(a,b){return (rk(a)-rk(b))||(a.id<b.id?-1:1)}).slice(0,APPR_Q_OBJ)}
+    /* une seule question visée quand la section a aussi ses propres objectifs, pour ne pas allonger le bloc */
+    var L=(visees.length?[tri(visees).slice(0,codes.length?1:APPR_Q_OBJ)]:[]).concat(codes.map(function(c){return tri(by[c]||[])}));
     var cap=Math.max(APPR_Q_SEC,L.filter(function(l){return l.length}).length),pick=L.map(function(){return 0}),n=0;
     for(var r=0;r<APPR_Q_OBJ;r++)L.forEach(function(l,i){if(l[r]&&n<cap){pick[i]++;n++}});
     L.forEach(function(l,i){l.slice(0,pick[i]).forEach(function(q){qs.push(q)})});if(!qs.length){sans++;return}
