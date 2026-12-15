@@ -683,6 +683,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 .fr-toc .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line-strong);transform:translateY(-1px)}
 .fr-toc .dot.ok{background:var(--ok)}.fr-toc .dot.mid{background:#d99a1c}.fr-toc .dot.bad{background:var(--bad)}
 .fr-body{min-width:0;display:flex;flex-direction:column;gap:14px}
+.sm-list{margin:4px 0 0;padding-left:1.4em;columns:2 18em;column-gap:28px}.sm-list li{margin:0 0 6px;break-inside:avoid}
 .fsec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px 16px;font-size:15.5px;line-height:1.65;scroll-margin-top:14px}
 .fsec>header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .fsec h2{font-size:19px;line-height:1.25;margin:0 6px 0 0;letter-spacing:-.01em}
@@ -2270,6 +2271,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else if(r.tab==="compte")view=sbView();
   else if(r.tab==="relecture")view=rvView();
   else if(r.tab==="tableau")view=tbView();
+  else if(r.tab==="semio")view=semioView(r.arg);
   else if(r.tab==="planning")view=planningView();
   else if(r.tab==="colleges")view=collegesView();
   else if(r.tab==="carnet")view=carnetView();
@@ -3121,7 +3123,7 @@ function annalesBox(it){var a=it.annales;if(!Array.isArray(a))return null;
    (fichier du site), avec credit, licence, source_url et modifiee. iconosOf les ajoute à celles de l'étudiant ; elles ne se retirent pas. */
 var IMGC={blob:{},wait:{}};var LB={on:false,list:[],i:0,hide:false,shown:{},el:null,item:null};
 var IMG_MIME={png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",gif:"image/gif"};
-function imgKind(u){if(typeof u!=="string")return null;if(/^https:\/\//.test(u))return "web";if(/^data:image\/(png|jpe?g|webp|gif);base64,/.test(u))return "data";
+function imgKind(u){if(typeof u!=="string")return null;if(/^https:\/\//.test(u))return "web";if(/^data:image\/(png|jpe?g|webp|gif|svg\+xml);base64,/.test(u))return "data";
   if(/^images\/[\w\-\/]+\.(png|jpe?g|webp|svg)$/i.test(u)&&u.indexOf("..")<0)return "site";
   if(/^repo:[\w\-.\/ ]+\.(png|jpe?g|webp|gif)$/i.test(u)&&u.indexOf("..")<0)return "repo";return null}
 function ghRaw(path){var c=GH.cfg;return fetch("https://api.github.com/repos/"+encodeURIComponent(c.owner)+"/"+encodeURIComponent(c.repo)+"/contents/"+encPath(path),
@@ -4179,7 +4181,7 @@ function sbSes(){return SB.ses&&SB.ses.at&&SB.ses.rt?SB.ses:null}
 function sbJwt(t){try{return JSON.parse(b64dec(String(t).split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))}catch(e){return {}}}
 function sbSetSes(j){var c=sbJwt(j.access_token),u=j.user||{};
   SB.ses={at:j.access_token,rt:j.refresh_token,exp:+j.expires_at||+c.exp||Math.floor(Date.now()/1000)+(+j.expires_in||3600),uid:u.id||c.sub||"",email:u.email||c.email||""};LS.set("edn-sb",SB.ses)}
-function sbDrop(msg){SB.ses=null;SB.avis={};if(typeof AV!=="undefined")AV.asked={};S.avis=null;SB.profil=null;SB.profilState="";SB.relecteur=false;SB.admin=false;SB.tableau=false;window.__cp=null;if(typeof TB!=="undefined"){TB.state="";TB.d=null}if(typeof RL!=="undefined")RL.state="";RV.state="";if(typeof RT!=="undefined"){RT.state="";RT.com={}}RV.rows=[];RV.form={};SB.sig={};SB.conf={};SB.seen=null;SB.mine=null;SB.mineState="";SB.pf=null;SB.sync.state="";if(typeof CT!=="undefined"){CT.state="";CT.rows=[];CT.pub=null}if(typeof CA!=="undefined")CA.state="";LS.del("edn-sb");LS.del("edn-sb-profil");if(msg)toast(msg)}
+function sbDrop(msg){SB.ses=null;SB.avis={};if(typeof AV!=="undefined")AV.asked={};S.avis=null;SB.profil=null;SB.profilState="";SB.relecteur=false;SB.admin=false;SB.tableau=false;SB.semio=false;if(typeof SM!=="undefined"){SM.state="";SM.list=null;SM.files={}}window.__cp=null;if(typeof TB!=="undefined"){TB.state="";TB.d=null}if(typeof RL!=="undefined")RL.state="";RV.state="";if(typeof RT!=="undefined"){RT.state="";RT.com={}}RV.rows=[];RV.form={};SB.sig={};SB.conf={};SB.seen=null;SB.mine=null;SB.mineState="";SB.pf=null;SB.sync.state="";if(typeof CT!=="undefined"){CT.state="";CT.rows=[];CT.pub=null}if(typeof CA!=="undefined")CA.state="";LS.del("edn-sb");LS.del("edn-sb-profil");if(msg)toast(msg)}
 function sbRefresh(){if(SB.refresh)return SB.refresh;var rt=SB.ses.rt;
   SB.refresh=sbRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:rt}}).then(function(j){SB.refresh=null;sbSetSes(j);return SB.ses.at},function(e){SB.refresh=null;
     if(e.status>=400&&e.status<500&&e.status!==429){var o=LS.get("edn-sb");if(o&&o.rt&&o.rt!==rt){SB.ses=o;return o.at}sbDrop("Ta session a expiré : reconnecte-toi depuis « Mon compte ».");sbPaint()}throw e});
@@ -4203,7 +4205,7 @@ function sbBoot(){var hs=location.hash||"";
 function sbStart(again){if(SB.started&&!again)return;SB.started=true;
   if(!again)document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&sbSyncOn()&&(!SB.sync.at||Date.now()-SB.sync.at.getTime()>60000))sbSync()});
   if(!sbSes())return;
-  sbLoadProfil().then(function(){if(SB.profil){sbSync();sbApi("/rest/v1/relecteurs?select=user_id&user_id=eq."+SB.ses.uid).then(function(r){SB.relecteur=!!(r&&r.length);if(SB.relecteur)sbPaint()},function(){});sbApi("/rest/v1/administrateurs?select=user_id").then(function(r){SB.admin=!!(r&&r.length);if(SB.admin)sbPaint()},function(){});sbApi("/rest/v1/rpc/tableau_autorise",{method:"POST",body:{}}).then(function(r){SB.tableau=r===true;if(SB.tableau)sbPaint()},function(){});sbApi("/rest/v1/rpc/avant_premiere",{method:"POST",body:{}}).then(function(r){cpS().ok=r===true;if(r===true)sbPaint()},function(){})}})}
+  sbLoadProfil().then(function(){if(SB.profil){sbSync();sbApi("/rest/v1/relecteurs?select=user_id&user_id=eq."+SB.ses.uid).then(function(r){SB.relecteur=!!(r&&r.length);if(SB.relecteur)sbPaint()},function(){});sbApi("/rest/v1/administrateurs?select=user_id").then(function(r){SB.admin=!!(r&&r.length);if(SB.admin)sbPaint()},function(){});sbApi("/rest/v1/rpc/tableau_autorise",{method:"POST",body:{}}).then(function(r){SB.tableau=r===true;if(SB.tableau)sbPaint()},function(){});sbApi("/rest/v1/rpc/semio_autorise",{method:"POST",body:{}}).then(function(r){SB.semio=r===true;if(SB.semio)renderShell()},function(){});sbApi("/rest/v1/rpc/avant_premiere",{method:"POST",body:{}}).then(function(r){cpS().ok=r===true;if(r===true)sbPaint()},function(){})}})}
 function sbSend(){var f=SB.form,em=(f.email||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){f.err="Écris une adresse mail valide.";render();return}
   f.busy=true;f.err="";render();
   sbRaw("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:f.mode!=="login"?{email:em,create_user:true,data:{code_acces:f.acces||""}}:{email:em,create_user:false}}).then(function(){f.busy=false;f.sent=em;f.code="";f.at=Date.now();sbOtpSave(f);render()},
@@ -4531,6 +4533,51 @@ function sbExport(){if(SB.exp||!sbSes())return;SB.exp=true;render();var u="user_
     sbAll("/rest/v1/confirmations?select=question_id,version,item,created_at&"+u+"&order=question_id.asc,version.asc")]).then(function(r){SB.exp=false;
       saveJson({app:"revisions-edn",contenu:"compte",exporte:new Date().toISOString(),adresse:SB.ses.email||"",profil:(r[0]||[])[0]||null,documents:r[1],signalements:r[2],confirmations:r[3]},"revisions-edn-mon-compte-"+today()+".json");render()},
     function(e){SB.exp=false;toast("Tes données n'ont pas pu être préparées ("+sbMsg(e)+").");render()})}
+
+/* ---------- Semiological (#semio, 15/12) : la sémiologie du 1er cycle, en accès anticipé jusqu'à l'ouverture du 1er janvier 2027.
+   Le contenu n'est pas dans ce dépôt public : fiches et schémas sont lus dans Supabase (docs/migrations/20261215_semiological.sql),
+   seulement par les membres de acces_anticipe, puis par tous les comptes à la date d'ouverture.
+   Fiche : même format que fiches/<item>.json ; une image disponible arrive en URL data:, les autres (en préparation) ne s'affichent pas. ---------- */
+var SM={state:"",list:null,err:"",files:{},wait:{}};
+var SM_APP={cv:"Cardiovasculaire",pn:"Pneumologie",di:"Digestif",ne:"Neurologie",en:"Endocrinologie",he:"Hématologie et ganglions",oa:"Ostéo-articulaire",ur:"Rein et urologie"};
+var SM_ORD=["cv","pn","di","ne","en","he","oa","ur"];
+function smErr(e){return /reserve_semio/.test(e&&e.message||"")?"reserve":sbMsg(e)}
+function smLoad(force){if(!force&&(SM.state==="run"||SM.state==="ok"))return;SM.state="run";
+  sbApi("/rest/v1/rpc/semio_sommaire",{method:"POST",body:{}}).then(function(r){SM.list=Array.isArray(r)?r:[];SM.state="ok";if(route().tab==="semio")render()},
+    function(e){SM.state="err";SM.err=smErr(e);if(route().tab==="semio")render()})}
+function smFiche(id){if(SM.files[id]||SM.wait[id])return;SM.wait[id]=1;
+  sbApi("/rest/v1/rpc/semio_fiche",{method:"POST",body:{p_id:id}}).then(function(f){delete SM.wait[id];SM.files[id]=f&&f.sections?f:{absent:true};if(route().tab==="semio")render()},
+    function(e){delete SM.wait[id];SM.files[id]={err:smErr(e)};if(route().tab==="semio")render()})}
+function smRefus(err,retry){return h("div",{class:"card pad"},err==="reserve"?"Semiological ouvre le 1er janvier 2027. D'ici là, cet espace est réservé aux bêta-testeurs de Thalamus.":["Le contenu n'a pas pu être chargé ("+err+"). ",h("button",{class:"btn sm",onclick:retry},"Réessayer")])}
+function smHead(eyebrow,titre,sous,back){return h("div",{class:"t-fhead"},back?h("a",{class:"t-back",href:back[0]},"‹ "+back[1]):null,h("span",{class:"t-eyebrow"},eyebrow),h("h1",{},titre),sous?h("div",{class:"small muted"},sous):null)}
+function semioView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profil)return loadingCard();smLoad();
+  if(!arg){root.append(smHead("Accès anticipé","Semiological","La sémiologie du 1er cycle, appareil par appareil. Réservé aux bêta-testeurs jusqu'à l'ouverture du 1er janvier 2027 : merci de ne pas le diffuser."));
+    if(SM.state==="err")return root.append(smRefus(SM.err,function(){smLoad(true);render()})),root;
+    if(SM.state!=="ok")return root.append(loadingCard()),root;
+    var g={};SM.list.forEach(function(x){(g[x.appareil]=g[x.appareil]||[]).push(x)});
+    var ks=SM_ORD.filter(function(k){return g[k]}).concat(Object.keys(g).filter(function(k){return SM_ORD.indexOf(k)<0}).sort());
+    var body=h("div",{class:"fr-body",style:"margin-top:14px"});
+    ks.forEach(function(k){body.append(h("section",{class:"fsec",id:"sm-"+k},h("header",{},h("h2",{},SM_APP[k]||k),h("span",{class:"small muted"},plural(g[k].length,"fiche"))),
+      h("ol",{class:"sm-list"},g[k].map(function(x){return h("li",{},h("a",{href:"#semio/"+encodeURIComponent(x.id)},x.titre))}))))});
+    if(!ks.length)body.append(h("div",{class:"card empty"},"Aucune fiche pour l'instant."));
+    return root.append(body),root}
+  smFiche(arg);var f=SM.files[arg];var ent=(SM.list||[]).filter(function(x){return x.id===arg})[0];var app=ent?SM_APP[ent.appareil]||ent.appareil:(SM_APP[(/^sem-([a-z]{2})-/.exec(arg)||[])[1]]||"Semiological");
+  if(!f||f.err||f.absent){root.append(smHead(app,ent?ent.titre:"Semiological","",["#semio","Semiological"]));
+    if(!f)root.append(loadingCard());else if(f.err)root.append(smRefus(f.err,function(){delete SM.files[arg];render()}));else root.append(h("p",{class:"lead"},"Cette fiche n'existe pas."));return root}
+  root.append(smHead(app,String(f.titre||""),f.intro||"",["#semio","Semiological"]));
+  var ics={};(f.iconographies||[]).forEach(function(ic){if(ic&&ic.id)ics[ic.id]=ic});var used={};
+  function fig(ic){if(!ic||used[ic.id])return null;var u=String(ic.url||"");if(!/^data:image\//.test(u)&&!/^images\/\d+\/[\w-]+\.(svg|webp|png|jpe?g)$/.test(u))return null;used[ic.id]=1;
+    return figures([{id:ic.id,url:u,titre:ic.titre||"",legende:ic.legende||"",credit:ic.credit||"",source_url:"",licence:"",off:true,exigible:false,rang:""}],true)}
+  var secs=(f.sections||[]).filter(function(s){return (s.blocs&&s.blocs.length)||s.titre});
+  var toc=h("nav",{class:"fr-toc","aria-label":"Sommaire de la fiche"},h("div",{class:"fr-toc-t"},"Sommaire"),secs.map(function(s,si){
+    return h("a",{href:"#semio/"+encodeURIComponent(arg),onclick:function(ev){ev.preventDefault();var el=document.getElementById("fs-"+(s.id||si));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}},h("span",{},s.titre||"Introduction"))}));
+  var body=h("div",{class:"fr-body"});
+  secs.forEach(function(s,si){var blocs=s.blocs||[];markBlocs(blocs);var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:""),id:"fs-"+(s.id||si)},h("header",{},h("h2",{},s.titre||"Introduction")));
+    blocs.forEach(function(b,bi){add(sec,b.type==="img"?fig(ics[b.ref]):ficheBloc(b,{id:arg},used,(s.id||si)+"/"+bi,null))});body.append(sec)});
+  var rest=(f.iconographies||[]).map(fig).filter(Boolean);if(rest.length)body.append(h("section",{class:"fsec",id:"fs-icono"},h("header",{},h("h2",{},"Autres illustrations")),rest));
+  if(ent){var mm=SM.list.filter(function(x){return x.appareil===ent.appareil}),i=mm.indexOf(ent);
+    body.append(h("div",{class:"row wrapok",style:"gap:10px"},i>0?h("a",{class:"btn sm",href:"#semio/"+encodeURIComponent(mm[i-1].id)},"‹ "+mm[i-1].titre):null,h("span",{class:"grow"}),i<mm.length-1?h("a",{class:"btn sm navy",href:"#semio/"+encodeURIComponent(mm[i+1].id)},mm[i+1].titre+" ›"):null))}
+  root.append(h("div",{class:"fr-grid"+(S.ficheToc?" notoc":"")},S.ficheToc?null:toc,body));return root}
 
 /* ---------- Tableau de bord de l'équipe (#tableau, 13/12) : chiffres agrégés de la bêta, recalculés par la base toutes les 5 minutes
    (docs/migrations/20261213_tableau_equipe.sql). Réservé aux administrateurs et aux membres de equipe_tableau ; des totaux seulement,
@@ -6299,15 +6346,16 @@ function mesDonnees(){var m=dataMode();
 
 /* ---- Coque ---- */
 var TNAV=[["today","Accueil","home"],["fiches","Fiches","fiches"],["entrainement","Entraînement","qcm"],["suivi","Suivi","suivi"]];
+ICONS.semio='<path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v1.5a5 5 0 0 0 10 0v-1.5"/><circle cx="20" cy="10.5" r="2"/>';
 ICONS.home='<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>';
 ICONS.rythme='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 ICONS.erreurs='<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>';
-function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
+function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(SB.semio?[["semio","Sémiologie","semio"]]:[],tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
 function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",carnet:"entrainement",cartes:"entrainement",rythme:"suivi"}[r.tab]||r.tab;
   var off=S.dbState!=="on"||!sbSes()||sbNeedProfil();document.body.classList.toggle("no-data",off);
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
   if(!off){var nd=dueIds().length;TNAV.forEach(function(t){nav.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]?"page":null},t[1]));
-    bn.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]&&!S.sheet?"page":null},h("span",{class:"bi"},icon(t[2],22),t[0]==="today"&&nd?h("i",{class:"dot"}):null),h("span",{},t[1])))})}
+    bn.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]&&!S.sheet?"page":null},h("span",{class:"bi"},icon(t[2],22),t[0]==="today"&&nd?h("i",{class:"dot"}):null),h("span",{},t[1])))});if(SB.semio)nav.append(h("a",{href:"#semio","aria-current":cur==="semio"?"page":null},"Sémiologie"))}
   var who=document.getElementById("who");who.replaceChildren(themeBtn("tthm"));if(off&&!sbSes())who.append(h("button",{class:"t-btn ghost tlogin",type:"button",onclick:function(){if(route().tab!=="today"){go("#today");setTimeout(landLogin,80)}else landLogin()}},"Me connecter"));if(!off)who.append(h("button",{class:"tav",type:"button","aria-label":"Mon compte et réglages","aria-expanded":String(!!S.sheet),onclick:function(){S.sheet=!S.sheet;renderShell()}},initials()==="?"?svg('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>'):initials()));
   var sh=document.getElementById("sheet");sh.replaceChildren();
   if(S.sheet&&!off){var close=function(){S.sheet=false;renderShell()};sh.append(h("div",{class:"tmenu-bg",onclick:close}),h("div",{class:"tmenu",role:"dialog","aria-label":"Compte et réglages"},
