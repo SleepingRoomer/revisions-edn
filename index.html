@@ -829,6 +829,9 @@ mark.hl.noted::after{content:"✎";font-size:.72em;vertical-align:super;margin-l
 .fa-btn{border:0;border-left:1px solid var(--line);background:none;padding:4px 4px 4px 12px;font:inherit;font-size:13.5px;font-weight:700;color:var(--accent);cursor:pointer}
 .fa-pop{width:min(340px,calc(100vw - 16px));padding:12px}
 .fa-q{font-size:13px;color:var(--ink-2);margin-bottom:8px;line-height:1.45}
+.fnote.comprendre{border-left-color:var(--blue);background:color-mix(in srgb,var(--blue) 11%,var(--surface));padding:12px 16px 6px;border-radius:0 var(--r-sm) var(--r-sm) 0;margin:0 0 14px}
+.fnote.comprendre>b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.fnote.comprendre p{margin:4px 0 8px;max-width:74ch;font-size:16px;line-height:1.7}
 .fnote.mine{border-left-color:#e0b400;background:color-mix(in srgb,#ffe566 22%,var(--surface));margin-top:12px}.fnote.mine p{white-space:pre-wrap}
 .fsec.editing{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
 .fed{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;min-height:180px}
@@ -3515,7 +3518,7 @@ function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.f
   if(!f&&fe){if(!FL.files[id]){flLoad(id).then(rerender,function(){toast("La fiche n'a pas pu être chargée.")});return loadingCard()}f=FL.files[id]}
   if(!raw&&f&&(fe||S.fiches[id]))raw={num:id,titre:fe?fe.titre:String(f.titre||"").replace(/^Item\s+\S+\s*:\s*/,""),specialite:fe?fe.specialite:"",objectifs:[]};
   if(!raw||!f){FA.ctx=null;return h("div",{},h("h1",{class:"bartitle"},"Fiche introuvable"),h("p",{class:"lead"},"Cette fiche n'existe pas sur le site."),h("a",{class:"btn navy",href:"#fiches",style:"margin-top:14px"},"Retour aux fiches"))}
-  FA.ctx=id;var it=Object.assign({id:id},raw);var st=objectiveStats();var groups={};errorGroups(it).forEach(function(g){if(g.code)groups[g.code]=g});var onlyA=S.ficheA===true;var used={};
+  FA.ctx=id;cpLoad(id);var cpHas=!!(cpS().ok&&cpS().d[String(id)]);var it=Object.assign({id:id},raw);var st=objectiveStats();var groups={};errorGroups(it).forEach(function(g){if(g.code)groups[g.code]=g});var onlyA=S.ficheA===true;var used={};
   var E=S.ficheEd&&S.ficheEd.id===id?S.ficheEd:null;var can=!!S.db&&tool("annot");
   var anns=annList(id);
   var secs=(f.sections||[]).filter(function(s){return (s.blocs&&s.blocs.length)||s.titre});if(E&&E.isNew)secs=secs.concat([{id:E.sec,titre:"",blocs:[]}]);var X={byPath:resolveAnns(secs,anns),found:{}};
@@ -3528,6 +3531,7 @@ function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.f
     h("div",{class:"row wrapok fr-bar",style:"gap:8px;margin:14px 0 4px"},
       h("button",{class:"btn sm","aria-expanded":String(!S.ficheToc),title:S.ficheToc?"Afficher le sommaire":"Masquer le sommaire",onclick:function(){S.ficheToc=!S.ficheToc;LS.set("edn-fiche-toc",S.ficheToc);render()}},S.ficheToc?"Sommaire ›":"‹ Sommaire"),
       h("div",{class:"chips",role:"group","aria-label":"Affichage"},h("button",{class:"chip","aria-pressed":String(!onlyA),onclick:function(){S.ficheA=false;render()}},"Toute la fiche"),h("button",{class:"chip","aria-pressed":String(onlyA),onclick:function(){S.ficheA=true;render()}},"Rang A seulement")),
+      cpHas?h("div",{class:"chips",role:"group","aria-label":"Explications (avant-première)"},h("button",{class:"chip","aria-pressed":String(!cpOff()),title:"Afficher les explications rédigées en tête de section",onclick:function(){LS.set("edn-comprendre-off",false);render()}},"Comprendre"),h("button",{class:"chip","aria-pressed":String(cpOff()),title:"Masquer les explications : la fiche de synthèse seule",onclick:function(){LS.set("edn-comprendre-off",true);render()}},"Synthèse")):null,
       can?h("button",{class:"btn sm"+(S.hlAide?" navy":""),"aria-pressed":String(!!S.hlAide),title:"Comment surligner ou commenter un passage",onclick:function(){S.hlAide=!S.hlAide;render()}},"Surligner"):null,
       can?h("span",{class:"small muted"},plural(nHl,"surlignage")+(nNote?" · "+plural(nNote,"commentaire"):"")):null,
       h("span",{class:"grow"}),
@@ -3555,7 +3559,8 @@ function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.f
         can&&!E?h("span",{class:"fsec-act"},h("button",{class:"linkb",onclick:function(ev){annPop({id:annNewId(),p:s.id,note:"",date:new Date().toISOString()},ev.currentTarget,true)}},"Ajouter une note"),
           h("button",{class:"linkb",onclick:function(){startEdit(id,s)}},"Modifier")):null));
     var skipB=false;var mixed=onlyA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;var be=ficheBloc(b,it,used,s.id+"/"+bi,X);
+    var cpc=E?null:cpOf(id,s.id);
+    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;if(cpc&&(cpc.avant||0)===bi)add(sec,cpBloc(cpc));var be=ficheBloc(b,it,used,s.id+"/"+bi,X);
       if(be&&fcOn)be=h("div",{class:"fc-pickb",role:"button",tabindex:"0","aria-label":"Faire une flashcard de ce bloc",onclick:function(){if(!window.getSelection().isCollapsed)return;fcFromBloc(id,s,bi)},onkeydown:function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();fcFromBloc(id,s,bi)}}},be,h("span",{class:"fc-pickl","aria-hidden":"true"},b.type==="h3"?"+ Flashcard de la partie":"+ Flashcard"));
       else if(be&&fcQ&&b.type!=="img")be=h("div",{class:"fcq"},be,h("button",{class:"fcq-b",type:"button",title:b.type==="h3"?"Créer une flashcard de cette partie":"Créer une flashcard de ce bloc","aria-label":b.type==="h3"?"Créer une flashcard de cette partie":"Créer une flashcard de ce bloc",onclick:function(){fcFromBloc(id,s,bi)}},svg(FCQ_ICO)));add(sec,be)});
     var rest=ics.filter(function(ic){return !used[ic.id]});if(rest.length){rest.forEach(function(ic){used[ic.id]=1});add(sec,figures(rest.map(function(ic){return icoView(it,ic)}),true))}
@@ -4174,7 +4179,7 @@ function sbSes(){return SB.ses&&SB.ses.at&&SB.ses.rt?SB.ses:null}
 function sbJwt(t){try{return JSON.parse(b64dec(String(t).split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))}catch(e){return {}}}
 function sbSetSes(j){var c=sbJwt(j.access_token),u=j.user||{};
   SB.ses={at:j.access_token,rt:j.refresh_token,exp:+j.expires_at||+c.exp||Math.floor(Date.now()/1000)+(+j.expires_in||3600),uid:u.id||c.sub||"",email:u.email||c.email||""};LS.set("edn-sb",SB.ses)}
-function sbDrop(msg){SB.ses=null;SB.avis={};if(typeof AV!=="undefined")AV.asked={};S.avis=null;SB.profil=null;SB.profilState="";SB.relecteur=false;SB.admin=false;SB.tableau=false;if(typeof TB!=="undefined"){TB.state="";TB.d=null}if(typeof RL!=="undefined")RL.state="";RV.state="";if(typeof RT!=="undefined"){RT.state="";RT.com={}}RV.rows=[];RV.form={};SB.sig={};SB.conf={};SB.seen=null;SB.mine=null;SB.mineState="";SB.pf=null;SB.sync.state="";if(typeof CT!=="undefined"){CT.state="";CT.rows=[];CT.pub=null}if(typeof CA!=="undefined")CA.state="";LS.del("edn-sb");LS.del("edn-sb-profil");if(msg)toast(msg)}
+function sbDrop(msg){SB.ses=null;SB.avis={};if(typeof AV!=="undefined")AV.asked={};S.avis=null;SB.profil=null;SB.profilState="";SB.relecteur=false;SB.admin=false;SB.tableau=false;window.__cp=null;if(typeof TB!=="undefined"){TB.state="";TB.d=null}if(typeof RL!=="undefined")RL.state="";RV.state="";if(typeof RT!=="undefined"){RT.state="";RT.com={}}RV.rows=[];RV.form={};SB.sig={};SB.conf={};SB.seen=null;SB.mine=null;SB.mineState="";SB.pf=null;SB.sync.state="";if(typeof CT!=="undefined"){CT.state="";CT.rows=[];CT.pub=null}if(typeof CA!=="undefined")CA.state="";LS.del("edn-sb");LS.del("edn-sb-profil");if(msg)toast(msg)}
 function sbRefresh(){if(SB.refresh)return SB.refresh;var rt=SB.ses.rt;
   SB.refresh=sbRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:rt}}).then(function(j){SB.refresh=null;sbSetSes(j);return SB.ses.at},function(e){SB.refresh=null;
     if(e.status>=400&&e.status<500&&e.status!==429){var o=LS.get("edn-sb");if(o&&o.rt&&o.rt!==rt){SB.ses=o;return o.at}sbDrop("Ta session a expiré : reconnecte-toi depuis « Mon compte ».");sbPaint()}throw e});
@@ -4198,7 +4203,7 @@ function sbBoot(){var hs=location.hash||"";
 function sbStart(again){if(SB.started&&!again)return;SB.started=true;
   if(!again)document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&sbSyncOn()&&(!SB.sync.at||Date.now()-SB.sync.at.getTime()>60000))sbSync()});
   if(!sbSes())return;
-  sbLoadProfil().then(function(){if(SB.profil){sbSync();sbApi("/rest/v1/relecteurs?select=user_id&user_id=eq."+SB.ses.uid).then(function(r){SB.relecteur=!!(r&&r.length);if(SB.relecteur)sbPaint()},function(){});sbApi("/rest/v1/administrateurs?select=user_id").then(function(r){SB.admin=!!(r&&r.length);if(SB.admin)sbPaint()},function(){});sbApi("/rest/v1/rpc/tableau_autorise",{method:"POST",body:{}}).then(function(r){SB.tableau=r===true;if(SB.tableau)sbPaint()},function(){})}})}
+  sbLoadProfil().then(function(){if(SB.profil){sbSync();sbApi("/rest/v1/relecteurs?select=user_id&user_id=eq."+SB.ses.uid).then(function(r){SB.relecteur=!!(r&&r.length);if(SB.relecteur)sbPaint()},function(){});sbApi("/rest/v1/administrateurs?select=user_id").then(function(r){SB.admin=!!(r&&r.length);if(SB.admin)sbPaint()},function(){});sbApi("/rest/v1/rpc/tableau_autorise",{method:"POST",body:{}}).then(function(r){SB.tableau=r===true;if(SB.tableau)sbPaint()},function(){});sbApi("/rest/v1/rpc/avant_premiere",{method:"POST",body:{}}).then(function(r){cpS().ok=r===true;if(r===true)sbPaint()},function(){})}})}
 function sbSend(){var f=SB.form,em=(f.email||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){f.err="Écris une adresse mail valide.";render();return}
   f.busy=true;f.err="";render();
   sbRaw("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:f.mode!=="login"?{email:em,create_user:true,data:{code_acces:f.acces||""}}:{email:em,create_user:false}}).then(function(){f.busy=false;f.sent=em;f.code="";f.at=Date.now();sbOtpSave(f);render()},
@@ -5801,10 +5806,20 @@ function apprSecBody(ex,k){var A=ex.appr,e=A.etapes[k];var f=apprFiche(A.item).f
   return fsecsView(A.fiche,A.item,ss,A.rangA)}
 /* Sections de fiche hors de la fiche, avec sa mise en page (titres, rang, encadrés, images, dictionnaire) :
    bloc Synapse et cours sous la correction. rangA : ne garder que les sous-parties de rang A. */
-function fsecsView(fid,item,ss,rangA){var it=Object.assign({id:fid},S.items[fid]||{},{objectifs:[]}),used={},X={byPath:{},found:{}};var box=h("div",{class:"fread xcours"});
+/* Blocs « Comprendre » (avant-première) : un court texte rédigé en tête de section, qui explique le mécanisme avant les listes.
+   Le contenu n'est pas dans le dépôt : la base ne le donne qu'aux comptes de la liste d'avant-première (fonctions avant_premiere et fiche_comprendre). */
+function cpS(){return window.__cp||(window.__cp={ok:false,d:{},st:{}})}
+function cpOff(){return LS.get("edn-comprendre-off")===true}
+function cpLoad(id){var C=cpS();id=String(id);if(!C.ok||C.st[id])return;C.st[id]="loading";
+  sbApi("/rest/v1/rpc/fiche_comprendre",{method:"POST",body:{p_item:id}}).then(function(r){C.st[id]="ok";if(r&&typeof r==="object"&&Object.keys(r).length){C.d[id]=r;sbPaint()}},function(){C.st[id]="err"})}
+function cpOf(id,sid){var C=cpS(),d=C.ok&&!cpOff()&&C.d[String(id)];return (d&&d[sid])||null}
+function cpBloc(c){return h("div",{class:"fnote comprendre"},h("b",{},"Comprendre"),String(c.t||"").split(/\n\n+/).map(function(par){
+  return h("p",{},par.split(/\*\*(.+?)\*\*/).map(function(x,i){return i%2?h("strong",{},x):x}))}))}
+function fsecsView(fid,item,ss,rangA){cpLoad(fid);var it=Object.assign({id:fid},S.items[fid]||{},{objectifs:[]}),used={},X={byPath:{},found:{}};var box=h("div",{class:"fread xcours"});
   ss.forEach(function(s){var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:"")},h("header",{},h("h2",{},s.titre||"Cours"),s.rang?rangTag(s.rang):null));
     var skip=false,mixed=rangA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});
+    var cpc=cpOf(fid,s.id);
+    markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skip=b.rang==="B";if(skip)return;if(cpc&&(cpc.avant||0)===bi)sec.append(cpBloc(cpc));if(b.type==="p"&&!String(b.t||"").trim())return;var n=ficheBloc(b,it,used,s.id+"/"+bi,X);if(n)sec.append(n)});
     /* Comme dans la fiche entière : les images rattachées aux objectifs de la section (photos officielles O1…), après le texte. */
     var ics=iconosOf(it).filter(function(ic){return ic.objectif&&(s.objectifs||[]).indexOf(ic.objectif)>=0&&!used[ic.id]});
     if(ics.length){ics.forEach(function(ic){used[ic.id]=1});sec.append(figures(ics.map(function(ic){return icoView(it,ic)}),true))}
