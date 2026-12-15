@@ -6113,12 +6113,13 @@ function laboSection(){if(!sbSes())return null;ctLoad();var n=ctN(),sec=h("secti
 function ctFullView(){var root=h("div",{class:"t-stack"});root.append(tHead("Tes contributions","Chaque retour qui a fait changer Thalamus, avec notre réponse.",h("a",{class:"t-back",href:"#suivi"},"‹ Suivi")));add(root,ctCard(true));return root}
 /* Page publique des contributeurs : pseudos de ceux qui l'ont accepté, rien d'autre. Lisible sans compte. */
 var CP={state:"",rows:[]};
-function cpLoad(force){if(CP.state&&!force)return;CP.state="loading";var o={method:"POST",body:{}};
+/* 15/12 : renommée (s'appelait cpLoad, comme la fonction des blocs « Comprendre » : la seconde écrasait la première, et chaque affichage de fiche relançait cette requête en boucle). */
+function contribLoad(force){if(CP.state&&!force)return;CP.state="loading";var o={method:"POST",body:{}};
   (sbSes()?sbApi("/rest/v1/rpc/contributeurs_publics",o):sbRaw("/rest/v1/rpc/contributeurs_publics",o,null)).then(function(r){CP.rows=r||[];CP.state="ok";rerender()},function(){CP.state="err";rerender()})}
-function contributeursView(){cpLoad();var root=h("div",{class:"t-stack ct-page"});
+function contributeursView(){contribLoad();var root=h("div",{class:"t-stack ct-page"});
   root.append(tHead("Contributeurs","Ils ont signalé une erreur, proposé une correction ou une idée, et Thalamus a changé grâce à eux. Merci.",h("a",{class:"t-back",href:sbSes()?"#suivi":"#today"},sbSes()?"‹ Suivi":"‹ Accueil")));
   var card=h("section",{class:"t-card pad t-stack",style:"gap:14px"});root.append(card);
-  if(CP.state==="err")card.append(h("p",{style:"margin:0"},"La liste n'a pas pu être chargée. ",h("button",{class:"t-link",onclick:function(){cpLoad(true)}},"Réessayer")));
+  if(CP.state==="err")card.append(h("p",{style:"margin:0"},"La liste n'a pas pu être chargée. ",h("button",{class:"t-link",onclick:function(){contribLoad(true)}},"Réessayer")));
   else if(CP.state!=="ok")card.append(h("p",{class:"small muted",style:"margin:0"},"Chargement…"));
   else if(!CP.rows.length)card.append(h("p",{style:"margin:0"},"Personne n'apparaît encore ici : les contributeurs choisissent eux-mêmes d'y figurer, depuis leur page Suivi."));
   else card.append(h("ol",{class:"ct-pub-list"},CP.rows.map(function(x){var p=BADGES.r.paliers.filter(function(q){return x.contributions>=q[0]}).pop();
