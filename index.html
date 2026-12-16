@@ -1151,6 +1151,21 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .syn-hb{border:0;background:none;font:600 14px var(--font);color:var(--ink-2);padding:8px 12px;border-radius:10px;min-height:40px;cursor:pointer;flex:none}
 .syn-hb:hover,.syn-hb.on{background:var(--surface-2);color:var(--ink)}
 .syn-set{position:absolute;top:100%;right:12px;z-index:20;width:min(300px,calc(100vw - 24px));padding:14px 16px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.syn-cbg{position:fixed;inset:0;z-index:40;background:rgba(10,16,28,.45);display:flex;justify-content:flex-end;font-family:var(--font)}
+.syn-cours{width:min(760px,100%);height:100%;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.22)}
+.syn-cours>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 20px;border-bottom:1px solid var(--line);font-size:16px;flex:none}
+.syn-cl{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;flex:none;border-bottom:1px solid var(--line)}
+.syn-cb{flex:none;display:flex;align-items:center;gap:8px;max-width:230px;min-height:38px;border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 14px 5px 6px;font:600 13.5px var(--font);color:var(--ink-2);cursor:pointer}
+.syn-cb i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:12.5px;flex:none}
+.syn-cb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.syn-cb[aria-pressed="true"]{background:var(--bar);border-color:var(--bar);color:var(--bar-ink)}.syn-cb[aria-pressed="true"] i{background:rgba(255,255,255,.2)}
+.syn-cb:disabled{opacity:.45;cursor:default}
+.syn-cbody{flex:1;min-height:0;overflow-y:auto;padding:16px 20px}
+.syn-cours>footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 20px;border-top:1px solid var(--line);flex:none}
+.syn-cfiche{font-weight:700;font-size:15px;color:var(--accent)}.syn-cfiche:after{content:" ›"}
+.syn-cwarn{margin:28px auto;max-width:460px;padding:20px 22px;border-radius:14px;background:var(--sky);color:var(--sky-ink);font-size:15px;line-height:1.5}.syn-cwarn p{margin:6px 0 14px}
+@media(max-width:640px){.syn-cbody{padding:8px 16px}.syn-hb{padding:8px 9px}}
+@media(max-width:400px){.syn-brand b{display:none}}
 .syn-set-end{grid-column:1/-1;justify-self:start;margin-top:6px;font-size:13.5px}
 .syn-fil{list-style:none;margin:0;padding:12px 20px 4px;display:flex;gap:6px;background:var(--surface);font-family:var(--font)}
 .syn-fil li{flex:1;min-width:0}
@@ -2840,6 +2855,7 @@ function examView(ex){var cls="exam"+(S.side==="left"?" side-left":"")+(S.navHid
   var root=h("div",{class:cls});root.append(syn?synHeader(ex):examHeader(ex));if(syn)root.append(synFil(ex));
   var main=h("section",{class:"xmain"});
   if(ex.finished&&!ex.review)main.append(resultsPanel(ex));else main.append(questionPanel(ex));
+  if(syn&&S.synCours!=null&&!ex.paused)root.append(synCoursPanel(ex));else S.synCours=null;
   if(ex.paused&&!ex.finished){var keep=!ex.essai&&!ex.carnet,nd=doneQ(ex),nt=totalQ(ex);
     main.append(h("div",{class:"xpaused"},h("div",{},ex.seance?(ex.appr?"Synapse en pause":"Séance en pause"):"Épreuve en pause"),
       h("div",{class:"small muted"},"Le chronomètre est arrêté."+(nt?" "+nd+" question"+(nd>1?"s":"")+" sur "+nt+" faite"+(nd>1?"s":"")+".":"")),
@@ -2860,6 +2876,7 @@ function synTitre(ex,e){var f=apprFiche(ex.appr.item).f,id=(e.secs&&e.secs[0])||
 function synHeader(ex){var A=ex.appr;var head=h("header",{class:"xhead syn-head"});
   head.append(h("div",{class:"syn-brand"},logo(28),h("b",{},"Synapse"),h("span",{class:"syn-item"},ex.essai?"Essai sans compte":"Item "+A.item+", "+tTitre(A.item))),h("span",{class:"grow"}));
   if(!ex.hideTime)head.append(h("b",{class:"syn-time",id:"xel"},mmss(ex.elapsed)));
+  if(A.variante!=="fiche")head.append(h("button",{type:"button",class:"syn-hb",title:"Revoir le cours des blocs déjà vus, ou ouvrir la fiche entière",onclick:function(){S.synSet=false;synCoursOpen(ex)}},"Cours"));
   head.append(h("button",{type:"button",class:"syn-hb"+(S.synSet?" on":""),"aria-expanded":String(!!S.synSet),onclick:function(){S.synSet=!S.synSet;render()}},"Réglages"),
     h("button",{type:"button",class:"syn-hb",title:ex.essai?"Terminer l'essai":"Ta progression est gardée : tu peux reprendre plus tard",onclick:function(){S.synSet=false;if(ex.essai)S.confirm=true;else{ex.paused=true;persistExam(ex)}render()}},"Quitter"));
   if(S.synSet){var box=h("div",{class:"xset syn-set"});
@@ -2867,6 +2884,20 @@ function synHeader(ex){var A=ex.appr;var head=h("header",{class:"xhead syn-head"
     box.append.apply(box,xSeg("Durée",[["voir","Affichée"],["cacher","Masquée"]],ex.hideTime?"cacher":"voir",function(v){ex.hideTime=v==="cacher";persistExam(ex);render()}));
     box.append(h("button",{type:"button",class:"linkb syn-set-end",onclick:function(){S.synSet=false;S.confirm=true;render()}},"Terminer la séance maintenant"));head.append(box)}
   return head}
+/* Cours de la séance (16/12) : le bouton « Cours » de la barre ouvre un volet avec le cours des blocs déjà atteints et un lien vers la fiche entière (nouvel onglet, la séance reste en place).
+   Garde-fou : ouvrir le cours du bloc dont une question est affichée sans réponse la compte « aidée » (comme « Aucune idée »), après confirmation. S.synCours : numéro du bloc affiché, null si fermé. */
+function synCoursCur(ex){var sid=ex.sids[ex.b],s=gs(sid),Q=s&&s.questions[ex.i];return {sid:sid,Q:Q,k:Q?apprStep(ex,Q):-1}}
+function synCoursOpen(ex){var c=synCoursCur(ex),fait=c.Q&&getAns(ex,c.sid,c.Q.n).done;S.synCours=Math.max(0,fait?c.k:c.k-1);render()}
+function synCoursPanel(ex){var A=ex.appr,E=A.etapes,c=synCoursCur(ex),cur=c.k,Q=c.Q,sid=c.sid,k=Math.min(S.synCours,E.length-1);
+  function close(){S.synCours=null;render()}
+  var enJeu=k===cur&&Q&&ex.lu&&ex.lu[cur]&&!getAns(ex,sid,Q.n).done&&!isAidee(ex,sid,Q.n);
+  var list=h("div",{class:"syn-cl",role:"group","aria-label":"Blocs de la séance"},E.map(function(e,i){var off=i>cur;
+    return h("button",{type:"button",class:"syn-cb","aria-pressed":String(i===k),disabled:off,title:off?"Bloc à venir":null,onclick:function(){S.synCours=i;render()}},h("i",{},String(i+1)),h("span",{},synTitre(ex,e)))}));
+  var body=enJeu?h("div",{class:"syn-cwarn"},h("b",{},"Tu réponds à une question de ce bloc."),h("p",{},"Si tu ouvres son cours maintenant, la question sera comptée « aidée » : ta note s'affiche normalement, mais elle reviendra plus tôt dans tes révisions."),
+      h("button",{type:"button",class:"btn navy",onclick:function(){setAidee(ex,sid,Q.n);render()}},"Afficher le cours quand même")):apprSecBody(ex,k);
+  return h("div",{class:"syn-cbg",onclick:function(ev){if(ev.target===ev.currentTarget)close()}},h("aside",{class:"syn-cours",role:"dialog","aria-modal":"true","aria-label":"Cours de la séance"},
+    h("header",{},h("b",{},"Cours de la séance"),h("button",{type:"button",class:"syn-hb",onclick:close},"Fermer")),list,h("div",{class:"syn-cbody"},body),
+    h("footer",{},h("a",{class:"syn-cfiche",href:ex.essai?"#fiche-essai":"#fiche/"+encodeURIComponent(A.item),target:"_blank",rel:"noopener"},"Ouvrir la fiche entière"),h("span",{class:"small muted"},"Nouvel onglet : ta séance reste ici."))))}
 /* Fil des blocs : un segment par bloc de la séance, avec son état (en cours, réussi, à revoir). Un clic ouvre le bloc. */
 function synFil(ex){var E=ex.appr.etapes,sid=ex.sids[ex.b],s=gs(sid),idx={};s.questions.forEach(function(q,i){idx[q._qid]=i});
   var Q=s.questions[ex.i],cur=Q?apprStep(ex,Q):-1;
@@ -2922,6 +2953,7 @@ function setExamMode(ex,m){if(ex.mode===m)return;
   if(m==="epreuve"&&ex.mode==="entrainement")ex.sids.forEach(function(sid){var as=ex.answers[sid]||{};Object.keys(as).forEach(function(n){if(as[n]&&as[n].done)as[n].vu=true})});
   ex.mode=m;S.mode=m;LS.set("edn-mode",m);persistExam(ex);render()}
 /* Raccourcis clavier pendant l'épreuve et la correction */
+document.addEventListener("keydown",function(ev){if(LB.on||GL.pop||S.synCours==null||!document.querySelector(".syn-cbg"))return;if(ev.key==="Escape"){S.synCours=null;render()}ev.stopImmediatePropagation()},true);
 document.addEventListener("keydown",function(ev){if(LB.on)return;var r=route();if((r.tab!=="epreuve"&&r.tab!=="correction"&&r.tab!=="essai")||!S.exam||S.confirm)return;var ex=S.exam;
   if(ev.ctrlKey||ev.metaKey||ev.altKey)return;var tg=ev.target;if(tg&&(tg.tagName==="INPUT"&&tg.type==="text"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"))return;
   if(ex.finished&&!ex.review)return;if(ex.paused)return;
