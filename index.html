@@ -5693,6 +5693,11 @@ function ficheOf(id){id=String(id);if(!FL.index)return null;if(flEntry(id))retur
   if(!GROUPES){GROUPES={};FL.index.fiches.forEach(function(f){if(/^\d+$/.test(f.item))return;var m=/^Items?\s+([\d,\set]+)/i.exec(f.titre||"");if(m)(m[1].match(/\d+/g)||[]).forEach(function(n){if(!GROUPES[n])GROUPES[n]=f.item})})}
   return GROUPES[id]||null}
 function tTitre(id){var p=PROG&&PROG[id];if(p&&p.t)return String(p.t).replace(/\.?\s*\((?:voir|cf\.?)[^)]*\)\s*$/i,"").replace(/\.\s*$/,"");var e=flEntry(id);return e?String(e.titre||"").replace(/^Items?\s+[^:]*:\s*/,""):"Item "+id}
+/* Matières d'une fiche (16/12) : sa spécialité principale, puis les collèges qui traitent aussi l'item (champ « colleges » de fiches/index.json, écrit par outils/colleges.py).
+   Accès anticipé : réservé aux comptes de la liste (cpS().ok, comme Synapse 2.0). Pour les autres, la spécialité principale seule, comme avant. */
+function collMulti(){return !!cpS().ok}
+function tSpecs(id){var e=flEntry(ficheOf(id)||"");if(!e)return [];return collMulti()&&e.colleges&&e.colleges.length?e.colleges:e.specialite?[e.specialite]:[]}
+function tSpecIn(id,sp){return tSpecs(id).indexOf(sp)>=0}
 function tSpec(id){var e=flEntry(ficheOf(id)||"");return e?e.specialite||"":""}
 function tBank(id){return BQ.index&&BQ.index.items[id]?BQ.index.items[id]:null}
 function tHasFiche(id){return !!ficheOf(id)||!!S.fiches[id]||!!legacyItem(id)}
@@ -6277,8 +6282,8 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
   return root}
 
 /* ---- Filtre par spécialité (29/11), commun à Fiches et aux listes d'items de l'entraînement : S.spec ---- */
-function specCounts(ids){var c={};ids.forEach(function(id){var x=tSpec(id);if(x)c[x]=(c[x]||0)+1});return Object.keys(c).sort(function(a,b){return a.localeCompare(b,"fr")}).map(function(x){return [x,c[x]]})}
-function specOk(id){return !S.spec||tSpec(id)===S.spec}
+function specCounts(ids){var c={};ids.forEach(function(id){tSpecs(id).forEach(function(x){c[x]=(c[x]||0)+1})});return Object.keys(c).sort(function(a,b){return a.localeCompare(b,"fr")}).map(function(x){return [x,c[x]]})}
+function specOk(id){return !S.spec||tSpecIn(id,S.spec)}
 function specBar(ids){var L=specCounts(ids);if(!L.length)return null;if(S.spec&&!L.some(function(x){return x[0]===S.spec}))S.spec="";
   var sel=h("select",{class:"t-specsel"+(S.spec?" on":""),"aria-label":"Filtrer par spécialité",onchange:function(e){S.spec=e.target.value;render()}},
     h("option",{value:""},"Toutes les spécialités"),L.map(function(x){return h("option",{value:x[0],selected:S.spec===x[0]||null},x[0]+" ("+x[1]+")")}));
@@ -6492,8 +6497,8 @@ function itemPickView(appr){var root=h("div",{class:"t-stack"});root.append(appr
 function multiGet(){if(!S.multi){var a=LS.get("edn-items-choisis");S.multi=Array.isArray(a)?a.map(String):[]}return S.multi}
 function multiSet(a){S.multi=a;LS.set("edn-items-choisis",a)}
 function multiFiltres(){var R=prefs().seance.rang;return [R!=="tous"?bqLabel(BQ_RANGS,R):null,bqTypesLabel()||null].filter(Boolean).join(" · ")}
-function multiTitre(ids){var ty=multiFiltres(),sp=tSpec(ids[0]),all=sp?progIds().filter(function(id){return tBank(id)&&tSpec(id)===sp}):[];
-  var t=ids.length===1?"Item "+ids[0]:sp&&all.length===ids.length&&ids.every(function(id){return tSpec(id)===sp})?sp:ids.length<=4?"Items "+ids.slice().sort(function(a,b){return a-b}).join(", "):plural(ids.length,"item");
+function multiTitre(ids){var ty=multiFiltres(),sp=S.spec&&tSpecIn(ids[0],S.spec)?S.spec:tSpec(ids[0]),all=sp?progIds().filter(function(id){return tBank(id)&&tSpecIn(id,sp)}):[];
+  var t=ids.length===1?"Item "+ids[0]:sp&&all.length===ids.length&&ids.every(function(id){return tSpecIn(id,sp)})?sp:ids.length<=4?"Items "+ids.slice().sort(function(a,b){return a-b}).join(", "):plural(ids.length,"item");
   return t+" · entraînement"+(ty?" · "+ty:"")}
 function tMultiLaunch(ids){if(!ids.length)return;tLaunch({items:ids,taille:prefs().seance.taille,mode:"intensif",types:true,rang:true,equilibre:true,titre:multiTitre(ids)})}
 function multiPickView(){var root=h("div",{class:"t-stack"});root.append(tHead("Sur des items","Choisis un ou plusieurs items, ou toute une spécialité : la plateforme pose leurs questions, en alternant d'un item à l'autre, les objectifs les plus fragiles d'abord.",h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement")));
@@ -6505,8 +6510,8 @@ function multiPickView(){var root=h("div",{class:"t-stack"});root.append(tHead("
   function paint(){var m=multiGet(),on={};m.forEach(function(id){on[id]=1});
     puces.replaceChildren();if(m.length)puces.append(h("div",{class:"chips",role:"group","aria-label":"Items choisis"},m.map(function(id){return h("button",{class:"chip",type:"button","aria-pressed":"true",title:"Retirer : "+tTitre(id),onclick:function(){toggle(id)}},"Item "+id+" ×")}),
       h("button",{class:"t-link",type:"button",onclick:function(){multiSet([]);paint()}},"Tout retirer")));
-    tools.replaceChildren();if(S.spec){var sp=ids.filter(function(id){return tSpec(id)===S.spec}),tous=sp.length&&sp.every(function(id){return on[id]});
-      tools.append(h("button",{class:"t-btn sm ghost",type:"button",onclick:function(){var a=multiGet().filter(function(id){return tSpec(id)!==S.spec});if(!tous)a=a.concat(sp);multiSet(a);paint()}},tous?"Retirer toute la spécialité":"Toute la spécialité ("+plural(sp.length,"item")+")"))}
+    tools.replaceChildren();if(S.spec){var sp=ids.filter(function(id){return tSpecIn(id,S.spec)}),tous=sp.length&&sp.every(function(id){return on[id]});
+      tools.append(h("button",{class:"t-btn sm ghost",type:"button",onclick:function(){var a=multiGet().filter(function(id){return !tSpecIn(id,S.spec)});if(!tous)a=a.concat(sp);multiSet(a);paint()}},tous?"Retirer toute la spécialité":"Toute la spécialité ("+plural(sp.length,"item")+")"))}
     list.replaceChildren();var q=fold(S.pickQ||"").trim();var sel=ids.filter(function(id){return specOk(id)&&(!q||id===q||fold(id+" "+tTitre(id)+" "+tSpec(id)).indexOf(q)>=0)});
     list.append(h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},(S.spec?S.spec+" · ":"")+plural(sel.length,"item")+" avec des questions")));
     sel.slice(0,150).forEach(function(id){list.append(h("button",{class:"t-row"+(on[id]?" sel":""),type:"button","aria-pressed":String(!!on[id]),onclick:function(){toggle(id)}},picto(id),h("span",{class:"t-row-t"},tTitre(id),h("small",{},"Item "+id+" · "+plural(tBank(id).q,"question")+(st[id]?" · dans tes révisions":""))),h("span",{class:"t-check","aria-hidden":"true"},on[id]?"✓":"")))});
@@ -6591,11 +6596,11 @@ function mosaique(st){if(!PROG)return null;var ids=progIds(),cells=mosCells();if
 /* ---- Suivi par collège (29/11) : une ligne par spécialité dont au moins un item est commencé.
    Items commencés / items de la spécialité, rang A acquis sur ces items, note moyenne des questions de la spécialité, étapes dues. */
 function collegesSuivi(st){if(!st.length||!PROG)return null;var by={};function g(sp){return by[sp]||(by[sp]={sp:sp,tot:0,ids:[],due:0,pts:0,nq:0})}
-  progIds().forEach(function(id){var sp=tSpec(id);if(sp)g(sp).tot++});
-  var t=today();st.forEach(function(id){var sp=tSpec(id);if(!sp)return;var o=g(sp);o.ids.push(id);var pl=tPlan(id);if(pl&&pl.next&&pl.next.due<=t)o.due++});
-  S.results.forEach(function(r){(r.reponses||[]).forEach(function(x){var it=x.qid?bqFileOf(x.qid):(S.series[r.serie_id]||{}).item;var sp=it&&tSpec(it);if(!sp||!by[sp])return;by[sp].pts+=+x.pts||0;by[sp].nq++})});
+  progIds().forEach(function(id){tSpecs(id).forEach(function(sp){g(sp).tot++})});
+  var t=today();st.forEach(function(id){var pl=tPlan(id),du=pl&&pl.next&&pl.next.due<=t;tSpecs(id).forEach(function(sp){var o=g(sp);o.ids.push(id);if(du)o.due++})});
+  S.results.forEach(function(r){(r.reponses||[]).forEach(function(x){var it=x.qid?bqFileOf(x.qid):(S.series[r.serie_id]||{}).item;if(!it)return;tSpecs(it).forEach(function(sp){if(!by[sp])return;by[sp].pts+=+x.pts||0;by[sp].nq++})})});
   var L=Object.keys(by).map(function(k){return by[k]}).filter(function(o){return o.ids.length}).sort(function(a,b){return b.ids.length-a.ids.length||a.sp.localeCompare(b.sp,"fr")});if(!L.length)return null;
-  var sec=h("section",{class:"t-card t-colls"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Par collège · "+plural(L.length,"spécialité")+" commencée"+(L.length>1?"s":""))));
+  var sec=h("section",{class:"t-card t-colls"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Par collège · "+plural(L.length,"spécialité")+" commencée"+(L.length>1?"s":"")),collMulti()?h("span",{class:"small muted"},h("span",{class:"tag hl"},"Accès anticipé")," Un item compte dans chaque collège qui le traite"):null));
   L.forEach(function(o){var ra=rangPct(o.ids,"A"),k=SPEC_PICTO[o.sp]||"fiche",p=o.tot?o.ids.length/o.tot:0;var note=o.nq?o.pts/o.nq*20:null;
     sec.append(h("a",{class:"t-row t-coll",href:"#fiches",onclick:function(){S.spec=o.sp;S.tFilter="tout"}},
       h("span",{class:"t-picto"+(PICTO_ROSE[k]?" pk":"")},svg('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+PICTO[k]+'</svg>')),
