@@ -1167,14 +1167,37 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .syn-pts{display:flex;gap:6px;flex:none}
 .syn-pts i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
 .syn-pts i.fait{background:var(--st-ok)}.syn-pts i.ici{background:var(--accent)}
-@media(max-width:640px){.syn-item,.syn-fil span,.syn-note{display:none}.syn-fil{padding:10px 16px 2px;gap:4px}.syn-head{padding:0 8px}}
+@media(max-width:640px){.syn-item,.syn-fil span{display:none}.syn-fil{padding:10px 16px 2px;gap:4px}.syn-head{padding:0 8px}}
 .xcours,.xappr-rev .xcours{font-family:var(--font)}
 .xcours .fsec{margin-bottom:6px;padding:22px 26px 14px;border:1px solid var(--line);border-radius:14px}
 .xcours .fsec>header{margin-bottom:14px}
 .xcours .fsec h2{font-size:calc(21px*var(--tz,1))}
 .xcours .fsec p,.xcours .fsec ul.fl,.xcours .fsec ol.fl{max-width:none}
 .xappr-rev .xcours{max-width:1100px}
-.xappr-fin{margin-top:34px;max-width:1100px}.xappr-fin>h2{margin-bottom:4px}.xappr-fin>p{margin:0 0 14px}
+.syn-suite{margin:22px 0 30px;padding:22px 24px 24px;border-radius:18px;background:var(--sky);color:var(--ink);font-family:var(--font)}
+.syn-suite>h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+.syn-suite .syn-sur{color:var(--ink-2);margin-bottom:6px}
+.syn-suite-p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:64ch}
+.syn-suite-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.syn-suite-t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px 12px;border:2px solid transparent;border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.syn-suite-t:hover{border-color:var(--sky-2);transform:translateY(-1px)}
+.syn-suite-t[aria-expanded="true"]{border-color:var(--accent)}
+.syn-suite-i{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:var(--sky);color:var(--accent);margin-bottom:6px;flex:none}
+.syn-suite-t b{font-size:15.5px;line-height:1.3}
+.syn-suite-d{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.syn-suite-st{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:var(--accent)}
+.syn-suite-st:after{content:" ›"}
+.syn-suite-t.lu .syn-suite-st{color:var(--ink-3);font-weight:600}.syn-suite-t.lu .syn-suite-st:after,.syn-suite-t[aria-expanded="true"] .syn-suite-st:after{content:""}
+.syn-suite-t.lu .syn-suite-i{background:color-mix(in srgb,var(--st-ok) 18%,var(--surface));color:var(--st-ok)}
+.syn-suite-body{margin-top:12px}
+.syn-suite-body .xcours .fsec{margin:0;padding:22px 26px 14px;border:0;border-radius:14px;background:var(--surface);font-size:inherit;color:var(--ink)}
+.syn-suite-body .xcours .fsec.k-retenir{border-left:5px solid var(--salmon)}
+@media(max-width:640px){.syn-suite{margin:16px -6px 24px;padding:18px 14px 16px;border-radius:14px}.syn-suite>h2{font-size:19px}
+  .syn-suite-g{grid-template-columns:1fr;gap:8px}
+  .syn-suite-t{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 12px;padding:10px 12px}
+  .syn-suite-i{grid-row:1/3;margin:0}.syn-suite-t b{grid-column:2}.syn-suite-d{grid-column:2;font-size:13px}
+  .syn-suite-st{grid-column:3;grid-row:1/3;margin:0;padding:0;white-space:nowrap}
+  .syn-suite-body .xcours .fsec{padding:16px 16px 8px}}
 @media(max-width:640px){.xcours .fsec{padding:14px 14px 8px;border:0;border-radius:0;margin:0 -16px}}.xappr-rev{margin:14px 0 4px}.xappr-rev .fsec{margin-top:10px}
 .t-appr p{margin:6px 0 0}
 .syn-logo{display:inline-flex}.syn-logo svg{display:block}
@@ -2142,6 +2165,7 @@ function bqWhen(due,jour){var n=due-jour;return n<=1?"demain":"dans "+n+" jours"
 function bqResultsPanel(ex){var R=ex.sres,box=h("div",{});box.append(h("div",{class:"xbarq"},"Résultats de la séance"));
   box.append(scoreHead({pts:R.points,mx:R.max,det:pct(R.max?R.points/R.max:0)+" des points",reps:R.rep,meta:mmss(ex.elapsed)+" · mode "+(ex.mode==="entrainement"?"entraînement":"conditions EDN")+aideTxt(R.rep.filter(function(x){return x.aide}).length),
     status:ex.ssaved==="ok"?(R.j0?"Séance enregistrée. L'item "+R.j0+" entre dans tes révisions : sa série J1 est prévue demain.":"Séance enregistrée : les prochaines échéances sont à jour."):ex.ssaved==="err"?h("span",{},"L'enregistrement a échoué ("+(ex.saveErr||"")+"). ",h("button",{class:"btn sm",onclick:function(){bqSave(ex);render()}},"Réessayer")):"Enregistrement…"}));
+  var fin=apprFin(ex);if(fin)box.append(fin);
   var objs=R.objs.slice().sort(function(a,b){return (a.note-b.note)||((a.rang==="A"?0:1)-(b.rang==="A"?0:1))});
   if(objs.length)box.append(h("h2",{},"Objectifs travaillés"),h("div",{class:"card"},objs.map(function(o){
     return h("div",{class:"objline"},h("code",{},o.code),h("div",{},o.libelle,h("div",{class:"small muted"},o.note>=.8?"Réussi : à revoir "+bqWhen(o.due,R.jour):o.note>=.5?"Fragile : à revoir "+bqWhen(o.due,R.jour):"Raté : il revient "+bqWhen(o.due,R.jour))),
@@ -2150,12 +2174,27 @@ function bqResultsPanel(ex){var R=ex.sres,box=h("div",{});box.append(h("div",{cl
   if(S.db&&wrong.length&&tool("carnet"))box.append(h("div",{class:"cbox",style:"margin-top:16px"},h("div",{class:"grow"},h("b",{},"Mes erreurs"),h("div",{class:"small muted"},plural(wrong.length,"question")+" sans la totalité des points. Tu peux aussi les ajouter une par une depuis la correction.")),
     h("button",{class:"btn sm salmon",onclick:function(){addMany(wrong)}},"Garder "+(wrong.length>1?"les "+wrong.length:"la question")+" dans Mes erreurs")));
   box.append(h("div",{class:"xactions"},h("a",{class:"btn navy left",href:"#today"},"Retour à l'accueil"),h("button",{class:"xvalid",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction")));
-  var fin=apprFin(ex);if(fin)box.append(fin);
   return box}
-/* Fin d'une séance Synapse par blocs (14/12) : les parties de synthèse de la fiche, qu'aucun bloc ne montre (raisonnement, précisions et divergences, pour aller plus loin, à retenir), dans l'ordre de la fiche. */
+/* Fin d'une séance Synapse par blocs (14/12) : les parties de synthèse de la fiche, qu'aucun bloc ne montre (raisonnement, précisions et divergences, pour aller plus loin, à retenir), dans l'ordre de la fiche.
+   16/12 : elles passaient inaperçues sous les boutons de fin. Elles montent juste sous la note, dans un encadré à part : une tuile par partie, une seule partie ouverte à la fois (« À retenir » d'emblée).
+   L'ouverture se fait sur place, sans render() : l'état (ex.fin) survit au rendu qui suit l'enregistrement. */
+var FIN_K={raisonnement:["finR","Le fil qui relie les blocs que tu viens de lire."],sources:["finS","Là où les sources ne disent pas la même chose."],complement:["finC","Ce qui dépasse le programme, pour mieux comprendre."],retenir:["finA","L'essentiel de l'item, en quelques lignes."]};
 function apprFin(ex){var A=ex.appr;if(!A||A.variante==="fiche")return null;var f=apprFiche(A.item).f;if(!f)return null;
   var ss=(f.sections||[]).filter(function(s){return s.type&&s.blocs&&s.blocs.length});if(!ss.length)return null;
-  return h("div",{class:"xappr-fin"},h("h2",{},"Pour finir l'item"),h("p",{class:"small muted"},"Les blocs de la séance sont faits. Voici les dernières parties de la fiche : "+ss.map(function(s){return (s.titre||"").replace(/^./,function(c){return c.toLowerCase()})}).join(", ").replace(/, ([^,]*)$/," et $1")+"."),fsecsView(A.fiche,A.item,ss,A.rangA))}
+  var F=ex.fin=ex.fin||{lu:{}};if(F.open===undefined){var r0=ss.filter(function(s){return s.type==="retenir"})[0];F.open=r0?r0.id:null}
+  var body=h("div",{class:"syn-suite-body"}),tiles=[];
+  function paint(){tiles.forEach(function(t){var on=F.open===t.s.id,lu=!!F.lu[t.s.id];t.el.setAttribute("aria-expanded",String(on));t.el.classList.toggle("lu",lu&&!on);t.st.textContent=on?"Replier":lu?"Lu, relire":"Lire"});
+    while(body.firstChild)body.removeChild(body.firstChild);var s=ss.filter(function(x){return x.id===F.open})[0];if(s)body.append(fsecsView(A.fiche,A.item,[s],A.rangA));body.hidden=!s}
+  ss.forEach(function(s){var k=FIN_K[s.type]||["finC",""],st=h("span",{class:"syn-suite-st"});
+    var el=h("button",{type:"button",class:"syn-suite-t",onclick:function(){F.open=F.open===s.id?null:s.id;if(F.open)F.lu[s.id]=1;paint();
+      if(F.open&&body.getBoundingClientRect().top>window.innerHeight*.6)body.scrollIntoView({behavior:"smooth",block:"start"})}},
+      h("span",{class:"syn-suite-i"},icon(k[0],22)),h("b",{},s.titre||"Suite"),h("span",{class:"syn-suite-d"},k[1]),st);
+    tiles.push({s:s,el:el,st:st})});
+  paint();
+  return h("section",{class:"syn-suite"},h("p",{class:"syn-sur"},"Avant de partir"),
+    h("h2",{},ss.length>1?"Les "+ss.length+" dernières parties de la fiche":"La dernière partie de la fiche"),
+    h("p",{class:"syn-suite-p"},"Aucun bloc de la séance ne les montre. Elles relient ce que tu viens de lire et disent quoi garder en tête."),
+    h("div",{class:"syn-suite-g"},tiles.map(function(t){return t.el})),body)}
 function aideTxt(n){return n?" · "+plural(n,"question")+" aidée"+(n>1?"s":""):""}
 function srcShown(src){return (src||[]).filter(function(x){return !/lisa/i.test(String(x))})}
 function bqTitre(ex,Q,corr){var e=BQ.index&&BQ.index.items[Q._item];return (S.seanceTitre||"Séance")+(corr?" — Item "+Q._item+(e&&e.titre?" · "+e.titre:""):"")}
@@ -5096,6 +5135,10 @@ function renderFootAncien(){var f=document.getElementById("foot");if(!f)return;f
    Seul le paquet « perso » est copié dans le compte (4 Mo par étudiant) ; les paquets importés restent sur l'appareil et dans la sauvegarde.
    Répétition : FSRS-5 (paramètres par défaut d'Anki), journée de révision commençant à 4 h comme dans Anki. */
 var FC={docs:{},paq:{},med:{},got:false,idx:{},rev:null,imp:null,exp:null,pick:false,ver:0};
+ICONS.finR='<circle cx="5.5" cy="6" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/><circle cx="5.5" cy="18" r="2.2"/><path d="M7.6 6.9l8.8 4.2M7.6 17.1l8.8-4.2"/>';
+ICONS.finS='<rect x="4" y="3.5" width="10" height="13" rx="2"/><path d="M17 7.5h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-.5M7 8h4M7 11.5h4"/>';
+ICONS.finC='<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>';
+ICONS.finA='<path d="M7 3.5h10a1 1 0 0 1 1 1v16l-6-4-6 4v-16a1 1 0 0 1 1-1z"/>';
 ICONS.cartes='<rect x="3.5" y="7" width="13" height="13.5" rx="2.5"/><path d="M7.5 3.5h10.5a2.5 2.5 0 0 1 2.5 2.5v10"/><path d="M7 13.5h6M7 16.5h4"/>';
 var FC_LOT=150000,FC_MIN=6e4,FC_DAY=864e5;
 
@@ -5944,7 +5987,6 @@ function apprCours(ex,k){var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h
   var w=h("div",{class:"xcours-w"});box.append(w);w.append(hd,apprObjs(ex,k),apprSecBody(ex,k));
   var first=ex.b===0&&ex.i===0;
   w.append(h("div",{class:"xactions"},h("button",{class:"btn ghost left",disabled:first,onclick:function(){step(ex,-1)}},"‹ Précédent"),
-    h("span",{class:"small muted syn-note"},"Le cours ne s'affiche plus pendant les questions."),
     h("button",{class:"xnext",onclick:function(){ex.lu=ex.lu||{};ex.lu[k]=1;persistExam(ex);render();window.scrollTo(0,0)}},e.qids.length>1?"J'ai lu, passer aux "+e.qids.length+" questions ›":"J'ai lu, passer à la question ›")));
   return box}
 function apprRevoir(ex,k){return h("details",{class:"cdet xappr-rev"},h("summary",{},"Revoir le bloc de cours"),apprSecBody(ex,k))}
