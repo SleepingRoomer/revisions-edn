@@ -1048,6 +1048,41 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .syn-jour .b i.p{opacity:.35}
 .syn-jour .c{min-height:15px;font-weight:700;color:var(--ink-2)}
 .syn-ech{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 24px;border-top:1px solid var(--line);font-size:14px}
+/* Mes examens (16/12) */
+.syn-jour .b i.nv{background:var(--salmon)}
+.syn-jour.rep{opacity:.6}
+.syn-jour .x{min-height:15px;font-size:10.5px;font-weight:700;border-radius:99px;padding:0 5px;white-space:nowrap}
+.syn-jour .x.on{background:var(--bar);color:var(--bar-ink)}
+.ex-legcal{display:flex;flex-wrap:wrap;gap:4px 16px}
+.ex-legcal i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--accent);vertical-align:-1px}
+.ex-legcal i.p{opacity:.35}.ex-legcal i.nv{background:var(--salmon)}
+.ex-ex{display:flex;flex-direction:column;gap:12px;padding:18px 24px;border-top:1px solid var(--line)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ex-h .grow{flex:1 1 200px;min-width:0}.ex-h .tt{display:block;font-size:17px;font-weight:600}.ex-h .meta{font-size:14px;color:var(--ink-2)}
+.ex-cd{flex:none;min-width:62px;text-align:center;padding:6px 10px;border-radius:12px;background:var(--bar);color:var(--bar-ink);line-height:1.15}
+.ex-cd b{display:block;font-size:22px}.ex-cd span{font-size:12px;font-weight:600}
+.ex-jauge{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;background:var(--line)}
+.ex-jauge i,.ex-leg i{display:block;background:var(--line-strong)}
+.ex-jauge i.p,.ex-leg i.p{background:var(--st-ok)}.ex-jauge i.r,.ex-leg i.r{background:var(--salmon)}.ex-jauge i.c,.ex-leg i.c{background:var(--blue)}
+.ex-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink-2)}
+.ex-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.ex-leg b{color:var(--ink)}
+.ex-bas{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:14px;color:var(--ink-2)}
+.ex-bas .grow{flex:1 1 260px}
+.ex-alerte{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border:1px solid var(--bad);border-radius:18px;background:var(--bad-soft)}
+.ex-alerte .tt{font-size:17px}.ex-alerte p{margin:0;font-size:15px}
+.ex-opt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong)}
+.ex-opt .grow{flex:1 1 220px}.ex-opt .meta{font-size:14px;color:var(--ink-2)}
+.ex-pas{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600}
+.ex-pas i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bar);color:var(--bar-ink);display:grid;place-items:center;font-style:normal;font-size:14px}
+.ex-champs{display:flex;flex-wrap:wrap;gap:12px}
+.ex-champs label{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.ex-items{border:1px solid var(--line);border-radius:12px;max-height:300px;overflow-y:auto}
+.ex-items label{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.ex-items label:first-child{border-top:0}
+.ex-items input{width:18px;height:18px;flex:none;accent-color:var(--bar)}
+.ex-items .grow{flex:1;min-width:0}.ex-items small{flex:none;color:var(--ink-3);font-size:12.5px}
+.ex-bilan{padding:14px 16px;border-radius:12px;background:var(--surface-2);font-size:15px}
+@media(max-width:640px){.ex-ex{padding:16px}.ex-items small{display:none}}
 .syn-ech b{font-weight:600}
 .syn-ech .grow{flex:1 1 220px;min-width:0}
 @media(max-width:640px){.syn-cal{grid-template-columns:repeat(7,minmax(0,1fr));padding:0 12px 12px}.syn-ech{padding:12px 16px}}
@@ -2416,7 +2451,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else if(r.tab==="tableau")view=tbView();
   else if(r.tab==="semio")view=semioView(r.arg);
   else if(r.tab==="pediatrie")view=pedView(r.arg);
-  else if(r.tab==="planning")view=planningView();
+  else if(r.tab==="planning"){if(exOn()&&/^examens(\/|$)/.test(r.arg))view=exRoute(r.arg);else{view=planningView();if(exOn())view.insertBefore(exTuile("margin:14px 0 4px"),view.children[1]||null)}}
   else if(r.tab==="colleges")view=collegesView();
   else if(r.tab==="carnet")view=carnetView();
   else if(r.tab==="cartes")view=fcView(r.arg);
@@ -5673,7 +5708,7 @@ function wire(db){fcWire(db);
   db.collection("carnet").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});Object.keys(S.carnetBusy).forEach(function(k){if(S.carnetBusy[k]){if(S.carnet[k])m[k]=S.carnet[k];else delete m[k]}});S.carnet=m;S.got.carnet=true;rerender()},failSub("carnet"));
   db.collection("fiches").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.fiches=m;if(!S.ficheEd)rerender()},function(){});
   db.collection("annotations").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.annot=m;if(!S.ficheEd&&!FA.pop)rerender()},function(){});
-  db.collection("reglages").onSnapshot(function(snap){var d=snap.docs.filter(function(x){return x.id==="prefs"})[0];S.prefs=d?d.data():null;applyPrefs();rerender()},function(){});
+  db.collection("reglages").onSnapshot(function(snap){var d=snap.docs.filter(function(x){return x.id==="prefs"})[0];S.prefs=d?d.data():null;var x=snap.docs.filter(function(y){return y.id==="examens"})[0];S.exs=x?x.data():null;applyPrefs();rerender()},function(){});
   db.collection("parcours").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.parc=m;rerender()},function(){});
   db.collection("memoire").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.mem=m;rerender()},function(){});
   db.collection("progression").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});Object.keys(S.progBusy).forEach(function(k){if(S.progBusy[k]&&S.prog[k])m[k]=S.prog[k]});S.prog=m;rerender()},function(){});
@@ -5965,7 +6000,7 @@ function tLaunch(o){if(BQ.busy)return;if(BQ.state!=="on"){toast("La banque de qu
     if(!sel.qs.length){toast(o.cible?"Aucune question de ce genre à proposer sur ces items pour l'instant.":o.reglages&&(opt.filtre||opt.mode!=="jour")?"Aucune question ne correspond à tes réglages pour l'instant ("+bqResume()+"). Élargis le rang, les types ou le mode.":opt.filtre?"Aucune question ne correspond à tes réglages pour "+(o.items.length>1?"ces items":"cet item")+" ("+[o.rang&&prefs().seance.rang!=="tous"?bqLabel(BQ_RANGS,prefs().seance.rang):null,bqTypesLabel()||null].filter(Boolean).join(" · ")+"). Élargis le rang ou les types de questions.":o.vide||"Aucune question à proposer pour l'instant.");render();return}
     LS.del(examKey(["__seance"]));LS.set("edn-seance",{jour:jour,qids:sel.qs.map(function(q){return q.id}),parcours:o.parcours||null,mode:o.examMode||null,titre:o.titre||null});S.exam=null;S.seanceSerie=null;go("#epreuve/__seance")},
   function(e){BQ.busy=false;toast("La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
-function tStepLaunch(id){var pl=tPlan(id);if(!pl||!pl.next)return;if(syn2On()&&tBank(id)){apprLaunch(id,false,"bloc",syn2Pc(id,pl,function(){tStepSerie(id)}));return}tStepSerie(id)}
+function tStepLaunch(id){var pl=tPlan(id);if(!pl||!pl.next)return;if(syn2On()&&tBank(id)){apprLaunch(id,exRangA(id),"bloc",syn2Pc(id,pl,function(){tStepSerie(id)}));return}tStepSerie(id)}
 /* La série classique d'une étape (tous les comptes hors accès anticipé, et les items sans découpage par objectif). */
 function tStepSerie(id){var pl=tPlan(id);if(!pl||!pl.next)return;tLaunch({items:[id],taille:tNbQ(id,pl),mode:"intensif",parcours:{item:id,etape:pl.next.lab},titre:"Item "+id+" · "+pl.next.lab})}
 /* ---- Mode apprentissage (29/11) : pour chaque objectif de l'item, le bloc de la fiche qui le traite, puis ses questions.
@@ -6161,7 +6196,7 @@ function synEspaceView(){var root=h("div",{class:"t-stack"}),back=h("a",{class:"
   B.blocs.forEach(function(b){parItem[b.item]=(parItem[b.item]||0)+1});
   var mins=Math.max(5,Math.round(due.reduce(function(n,id){return n+tNbQ(id)},0)*secPerQ()/60/5)*5);
   root.append(tHead("Synapse",st.length?[due.length?plural(due.length,"étape")+" aujourd'hui, environ "+mins+" minutes":"Aucune étape aujourd'hui",B.blocs.length?plural(B.blocs.length,"bloc")+" à revoir":null,plural(st.length,"item")+" en cours"].filter(Boolean).join(". ")+".":"Ton parcours, item par item : ce qui est dû aujourd'hui, l'étape de chaque item, les blocs à revoir.",back));
-  root.append(h("p",{class:"small muted",style:"margin:-8px 0 0"},h("span",{class:"tag hl"},"Accès anticipé")," Cette page remplace le choix d'item de Synapse. ",h("a",{href:"#synapse"},"Comment marche Synapse ›")));
+  root.append(h("p",{class:"small muted",style:"margin:-8px 0 0"},h("span",{class:"tag hl"},"Accès anticipé")," Cette page remplace le choix d'item de Synapse. ",h("a",{href:"#synapse"},"Comment marche Synapse ›"),exOn()?[" ",h("a",{href:"#planning/examens"},"Mes examens ›")]:null));
   var sv=seanceEnCours();if(sv)root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},seanceEtat(sv).paused?"Séance en pause. ":"Séance en cours. "),seanceTxt(sv)),h("a",{class:"t-btn sm",href:"#epreuve/__seance"},"Reprendre")));
   /* 1. Aujourd'hui */
   var s1=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Aujourd'hui"),due.length>1?h("span",{class:"small muted"},"la plus ancienne d'abord"):null));
@@ -6173,8 +6208,8 @@ function synEspaceView(){var root=h("div",{class:"t-stack"}),back=h("a",{class:"
   root.append(s1);
   /* 2. Nouvel item : juste sous les étapes du jour, pour qu'on le trouve */
   var s4=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Apprendre un nouvel item"),h("span",{class:"small muted"},"en Synapse, dès J0")));
-  if(nx){var bk=!!tBank(nx);s4.append(h("div",{class:"t-cont"},picto(nx,"lg",26),h("div",{class:"t-cont-t"},h("b",{class:"tt"},clip(tTitre(nx),100)),h("div",{class:"meta"},"Item "+nx+", le suivant dans ton programme. "+(bk?"J0 : un bloc de cours, puis ses questions.":"Lis la fiche : ses révisions se programment toutes seules."))),
-    h("div",{class:"t-cont-a"},h("a",{class:"t-btn sm ghost",href:"#entrainement/apprendre/choisir"},"Choisir un autre item"),bk?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){apprLaunch(nx,false)}},"Apprendre l'item "+nx):h("a",{class:"t-btn sm",href:"#fiche/"+nx},"Lire la fiche"))))}
+  if(nx){var bk=!!tBank(nx);s4.append(h("div",{class:"t-cont"},picto(nx,"lg",26),h("div",{class:"t-cont-t"},h("b",{class:"tt"},clip(tTitre(nx),100)),h("div",{class:"meta"},"Item "+nx+(exNext()===nx?", le suivant de ton plan d'examens. ":", le suivant dans ton programme. ")+(bk?"J0 : un bloc de cours, puis ses questions.":"Lis la fiche : ses révisions se programment toutes seules."))),
+    h("div",{class:"t-cont-a"},h("a",{class:"t-btn sm ghost",href:"#entrainement/apprendre/choisir"},"Choisir un autre item"),bk?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){apprLaunch(nx,exRangA(nx))}},"Apprendre l'item "+nx):h("a",{class:"t-btn sm",href:"#fiche/"+nx},"Lire la fiche"))))}
   else s4.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},"Tu as ouvert toutes les fiches disponibles.")),h("div",{class:"t-cont-a"},h("a",{class:"t-btn sm",href:"#entrainement/apprendre/choisir"},"Choisir un item"))));
   root.append(s4);var ag=sans?null:synAgenda(st);if(ag)root.append(ag);
   /* 3. Mes items, par étape */
@@ -6283,7 +6318,7 @@ function tErrLaunch(){tLaunch({items:Object.keys(S.mem).filter(function(it){retu
 function lacunes(){if(BQ.state!=="on")return 0;return bqCands(BQ.index,S.mem,Object.keys(S.mem).filter(function(it){return BQ.index.items[it]}),bqDay(),{mode:"lacunes"}).length}
 function tGo(id){var pl=tPlan(id);function classique(){if(pl&&pl.next&&pl.next.relire&&!relToday(id))go("#fiche/"+encodeURIComponent(id));else if(tBank(id))tStepSerie(id);else go("#fiche/"+encodeURIComponent(id))}
   /* Accès anticipé (Synapse 2.0) : pas de relecture de la fiche entière, la séance Synapse de l'étape la remplace. Sans découpage par objectif : comme avant. */
-  if(pl&&pl.next&&syn2On()&&tBank(id))apprLaunch(id,false,"bloc",syn2Pc(id,pl,classique));else classique()}
+  if(pl&&pl.next&&syn2On()&&tBank(id))apprLaunch(id,exRangA(id),"bloc",syn2Pc(id,pl,classique));else classique()}
 function relToday(id){return S.relTo&&S.relTo[id]===today()}
 
 /* ---- petits éléments ---- */
@@ -6297,11 +6332,233 @@ function whenTxt(d){var n=daysUntil(d);if(n===0)return "aujourd'hui";if(n===1)re
 function tHead(t,lead,back){return h("header",{class:"t-head"},back||null,h("h1",{class:"t-h1"},t),lead?h("p",{class:"t-lead"},lead):null)}
 function sur20(pts,max){return fmtPts(Math.round(pts/max*200)/10)+" / 20"}
 
+/* ---------- Mes examens (16/12, accès anticipé) : un plan à rebours pour les partiels. Cadrage : PLANIFICATION-EXAMENS-CADRAGE.md.
+   L'étudiant déclare un examen (date, items, objectif). Rien d'autre n'est enregistré : le plan est recalculé à chaque affichage d'après le parcours (tPlan).
+   Données : reglages/examens = {examens:[{id,date,libelle,objectif,matieres,items}],repos:[jours de la semaine, 0 = dimanche],plafond,maj}.
+   Objectif : le rang (A seul ou A et B), le nombre d'étapes exigées avant l'examen (k) et le seuil d'un item « prêt ».
+   Le rythme de Synapse (J1, J7, J30) ne change pas : le plan ne décide que de l'ordre et du nombre de nouveaux items par jour. */
+var EX_OBJ={valider:{t:"Valider",onlyA:true,k:1,seuil:.6,d:"Rang A seul. Chaque item vu deux fois avant l'examen : la découverte, puis un rappel. Prêt à 60 %."},
+  reussir:{t:"Réussir",onlyA:false,k:2,seuil:.7,d:"Rangs A et B. Chaque item vu trois fois avant l'examen. Prêt à 70 %."},
+  majorer:{t:"Majorer",onlyA:false,k:2,seuil:.8,synth:true,d:"Rangs A et B, trois passages, prêt à 80 %. Une série de synthèse la dernière semaine."}};
+var EX_JOURS=[[1,"lun."],[2,"mar."],[3,"mer."],[4,"jeu."],[5,"ven."],[6,"sam."],[0,"dim."]],EX_UI={jour:null};
+function exOn(){return !!cpS().ok}
+function exDoc(){return S.exs||{}}
+function exObj(ex){return EX_OBJ[ex.objectif]||EX_OBJ.reussir}
+function exAll(){return (exDoc().examens||[]).filter(function(e){return e&&e.id&&/^\d{4}-\d\d-\d\d$/.test(e.date||"")&&Array.isArray(e.items)})}
+function exList(){var t=today();return exAll().filter(function(e){return e.date>=t}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+function exGet(id){return exAll().filter(function(e){return e.id===id})[0]||null}
+function exRepos(){var r=exDoc().repos;return Array.isArray(r)?r.filter(function(n){return n>=0&&n<=6}):[]}
+function exPlafond(){var n=Math.round(+exDoc().plafond);return n>=1&&n<=20?n:6}
+function exSave(patch){var d=Object.assign({},exDoc(),patch,{maj:new Date().toISOString()});S.exs=d;render();
+  if(!S.db)return Promise.resolve();return S.db.doc("reglages/examens").set(d).catch(function(e){toast("Tes examens n'ont pas été enregistrés ("+((e&&e.message)||"erreur")+").");render()})}
+function exJourLong(d){return capital(fdate(d,{weekday:"long",day:"numeric",month:"long"}))}
+/* Étapes exigées avant l'examen : 0 sans rythme, sinon 1 (valider) ou 2, dans la limite du rythme choisi. exJ : le délai en jours de la dernière. */
+function exNeed(ex){if(rythmeMode()==="sans")return 0;return Math.min(exObj(ex).k,offsets().length)}
+function exJ(ex){var n=exNeed(ex);return n?offsets()[n-1]:0}
+/* Dernier jour pour apprendre un item et avoir encore son rappel avant l'examen, avec un jour de marge. */
+function exLimite(ex){return addDays(ex.date,-(exJ(ex)+1))}
+function exRepo(d){return exRepos().indexOf(D(d).getDay())>=0}
+function exUtiles(a,b){var n=0;for(var d=a;d<=b;d=addDays(d,1))if(!exRepo(d))n++;return n}
+/* État d'un item pour un examen : reste (à apprendre), cours (étape exigée pas encore faite), pret, rev (étape faite, note sous le seuil), off (pas de fiche). */
+function exEtat(id,ex){var pl=tPlan(id);if(!pl)return ficheOf(id)?{k:"reste"}:{k:"off"};var need=exNeed(ex),o=exObj(ex);
+  if(pl.k<need)return {k:"cours",pl:pl};var e=pl.last,n=e?(o.onlyA&&e.maxA?e.ptsA/e.maxA:tNote(e)):null;
+  return {k:n==null||n>=o.seuil?"pret":"rev",pl:pl,note:n}}
+/* Le plan. Les examens sont servis dans l'ordre de leur dernier jour d'apprentissage. Le besoin d'un examen = (items restants de cet examen et des
+   précédents) / (jours utiles jusqu'à son dernier jour). Le rythme du jour est le plus grand besoin, plafonné. Un item commun ne compte qu'une fois.
+   Les items appris aujourd'hui restent comptés dans le besoin du jour, sinon le plan en redemanderait autant après chaque séance. */
+function exPlan(L){var t=today(),plaf=exPlafond(),vu={},cum=0,brut=0,file=[],faits=0;
+  var X=(L||exList()).map(function(ex){var c={pret:0,rev:0,cours:0,reste:0,off:0},lim=exLimite(ex),tard=lim<t;
+    var items=uniq(ex.items.map(String)).map(function(id){var e=exEtat(id,ex);c[e.k]++;return {id:id,e:e}});
+    return {ex:ex,o:exObj(ex),lim:lim,tard:tard,fin:tard?(ex.date>t?addDays(ex.date,-1):t):lim,c:c,items:items,n:daysUntil(ex.date),reste:[]}});
+  var ord=X.slice().sort(function(a,b){return a.fin<b.fin?-1:a.fin>b.fin?1:a.ex.date<b.ex.date?-1:a.ex.date>b.ex.date?1:0});
+  ord.forEach(function(x){x.items.forEach(function(it){if(vu[it.id])return;
+      if(it.e.k==="reste"){vu[it.id]=1;x.reste.push(it.id);file.push({id:it.id,x:x})}
+      else if(it.e.pl&&String(it.e.pl.p.j0||"").slice(0,10)===t){vu[it.id]=1;faits++;cum++}});
+    cum+=x.reste.length;x.cum=cum;x.utiles=exUtiles(t,x.fin);x.besoin=x.reste.length?(x.utiles?Math.ceil(cum/x.utiles):cum):0;
+    x.tendu=x.besoin>plaf;x.manque=x.tendu?Math.min(x.reste.length,Math.max(0,cum-plaf*x.utiles)):0;brut=Math.max(brut,x.besoin)});
+  var q=Math.min(brut,plaf),cal={},jour={},i=0;
+  for(var j=0;j<14&&i<file.length;j++){var d=addDays(t,j);if(exRepo(d))continue;var n=j===0?Math.max(0,q-faits):q;
+    if(n>0){cal[d]=file.slice(i,i+n);cal[d].forEach(function(f){jour[f.id]=d});i+=n}}
+  return {X:X,ord:ord,q:q,brut:brut,plaf:plaf,faits:faits,auj:cal[t]||[],cal:cal,jour:jour,file:file,repos:exRepo(t)}}
+/* Rang A seul pour un item : seulement si tous les examens à venir qui le contiennent visent « valider » (l'objectif le plus exigeant l'emporte). */
+function exRangA(id){if(!exOn())return false;id=String(id);var L=exList().filter(function(e){return e.items.map(String).indexOf(id)>=0});return L.length>0&&L.every(function(e){return exObj(e).onlyA})}
+function exNext(){if(!exOn()||!exList().length)return null;var P=exPlan();return P.file.length?P.file[0].id:null}
+function exLearn(id){if(tBank(id))apprLaunch(id,exRangA(id));else go("#fiche/"+encodeURIComponent(id))}
+function exMins(due,nv){var s=due.reduce(function(n,id){return n+tNbQ(id)},0)*secPerQ()/60+nv.reduce(function(n,id){return n+tNbQ(id)*secPerQ()/60+10},0);return Math.max(5,Math.round(s/5)*5)}
+function exDuree(m){return m<60?m+" minutes":Math.floor(m/60)+" h"+(m%60?" "+pad(m%60):"")}
+function exResume(P,due){var nv=P.auj.length;return [due.length?plural(due.length,"étape"):null,nv?nv+(nv>1?" nouveaux items":" nouvel item"):null].filter(Boolean).join(due.length&&nv?", puis ":"")}
+/* Ligne de l'accueil et de l'espace Synapse. */
+function exSousTitre(){var L=exList();if(!L.length)return "Tes partiels, leurs matières, ton objectif : un plan jour par jour";var e=L[0],n=daysUntil(e.date),P=exPlan();
+  return clip(e.libelle,40)+" "+(n===0?"aujourd'hui":n===1?"demain":"dans "+n+" jours")+". "+(P.auj.length?(P.auj.length>1?P.auj.length+" nouveaux items":"1 nouvel item")+" aujourd'hui":"Rien de nouveau aujourd'hui")}
+
+function exJauge(c){function seg(n,k){return n?h("i",{class:k,style:"flex:"+n}):null}function leg(n,k,t){return h("span",{},h("i",{class:k}),h("b",{},String(n))," "+t)}
+  return [h("div",{class:"ex-jauge",role:"img","aria-label":c.pret+" prêts, "+c.rev+" à revoir, "+c.cours+" en cours, "+c.reste+" à apprendre"},seg(c.pret,"p"),seg(c.rev,"r"),seg(c.cours,"c"),seg(c.reste,"n")),
+    h("div",{class:"ex-leg"},leg(c.pret,"p",c.pret>1?"prêts":"prêt"),c.rev?leg(c.rev,"r","à revoir"):null,leg(c.cours,"c","en cours"),leg(c.reste,"n","à apprendre"),c.off?h("span",{},plural(c.off,"item")+" sans fiche, hors compte"):null)]}
+function exTete(x){var n=x.n,nb=x.items.length;
+  return h("div",{class:"ex-h"},h("div",{class:"ex-cd"},h("b",{},String(Math.max(0,n))),h("span",{},n>1?"jours":"jour")),
+    h("div",{class:"grow"},h("b",{class:"tt"},x.ex.libelle),h("div",{class:"meta"},exJourLong(x.ex.date)+", "+plural(nb,"item"))),
+    h("span",{class:"t-pill"},"Objectif : "+x.o.t.toLowerCase()),h("span",{class:"t-pill "+(x.tendu?"bad":"ok")},x.tendu?"Plan tendu":x.c.reste?"Dans les temps":"Tout est appris"))}
+function exRegle(x){var j=exJ(x.ex),r=x.o.onlyA?"Rang A seul. ":"Rangs A et B. ";if(!x.c.reste)return r+"Il ne reste que des étapes de révision.";
+  if(x.tard)return r+(j?"Le dernier jour pour avoir le rappel J"+j+" avant l'examen est passé.":"L'examen est là.");
+  return r+"Dernier jour pour apprendre un item : "+exJourLong(x.lim).toLowerCase()+"."}
+/* Plan tendu : il faudrait plus de nouveaux items par jour que le plafond. Trois sorties, aucune n'est appliquée sans un clic. */
+function exAlerte(x){if(!x.tendu)return null;var j=exJ(x.ex),alt=null;
+  if(!x.o.onlyA){var e2=Object.assign({},x.ex,{objectif:"valider"}),P2=exPlan(exList().map(function(e){return e.id===x.ex.id?e2:e}));alt=P2.X.filter(function(y){return y.ex.id===x.ex.id})[0]}
+  function opt(t,d,btn){return h("div",{class:"ex-opt"},h("div",{class:"grow"},h("b",{},t),h("div",{class:"meta"},d)),btn)}
+  return h("div",{class:"ex-alerte"},h("b",{class:"tt"},"Il faudrait "+x.besoin+" nouveaux items par jour."),
+    h("p",{},(x.tard?"Le dernier jour pour avoir le rappel avant l'examen est passé. ":"Pour que chaque item ait son rappel"+(j?" J"+j:"")+" avant l'examen, ")+(x.tard?"Il":"il")+" reste "+plural(x.utiles,"jour")+" de travail pour apprendre "+plural(x.cum,"item")+(x.cum>x.reste.length?", examens plus proches compris":"")+". C'est au-dessus de ta limite de "+exPlafond()+" par jour."),
+    alt?opt("Passer à l'objectif « valider »","Rang A seul, un seul rappel. "+plural(alt.utiles,"jour")+" de travail : "+(alt.besoin>1?alt.besoin+" items":"1 item")+" par jour.",h("button",{class:"t-btn sm",onclick:function(){exSave({examens:exAll().map(function(e){return e.id===x.ex.id?e2:e})});toast("Objectif changé : valider.")}},"Choisir")):null,
+    opt("Retirer des items","Garde ceux que ta fac met au programme.",h("a",{class:"t-btn sm ghost",href:"#planning/examens/"+x.ex.id+"/modifier"},"Ajuster")),
+    opt("Continuer à "+exPlafond()+" par jour","Sans rien changer : "+(x.manque>1?"les "+x.manque+" derniers items seront appris":"le dernier item sera appris")+" sans rappel avant l'examen.",null))}
+/* Les deux semaines qui viennent : étapes programmées, étapes prévues, nouveaux items du plan, jours d'examen. Une étape qui tombe un jour de repos
+   est montrée le lendemain (affichage seulement : tPlan et les dates enregistrées ne changent pas). */
+function exAgenda(P){var t=today(),N=14,M={},EXD={},jours=[],max=1,sans=rythmeMode()==="sans";
+  function dec(d){while(d>t&&exRepo(d))d=addDays(d,1);return d}function put(d,x){(M[d]=M[d]||[]).push(x)}
+  if(!sans){var E=synEcheances(startedIds());Object.keys(E).forEach(function(d){E[d].forEach(function(x){put(dec(d),x)})})}
+  Object.keys(P.cal).forEach(function(d){P.cal[d].forEach(function(f){put(d,{id:f.id,nv:true,ex:f.x.ex.libelle});if(!sans)offsets().forEach(function(o){put(dec(addDays(d,o)),{id:f.id,lab:"J"+o,prevu:true})})})});
+  P.X.forEach(function(x){(EXD[x.ex.date]=EXD[x.ex.date]||[]).push(x.ex.libelle)});
+  for(var i=0;i<N;i++){var d=addDays(t,i);jours.push(d);max=Math.max(max,(M[d]||[]).length)}
+  var sel=EX_UI.jour;if(!sel||jours.indexOf(sel)<0)sel=t;
+  var cal=h("div",{class:"syn-cal"}),liste=h("div",{}),sec=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Les jours qui viennent"),h("span",{class:"small muted"},"deux semaines, touche un jour pour le détail")),cal,liste);
+  function nom(d,i){return i===0?"Aujourd'hui":i===1?"Demain":exJourLong(d)}
+  function paint(){cal.textContent="";liste.textContent="";
+    jours.forEach(function(d,i){var L=M[d]||[],nv=L.filter(function(x){return x.nv}).length,p=L.filter(function(x){return x.prevu}).length,f=L.length-nv-p,ex=EXD[d],rep=exRepo(d);
+      cal.append(h("button",{type:"button",class:"syn-jour"+(d===sel?" on":"")+(rep?" rep":""),"aria-pressed":d===sel?"true":"false","aria-label":nom(d,i)+", "+(ex?"examen, ":"")+(L.length?L.length+" à faire":rep?"repos":"rien de prévu"),onclick:function(){EX_UI.jour=sel=d;paint()}},
+        h("span",{},i===0?"auj.":fdate(d,{weekday:"short"})),h("span",{class:"n"},String(D(d).getDate())),
+        h("span",{class:"b"},nv?h("i",{class:"nv",style:"height:"+Math.round(nv/max*100)+"%"}):null,p?h("i",{class:"p",style:"height:"+Math.round(p/max*100)+"%"}):null,f?h("i",{style:"height:"+Math.round(f/max*100)+"%"}):null),
+        h("span",{class:"c"},L.length?String(L.length):""),h("span",{class:"x"+(ex?" on":"")},ex?"examen":rep?"repos":"")))});
+    var L=(M[sel]||[]).slice().sort(function(a,b){return (a.nv?2:a.prevu?1:0)-(b.nv?2:b.prevu?1:0)||a.id-b.id});
+    liste.append(h("div",{class:"syn-grp"},nom(sel,jours.indexOf(sel)),h("span",{},L.length?L.length+" à faire":exRepo(sel)?"jour de repos":"rien de prévu")));
+    (EXD[sel]||[]).forEach(function(l){liste.append(h("div",{class:"syn-ech"},h("span",{class:"grow"},h("b",{},"Examen")," "+l)))});
+    L.forEach(function(x){liste.append(h("div",{class:"syn-ech"},h("span",{class:"grow"},h("b",{},x.nv?"J0":x.lab)," Item "+x.id+", "+clip(tTitre(x.id),80)),
+      x.nv?h("span",{class:"muted"},"nouvel item, "+clip(x.ex,40)):x.retard?h("span",{class:"t-late"},"en retard"):x.prevu?h("span",{class:"muted"},"prévision"):null,h("a",{class:"t-link",href:"#fiche/"+x.id},"Ouvrir la fiche")))});
+    liste.append(h("div",{class:"syn-ech muted"},h("span",{class:"grow ex-legcal"},h("span",{},h("i",{})," étape programmée"),h("span",{},h("i",{class:"p"})," étape prévue"),h("span",{},h("i",{class:"nv"})," nouvel item"))))}
+  paint();return sec}
+function exLigne(id,meta,acts){return h("div",{class:"t-cont"},picto(id,"lg",26),h("div",{class:"t-cont-t"},h("b",{class:"tt"},clip(tTitre(id),110)),h("div",{class:"meta"},"Item "+id+", ",meta)),h("div",{class:"t-cont-a"},acts))}
+function exIntro(){return h("p",{class:"small muted",style:"margin:-8px 0 0"},h("span",{class:"tag hl"},"Accès anticipé")," Le plan se recalcule chaque jour d'après ce que tu as réellement fait. Il ne touche pas au rythme de Synapse.")}
+
+function examensView(){var root=h("div",{class:"t-stack"}),back=h("a",{class:"t-back",href:"#today"},"‹ Accueil");
+  if(waiting()||!PROG||FL.state==="loading")return root.append(tHead("Mes examens",null,back),loadingCard()),root;
+  var P=exPlan(),sans=rythmeMode()==="sans",due=sans?[]:dueIds(),nv=P.auj.map(function(f){return f.id}),res=exResume(P,due),passes=exAll().length-exList().length;
+  root.append(tHead("Mes examens",P.X.length?plural(P.X.length,"examen")+" à venir. Aujourd'hui : "+(res?res+", environ "+exDuree(exMins(due,nv))+".":"rien de prévu."):"Indique tes partiels, leurs matières et ton objectif. Thalamus en tire un plan jour par jour.",back),exIntro());
+  var ajout=h("a",{class:"t-btn sm",href:"#planning/examens/nouveau"},"Ajouter un examen");
+  if(!P.X.length){root.append(h("section",{class:"t-card pad t-stack",style:"gap:12px"},h("div",{style:"font-size:18px;font-weight:600"},"Aucun examen à venir"),
+      h("div",{class:"muted"},"Trois choix suffisent : la date, les items au programme, et ton objectif (valider, réussir ou majorer). Le plan te dit ensuite combien de nouveaux items apprendre chaque jour pour que tes rappels tombent avant l'examen."),h("div",{},ajout)));
+    if(passes)root.append(exPasses(passes));return root}
+  /* 1. Les examens */
+  var s1=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Mes examens"),ajout));
+  P.X.forEach(function(x){s1.append(h("div",{class:"ex-ex"},exTete(x),exJauge(x.c),
+    h("div",{class:"ex-bas"},h("span",{class:"grow"},x.tendu?"Plan tendu : il faudrait "+x.besoin+" nouveaux items par jour. ":"",exRegle(x)),h("a",{class:"t-link",href:"#planning/examens/"+x.ex.id},x.tendu?"Voir les options":"Voir les items"))))});
+  root.append(s1);
+  /* 2. Aujourd'hui */
+  var d0=due[0],n0=nv[0],s2=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Aujourd'hui"),h("span",{class:"small muted"},exJourLong(today()).toLowerCase())));
+  if(res)root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},capital(res)+". "),"Environ "+exDuree(exMins(due,nv))+". Les étapes passent d'abord : elles tiennent ce qui est déjà appris."),
+    h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){if(d0)tGo(d0);else exLearn(n0)}},"Commencer")));
+  if(due.length)s2.append(h("div",{class:"syn-grp"},"Étapes du jour",h("span",{},"rythme Synapse, inchangé")));
+  due.forEach(function(id){var pl=tPlan(id),bank=!!tBank(id);s2.append(exLigne(id,[h("b",{},pl.next.lab),", ",whenTxt(pl.next.due)],
+    bank?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){tStepLaunch(id)}},"Commencer"):h("button",{class:"t-btn sm",onclick:function(){tRelu(id)}},"Relecture faite")))});
+  if(nv.length)s2.append(h("div",{class:"syn-grp"},"Nouveaux items",h("span",{},P.q+" par jour"+(P.faits?", "+P.faits+" déjà fait"+(P.faits>1?"s":"")+" aujourd'hui":""))));
+  P.auj.forEach(function(f){var id=f.id;s2.append(exLigne(id,clip(f.x.ex.libelle,50)+(exRangA(id)?", rang A seul":", rangs A et B"),
+    [h("a",{class:"t-link",href:"#fiche/"+id},"Ouvrir la fiche"),tBank(id)?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){exLearn(id)}},"Apprendre"):null]))});
+  if(!due.length&&!nv.length)s2.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},P.repos&&P.file.length?"Jour de repos : pas de nouvel item aujourd'hui.":P.faits&&P.file.length?"Tes "+P.faits+" nouveaux items du jour sont faits. La suite demain.":P.file.length?"Rien de prévu aujourd'hui.":"Tous les items de tes examens sont commencés. Il reste les étapes de révision."))));
+  else if(P.repos&&P.file.length)s2.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},"Jour de repos : pas de nouvel item aujourd'hui."))));
+  root.append(s2);
+  if(P.ord.length>1&&nv.length&&P.ord[0]!==P.X[0])root.append(h("p",{class:"small muted",style:"margin:-8px 0 0"},clip(P.ord[0].ex.libelle,50)+" passe d'abord : son dernier jour d'apprentissage arrive avant celui des autres examens."));
+  /* 3. Le calendrier, 4. les réglages du plan */
+  root.append(exAgenda(P));
+  var rep=exRepos();
+  root.append(h("section",{class:"t-card pad t-stack",style:"gap:14px"},
+    h("div",{},h("div",{style:"font-size:18px;font-weight:600"},"Jours de repos"),h("div",{class:"muted",style:"margin-top:4px"},"Aucun nouvel item ces jours-là. Une étape qui y tombe est montrée le lendemain.")),
+    h("div",{class:"t-seg",role:"group","aria-label":"Jours de repos"},EX_JOURS.map(function(j){var on=rep.indexOf(j[0])>=0;return h("button",{type:"button","aria-pressed":String(on),onclick:function(){var r=on?rep.filter(function(n){return n!==j[0]}):rep.concat([j[0]]);if(r.length>6){toast("Garde au moins un jour de travail.");render();return}exSave({repos:r})}},j[1])})),
+    h("div",{},h("div",{style:"font-size:18px;font-weight:600"},"Nouveaux items par jour, au plus"),h("div",{class:"muted",style:"margin-top:4px"},"Au-delà, le plan est dit tendu et te propose des sorties.")),
+    h("div",{class:"t-seg",role:"group","aria-label":"Nouveaux items par jour, au plus"},[3,4,6,8,10].map(function(n){return h("button",{type:"button","aria-pressed":String(exPlafond()===n),onclick:function(){exSave({plafond:n})}},String(n))}))));
+  if(passes)root.append(exPasses(passes));
+  return root}
+function exPasses(n){return h("p",{class:"small muted"},plural(n,"examen passé")+" : "+(n>1?"ils n'apparaissent":"il n'apparaît")+" plus. ",h("button",{class:"t-link",style:"min-height:0;font-size:inherit",onclick:function(){exSave({examens:exList()})}},"Retirer de la liste"))}
+
+function exDetailView(id){var root=h("div",{class:"t-stack"}),back=h("a",{class:"t-back",href:"#planning/examens"},"‹ Mes examens"),ex=exGet(id);
+  if(waiting()||!PROG||FL.state==="loading")return root.append(tHead("Mes examens",null,back),loadingCard()),root;
+  if(!ex||ex.date<today())return root.append(tHead("Examen introuvable","Il a peut-être été retiré, ou sa date est passée.",back)),root;
+  var P=exPlan(),x=P.X.filter(function(y){return y.ex.id===id})[0],o=x.o,j=exJ(ex),G={rev:[],reste:[],cours:[],pret:[],off:[]};x.items.forEach(function(it){G[it.e.k].push(it)});
+  root.append(tHead(ex.libelle,exJourLong(ex.date)+", "+(x.n===0?"aujourd'hui":x.n===1?"demain":"dans "+x.n+" jours")+". Objectif : "+o.t.toLowerCase()+" ("+(o.onlyA?"rang A seul":"rangs A et B")+(j?", étape J"+j+" faite":"")+", "+Math.round(o.seuil*100)+" %).",back));
+  var ids=x.items.filter(function(it){return it.e.pl&&tBank(it.id)}).map(function(it){return it.id});
+  root.append(h("section",{class:"t-card"},h("div",{class:"ex-ex"},exTete(x),exJauge(x.c),h("div",{class:"ex-bas"},h("span",{class:"grow"},exRegle(x)),
+    h("a",{class:"t-link",href:"#planning/examens/"+id+"/modifier"},"Modifier"),h("button",{class:"t-link",onclick:function(){if(!confirm("Retirer « "+ex.libelle+" » de tes examens ? Ton parcours et tes notes ne changent pas."))return;exSave({examens:exAll().filter(function(e){return e.id!==id})});go("#planning/examens")}},"Retirer")))));
+  add(root,exAlerte(x));
+  var sec=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Les items"),ids.length?h("button",{class:"t-btn sm ghost",disabled:BQ.busy,onclick:function(){tMultiLaunch(ids)}},"Série de synthèse sur "+plural(ids.length,"item")):null));
+  function grp(t,d,n){sec.append(h("div",{class:"syn-grp"},t,h("span",{},plural(n,"item")+(d?", "+d:""))))}
+  function fiche(i){return h("a",{class:"t-link",href:"#fiche/"+i},"Ouvrir la fiche")}
+  function suite(pl){return pl.next?["prochaine étape ",h("b",{},pl.next.lab)," ",whenTxt(pl.next.due),pl.next.due>=ex.date?", après l'examen":""]:"aucune étape programmée"}
+  if(G.rev.length){grp("À revoir","étape faite, note sous "+Math.round(o.seuil*100)+" %",G.rev.length);
+    G.rev.forEach(function(it){sec.append(exLigne(it.id,["note "+pct(it.e.note)+(o.onlyA?" en rang A":"")+", "].concat(suite(it.e.pl)),[fiche(it.id),tBank(it.id)?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){tItemLaunch(it.id)}},"S'entraîner"):null]))})}
+  if(G.reste.length){grp("À apprendre","placés par le plan",G.reste.length);
+    G.reste.forEach(function(it){var d=P.jour[it.id],n=d?daysUntil(d):null;sec.append(exLigne(it.id,(d?"prévu "+(n===0?"aujourd'hui":n===1?"demain":"le "+fdate(d,{day:"numeric",month:"long"})):"prévu plus tard")+(x.tard||(d&&d>x.lim)?", sans rappel avant l'examen":""),
+      [fiche(it.id),tBank(it.id)?h("button",{class:"t-btn sm"+(n===0?"":" ghost"),disabled:BQ.busy,onclick:function(){exLearn(it.id)}},"Apprendre"):null]))})}
+  if(G.cours.length){grp("En cours","étape exigée pas encore faite",G.cours.length);
+    G.cours.sort(function(a,b){var p=a.e.pl.next?a.e.pl.next.due:"9",q=b.e.pl.next?b.e.pl.next.due:"9";return p<q?-1:p>q?1:a.id-b.id}).forEach(function(it){var pl=it.e.pl,du=pl.next&&pl.next.due<=today();
+      sec.append(exLigne(it.id,suite(pl),[pl.last&&pl.last.max?h("span",{class:"t-score",title:"Note de la dernière étape"},pct(tNote(pl.last))):null,du&&tBank(it.id)?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){tStepLaunch(it.id)}},"Commencer"):fiche(it.id)]))})}
+  if(G.pret.length){grp("Prêts","",G.pret.length);
+    G.pret.forEach(function(it){sec.append(exLigne(it.id,it.e.note!=null?"note "+pct(it.e.note)+(o.onlyA?" en rang A":""):"étape faite",[fiche(it.id)]))})}
+  if(G.off.length){grp("Fiche à venir","hors compte",G.off.length);sec.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},"Items "+G.off.map(function(it){return it.id}).join(", ")+"."))))}
+  root.append(sec,h("p",{class:"small muted",style:"margin:-8px 0 0"},"« Prêt » décrit le travail fait, pas la note de l'examen. Un item « à revoir » le reste jusqu'à sa prochaine étape."));
+  return root}
+
+/* Formulaire : la date, les matières puis les items, l'objectif. Le brouillon vit dans S.exDraft tant qu'on reste sur la page. */
+function exMatItems(sp){return progIds().filter(function(id){return ficheOf(id)&&tSpecIn(id,sp)})}
+function exFormView(id){var root=h("div",{class:"t-stack"}),back=h("a",{class:"t-back",href:"#planning/examens"},"‹ Mes examens"),ex=id?exGet(id):null,key=id||"nouveau";
+  if(waiting()||!PROG||FL.state==="loading")return root.append(tHead("Mes examens",null,back),loadingCard()),root;
+  if(id&&!ex)return root.append(tHead("Examen introuvable",null,back)),root;
+  var Dr=S.exDraft&&S.exDraft.key===key?S.exDraft:(S.exDraft=(function(){var it={};if(ex)ex.items.forEach(function(i){it[String(i)]=true});
+    return {key:key,id:ex?ex.id:"",libelle:ex?ex.libelle:"",date:ex?ex.date:"",objectif:ex&&EX_OBJ[ex.objectif]?ex.objectif:"reussir",mats:ex&&Array.isArray(ex.matieres)?ex.matieres.slice():[],items:it,num:""}})());
+  function coches(){return Object.keys(Dr.items).filter(function(i){return Dr.items[i]}).sort(function(a,b){return a-b})}
+  root.append(tHead(ex?"Modifier l'examen":"Nouvel examen","Trois choix. Tout se modifie ensuite.",back));
+  /* 1. La date */
+  var li=h("input",{type:"text",class:"t-field",maxlength:"80",placeholder:"Ex. Partiel de cardiologie","aria-label":"Intitulé",oninput:function(e){Dr.libelle=e.target.value}});li.value=Dr.libelle;
+  var di=h("input",{type:"date",class:"t-field",min:today(),"aria-label":"Date de l'examen",onchange:function(e){Dr.date=e.target.value;bilan()}});di.value=Dr.date;
+  var decl=exAll().map(function(e){return e.date+"|"+e.libelle}),imp=!ex&&S.got.planning?examList().filter(function(e){return decl.indexOf(e.date+"|"+examName(e))<0}).slice(0,4):[];
+  root.append(h("section",{class:"t-card pad t-stack",style:"gap:12px"},h("div",{class:"ex-pas"},h("i",{},"1"),"La date"),
+    h("div",{class:"ex-champs"},h("label",{},"Intitulé",li),h("label",{},"Date",di)),
+    imp.length?h("div",{class:"small muted"},"Depuis ton planning : ",imp.map(function(e){return h("button",{class:"chip",type:"button",style:"margin:4px 6px 0 0",onclick:function(){Dr.libelle=examName(e);Dr.date=e.date;render()}},examName(e)+", "+fdate(e.date,{day:"numeric",month:"short"}))})):null));
+  /* 2. Les matières, puis les items */
+  var all=progIds().filter(function(i){return ficheOf(i)}),mats=specCounts(all),cnt=h("b",{}),bil=h("div",{class:"ex-bilan"});
+  function toggle(sp){var on=Dr.mats.indexOf(sp)>=0;if(on){Dr.mats=Dr.mats.filter(function(m){return m!==sp});exMatItems(sp).forEach(function(i){if(!Dr.mats.some(function(m){return tSpecIn(i,m)}))delete Dr.items[i]})}
+    else{Dr.mats.push(sp);exMatItems(sp).forEach(function(i){if(Dr.items[i]===undefined)Dr.items[i]=true})}render()}
+  var box=h("div",{class:"ex-items"}),shown=Object.keys(Dr.items).sort(function(a,b){return a-b});
+  shown.forEach(function(i){var ck=h("input",{type:"checkbox",onchange:function(e){Dr.items[i]=e.target.checked;bilan()}});ck.checked=!!Dr.items[i];
+    var m=tSpecs(i).filter(function(s){return Dr.mats.indexOf(s)>=0})[0];box.append(h("label",{},ck,h("span",{class:"grow"},"Item "+i+", "+clip(tTitre(i),90)),h("small",{},m||"ajouté à la main")))});
+  var ni=h("input",{type:"number",class:"t-field",min:"1",max:"400",inputmode:"numeric",placeholder:"N° d'item","aria-label":"Numéro d'item à ajouter",style:"width:130px",oninput:function(e){Dr.num=e.target.value}});ni.value=Dr.num;
+  function ajouter(){var n=String(Math.round(+Dr.num));if(!PROG[n]||!ficheOf(n)){toast("Pas de fiche pour l'item "+(Dr.num||"indiqué")+".");render();return}Dr.items[n]=true;Dr.num="";render()}
+  ni.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ajouter()}});
+  root.append(h("section",{class:"t-card pad t-stack",style:"gap:12px"},h("div",{class:"ex-pas"},h("i",{},"2"),"Les matières, puis les items"),
+    h("div",{class:"muted"},"Choisis une ou plusieurs matières. Décoche ensuite ce que ta fac ne met pas au programme."),
+    h("div",{class:"chips"},mats.map(function(m){return h("button",{class:"chip",type:"button","aria-pressed":String(Dr.mats.indexOf(m[0])>=0),onclick:function(){toggle(m[0])}},m[0]+" "+m[1])})),
+    shown.length?box:null,
+    h("div",{class:"row wrapok",style:"gap:10px;align-items:center"},h("span",{class:"grow"},cnt),ni,h("button",{class:"t-btn sm ghost",type:"button",onclick:ajouter},"Ajouter cet item"))));
+  /* 3. L'objectif */
+  root.append(h("section",{class:"t-card pad t-stack",style:"gap:12px"},h("div",{class:"ex-pas"},h("i",{},"3"),"L'objectif"),
+    Object.keys(EX_OBJ).map(function(k){var on=Dr.objectif===k;return h("label",{class:"t-opt"+(on?" on":"")},h("input",{type:"radio",name:"ex-objectif",checked:on,onchange:function(){Dr.objectif=k;render()}}),h("span",{class:"b"},h("span",{class:"tt"},EX_OBJ[k].t),h("span",{class:"d"},EX_OBJ[k].d)))}),bil));
+  function brouillon(){return {id:Dr.id||"brouillon",date:Dr.date,libelle:Dr.libelle.trim()||"Cet examen",objectif:Dr.objectif,matieres:Dr.mats.slice(),items:coches()}}
+  function bilan(){var its=coches();cnt.textContent=plural(its.length,"item")+(its.length>1?" retenus":" retenu");bil.textContent="";
+    if(!its.length||!/^\d{4}-\d\d-\d\d$/.test(Dr.date)||Dr.date<today()){bil.append("Indique la date et au moins un item pour voir ce que donne le plan.");return}
+    var b=brouillon(),P=exPlan(exList().filter(function(e){return e.id!==b.id}).concat([b]).sort(function(a,c){return a.date<c.date?-1:1})),x=P.X.filter(function(y){return y.ex.id===b.id})[0],autres=P.X.length>1;
+    bil.append(h("b",{},"Ce que ça donne. "),plural(its.length-x.c.reste-x.c.off,"item")+" déjà "+(its.length-x.c.reste-x.c.off>1?"commencés":"commencé")+", "+x.c.reste+" à apprendre. "+(x.c.reste?(x.tard?"Le dernier jour pour avoir le rappel avant l'examen est passé. ":"Dernier jour pour apprendre un item : "+exJourLong(x.lim).toLowerCase()+". ")+(x.tendu?"Plan tendu : il faudrait "+x.besoin+" nouveaux items par jour"+(autres?", tes autres examens compris":"")+".":(P.brut>1?P.brut+" nouveaux items":"1 nouvel item")+" par jour"+(autres?", tes autres examens compris":"")+"."):""))}
+  bilan();
+  root.append(h("div",{class:"row wrapok",style:"gap:12px"},h("button",{class:"t-btn",disabled:!S.db,onclick:function(){var b=brouillon();
+      if(!Dr.libelle.trim()||!/^\d{4}-\d\d-\d\d$/.test(Dr.date)){toast("Indique l'intitulé et la date de l'examen.");render();return}
+      if(Dr.date<today()){toast("La date de l'examen est passée.");render();return}
+      if(!b.items.length){toast("Retiens au moins un item.");render();return}
+      b.id=Dr.id||"x"+Date.now();b.libelle=Dr.libelle.trim();S.exDraft=null;exSave({examens:exAll().filter(function(e){return e.id!==b.id}).concat([b])});toast("Examen enregistré.");go("#planning/examens")}},"Enregistrer l'examen"),
+    h("a",{class:"t-btn ghost",href:"#planning/examens",onclick:function(){S.exDraft=null}},"Annuler")));
+  return root}
+function exRoute(arg){var p=arg.split("/");if(p[1]==="nouveau")return exFormView(null);if(p[1]&&p[2]==="modifier")return exFormView(p[1]);if(p[1])return exDetailView(p[1]);return examensView()}
+
+var ICO_EX='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/></svg>';
+function exTuile(style){return h("a",{class:"t-tile",href:"#planning/examens",style:style||null},svg(ICO_EX),h("span",{class:"grow"},h("b",{},"Mes examens"),h("small",{},exSousTitre())),chev())}
 /* ---- Accueil ---- */
 var ILL_APP='<svg viewBox="0 0 240 140" aria-hidden="true" style="background:#DBE8F8"><rect x="92" y="22" width="92" height="112" rx="10" fill="#A9C2E6" transform="rotate(8 138 78)"/><rect x="68" y="20" width="96" height="116" rx="10" fill="#FFFFFF"/><rect x="82" y="36" width="50" height="9" rx="4.5" fill="#213A73"/><rect x="82" y="56" width="68" height="6" rx="3" fill="#A9C2E6"/><rect x="82" y="70" width="60" height="10" rx="5" fill="#EC9BA1"/><rect x="82" y="88" width="68" height="6" rx="3" fill="#A9C2E6"/><rect x="82" y="102" width="44" height="6" rx="3" fill="#A9C2E6"/><circle cx="190" cy="38" r="5" fill="#213A73"/><circle cx="44" cy="104" r="7" fill="#FFFFFF"/></svg>';
 var ILL_REV='<svg viewBox="0 0 240 140" aria-hidden="true" style="background:#1A2F5E"><path d="M22 112 C 66 18, 160 18, 222 74" fill="none" stroke="#5F7FC0" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/><ellipse cx="16" cy="112" rx="7" ry="11" transform="rotate(-14 16 112)" fill="#FFFFFF"/><ellipse cx="28" cy="112" rx="7" ry="11" transform="rotate(14 28 112)" fill="#A9B6CC"/><circle cx="66" cy="56" r="10" fill="#FFFFFF"/><path d="M61 56l4 4 6-7" fill="none" stroke="#213A73" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="134" cy="31" r="10" fill="#EC9BA1"/><circle cx="218" cy="72" r="9" fill="#1A2F5E" stroke="#A9B6CC" stroke-width="3"/><g font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700" font-size="14" fill="#DBE8F8"><text x="56" y="88">J1</text><text x="125" y="62">J7</text><text x="200" y="104">J30</text></g></svg>';
 var ILL_ENT='<svg viewBox="0 0 240 140" aria-hidden="true" style="background:#FCEBEC"><rect x="40" y="22" width="130" height="28" rx="8" fill="#FFFFFF"/><rect x="40" y="58" width="130" height="28" rx="8" fill="#213A73"/><rect x="40" y="94" width="130" height="28" rx="8" fill="#FFFFFF"/><rect x="50" y="30" width="12" height="12" rx="3" fill="none" stroke="#A9C2E6" stroke-width="2"/><rect x="50" y="66" width="12" height="12" rx="3" fill="#FFFFFF"/><path d="M52.5 72l3 3 5-6" fill="none" stroke="#213A73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="102" width="12" height="12" rx="3" fill="none" stroke="#A9C2E6" stroke-width="2"/><rect x="72" y="33" width="70" height="6" rx="3" fill="#A9C2E6"/><rect x="72" y="69" width="82" height="6" rx="3" fill="#DBE8F8"/><rect x="72" y="105" width="58" height="6" rx="3" fill="#A9C2E6"/><circle cx="198" cy="50" r="20" fill="#FFFFFF"/><circle cx="198" cy="50" r="20" fill="none" stroke="#EC9BA1" stroke-width="5" stroke-dasharray="88 126" stroke-linecap="round" transform="rotate(-90 198 50)"/><path d="M198 40v10l6 4" fill="none" stroke="#213A73" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function nextToLearn(){var st={};startedIds().forEach(function(k){st[k]=1});var ids=progIds();for(var i=0;i<ids.length;i++){var id=ids[i];if(!st[id]&&ficheOf(id))return id}return null}
+function nextToLearn(){var e=exNext();if(e)return e;var st={};startedIds().forEach(function(k){st[k]=1});var ids=progIds();for(var i=0;i<ids.length;i++){var id=ids[i];if(!st[id]&&ficheOf(id))return id}return null}
 function space(o){return h("section",{class:"t-space"+(o.navy?" navy":"")},svg(o.ill),h("div",{class:"t-space-b"},h("div",{class:"t-eyebrow"},o.eb),h("h2",{},o.t),h("p",{},o.p),o.btn))}
 function rangA(ids){var tot=0,ok=0;if(BQ.state!=="on")return null;var os=objectiveStats();ids.forEach(function(it){var e=BQ.index.items[it];if(!e)return;Object.keys(e.objectifs||{}).forEach(function(c){if(e.objectifs[c].rang!=="A")return;tot++;var s=bqState(S.mem,c);if((s&&s[2]>=80)||(!s&&os[c]&&os[c].last>=1))ok++})});return tot?ok/tot:null}
 /* Accueil connecté (03/12) : une seule « prochaine étape » mise en avant (révisions du jour, sinon Synapse sur le prochain item),
@@ -6315,7 +6572,7 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
   var head=h("header",{class:"t-head t-home-h"},h("h1",{class:"t-h1"},fn?"Bonjour "+fn+".":"Bonjour."));
   if(st.length)head.append(h("a",{class:"t-stats",href:"#suivi","aria-label":"Voir mon suivi"},
     h("span",{},h("b",{},String(st.length)),(st.length>1?" items":" item")+" sur "+(progIds().length||EDN_ITEMS)),
-    ra!=null?h("span",{},h("b",{},pct(ra))," du rang A acquis"):null,nj>0?h("span",{},h("b",{},String(nj))," jours avant les EDN"):null,h("span",{class:"go"},"Mon suivi ›")));
+    ra!=null?h("span",{},h("b",{},pct(ra))," du rang A acquis"):null,exOn()&&exList().length?(function(e){var n=daysUntil(e.date);return h("span",{},h("b",{},String(n)),(n>1?" jours":" jour")+" avant « "+clip(e.libelle,40)+" »")})(exList()[0]):nj>0?h("span",{},h("b",{},String(nj))," jours avant les EDN"):null,h("span",{class:"go"},"Mon suivi ›")));
   else head.append(h("p",{class:"t-lead"},"Bienvenue sur Thalamus. Voici par où commencer."));
   root.append(head);
   var sv=seanceEnCours();if(sv)root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},seanceEtat(sv).paused?"Séance en pause. ":"Séance en cours. "),seanceTxt(sv)),
@@ -6331,8 +6588,8 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
       acts:[h("button",{class:"t-btn light",disabled:BQ.busy,onclick:function(){tGo(d0)}},"Commencer")]}}
   else if(nx){var bk=!!tBank(nx);
     H={ill:ILL_APP,eb:"Ta prochaine étape · nouvel item",t:clip(tTitre(nx),100),
-      p:"Item "+nx+(tSpec(nx)?" · "+tSpec(nx):"")+". "+(bk?"Avec Synapse : un bloc de cours, puis ses questions, sur les rangs A et B.":"Lis la fiche : ses révisions se programment toutes seules."),
-      acts:bk?[h("button",{class:"t-btn light",disabled:BQ.busy,onclick:function(){apprLaunch(nx,false)}},"Lancer Synapse"),h("a",{class:"t-link",href:"#fiche/"+nx},"Lire la fiche d'abord")]:[h("a",{class:"t-btn light",href:"#fiche/"+nx},"Lire la fiche")]}}
+      p:"Item "+nx+(tSpec(nx)?" · "+tSpec(nx):"")+". "+(bk?"Avec Synapse : un bloc de cours, puis ses questions, "+(exRangA(nx)?"sur le rang A, d'après ton objectif d'examen.":"sur les rangs A et B."):"Lis la fiche : ses révisions se programment toutes seules."),
+      acts:bk?[h("button",{class:"t-btn light",disabled:BQ.busy,onclick:function(){apprLaunch(nx,exRangA(nx))}},"Lancer Synapse"),h("a",{class:"t-link",href:"#fiche/"+nx},"Lire la fiche d'abord")]:[h("a",{class:"t-btn light",href:"#fiche/"+nx},"Lire la fiche")]}}
   else H={ill:ILL_ENT,eb:"Tout est à jour",t:"Rien de prévu aujourd'hui",p:nxt?"Prochaine révision "+(daysUntil(nxt)===1?"demain":"le "+fdate(nxt,{day:"numeric",month:"long"}))+". En attendant, une séance libre entretient ce que tu sais.":"Tu as ouvert toutes les fiches disponibles. Une séance libre entretient ce que tu sais.",
     acts:[h("a",{class:"t-btn light",href:"#entrainement"},"S'entraîner")]};
   root.append(h("section",{class:"t-next"},h("div",{class:"t-next-b"},h("div",{class:"t-eyebrow"},H.eb),h("h2",{class:H.t.length>60?"long":null},H.t),h("p",{},H.p),h("div",{class:"acts"},H.acts)),svg(H.ill)));
@@ -6346,7 +6603,7 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
   /* Accès secondaires */
   function tile(href,ico,t,sub){return h("a",{class:"t-tile",href:href},svg(ico),h("span",{class:"grow"},h("b",{},t),h("small",{},sub)),chev())}
   var appSub=due.length&&nx?"Nouvel item : "+clip(tTitre(nx),70):"Synapse sur l'item de ton choix";
-  root.append(h("div",{class:"t-tiles"},syn2On()?tile("#entrainement/apprendre",ICO_APP,"Synapse",(due.length?plural(due.length,"étape")+" aujourd'hui. ":"")+"Tes items, étape par étape, et tes blocs à revoir"):tile("#entrainement/apprendre",ICO_APP,"Apprendre",appSub),tile("#entrainement",ICO_ENT,"S'entraîner","Séance libre, item précis ou épreuve blanche")));
+  root.append(h("div",{class:"t-tiles"},syn2On()?tile("#entrainement/apprendre",ICO_APP,"Synapse",(due.length?plural(due.length,"étape")+" aujourd'hui. ":"")+"Tes items, étape par étape, et tes blocs à revoir"):tile("#entrainement/apprendre",ICO_APP,"Apprendre",appSub),tile("#entrainement",ICO_ENT,"S'entraîner","Séance libre, item précis ou épreuve blanche"),exOn()?exTuile("grid-column:1/-1"):null));
   if(!st.length)root.append(h("p",{class:"small muted"},"Thalamus couvre les "+(progIds().length||EDN_ITEMS)+" items du programme. Chaque fiche lue programme ses révisions à J1, J7 et J30."));
   return root}
 
