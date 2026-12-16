@@ -1038,6 +1038,19 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .syn-grp{padding:10px 24px;background:var(--surface-2);border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-2)}
 .syn-grp span{font-weight:500;color:var(--ink-3);margin-left:8px}
 .t-cont.syn-bar{border-left:4px solid var(--salmon)}
+.syn-cal{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;padding:0 24px 16px}
+.syn-jour{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink-3);font:inherit;font-size:12px;line-height:1.2;cursor:pointer;min-width:0}
+.syn-jour.on{border-color:var(--accent);background:var(--surface-2);color:var(--ink-2)}
+.syn-jour .n{font-size:15px;font-weight:700;color:var(--ink)}
+.syn-jour .b{height:36px;width:18px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid var(--line)}
+.syn-jour .b i{display:block;background:var(--accent)}
+.syn-jour .b i:first-child{border-radius:4px 4px 0 0}
+.syn-jour .b i.p{opacity:.35}
+.syn-jour .c{min-height:15px;font-weight:700;color:var(--ink-2)}
+.syn-ech{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 24px;border-top:1px solid var(--line);font-size:14px}
+.syn-ech b{font-weight:600}
+.syn-ech .grow{flex:1 1 220px;min-width:0}
+@media(max-width:640px){.syn-cal{grid-template-columns:repeat(7,minmax(0,1fr));padding:0 12px 12px}.syn-ech{padding:12px 16px}}
 .t-cont-t{flex:1 1 280px;min-width:0}
 .t-cont-t b.tt{display:block;font-size:17px;font-weight:600;line-height:1.3}
 .t-cont-t .meta{font-size:14px;color:var(--ink-2);margin-top:3px}
@@ -6082,6 +6095,30 @@ function synEspCharge(id){var n=0;(apprFiche(id).miss||[]).forEach(function(x){i
 function synMemRates(ids){return ids.filter(function(id){var m=S.mem[id];return m&&m.o&&Object.keys(m.o).some(function(c){var x=m.o[c];return x&&x[2]!=null&&x[2]<100})})}
 function synBlocsARevoir(ids,charger){var out=[],att=0;synMemRates(ids).forEach(function(id){var b=synBlocsItem(id);if(b)out=out.concat(b);else if(charger&&synEspCharge(id))att++});return {blocs:out,attente:att}}
 function synBlocLaunch(id,sec){apprLaunch(id,false,"bloc",{seul:sec,ordre:"qcm-cours",etape:"bloc à revoir"})}
+/* Échéances à venir. La prochaine étape de chaque item est programmée ; les étapes fixes suivantes sont une prévision, si chacune est faite à sa date. */
+function synEcheances(ids){var t=today(),M={};
+  ids.forEach(function(id){var pl=tPlan(id);if(!pl||!pl.next)return;var d=pl.next.due<t?t:pl.next.due;
+    (M[d]=M[d]||[]).push({id:id,lab:pl.next.lab,retard:pl.next.due<t});
+    for(var i=pl.k+1;i<pl.off.length;i++){var e=addDays(pl.p.j0,pl.off[i]);if(e<=d)e=addDays(d,1);d=e;(M[d]=M[d]||[]).push({id:id,lab:"J"+pl.off[i],prevu:true})}});
+  return M}
+function synAgenda(ids){var t=today(),M=synEcheances(ids),N=14,fin=addDays(t,N-1),plus=0,max=1,jours=[];
+  if(!Object.keys(M).length)return null;
+  for(var i=0;i<N;i++){var d=addDays(t,i);jours.push(d);max=Math.max(max,(M[d]||[]).length)}
+  Object.keys(M).forEach(function(d){if(d>fin)plus+=M[d].length});
+  var sel=SYN_ESP.jour;if(!sel||sel<t||sel>fin){sel=jours[1];if(!M[sel])for(i=1;i<N;i++)if(M[jours[i]]){sel=jours[i];break}}
+  var cal=h("div",{class:"syn-cal"}),liste=h("div",{}),sec=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Les jours qui viennent"),h("span",{class:"small muted"},"deux semaines, touche un jour pour le détail")),cal,liste);
+  function nom(d,i){return i===0?"Aujourd'hui":i===1?"Demain":capital(fdate(d,{weekday:"long",day:"numeric",month:"long"}))}
+  function paint(){cal.textContent="";liste.textContent="";
+    jours.forEach(function(d,i){var L=M[d]||[],p=L.filter(function(x){return x.prevu}).length,f=L.length-p;
+      cal.append(h("button",{type:"button",class:"syn-jour"+(d===sel?" on":""),"aria-pressed":d===sel?"true":"false","aria-label":nom(d,i)+", "+(L.length?plural(L.length,"étape"):"aucune étape"),onclick:function(){SYN_ESP.jour=sel=d;paint()}},
+        h("span",{},i===0?"auj.":fdate(d,{weekday:"short"})),h("span",{class:"n"},String(D(d).getDate())),
+        h("span",{class:"b"},p?h("i",{class:"p",style:"height:"+Math.round(p/max*100)+"%"}):null,f?h("i",{style:"height:"+Math.round(f/max*100)+"%"}):null),h("span",{class:"c"},L.length?String(L.length):"")))});
+    var L=(M[sel]||[]).slice().sort(function(a,b){return (a.prevu?1:0)-(b.prevu?1:0)||a.id-b.id});
+    liste.append(h("div",{class:"syn-grp"},nom(sel,jours.indexOf(sel)),h("span",{},L.length?plural(L.length,"étape"):"aucune étape")));
+    L.forEach(function(x){liste.append(h("div",{class:"syn-ech"},h("span",{class:"grow"},h("b",{},x.lab)," Item "+x.id+", "+clip(tTitre(x.id),80)),
+      x.retard?h("span",{class:"t-late"},"en retard"):x.prevu?h("span",{class:"muted"},"prévision"):null,h("a",{class:"t-link",href:"#fiche/"+x.id},"Ouvrir la fiche")))});
+    liste.append(h("div",{class:"syn-ech muted"},h("span",{class:"grow"},"Barre pleine : étape programmée. Barre claire : prévision, si chaque étape est faite à sa date."+(plus?" Au-delà de deux semaines : "+plural(plus,"étape")+".":""))))}
+  paint();return sec}
 function synEspaceView(){var root=h("div",{class:"t-stack"}),back=h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement");
   if(waiting()||!PROG||FL.state==="loading")return root.append(tHead("Synapse",null,back),loadingCard()),root;
   var t=today(),sans=rythmeMode()==="sans",st=startedIds(),due=sans?[]:dueIds(),nx=nextToLearn(),B=synBlocsARevoir(st,true),parItem={};
@@ -6098,7 +6135,13 @@ function synEspaceView(){var root=h("div",{class:"t-stack"}),back=h("a",{class:"
     s1.append(h("div",{class:"t-cont"},picto(id,"lg",26),h("div",{class:"t-cont-t"},h("b",{class:"tt"},tTitre(id)),h("div",{class:"meta"},"Item "+id+", ",h("b",{},pl.next.lab),tx?", "+tx.c:bank?", "+plural(tNbQ(id,pl),"question"):", relecture",", ",whenTxt(pl.next.due)),ladderT(id,pl)),
       h("div",{class:"t-cont-a"},h("a",{class:"t-link",href:"#fiche/"+id},"Ouvrir la fiche"),bank?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){tStepLaunch(id)}},"Commencer"):h("button",{class:"t-btn sm",onclick:function(){tRelu(id)}},"Relecture faite"))))});
   root.append(s1);
-  /* 2. Mes items, par étape */
+  /* 2. Nouvel item : juste sous les étapes du jour, pour qu'on le trouve */
+  var s4=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Apprendre un nouvel item"),h("span",{class:"small muted"},"en Synapse, dès J0")));
+  if(nx){var bk=!!tBank(nx);s4.append(h("div",{class:"t-cont"},picto(nx,"lg",26),h("div",{class:"t-cont-t"},h("b",{class:"tt"},clip(tTitre(nx),100)),h("div",{class:"meta"},"Item "+nx+", le suivant dans ton programme. "+(bk?"J0 : un bloc de cours, puis ses questions.":"Lis la fiche : ses révisions se programment toutes seules."))),
+    h("div",{class:"t-cont-a"},h("a",{class:"t-btn sm ghost",href:"#entrainement/apprendre/choisir"},"Choisir un autre item"),bk?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){apprLaunch(nx,false)}},"Apprendre l'item "+nx):h("a",{class:"t-btn sm",href:"#fiche/"+nx},"Lire la fiche"))))}
+  else s4.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},"Tu as ouvert toutes les fiches disponibles.")),h("div",{class:"t-cont-a"},h("a",{class:"t-btn sm",href:"#entrainement/apprendre/choisir"},"Choisir un item"))));
+  root.append(s4);var ag=sans?null:synAgenda(st);if(ag)root.append(ag);
+  /* 3. Mes items, par étape */
   if(st.length){var grp={},off=offsets(),vus=0;
     st.forEach(function(id){if(!specOk(id))return;var pl=tPlan(id);if(!pl)return;var k=Math.max(0,Math.min(pl.k,off.length-1));(grp[k]=grp[k]||[]).push({id:id,pl:pl});vus++});
     var s2=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Mes items, étape par étape"),h("span",{class:"small muted"},plural(vus,"item")+(S.spec?" en "+S.spec:""))));
@@ -6109,7 +6152,7 @@ function synEspaceView(){var root=h("div",{class:"t-stack"}),back=h("a",{class:"
           h("div",{class:"t-cont-a"},pl.last&&pl.last.max?h("span",{class:"t-score",title:"Note de l'étape "+pl.last.e},sur20(pl.last.pts,pl.last.max)):null,h("a",{class:"t-link",href:"#fiche/"+id},"Ouvrir la fiche"))))})});
     if(!vus)s2.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},"Aucun item commencé dans cette spécialité."))));
     root.append(h("div",{class:"t-tools"},specBar(st)),s2)}
-  /* 3. Blocs à revoir */
+  /* 4. Blocs à revoir */
   var s3=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Blocs à revoir"),h("span",{class:"small muted"},B.blocs.length?plural(B.blocs.length,"bloc")+", d'après tes erreurs en séance":"")));
   B.blocs.slice(0,40).forEach(function(b){s3.append(h("div",{class:"t-cont syn-bar"},h("div",{class:"t-cont-t"},h("b",{class:"tt"},b.titre),h("div",{class:"meta"},"Item "+b.item+", "+clip(tTitre(b.item),70)+". "+plural(b.rates,"objectif")+" à revoir sur "+b.vus+".")),
     h("div",{class:"t-cont-a"},h("a",{class:"t-link",href:"#fiche/"+b.item},"Ouvrir la fiche"),tBank(b.item)?h("button",{class:"t-btn sm",disabled:BQ.busy||BQ.state!=="on",onclick:function(){synBlocLaunch(b.item,b.sec)}},"Refaire ses questions"):null)))});
@@ -6117,12 +6160,7 @@ function synEspaceView(){var root=h("div",{class:"t-stack"}),back=h("a",{class:"
   if(!B.blocs.length)s3.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},B.attente?"Préparation…":"Aucun bloc à revoir."))));
   else if(B.attente)s3.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},"Préparation des autres items…"))));
   root.append(s3);if(B.blocs.length)root.append(h("p",{class:"small muted",style:"margin:-8px 0 0"},"Un bloc sort de la liste dès que ses questions sont réussies. Le refaire ici ne compte pas comme une étape du parcours."));
-  /* 4. Nouvel item */
-  var s4=h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Apprendre un nouvel item")));
-  if(nx){var bk=!!tBank(nx);s4.append(h("div",{class:"t-cont"},picto(nx,"lg",26),h("div",{class:"t-cont-t"},h("b",{class:"tt"},clip(tTitre(nx),100)),h("div",{class:"meta"},"Item "+nx+", le suivant dans ton programme. "+(bk?"J0 : un bloc de cours, puis ses questions.":"Lis la fiche : ses révisions se programment toutes seules."))),
-    h("div",{class:"t-cont-a"},h("a",{class:"t-link",href:"#entrainement/apprendre/choisir"},"Choisir un autre item"),bk?h("button",{class:"t-btn sm",disabled:BQ.busy,onclick:function(){apprLaunch(nx,false)}},"Lancer Synapse"):h("a",{class:"t-btn sm",href:"#fiche/"+nx},"Lire la fiche"))))}
-  else s4.append(h("div",{class:"t-cont"},h("div",{class:"t-cont-t"},h("div",{class:"meta"},"Tu as ouvert toutes les fiches disponibles.")),h("div",{class:"t-cont-a"},h("a",{class:"t-link",href:"#entrainement/apprendre/choisir"},"Choisir un item"))));
-  root.append(s4);return root}
+  return root}
 function apprOrdre(ex){var o=ex&&ex.appr&&ex.appr.ordre;return o==="qcm-cours"||o==="qcm-cours-si-erreur"?o:"cours-qcm"}
 function apprMelange(l){l=l.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}return l}
 /* Questions du bloc k dans la séance, et leur note (null : pas encore validée ; une question aidée compte zéro). */
