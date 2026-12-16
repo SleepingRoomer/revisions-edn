@@ -2338,6 +2338,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else if(r.tab==="relecture")view=rvView();
   else if(r.tab==="tableau")view=tbView();
   else if(r.tab==="semio")view=semioView(r.arg);
+  else if(r.tab==="pediatrie")view=pedView(r.arg);
   else if(r.tab==="planning")view=planningView();
   else if(r.tab==="colleges")view=collegesView();
   else if(r.tab==="carnet")view=carnetView();
@@ -4628,6 +4629,24 @@ function sbExport(){if(SB.exp||!sbSes())return;SB.exp=true;render();var u="user_
       saveJson({app:"revisions-edn",contenu:"compte",exporte:new Date().toISOString(),adresse:SB.ses.email||"",profil:(r[0]||[])[0]||null,documents:r[1],signalements:r[2],confirmations:r[3]},"revisions-edn-mon-compte-"+today()+".json");render()},
     function(e){SB.exp=false;toast("Tes données n'ont pas pu être préparées ("+sbMsg(e)+").");render()})}
 
+/* ---------- Pédiatre en ville (#pediatrie, 16/12) : six ateliers sur les repères de l'enfant par âge, en accès anticipé.
+   Même droit que Semiological (semio_autorise : membres de acces_anticipe, puis tous les comptes à l'ouverture du 1er janvier 2027).
+   Le moteur et le contenu sont chargés à la demande : pediatrie/pediatre.js et pediatrie/contenu.json. ---------- */
+var PED={droit:null,js:""};
+function pedDroit(){if(PED.droit!==null)return;PED.droit="run";
+  sbApi("/rest/v1/rpc/semio_autorise",{method:"POST",body:{}}).then(function(r){PED.droit=r===true;if(route().tab==="pediatrie")render()},function(){PED.droit=false;if(route().tab==="pediatrie")render()})}
+function pedScript(){if(PED.js)return;PED.js="run";var sc=document.createElement("script");sc.src="pediatrie/pediatre.js";
+  sc.onload=function(){PED.js="ok";if(route().tab==="pediatrie")render()};sc.onerror=function(){PED.js="err";if(route().tab==="pediatrie")render()};document.head.appendChild(sc)}
+function pedView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profil)return loadingCard();pedDroit();
+  var at=arg&&window.ThalamusPed?window.ThalamusPed.ateliers.filter(function(a){return a.id===arg})[0]:null;
+  root.append(smHead("Accès anticipé",at?at.t:"Pédiatre en ville",at?"":"Six ateliers pour connaître l'enfant par âge : croissance, développement, vaccins. Ici, personne ne te demande si c'est normal : c'est toi qui produis la réponse.",at?["#pediatrie","Pédiatre en ville"]:null));
+  if(PED.droit===null||PED.droit==="run")return root.append(loadingCard()),root;
+  if(PED.droit!==true)return root.append(h("div",{class:"card pad"},"Pédiatre en ville ouvre le 1er janvier 2027. D'ici là, cet espace est réservé aux bêta-testeurs de Thalamus.")),root;
+  pedScript();
+  if(PED.js==="err")return root.append(h("div",{class:"card pad"},"Le module n'a pas pu être chargé. ",h("button",{class:"btn sm",onclick:function(){PED.js="";render()}},"Réessayer"))),root;
+  if(PED.js!=="ok")return root.append(loadingCard()),root;
+  root.append(window.ThalamusPed.monter(arg,function(){if(route().tab==="pediatrie")render()}));return root}
+
 /* ---------- Semiological (#semio, 15/12) : la sémiologie du 1er cycle, en accès anticipé jusqu'à l'ouverture du 1er janvier 2027.
    Le contenu n'est pas dans ce dépôt public : fiches et schémas sont lus dans Supabase (docs/migrations/20261215_semiological.sql),
    seulement par les membres de acces_anticipe, puis par tous les comptes à la date d'ouverture.
@@ -6454,16 +6473,17 @@ function mesDonnees(){var m=dataMode();
 
 /* ---- Coque ---- */
 var TNAV=[["today","Accueil","home"],["fiches","Fiches","fiches"],["entrainement","Entraînement","qcm"],["suivi","Suivi","suivi"]];
+ICONS.ped='<circle cx="12" cy="7" r="3.2"/><path d="M6.5 20v-2.5a5.5 5.5 0 0 1 11 0V20"/><path d="M9.5 13.5l2.5 2 2.5-2"/>';
 ICONS.semio='<path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v1.5a5 5 0 0 0 10 0v-1.5"/><circle cx="20" cy="10.5" r="2"/>';
 ICONS.home='<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>';
 ICONS.rythme='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 ICONS.erreurs='<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>';
-function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(SB.semio?[["semio","Sémiologie","semio"]]:[],tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
+function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(SB.semio?[["semio","Sémiologie","semio"],["pediatrie","Pédiatre en ville","ped"]]:[],tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
 function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",carnet:"entrainement",cartes:"entrainement",rythme:"suivi"}[r.tab]||r.tab;
   var off=S.dbState!=="on"||!sbSes()||sbNeedProfil();document.body.classList.toggle("no-data",off);
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
   if(!off){var nd=dueIds().length;TNAV.forEach(function(t){nav.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]?"page":null},t[1]));
-    bn.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]&&!S.sheet?"page":null},h("span",{class:"bi"},icon(t[2],22),t[0]==="today"&&nd?h("i",{class:"dot"}):null),h("span",{},t[1])))});if(SB.semio)nav.append(h("a",{href:"#semio","aria-current":cur==="semio"?"page":null},"Sémiologie"))}
+    bn.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]&&!S.sheet?"page":null},h("span",{class:"bi"},icon(t[2],22),t[0]==="today"&&nd?h("i",{class:"dot"}):null),h("span",{},t[1])))});if(SB.semio){nav.append(h("a",{href:"#semio","aria-current":cur==="semio"?"page":null},"Sémiologie"));nav.append(h("a",{href:"#pediatrie","aria-current":cur==="pediatrie"?"page":null},"Pédiatrie"))}}
   var who=document.getElementById("who");who.replaceChildren(themeBtn("tthm"));if(off&&!sbSes())who.append(h("button",{class:"t-btn ghost tlogin",type:"button",onclick:function(){if(route().tab!=="today"){go("#today");setTimeout(landLogin,80)}else landLogin()}},"Me connecter"));if(!off)who.append(h("button",{class:"tav",type:"button","aria-label":"Mon compte et réglages","aria-expanded":String(!!S.sheet),onclick:function(){S.sheet=!S.sheet;renderShell()}},initials()==="?"?svg('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>'):initials()));
   var sh=document.getElementById("sheet");sh.replaceChildren();
   if(S.sheet&&!off){var close=function(){S.sheet=false;renderShell()};sh.append(h("div",{class:"tmenu-bg",onclick:close}),h("div",{class:"tmenu",role:"dialog","aria-label":"Compte et réglages"},
