@@ -2980,7 +2980,12 @@ function examView(ex){var cls="exam"+(S.side==="left"?" side-left":"")+(S.navHid
   root.append(h("div",{class:"xbody"},main,syn?null:col,syn?null:examNav(ex)));
   if(S.confirm)root.append(confirmModal(ex));
   return root}
-function synOn(ex){return !!(ex&&ex.appr&&Array.isArray(ex.appr.etapes)&&!ex.finished)}
+/* 17/12 (retour étudiant) : vue classique au choix. Réglage « Vue » de la séance, désactivé par défaut : l'écran d'épreuve habituel revient
+   (panneau latéral et grille des numéros de questions) à la place de l'habillage Synapse. Le choix suit le compte (reglages/prefs). */
+function synSeance(ex){return !!(ex&&ex.appr&&Array.isArray(ex.appr.etapes)&&!ex.finished)}
+function synClassique(){return !!(S.prefs&&S.prefs.synClassique)}
+function synVueSeg(){return xSeg("Vue",[["synapse","Synapse"],["classique","Classique","Ancienne vue : panneau latéral et numéros des questions"]],synClassique()?"classique":"synapse",function(v){S.synSet=false;S.synCours=null;setPrefs({synClassique:v==="classique"})})}
+function synOn(ex){return synSeance(ex)&&!synClassique()}
 var ICON_EYEOFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.2 1.8-2.4 2.9M6.3 7.800C4.300 9.200 3 11 2.500 12c1 1.500 4.500 6 9.500 6 1.300 0 2.500-.3 3.600-.8"/></svg>';
 function synTitre(ex,e){var f=apprFiche(ex.appr.item).f,id=(e.secs&&e.secs[0])||e.sec;var x=f&&(f.sections||[]).filter(function(y){return y.id===id})[0];return (x&&x.titre)||"Bloc"}
 function synHeader(ex){var A=ex.appr,nv=apprOrdre(ex)!=="cours-qcm"&&A.etape?apprOrdre(ex):"";var head=h("header",{class:"xhead syn-head"});
@@ -2993,6 +2998,7 @@ function synHeader(ex){var A=ex.appr,nv=apprOrdre(ex)!=="cours-qcm"&&A.etape?app
   if(S.synSet){var box=h("div",{class:"xset syn-set"});
     box.append.apply(box,xSeg("Thème",[["clair","Clair"],["sombre","Sombre"]],isDark()?"sombre":"clair",function(v){setPrefs({theme:v});renderShell()}));
     box.append.apply(box,xSeg("Durée",[["voir","Affichée"],["cacher","Masquée"]],ex.hideTime?"cacher":"voir",function(v){ex.hideTime=v==="cacher";persistExam(ex);render()}));
+    box.append.apply(box,synVueSeg());
     box.append(h("button",{type:"button",class:"linkb syn-set-end",onclick:function(){S.synSet=false;S.confirm=true;render()}},"Terminer la séance maintenant"));head.append(box)}
   return head}
 /* Cours de la séance (16/12) : le bouton « Cours » de la barre ouvre un volet avec le cours des blocs déjà atteints et un lien vers la fiche entière (nouvel onglet, la séance reste en place).
@@ -3069,6 +3075,7 @@ function examSettings(ex){var box=h("div",{class:"xset"});
   box.append.apply(box,xSeg("Navigation",[["left","Gauche"],["right","Droite"]],S.side==="right"?"right":"left",function(v){S.side=v;LS.set("edn-side",v);render()}));
   box.append.apply(box,xSeg("Thème",[["clair","Clair"],["sombre","Sombre"]],isDark()?"sombre":"clair",function(v){setPrefs({theme:v});renderShell()}));
   if(!ex.finished)box.append.apply(box,xSeg("Durée",[["voir","Affichée"],["cacher","Masquée"]],ex.hideTime?"cacher":"voir",function(v){ex.hideTime=v==="cacher";persistExam(ex);render()}));
+  if(synSeance(ex))box.append.apply(box,synVueSeg());
   if(!ex.finished&&!ex.modeFixe&&!ex.appr&&!ex.essai)box.append.apply(box,xSeg("Correction",[["epreuve","À la fin"],["entrainement","Immédiate","Après chaque question"]],ex.mode,function(v){setExamMode(ex,v)}));
   return box}
 function setExamMode(ex,m){if(ex.mode===m)return;
