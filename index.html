@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Sécurité : seules ces origines sont autorisées (Supabase, Brevo, API GitHub du mode dépôt). Ajouter ici toute nouvelle origine. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwfdvshewnjbnguhaodt.supabase.co; font-src 'self'; connect-src 'self' https://kwfdvshewnjbnguhaodt.supabase.co https://918a6761.sibforms.com https://api.github.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwfdvshewnjbnguhaodt.supabase.co; font-src 'self'; connect-src 'self' https://kwfdvshewnjbnguhaodt.supabase.co https://918a6761.sibforms.com https://api.github.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thalamus</title>
 <meta name="description" content="Les 367 items des EDN, une fiche et des questions pour chacun, avec des révisions qui reviennent au bon moment. Gratuit, par Sleeping Room.">
@@ -2247,7 +2247,7 @@ function bqStart(){if(BQ.busy||BQ.state!=="on")return;if(seanceEnCours()&&!confi
     var sel=bqCompose(files,S.mem,cands,jour,t,(jour*1000+Date.now()%1000)|0,opt);BQ.busy=false;
     if(!sel.qs.length){toast(opt.filtre||opt.mode!=="jour"?"Aucune question ne correspond à ces réglages pour l'instant. Élargis le rang, le format ou le mode.":"Aucune question à proposer pour l'instant : tout est à jour sur les items choisis.");render();return}
     LS.del(examKey(["__seance"]));LS.set("edn-seance",{jour:jour,qids:sel.qs.map(function(q){return q.id})});S.exam=null;S.seanceSerie=null;go("#epreuve/__seance")},
-  function(e){BQ.busy=false;toast("La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
+  function(e){BQ.busy=false;toast(hlMsg("cette série de questions")||"La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
 function bqBack(titre,texte){return h("div",{},h("div",{class:"bartitle"},titre),texte?h("p",{class:"lead"},texte):null,h("a",{class:"btn navy",href:"#today",style:"margin-top:12px"},"Retour à l'accueil"))}
 function bqNeed(qids){if(BQ.state==="off"||BQ.err)return bqBack("Banque indisponible","La banque de questions n'a pas pu être chargée"+(BQ.err?" ("+BQ.err+")":"")+". Réessaie plus tard.");
   if(BQ.state!=="on"){bqInit();return loadingCard()}
@@ -2257,7 +2257,7 @@ function bqExamRoute(){if(S.exam&&S.exam.seance&&!S.exam.past&&S.seanceSerie)ret
   var plan=LS.get("edn-seance");if(!plan||!Array.isArray(plan.qids)||!plan.qids.length)return bqBack("Aucune séance en cours","Lance une séance sur mesure depuis l'accueil.");
   var w=bqNeed(plan.qids);if(w)return w;
   var list=plan.qids.map(bqFind).filter(Boolean).map(function(q){return {q:q}});if(!list.length){LS.del("edn-seance");return bqBack("Séance introuvable","Ces questions ne sont plus dans la banque.")}
-  if(plan.appr){var af=apprFiche(plan.appr.item);if(!af.f){apprLoad(af).then(function(){render()},function(){toast("La fiche n'a pas pu être chargée.");render()});return loadingCard()}}
+  if(plan.appr){var af=apprFiche(plan.appr.item);if(!af.f){apprLoad(af).then(function(){render()},function(){toast(hlMsg("cette fiche")||"La fiche n'a pas pu être chargée.");render()});return loadingCard()}}
   S.seanceSerie=bqSerie(list);S.seanceTitre=plan.titre||"";S.exam=newExam(["__seance"]);S.exam.seance=true;if(plan.mode){S.exam.mode=plan.mode;S.exam.modeFixe=true;if(!S.exam.elapsed)S.exam.hideTime=plan.mode==="entrainement"}
   if(plan.appr){S.exam.appr=plan.appr;S.exam.lu=S.exam.lu||{}}return examView(S.exam)}
 function bqCorrection(r){var qids=(r.reponses||[]).map(function(x){return x.qid}).filter(Boolean);var w=bqNeed(qids);if(w)return w;
@@ -3781,7 +3781,7 @@ function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.f
   if(!f&&!S.fiches[id]&&FL.state==="loading")return loadingCard();if(!f&&!flEntry(id)&&ficheOf(id))id=ficheOf(id);var fe=flEntry(id);
   if(!f&&!fe&&/^\d+$/.test(num)&&PROG[num]){var lg=legacyItem(num);if(lg&&safeUrl(lg.fiche_url)){var sv=ficheSoonView(num);sv.insertBefore(h("div",{class:"t-todo",style:"background:var(--surface-2)"},h("div",{class:"grow"},h("b",{},"Ta fiche personnelle"),h("p",{},"Tu avais ajouté ta propre fiche pour cet item.")),ext(lg.fiche_url,"Ouvrir ma fiche","t-btn")),sv.children[1]);return sv}return ficheSoonView(num)}
   S.relTo[num]=today();
-  if(!f&&fe){if(!FL.files[id]){flLoad(id).then(rerender,function(){toast("La fiche n'a pas pu être chargée.")});return loadingCard()}f=FL.files[id]}
+  if(!f&&fe){if(!FL.files[id]){flLoad(id).then(rerender,function(){toast(hlMsg("cette fiche")||"La fiche n'a pas pu être chargée.")});return loadingCard()}f=FL.files[id]}
   if(!raw&&f&&(fe||S.fiches[id]))raw={num:id,titre:fe?fe.titre:String(f.titre||"").replace(/^Item\s+\S+\s*:\s*/,""),specialite:fe?fe.specialite:"",objectifs:[]};
   if(!raw||!f){FA.ctx=null;return h("div",{},h("h1",{class:"bartitle"},"Fiche introuvable"),h("p",{class:"lead"},"Cette fiche n'existe pas sur le site."),h("a",{class:"btn navy",href:"#fiches",style:"margin-top:14px"},"Retour aux fiches"))}
   FA.ctx=id;cpLoad(id);var cpHas=!!(cpS().ok&&cpS().d[String(id)]);var it=Object.assign({id:id},raw);var st=objectiveStats();var groups={};errorGroups(it).forEach(function(g){if(g.code)groups[g.code]=g});var onlyA=S.ficheA===true;var used={};
@@ -6052,7 +6052,7 @@ function tLaunch(o){if(BQ.busy)return;if(BQ.state!=="on"){toast("La banque de qu
     var sel=bqCompose(files,S.mem,cands,jour,t,(jour*1000+Date.now()%1000)|0,opt);BQ.busy=false;
     if(!sel.qs.length){toast(o.cible?"Aucune question de ce genre à proposer sur ces items pour l'instant.":o.reglages&&(opt.filtre||opt.mode!=="jour")?"Aucune question ne correspond à tes réglages pour l'instant ("+bqResume()+"). Élargis le rang, les types ou le mode.":opt.filtre?"Aucune question ne correspond à tes réglages pour "+(o.items.length>1?"ces items":"cet item")+" ("+[o.rang&&prefs().seance.rang!=="tous"?bqLabel(BQ_RANGS,prefs().seance.rang):null,bqTypesLabel()||null].filter(Boolean).join(" · ")+"). Élargis le rang ou les types de questions.":o.vide||"Aucune question à proposer pour l'instant.");render();return}
     LS.del(examKey(["__seance"]));LS.set("edn-seance",{jour:jour,qids:sel.qs.map(function(q){return q.id}),parcours:o.parcours||null,mode:o.examMode||null,titre:o.titre||null});S.exam=null;S.seanceSerie=null;go("#epreuve/__seance")},
-  function(e){BQ.busy=false;toast("La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
+  function(e){BQ.busy=false;toast(hlMsg("cette série de questions")||"La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
 function tStepLaunch(id){var pl=tPlan(id);if(!pl||!pl.next)return;if(syn2On()&&tBank(id)){apprLaunch(id,exRangA(id),"bloc",syn2Pc(id,pl,function(){tStepSerie(id)}));return}tStepSerie(id)}
 /* La série classique d'une étape (tous les comptes hors accès anticipé, et les items sans découpage par objectif). */
 function tStepSerie(id){var pl=tPlan(id);if(!pl||!pl.next)return;tLaunch({items:[id],taille:tNbQ(id,pl),mode:"intensif",parcours:{item:id,etape:pl.next.lab},titre:"Item "+id+" · "+pl.next.lab})}
@@ -7319,6 +7319,16 @@ window.addEventListener("hashchange",presTick);
 setInterval(presTick,60000);
 function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();if(SB.form.sent)sbOtpFocus();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
 ldjMount();
+/* ---------- Hors ligne (17/12) : sw.js garde la page, les listes et les fiches/questions déjà ouvertes (réseau d'abord, voir sw.js).
+   ?sans-hors-ligne désinscrit le service worker de l'appareil et efface ses copies (dépannage). ---------- */
+function hlMsg(quoi){return navigator.onLine===false?"Hors ligne : "+quoi+" n'a pas encore été ouverte sur cet appareil. Elle sera disponible sans réseau après une première lecture.":null}
+(function(){if(!("serviceWorker" in navigator))return;var sw=navigator.serviceWorker;
+  if(/[?&]sans-hors-ligne(&|=|$)/.test(location.search)){sw.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))})
+    .then(function(){return window.caches?caches.keys():[]}).then(function(k){return Promise.all(k.filter(function(n){return /^thalamus-/.test(n)}).map(function(n){return caches.delete(n)}))})
+    .then(function(){toast("Les copies hors ligne de cet appareil sont effacées.");render()},function(){});return}
+  window.addEventListener("load",function(){sw.register("sw.js",{updateViaCache:"none"}).catch(function(){})});
+  window.addEventListener("offline",function(){toast("Hors ligne : les fiches et les questions déjà ouvertes sur cet appareil restent disponibles. Tes réponses seront envoyées au retour du réseau.");render()});
+  window.addEventListener("online",function(){toast("De nouveau en ligne.");render();if(sbSyncOn())sbSync().then(renderFoot,renderFoot)})})();
 boot();
 })();
 </script>
