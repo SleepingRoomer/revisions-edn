@@ -1502,6 +1502,21 @@ body.in-exam .bdg-snack{display:none}
 .tl-coche input{width:20px;height:20px;accent-color:var(--bar)}
 .tl-suite b{display:block;font-size:19px;line-height:1.3}
 .tl-suite p{margin:4px 0 16px;color:var(--ink-2)}
+/* Carte de la semaine (Suivi et #suivi/semaine, accès anticipé) */
+.sem-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.sem-h small{color:var(--ink-3);font-size:14px}
+.sem-gros{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;margin-top:6px}
+.sem-gros small{font-size:17px;font-weight:600;color:var(--ink-2);letter-spacing:0;margin-left:8px}
+.sem-j{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:104px;margin-top:16px;max-width:520px}
+.sem-j div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.sem-j i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--blue);min-height:4px}
+.sem-j .zero i{background:var(--line-strong)}.sem-j .avenir i{background:none;border:1px dashed var(--line-strong);height:14%}
+.sem-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;max-width:520px}
+.sem-trio div{background:var(--surface-2);border-radius:12px;padding:10px 12px 9px;min-width:0}
+.sem-trio b{display:block;font-size:18px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}.sem-trio span{font-size:13px;color:var(--ink-2)}
+.sem-calme{margin:14px 0 0;color:var(--ink-2);font-size:15px}
+.sem-ban{background:var(--bar);color:var(--bar-ink);border-radius:18px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.sem-ban .grow{flex:1 1 220px;min-width:0}.sem-ban b{display:block;font-size:17px;line-height:1.3}.sem-ban span{font-size:14.5px;color:#dbe8f8}
+.sem-ban .sem-x{background:none;border:0;color:#dbe8f8;font:500 14.5px var(--font);min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline}
 /* Analyse des performances (#suivi/analyse) */
 .an-seg{align-self:flex-start}
 .an-h{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline;margin-bottom:14px}.an-h small{color:var(--ink-3);font-size:13px}
@@ -7091,6 +7106,8 @@ function analyseView(){var root=h("div",{class:"t-stack an"});root.append(tHead(
   root.append(h("p",{class:"small muted"},"Les questions posées juste après le cours (J0 de Synapse) ne comptent que dans « Ce qui tient dans le temps ». Une réponse aidée compte zéro. Les QROC sont notées par ton auto-correction. Aucun pourcentage n'est affiché sous "+AN_MIN+" réponses."));
   return root}
 function suiviTView(arg){if(arg==="detail")return suiviView();if(arg==="analyse"&&cpS().ok)return analyseView();if(arg==="contributions")return ctFullView();var root=h("div",{class:"t-stack"});root.append(tHead("Suivi"));if(waiting()||!S.got.results)return root.append(loadingCard()),root;
+  if(/^semaine(\/1)?$/.test(arg||"")&&semOn())return semView(arg==="semaine/1"?1:0);
+  if(semOn()){add(root,semBandeau());root.append(semCarte())}
   var rs=recentSeances(10).reverse(),t=today();var wk=S.results.filter(function(r){return r.max&&daysUntil(dkey(new Date(r.date)))>-7});var pw=S.results.filter(function(r){var n=daysUntil(dkey(new Date(r.date)));return r.max&&n<=-7&&n>-14});
   function avg(a){var p=0,m=0;a.forEach(function(r){p+=r.points;m+=r.max});return m?p/m*20:null}
   var a7=avg(wk),ap=avg(pw);var trend=a7!=null&&ap!=null?(a7>ap+.3?", en hausse":a7<ap-.3?", en baisse":", stable"):"";
@@ -7273,6 +7290,86 @@ function imgPartage(c,nom,fin){c.toBlob(function(b){if(!b){toast("L'image n'a pa
   var f=null;try{f=new File([b],nom,{type:"image/png"})}catch(err){}
   if(f&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){if(fin)fin()},function(err){if(err&&err.name==="AbortError")return;imgTelecharge(b,nom);if(fin)fin()});return}
   imgTelecharge(b,nom);if(fin)fin()},"image/png")}
+
+/* ---- Carte de la semaine (Suivi et #suivi/semaine, accès anticipé) ----
+   Cadrage du 17 décembre 2026. Une image qui résume la semaine de travail, du lundi au dimanche : l'effort (questions, jours, items), pas le niveau.
+   Tout vient de ce qui est déjà enregistré (S.results, activityDays, badges/obtenus) et l'image est fabriquée dans le navigateur : rien n'est envoyé.
+   La réussite et le pseudo ne figurent sur l'image que si l'étudiant les coche. Sous SEM_MIN questions, la carte ne se partage pas, sans commentaire. */
+var SEM_MIN=20,SEM_J=["L","M","M","J","V","S","D"],SEM_MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function semOn(){return !!cpS().ok}
+function semLundi(dec){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)-7*(dec||0));return d}
+function semJour(d){return d.getDate()===1?"1er":String(d.getDate())}
+function semTitre(l){var f=new Date(l);f.setDate(f.getDate()+6);return "du "+semJour(l)+(l.getMonth()!==f.getMonth()?" "+SEM_MOIS[l.getMonth()]:"")+" au "+semJour(f)+" "+SEM_MOIS[f.getMonth()]}
+/* dec = 0 : la semaine en cours ; 1 : la semaine écoulée. `serie` = la suite de jours travaillés qui se termine au dernier jour travaillé de la semaine (elle peut avoir commencé avant). */
+function semCalc(dec){var l=semLundi(dec),t=today(),m=activityDays(),keys=[],items={},mat={},
+    o={dec:dec||0,lundi:dkey(l),titre:semTitre(l),n:0,jours:[0,0,0,0,0,0,0],avenir:[],actifs:0,ecoules:0,serie:0,items:0,matiere:"",reussite:null,relais:null},pts=0,max=0;
+  for(var i=0;i<7;i++){var d=new Date(l);d.setDate(d.getDate()+i);var k=dkey(d);keys.push(k);o.avenir.push(k>t);if(k>t)continue;o.ecoules++;
+    if(m[k]){o.actifs++;var n=0;while(m[dkey(d)]){n++;d.setDate(d.getDate()-1)}o.serie=n}}
+  S.results.forEach(function(r){if(!r.date)return;var j=keys.indexOf(dkey(new Date(r.date)));if(j<0)return;var rep=r.reponses||[],nq=rep.length||+r.max||0;o.n+=nq;o.jours[j]+=nq;
+    if(r.max){pts+=+r.points||0;max+=+r.max}
+    rep.forEach(function(x){var it=x.qid?bqFileOf(x.qid):(S.series[r.serie_id]||{}).item;if(!it)return;it=String(it);items[it]=1;var sp=tSpec(it);if(sp)mat[sp]=(mat[sp]||0)+1})});
+  o.items=Object.keys(items).length;Object.keys(mat).forEach(function(sp){if(!o.matiere||mat[sp]>mat[o.matiere])o.matiere=sp});
+  if(max)o.reussite=Math.round(pts/max*100);
+  var dd=(S.badges||{}).dates||{};["f","q"].forEach(function(k){BADGES[k].paliers.forEach(function(p,i){if(keys.indexOf(dd[k+p[0]])>=0&&(!o.relais||i>=o.relais.i))o.relais={i:i,nom:p[1],label:bdgLabel(k,p[0])}})});
+  return o}
+function semBarres(o,cls){var mx=Math.max.apply(null,o.jours)||1;
+  return h("div",{class:cls,role:"img","aria-label":"Questions par jour : "+o.jours.map(function(v,i){return ["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"][i]+" "+(o.avenir[i]?"à venir":v)}).join(", ")},
+    o.jours.map(function(v,i){return h("div",{class:o.avenir[i]?"avenir":v?null:"zero"},h("i",{style:!o.avenir[i]&&v?"height:"+Math.max(6,Math.round(v/mx*82))+"%":null}),SEM_J[i])}))}
+function semTrio(o){return h("div",{class:"sem-trio"},h("div",{},h("b",{},o.actifs+" sur "+o.ecoules),h("span",{},"jour"+(o.actifs>1?"s":"")+" travaillé"+(o.actifs>1?"s":""))),
+  h("div",{},h("b",{},plural(o.serie,"jour")),h("span",{},"de suite")),h("div",{},h("b",{},String(o.items)),h("span",{},"item"+(o.items>1?"s":""))))}
+/* Dans le Suivi : la carte de la semaine en cours. */
+function semCarte(){var o=semCalc(0);
+  return h("section",{class:"t-card pad"},h("div",{class:"sem-h"},h("span",{class:"t-eyebrow"},"Ta semaine ",h("span",{class:"tag hl",style:"text-transform:none;letter-spacing:0"},"Accès anticipé")),h("small",{},o.titre)),
+    h("div",{class:"sem-gros"},String(o.n),h("small",{},"question"+(o.n>1?"s":""))),
+    o.n||o.actifs?[semBarres(o,"sem-j"),semTrio(o)]:h("p",{class:"sem-calme"},"La semaine commence. La carte se remplit à ta première séance."),
+    o.n>=SEM_MIN?h("a",{class:"t-btn sm ghost",href:"#suivi/semaine",style:"margin-top:18px"},"Partager ma semaine"):null)}
+/* Bandeau de la semaine écoulée : affiché tant que sa carte n'a pas été ouverte ou écartée (edn-sem-vue garde le lundi concerné). */
+function semBandeau(){var o=semCalc(1);if(o.n<SEM_MIN||LS.get("edn-sem-vue")===o.lundi)return null;
+  return h("div",{class:"sem-ban"},h("div",{class:"grow"},h("b",{},"Ta semaine "+o.titre+" est prête."),h("span",{},plural(o.n,"question")+", "+o.actifs+" jour"+(o.actifs>1?"s":"")+" sur 7.")),
+    h("a",{class:"t-btn sm light",href:"#suivi/semaine/1"},"Voir la carte"),h("button",{type:"button",class:"sem-x",onclick:function(){LS.set("edn-sem-vue",o.lundi);render()}},"Plus tard"))}
+function semRegl(){var d=LS.get("edn-sem-regl")||{};return {fmt:d.fmt==="post"?"post":"story",hab:d.hab==="clair"?"clair":"marine",sig:!!d.sig,reu:!!d.reu}}
+/* #suivi/semaine (en cours) et #suivi/semaine/1 (écoulée) : l'aperçu de l'image et ses quatre réglages. */
+function semView(dec){var o=semCalc(dec),r=semRegl(),root=h("div",{class:"t-stack"}),pseudo=tlPseudo();
+  function set(k,v){r[k]=v;LS.set("edn-sem-regl",r);render()}
+  if(dec&&LS.get("edn-sem-vue")!==o.lundi)LS.set("edn-sem-vue",o.lundi);
+  root.append(tHead("Ta semaine","Semaine "+o.titre+".",h("a",{class:"t-back",href:"#suivi"},"‹ Suivi")));
+  root.append(h("div",{class:"t-seg",role:"group","aria-label":"Semaine"},[[0,"Cette semaine"],[1,"Semaine dernière"]].map(function(x){return h("button",{type:"button","aria-pressed":String(dec===x[0]),onclick:function(){go(x[0]?"#suivi/semaine/1":"#suivi/semaine")}},x[1])})));
+  if(o.n<SEM_MIN)return root.append(h("section",{class:"t-card pad"},h("div",{class:"sem-gros",style:"margin-top:0"},String(o.n),h("small",{},"question"+(o.n>1?"s":""))),h("p",{class:"sem-calme"},"La carte se partage à partir de "+SEM_MIN+" questions dans la semaine."))),root;
+  if(!S.semPolice&&document.fonts&&document.fonts.load){S.semPolice=1;Promise.all([document.fonts.load('700 30px "Plus Jakarta Sans"'),document.fonts.load('800 60px "Plus Jakarta Sans"'),document.fonts.load('600 30px "Plus Jakarta Sans"')]).then(function(){if(route().tab==="suivi")render()},function(){})}
+  var cv=semDessin(o,r);cv.className="tl-cv";cv.setAttribute("role","img");cv.setAttribute("aria-label","Aperçu de l'image : semaine "+o.titre+", "+plural(o.n,"question"));
+  root.append(h("section",{class:"t-card pad tl-img"},cv,h("div",{class:"tl-regl"},h("h2",{},"L'image"),
+    h("div",{class:"t-seg",role:"group","aria-label":"Format de l'image"},[["story","Story"],["post","Publication"]].map(function(x){return h("button",{type:"button","aria-pressed":String(r.fmt===x[0]),onclick:function(){set("fmt",x[0])}},x[1])})),
+    h("div",{class:"t-seg",role:"group","aria-label":"Habillage de l'image"},[["marine","Bleu marine"],["clair","Clair"]].map(function(x){return h("button",{type:"button","aria-pressed":String(r.hab===x[0]),onclick:function(){set("hab",x[0])}},x[1])})),
+    pseudo?h("label",{class:"tl-coche"},h("input",{type:"checkbox",checked:r.sig,onchange:function(ev){set("sig",ev.target.checked)}}),"Signer avec mon pseudo"):null,
+    o.reussite!=null?h("label",{class:"tl-coche"},h("input",{type:"checkbox",checked:r.reu,onchange:function(ev){set("reu",ev.target.checked)}}),"Afficher ma réussite"):null,
+    h("button",{type:"button",class:"t-btn sm",onclick:function(){imgPartage(semDessin(o,r),"ma-semaine-thalamus.png")}},"Partager l'image"))));
+  return root}
+/* Texte ramené à la largeur disponible : la taille baisse par pas de 2 jusqu'à tenir. */
+function imgAjuste(x,txt,max,poids,taille,F){do{x.font=poids+" "+taille+"px"+F;if(x.measureText(txt).width<=max)break;taille-=2}while(taille>14)}
+/* L'image : 1080 × 1920 (story) ou 1080 × 1350 (publication), habillage bleu marine ou clair. */
+function semDessin(o,r){var st=r.fmt==="story",cl=r.hab==="clair",W=1080,H=st?1920:1350,c=document.createElement("canvas");c.width=W;c.height=H;
+  var x=c.getContext("2d"),F=' "Plus Jakarta Sans",system-ui,sans-serif',px=st?84:72,iw=W-2*px,
+    C=cl?{f:"#f1f4f9",t:"#213a73",t2:"#586277",b:"#213a73",b0:"#c3cbd8",c:"#ffffff",l1:"#213a73"}:{f:"#213a73",t:"#ffffff",t2:"#c9d6f0",b:"#ec9ba1",b0:"rgba(255,255,255,.22)",c:"rgba(255,255,255,.12)",l1:"#ffffff"},
+    Y=st?{logo:250,titre:440,n:610,u:780,bar:860,bh:270,stat:1220,sh:150,mat:1450,rel:1620,pied:1710,gros:280}:{logo:104,titre:214,n:340,u:462,bar:520,bh:190,stat:790,sh:128,mat:984,rel:1130,pied:1272,gros:210};
+  x.fillStyle=C.f;x.fillRect(0,0,W,H);x.textBaseline="middle";
+  x.save();x.translate(px,Y.logo-32);x.scale(1.23,1.23);x.translate(-6,-6);x.fillStyle=C.l1;x.beginPath();x.ellipse(23,32,12.5,20,-14*Math.PI/180,0,2*Math.PI);x.fill();x.fillStyle="#a9b6cc";x.beginPath();x.ellipse(41,32,12.5,20,14*Math.PI/180,0,2*Math.PI);x.fill();x.restore();
+  x.fillStyle=C.t;x.font="700 42px"+F;x.fillText("Thalamus",px+78,Y.logo+2);
+  x.fillStyle=C.t2;x.font="600 38px"+F;x.fillText("Semaine "+o.titre,px,Y.titre);
+  x.fillStyle=C.t;x.font="800 "+Y.gros+"px"+F;x.fillText(String(o.n),px-8,Y.n);x.font="700 56px"+F;x.fillText("question"+(o.n>1?"s":""),px,Y.u);
+  var g=22,bw=(iw-6*g)/7,mx=Math.max.apply(null,o.jours)||1;
+  o.jours.forEach(function(v,i){var bx=px+i*(bw+g),hh=v?Math.max(14,v/mx*Y.bh):8;
+    if(!o.avenir[i]){x.fillStyle=v?C.b:C.b0;imgRR(x,bx,Y.bar+Y.bh-hh,bw,hh,Math.min(16,hh/2));x.fill()}
+    x.fillStyle=C.t2;x.font="700 30px"+F;x.textAlign="center";x.fillText(SEM_J[i],bx+bw/2,Y.bar+Y.bh+38);x.textAlign="left"});
+  var stats=[[o.actifs+" sur "+o.ecoules,"jour"+(o.actifs>1?"s":"")+" travaillé"+(o.actifs>1?"s":"")],[plural(o.serie,"jour"),"de suite"],[String(o.items),"item"+(o.items>1?"s":"")+" travaillé"+(o.items>1?"s":"")]];
+  if(r.reu&&o.reussite!=null)stats.push([o.reussite+" %","de réussite"]);
+  var sg=14,sw=(iw-(stats.length-1)*sg)/stats.length;
+  stats.forEach(function(s,i){var sx=px+i*(sw+sg);x.fillStyle=C.c;imgRR(x,sx,Y.stat,sw,Y.sh,22);x.fill();
+    x.fillStyle=C.t;imgAjuste(x,s[0],sw-36,700,stats.length>3?44:50,F);x.fillText(s[0],sx+18,Y.stat+Y.sh*.38);
+    x.fillStyle=C.t2;imgAjuste(x,s[1],sw-36,600,26,F);x.fillText(s[1],sx+18,Y.stat+Y.sh*.74)});
+  if(o.matiere){x.fillStyle=C.t2;x.font="700 26px"+F;x.fillText("MATIÈRE DE LA SEMAINE",px,Y.mat);x.fillStyle=C.t;imgAjuste(x,o.matiere,iw,700,60,F);x.fillText(o.matiere,px,Y.mat+62)}
+  if(o.relais){x.fillStyle=C.b;x.beginPath();x.arc(px+26,Y.rel,26,0,2*Math.PI);x.fill();x.fillStyle=C.t2;x.font="600 28px"+F;x.fillText("Relais atteint",px+72,Y.rel-20);x.fillStyle=C.t;imgAjuste(x,o.relais.nom,iw-72,700,34,F);x.fillText(o.relais.nom,px+72,Y.rel+20)}
+  var ps=r.sig?tlPseudo():"";if(ps){x.fillStyle=C.t;x.font="700 30px"+F;x.fillText(ps,px,Y.pied)}
+  x.fillStyle=C.t2;x.font="600 30px"+F;x.textAlign="right";x.fillText("thalamusedn.fr",W-px,Y.pied);x.textAlign="left";return c}
 
 /* ---- Ton rythme ---- */
 function rythmeView(){var root=h("div",{class:"t-stack"});var m=rythmeMode(),p=prefs();var draft=S.rDraft||(S.rDraft={mode:m,days:(m==="mien"?p.rythme:[1,3,7,14,30]).slice(),taille:[10,20,30].indexOf(p.seance.taille)>=0?p.seance.taille:20});
