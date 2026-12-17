@@ -1473,6 +1473,35 @@ body.in-exam .bdg-snack{display:none}
 .gl-foot{margin-top:10px;font-size:12px;color:var(--ink-3)}
 @media print{.gl{text-decoration:none}}
 .t-cbar{display:block;height:6px;border-radius:99px;background:var(--surface-2);margin-top:8px;max-width:340px;overflow:hidden}.t-cbar i{display:block;height:100%;border-radius:99px;background:var(--bar)}
+/* Tier-list des matières (#tierlist, accès anticipé) */
+.tl{--tS:#ec9ba1;--tA:#f6c9cd;--tB:#dbe8f8;--tC:#a9c0e8;--tD:#213a73}
+:root[data-theme="dark"] .tl{--tD:#35539a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tl{--tD:#35539a}}
+.tl-q{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2);max-width:460px}
+.tl-q select{font-weight:600}
+.tl-aide{font-size:14.5px;line-height:1.45;color:var(--ink-2);background:var(--surface-2);border-radius:12px;padding:11px 14px}
+.tl-aide b{color:var(--ink)}
+.tl-rangs{display:flex;flex-direction:column;gap:8px}
+.tl-rang{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:60px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.tl-rang.cible,.tl-res.cible{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue);cursor:pointer}
+.tl-let{display:grid;place-items:center;font-size:24px;font-weight:800;color:#1d1a33}
+.tl-rang[data-t="S"] .tl-let{background:var(--tS)}.tl-rang[data-t="A"] .tl-let{background:var(--tA)}.tl-rang[data-t="B"] .tl-let{background:var(--tB)}.tl-rang[data-t="C"] .tl-let{background:var(--tC)}.tl-rang[data-t="D"] .tl-let{background:var(--tD);color:#fff}
+.tl-zone{display:flex;flex-wrap:wrap;gap:6px;padding:9px;align-content:center;min-width:0}
+.tl-vide{color:var(--ink-3);font-size:14px;padding:6px 4px}
+.tl-pas{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:600 14.5px var(--font);cursor:pointer;white-space:nowrap}
+.tl-pas[aria-pressed="true"]{background:var(--bar);border-color:var(--bar);color:var(--bar-ink)}
+.tl-res{border:1px dashed var(--line-strong);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.tl-res.cible{border-style:solid}
+.tl-res-h{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--ink-3)}
+.tl-lien{background:none;border:0;padding:0;min-height:32px;color:var(--accent);font:600 14px var(--font);cursor:pointer;text-decoration:underline}
+.tl-img{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start}
+.tl-cv{display:block;width:100%;max-width:280px;height:auto;border-radius:8px;box-shadow:0 6px 24px rgba(10,20,50,.18)}
+.tl-regl{flex:1 1 240px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;min-width:0}
+.tl-regl h2{margin:0;font-size:20px}
+.tl-coche{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer;min-height:32px}
+.tl-coche input{width:20px;height:20px;accent-color:var(--bar)}
+.tl-suite b{display:block;font-size:19px;line-height:1.3}
+.tl-suite p{margin:4px 0 16px;color:var(--ink-2)}
 /* Analyse des performances (#suivi/analyse) */
 .an-seg{align-self:flex-start}
 .an-h{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline;margin-bottom:14px}.an-h small{color:var(--ink-3);font-size:13px}
@@ -2483,6 +2512,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else if(r.tab==="colleges")view=collegesView();
   else if(r.tab==="carnet")view=carnetView();
   else if(r.tab==="cartes")view=fcView(r.arg);
+  else if(r.tab==="tierlist"&&tlOn())view=tlView();
   else if(r.tab==="nouvelle")view=ficheFormView(r.arg);
   else view=homeView();
   if(dataMode()==="local"&&LDB.mem)view=h("div",{},h("div",{class:"notice",style:"margin-bottom:12px;background:var(--bad-soft);color:var(--bad)"},"Ce navigateur n'autorise pas l'enregistrement (navigation privée ?) : tout sera perdu en fermant la page. Ouvre le site dans une fenêtre normale ou un autre navigateur."),view);
@@ -7073,7 +7103,8 @@ function suiviTView(arg){if(arg==="detail")return suiviView();if(arg==="analyse"
       h("div",{class:"sub",style:"font-size:13px"},(n>1?"Tes "+n+" dernières séances.":"Ta première séance.")+" Le pointillé marque 14 / 20."))}
   var st=startedIds();
   root.append(h("div",{class:"t-flex"},notes,h("section",{class:"t-card t-rings"},ring(rangPct(st,"A"),"#213A73","Rang A"),ring(rangPct(st,"B"),"#A9C2E6","Rang B"))));
-  if(cpS().ok)root.append(h("section",{class:"t-card"},h("a",{class:"t-row",href:"#suivi/analyse",style:"border-top:0"},h("span",{class:"t-row-t"},"Analyse ",h("span",{class:"tag hl"},"Accès anticipé"),h("small",{},"Où tu perds des points : par matière, par rang, par type de question.")),chev())));
+  if(cpS().ok)root.append(h("section",{class:"t-card"},h("a",{class:"t-row",href:"#suivi/analyse",style:"border-top:0"},h("span",{class:"t-row-t"},"Analyse ",h("span",{class:"tag hl"},"Accès anticipé"),h("small",{},"Où tu perds des points : par matière, par rang, par type de question.")),chev()),
+    h("a",{class:"t-row",href:"#tierlist"},h("span",{class:"t-row-t"},"Tier-list des matières ",h("span",{class:"tag hl"},"Accès anticipé"),h("small",{},"Classe les matières des EDN et partage l'image.")),chev())));
   root.append(badgesCard());add(root,ctCard(false));
   add(root,mosaique(st));
   var off=offsets(),cols=[{l:"J0",s:"fiche lue",n:0}].concat(off.slice(0,5).map(function(x,i){return {l:"J"+x+(i===Math.min(off.length,5)-1&&off.length>0?"":""),s:i===0?"première série":i===off.length-1?"série sans relire":"série suivante",n:0}}));
@@ -7145,6 +7176,103 @@ function collegesSuivi(st){if(!st.length||!PROG)return null;var by={};function g
       h("span",{class:"t-cstat"},h("b",{},ra==null?"–":pct(ra)),h("small",{},"rang A acquis")),
       h("span",{class:"t-cstat"},h("b",{},note==null?"–":fmtPts(Math.round(note*10)/10)),h("small",{},note==null?"pas de question":"/ 20 · "+plural(o.nq,"question"))),chev()))});
   return sec}
+
+/* ---- Tier-list des matières (#tierlist, accès anticipé) ----
+   Cadrage du 17 décembre 2026. L'étudiant range les matières dans cinq rangs (S à D), puis partage une image fabriquée dans le navigateur.
+   Rien n'est envoyé au serveur : le classement reste dans ce navigateur (edn-tierlist). On touche une matière puis un rang ;
+   le glisser-déposer marche aussi à la souris. Une matière non placée n'apparaît pas sur l'image.
+   TL_MAT = [nom court affiché, spécialité de fiches/index.json, proposée d'office (au moins 5 fiches)]. */
+var TL_T=["S","A","B","C","D"],TL_COL={S:"#ec9ba1",A:"#f6c9cd",B:"#dbe8f8",C:"#a9c0e8",D:"#213a73"};
+/* [titre écrit sur l'image, bout du classement à travailler, phrase de la carte de suite, invitation] */
+var TL_Q=[["Mes matières préférées","bas","Ta matière la moins aimée : ","10 questions pour la faire remonter d'un rang."],
+  ["Les matières que je redoute","haut","Celle que tu redoutes le plus : ","10 questions pour l'apprivoiser."],
+  ["Les plus rentables aux EDN, selon moi","haut","La plus rentable selon toi : ","10 questions pour en tirer des points."]];
+var TL_MAT=[["Gynéco","Gynécologie-obstétrique",1],["Pédia","Pédiatrie",1],["Psy","Psychiatrie",1],["HGE","Hépato-gastro-entérologie",1],["Neuro","Neurologie",1],["Hémato","Hématologie",1],
+  ["Urg-Réa","Urgences et réanimation",1],["Infectio","Maladies infectieuses",1],["Uro","Urologie",1],["Dermato","Dermatologie",1],["Santé pub","Santé publique",1],["Cardio","Cardiologie",1],
+  ["Pneumo","Pneumologie",1],["Néphro","Néphrologie",1],["Douleur-SP","Douleur et soins palliatifs",1],["Méd légale","Médecine légale et du travail",1],["ORL","ORL",1],["Endoc","Endocrinologie",1],
+  ["Méd interne","Médecine interne",1],["Ophtalmo","Ophtalmologie",1],["Rhumato","Rhumatologie",1],["Vasculaire","Médecine vasculaire",1],["Thérapeutique","Thérapeutique",1],["Addicto","Addictologie",1],
+  ["MPR","Médecine physique et réadaptation",1],["Gériatrie","Gériatrie",1],["Nutrition","Nutrition",1],["Bactério-viro","Bactériologie-virologie",1],["Parasito","Parasitologie",1],["Cancéro","Cancérologie",1],
+  ["Ortho","Orthopédie-traumatologie",1],["Humanités","Humanités médicales",0],["Méd gé","Médecine générale",0],["Immuno","Immunologie",0],["Chir dig","Chirurgie viscérale et digestive",0],
+  ["Génétique","Génétique",0],["Anesth","Anesthésie-réanimation",0],["Biochimie","Biochimie",0],["Imagerie","Imagerie",0],["Anapath","Anatomie et cytologie pathologiques",0],["Neurochir","Neurochirurgie",0],["CMF","Chirurgie maxillo-faciale",0]];
+function tlOn(){return !!cpS().ok}
+function tlCourt(nom){for(var i=0;i<TL_MAT.length;i++)if(TL_MAT[i][1]===nom)return TL_MAT[i][0];return ""}
+function tlEtat(){if(S.tl)return S.tl;var d=LS.get("edn-tierlist")||{},vu={},r={};
+  TL_T.forEach(function(t){r[t]=(Array.isArray((d.r||{})[t])?d.r[t]:[]).filter(function(n){if(!tlCourt(n)||vu[n])return false;vu[n]=1;return true})});
+  return S.tl={q:TL_Q[d.q]?+d.q:0,r:r,plus:!!d.plus,fmt:d.fmt==="post"?"post":"story",sig:!!d.sig,sel:null,fait:false}}
+function tlSave(){var e=tlEtat();LS.set("edn-tierlist",{q:e.q,r:e.r,plus:e.plus,fmt:e.fmt,sig:e.sig})}
+function tlRang(nom){var e=tlEtat();for(var i=0;i<TL_T.length;i++)if(e.r[TL_T[i]].indexOf(nom)>=0)return TL_T[i];return null}
+function tlPose(nom,t){var e=tlEtat();TL_T.forEach(function(x){var i=e.r[x].indexOf(nom);if(i>=0)e.r[x].splice(i,1)});if(t)e.r[t].push(nom);e.sel=null;tlSave();render()}
+function tlPlaces(){var e=tlEtat();return TL_T.reduce(function(s,t){return s+e.r[t].length},0)}
+/* La matière à travailler après le partage : le bas du classement pour « préférées », le haut pour « redoute » et « rentables ». */
+function tlCible(){var e=tlEtat(),bas=TL_Q[e.q][1]==="bas",T=bas?TL_T.slice().reverse():TL_T;
+  for(var i=0;i<T.length;i++){var a=e.r[T[i]];if(a.length)return {t:T[i],nom:bas?a[a.length-1]:a[0]}}return null}
+function tlPastille(nom){var e=tlEtat();return h("button",{type:"button",class:"tl-pas","aria-pressed":String(e.sel===nom),title:nom,draggable:"true",
+  onclick:function(ev){ev.stopPropagation();e.sel=e.sel===nom?null:nom;render()},ondragstart:function(ev){ev.dataTransfer.setData("text/plain",nom)}},tlCourt(nom))}
+function tlDepot(el,t){el.addEventListener("dragover",function(ev){ev.preventDefault()});el.addEventListener("drop",function(ev){ev.preventDefault();var n=ev.dataTransfer.getData("text/plain");if(tlCourt(n)&&tlRang(n)!==t)tlPose(n,t)});return el}
+function tlView(){var e=tlEtat(),root=h("div",{class:"t-stack tl"}),sel=e.sel,n=tlPlaces();
+  root.append(tHead("Ta tier-list des matières","Classe les matières des EDN, puis partage l'image.",h("a",{class:"t-back",href:"#suivi"},"‹ Suivi")));
+  root.append(h("label",{class:"tl-q"},"La question",h("select",{class:"t-field",onchange:function(ev){e.q=+ev.target.value;tlSave();render()}},TL_Q.map(function(q,i){return h("option",{value:i,selected:e.q===i||null},q[0])}))));
+  root.append(h("div",{class:"tl-aide","aria-live":"polite"},sel?[h("b",{},sel)," : ",tlRang(sel)?"touche un autre rang, ou la réserve pour la retirer.":"touche un rang pour la placer."]:"Touche une matière, puis un rang. S est le plus haut."));
+  root.append(h("div",{class:"tl-rangs"},TL_T.map(function(t){
+    var r=h("div",{class:"tl-rang"+(sel?" cible":""),"data-t":t,role:sel?"button":null,tabindex:sel?"0":null,"aria-label":sel?"Placer en "+t:null,
+      onclick:function(){if(e.sel)tlPose(e.sel,t)},onkeydown:function(ev){if(e.sel&&ev.target===r&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();tlPose(e.sel,t)}}},
+      h("div",{class:"tl-let"},t),h("div",{class:"tl-zone"},e.r[t].length?e.r[t].map(tlPastille):h("span",{class:"tl-vide"},sel?"Poser ici":"")));
+    return tlDepot(r,t)})));
+  var libres=TL_MAT.filter(function(m){return (m[2]||e.plus)&&!tlRang(m[1])}).map(function(m){return m[1]}),retire=!!(sel&&tlRang(sel));
+  root.append(tlDepot(h("div",{class:"tl-res"+(retire?" cible":""),onclick:function(){if(e.sel&&tlRang(e.sel))tlPose(e.sel,null)}},
+    h("div",{class:"tl-res-h"},h("span",{},libres.length?plural(libres.length,"matière")+" à placer":"Tout est placé"),
+      e.plus?null:h("button",{type:"button",class:"tl-lien",onclick:function(ev){ev.stopPropagation();e.plus=true;tlSave();render()}},"Ajouter une matière")),
+    libres.length?h("div",{class:"tl-zone",style:"padding:0"},libres.map(tlPastille)):null),null));
+  if(!S.tlPolice&&document.fonts&&document.fonts.load){S.tlPolice=1;Promise.all([document.fonts.load('700 30px "Plus Jakarta Sans"'),document.fonts.load('800 60px "Plus Jakarta Sans"'),document.fonts.load('600 30px "Plus Jakarta Sans"')]).then(function(){if(route().tab==="tierlist")render()},function(){})}
+  var cv=n?tlDessin(e):null;if(cv){cv.className="tl-cv";cv.setAttribute("role","img");cv.setAttribute("aria-label","Aperçu de l'image : "+TL_Q[e.q][0]+", "+plural(n,"matière")+" classée"+(n>1?"s":""))}
+  var pseudo=tlPseudo();
+  root.append(h("section",{class:"t-card pad tl-img"},cv,h("div",{class:"tl-regl"},h("h2",{},"L'image"),
+    n?null:h("p",{class:"muted",style:"margin:0"},"Place au moins une matière pour voir l'image."),
+    h("div",{class:"t-seg",role:"group","aria-label":"Format de l'image"},[["story","Story"],["post","Publication"]].map(function(x){return h("button",{type:"button","aria-pressed":String(e.fmt===x[0]),onclick:function(){e.fmt=x[0];tlSave();render()}},x[1])})),
+    pseudo?h("label",{class:"tl-coche"},h("input",{type:"checkbox",checked:e.sig,onchange:function(ev){e.sig=ev.target.checked;tlSave();render()}}),"Signer avec mon pseudo"):null,
+    h("div",{class:"row wrapok",style:"gap:8px"},
+      h("button",{type:"button",class:"t-btn sm",disabled:!n,onclick:function(){imgPartage(tlDessin(e),"tier-list-thalamus.png",function(){e.fait=true;render()})}},"Partager l'image"),
+      n?h("button",{type:"button",class:"t-btn sm ghost",onclick:function(){if(confirm("Vider ta tier-list et recommencer ?")){TL_T.forEach(function(t){e.r[t]=[]});e.sel=null;e.fait=false;tlSave();render()}}},"Recommencer"):null))));
+  var c=e.fait?tlCible():null;
+  if(c)root.append(h("section",{class:"t-card pad tl-suite"},h("div",{class:"t-eyebrow"},"Et maintenant"),h("b",{},TL_Q[e.q][2]+c.nom+"."),h("p",{},TL_Q[e.q][3]),
+    h("button",{type:"button",class:"t-btn sm",onclick:function(){var ids=progIds().filter(function(id){return tSpec(id)===c.nom});tLaunch({items:ids,taille:10,mode:"intensif",types:true,rang:true,equilibre:true,titre:c.nom,vide:"Pas encore de questions à proposer en "+c.nom+"."})}},"Lancer 10 questions")));
+  return root}
+function tlPseudo(){return String((SB.profil&&SB.profil.pseudo)||"").trim()}
+/* L'image : 1080 × 1920 (story, marges hautes et basses pour les boutons de l'application) ou 1080 × 1350 (publication). Toujours sur fond clair. */
+function tlDessin(e){var st=e.fmt==="story",W=1080,H=st?1920:1350,c=document.createElement("canvas");c.width=W;c.height=H;
+  var x=c.getContext("2d"),F=' "Plus Jakarta Sans",system-ui,sans-serif',px=64,haut=st?220:64,bas=st?200:56,y=haut;
+  x.fillStyle="#f1f4f9";x.fillRect(0,0,W,H);x.textBaseline="middle";
+  x.fillStyle="#213a73";x.font="800 64px"+F;imgLignes(x,TL_Q[e.q][0],W-2*px).forEach(function(l){x.fillText(l,px,y+38);y+=76});y+=28;
+  /* Une seule taille de texte pour toute l'image : la plus grande qui laisse tenir les cinq rangs. Un rang chargé prend plus de hauteur que les autres. */
+  var pied=76,gap=14,dispo=H-bas-pied-28-y-4*gap,lw=120,zw=W-2*px-lw-36,min=st?150:120,fs,ph,g,L;
+  [38,34,30,27,24,21,18,16].some(function(s){fs=s;ph=Math.round(s*1.95);g=Math.round(s*.36);x.font="700 "+s+"px"+F;
+    L=TL_T.map(function(t){var rows=[[]],w=0;e.r[t].forEach(function(nom){var nm=tlCourt(nom),pw=x.measureText(nm).width+s*1.5;if(w&&w+g+pw>zw){rows.push([]);w=0}rows[rows.length-1].push([nm,pw]);w+=(w?g:0)+pw});
+      var ch=rows.length*ph+(rows.length-1)*g;return {rows:rows,ch:ch,h:Math.max(min,ch+24)}});
+    return L.reduce(function(a,o){return a+o.h},0)<=dispo});
+  var reste=Math.max(0,dispo-L.reduce(function(a,o){return a+o.h},0))/5,ry=y;
+  TL_T.forEach(function(t,i){var o=L[i],rh=o.h+reste;
+    x.save();imgRR(x,px,ry,W-2*px,rh,26);x.clip();x.fillStyle="#ffffff";x.fillRect(px,ry,W-2*px,rh);x.fillStyle=TL_COL[t];x.fillRect(px,ry,lw,rh);x.restore();
+    x.fillStyle=t==="D"?"#ffffff":"#1d1a33";x.font="800 62px"+F;x.textAlign="center";x.fillText(t,px+lw/2,ry+rh/2+3);x.textAlign="left";x.font="700 "+fs+"px"+F;
+    var cy=ry+(rh-o.ch)/2;
+    o.rows.forEach(function(row){var cx=px+lw+18;row.forEach(function(p){x.fillStyle="#f1f4f9";imgRR(x,cx,cy,p[1],ph,ph/2);x.fill();x.fillStyle="#16213a";x.fillText(p[0],cx+fs*.75,cy+ph/2+2);cx+=p[1]+g});cy+=ph+g});
+    ry+=rh+gap});
+  var py=H-bas-pied/2;
+  x.save();x.translate(px,py-32);x.scale(1.23,1.23);x.translate(-6,-6);
+  x.fillStyle="#213a73";x.beginPath();x.ellipse(23,32,12.5,20,-14*Math.PI/180,0,2*Math.PI);x.fill();x.fillStyle="#a9b6cc";x.beginPath();x.ellipse(41,32,12.5,20,14*Math.PI/180,0,2*Math.PI);x.fill();x.restore();
+  x.fillStyle="#213a73";x.font="700 40px"+F;x.fillText("Thalamus",px+78,py+2);
+  var ps=e.sig?tlPseudo():"";x.textAlign="right";
+  if(ps){x.fillStyle="#213a73";x.font="700 28px"+F;x.fillText(ps,W-px,py-18);x.fillStyle="#586277";x.font="600 26px"+F;x.fillText("thalamusedn.fr",W-px,py+20)}
+  else{x.fillStyle="#586277";x.font="600 30px"+F;x.fillText("thalamusedn.fr",W-px,py+2)}
+  x.textAlign="left";return c}
+/* Briques communes aux images à partager (tier-list, puis carte de la semaine). */
+function imgRR(x,X,Y,w,hh,r){r=Math.min(r,w/2,hh/2);x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+hh,r);x.arcTo(X+w,Y+hh,X,Y+hh,r);x.arcTo(X,Y+hh,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function imgLignes(x,txt,max){var out=[],l="";String(txt).split(" ").forEach(function(m){var t=l?l+" "+m:m;if(l&&x.measureText(t).width>max){out.push(l);l=m}else l=t});if(l)out.push(l);return out}
+function imgTelecharge(b,nom){var u=URL.createObjectURL(b),a=h("a",{href:u,download:nom,style:"display:none"});document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+/* Feuille de partage du téléphone quand elle accepte un fichier, téléchargement du PNG sinon. `fin` est appelée après un partage ou un téléchargement, pas après un abandon. */
+function imgPartage(c,nom,fin){c.toBlob(function(b){if(!b){toast("L'image n'a pas pu être fabriquée. Réessaie.");render();return}
+  var f=null;try{f=new File([b],nom,{type:"image/png"})}catch(err){}
+  if(f&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){if(fin)fin()},function(err){if(err&&err.name==="AbortError")return;imgTelecharge(b,nom);if(fin)fin()});return}
+  imgTelecharge(b,nom);if(fin)fin()},"image/png")}
 
 /* ---- Ton rythme ---- */
 function rythmeView(){var root=h("div",{class:"t-stack"});var m=rythmeMode(),p=prefs();var draft=S.rDraft||(S.rDraft={mode:m,days:(m==="mien"?p.rythme:[1,3,7,14,30]).slice(),taille:[10,20,30].indexOf(p.seance.taille)>=0?p.seance.taille:20});
