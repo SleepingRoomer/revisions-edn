@@ -2463,6 +2463,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   else if(r.tab==="tableau")view=tbView();
   else if(r.tab==="semio")view=semioView(r.arg);
   else if(r.tab==="pediatrie")view=pedView(r.arg);
+  else if(r.tab==="retenir")view=prtView(r.arg);
   else if(r.tab==="planning"){if(exOn()&&/^examens(\/|$)/.test(r.arg))view=exRoute(r.arg);else{view=planningView();if(exOn())view.insertBefore(exTuile("margin:14px 0 4px"),view.children[1]||null)}}
   else if(r.tab==="colleges")view=collegesView();
   else if(r.tab==="carnet")view=carnetView();
@@ -3819,7 +3820,7 @@ function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.f
         can&&!E?h("span",{class:"fsec-act"},h("button",{class:"linkb",onclick:function(ev){annPop({id:annNewId(),p:s.id,note:"",date:new Date().toISOString()},ev.currentTarget,true)}},"Ajouter une note"),
           h("button",{class:"linkb",onclick:function(){startEdit(id,s)}},"Modifier")):null));
     var skipB=false;var mixed=onlyA&&s.blocs.some(function(b){return b.type==="h3"&&b.rang});
-    var cpc=E?null:cpOf(id,s.id);
+    var cpc=E?null:cpOf(id,s.id);var rtb=E?null:prtBloc(id,s.id);if(rtb)add(sec,rtb);
     markBlocs(s.blocs);s.blocs.forEach(function(b,bi){if(mixed&&b.type==="h3")skipB=b.rang==="B";if(skipB)return;if(cpc&&(cpc.avant||0)===bi)add(sec,cpBloc(cpc));var be=ficheBloc(b,it,used,s.id+"/"+bi,X);
       if(be&&fcOn)be=h("div",{class:"fc-pickb",role:"button",tabindex:"0","aria-label":"Faire une flashcard de ce bloc",onclick:function(){if(!window.getSelection().isCollapsed)return;fcFromBloc(id,s,bi)},onkeydown:function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();fcFromBloc(id,s,bi)}}},be,h("span",{class:"fc-pickl","aria-hidden":"true"},b.type==="h3"?"+ Flashcard de la partie":"+ Flashcard"));
       else if(be&&fcQ&&b.type!=="img")be=h("div",{class:"fcq"},be,h("button",{class:"fcq-b",type:"button",title:b.type==="h3"?"Créer une flashcard de cette partie":"Créer une flashcard de ce bloc","aria-label":b.type==="h3"?"Créer une flashcard de cette partie":"Créer une flashcard de ce bloc",onclick:function(){fcFromBloc(id,s,bi)}},svg(FCQ_ICO)));add(sec,be)});
@@ -4813,6 +4814,30 @@ function pedView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profil)
   if(PED.js==="err")return root.append(h("div",{class:"card pad"},"Le module n'a pas pu être chargé. ",h("button",{class:"btn sm",onclick:function(){PED.js="";render()}},"Réessayer"))),root;
   if(PED.js!=="ok")return root.append(loadingCard()),root;
   root.append(window.ThalamusPed.monter(arg,function(){if(route().tab==="pediatrie")render()}));return root}
+
+/* ---------- Pour retenir (#retenir, 17/12, accès anticipé) : des schémas interactifs pour comprendre puis retenir les longues listes.
+   Le module est chargé à la demande (retenir/retenir.js, contenu dans retenir/contenu.json). La même entrée s'affiche en tête de sa section
+   dans la fiche (prtBloc) et dans la rubrique #retenir (prtView). Réservé aux comptes de la liste d'avant-première, comme les blocs « Comprendre ». */
+var PRT={js:""};
+var ICO_PRT='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/><path d="M12 8v4M6.5 16v-4h11v4"/></svg>';
+ICONS.retenir='<rect x="8" y="3" width="8" height="5" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/><path d="M12 8v4M6.5 16v-4h11v4"/>';
+function prtOn(){return !!cpS().ok}
+function prtScript(){if(PRT.js)return;PRT.js="run";var sc=document.createElement("script");sc.src="retenir/retenir.js";
+  sc.onload=function(){window.ThalamusRetenir.charger(function(){PRT.js=window.ThalamusRetenir.etat()==="ok"?"ok":"err";var t=route().tab;if(t==="retenir"||t==="fiche"||t==="fiches")sbPaint()})};
+  sc.onerror=function(){PRT.js="err";if(route().tab==="retenir")render()};document.head.appendChild(sc)}
+function prtBloc(id,sid){if(!prtOn())return null;prtScript();if(PRT.js!=="ok")return null;var e=window.ThalamusRetenir.pour(id,sid);return e?window.ThalamusRetenir.monter(e,["#retenir","Tous les schémas"]):null}
+function prtTuile(style){return h("a",{class:"t-tile",href:"#retenir",style:style||null},svg(ICO_PRT),h("span",{class:"grow"},h("b",{},"Pour retenir"),h("small",{},"Des schémas interactifs pour comprendre, puis retenir, les longues listes")),chev())}
+function prtView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profil)return loadingCard();
+  var T=PRT.js==="ok"?window.ThalamusRetenir:null,e=arg&&T?T.parId(arg):null;
+  root.append(smHead("Accès anticipé",e?e.titre:"Pour retenir",e?"Item "+e.item+(e.rang?", rang "+e.rang:""):"Des schémas interactifs pour comprendre, puis retenir, les longues listes des fiches.",e?["#retenir","Pour retenir"]:null));
+  if(!prtOn())return root.append(h("div",{class:"card pad"},"Cette rubrique est en accès anticipé : elle est réservée pour l'instant aux bêta-testeurs de Thalamus.")),root;
+  prtScript();
+  if(PRT.js==="err")return root.append(h("div",{class:"card pad"},"Les schémas n'ont pas pu être chargés. ",h("button",{class:"btn sm",onclick:function(){PRT.js="";render()}},"Réessayer"))),root;
+  if(!T)return root.append(loadingCard()),root;
+  if(arg&&!e)return root.append(h("div",{class:"card pad"},"Ce schéma n'existe pas. ",h("a",{href:"#retenir"},"Voir tous les schémas"))),root;
+  if(e){root.append(T.monter(e,["#fiche/"+encodeURIComponent(e.item)+"@"+e.section,"Ouvrir la fiche"]));return root}
+  root.append(h("div",{class:"t-stack"},T.liste().map(function(x){return h("a",{class:"t-tile",href:"#retenir/"+encodeURIComponent(x.id)},svg(ICO_PRT),h("span",{class:"grow"},h("b",{},x.titre),h("small",{},"Item "+x.item+(x.resume?". "+x.resume:""))),chev())})));
+  return root}
 
 /* ---------- Semiological (#semio, 15/12) : la sémiologie du 1er cycle, en accès anticipé jusqu'à l'ouverture du 1er janvier 2027.
    Le contenu n'est pas dans ce dépôt public : fiches et schémas sont lus dans Supabase (docs/migrations/20261215_semiological.sql),
@@ -6648,7 +6673,7 @@ function specBar(ids){var L=specCounts(ids);if(!L.length)return null;if(S.spec&&
 /* ---- Fiches ---- */
 function fichesTView(f){var root=h("div",{class:"t-stack"});if(waiting()||!PROG)return root.append(tHead("Fiches"),loadingCard()),root;
   var ids=progIds();S.tFilter=f==="encours"?"cours":f==="arevoir"?"revoir":S.tFilter||"tout";
-  root.append(tHead("Fiches","Les "+ids.length+" items du programme. Chaque fiche est prête, avec ses questions."));
+  root.append(tHead("Fiches","Les "+ids.length+" items du programme. Chaque fiche est prête, avec ses questions."));if(prtOn())root.append(prtTuile());
   var list=h("div",{class:"t-stack"});
   function row(id){var pl=tPlan(id),e=tEtat(id,pl),soon=e.k==="soon"&&!pl;
     return h("a",{class:"t-row"+(soon?" soon":""),href:"#fiche/"+id,"data-q":fold(id+" "+tTitre(id)+" "+tSpec(id)+" "+((flEntry(ficheOf(id)||"")||{}).mots||""))},picto(id,soon?"mute":""),h("span",{class:"t-row-t"},tTitre(id),h("small",{},"Item "+id+(tSpec(id)?" · "+tSpec(id):"")+(!soon&&!tBank(id)?" · questions à venir":""),h("span",{class:"t-pill-in"}," · "+e.t))),pl?dotsT(pl):null,h("span",{class:"t-pill "+e.c},e.t),chev())}
@@ -7097,8 +7122,8 @@ ICONS.semio='<path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v1.5a5 5 0 0 
 ICONS.home='<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>';
 ICONS.rythme='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 ICONS.erreurs='<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>';
-function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(SB.semio?[["semio","Sémiologie","semio"],["pediatrie","Pédiatre en ville","ped"]]:[],tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
-function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",carnet:"entrainement",cartes:"entrainement",rythme:"suivi"}[r.tab]||r.tab;
+function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(SB.semio?[["semio","Sémiologie","semio"],["pediatrie","Pédiatre en ville","ped"]]:[],prtOn()?[["retenir","Pour retenir","retenir"]]:[],tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
+function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",carnet:"entrainement",cartes:"entrainement",rythme:"suivi",retenir:"fiches"}[r.tab]||r.tab;
   var off=S.dbState!=="on"||!sbSes()||sbNeedProfil();document.body.classList.toggle("no-data",off);
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
   if(!off){var nd=dueIds().length;TNAV.forEach(function(t){nav.append(h("a",{href:"#"+t[0],"aria-current":cur===t[0]?"page":null},t[1]));
