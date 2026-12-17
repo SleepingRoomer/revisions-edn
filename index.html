@@ -1876,9 +1876,19 @@ var STAGES=[{k:"todo",t:"À faire"},{k:"manual",t:"Fait (sans fiche)"},{k:"s1",t
 var JS=["J1","J7","J30"];
 var SEC_PER_Q=90;
 var LS={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},
-  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
-  del:function(k){try{localStorage.removeItem(k)}catch(e){}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(UI_KEYS.indexOf(k)>=0)uiSoon()},
+  del:function(k){try{localStorage.removeItem(k)}catch(e){}if(UI_KEYS.indexOf(k)>=0)uiSoon()},
   keys:function(p){var out=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(p)===0)out.push(k)}}catch(e){}return out}};
+/* Choix d'interface (17/12) : gardés sur l'appareil et copiés dans le compte (reglages/interface, {maj, k:{clé:valeur}}),
+   pour que l'app installée sur iPhone les retrouve. Le document le plus récent gagne ; edn-ui-maj retient le dernier appliqué ou envoyé. */
+var UI_KEYS=["edn-mode","edn-side","edn-fiche-full","edn-fiche-toc","edn-synapse2-off","edn-comprendre-off","edn-ctype"],UI={t:null,applying:false};
+function uiSoon(){if(UI.applying)return;clearTimeout(UI.t);UI.t=setTimeout(uiSave,300)}
+function uiSave(){if(!S.db||UI.applying)return;var k={};UI_KEYS.forEach(function(x){var v=LS.get(x);if(v!==null)k[x]=v});var maj=new Date().toISOString();
+  try{localStorage.setItem("edn-ui-maj",JSON.stringify(maj))}catch(e){}S.db.doc("reglages/interface").set({maj:maj,k:k}).catch(function(){})}
+function uiSync(d){var loc=LS.get("edn-ui-maj");
+  if(d&&d.maj&&d.k&&(!loc||d.maj>loc)){UI.applying=true;try{UI_KEYS.forEach(function(x){if(d.k[x]===undefined)LS.del(x);else LS.set(x,d.k[x])});LS.set("edn-ui-maj",d.maj)}finally{UI.applying=false}
+    S.mode=LS.get("edn-mode")||"epreuve";S.side=LS.get("edn-side")||"right";S.ficheFull=LS.get("edn-fiche-full")===true;S.ficheToc=LS.get("edn-fiche-toc")===true;S.carnetType=LS.get("edn-ctype")||"question";return}
+  if(!loc&&UI_KEYS.some(function(x){return LS.get(x)!==null}))uiSave()}
 var S={db:null,user:null,owner:true,name:"",dbState:"loading",items:{},series:{},results:[],planning:null,relec:{},relecBusy:{},
   got:{items:false,series:false,results:false,planning:false,relec:false,colleges:false,carnet:false},colleges:{},prog:{},progBusy:{},carnet:{},carnetBusy:{},noteDraft:{},noteSaved:{},carnetFilter:"a_revoir",carnetType:LS.get("edn-ctype")||"question",propShown:{},itemDraft:{sel:"",num:"",titre:"",note:""},carnetSerie:null,openCol:LS.get("edn-opencol")||{},
   exam:null,confirm:false,navOpen:false,sheet:false,planningId:null,ficheEdit:{},evDraft:{date:"",libelle:"",type:"examen"},histMore:false,upMore:false,ficheQ:"",ficheSp:"",planFilter:"all",planMore:false,
@@ -4428,7 +4438,10 @@ function backupText(){var a=backupAge();return a==null?"jamais sauvegardé":a===
    Sans réseau ou sans compte, le site se comporte comme avant. */
 var SB_URL="https://kwfdvshewnjbnguhaodt.supabase.co",SB_KEY="sb_publishable_R4XLYx0koHMdSiKLtenw5w_cXUssK11";
 /* Collections copiées dans le compte (mode « sur cet appareil »). Le carnet : seulement les questions de la banque, par leur identifiant. */
-var SB_SYNC=["memoire","reglages","carnet","parcours","cartes","paquets","badges"];
+var SB_SYNC=["memoire","reglages","carnet","parcours","cartes","paquets","badges","resultats","relectures","annotations","progression","planning"];
+/* 17/12 : ajoutées pour que l'app installée sur iPhone (stockage séparé de Safari) retrouve l'activité, les relectures, les annotations,
+   la progression par collège et les échéances. Elles sont envoyées une fois au premier passage (drapeau s.v2 dans sbPull). */
+var SB_V2=["resultats","relectures","annotations","progression","planning"];
 var SB_MOTIFS=[["reponse_fausse","La réponse ou une proposition est fausse"],["dose_seuil","Une dose ou un seuil est erroné"],["ambigu","L'énoncé ou une proposition est ambigu"],["obsolete","Ce n'est plus à jour"],["hors_programme","Hors programme ou mauvais rang"],["forme","Faute de forme (orthographe, tournure)"],["autre","Autre"]];
 var SB_STATUTS={ouvert:["En cours d'examen","mid"],corrige:["Corrigée, merci","ok"],rejete:["Non retenu","hl"]};
 /* Étape « code envoyé » gardée sur l'appareil : sur iPhone, l'app de l'écran d'accueil est souvent rechargée pendant qu'on va lire le code dans Mail. */
@@ -4515,7 +4528,7 @@ function sbProfilForm(){var f=SB.pf,neuf=!SB.profil;sbFac();var y=new Date().get
 function sbSyncOn(){return !!sbSes()&&!!SB.profil&&dataMode()==="local"&&!LDB.mem}
 function sbSt(){var s=LS.get("edn-sb-sync"),uid=SB.ses?SB.ses.uid:"";if(!s||s.uid!==uid)s={uid:uid,last:"",init:false};s.dirty=s.dirty||{};s.srv=s.srv||{};s.hold=s.hold||{};return s}
 function sbPut(s){LS.set("edn-sb-sync",s)}
-function sbSynced(p){var c=p.split("/")[0];if(SB_SYNC.indexOf(c)<0)return false;if(c==="cartes"||c==="paquets")return /^(cartes\/perso__\d+|paquets\/perso)$/.test(p);return c!=="carnet"||/^carnet\/banque__q[A-Za-z0-9._-]+$/.test(p)}
+function sbSynced(p){var c=p.split("/")[0];if(SB_SYNC.indexOf(c)<0)return false;if(c==="cartes"||c==="paquets")return /^(cartes\/perso__\d+|paquets\/perso)$/.test(p);if(c==="planning")return p==="planning/perso";if(SB_V2.indexOf(c)>=0)return /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(p.slice(c.length+1));return c!=="carnet"||/^carnet\/banque__q[A-Za-z0-9._-]+$/.test(p)}
 /* Appelé à chaque écriture sur l'appareil. */
 function sbTouch(p){if(SB.applying||!sbSes()||!sbSynced(p))return;var s=sbSt();s.dirty[p]=new Date().toISOString();sbPut(s);sbSoon()}
 function sbMarkAll(){if(!sbSes())return;var s=sbSt(),now=new Date().toISOString();Object.keys(LDB.cache).forEach(function(p){if(sbSynced(p))s.dirty[p]=now});sbPut(s)}
@@ -4524,7 +4537,12 @@ function sbLocalSet(p,d){SB.applying=true;try{if(d===undefined)delete LDB.cache[
 function sbSame(a,b){if(a===b)return true;if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;if(Array.isArray(a)!==Array.isArray(b))return false;
   var ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length)return false;return ka.every(function(k){return Object.prototype.hasOwnProperty.call(b,k)&&sbSame(a[k],b[k])})}
 /* Ce qui part dans le compte : une question du carnet est envoyée sans son texte, avec son identifiant et sa version. */
-function sbOut(p,d){if(p.indexOf("carnet/")!==0)return d;var o=JSON.parse(JSON.stringify(d));o.v=(o.question&&o.question.v)||o.v||1;delete o.question;return o}
+/* Résultats : chaque réponse part en tableau (ordre RES_F) pour tenir dans les 4 Mo du compte ; sbDec la remet en objet à la réception. */
+var RES_F=["n","qid","v","type","choix","correct","disc","pts","ov","objectif","rang","validante","hors_objectifs","aide"];
+function resPack(d){if(!d||!Array.isArray(d.reponses))return d;var o=Object.assign({},d);o.rz=1;o.reponses=d.reponses.map(function(r){if(Array.isArray(r))return r;var a=RES_F.map(function(k){return r[k]===undefined?null:r[k]});while(a.length&&a[a.length-1]===null)a.pop();return a});return o}
+function sbDec(p,d){if(p.indexOf("resultats/")!==0||!d||!d.rz||!Array.isArray(d.reponses))return d;var o=Object.assign({},d);delete o.rz;
+  o.reponses=d.reponses.map(function(a){if(!Array.isArray(a))return a;var r={};RES_F.forEach(function(k,i){var v=a[i];if(v===undefined||(v===null&&k!=="ov"))return;r[k]=v});if(!("ov" in r))r.ov=null;return r});return o}
+function sbOut(p,d){if(p.indexOf("resultats/")===0)return resPack(d);if(p.indexOf("carnet/")!==0)return d;var o=JSON.parse(JSON.stringify(d));o.v=(o.question&&o.question.v)||o.v||1;delete o.question;return o}
 /* Remise à zéro d'un item (06/12/2026) : le document garde « raz », la date de la remise. Une copie écrite avant (maj plus ancienne) est ignorée à la fusion :
    un appareil resté en retard ou hors ligne ne fait pas revenir l'ancienne progression. Ce qui est fait après la remise est fusionné normalement. */
 function sbRaz(a,b){var r=[a&&a.raz,b&&b.raz].filter(Boolean).sort().pop()||"";function ok(d){return d&&(!r||((d.maj||"")>=r))?d:null}return {a:ok(a),b:ok(b),r:r}}
@@ -4550,6 +4568,7 @@ function sbHydrate(){var s=sbSt(),ps=Object.keys(s.hold);if(!ps.length)return Pr
 function sbPull(){var s=sbSt();if(!s.init){Object.keys(LDB.cache).forEach(function(p){if(sbSynced(p)&&s.dirty[p]===undefined)s.dirty[p]="0"});sbPut(s)}
   /* Parcours créés avant leur copie dans le compte (26/11/2026) : envoyés une fois. */
   if(!s.parc){Object.keys(LDB.cache).forEach(function(p){if(p.indexOf("parcours/")===0&&s.dirty[p]===undefined&&!s.srv[p])s.dirty[p]="0"});s.parc=true;sbPut(s)}
+  if(!s.v2){Object.keys(LDB.cache).forEach(function(p){if(SB_V2.indexOf(p.split("/")[0])>=0&&sbSynced(p)&&s.dirty[p]===undefined&&!s.srv[p])s.dirty[p]="0"});s.v2=true;sbPut(s)}
   var got=[];function page(after){return sbApi("/rest/v1/documents?select=collection,doc_id,data,supprime,updated_at&order=updated_at.asc&limit=500"+(after?"&updated_at=gt."+encodeURIComponent(after):"")).then(function(r){r=r||[];got=got.concat(r);if(r.length===500)return page(r[499].updated_at)})}
   return page(s.last).then(function(){var z=sbSt(),chain=Promise.resolve();
     got.forEach(function(r){var p=r.collection+"/"+r.doc_id;z.last=r.updated_at;if(!sbSynced(p))return;z.srv[p]=1;var loc=LDB.cache[p],st=z.dirty[p],newer=st!==undefined&&st!=="0"&&Date.parse(st)>Date.parse(r.updated_at);
@@ -4558,7 +4577,7 @@ function sbPull(){var s=sbSt();if(!s.init){Object.keys(LDB.cache).forEach(functi
       if(newer)return;delete z.dirty[p];
       if(loc!==undefined&&sbSame(sbOut(p,loc),r.data))return;
       if(r.collection==="carnet"){z.hold[p]=r.data;return}
-      chain=chain.then(function(){return sbLocalSet(p,r.data)})});
+      chain=chain.then(function(){return sbLocalSet(p,sbDec(p,r.data))})});
     sbPut(z);return chain}).then(sbHydrate)}
 function sbPushOne(p){var s=sbSt(),stamp=s.dirty[p];if(stamp===undefined)return Promise.resolve();var i=p.indexOf("/"),c=p.slice(0,i),id=p.slice(i+1),d=LDB.cache[p];
   function done(known){var z=sbSt();if(z.dirty[p]===stamp)delete z.dirty[p];if(known)z.srv[p]=1;sbPut(z)}
@@ -5761,7 +5780,7 @@ function wire(db){fcWire(db);
   db.collection("carnet").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});Object.keys(S.carnetBusy).forEach(function(k){if(S.carnetBusy[k]){if(S.carnet[k])m[k]=S.carnet[k];else delete m[k]}});S.carnet=m;S.got.carnet=true;rerender()},failSub("carnet"));
   db.collection("fiches").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.fiches=m;if(!S.ficheEd)rerender()},function(){});
   db.collection("annotations").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.annot=m;if(!S.ficheEd&&!FA.pop)rerender()},function(){});
-  db.collection("reglages").onSnapshot(function(snap){var d=snap.docs.filter(function(x){return x.id==="prefs"})[0];S.prefs=d?d.data():null;var x=snap.docs.filter(function(y){return y.id==="examens"})[0];S.exs=x?x.data():null;applyPrefs();rerender()},function(){});
+  db.collection("reglages").onSnapshot(function(snap){var d=snap.docs.filter(function(x){return x.id==="prefs"})[0];S.prefs=d?d.data():null;var x=snap.docs.filter(function(y){return y.id==="examens"})[0];S.exs=x?x.data():null;var ui=snap.docs.filter(function(y){return y.id==="interface"})[0];uiSync(ui?ui.data():null);applyPrefs();rerender()},function(){});
   db.collection("parcours").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.parc=m;rerender()},function(){});
   db.collection("memoire").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.mem=m;rerender()},function(){});
   db.collection("progression").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});Object.keys(S.progBusy).forEach(function(k){if(S.progBusy[k]&&S.prog[k])m[k]=S.prog[k]});S.prog=m;rerender()},function(){});
@@ -7137,7 +7156,7 @@ function pwaBouton(cls){return h("button",{class:cls,type:"button",onclick:pwaIn
 function pwaAide(){return h("ol",{class:"small",style:"margin:4px 0 0;padding-left:20px;flex-basis:100%"},
   h("li",{},"Dans Safari, touche le bouton Partager (le carré avec une flèche ; sur iOS 26, il est dans le menu « … »)."),
   h("li",{},"Choisis « Sur l'écran d'accueil », puis « Ajouter »."),
-  h("li",{},"Ouvre Thalamus depuis sa nouvelle icône. L'app garde ses données à part de Safari : tu te reconnectes une fois, avec le code reçu par e-mail."))}
+  h("li",{},"Ouvre Thalamus depuis sa nouvelle icône et reconnecte-toi une fois, avec le code reçu par e-mail. L'app a son propre stockage, séparé de Safari : elle retrouve ce qui est copié dans ton compte (progression, activité, carnet, réglages). Si tu révisais sans compte dans Safari, connecte-toi d'abord dans Safari pour y copier tes données."))}
 function pwaNotice(){if(!pwaOn()||!/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&!pwaIos()||LS.get("edn-pwa-plus-tard"))return null;
   return h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Installe Thalamus sur ton écran d'accueil. "),"Il s'ouvre en plein écran, comme une app."),
     h("button",{class:"t-link",type:"button",onclick:function(){LS.set("edn-pwa-plus-tard",true);PWA.aide=false;render()}},"Plus tard"),pwaBouton("t-btn sm"),PWA.aide&&!PWA.evt?pwaAide():null)}
