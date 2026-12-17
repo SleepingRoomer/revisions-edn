@@ -25,6 +25,11 @@
 <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPhone, iPad, Android). -->
 <link rel="apple-touch-icon" href="accueil/icone-ecran-accueil.png">
 <meta name="apple-mobile-web-app-title" content="Thalamus">
+<!-- Application installable (17/12) : nom, icônes, ouverture en plein écran et raccourcis. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="polices/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Plus Jakarta Sans";src:url(polices/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -6633,6 +6638,7 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
     h("button",{class:"t-link",onclick:function(){if(!confirm("Abandonner cette séance ? Les réponses déjà données ne seront pas enregistrées."))return;LS.del("edn-seance");LS.del(examKey(["__seance"]));S.seanceSerie=null;render()}},"Abandonner"),h("a",{class:"t-btn sm",href:"#epreuve/__seance"},"Reprendre")));
   if(needBackup())root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Pense à sauvegarder tes données. "),"Elles ne sont enregistrées que dans ce navigateur ("+backupText()+")."),h("button",{class:"t-btn sm",onclick:exportData},"Sauvegarder")));
   add(root,sbNudge());
+  add(root,pwaNotice());
   /* La prochaine étape */
   var H;
   if(due.length){var d0=due[0],pl0=tPlan(d0);
@@ -7095,6 +7101,7 @@ function reglagesView(){if(waiting())return loadingCard();var p=prefs();var root
     h("label",{class:"t-row"},h("span",{class:"t-row-t"},"Lecture facilitée",h("small",{},"Lettres et lignes plus espacées : utile en cas de dyslexie ou de fatigue visuelle.")),h("input",{type:"checkbox",class:"otog",checked:p.dys,onchange:function(e){setPrefs({dys:e.target.checked})}})),
     h("div",{class:"t-row",style:"cursor:default;flex-wrap:wrap"},h("span",{class:"t-row-t"},"Thème",h("small",{},"Fond clair ou fond sombre.")),h("div",{class:"t-seg"},[["auto","Comme l'appareil"],["clair","Clair"],["sombre","Sombre"]].map(function(x){return h("button",{type:"button","aria-pressed":String(p.theme===x[0]),onclick:function(){setPrefs({theme:x[0]})}},x[1])})))));
   if(habitChips(p))root.append(h("section",{class:"t-card"},h("div",{class:"t-row",style:"cursor:default;flex-wrap:wrap"},h("span",{class:"t-row-t"},"Décor ",h("span",{class:"tag hl"},"Accès anticipé"),h("small",{},"Un semis de petits motifs sur la page. Les couleurs de Thalamus ne changent pas.")),h("div",{class:"t-seg"},habitChips(p)))));
+  add(root,pwaSection());
   var cur=p.outils||profilOutils("tout");var T=TOOLS.filter(function(t){return ["annot","erreurs","colleges","planning","flashcards"].indexOf(t[0])>=0});
   root.append(h("h2",{},"Outils"),h("section",{class:"t-card"},T.map(function(t){var on=cur[t[0]]!==false&&!!cur[t[0]];
     return h("label",{class:"t-row"},h("span",{class:"t-row-t"},t[1],h("small",{},t[2])),h("input",{type:"checkbox",class:"otog",checked:on,"aria-label":t[1],onchange:function(e){var o=Object.assign({},cur);o[t[0]]=e.target.checked;setPrefs({profil:"",outils:o})}}))})));
@@ -7114,6 +7121,30 @@ function mesDonnees(){var m=dataMode();
     row("Sauvegarder dans un fichier","Toutes tes données de cet appareil. "+capital(backupText())+".",exportData),
     row("Restaurer une sauvegarde","Remplace les données de cet appareil par celles d'un fichier de sauvegarde.",importData));
   return sec}
+
+/* ---------- Installer Thalamus (17/12, accès anticipé) : le manifeste rend le site installable pour tous ;
+   l'invitation (accueil sur téléphone, et Réglages) n'est montrée qu'aux comptes de la liste d'avant-première (cpS().ok).
+   Android et Chrome : la fenêtre d'installation du navigateur (beforeinstallprompt). iPhone et iPad : la marche à suivre dans Safari. ---------- */
+var PWA={evt:null,aide:false};
+function pwaRepeint(){try{var t=route().tab;if(t==="today"||t==="outils")render()}catch(e){}}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();PWA.evt=e;pwaRepeint()});
+window.addEventListener("appinstalled",function(){PWA.evt=null;PWA.aide=false;pwaRepeint()});
+function pwaInstallee(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+function pwaIos(){var u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
+function pwaOn(){return !!cpS().ok&&!pwaInstallee()&&(!!PWA.evt||pwaIos())}
+function pwaInstaller(){if(PWA.evt){var e=PWA.evt;e.prompt();e.userChoice.then(function(c){if(c&&c.outcome==="accepted")PWA.evt=null;pwaRepeint()},function(){});return}PWA.aide=!PWA.aide;render()}
+function pwaBouton(cls){return h("button",{class:cls,type:"button",onclick:pwaInstaller},PWA.evt?"Installer":PWA.aide?"Masquer":"Comment faire")}
+function pwaAide(){return h("ol",{class:"small",style:"margin:4px 0 0;padding-left:20px;flex-basis:100%"},
+  h("li",{},"Dans Safari, touche le bouton Partager (le carré avec une flèche ; sur iOS 26, il est dans le menu « … »)."),
+  h("li",{},"Choisis « Sur l'écran d'accueil », puis « Ajouter »."),
+  h("li",{},"Ouvre Thalamus depuis sa nouvelle icône. L'app garde ses données à part de Safari : tu te reconnectes une fois, avec le code reçu par e-mail."))}
+function pwaNotice(){if(!pwaOn()||!/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&!pwaIos()||LS.get("edn-pwa-plus-tard"))return null;
+  return h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Installe Thalamus sur ton écran d'accueil. "),"Il s'ouvre en plein écran, comme une app."),
+    h("button",{class:"t-link",type:"button",onclick:function(){LS.set("edn-pwa-plus-tard",true);PWA.aide=false;render()}},"Plus tard"),pwaBouton("t-btn sm"),PWA.aide&&!PWA.evt?pwaAide():null)}
+function pwaSection(){if(!pwaOn())return null;
+  return [h("h2",{},"Application"),h("section",{class:"t-card"},h("div",{class:"t-row",style:"cursor:default;flex-wrap:wrap"},
+    h("span",{class:"t-row-t"},"Installer Thalamus ",h("span",{class:"tag hl"},"Accès anticipé"),h("small",{},"Une icône sur ton écran d'accueil ou ton ordinateur, et Thalamus s'ouvre en plein écran, sans la barre du navigateur.")),
+    pwaBouton("t-btn sm"),PWA.aide&&!PWA.evt?pwaAide():null))]}
 
 /* ---- Coque ---- */
 var TNAV=[["today","Accueil","home"],["fiches","Fiches","fiches"],["entrainement","Entraînement","qcm"],["suivi","Suivi","suivi"]];
