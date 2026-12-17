@@ -4911,7 +4911,7 @@ function semioView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profi
 /* ---------- Tableau de bord de l'équipe (#tableau, 13/12) : chiffres agrégés de la bêta, recalculés par la base toutes les 5 minutes
    (docs/migrations/20261213_tableau_equipe.sql). Réservé aux administrateurs et aux membres de equipe_tableau ; des totaux seulement,
    sauf les commentaires écrits des étudiants, montrés avec leur pseudo (choix du 14/12). ---------- */
-var TB={state:"",d:null,err:"",at:0,facTout:false,avFiltre:"",avTout:false};
+var TB={state:"",d:null,err:"",at:0,facTout:false,avFiltre:"",avTout:false,fiFacTout:false};
 function tbLoad(force){if(!sbSes()||(TB.state==="run")||(!force&&TB.state&&Date.now()-TB.at<60000))return;TB.state="run";
   sbApi("/rest/v1/rpc/tableau_equipe",{method:"POST",body:{}}).then(function(r){TB.d=r||null;TB.state="ok";TB.at=Date.now();if(route().tab==="tableau")sbPaint()},
     function(e){TB.state="err";TB.at=Date.now();TB.err=/reserve_equipe/.test(e&&e.message||"")?"reserve":sbMsg(e);if(route().tab==="tableau")sbPaint()})}
@@ -4926,7 +4926,7 @@ function tbCourbe(rows,series,opt){opt=opt||{};if(!rows||!rows.length)return h("
   var X=function(i){return ml+(W-ml-mr)*(n>1?i/(n-1):0)},Y=function(v){return mt+(H-mt-mb)*(1-v/max)};
   var o='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+(opt.aria||"Courbe")+'" style="display:block;font-size:11px">';
   [0,.5,1].forEach(function(f){var v=Math.round(max*f);o+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" fill="var(--ink-3)">'+v+'</text>'});
-  var pas=Math.max(1,Math.round(n/6));for(var i=0;i<n;i+=pas){var t=rows[i].t||"";o+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle" fill="var(--ink-3)">'+(opt.jours?t.slice(8,10)+"/"+t.slice(5,7):t.slice(11,16))+'</text>'}
+  var pas=Math.max(1,Math.round(n/6));for(var i=0;i<n;i+=pas){var t=rows[i].t||"";o+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="'+(X(i)>W-mr-24?"end":X(i)<ml+24?"start":"middle")+'" fill="var(--ink-3)">'+(opt.jours?t.slice(8,10)+"/"+t.slice(5,7):t.slice(11,16))+'</text>'}
   series.forEach(function(s){o+='<polyline fill="none" stroke="'+s[1]+'" stroke-width="2"'+(s[3]?' stroke-dasharray="'+s[3]+'"':'')+' points="'+rows.map(function(r,i){return X(i).toFixed(1)+","+Y(+r[s[0]]||0).toFixed(1)}).join(" ")+'"/>'});
   o+='</svg>';var leg=series.length>1?h("div",{class:"small muted",style:"display:flex;gap:16px;margin-top:4px"},series.map(function(s){return h("span",{},h("span",{style:"display:inline-block;width:14px;height:0;vertical-align:middle;margin-right:6px;border-top:2px "+(s[3]?"dashed":"solid")+" "+s[1]}),s[2])})):null;
   return h("div",{},svg(o),leg)}
@@ -4975,6 +4975,61 @@ function tbAvis(a,k){var so=a.sondage||{},pc={};(a.pouces||[]).forEach(function(
     cs.length>15?h("button",{class:"btn sm ghost",style:"margin-top:12px",onclick:function(){TB.avTout=!TB.avTout;render()}},TB.avTout?"N'afficher que les 15 derniers":"Voir les "+cs.length+" commentaires"):null,
     h("p",{class:"small muted",style:"margin-bottom:0"},"Depuis le début de la bêta, les plus récents d'abord (300 au plus). Les adresses e-mail et numéros de téléphone écrits dans le texte sont masqués.")));
   return out}
+/* Section « Fidélité » (17/12) : clé fidelite de l'instantané (docs/migrations/20261217_tableau_fidelite.sql). Agrégats seulement. */
+var TB_JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+function tbJour(j){var d=new Date(j.slice(0,10)+"T12:00:00");return TB_JOURS[d.getDay()]+" "+j.slice(8,10)+"/"+j.slice(5,7)}
+function tbVirg(v){return v==null?"—":String(v).replace(".",",")}
+/* Barres horizontales simples : rows = [[libellé, valeur, texte à droite]]. */
+function tbListe(rows){var m=Math.max.apply(null,rows.map(function(r){return +r[1]||0}).concat([1]));
+  return h("div",{style:"display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:6px 10px;align-items:center;margin-top:10px"},rows.map(function(r){return [
+    h("span",{class:"small",style:"white-space:nowrap"},r[0]),
+    h("div",{style:"height:12px;border-radius:3px;background:var(--surface-2)"},h("div",{style:"height:100%;border-radius:3px;background:var(--accent);width:"+(100*(+r[1]||0)/m)+"%"})),
+    h("span",{class:"small",style:"white-space:nowrap;font-variant-numeric:tabular-nums"},r[2])]}))}
+function tbGrille(cases){if(!cases||!cases.length)return h("p",{class:"small muted"},"Pas encore de données.");
+  var jours=[],v={},m=1;cases.forEach(function(c){if(jours.indexOf(c.j)<0)jours.push(c.j);v[c.j+"|"+c.h]=c.n;if(c.n>m)m=c.n});jours.sort();
+  var cel=[h("span",{})];for(var hh=0;hh<24;hh++)cel.push(h("span",{class:"small muted",style:"text-align:center;font-size:10px"},hh%6===0?hh+"h":""));
+  jours.forEach(function(j){cel.push(h("span",{class:"small",style:"white-space:nowrap;padding-right:6px"},tbJour(j)));
+    for(var x=0;x<24;x++){var n=v[j+"|"+x]||0;cel.push(h("div",{title:tbJour(j)+", "+x+" h : "+plural(n,"étudiant"),style:"height:16px;border-radius:2px;background:"+(n?"color-mix(in srgb, var(--accent) "+Math.round(15+85*n/m)+"%, transparent)":"var(--surface-2)")}))}});
+  return h("div",{style:"overflow-x:auto"},h("div",{style:"display:grid;grid-template-columns:auto repeat(24,minmax(9px,1fr));gap:2px;align-items:center;min-width:300px;margin-top:10px"},cel))}
+function tbFidelite(f){var mo=f.moyenne_7j||{},se=f.semaine||{},co=f.comptes||{},ac=f.activites_7j||{},pj=f.par_jour||[],out=[];
+  var fin=f.jour?new Date(f.jour+"T12:00:00"):new Date(),dd=function(n){var x=new Date(fin);x.setDate(x.getDate()-n);return ("0"+x.getDate()).slice(-2)+"/"+("0"+(x.getMonth()+1)).slice(-2)},per="du "+dd(7)+" au "+dd(1);
+  out.push(h("h2",{},"Fidélité"),h("p",{class:"small muted",style:"margin-top:-4px"},"Sur les 7 derniers jours complets ("+per+"). Un jour de visite : l'étudiant est venu sur le site (suivi depuis le "+(f.presence_depuis?f.presence_depuis.slice(8,10)+"/"+f.presence_depuis.slice(5,7):"10/12")+"), a répondu à une question ou a donné un avis ce jour-là."),
+    h("div",{class:"kpis"},tbKpi("Venus par jour",tbVirg(mo.venus),"en moyenne, dont "+tbVirg(mo.etudie)+" ont étudié"),
+      tbKpi("Venus sur 7 jours",se.venus,se.venus?"en moyenne, "+tbPct(mo.venus||0,se.venus)+" d'entre eux viennent un jour donné":null),
+      tbKpi("Réguliers",se.reguliers_3j,"3 jours ou plus sur 7 ; "+tbN(se.reguliers_5j)+" à 5 jours ou plus, "+tbN(se.tous_les_jours)+" tous les jours"),
+      tbKpi("Temps d'étude",mo.minutes_par_etudiant!=null?mo.minutes_par_etudiant+" min":null,"par étudiant et par jour ; "+tbVirg(mo.heures)+" h au total par jour")),
+    h("div",{class:"card pad",style:"margin-top:10px"},h("b",{},"Étudiants venus chaque jour"),tbCourbe(pj.filter(function(r){return r.t.slice(0,10)<(f.jour||"9")}).map(function(r){return {t:r.t,v:r.venus,e:r.etudie}}),[["v","var(--ink-3)","Venus","4 3"],["e","var(--accent)","Ont étudié"]],{jours:true,min:5,aria:"Étudiants venus et ayant étudié chaque jour"}),
+      h("p",{class:"small muted",style:"margin-bottom:0"},"Jusqu'à hier. Avant le "+(f.presence_depuis?f.presence_depuis.slice(8,10)+"/"+f.presence_depuis.slice(5,7):"10/12")+", seuls les étudiants qui ont répondu à une question ou donné un avis sont comptés : ces jours-là sont sous-estimés.")));
+  var rep=se.repartition||[],acts=[["Épreuves",ac.epreuve],["Fiches",ac.fiches],["Questions",ac.questions],["Cartes",ac.cartes],["Autres écrans",ac.autre]],tot=0;acts.forEach(function(a){tot+=+a[1]||0});
+  out.push(h("div",{style:"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px"},
+    h("div",{class:"card pad"},h("b",{},"Nombre de jours de visite sur 7"),tbListe(rep.map(function(r){return [plural(r.jours,"jour"),r.n,h("b",{},r.n)]})),
+      h("p",{class:"small muted",style:"margin-bottom:0"},"Parmi les "+tbN(se.venus)+" étudiants venus "+per+".")),
+    h("div",{class:"card pad"},h("b",{},"Où passe le temps sur le site"),tbListe(acts.map(function(a){return [a[0],a[1],h("span",{},h("b",{},tbVirg(a[1])+" h"),h("span",{class:"muted"}," · "+tbPct(+a[1]||0,tot)))]})),
+      h("p",{class:"small muted",style:"margin-bottom:0"},"Heures cumulées "+per+", tous étudiants confondus. « Autres écrans » : accueil, suivi, compte."))));
+  out.push(h("h2",{},"Comptes de la bêta"),h("div",{class:"kpis"},
+    tbKpi("Jamais venus réviser",co.jamais_venus,"sur "+tbN(co.beta)+" comptes créés depuis le 6/12"),
+    tbKpi("Venus un seul jour",co.un_seul_jour,"puis plus revenus"),
+    tbKpi("Décrocheurs",co.decrocheurs,"venus 2 jours ou plus, plus rien depuis 5 jours"),
+    tbKpi("Revenus le lendemain",tbPct(co.actifs_j1||0,co.base_actifs_j1||0),tbN(co.actifs_j1)+" sur "+tbN(co.base_actifs_j1)+" comptes qui ont révisé"),
+    tbKpi("Revenus la 2e semaine",tbPct(co.actifs_j7||0,co.base_actifs_j7||0),tbN(co.actifs_j7)+" sur "+tbN(co.base_actifs_j7)+", entre J+7 et J+13")),
+    h("p",{class:"small muted"},"« Jamais venus réviser » : aucune visite enregistrée et aucune séance. Les retours ne comptent que les comptes qui ont révisé au moins une fois et dont l'inscription date d'assez longtemps (la veille, ou 7 jours)."));
+  var qj=f.questions_jour||[];
+  out.push(h("div",{style:"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px"},
+    h("div",{class:"card pad",style:"grid-column:1/-1"},h("b",{},"Heures de présence, jour par jour"),tbGrille(f.grille),
+      h("p",{class:"small muted",style:"margin-bottom:0"},"Nombre d'étudiants venus dans chaque heure (heure de Paris), "+per+". Plus la couleur de la case est marquée, plus ils étaient nombreux ; survole une case pour le chiffre.")),
+    h("div",{class:"card pad"},h("b",{},"Questions répondues par jour"),qj.length?tbListe(qj.map(function(r){return [tbJour(r.t),r.n,h("b",{},tbN(r.n))]})):
+      h("p",{class:"small muted"},"Compté à partir du "+(f.questions_depuis?f.questions_depuis.slice(8,10)+"/"+f.questions_depuis.slice(5,7):"17/12")+" : le premier chiffre arrivera demain."),
+      h("p",{class:"small muted",style:"margin-bottom:0"},"Réponses enregistrées dans les statistiques des questions, toutes séances confondues.")),
+    tbGroupes(f.groupes||[])));
+  return out}
+function tbGroupes(g){var cr=function(c){return g.filter(function(r){return r.critere===c})},an=cr("Année d'études"),fa=cr("Faculté"),fav=TB.fiFacTout?fa:fa.slice(0,8);
+  var cols=[{t:"",k:"valeur"},{t:"Comptes",k:"comptes",n:1},{t:"Venus 7 j",k:"venus_7j",n:1},{t:"Réguliers",k:"reguliers",n:1}];
+  return h("div",{class:"card pad",style:"grid-column:1/-1"},h("b",{},"Réguliers par année d'études et par faculté"),
+    h("div",{style:"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:8px"},
+      h("div",{},tbTable([{t:"Année d'études",k:"valeur"}].concat(cols.slice(1)),an)),
+      h("div",{},tbTable([{t:"Faculté",k:"valeur"}].concat(cols.slice(1)),fav),
+        fa.length>8?h("button",{class:"btn sm ghost",style:"margin-top:8px",onclick:function(){TB.fiFacTout=!TB.fiFacTout;render()}},TB.fiFacTout?"Ne montrer que les 8 premières":"Voir les "+fa.length+" lignes"):null)),
+    h("p",{class:"small muted",style:"margin-bottom:0"},"Venus 7 j : au moins un jour de visite "+"sur les 7 derniers jours complets ; réguliers : 3 jours ou plus. Facultés de moins de 3 comptes regroupées."))}
 function tbView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Tableau de bord"));
   if(!sbSes()||!SB.profil)return root.append(h("div",{class:"card pad"},"Connecte-toi à ton compte pour voir le tableau de bord. ",h("a",{href:"#compte"},"Mon compte"))),root;
   tbLoad();
@@ -4991,6 +5046,7 @@ function tbView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Tabl
   root.append(h("h2",{},"Inscriptions et révision"),h("div",{class:"kpis"},tbKpi("Comptes créés",k.comptes,tbPct(k.comptes,k.invites)+" des invités par mail"),tbKpi("Ont commencé à réviser",k.actifs,tbPct(k.actifs,k.comptes)+" des comptes créés"),
       tbKpi("Séances terminées",k.seances_terminees,"comptes avec au moins une séance"),tbKpi("Signalements d'erreurs",k.signalements_nouveaux,tbN(k.signalements_ouverts)+" encore ouverts au total")),
     h("div",{class:"card pad",style:"margin-top:10px"},h("b",{},"Comptes créés au fil du temps"),tbCourbe((d.inscriptions||[]).map(function(r){return {t:r.creneau,c:r.cumul}}),[["c","var(--accent)","Comptes"]],{jours:true,min:5,aria:"Cumul des comptes créés"})));
+  if(d.fidelite)add(root,tbFidelite(d.fidelite));
   var prof=(d.profil||[]),cr=function(c){return prof.filter(function(r){return r.critere===c&&!r.non_renseigne}).sort(function(a,b){return a.ordre!=null&&b.ordre!=null?a.ordre-b.ordre:0})},
     part=function(c){var rs=prof.filter(function(r){return r.critere===c}),t=0,nr=0;rs.forEach(function(r){t+=r.comptes;if(r.non_renseigne)nr+=r.comptes});return (t-nr)+" sur "+t},fac=cr("Faculté"),an=cr("Année d'études");
   root.append(h("h2",{},"Facultés et années d'études"),h("div",{class:"card pad"},h("div",{style:"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px"},
