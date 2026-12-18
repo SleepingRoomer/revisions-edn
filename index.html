@@ -2514,7 +2514,7 @@ function renderShellAncien(){var r=route();var cur={correction:tool("suivi")?"su
 function initials(){var n=(S.name||(SB.profil&&SB.profil.pseudo)||"").trim();if(!n)return "?";var p=n.split(/\s+/);return (p[0][0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase()}
 function nameLines(){var n=(S.name||"").trim();if(!n)return h("div",{},"Candidat");var p=n.split(/\s+/);return h("div",{},p[0],p.length>1?h("br"):null,p.slice(1).join(" "))}
 
-function render(){var r=route();if(r.tab==="guide"){location.replace("#today");return}var exam=r.tab==="epreuve"||r.tab==="correction"||r.tab==="essai"||r.tab==="essai-synapse";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null}if(FA.tb||FA.pop)faClose();
+function render(){var r=route();if(r.tab==="guide"){location.replace("#today");return}var exam=r.tab==="epreuve"||r.tab==="correction"||r.tab==="essai"||r.tab==="essai-synapse";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null;S.j0Undo=null}if(FA.tb||FA.pop)faClose();
   if(!exam&&S.exam&&(!S.exam.finished||S.exam.savedAll())){if(!S.exam.finished)persistExam(S.exam);S.exam=null}
   if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();glInit();var app=document.getElementById("app");var view;
   if(r.tab==="essai")view=essaiRoute(r.arg);
@@ -3932,8 +3932,8 @@ var TOOLS=[["carnet","Carnet d'erreurs","Garder les questions et les proposition
   ["erreurs","Erreurs sur la fiche","Sur chaque fiche, l'encadré « À relire » qui regroupe tes erreurs aux QCM par notion."],
   ["suivi","Suivi","Scores, note validante, état de chaque objectif de connaissance, historique des séries."],
   ["annot","Annoter et modifier les fiches","Surligner, commenter et corriger le texte d'une fiche lue sur le site."],
-  ["colleges","Collèges","Ton avancement chapitre par chapitre dans les référentiels."],
-  ["planning","Planning","Dates d'examens, compte à rebours et échéances."],
+  ["colleges","Collèges","Ton avancement dans chaque matière."],
+  ["planning","Planning","Tes révisions à venir, tes dates d'examens et le compte à rebours."],
   ["flashcards","Flashcards","Des cartes en répétition espacée : les tiennes, faites depuis les fiches, et tes paquets Anki."]];
 var PROFILS=[["essentiel","L'essentiel","Les fiches et les QCM, rien d'autre.",[]],["edn","Comme aux EDN","Avec le carnet d'erreurs et le suivi.",["carnet","erreurs","suivi","flashcards"]],["tout","Tout","Tous les outils.",TOOLS.map(function(t){return t[0]})]];
 var RYTHMES=[[[1,7,30],"J1 · J7 · J30"],[[1,3,7,14,30],"J1 · J3 · J7 · J14 · J30"],[[2,10,30],"J2 · J10 · J30"],[[1,7,30,90],"J1 · J7 · J30 · J90"]];
@@ -4252,7 +4252,11 @@ function ednMap(){var best={},titles={};
   itemsSorted().forEach(function(it){var st=itemStage(it.id)+2;(it.items_lisa||[]).forEach(function(n){n=+n;if(!best[n]||best[n]<st)best[n]=st;titles[n]=titles[n]||it.titre})});
   collegesSorted().forEach(function(c){(c.chapitres||[]).forEach(function(ch){var s=chapStatus(c,ch);(ch.items||[]).forEach(function(n){n=+n;titles[n]=titles[n]||ch.titre;if(s.i&&(!best[n]||best[n]<s.i))best[n]=s.i})})});
   return {best:best,titles:titles}}
-function collegesView(){var root=h("div",{},ownerNote(),h("h1",{class:"bartitle"},"Collèges"),
+/* Sans collège enregistré (tous les étudiants) : l'avancement par matière, calculé sur le programme (18/12, la page était vide). */
+function collegesProgView(){var root=h("div",{class:"t-stack"});root.append(tHead("Collèges","Ton avancement dans chaque matière. Touche une matière pour voir ses fiches."));
+  if(!PROG||FL.state==="loading")return root.append(loadingCard()),root;
+  add(root,collegesSuivi(startedIds(),true)||h("div",{class:"t-notice"},h("div",{class:"grow"},"La liste des matières n'a pas pu être chargée. Vérifie ta connexion, puis recharge la page.")));return root}
+function collegesView(){if(!waiting()&&S.got.colleges&&!collegesSorted().length)return collegesProgView();var root=h("div",{},ownerNote(),h("h1",{class:"bartitle"},"Collèges"),
   h("p",{class:"lead"},"Avancement par collège. Un chapitre est fait dès que sa fiche existe ; sa couleur suit ensuite la révision espacée (J1, J7, J30). Pour un chapitre travaillé sans fiche, utilise « Marquer fait »."));
   if(waiting()||!S.got.colleges)return root.appendChild(loadingCard()),root;
   root.append(legend());
@@ -4287,7 +4291,10 @@ function collegesSummary(){var cols=collegesSorted();if(!cols.length)return null
 var PF=[["all","Tout"],["cours","Cours"],["conf","Conférences"],["exam","Examens et EDN"],["quiz","Quiz"],["rangA","Rang A"]];
 function persoPlanning(){return S.got.planning&&(!S.planning||S.planningId==="perso")}
 function saveEvents(evs){var d=Object.assign({titre:"Mes échéances"},S.planning||{},{events:evs});return S.db.doc("planning/perso").set(d)}
-function persoView(){var root=h("div",{},h("h1",{class:"bartitle"},"Mes échéances"),h("p",{class:"lead"},"Ajoute tes examens, EDN blancs et autres dates importantes : le prochain s'affiche en compte à rebours sur la page Aujourd'hui."));
+/* Étapes des items commencés (J1, J7, J30…), les mêmes que dans l'espace Synapse (18/12). */
+function planRevisions(){if(!PROG||FL.state==="loading")return loadingCard();if(rythmeMode()==="sans")return h("div",{class:"t-notice"},h("div",{class:"grow"},"Tu révises sans rythme : aucune étape n'est programmée."),h("a",{class:"t-link",href:"#rythme"},"Choisir un rythme"));
+  return synAgenda(startedIds())||h("div",{class:"t-notice"},h("div",{class:"grow"},"Tes révisions s'afficheront ici dès que tu auras commencé un item."),h("a",{class:"t-btn sm",href:"#fiches"},"Choisir une fiche"))}
+function persoView(){var root=h("div",{},h("h1",{class:"bartitle"},"Planning"),h("h2",{},"Mes révisions"),planRevisions(),h("h2",{},"Mes échéances"),h("p",{class:"lead"},"Ajoute tes examens, EDN blancs et autres dates importantes : le prochain s'affiche en compte à rebours sur la page Aujourd'hui."));
   var E=S.evDraft;var di=h("input",{type:"date",class:"cin",min:today(),oninput:function(e){E.date=e.target.value}});di.value=E.date;
   var li=h("input",{type:"text",class:"cin",maxlength:"120",placeholder:"Ex. Examen de pédiatrie, EDN blanc…",oninput:function(e){E.libelle=e.target.value}});li.value=E.libelle;
   var ty=h("select",{class:"cin",onchange:function(e){E.type=e.target.value}},[["examen","Examen"],["edn","EDN ou EDN blanc"],["autre","Autre"]].map(function(o){return h("option",{value:o[0],selected:E.type===o[0]},o[1])}));
@@ -4458,9 +4465,20 @@ function idbOpen(){return new Promise(function(res,rej){try{var r=indexedDB.open
   r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.onblocked=function(){rej(new Error("base bloquée"))}}catch(e){rej(e)}})}
 function idbTx(mode,fn){return new Promise(function(res,rej){if(!LDB.idb){res(null);return}var tx;try{tx=LDB.idb.transaction("docs",mode)}catch(e){rej(e);return}
   var out=fn(tx.objectStore("docs"));tx.oncomplete=function(){res(out)};tx.onerror=function(){rej(tx.error)};tx.onabort=function(){rej(tx.error||new Error("écriture annulée"))}})}
+/* Stockage persistant (18/12, retour étudiant) : Firefox ouvre une fenêtre d'autorisation, qui surprenait dès l'arrivée sur le site.
+   Sur Firefox, on ne demande donc plus rien au chargement : un encadré de l'accueil explique pourquoi, une fois un item commencé.
+   Les autres navigateurs décident seuls, sans fenêtre : on leur demande comme avant. */
+var PERS={etat:""};
+function persInit(){try{var st=navigator.storage;if(!st||!st.persist||!st.persisted)return;
+  if(!/firefox\//i.test(navigator.userAgent)){st.persist().catch(function(){});return}
+  st.persisted().then(function(ok){PERS.etat=ok?"ok":"demander";if(!ok&&S.dbState==="on")rerender()}).catch(function(){})}catch(e){}}
+function persNotice(){if(PERS.etat!=="demander"||LS.get("edn-persist-vu")||!startedIds().length)return null;
+  function fin(){LS.set("edn-persist-vu",true);PERS.etat="vu";render()}
+  return h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Garder tes données dans ce navigateur ? "),"Ta séance en cours et tes paquets Anki importés ne sont gardés que sur cet appareil, et Firefox peut les effacer s'il manque de place. Si tu acceptes, il te demandera de confirmer. Cela n'ouvre aucun accès à tes fichiers."),
+    h("button",{class:"t-btn sm",type:"button",onclick:function(){navigator.storage.persist().then(fin,fin)}},"Les garder"),h("button",{class:"t-link",type:"button",onclick:fin},"Non merci"))}
 function ldbLoad(){if(LDB.idb)return Promise.resolve();return idbOpen().then(function(db){LDB.idb=db;
     return idbTx("readonly",function(st){return {k:st.getAllKeys(),v:st.getAll()}}).then(function(r){var c={};(r.k.result||[]).forEach(function(k,i){c[k]=r.v.result[i]});LDB.cache=c})},
-  function(){LDB.mem=true;LDB.cache={}}).then(function(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}})}
+  function(){LDB.mem=true;LDB.cache={}}).then(persInit)}
 function ldbNotify(){LDB.subsC.forEach(function(s){try{s.next(snapC(LDB.cache,s.c))}catch(e){console.error(e)}});LDB.subsD.forEach(function(s){try{s.next(snapD(LDB.cache,s.p))}catch(e){console.error(e)}})}
 function ldbWrite(p){var d=LDB.cache[p];sbTouch(p);
   return idbTx("readwrite",function(st){if(d===undefined)st.delete(p);else st.put(JSON.parse(JSON.stringify(d)),p);return null}).then(function(){LS.set("edn-local-maj",new Date().toISOString())},
@@ -6147,7 +6165,11 @@ function tNbQ(id,pl){var b=tBank(id);if(!b)return 0;pl=pl||tPlan(id);var nq=b.q|
 function stepColor(e){var n=tNote(e);if(n==null)return "done";return n>=.8?"ok":n>=.6?"mid":"bad"}
 function parcWrite(id,fn){if(!S.db)return Promise.reject(new Error("base indisponible"));var cur=parcoursOf(id);var d=cur?JSON.parse(JSON.stringify(cur)):{item:String(id),etapes:[]};delete d.ancien;(d.etapes||[]).forEach(function(e){delete e.ancien});fn(d);d.maj=new Date().toISOString();S.parc[id]=d;render();
   return S.db.doc("parcours/"+id).set(d).catch(function(e){toast("Ton parcours n'a pas été enregistré ("+((e&&e.message)||"erreur")+").");throw e})}
-function tMarkRead(id,date){var b0=bdgCounts();var pr=parcWrite(id,function(d){d.j0=date||today();d.j0m=new Date().toISOString();d.etapes=d.etapes||[]});bdgNote(b0);render();pr.catch(function(){})}
+function tMarkRead(id,date){var b0=bdgCounts();var pr=parcWrite(id,function(d){d.j0=date||today();d.j0m=new Date().toISOString();d.etapes=d.etapes||[]});S.j0Undo=String(id);bdgNote(b0);render();pr.catch(function(){})}
+/* Clic par erreur sur « J'ai lu la fiche » (18/12, retour étudiant) : annulation proposée tant qu'on reste sur la fiche et qu'aucune étape n'est faite. */
+function j0UndoBox(id,pl){if(S.j0Undo!==String(id)||!pl||pl.E.length||S.j0Edit===String(id))return null;
+  return h("div",{class:"t-notice",role:"status"},h("div",{class:"grow"},h("b",{},"C'est noté. "),pl.next?"Prochaine étape : "+pl.next.lab+", "+whenTxtPlain(pl.next.due)+".":"L'item est dans tes révisions."),
+    h("button",{class:"t-btn sm ghost",type:"button",onclick:function(){S.j0Undo=null;parcWrite(id,function(d){d.j0=null;d.j0m=new Date().toISOString();d.etapes=[]}).catch(function(){})}},"Annuler"))}
 function tRelu(id){var pl=tPlan(id);if(!pl||!pl.next)return;parcWrite(id,function(d){d.etapes.push({e:pl.next.lab,date:today(),relu:true})}).catch(function(){})}
 function tUndoStart(id){if(!confirm("Retirer cet item de tes révisions ? Ses résultats restent dans ton suivi."))return;parcWrite(id,function(d){d.j0=null;d.j0m=new Date().toISOString();d.etapes=[]}).catch(function(){})}
 /* Date du J0 choisie par l'étudiant (retour de bêta, 13/12/2026) : fiche lue un autre jour, ou J0 à déplacer.
@@ -6268,8 +6290,7 @@ function synExplain(compact){var steps=[
     h("p",{},"La fiche est découpée par objectif de connaissance, ceux du programme officiel. Tu lis le bloc d'un objectif, tu réponds aussitôt sans le cours sous les yeux, puis tu passes à l'objectif suivant. Répondre juste après avoir lu aide plus à retenir que relire, et des passages courts sont plus faciles à suivre.")),ol,
     h("p",{class:"syn-alt"},h("b",{},"Tu préfères lire toute la fiche d'abord ? "),"Aucun souci : les mêmes questions t'attendent en bas de chaque fiche."),h("a",{class:"syn-link",href:"#synapse"},"Découvrir la méthode Synapse ›"))}
 function synEnd(id){var ok=apprReady(id);var pa=null,pt=null;if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
-  function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
-  function b(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA,"fiche")}},lab,P&&P.etapes.length?" · "+plural(nq(P),"question"):"")}
+  function b(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA,"fiche")}},lab)}
   var sv=apprEnCours(id);
   return h("div",{class:"t-todo t-appr syn-end",id:"fs-synapse"},h("div",{class:"grow"},synMark(22),h("b",{},sv?"Ta séance Synapse t'attend":"Fiche lue ? Passe aux questions"),
     h("p",{},sv?seanceTxt(sv)+". Reprends-la là où tu t'es arrêté.":"Les questions de chaque objectif, dans l'ordre de la fiche, avec la correction tout de suite. En cas de doute, le bloc de cours est dans la correction.")),
@@ -6498,8 +6519,7 @@ function apprRevoir(ex,k,ouvert){var d=h("details",{class:"cdet xappr-rev",open:
   return ouvert?h("div",{class:"syn-revoici"},h("p",{},h("b",{},"Tu t'es trompé sur ce bloc.")," Le revoici."),d):d}
 function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprReady(id);var pa=null,pt=null;
   if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
-  function nq(P){return P.etapes.reduce(function(t,e){return t+e.qids.length},0)}
-  function opt(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA)}},lab,P?" · "+plural(nq(P),"question"):"")}
+  function opt(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA)}},lab)}
   return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif de connaissance. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")),
       !ok?h("p",{class:"small muted"},"Préparation…"):pt&&pt.sans?h("p",{class:"small muted"},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null),
     h("div",{class:"row wrapok",style:"gap:10px"},opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seul"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
@@ -6802,6 +6822,7 @@ function homeView(){var root=h("div",{class:"t-stack"});if(waiting()||!PROG||FL.
   if(hb==="fanon"){var fc=HB_FANON[Math.floor(Date.now()/864e5)%HB_FANON.length];root.append(h("blockquote",{class:"hb-cit"},h("q",{},fc[0]),h("cite",{},"Frantz Fanon, "+fc[1])))}
   var sv=seanceEnCours();if(sv)root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},seanceEtat(sv).paused?"Séance en pause. ":"Séance en cours. "),seanceTxt(sv)),
     h("button",{class:"t-link",onclick:function(){if(!confirm("Abandonner cette séance ? Les réponses déjà données ne seront pas enregistrées."))return;LS.del("edn-seance");LS.del(examKey(["__seance"]));S.seanceSerie=null;render()}},"Abandonner"),h("a",{class:"t-btn sm",href:"#epreuve/__seance"},"Reprendre")));
+  add(root,persNotice());
   if(needBackup())root.append(h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Pense à sauvegarder tes données. "),"Elles ne sont enregistrées que dans ce navigateur ("+backupText()+")."),h("button",{class:"t-btn sm",onclick:exportData},"Sauvegarder")));
   add(root,sbNudge());
   add(root,pwaNotice());
@@ -7035,7 +7056,7 @@ function ficheHeadT(id){var pl=tPlan(id),e=tEtat(id,pl),bank=tBank(id);var box=h
       pl&&!pl.p.ancien&&!pl.E.length?h("button",{class:"t-link",onclick:function(){tUndoStart(id)}},"Retirer de mes révisions"):null,
       S.db&&razHas(id)?h("button",{class:"t-link",onclick:function(){S.raz={id:String(id)};render();setTimeout(function(){var c=document.querySelector("[data-raz-annuler]");if(c)c.focus()},30)}},"Remettre à zéro ma progression"):null)));
   if(S.raz&&S.raz.id===String(id))box.append(razModal(id));
-  add(box,apprPicker(id));box.append(stepsT(id,pl));
+  add(box,apprPicker(id));add(box,j0UndoBox(id,pl));box.append(stepsT(id,pl));
   if(S.j0Edit===String(id)&&S.db&&(pl?!pl.p.ancien:tHasFiche(id)))box.append(j0Form(id,pl));
   else if(!pl&&tHasFiche(id))box.append(h("div",{class:"t-todo"},h("div",{class:"grow"},h("b",{},"J0 : lis la fiche"),h("p",{},"Quand tu as fini, dis-le : tes révisions de l'item se programment toutes seules, à J"+offsets().join(", J")+".")),h("div",{class:"row wrapok",style:"gap:8px 16px"},h("button",{class:"t-btn",onclick:function(){tMarkRead(id)}},"J'ai lu la fiche"),S.db?h("button",{class:"t-link",onclick:function(){S.j0Edit=String(id);render()}},"Je l'ai lue un autre jour"):null)));
   else if(pl&&pl.next&&pl.next.due<=today()){var rel=pl.next.relire,s2=syn2Txt(id,pl);
@@ -7268,19 +7289,20 @@ function mosaique(st){if(!PROG)return null;var ids=progIds(),cells=mosCells();if
 
 /* ---- Suivi par collège (29/11) : une ligne par spécialité dont au moins un item est commencé.
    Items commencés / items de la spécialité, rang A acquis sur ces items, note moyenne des questions de la spécialité, étapes dues. */
-function collegesSuivi(st){if(!st.length||!PROG)return null;var by={};function g(sp){return by[sp]||(by[sp]={sp:sp,tot:0,ids:[],due:0,pts:0,nq:0})}
+/* tous : la page Collèges liste aussi les matières pas encore commencées (18/12). */
+function collegesSuivi(st,tous){if((!st.length&&!tous)||!PROG)return null;var by={};function g(sp){return by[sp]||(by[sp]={sp:sp,tot:0,ids:[],due:0,pts:0,nq:0})}
   progIds().forEach(function(id){tSpecs(id).forEach(function(sp){g(sp).tot++})});
   var t=today();st.forEach(function(id){var pl=tPlan(id),du=pl&&pl.next&&pl.next.due<=t;tSpecs(id).forEach(function(sp){var o=g(sp);o.ids.push(id);if(du)o.due++})});
   S.results.forEach(function(r){(r.reponses||[]).forEach(function(x){var it=x.qid?bqFileOf(x.qid):(S.series[r.serie_id]||{}).item;if(!it)return;tSpecs(it).forEach(function(sp){if(!by[sp])return;by[sp].pts+=+x.pts||0;by[sp].nq++})})});
-  var L=Object.keys(by).map(function(k){return by[k]}).filter(function(o){return o.ids.length}).sort(function(a,b){return b.ids.length-a.ids.length||a.sp.localeCompare(b.sp,"fr")});if(!L.length)return null;
-  var sec=h("section",{class:"t-card t-colls"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Par collège · "+plural(L.length,"spécialité")+" commencée"+(L.length>1?"s":"")),collMulti()?h("span",{class:"small muted"},h("span",{class:"tag hl"},"Accès anticipé")," Un item compte dans chaque collège qui le traite"):null));
+  var L=Object.keys(by).map(function(k){return by[k]}).filter(function(o){return tous||o.ids.length}).sort(function(a,b){return b.ids.length-a.ids.length||a.sp.localeCompare(b.sp,"fr")});if(!L.length)return null;
+  var sec=h("section",{class:"t-card t-colls"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},tous?plural(L.length,"matière"):"Par collège · "+plural(L.length,"spécialité")+" commencée"+(L.length>1?"s":"")),collMulti()?h("span",{class:"small muted"},h("span",{class:"tag hl"},"Accès anticipé")," Un item compte dans chaque collège qui le traite"):null));
   L.forEach(function(o){var ra=rangPct(o.ids,"A"),k=SPEC_PICTO[o.sp]||"fiche",p=o.tot?o.ids.length/o.tot:0;var note=o.nq?o.pts/o.nq*20:null;
     sec.append(h("a",{class:"t-row t-coll",href:"#fiches",onclick:function(){S.spec=o.sp;S.tFilter="tout"}},
       h("span",{class:"t-picto"+(PICTO_ROSE[k]?" pk":"")},svg('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+PICTO[k]+'</svg>')),
       h("span",{class:"t-row-t"},o.sp,h("small",{},plural(o.ids.length,"item")+" sur "+o.tot+(o.due?" · "+plural(o.due,"étape")+" à faire":"")),
-        h("span",{class:"t-cbar",role:"img","aria-label":pct(p)+" des items commencés"},h("i",{style:"width:"+Math.max(2,Math.round(p*100))+"%"}))),
-      h("span",{class:"t-cstat"},h("b",{},ra==null?"–":pct(ra)),h("small",{},"rang A acquis")),
-      h("span",{class:"t-cstat"},h("b",{},note==null?"–":fmtPts(Math.round(note*10)/10)),h("small",{},note==null?"pas de question":"/ 20 · "+plural(o.nq,"question"))),chev()))});
+        h("span",{class:"t-cbar",role:"img","aria-label":pct(p)+" des items commencés"},h("i",{style:"width:"+(o.ids.length?Math.max(2,Math.round(p*100)):0)+"%"}))),
+      !o.ids.length?null:h("span",{class:"t-cstat"},h("b",{},ra==null?"–":pct(ra)),h("small",{},"rang A acquis")),
+      !o.ids.length?null:h("span",{class:"t-cstat"},h("b",{},note==null?"–":fmtPts(Math.round(note*10)/10)),h("small",{},note==null?"pas de question":"/ 20 · "+plural(o.nq,"question"))),chev()))});
   return sec}
 
 /* ---- Tier-list des matières (#tierlist, accès anticipé) ----
