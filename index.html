@@ -3459,7 +3459,8 @@ function isMediaObj(o){if(!o)return false;if(o.multimedia!=null)return !!o.multi
   return /multimedia/.test(fold(o.rubrique||""))||/multimedia/.test(l)||/^(photo(graphie)?s?|iconographies?|images?|videos?)\b/.test(l)||/^radiographies? (d'|de |du |des )/.test(l)||/\((photo(graphie)?s?|radio(graphie)?s?|iconographies?|images?)\)\s*$/.test(l)}
 function icoOfficielles(id){if(id==null)return [];id=String(id);var f=S.fiches[id],l=f&&Array.isArray(f.iconographies)?f.iconographies:null;
   if(!l){f=FL.files[id];l=f&&Array.isArray(f.iconographies)?f.iconographies:[]}
-  return l.filter(function(x){return x&&/^O\d+$/.test(x.id||"")&&imgKind(x.url)==="site"}).map(function(x){return Object.assign({},x,{off:true})})}
+  /* « anticipe » : visuel réservé aux comptes de la liste d'accès anticipé (même test que collMulti). */
+  return l.filter(function(x){return x&&/^O\d+$/.test(x.id||"")&&imgKind(x.url)==="site"&&(!x.anticipe||cpS().ok)}).map(function(x){return Object.assign({},x,{off:true})})}
 function iconosOf(it,id){var own=(it&&Array.isArray(it.iconographies)?it.iconographies:[]).filter(function(x){return x&&x.id&&!/^O\d+$/.test(x.id)&&imgKind(x.url)});
   return icoOfficielles(id!=null?id:it&&(it.id!=null?it.id:it.num)).concat(own)}
 /* Lien vers le texte d'une licence Creative Commons (« CC BY-SA 4.0 », « CC0 »…) ; rien pour le domaine public. */
