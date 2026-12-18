@@ -1951,12 +1951,12 @@ function uiSave(){if(!S.db||UI.applying)return;var k={};UI_KEYS.forEach(function
   try{localStorage.setItem("edn-ui-maj",JSON.stringify(maj))}catch(e){}S.db.doc("reglages/interface").set({maj:maj,k:k}).catch(function(){})}
 function uiSync(d){var loc=LS.get("edn-ui-maj");
   if(d&&d.maj&&d.k&&(!loc||d.maj>loc)){UI.applying=true;try{UI_KEYS.forEach(function(x){if(d.k[x]===undefined)LS.del(x);else LS.set(x,d.k[x])});LS.set("edn-ui-maj",d.maj)}finally{UI.applying=false}
-    S.mode=LS.get("edn-mode")||"epreuve";S.side=LS.get("edn-side")||"right";S.ficheFull=LS.get("edn-fiche-full")===true;S.ficheToc=LS.get("edn-fiche-toc")===true;S.carnetType=LS.get("edn-ctype")||"question";return}
+    S.mode=LS.get("edn-mode")||"entrainement";S.side=LS.get("edn-side")||"right";S.ficheFull=LS.get("edn-fiche-full")===true;S.ficheToc=LS.get("edn-fiche-toc")===true;S.carnetType=LS.get("edn-ctype")||"question";return}
   if(!loc&&UI_KEYS.some(function(x){return LS.get(x)!==null}))uiSave()}
 var S={db:null,user:null,owner:true,name:"",dbState:"loading",items:{},series:{},results:[],planning:null,relec:{},relecBusy:{},
   got:{items:false,series:false,results:false,planning:false,relec:false,colleges:false,carnet:false},colleges:{},prog:{},progBusy:{},carnet:{},carnetBusy:{},noteDraft:{},noteSaved:{},carnetFilter:"a_revoir",carnetType:LS.get("edn-ctype")||"question",propShown:{},itemDraft:{sel:"",num:"",titre:"",note:""},carnetSerie:null,openCol:LS.get("edn-opencol")||{},
   exam:null,confirm:false,navOpen:false,sheet:false,planningId:null,ficheEdit:{},evDraft:{date:"",libelle:"",type:"examen"},histMore:false,upMore:false,ficheQ:"",ficheSp:"",planFilter:"all",planMore:false,
-  mode:LS.get("edn-mode")||"epreuve",side:LS.get("edn-side")||"right",navHidden:false,toast:"",errOpen:{},errDone:{},ficheFocus:null,icoEdit:{},fiches:{},ficheA:false,annot:{},ficheEd:null,ficheFull:LS.get("edn-fiche-full")===true,ficheToc:LS.get("edn-fiche-toc")===true,prefs:null,rythmeEdit:false,mem:{},seanceSerie:null,bqNote:"",sig:null,parc:{},relTo:{},tFilter:"tout",seanceTitre:""};
+  mode:LS.get("edn-mode")||"entrainement",side:LS.get("edn-side")||"right",navHidden:false,toast:"",errOpen:{},errDone:{},ficheFocus:null,icoEdit:{},fiches:{},ficheA:false,annot:{},ficheEd:null,ficheFull:LS.get("edn-fiche-full")===true,ficheToc:LS.get("edn-fiche-toc")===true,prefs:null,rythmeEdit:false,mem:{},seanceSerie:null,bqNote:"",sig:null,parc:{},relTo:{},tFilter:"tout",seanceTitre:""};
 
 /* ---------- helpers ---------- */
 function h(tag,attrs){var el=document.createElement(tag);attrs=attrs||{};
@@ -2951,7 +2951,7 @@ function programmeRow(s){var it=S.items[s.item]||{};var l=latestOf(s.id);var lat
       ladder(s.item,s.id)),
     h("div",{class:"prog-actions"},ext(it.fiche_url,"Ouvrir la fiche","btn sm ghost hide-m"),needsRelec(s)?relecBox(s.id):h("span",{class:"tag hl",title:"À partir de J30, pas de relecture : la série de QCM reprend toute la fiche."},"Sans relecture"),qcm))}
 function modePicker(){var d={epreuve:"Chronométré, correction à la fin.",entrainement:"Correction après chaque question."};
-  return h("div",{class:"modes"},h("div",{class:"seg",role:"radiogroup","aria-label":"Mode de l'épreuve"},[["epreuve","Conditions EDN"],["entrainement","Entraînement"]].map(function(o){
+  return h("div",{class:"modes"},h("div",{class:"seg",role:"radiogroup","aria-label":"Mode de l'épreuve"},[["entrainement","Entraînement"],["epreuve","Conditions EDN"]].map(function(o){
       return h("button",{type:"button",role:"radio","aria-checked":String(S.mode===o[0]),onclick:function(){S.mode=o[0];LS.set("edn-mode",o[0]);render()}},o[1])})),
     h("span",{class:"small muted"},d[S.mode]||""))}
 function launch(sids){go("#epreuve/"+encodeURIComponent(sids.join(",")))}
@@ -3163,10 +3163,14 @@ function examSettings(ex){var box=h("div",{class:"xset"});
 function setExamMode(ex,m){if(ex.mode===m)return;
   if(m==="epreuve"&&ex.mode==="entrainement")ex.sids.forEach(function(sid){var as=ex.answers[sid]||{};Object.keys(as).forEach(function(n){if(as[n]&&as[n].done)as[n].vu=true})});
   ex.mode=m;S.mode=m;LS.set("edn-mode",m);persistExam(ex);render()}
+/* QROC (18/12, retour étudiant) : le curseur est placé d'office dans le champ. Pas sur écran tactile : le clavier cacherait l'énoncé.
+   Champ encore vide : les flèches ← et → continuent de changer de question. */
+function qrocFocus(inp){if(window.matchMedia("(hover:none)").matches)return;setTimeout(function(){var a=document.activeElement;
+  if(!inp.isConnected||S.confirm||S.sheet||LB.on||GL.pop||S.synCours!=null||(a&&a!==document.body))return;inp.focus({preventScroll:true});inp.setSelectionRange(inp.value.length,inp.value.length)},0)}
 /* Raccourcis clavier pendant l'épreuve et la correction */
 document.addEventListener("keydown",function(ev){if(LB.on||GL.pop||S.synCours==null||!document.querySelector(".syn-cbg"))return;if(ev.key==="Escape"){S.synCours=null;render()}ev.stopImmediatePropagation()},true);
 document.addEventListener("keydown",function(ev){if(LB.on)return;var r=route();if((r.tab!=="epreuve"&&r.tab!=="correction"&&r.tab!=="essai")||!S.exam||S.confirm)return;var ex=S.exam;
-  if(ev.ctrlKey||ev.metaKey||ev.altKey)return;var tg=ev.target;if(tg&&(tg.tagName==="INPUT"&&tg.type==="text"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"))return;
+  if(ev.ctrlKey||ev.metaKey||ev.altKey)return;var tg=ev.target;if(tg&&(tg.tagName==="INPUT"&&tg.type==="text"&&!(tg.classList.contains("xqroc")&&!tg.value&&/^Arrow(Left|Right)$/.test(ev.key))||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"))return;
   if(ex.finished&&!ex.review)return;if(ex.paused)return;
   var k=ev.key;
   if(/^[a-zA-Z]$/.test(k)){var el=document.querySelector('.xprops input[data-l="'+k.toUpperCase()+'"]');if(el&&!el.disabled){ev.preventDefault();el.click()}return}
@@ -3238,7 +3242,7 @@ function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.
   else if(t==="QROC"){var Qr=Q.qroc||{};var cnt=h("span",{class:"small muted"},wordCount(choix)+" / 5 mots");
     var inp=h("input",{type:"text",class:"cin xqroc",disabled:locked,maxlength:"120",placeholder:Qr.numerique?"Valeur"+(Qr.unite?" ("+Qr.unite+")":""):"Ta réponse",autocomplete:"off",spellcheck:"false","aria-label":"Ta réponse",
       oninput:function(ev){var v=ev.target.value;(ex.answers[sid]=ex.answers[sid]||{})[Q.n]={choix:v,done:false};persistExam(ex);var w=wordCount(v);cnt.textContent=w+" / 5 mots";cnt.style.color=w>5?"var(--bad)":"";if(vb)vb.disabled=!v.trim()||w>5},
-      onkeydown:function(ev){if(ev.key==="Enter"&&vb&&!vb.disabled){ev.preventDefault();vb.click()}}});inp.value=choix;
+      onkeydown:function(ev){if(ev.key==="Enter"&&vb&&!vb.disabled){ev.preventDefault();vb.click()}}});inp.value=choix;if(!locked)qrocFocus(inp);
     box.append(h("div",{class:"xqrocbox"},inp,Qr.unite&&!Qr.numerique?h("span",{class:"small muted"},Qr.unite):null,cnt));
     if(showCorr&&a.done)box.append(h("div",{class:"small",style:"margin:-4px 0 10px"},"Ta réponse : ",h("b",{},fmtChoix(Q,a.choix))))}
   else if(t==="TCS"){var labs=tcsLabels(Q);var pan=(Q.tcs||{}).panel||[0,0,0,0,0];var mx=Math.max.apply(null,pan.concat([1]));
@@ -3889,7 +3893,7 @@ function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.f
       h("i",{class:"dot "+(x?x.k:"none"),title:x?x.t:""}),h("span",{},s.titre||"Introduction"),s.rang?h("small",{},s.rang):null)}));
   var body=h("div",{class:"fr-body"});var fcOn=!!(FC.pick&&S.db&&tool("flashcards")&&!E);var fcQ=!!(!FC.pick&&S.db&&tool("flashcards")&&!E);
   if(can&&!fcOn&&!E&&(S.hlAide||(!nHl&&!nNote&&!LS.get("edn-hl-vu")))){body.append(h("div",{class:"fc-hint hl-hint",role:"note"},
-    h("div",{class:"grow"},h("b",{},"Surligne ta fiche. "),"Sélectionne un passage (appui long sur téléphone) : une barre apparaît pour le surligner en 6 couleurs ou y ajouter un commentaire. Touche un surlignage pour le modifier ou l'effacer. Tout reste dans ton compte."),
+    h("div",{class:"grow"},h("b",{},"Surligne ta fiche. "),"Sélectionne un passage"+(window.matchMedia("(hover:none)").matches?" (appui long)":"")+" : une barre apparaît pour le surligner en 6 couleurs ou y ajouter un commentaire. Touche un surlignage pour le modifier ou l'effacer. Tout reste dans ton compte."),
     h("button",{class:"btn sm",type:"button",onclick:function(){LS.set("edn-hl-vu",true);S.hlAide=false;render()}},"Compris")))}
   if(fcOn){var fcN=fcAll().filter(function(x){return x.c.src&&x.c.src.f===String(id)}).length;body.append(h("div",{class:"fc-hint"},h("div",{class:"grow"},h("b",{},"Touche un bloc pour en faire une carte. "),"Un titre emporte toute sa sous-partie. Tu peux aussi sélectionner un passage, puis « Flashcard » : il devient le trou d'une carte à trous."),
     fcN?h("button",{class:"btn sm navy",onclick:function(){fcRevStart("f:"+id)}},fcN>1?"Réviser les "+fcN+" cartes de cette fiche":"Réviser la carte de cette fiche"):null))}
@@ -6269,7 +6273,7 @@ function synEnd(id){var ok=apprReady(id);var pa=null,pt=null;if(ok){var f=apprFi
   var sv=apprEnCours(id);
   return h("div",{class:"t-todo t-appr syn-end",id:"fs-synapse"},h("div",{class:"grow"},synMark(22),h("b",{},sv?"Ta séance Synapse t'attend":"Fiche lue ? Passe aux questions"),
     h("p",{},sv?seanceTxt(sv)+". Reprends-la là où tu t'es arrêté.":"Les questions de chaque objectif, dans l'ordre de la fiche, avec la correction tout de suite. En cas de doute, le bloc de cours est dans la correction.")),
-    sv?h("div",{class:"row wrapok",style:"gap:14px"},h("a",{class:"t-btn",href:"#epreuve/__seance"},"Reprendre")):h("div",{class:"row wrapok",style:"gap:14px"},b(pt,false,"Rangs A et B"),b(pa,true,"Rang A seulement")))}
+    sv?h("div",{class:"row wrapok",style:"gap:14px"},h("a",{class:"t-btn",href:"#epreuve/__seance"},"Reprendre")):h("div",{class:"row wrapok",style:"gap:14px"},b(pt,false,"Rangs A et B"),b(pa,true,"Rang A seul")))}
 /* Fiches d'un item pour Synapse (05/12) : sa fiche, sinon toutes les fiches de groupe qui le citent (l'item 47 est dans « depistages » et « suivi »).
    Plusieurs fiches sont réunies en une seule ; les sections des fiches suivantes prennent l'id « <fiche>:<section> ». miss : fiches à charger. */
 function fichesOf(id){id=String(id);if(!FL.index||flEntry(id))return [ficheOf(id)||id];var out=[];
@@ -6498,7 +6502,7 @@ function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprRe
   function opt(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA)}},lab,P?" · "+plural(nq(P),"question"):"")}
   return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif de connaissance. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")),
       !ok?h("p",{class:"small muted"},"Préparation…"):pt&&pt.sans?h("p",{class:"small muted"},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null),
-    h("div",{class:"row wrapok",style:"gap:10px"},opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seulement"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
+    h("div",{class:"row wrapok",style:"gap:10px"},opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seul"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
 function apprEnCours(id){var sv=seanceEnCours();return sv&&sv.appr&&String(sv.appr.item)===String(id)?sv:null}
 function apprOpen(id){S.apprPick=String(id);go("#fiche/"+encodeURIComponent(id))}
 function tItemLaunch(id){var R=prefs().seance.rang,ty=[R!=="tous"?bqLabel(BQ_RANGS,R):null,bqTypesLabel()||null].filter(Boolean).join(" · ");tLaunch({items:[id],taille:prefs().seance.taille,mode:"intensif",types:true,rang:true,titre:"Item "+id+" · entraînement"+(ty?" · "+ty:"")})}
@@ -7575,7 +7579,7 @@ ICONS.semio='<path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v1.5a5 5 0 0 
 ICONS.home='<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>';
 ICONS.rythme='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 ICONS.erreurs='<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>';
-function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["rythme","Ton rythme"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(SB.semio?[["semio","Sémiologie","semio"],["pediatrie","Pédiatre en ville","ped"]]:[],prtOn()?[["retenir","Pour retenir","retenir"]]:[],tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
+function tMenuItems(){return [["compte",sbSes()?"Mon compte":"Créer mon compte"],["outils","Réglages"],["carnet","Mes erreurs","erreurs"]].concat(SB.semio?[["semio","Sémiologie","semio"],["pediatrie","Pédiatre en ville","ped"]]:[],prtOn()?[["retenir","Pour retenir","retenir"]]:[],tool("colleges")?[["colleges","Collèges"]]:[],tool("planning")?[["planning","Planning"]]:[])}
 function renderShell(){var r=route();var cur={correction:"entrainement",epreuve:"entrainement",seance:"entrainement",qcm:"entrainement",fiche:"fiches",nouvelle:"fiches",carnet:"entrainement",cartes:"entrainement",rythme:"suivi",retenir:"fiches"}[r.tab]||r.tab;
   var off=S.dbState!=="on"||!sbSes()||sbNeedProfil();document.body.classList.toggle("no-data",off);
   var nav=document.getElementById("tabs");nav.replaceChildren();var bn=document.getElementById("bnav");bn.replaceChildren();
