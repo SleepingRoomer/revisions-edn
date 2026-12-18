@@ -1457,6 +1457,7 @@ body.in-exam .bdg-snack{display:none}
 .t-opt .tt{font-size:18px;font-weight:600}
 .t-opt .d{font-size:15px;line-height:1.5;color:var(--ink-2)}
 .t-spec-f{flex:0 1 280px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-2)}
+.t-mock{padding:4px 24px 20px}.t-mock .bq-pick-l{min-width:64px}@media (max-width:560px){.t-mock{padding:4px 16px 16px}}
 .t-specsel{min-height:52px;padding:0 40px 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23667' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;font:16px var(--font);color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer;max-width:100%}
 .t-specsel.on{border-color:var(--bar);box-shadow:0 0 0 1px var(--bar);font-weight:600}
 @media(max-width:640px){.t-spec-f{flex:1 1 100%}}
@@ -6506,7 +6507,27 @@ function tDayItems(){var z=prefs().seance,all=z.items&&bqItems().length?bqItems(
   if((z.mode==="intensif"||z.mode==="apprentissage")&&z.cible){var a=all.filter(function(it){return z.cible.indexOf(it)>=0});if(a.length)return a}return all}
 /* La séance du jour suit les réglages (mode, rang, types, items) de « Régler la séance du jour » (07/12). */
 function tDayLaunch(){var z=prefs().seance,res=bqResume();tLaunch({items:tDayItems(),mode:z.mode,reglages:true,titre:"Séance du jour"+(res?" · "+res:""),vide:z.mode==="lacunes"?"Aucune lacune connue : rien de raté ni de fragile.":z.mode==="apprentissage"?"Tous les objectifs de tes items sont acquis.":"Tout est à jour : rien à revoir ni de nouveau pour l'instant."})}
-function tMockLaunch(){var s=startedIds().filter(function(it){return BQ.index&&BQ.index.items[it]});tLaunch({items:s.length>=10?s:Object.keys(BQ.index.items),taille:60,mode:"intensif",examMode:"epreuve",titre:"Épreuve blanche"})}
+/* Épreuve blanche : choix des matières (18/12, avis d'un étudiant). La ligne « Épreuve blanche » ouvre un panneau : matières (aucune = toutes)
+   et « seulement mes items commencés ». Le choix est gardé dans les préférences (blanche : {specs, deb}). */
+function mockChoix(){var b=(S.prefs||{}).blanche,all=Object.keys(BQ.index&&BQ.index.items||{}),st={};startedIds().forEach(function(x){st[x]=1});
+  var nst=all.filter(function(it){return st[it]}).length,specs=b&&Array.isArray(b.specs)?b.specs.slice():[],deb=b&&typeof b.deb==="boolean"?b.deb:nst>=10;
+  var known={};specCounts(all).forEach(function(x){known[x[0]]=1});specs=specs.filter(function(x){return known[x]});if(!nst)deb=false;
+  var ids=all.filter(function(it){return (!specs.length||specs.some(function(sp){return tSpecIn(it,sp)}))&&(!deb||st[it])});
+  var nq=ids.reduce(function(a,it){var e=BQ.index.items[it];return a+Math.max(0,(e.q||0)-((e.usage||{}).apprentissage||0))},0);
+  return {all:all,specs:specs,deb:deb,nst:nst,ids:ids,nq:nq}}
+function mockSet(p){var c=mockChoix();setPrefs({blanche:Object.assign({specs:c.specs,deb:c.deb},p)})}
+function mockSpec(sp){var c=mockChoix(),i=c.specs.indexOf(sp);if(i>=0)c.specs.splice(i,1);else c.specs.push(sp);mockSet({specs:c.specs})}
+function tMockLaunch(){S.mockOpen=!S.mockOpen;render()}
+function mockGo(){var c=mockChoix();if(!c.ids.length)return;S.mockOpen=false;tLaunch({items:c.ids,taille:60,mode:"intensif",examMode:"epreuve",titre:"Épreuve blanche"})}
+function mockPanel(){if(!S.mockOpen||BQ.state!=="on")return null;var c=mockChoix(),L=specCounts(c.all);
+  function chip(lab,on,fn,tt){return h("button",{class:"chip",type:"button","aria-pressed":String(on),title:tt||null,onclick:fn},lab)}
+  var msg=!c.ids.length?"Aucun item ne correspond à ce choix.":c.nq<60?"Environ "+plural(c.nq,"question")+" pour ce choix : l'épreuve sera plus courte que 60 questions.":plural(c.ids.length,"item")+" dans le tirage, 60 questions.";
+  return h("div",{class:"t-mock"},
+    L.length?h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Matières"),h("div",{class:"chips",role:"group","aria-label":"Matières de l'épreuve blanche"},
+      chip("Toutes",!c.specs.length,function(){mockSet({specs:[]})}),L.map(function(x){return chip(x[0],c.specs.indexOf(x[0])>=0,function(){mockSpec(x[0])},plural(x[1],"item"))}))):null,
+    c.nst?h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Items"),h("div",{class:"chips",role:"group","aria-label":"Items de l'épreuve blanche"},
+      chip("Tous les items",!c.deb,function(){mockSet({deb:false})}),chip("Seulement ceux que j'ai commencés",c.deb,function(){mockSet({deb:true})}))):null,
+    h("div",{class:"row wrapok",style:"gap:12px;margin-top:14px"},h("button",{class:"btn navy",type:"button",disabled:BQ.busy||!c.ids.length,onclick:mockGo},"Lancer l'épreuve"),h("span",{class:"small muted"},msg)))}
 function tErrLaunch(){tLaunch({items:Object.keys(S.mem).filter(function(it){return BQ.index&&BQ.index.items[it]}),mode:"lacunes",complete:false,titre:"Mes erreurs",vide:"Aucune erreur à reprendre : rien de raté ni de fragile."})}
 function lacunes(){if(BQ.state!=="on")return 0;return bqCands(BQ.index,S.mem,Object.keys(S.mem).filter(function(it){return BQ.index.items[it]}),bqDay(),{mode:"lacunes"}).length}
 function tGo(id){var pl=tPlan(id);function classique(){if(pl&&pl.next&&pl.next.relire&&!relToday(id))go("#fiche/"+encodeURIComponent(id));else if(tBank(id))tStepSerie(id);else go("#fiche/"+encodeURIComponent(id))}
@@ -7004,7 +7025,7 @@ function entrainementView(arg){if(arg==="item")return multiPickView();if(arg==="
     opt("fiche","Sur des items","Un ou plusieurs items, ou toute une spécialité : la plateforme pose leurs questions",{href:"#entrainement/item"}),
     tool("flashcards")?opt("cartes","Flashcards",FC.got?(function(){var n=fcDueToday(),t=fcAll().length;return t?(n?plural(n,"carte")+" à réviser aujourd'hui":"Rien à réviser aujourd'hui")+" · "+plural(t,"carte"):"Tes cartes en répétition espacée, et tes paquets Anki"})():"Tes cartes en répétition espacée, et tes paquets Anki",{href:"#cartes"}):null,
     opt("croix","Mes erreurs",nl||nc?[nl?plural(nl,"objectif")+" à reprendre":null,nc?plural(nc,"élément")+" dans ton carnet":null].filter(Boolean).join(" · "):"Rien à reprendre pour l'instant",{href:"#carnet"}),
-    opt("carnet","Épreuve blanche","Dans les conditions des EDN, chronométrée : 60 questions",{fn:tMockLaunch,dis:BQ.busy||BQ.state!=="on"})));
+    opt("carnet","Épreuve blanche","Dans les conditions des EDN, chronométrée : 60 questions, sur les matières de ton choix",{fn:tMockLaunch,dis:BQ.busy||BQ.state!=="on"}),mockPanel()));
   var rs=recentSeances(6);if(rs.length)root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Dernières séances")),rs.map(function(r){
     return h("a",{class:"t-row",href:"#correction/"+encodeURIComponent(r.id)},h("span",{class:"t-row-t"},seanceName(r),h("small",{},relDay(r.date)+" · "+plural(r.max,"question"))),h("span",{class:"t-score"},sur20(r.points,r.max)),chev())})));
   root.append(h("p",{class:"small muted"},h("a",{href:"#seance"},"Régler la séance du jour en détail"),"  (mode, items) : la séance du jour les suit"));
