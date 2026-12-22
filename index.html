@@ -2409,7 +2409,7 @@ window.addEventListener("hashchange",glClose);
 /* ---------- Dictionnaire à côté (22/12/2026) : le glossaire du site, toujours ouvert à côté de ce qu'on lit. ----------
    Réservé à la nouvelle interface (u2On). Bouton permanent sur une fiche, le carnet et la correction d'une question ; un mot souligné
    ouvre le panneau au lieu de la petite fenêtre (glOpen). Pendant une épreuve, tant que la question affichée n'est pas corrigée,
-   ni bouton ni panneau : DIC.corr est posé par questionPanel, remis à zéro à chaque render().
+   ni bouton ni panneau : DIC.corr est posé par questionPanel, et par apprCours pendant la lecture d'un bloc de Synapse ; remis à zéro à chaque render().
    Entrées de Semiological : absentes de ce dépôt public, lues par semio_dictionnaire (docs/migrations/20261222_semio_dictionnaire.sql)
    avec le même droit que les fiches, puis ajoutées à la fin de GL.list avec sm = appareil. glFor ne les souligne que dans les fiches
    de leur appareil : « régurgitation » n'a pas le même sens en cardiologie et en digestif. ---------- */
@@ -6744,7 +6744,7 @@ function fsecsView(fid,item,ss,rangA){cpLoad(fid);var it=Object.assign({id:fid},
 function apprObjs(ex,k){var s=gs(ex.sids[0]),lib={};s.questions.forEach(function(q){if(q.objectif)lib[q.objectif.code]=q.objectif});
   var e=ex.appr.etapes[k],codes=(e.codes||[]).slice();s.questions.forEach(function(q){if(q.objectif&&e.qids.indexOf(q._qid)>=0&&codes.indexOf(q.objectif.code)<0)codes.push(q.objectif.code)});
   return h("div",{class:"xappr-obj"},codes.map(function(c){var o=lib[c]||{code:c};return h("div",{},rangTag(o.rang),h("span",{},o.libelle||c),h("code",{class:"small muted"},c))}))}
-function apprCours(ex,k){var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h("div",{class:"xcours-box"});
+function apprCours(ex,k){DIC.corr=!ex.paused;var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h("div",{class:"xcours-box"});
   var w=h("div",{class:"xcours-w"});box.append(w);
   if(apprOrdre(ex)==="qcm-cours"){var B=apprBilan(ex,k),der=k===n-1;
     w.append(h("p",{class:"syn-sur"},"Bloc "+(k+1)+" sur "+n+", le cours après les questions"),B.el,B.ok?h("details",{class:"cdet xappr-rev"},h("summary",{},"Relire le bloc de cours"),apprSecBody(ex,k,"apres")):apprSecBody(ex,k,"apres"));
