@@ -6,7 +6,7 @@
 create table private.semio_dictionnaire (
   appareil text not null check (appareil ~ '^[a-z]{2}$'),
   ordre int not null,
-  entree jsonb not null check (length(entree->>'t') > 0 and length(entree->>'d') > 0),
+  entree jsonb not null check (coalesce(length(entree->>'t'), 0) > 0 and coalesce(length(entree->>'d'), 0) > 0),
   maj timestamptz not null default now(),
   primary key (appareil, ordre)
 );
