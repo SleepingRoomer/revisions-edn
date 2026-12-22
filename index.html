@@ -1245,6 +1245,7 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
 .syn-pas.ok{background:var(--ok-soft);color:var(--ok)}.syn-pas.rate{background:var(--bad-soft);color:var(--bad)}
 .syn-revoici>p{margin:16px 0 0;padding:10px 14px;border-radius:10px;background:var(--bad-soft);color:var(--ink);font:14.5px/1.45 var(--font)}
 .syn-revoici .xappr-rev{margin-top:8px}
+.syn-ill .mdl-h{margin-top:0;scroll-margin-top:76px}.syn-ill .syn-det{margin-top:22px}.syn-det>summary{min-height:44px;display:flex;align-items:center;font:600 16px var(--font)}.syn-det>summary:before{content:"+";font-size:22px;margin-right:9px}.syn-det[open]>summary:before{content:"−"}.syn-det .fsec:first-child{margin-top:10px}
 .syn-revus{margin:22px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-family:var(--font)}
 .syn-revus h2{margin:0 0 10px;font-size:18px}.syn-revus p{margin:0;color:var(--ink-2)}
 .syn-revus .syn-cfiche{display:inline-block;margin-top:14px;font-weight:700}
@@ -3238,7 +3239,7 @@ function correctionRoute(rid){if(waiting()||!S.got.results)return loadingCard();
     S.exam=decorate({sids:[r.serie_id],mode:r.mode||"epreuve",b:0,i:0,answers:ans,elapsed:r.duree_s||0,finished:true,review:true,past:true,rid:rid,record:r,started:r.debut,melange:!!r.melange})}
   return examView(S.exam)}
 
-function examView(ex){var cls="exam"+(S.side==="left"?" side-left":"")+(S.navHidden?" nav-hidden":"")+(S.navOpen?" nav-open":"");
+function examView(ex){synIllPret(ex);var cls="exam"+(S.side==="left"?" side-left":"")+(S.navHidden?" nav-hidden":"")+(S.navOpen?" nav-open":"");
   /* 15/12 : pendant une séance Synapse, l'écran a son propre habillage (barre allégée, fil des blocs, colonne centrée, pas de panneau latéral).
      La question et ses propositions gardent la présentation de l'épreuve. Résultats et correction finale : écran d'épreuve habituel. */
   var syn=synOn(ex);if(syn)cls+=" syn";
@@ -3266,6 +3267,8 @@ function synSeance(ex){return !!(ex&&ex.appr&&Array.isArray(ex.appr.etapes)&&!ex
 function synClassique(){return !!(S.prefs&&S.prefs.synClassique)}
 function synVueSeg(){return xSeg("Vue",[["synapse","Synapse"],["classique","Classique","Ancienne vue : panneau latéral et numéros des questions"]],synClassique()?"classique":"synapse",function(v){S.synSet=false;S.synCours=null;setPrefs({synClassique:v==="classique"})})}
 function synOn(ex){return synSeance(ex)&&!synClassique()}
+/* Même réglage que sur la fiche (mdlChoix), proposé seulement si l'item a une fiche illustrée pour ce compte. */
+function synFicheSeg(ex){return synSeance(ex)&&!ex.essai&&ex.appr.variante!=="fiche"&&MDL.ids[String(ex.appr.item)]?xSeg("Fiche",[["ill","Illustrée"],["act","Actuelle"]],mdlSur(String(ex.appr.item))?"ill":"act",function(v){LS.set("edn-modele-off",v==="act");render()}):[]}
 var ICON_EYEOFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.2 1.8-2.4 2.9M6.3 7.800C4.300 9.200 3 11 2.500 12c1 1.500 4.500 6 9.500 6 1.300 0 2.500-.3 3.600-.8"/></svg>';
 function synTitre(ex,e){var f=apprFiche(ex.appr.item).f,id=(e.secs&&e.secs[0])||e.sec;var x=f&&(f.sections||[]).filter(function(y){return y.id===id})[0];return (x&&x.titre)||"Bloc"}
 function synHeader(ex){var A=ex.appr,nv=apprOrdre(ex)!=="cours-qcm"&&A.etape?apprOrdre(ex):"";var head=h("header",{class:"xhead syn-head"});
@@ -3278,7 +3281,7 @@ function synHeader(ex){var A=ex.appr,nv=apprOrdre(ex)!=="cours-qcm"&&A.etape?app
   if(S.synSet){var box=h("div",{class:"xset syn-set"});
     box.append.apply(box,xSeg("Thème",[["clair","Clair"],["sombre","Sombre"]],isDark()?"sombre":"clair",function(v){setPrefs({theme:v});renderShell()}));
     box.append.apply(box,xSeg("Durée",[["voir","Affichée"],["cacher","Masquée"]],ex.hideTime?"cacher":"voir",function(v){ex.hideTime=v==="cacher";persistExam(ex);render()}));
-    box.append.apply(box,synVueSeg());
+    box.append.apply(box,synVueSeg());box.append.apply(box,synFicheSeg(ex));
     box.append(h("button",{type:"button",class:"linkb syn-set-end",onclick:function(){S.synSet=false;S.confirm=true;render()}},"Terminer la séance maintenant"));head.append(box)}
   return head}
 /* Cours de la séance (16/12) : le bouton « Cours » de la barre ouvre un volet avec le cours des blocs déjà atteints et un lien vers la fiche entière (nouvel onglet, la séance reste en place).
@@ -3295,7 +3298,7 @@ function synCoursPanel(ex){var A=ex.appr,E=A.etapes,c=synCoursCur(ex),cur=c.k,Q=
     return h("button",{type:"button",class:"syn-cb","aria-pressed":String(i===k),disabled:off,title:off?(nv?"Bloc à faire":"Bloc à venir"):null,onclick:function(){S.synCours=i;render()}},h("i",{},String(i+1)),h("span",{},synTitre(ex,e)))}));
   var body=enJeu?h("div",{class:"syn-cwarn"},h("b",{},"Tu réponds à une question de ce bloc."),h("p",{},"Si tu ouvres son cours maintenant, la question sera comptée « aidée » : ta note s'affiche normalement, mais elle reviendra plus tôt dans tes révisions."),
       h("button",{type:"button",class:"btn navy",onclick:function(){setAidee(ex,sid,Q.n);render()}},"Afficher le cours quand même")):
-    nv&&!apprFait(ex,k)?h("div",{class:"syn-cwarn"},h("b",{},"On cherche d'abord."),h("p",{},"À cette étape, le cours d'un bloc s'ouvre une fois ses questions faites.")):apprSecBody(ex,k);
+    nv&&!apprFait(ex,k)?h("div",{class:"syn-cwarn"},h("b",{},"On cherche d'abord."),h("p",{},"À cette étape, le cours d'un bloc s'ouvre une fois ses questions faites.")):apprSecBody(ex,k,"volet");
   return h("div",{class:"syn-cbg",onclick:function(ev){if(ev.target===ev.currentTarget)close()}},h("aside",{class:"syn-cours",role:"dialog","aria-modal":"true","aria-label":"Cours de la séance"},
     h("header",{},h("b",{},"Cours de la séance"),h("button",{type:"button",class:"syn-hb",onclick:close},"Fermer")),list,h("div",{class:"syn-cbody"},body),
     h("footer",{},h("a",{class:"syn-cfiche",href:ex.essai?"#fiche-essai":"#fiche/"+encodeURIComponent(A.item),target:"_blank",rel:"noopener"},"Ouvrir la fiche entière"),h("span",{class:"small muted"},"Nouvel onglet : ta séance reste ici."))))}
@@ -3355,7 +3358,7 @@ function examSettings(ex){var box=h("div",{class:"xset"});
   box.append.apply(box,xSeg("Navigation",[["left","Gauche"],["right","Droite"]],S.side==="right"?"right":"left",function(v){S.side=v;LS.set("edn-side",v);render()}));
   box.append.apply(box,xSeg("Thème",[["clair","Clair"],["sombre","Sombre"]],isDark()?"sombre":"clair",function(v){setPrefs({theme:v});renderShell()}));
   if(!ex.finished)box.append.apply(box,xSeg("Durée",[["voir","Affichée"],["cacher","Masquée"]],ex.hideTime?"cacher":"voir",function(v){ex.hideTime=v==="cacher";persistExam(ex);render()}));
-  if(synSeance(ex))box.append.apply(box,synVueSeg());
+  if(synSeance(ex)){box.append.apply(box,synVueSeg());box.append.apply(box,synFicheSeg(ex))}
   if(!ex.finished&&!ex.modeFixe&&!ex.appr&&!ex.essai)box.append.apply(box,xSeg("Correction",[["epreuve","À la fin"],["entrainement","Immédiate","Après chaque question"]],ex.mode,function(v){setExamMode(ex,v)}));
   return box}
 function setExamMode(ex,m){if(ex.mode===m)return;
@@ -4778,7 +4781,7 @@ function sbBoot(){var hs=location.hash||"";
 function sbStart(again){if(SB.started&&!again)return;SB.started=true;
   if(!again)document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&sbSyncOn()&&(!SB.sync.at||Date.now()-SB.sync.at.getTime()>60000))sbSync()});
   if(!sbSes())return;
-  sbLoadProfil().then(function(){if(SB.profil){sbSync();sbApi("/rest/v1/relecteurs?select=user_id&user_id=eq."+SB.ses.uid).then(function(r){SB.relecteur=!!(r&&r.length);if(SB.relecteur)sbPaint()},function(){});sbApi("/rest/v1/administrateurs?select=user_id").then(function(r){SB.admin=!!(r&&r.length);if(SB.admin)sbPaint()},function(){});sbApi("/rest/v1/rpc/tableau_autorise",{method:"POST",body:{}}).then(function(r){SB.tableau=r===true;if(SB.tableau)sbPaint()},function(){});sbApi("/rest/v1/rpc/semio_autorise",{method:"POST",body:{}}).then(function(r){SB.semio=r===true;if(SB.semio){renderShell();if(u2On())sbPaint()}},function(){});sbApi("/rest/v1/rpc/avant_premiere",{method:"POST",body:{}}).then(function(r){cpS().ok=r===true;if(r===true){applyPrefs();sbPaint()}},function(){})}})}
+  sbLoadProfil().then(function(){if(SB.profil){sbSync();sbApi("/rest/v1/relecteurs?select=user_id&user_id=eq."+SB.ses.uid).then(function(r){SB.relecteur=!!(r&&r.length);if(SB.relecteur)sbPaint()},function(){});sbApi("/rest/v1/administrateurs?select=user_id").then(function(r){SB.admin=!!(r&&r.length);if(SB.admin)sbPaint()},function(){});sbApi("/rest/v1/rpc/tableau_autorise",{method:"POST",body:{}}).then(function(r){SB.tableau=r===true;if(SB.tableau)sbPaint()},function(){});sbApi("/rest/v1/rpc/semio_autorise",{method:"POST",body:{}}).then(function(r){SB.semio=r===true;if(SB.semio){renderShell();if(u2On())sbPaint()}},function(){});sbApi("/rest/v1/rpc/avant_premiere",{method:"POST",body:{}}).then(function(r){cpS().ok=r===true;if(r===true){applyPrefs();if(synSeance(S.exam))mdlListe();sbPaint()}},function(){})}})}
 function sbSend(){var f=SB.form,em=(f.email||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){f.err="Écris une adresse mail valide.";render();return}
   f.busy=true;f.err="";render();
   sbRaw("/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:f.mode!=="login"?{email:em,create_user:true,data:{code_acces:f.acces||""}}:{email:em,create_user:false}}).then(function(){f.busy=false;f.sent=em;f.code="";f.at=Date.now();sbOtpSave(f);render()},
@@ -6686,9 +6689,37 @@ function apprRevus(ex){if(apprOrdre(ex)==="cours-qcm"||!ex.appr||!Array.isArray(
     h("a",{class:"syn-cfiche",href:"#fiche/"+encodeURIComponent(A.item)},"Ouvrir la fiche entière"))}
 function apprStep(ex,Q){var E=ex.appr.etapes;for(var k=0;k<E.length;k++)if(E[k].qids.indexOf(Q._qid)>=0)return k;return -1}
 /* Un bloc Synapse peut réunir plusieurs sections de la fiche (e.secs, 05/12) ; les séances enregistrées avant n'ont que e.sec. */
-function apprSecBody(ex,k){var A=ex.appr,e=A.etapes[k];var f=apprFiche(A.item).f;var ids=e.secs&&e.secs.length?e.secs:[e.sec];
+function apprSecBody(ex,k,ctx){var A=ex.appr,e=A.etapes[k];var f=apprFiche(A.item).f;var ids=e.secs&&e.secs.length?e.secs:[e.sec];
   var ss=ids.map(function(id){return f&&(f.sections||[]).filter(function(x){return x.id===id})[0]}).filter(Boolean);if(!ss.length)return h("p",{class:"small muted"},"Ce passage de la fiche n'est plus disponible.");
-  return fsecsView(A.fiche,A.item,ss,A.rangA)}
+  var actuel=function(){return fsecsView(A.fiche,A.item,ss,A.rangA)};return ex.essai?actuel():synIll(ex,k,ctx||"apres",ids,actuel)}
+/* Fiches illustrées dans Synapse (22/12, accès anticipé) : si l'item a une fiche illustrée et que le réglage est « Fiche illustrée », le cours d'un bloc
+   est la partie illustrée qui couvre ses sections (repères posés par la préparation des fiches, voir bloc() dans modele/modele.js).
+   ctx "lire" : cours avant les questions, sur Explications, avec « Me tester » en option. Autres cas (après les questions, correction, volet Cours) : Synthèse d'abord.
+   La section actuelle reste dessous, repliée. Elle s'ouvre d'office si une question du bloc (ou une question ratée) porte sur un point que la partie illustrée ne montre pas,
+   y compris une question ajoutée à la banque après la fiche. Tout autre cas (pas de fiche illustrée, pas d'accès, échec, plus de 5 s d'attente) : cours actuel.
+   L'élément est gardé par séance (SYN_ILL) : un nouvel affichage de l'écran ne change ni le moment choisi ni les mots révélés. */
+var SYN_ILL=new WeakMap();
+function synIllPret(ex){if(!synSeance(ex)||ex.essai||ex.appr.variante==="fiche")return;var id=String(ex.appr.item);if(mdlSur(id)){mdlScript();mdlCharge(id)}}
+function synIll(ex,k,ctx,ids,actuel){var id=String(ex.appr.item);
+  if(!mdlSur(id)){var el=actuel();/* liste pas encore reçue (séance reprise à l'ouverture du site) : on remplace dès qu'elle arrive */
+    if(LS.get("edn-modele-off")!==true&&(!MDL.st||MDL.st==="run"))mdlAttendre(function(){if(el.isConnected&&mdlSur(id))el.replaceWith(synIll(ex,k,ctx,ids,actuel))});return el}
+  var E=ex.appr.etapes,fini=ex.finished||ex.review,ord=apprOrdre(ex),qs=apprQs(ex,k),sid=ex.sids[ex.b];
+  if(ctx==="correction"){var c=synCoursCur(ex).Q;qs=qs.filter(function(q){return q===c})}
+  if(ctx!=="lire")qs=qs.filter(function(q){var n=apprNote(ex,q);return n!=null&&n<1||isAidee(ex,sid,q.n)});
+  function vu(s){if(fini)return true;for(var i=0;i<E.length;i++)if((E[i].secs&&E[i].secs.length?E[i].secs:[E[i].sec]).indexOf(s)>=0)return i===k||(ord==="cours-qcm"?!!(ex.lu&&ex.lu[i]):apprFait(ex,i));return true}
+  var C=SYN_ILL.get(ex.appr);if(!C)SYN_ILL.set(ex.appr,C={});
+  var cle=[ctx,k,qs.map(function(q){return q._qid}).join(),E.map(function(e,i){return vu((e.secs&&e.secs[0])||e.sec)?1:0}).join("")].join("|"),g=C[cle];
+  if(g){if(g.mdl)window.ThalamusModele.theme(g.mdl,isDark());return g.el||actuel()}
+  function poser(){var d=MDL.d[id],T=window.ThalamusModele;if(MDL.js==="err"||d&&d.err)return actuel();if(!d||MDL.js!=="ok")return null;
+    var L=ctx==="lire",B=T.bloc?T.bloc(d.html,{secs:ids,vu:vu,rangA:ex.appr.rangA,modes:L?["ex-m","sy","te"]:["sy","ex-m"],test:L}):null;if(!B){C[cle]={};return actuel()}
+    var manque=qs.some(function(q){var n=B.couvre[q._qid];return !n||n===2&&!L}),ouvert=manque||B.absents.length>0;T.theme(B.el,isDark());
+    var el=h("div",{class:"syn-ill"},B.el,h("details",{class:"cdet syn-det",open:ouvert?"":null},h("summary",{},"Voir le détail"),manque?h("p",{class:"small muted"},L?"Une question de ce bloc porte sur un point du détail.":"Un point à revoir est dans le détail."):null,actuel()));
+    C[cle]={el:el,mdl:B.el};return el}
+  mdlScript();mdlCharge(id);var fait=poser();if(fait)return fait;
+  var att=h("div",{class:"syn-ill"},loadingCard());
+  function finir(x){if(att&&att.isConnected){att.replaceWith(x);att=null}}
+  function essai(){if(!att||!att.isConnected)return;var x=poser();if(x)finir(x);else mdlAttendre(essai)}
+  mdlAttendre(essai);setTimeout(function(){if(att&&att.isConnected){C[cle]={};finir(actuel())}},5000);return att}
 /* Sections de fiche hors de la fiche, avec sa mise en page (titres, rang, encadrés, images, dictionnaire) :
    bloc Synapse et cours sous la correction. rangA : ne garder que les sous-parties de rang A. */
 /* Blocs « Comprendre » (avant-première) : un court texte rédigé en tête de section, qui explique le mécanisme avant les listes.
@@ -6716,17 +6747,17 @@ function apprObjs(ex,k){var s=gs(ex.sids[0]),lib={};s.questions.forEach(function
 function apprCours(ex,k){var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h("div",{class:"xcours-box"});
   var w=h("div",{class:"xcours-w"});box.append(w);
   if(apprOrdre(ex)==="qcm-cours"){var B=apprBilan(ex,k),der=k===n-1;
-    w.append(h("p",{class:"syn-sur"},"Bloc "+(k+1)+" sur "+n+", le cours après les questions"),B.el,B.ok?h("details",{class:"cdet xappr-rev"},h("summary",{},"Relire le bloc de cours"),apprSecBody(ex,k)):apprSecBody(ex,k));
+    w.append(h("p",{class:"syn-sur"},"Bloc "+(k+1)+" sur "+n+", le cours après les questions"),B.el,B.ok?h("details",{class:"cdet xappr-rev"},h("summary",{},"Relire le bloc de cours"),apprSecBody(ex,k,"apres")):apprSecBody(ex,k,"apres"));
     w.append(h("div",{class:"xactions"},h("button",{class:"btn ghost left",onclick:function(){ex.ca=null;persistExam(ex);render();window.scrollTo(0,0)}},"‹ Revoir mes réponses"),
       h("button",{class:"xnext",onclick:function(){ex.lu=ex.lu||{};ex.lu[k]=1;if(der){persistExam(ex);S.confirm=true;render();return}ex.ca=null;moveTo(ex,ex.b,apprPremiere(ex,k+1))}},der?"J'ai relu, terminer la séance":"J'ai relu, bloc suivant ›")));
     return box}
   var hd=h("p",{class:"syn-sur"},"Bloc "+(k+1)+" sur "+n+", à lire");
-  w.append(hd,apprObjs(ex,k),apprSecBody(ex,k));
+  w.append(hd,apprObjs(ex,k),apprSecBody(ex,k,"lire"));
   var first=ex.b===0&&ex.i===0;
   w.append(h("div",{class:"xactions"},h("button",{class:"btn ghost left",disabled:first,onclick:function(){step(ex,-1)}},"‹ Précédent"),
     h("button",{class:"xnext",onclick:function(){ex.lu=ex.lu||{};ex.lu[k]=1;persistExam(ex);render();window.scrollTo(0,0)}},e.qids.length>1?"J'ai lu, passer aux "+e.qids.length+" questions ›":"J'ai lu, passer à la question ›")));
   return box}
-function apprRevoir(ex,k,ouvert){var d=h("details",{class:"cdet xappr-rev",open:ouvert?"":null},h("summary",{},ouvert?"Le bloc de cours":"Revoir le bloc de cours"),apprSecBody(ex,k));
+function apprRevoir(ex,k,ouvert){var d=h("details",{class:"cdet xappr-rev",open:ouvert?"":null},h("summary",{},ouvert?"Le bloc de cours":"Revoir le bloc de cours"),apprSecBody(ex,k,"correction"));
   return ouvert?h("div",{class:"syn-revoici"},h("p",{},h("b",{},"Tu t'es trompé sur ce bloc.")," Le revoici."),d):d}
 function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprReady(id);var pa=null,pt=null;
   if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
@@ -8172,10 +8203,13 @@ function u2Suivi(){var tete=h("div",{class:"u2-hi",style:"align-items:center"},h
    Le texte n'est pas dans ce dépôt public : il est lu dans Supabase (docs/migrations/20261222_fiches_illustrees.sql) par les seuls comptes
    de la liste d'accès anticipé. Les planches (sans texte) sont dans images/<item>/, la mise en page dans modele/. Le contenu est monté dans
    un shadow DOM : ses styles et ceux du site ne se mélangent pas. La fiche actuelle reste accessible par un bouton. */
-var MDL={st:"",ids:{},d:{},w:{},js:""};
-function mdlListe(){if(!cpS().ok||MDL.st)return;MDL.st="run";sbApi("/rest/v1/rpc/fiches_illustrees",{method:"POST",body:{}}).then(function(r){MDL.st="ok";(Array.isArray(r)?r:[]).forEach(function(i){MDL.ids[i]=1});if(/^(fiche|fiches|today)$/.test(route().tab))sbPaint()},function(){MDL.st="err"})}
-function mdlScript(){if(MDL.js)return;MDL.js="run";var s=document.createElement("script");s.src="modele/modele.js";s.onload=function(){MDL.js="ok";if(route().tab==="fiche")render()};s.onerror=function(){MDL.js="err";if(route().tab==="fiche")render()};document.head.appendChild(s)}
-function mdlCharge(id){if(MDL.d[id]||MDL.w[id])return;MDL.w[id]=1;sbApi("/rest/v1/rpc/fiche_illustree",{method:"POST",body:{p_item:id}}).then(function(r){delete MDL.w[id];MDL.d[id]=r&&r.html?r:{err:true};if(route().tab==="fiche")render()},function(){delete MDL.w[id];MDL.d[id]={err:true};if(route().tab==="fiche")render()})}
+var MDL={st:"",ids:{},d:{},w:{},js:"",att:[]};
+/* Synapse ne se réaffiche pas pendant une séance (rerender) : il attend ici la fin d'un chargement. Les dix derniers suffisent. */
+function mdlAttendre(f){MDL.att.push(f);if(MDL.att.length>10)MDL.att.shift()}
+function mdlArrive(){var l=MDL.att;MDL.att=[];l.forEach(function(f){f()})}
+function mdlListe(){if(!cpS().ok||MDL.st)return;MDL.st="run";sbApi("/rest/v1/rpc/fiches_illustrees",{method:"POST",body:{}}).then(function(r){MDL.st="ok";(Array.isArray(r)?r:[]).forEach(function(i){MDL.ids[i]=1});if(/^(fiche|fiches|today)$/.test(route().tab))sbPaint();mdlArrive()},function(){MDL.st="err";mdlArrive()})}
+function mdlScript(){if(MDL.js)return;MDL.js="run";var s=document.createElement("script");s.src="modele/modele.js";s.onload=function(){MDL.js="ok";if(route().tab==="fiche")render();mdlArrive()};s.onerror=function(){MDL.js="err";if(route().tab==="fiche")render();mdlArrive()};document.head.appendChild(s)}
+function mdlCharge(id){if(MDL.d[id]||MDL.w[id])return;MDL.w[id]=1;sbApi("/rest/v1/rpc/fiche_illustree",{method:"POST",body:{p_item:id}}).then(function(r){delete MDL.w[id];MDL.d[id]=r&&r.html?r:{err:true};if(route().tab==="fiche")render();mdlArrive()},function(){delete MDL.w[id];MDL.d[id]={err:true};if(route().tab==="fiche")render();mdlArrive()})}
 function mdlSur(id){mdlListe();return !!MDL.ids[id]&&LS.get("edn-modele-off")!==true}
 function mdlChoix(id){if(!MDL.ids[id])return null;var on=mdlSur(id);return h("div",{class:"mdl-sw"},h("div",{class:"chips",role:"group","aria-label":"Présentation de la fiche"},[[true,"Fiche illustrée"],[false,"Fiche actuelle"]].map(function(x){return h("button",{class:"chip",type:"button","aria-pressed":String(on===x[0]),onclick:function(){LS.set("edn-modele-off",!x[0]);render()}},x[1])})),h("span",{class:"tag hl"},"Accès anticipé"),on?h("span",{class:"small muted"},"En relecture. Surlignages et notes : dans la fiche actuelle."):null)}
 /* Le bloc à mettre sous l'en-tête de la fiche. */
