@@ -2012,6 +2012,9 @@ body.u2:not(.in-exam) .wrap{max-width:1224px;padding-inline:32px}
 @media(min-width:1101px) and (max-width:1560px){body.dic-on .xnav,body.dic-on .xcollapse,body.dic-on .xhead .xuser,body.dic-on .xhead .pill,body.dic-on .fr-toc{display:none!important}body.dic-on .fr-grid,body.dic-on.fiche-full .fr-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px){.dic{left:0;width:auto;top:auto;height:56vh;height:56dvh;border-left:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 40px #16213a59}body.dic-on{padding-bottom:56vh}}
 @media(max-width:760px){.dic-b{right:16px;bottom:calc(78px + env(safe-area-inset-bottom));width:52px;padding:0;justify-content:center}.dic-b span{display:none}}
+/* Séance Synapse : pas de barre du bas, le bouton descend et la page lui laisse sa place sous les actions. */
+@media(max-width:1100px){.exam.syn .xmain{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media(max-width:760px){body.in-exam .dic-b{bottom:calc(16px + env(safe-area-inset-bottom))}}
 @media print{.dic,.dic-b{display:none!important}body.dic-on{padding:0}}
 /* Semiological (22/12/2026) : accueil par le corps et pages d'appareil, nouvelle interface seulement. Largeurs mesurées sur le bloc, pas sur l'écran : le dictionnaire peut être ouvert à côté. */
 .sx{container-type:inline-size}.sx>*+*{margin-top:24px}.sx a{color:inherit}
@@ -2409,7 +2412,7 @@ window.addEventListener("hashchange",glClose);
 /* ---------- Dictionnaire à côté (22/12/2026) : le glossaire du site, toujours ouvert à côté de ce qu'on lit. ----------
    Réservé à la nouvelle interface (u2On). Bouton permanent sur une fiche, le carnet et la correction d'une question ; un mot souligné
    ouvre le panneau au lieu de la petite fenêtre (glOpen). Pendant une épreuve, tant que la question affichée n'est pas corrigée,
-   ni bouton ni panneau : DIC.corr est posé par questionPanel, remis à zéro à chaque render().
+   ni bouton ni panneau : DIC.corr est posé par questionPanel, et par apprCours pendant la lecture d'un bloc de Synapse ; remis à zéro à chaque render().
    Entrées de Semiological : absentes de ce dépôt public, lues par semio_dictionnaire (docs/migrations/20261222_semio_dictionnaire.sql)
    avec le même droit que les fiches, puis ajoutées à la fin de GL.list avec sm = appareil. glFor ne les souligne que dans les fiches
    de leur appareil : « régurgitation » n'a pas le même sens en cardiologie et en digestif. ---------- */
@@ -6744,7 +6747,7 @@ function fsecsView(fid,item,ss,rangA){cpLoad(fid);var it=Object.assign({id:fid},
 function apprObjs(ex,k){var s=gs(ex.sids[0]),lib={};s.questions.forEach(function(q){if(q.objectif)lib[q.objectif.code]=q.objectif});
   var e=ex.appr.etapes[k],codes=(e.codes||[]).slice();s.questions.forEach(function(q){if(q.objectif&&e.qids.indexOf(q._qid)>=0&&codes.indexOf(q.objectif.code)<0)codes.push(q.objectif.code)});
   return h("div",{class:"xappr-obj"},codes.map(function(c){var o=lib[c]||{code:c};return h("div",{},rangTag(o.rang),h("span",{},o.libelle||c),h("code",{class:"small muted"},c))}))}
-function apprCours(ex,k){var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h("div",{class:"xcours-box"});
+function apprCours(ex,k){DIC.corr=!ex.paused;var A=ex.appr,e=A.etapes[k],n=A.etapes.length;var box=h("div",{class:"xcours-box"});
   var w=h("div",{class:"xcours-w"});box.append(w);
   if(apprOrdre(ex)==="qcm-cours"){var B=apprBilan(ex,k),der=k===n-1;
     w.append(h("p",{class:"syn-sur"},"Bloc "+(k+1)+" sur "+n+", le cours après les questions"),B.el,B.ok?h("details",{class:"cdet xappr-rev"},h("summary",{},"Relire le bloc de cours"),apprSecBody(ex,k,"apres")):apprSecBody(ex,k,"apres"));
