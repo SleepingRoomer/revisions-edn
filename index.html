@@ -5113,17 +5113,19 @@ function sbExport(){if(SB.exp||!sbSes())return;SB.exp=true;render();var u="user_
       saveJson({app:"revisions-edn",contenu:"compte",exporte:new Date().toISOString(),adresse:SB.ses.email||"",profil:(r[0]||[])[0]||null,documents:r[1],signalements:r[2],confirmations:r[3]},"revisions-edn-mon-compte-"+today()+".json");render()},
     function(e){SB.exp=false;toast("Tes données n'ont pas pu être préparées ("+sbMsg(e)+").");render()})}
 
-/* ---------- Pedialogical (#pediatrie, 16/12) : six ateliers sur les repères de l'enfant par âge, en accès anticipé.
+/* ---------- Pedialogical (#pediatrie, 16/12) : l'enfant par âge puis six ateliers sur ses repères, en accès anticipé.
    Même droit que Semiological (semio_autorise : membres de acces_anticipe, puis tous les comptes à l'ouverture du 1er janvier 2027).
-   Le moteur et le contenu sont chargés à la demande : pediatrie/pediatre.js et pediatrie/contenu.json. ---------- */
+   Le moteur et le contenu sont chargés à la demande : pediatrie/pediatre.js, pediatrie/contenu.json et pediatrie/reperes.json.
+   Une fois chargé, l'accueil porte son propre titre (l'enfant, l'âge, la recherche). ---------- */
 var PED={droit:null,js:""};
 function pedDroit(){if(PED.droit!==null)return;PED.droit="run";
   sbApi("/rest/v1/rpc/semio_autorise",{method:"POST",body:{}}).then(function(r){PED.droit=r===true;if(route().tab==="pediatrie")render()},function(){PED.droit=false;if(route().tab==="pediatrie")render()})}
-function pedScript(){if(PED.js)return;PED.js="run";var sc=document.createElement("script");sc.src="pediatrie/pediatre.js";
+function pedScript(){if(PED.js)return;PED.js="run";var sc=document.createElement("script");sc.src="pediatrie/pediatre.js?v=2";
   sc.onload=function(){PED.js="ok";if(route().tab==="pediatrie")render()};sc.onerror=function(){PED.js="err";if(route().tab==="pediatrie")render()};document.head.appendChild(sc)}
 function pedView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profil)return loadingCard();pedDroit();
+  if(!arg&&PED.droit===true&&PED.js==="ok")return root.append(window.ThalamusPed.monter("",function(){if(route().tab==="pediatrie")render()})),root;
   var at=arg&&window.ThalamusPed?window.ThalamusPed.ateliers.filter(function(a){return a.id===arg})[0]:null;
-  root.append(smHead("Accès anticipé",at?at.t:"Pedialogical",at?"":"Six ateliers pour connaître l'enfant par âge : croissance, développement, vaccins. Ici, personne ne te demande si c'est normal : c'est toi qui produis la réponse.",at?["#pediatrie","Pedialogical"]:null));
+  root.append(smHead("Accès anticipé",at?at.t:"Pedialogical",at?"":"Ce que fait un enfant, âge par âge : croissance, développement, vaccins. Puis six ateliers pour t'entraîner.",at?["#pediatrie","Pedialogical"]:null));
   if(PED.droit===null||PED.droit==="run")return root.append(loadingCard()),root;
   if(PED.droit!==true)return root.append(h("div",{class:"card pad"},"Pedialogical ouvre le 1er janvier 2027. D'ici là, cet espace est réservé aux bêta-testeurs de Thalamus.")),root;
   pedScript();
@@ -7910,7 +7912,7 @@ function sxAppareil(a){var root=h("div",{class:"u2v sx"},h("a",{class:"t-back",h
    Les couvertures sont des dessins originaux : les illustrations de Semiological sont en accès anticipé et n'ont pas leur place dans ce dépôt public. ---- */
 var U2_COUV={semio:'<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="400" height="240" fill="#dfeafa"/><path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400" stroke="#cbdaf0" stroke-width="1.5"/><path d="M122 120L170 84L218 120L170 156Z" fill="#fbe3e4"/><path d="M0 120H88L94 62L102 178L110 96L116 120H124L131 113L138 131L145 102L152 141L160 88L168 153L176 86L184 150L192 100L199 139L206 112L213 125L220 120H240L246 78L254 164L261 106L266 120H400" stroke="#213a73" stroke-width="4"/><path d="M340 120L346 62L354 178L362 96L368 120H400" stroke="#213a73" stroke-width="4"/><g fill="#ec9ba1" stroke="#fff" stroke-width="4"><circle cx="102" cy="206" r="10"/><circle cx="254" cy="206" r="10"/></g></svg>',
   pediatrie:'<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" aria-hidden="true"><rect width="400" height="240" fill="#fbe9f2"/><path d="M0 60H400M0 110H400M0 160H400M0 210H400M66 0V240M133 0V240M200 0V240M266 0V240M333 0V240" stroke="#f0cfe0" stroke-width="1.5"/><path d="M30 206C110 120 230 70 400 34V104C240 130 120 160 30 218Z" fill="#dfeafa"/><path d="M30 206C110 120 230 70 400 34M30 218C120 160 240 130 400 104" stroke="#8fabda" stroke-width="3"/><path d="M30 212C115 141 235 101 400 69" stroke="#213a73" stroke-width="4"/><g fill="#ec9ba1" stroke="#fff" stroke-width="4"><circle cx="72" cy="180" r="10"/><circle cx="140" cy="140" r="10"/><circle cx="222" cy="108" r="10"/><circle cx="312" cy="86" r="10"/></g></svg>'};
-var U2_MODS=[["semio","Semiological","1er cycle","La sémiologie appareil par appareil, du cœur au système nerveux."],["pediatrie","Pedialogical","Pédiatrie : croissance, développement, vaccins","Six ateliers pour reconnaître ce qui est normal à chaque âge."]];
+var U2_MODS=[["semio","Semiological","1er cycle","La sémiologie appareil par appareil, du cœur au système nerveux."],["pediatrie","Pedialogical","Pédiatrie : croissance, développement, vaccins","Ce que fait un enfant à chaque âge, puis six ateliers pour s'entraîner."]];
 function u2ModIm(m,c){return h("span",{class:"u2a-im"+(c?" "+c:"")},svg(U2_COUV[m]))}
 function u2Explorer(){return h("div",{class:"u2v"},h("div",{},h("h1",{class:"t-h1"},"Explorer"),h("p",{class:"s",style:"margin-top:8px;font-size:16px"},"Des modules à part du programme EDN, chacun avec sa façon de travailler.")),
   h("div",{class:"u2a-mods"},U2_MODS.map(function(m){return h("a",{class:"u2a-mod",href:"#"+m[0]},u2ModIm(m[0]),h("span",{class:"tx"},h("span",{class:"etq"},m[2]),h("h2",{},m[1]),h("span",{class:"s"},m[3])))})))}

@@ -1,19 +1,19 @@
-/* Pédiatre en ville (#pediatrie, 16/12/2026) : six ateliers sur les repères de l'enfant par âge.
-   Module chargé à la demande par pedView() dans index.html. Contenu : pediatrie/contenu.json.
+/* Pedialogical (#pediatrie, 16/12/2026) : l'enfant par âge (22/12/2026), puis six ateliers sur ses repères.
+   Module chargé à la demande par pedView() dans index.html. Contenu : pediatrie/contenu.json (ateliers), pediatrie/reperes.json (page par âge).
+   Une case vide de reperes.json se dit à l'écran : la fiche ne donne rien à cet âge, on n'invente pas.
    Aucune question ne demande « est-ce normal ? » : l'étudiant produit toujours quelque chose (un âge, une prédiction, un réglage, un ordre, un cas, une réponse).
    Les scores restent sur l'appareil (localStorage), rien n'est envoyé. */
 (function(){
 "use strict";
-var D=null,CLE="thalamus_ped_v1",vues={},etatCharge="";
+var D=null,R=null,CLE="thalamus_ped_v1",vues={},etatCharge="";
 var ATELIERS=[
-  {id:"curseurs",groupe:0,t:"Deux curseurs",s:"L'âge habituel, et l'âge où l'on s'inquiète.",d:"3 min",ic:'<path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.4" fill="var(--surface)"/><circle cx="15" cy="16" r="2.4" fill="var(--surface)"/>',f:curseurs},
-  {id:"salle",groupe:0,t:"La salle d'attente",s:"Range les enfants par âge, puis compare-en deux.",d:"4 min",ic:'<circle cx="6" cy="9" r="2"/><circle cx="12" cy="7.5" r="2.5"/><circle cx="18" cy="9" r="2"/><path d="M3 18c0-2.5 1.5-4 3-4s3 1.5 3 4M8.5 18c0-3 1.6-5 3.5-5s3.5 2 3.5 5M15 18c0-2.5 1.5-4 3-4s3 1.5 3 4"/>',f:salle},
-  {id:"age",groupe:1,t:"Quel âge a cet enfant ?",s:"Il entre sans âge. Estime-le, puis trouve l'intrus.",d:"6 min",ic:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9"/><path d="M12 16.6v.1"/>',f:devine},
-  {id:"grandit",groupe:1,t:"L'enfant qui grandit",s:"Inès revient à chaque révision. Annonce ce qui a changé.",d:"6 min",ic:'<path d="M4 19h16"/><path d="M5 16l4-4 4 2 6-8"/><path d="M15.5 6H19v3.5"/>',f:grandit},
-  {id:"parent",groupe:2,t:"Réponds au parent",s:"Écris ta réponse, puis compare-la à la grille.",d:"5 min",ic:'<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-6l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>',f:parent},
-  {id:"fabrique",groupe:2,t:"Fabrique un enfant",s:"Compose un enfant qui va bien. Puis rends-le inquiétant.",d:"4 min",ic:'<path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="8.5"/>',f:fabrique}
+  {id:"curseurs",t:"Deux curseurs",s:"L'âge habituel, et l'âge où l'on s'inquiète.",d:"3 min",f:curseurs},
+  {id:"salle",t:"La salle d'attente",s:"Range les enfants par âge, puis compare-en deux.",d:"4 min",f:salle},
+  {id:"age",t:"Quel âge a cet enfant ?",s:"Il entre sans âge. Estime-le, puis trouve l'intrus.",d:"6 min",f:devine},
+  {id:"grandit",t:"L'enfant qui grandit",s:"Inès revient à chaque révision. Annonce ce qui a changé.",d:"6 min",f:grandit},
+  {id:"parent",t:"Réponds au parent",s:"Écris ta réponse, puis compare-la à la grille.",d:"5 min",f:parent},
+  {id:"fabrique",t:"Fabrique un enfant",s:"Compose un enfant qui va bien. Puis rends-le inquiétant.",d:"4 min",f:fabrique}
 ];
-var GROUPES=[["Apprendre","Poser les repères"],["Consulter","Lire un enfant entier"],["Maîtriser","Expliquer et construire"]];
 
 /* ---------- utilitaires ---------- */
 function el(html){var t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstChild}
@@ -23,18 +23,11 @@ function age(m){return m<24?m+" mois":(m%12?Math.floor(m/12)+" ans "+(m%12)+" mo
 function nb(x){return String(x).replace(".",",")}
 function lire(){try{return JSON.parse(localStorage.getItem(CLE)||"{}")}catch(e){return {}}}
 function noter(id,pts,max){var s=lire();if(!s[id]||pts/max>=s[id][0]/s[id][1])s[id]=[pts,max];try{localStorage.setItem(CLE,JSON.stringify(s))}catch(e){}}
-function icone(a,t){return '<svg width="'+t+'" height="'+t+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+a.ic+"</svg>"}
 function bilan(cls,html){return '<div class="pv-bilan '+cls+'">'+html+"</div>"}
 function fil(n,i){var h='<div class="pv-fil" aria-hidden="true">';for(var k=0;k<n;k++)h+='<i class="'+(k<i?"fait":k===i?"ici":"")+'"></i>';return h+"</div>"}
 
 var CSS=".pv{max-width:860px;margin:0}.pv *{box-sizing:border-box}"
-+".pv-grp{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}.pv-grp b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lab)}.pv-grp span{font-size:13.5px;color:var(--ink-3)}"
-+".pv-grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}"
-+".pv-tuile{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;transition:border-color .15s,transform .15s}"
-+".pv-tuile:hover{border-color:var(--blue);transform:translateY(-1px)}"
-+".pv-pic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--picto-ink);display:flex;align-items:center;justify-content:center}"
 +".pv-tuile h3{margin:0 0 2px;font-size:16px;font-weight:700}.pv-tuile p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.45}"
-+".pv-meta{display:flex;gap:8px;margin-top:8px;font-size:12.5px;color:var(--ink-3);align-items:center}.pv-score{background:var(--ok-soft);color:var(--ok);border-radius:99px;padding:1px 9px;font-weight:700}"
 +".pv-carte{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-top:14px}"
 +".pv-carte h2{font-size:19px;margin:0 0 4px}.pv-principe{color:var(--ink-2);font-size:14.5px;margin:0 0 14px;line-height:1.5}"
 +".pv-h{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--lab);font-weight:700;margin:20px 0 9px}"
@@ -63,18 +56,89 @@ var CSS=".pv{max-width:860px;margin:0}.pv *{box-sizing:border-box}"
 +".pv-deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}"
 +".pv svg.pv-courbe{max-width:100%;height:auto;display:block;margin:6px 0}"
 +".pv-pied{font-size:13px;color:var(--ink-3);margin-top:22px;line-height:1.5}"
-+"@media(max-width:640px){.pv-grille{grid-template-columns:1fr}.pv-carte{padding:18px 16px}.pv-cur .l{grid-template-columns:1fr 70px}.pv-cur .l span{grid-column:1/3}.pv-deux{grid-template-columns:1fr}.pv-lien{margin-left:0;display:block}}";
++"@media(max-width:640px){.pv-carte{padding:18px 16px}.pv-cur .l{grid-template-columns:1fr 70px}.pv-cur .l span{grid-column:1/3}.pv-deux{grid-template-columns:1fr}.pv-lien{margin-left:0;display:block}}";
 
-/* ---------- accueil ---------- */
-function accueil(root){
-  var s=lire(),h='<div class="pv">';
-  GROUPES.forEach(function(g,gi){
-    h+='<div class="pv-grp"><b>'+g[0]+"</b><span>"+g[1]+'</span></div><div class="pv-grille">';
-    ATELIERS.filter(function(a){return a.groupe===gi}).forEach(function(a){var sc=s[a.id];
-      h+='<a class="pv-tuile" href="#pediatrie/'+a.id+'"><span class="pv-pic">'+icone(a,24)+"</span><span><h3>"+a.t+"</h3><p>"+a.s+'</p><span class="pv-meta"><span>'+a.d+"</span>"+(sc?'<span class="pv-score">Meilleur score : '+sc[0]+" / "+sc[1]+"</span>":"")+"</span></span></a>"});
-    h+="</div>"});
-  h+='<p class="pv-pied">Sources : '+D.sources+" Tes scores restent sur cet appareil.</p></div>";
-  root.replaceChildren(el(h));
+/* ---------- accueil : l'enfant par âge (22/12/2026) ----------
+   Largeurs mesurées sur le bloc (container), pas sur l'écran : le dictionnaire peut être ouvert à côté. Le bloc bleu garde ses couleurs dans les deux thèmes. */
+var CSSP=".pd{container-type:inline-size;--pd-doux:var(--u-soft,var(--surface-2));--pd-ciel:var(--u-sky,var(--sky));--pd-rose:#f3b6d3;--pd-bande:#6f8fcf}.pd *{box-sizing:border-box;min-width:0}.pd>*+*{margin-top:26px}.pd h1,.pd h2,.pd h3,.pd p{margin:0}.pd ul{list-style:none;margin:0;padding:0}.pd button{font:inherit;color:inherit;cursor:pointer}.pd svg{flex:none;display:block}.pd h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.025em}.pd h2{font-size:21px;line-height:1.25;letter-spacing:-.01em}.pd .pd-s{color:var(--ink-2);font-size:14.5px}.pd .pd-lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pd .pd-combien{border:0;background:none;padding:0;min-height:44px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px}.pd .pd-id{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.pd .pd-id .pd-mq{width:68px;height:68px;border-radius:22px;background:var(--pd-rose);color:#16213a;display:grid;place-items:center;flex:none}.pd .pd-id .pd-n{flex:1 1 300px}.pd .pd-id .pd-n p{margin-top:4px;font-size:16.5px;color:var(--ink-2)}.pd .pd-ch{position:relative;flex:0 1 370px}.pd .pd-ch svg{position:absolute;left:16px;top:17px;color:var(--ink-2);pointer-events:none}.pd .pd-ch input{width:100%;height:54px;border-radius:16px;border:0;background:var(--pd-doux);color:var(--ink);padding:0 16px 0 48px;font:500 16px var(--font)}.pd .pd-ch input::placeholder{color:var(--ink-2);opacity:1}"
++".pd .pd-res{background:var(--pd-doux);border-radius:20px;padding:10px}.pd .pd-res button{display:flex;gap:14px;align-items:center;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:12px;background:none;text-align:left}.pd .pd-res button:hover{background:var(--pd-ciel)}.pd .pd-res i{font-style:normal;font-weight:700;flex:none;width:86px}.pd .pd-res .pd-al{color:var(--bad)}.pd .pd-res p{padding:10px 12px}.pd .pd-enf h2{color:#fff}.pd .pd-enf{scroll-margin-top:84px;background:#1e3870;color:#fff;border-radius:28px;overflow:hidden}.pd .pd-enf :focus-visible{outline-color:#fff}"
++".pd .pd-ages{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;padding:22px 20px 0;border-bottom:1px solid #ffffff2e}.pd .pd-ages button{border:0;background:none;padding:0 0 11px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;height:122px;font-weight:600;font-size:14px;color:#c9d6f0;position:relative;border-radius:12px 12px 0 0}.pd .pd-ages img{display:block;opacity:.62;transition:opacity .15s}.pd .pd-ages button:hover img,.pd .pd-ages [aria-selected=true] img{opacity:1}.pd .pd-ages button:hover{color:#fff}.pd .pd-ages [aria-selected=true]{color:#fff}.pd .pd-ages [aria-selected=true]:after{content:'';position:absolute;left:14%;right:14%;bottom:-1px;height:4px;border-radius:4px 4px 0 0;background:var(--pd-rose)}.pd .pd-fic{--H:325px;--W:380px;display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:12px 34px;padding:26px 34px 30px 26px}"
++".pd .pd-gr{display:flex;flex-direction:column;align-items:center}.pd .pd-gr .pd-im{height:330px;display:flex;align-items:flex-end;justify-content:center;width:100%}.pd .pd-gr img{height:min(calc(var(--H)*var(--f)),calc(var(--W)/var(--r)));width:auto;display:block;filter:drop-shadow(0 16px 12px #0c1a3a59)}.pd .pd-gr dl{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pd .pd-gr dl div{background:#ffffff17;border-radius:14px;padding:9px 15px;text-align:center}.pd .pd-gr dt{font-size:13px;color:#c9d6f0}.pd .pd-gr dd{margin:0;font-weight:700;line-height:1.3}"
++".pd .pd-tt{display:flex;gap:10px 16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.pd .pd-tt h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em}.pd .pd-tt p{color:#c9d6f0;font-size:17px;margin-top:4px}.pd .pd-md{display:flex;padding:4px;border-radius:14px;background:#ffffff17}.pd .pd-md button{min-height:40px;border:0;border-radius:10px;background:none;padding:0 14px;font-weight:600;font-size:14.5px;color:#fff}.pd .pd-md [aria-pressed=true]{background:#fff;color:#16213a}"
++".pd .pd-dom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.pd .pd-dom>*{background:#ffffff14;border-radius:18px;padding:14px 17px 15px;border:0;color:#fff;text-align:left;display:block;width:100%}.pd .pd-dom h3{font-size:14px;color:#c9d6f0;font-weight:600;margin-bottom:4px}.pd .pd-dom li{line-height:1.4;font-weight:500}.pd .pd-dom li+li{margin-top:5px}.pd .pd-dom .pd-vide{color:#c9d6f0}.pd .pd-dom .pd-vac{background:#fff;color:#16213a}.pd .pd-dom .pd-vac h3,.pd .pd-dom .pd-vac .pd-vide{color:#586277}.pd .pd-dom .pd-vac .pd-e{font-size:14px;color:#586277;margin-top:7px}.pd .pd-dom .pd-ale{background:#f9d6d6;color:#5d1714}.pd .pd-dom .pd-ale h3,.pd .pd-dom .pd-ale .pd-vide{color:#7d2420}.pd .pd-dom .pd-cache{min-height:84px;cursor:pointer;display:flex;flex-direction:column;justify-content:center}.pd .pd-dom .pd-cache:hover{filter:brightness(1.12)}.pd .pd-dom .pd-cache span{font-weight:600;text-decoration:underline;text-underline-offset:3px}.pd .pd-pn{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.pd .pd-pn button{min-width:52px;white-space:nowrap;border:0;background:none;min-height:44px;font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ffffff66}.pd .pd-pn button:disabled{visibility:hidden}.pd .pd-hd{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}"
++".pd .pd-atl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}.pd .pd-atl a{display:flex;flex-direction:column;text-decoration:none;background:var(--pd-doux);border-radius:22px;overflow:hidden;transition:background .15s}.pd .pd-atl a:hover{background:var(--pd-ciel)}"
++".pd .pd-vi{height:138px;background:#1e3870;display:flex;align-items:flex-end;justify-content:center;gap:16px;padding:14px 16px 0;overflow:hidden;position:relative;color:#fff}.pd .pd-vi img{display:block}.pd .pd-vi .pd-q{font-weight:700;font-size:58px;line-height:1;align-self:center;color:var(--pd-rose)}.pd .pd-vi .pd-bu{align-self:flex-start;margin-top:8px;background:#fff;color:#16213a;border-radius:14px 14px 14px 3px;padding:9px 13px;font-weight:600;font-size:14px;line-height:1.35;max-width:190px}.pd .pd-vi .pd-cu{align-self:center;width:78%;display:grid;gap:24px;padding-bottom:14px}.pd .pd-vi .pd-cu i{height:6px;border-radius:9px;background:#ffffff3d;position:relative;display:block}.pd .pd-vi .pd-cu i:after{content:'';position:absolute;left:var(--x);top:-8px;width:22px;height:22px;border-radius:50%;background:var(--k)}.pd .pd-vi .pd-li{align-self:center;display:grid;gap:7px;width:120px;padding-bottom:14px}.pd .pd-vi .pd-li i{height:22px;border-radius:7px;background:#ffffff2e;display:block}.pd .pd-vi .pd-li i:nth-child(3){background:var(--pd-rose)}.pd .pd-atl .pd-x{padding:15px 18px 17px;display:flex;flex-direction:column;flex:1}.pd .pd-atl b{font-size:17px;line-height:1.3}.pd .pd-atl .pd-x span{color:var(--ink-2);margin-top:3px}.pd .pd-atl .pd-m{display:flex;gap:10px;margin-top:auto!important;padding-top:10px;font-size:14px}.pd .pd-atl .pd-m em{font-style:normal;color:var(--ok);font-weight:700}"
++".pd .pd-da{background:var(--pd-doux);border-radius:26px;padding:24px 26px}.pd .pd-leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 12px;font-size:14.5px;color:var(--ink-2)}.pd .pd-leg span{display:flex;align-items:center;gap:8px}.pd .pd-leg i{width:26px;height:10px;border-radius:5px;background:var(--pd-bande)}.pd .pd-leg i.pd-r{width:4px;height:18px;border-radius:2px;background:var(--bad)}"
++".pd .pd-lg{display:grid;grid-template-columns:190px minmax(0,1fr) 210px;gap:0 18px;align-items:center;width:100%;min-height:46px;border:0;background:none;text-align:left;padding:4px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:12px}.pd button.pd-lg:hover{background:var(--pd-ciel)}.pd .pd-lg b{font-weight:600;line-height:1.3}.pd .pd-lg small{font-size:14px;color:var(--ink-2);line-height:1.35}"
++".pd .pd-ra{position:relative;height:26px;background:linear-gradient(var(--line-strong),var(--line-strong)) 0 50%/100% 1px no-repeat}.pd .pd-ra i{position:absolute;top:8px;height:10px;border-radius:5px;background:var(--pd-bande)}.pd .pd-ra u{position:absolute;top:1px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--bad);box-shadow:0 0 0 2px var(--pd-doux)}.pd .pd-ax{min-height:26px}.pd .pd-ax .pd-ra{background:none;height:20px;font-size:13px;color:var(--ink-2)}.pd .pd-ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}.pd .pd-ax span:first-child{transform:none}.pd .pd-ax span:last-child{transform:translateX(-100%)}.pd .pd-fis{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pd .pd-fis a{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:8px 16px;border-radius:22px;background:var(--pd-doux);font-weight:600;text-decoration:none}.pd .pd-fis a:hover{background:var(--pd-ciel)}.pd .pd-fis small{font-size:14px;font-weight:500;color:var(--ink-2)}.pd .pd-src{font-size:14px;color:var(--ink-2)}"
++"@container (max-width:940px){.pd .pd-ch{flex:1 1 100%}.pd .pd-fic{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px 22px;padding:22px;--H:262px;--W:255px}.pd .pd-gr .pd-im{height:270px}"
++".pd .pd-dom{grid-template-columns:minmax(0,1fr)}"
++".pd .pd-atl{grid-template-columns:1fr 1fr}"
++".pd .pd-lg{grid-template-columns:150px minmax(0,1fr) 170px}"
++".pd .pd-ages{padding:16px 10px 0}.pd .pd-ages button{font-size:13px}}"
++"@container (max-width:700px){.pd .pd-id{gap:14px}.pd .pd-id .pd-mq{width:56px;height:56px;border-radius:18px}.pd .pd-id .pd-n{flex:1 1 200px}.pd .pd-id .pd-n p{font-size:15.5px}.pd .pd-ch{flex:1 1 100%}.pd .pd-enf h2{color:#fff}.pd .pd-enf{border-radius:24px}"
++".pd .pd-ages{display:flex;overflow-x:auto;scrollbar-width:none;padding:14px 10px 0;scroll-snap-type:x proximity}.pd .pd-ages::-webkit-scrollbar{display:none}.pd .pd-ages button{flex:0 0 76px;font-size:14px;height:116px}.pd .pd-fic{--H:225px;--W:300px;grid-template-columns:minmax(0,1fr);padding:18px 16px 20px}.pd .pd-gr .pd-im{height:230px}.pd .pd-gr dl{margin-top:16px}.pd .pd-md{width:100%}.pd .pd-md button{flex:1}"
++".pd .pd-atl{grid-template-columns:minmax(0,1fr);gap:10px}.pd .pd-atl a{flex-direction:row}"
++".pd .pd-vi{width:112px;flex:none;height:auto;min-height:112px;padding:10px 8px 0;gap:6px}.pd .pd-vi .pd-sec,.pd .pd-vi .pd-bu{display:none}.pd .pd-vi .pd-q{font-size:36px}.pd .pd-atl .pd-x{padding:13px 15px}"
++".pd .pd-da{padding:18px 16px;border-radius:22px}"
++".pd .pd-lg{grid-template-columns:minmax(0,1fr);padding:9px 10px;gap:3px}.pd .pd-ax{display:none}}"
++"@media(prefers-reduced-motion:reduce){.pd *{transition:none!important}}";
+var CLEA="thalamus_ped_age",DOM=[["bouger","Bouger"],["mains","Ses mains"],["parler","Parler, comprendre"],["autres","Avec les autres"]];
+/* Hauteur des vignettes : elles grandissent avec l'enfant. */
+var HAUT={n0:34,m2:42,m4:38,m6:46,m9:50,m12:62,m18:64,a2:69,a3:72,a4:78,a5:82,a6:74};
+var VIG={curseurs:function(){return '<span class="pd-cu"><i style="--x:34%;--k:#a9c2e6"></i><i style="--x:62%;--k:#ec9ba1"></i></span>'},
+  salle:function(){return img("m9",74)+img("m4",56,"pd-sec")+img("a2",112,"pd-sec")},age:function(){return '<span class="pd-q">?</span>'+img("m6",98)},
+  grandit:function(){return img("m4",44,"pd-sec")+img("m12",82)+img("a4",116,"pd-sec")},parent:function(){return '<span class="pd-bu">Sa cousine marchait à 11 mois. Elle, non.</span>'+img("m12",100)},
+  fabrique:function(){return img("m18",106)+'<span class="pd-li pd-sec"><i></i><i></i><i></i></span>'}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function plat(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+function rang(id){for(var i=0;i<R.ages.length;i++)if(R.ages[i].id===id)return i;return 0}
+function img(id,haut,cls){var t=R.ages[rang(id)].taille;return '<img src="images/pediatrie/'+id+'.webp" alt=""'+(cls?' class="'+cls+'"':"")+' height="'+haut+'" width="'+Math.round(haut*t[0]/t[1])+'">'}
+/* Ramène l'âge choisi au milieu de la frise quand elle défile (téléphone), une fois la page posée. */
+function centrer(n){requestAnimationFrame(function(){var f=q(n,".pd-ages"),b=q(n,'.pd-ages [aria-selected="true"]');if(f&&b)f.scrollLeft=b.offsetLeft-f.offsetLeft-f.clientWidth/2+b.offsetWidth/2})}
+function accueil(){
+  var A=R.ages,sc=lire(),vu={},mem={},cur,dev;
+  try{mem=JSON.parse(localStorage.getItem(CLEA)||"{}")||{}}catch(e){}
+  cur=mem.age?rang(mem.age):rang("m9");dev=mem.deviner===true;
+  var mois=function(m){return m===24?"2 ans":m+" mois"};
+  var n=el('<div class="pd"><div class="pd-id"><span class="pd-mq"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 5.5c-1.5-1.5-.5-3 1-2.5M9.3 12v.1M14.7 12v.1M9.5 15.5c1.5 1.4 3.5 1.4 5 0"/></svg></span>'
+    +'<div class="pd-n"><h1>Pedialogical</h1><p>Ce que fait un enfant, âge par âge</p></div><div class="pd-ch"><label class="pd-lu" for="pd-q">Chercher un repère</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="pd-q" type="search" autocomplete="off" placeholder="Chercher : pince, marche, ROR"></div></div>'
+    +'<div class="pd-res" role="status" hidden></div>'
+    +'<section class="pd-enf" aria-label="L\'enfant par âge"><div class="pd-ages" role="tablist" aria-label="Âge">'+A.map(function(a){return '<button type="button" role="tab" data-age="'+a.id+'" aria-label="'+a.titre+'">'+img(a.id,HAUT[a.id])+a.court+"</button>"}).join("")+'</div><div class="pd-fic" role="tabpanel" aria-label="Repères à cet âge"></div></section>'
+    +'<section><div class="pd-hd"><h2>À toi de jouer</h2><span class="pd-s">Six ateliers courts, du plus simple au plus exigeant</span></div><div class="pd-atl">'
+    +ATELIERS.map(function(a){var s=sc[a.id];return '<a href="#pediatrie/'+a.id+'"><div class="pd-vi" aria-hidden="true">'+VIG[a.id]()+'</div><div class="pd-x"><b>'+a.t+"</b><span>"+a.s+'</span><span class="pd-m">'+a.d+(s?"<em>Meilleur score : "+s[0]+" sur "+s[1]+"</em>":"")+"</span></div></a>"}).join("")+"</div></section>"
+    +'<section class="pd-da"><h2>Un repère, deux âges</h2><div class="pd-leg"><span><i></i>La plupart y arrivent</span><span><i class="pd-r"></i>Au-delà, on s\'inquiète</span></div>'
+    +R.deux_ages.map(function(x){var a=x.habituel[0],b=x.habituel[1],p=function(m){return m/36*100+"%"};
+      return '<button type="button" class="pd-lg" data-vers="'+x.age+'"><b>'+x.q+'</b><span class="pd-ra" aria-hidden="true"><i style="left:'+(a<b?p(a)+";width:"+p(b-a):"calc("+p(a)+" - 10px);width:20px")+'"></i><u style="left:'+p(x.alerte)+'"></u></span><small>'+(a<b?a+" à "+b+" mois":mois(a))+", alerte à "+mois(x.alerte)+"</small></button>"}).join("")
+    +'<div class="pd-lg pd-ax" aria-hidden="true"><b></b><div class="pd-ra">'+[[0,"Naissance"],[12,"1 an"],[24,"2 ans"],[36,"3 ans"]].map(function(x){return '<span style="left:'+x[0]/36*100+'%">'+x[1]+"</span>"}).join("")+"</div><small></small></div></section>"
+    +'<section><h2>Les fiches à lire</h2><div class="pd-fis">'+R.fiches.map(function(f){return '<a href="#fiches/'+f[0]+'">'+f[1]+" <small>"+f[2]+"</small></a>"}).join("")+"</div></section>"
+    +'<p class="pd-src">'+R.sources+" Les âges sont ceux où la plupart des enfants y arrivent. Tes scores restent sur cet appareil. Illustration Thalamus.</p></div>");
+  function garde(){try{localStorage.setItem(CLEA,JSON.stringify({age:A[cur].id,deviner:dev}))}catch(e){}}
+  function bloc(k,t,cls){var a=A[cur],L=a[k];
+    if(dev&&!vu[a.id+k]&&(L.length||k==="vaccins"))return '<button type="button" class="pd-cache '+cls+'" data-voir="'+k+'"><h3>'+t+"</h3><span>Dis-le, puis touche pour voir</span></button>";
+    return '<div class="'+cls+'" data-bloc="'+k+'" tabindex="-1"><h3>'+t+"</h3>"+(L.length?"<ul>"+L.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>":'<p class="pd-vide">'+(k==="vaccins"?"Aucun vaccin à cet âge si le carnet est à jour.":k==="alertes"?"Pas de borne d'alerte dans la fiche à cet âge.":"Rien de nouveau dans la fiche à cet âge.")+"</p>")+(k==="vaccins"&&a.ensuite?'<p class="pd-e">'+esc(a.ensuite)+"</p>":"")+"</div>"}
+  function fiche(){var a=A[cur],av=A[cur-1],ap=A[cur+1];
+    q(n,".pd-fic").innerHTML='<div class="pd-gr"><div class="pd-im"><img src="images/pediatrie/'+a.id+'.webp" alt="" width="'+a.taille[0]+'" height="'+a.taille[1]+'" style="--f:'+(.7+.3*cur/(A.length-1)).toFixed(2)+";--r:"+(a.taille[1]/a.taille[0]).toFixed(3)+'"></div><dl>'
+      +(dev&&!vu[a.id+"mesures"]?'<div><dt>Croissance</dt><dd><button type="button" class="pd-combien" data-voir="mesures">Combien ? Voir</button></dd></div>':a.mesures.map(function(x){return "<div><dt>"+x[0]+"</dt><dd>"+esc(x[1])+"</dd></div>"}).join(""))+"</dl></div>"
+      +'<div><div class="pd-tt"><div><h2>'+a.titre+"</h2><p>"+(dev?"Que sait-il faire ?":esc(a.phrase))+'</p></div><div class="pd-md" role="group" aria-label="Affichage"><button type="button" data-mode="lire" aria-pressed="'+!dev+'">Lire</button><button type="button" data-mode="deviner" aria-pressed="'+dev+'">Deviner</button></div></div>'
+      +'<div class="pd-dom">'+DOM.map(function(m){return bloc(m[0],m[1],"")}).join("")+bloc("vaccins","Ses vaccins","pd-vac")+bloc("alertes","On s'inquiète si","pd-ale")+"</div>"
+      +'<div class="pd-pn"><button type="button" data-pas="-1"'+(av?">‹ "+av.titre:" disabled>")+'</button><button type="button" data-pas="1"'+(ap?">"+ap.titre+" ›":" disabled>")+"</button></div></div>";
+    qa(n,".pd-ages button").forEach(function(b,i){b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1});centrer(n)}
+  function va(i,monte){cur=Math.max(0,Math.min(A.length-1,i));garde();fiche();var e=q(n,".pd-enf");if(monte||e.getBoundingClientRect().top<-150)e.scrollIntoView({block:"start"})}
+  /* Recherche : chaque mot tapé doit commencer un mot du repère. */
+  var IX=[];A.forEach(function(a,i){function ajoute(t,al){IX.push({i:i,t:t,al:al,x:" "+plat(t)})}
+    DOM.concat([["vaccins"]]).forEach(function(m){a[m[0]].forEach(function(x){ajoute(x)})});a.mesures.forEach(function(x){ajoute(x[0]+" : "+x[1])});a.alertes.forEach(function(x){ajoute(x,true)});if(a.ensuite)ajoute(a.ensuite)});
+  q(n,"#pd-q").oninput=function(){var r=q(n,".pd-res"),v=plat(this.value),w=v.split(" ");r.hidden=v.length<2;if(r.hidden)return;
+    var L=IX.filter(function(o){return w.every(function(m){return o.x.indexOf(" "+m)>=0})}).slice(0,12);
+    r.innerHTML=L.length?L.map(function(o){return '<button type="button" data-vers="'+A[o.i].id+'"><i>'+A[o.i].titre+"</i><span"+(o.al?' class="pd-al"':"")+">"+(o.al?"Alerte : ":"")+esc(o.t)+"</span></button>"}).join(""):"<p>Aucun repère trouvé. Essaie un autre mot, par exemple « assis » ou « cubes ».</p>"};
+  n.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset,s;
+    if(d.age)va(rang(d.age));else if(d.vers)va(rang(d.vers),true);
+    else if(d.pas){va(cur+ +d.pas);s='[data-pas="'+d.pas+'"]'}
+    else if(d.mode){dev=d.mode==="deviner";vu={};garde();fiche();s='[data-mode="'+d.mode+'"]'}
+    else if(d.voir){vu[A[cur].id+d.voir]=true;fiche();s='[data-bloc="'+d.voir+'"]'}
+    if(s&&(s=q(n,s)))s.focus({preventScroll:true})});
+  q(n,".pd-ages").addEventListener("keydown",function(e){var k={ArrowRight:cur+1,ArrowLeft:cur-1,Home:0,End:A.length-1}[e.key];if(k===undefined)return;e.preventDefault();va(k);q(n,'.pd-ages [aria-selected="true"]').focus({preventScroll:true})});
+  fiche();return n;
 }
 function cadre(root,a,corps){
   root.replaceChildren(el('<div class="pv"><div class="pv-carte">'+corps+"</div></div>"));
@@ -258,8 +322,8 @@ function fabrique(root,a,k,pts){k=k||0;pts=pts||0;
 function charger(apres){
   if(etatCharge==="ok"){apres();return}
   if(etatCharge==="run")return;etatCharge="run";
-  if(!document.getElementById("pv-css")){var st=document.createElement("style");st.id="pv-css";st.textContent=CSS;document.head.appendChild(st)}
-  fetch("pediatrie/contenu.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){D=j;etatCharge="ok";apres()},function(){etatCharge="err";apres()});
+  if(!document.getElementById("pv-css")){var st=document.createElement("style");st.id="pv-css";st.textContent=CSS+CSSP;document.head.appendChild(st)}
+  Promise.all(["contenu","reperes"].map(function(f){return fetch("pediatrie/"+f+".json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})})).then(function(j){D=j[0];R=j[1];etatCharge="ok";apres()},function(){etatCharge="err";apres()});
 }
 /* Rend toujours le même nœud pour un même atelier : le site redessine souvent la page, la partie en cours ne doit pas repartir de zéro. */
 function monter(arg,redessiner){
@@ -269,10 +333,10 @@ function monter(arg,redessiner){
     if(etatCharge==="err"){att.textContent="Le contenu n'a pas pu être chargé. ";var b=el('<button class="btn sm" type="button">Réessayer</button>');b.onclick=function(){etatCharge="";charger(redessiner);redessiner()};att.append(b)}
     else{att.textContent="Chargement…";charger(redessiner)}
     return att}
-  if(!arg){var acc=document.createElement("div");accueil(acc);vues={};return acc}
+  if(!arg){if(!vues.accueil)vues={accueil:accueil()};centrer(vues.accueil);return vues.accueil}
   if(vues.arg===arg&&vues.node)return vues.node;
   var a=ATELIERS.filter(function(x){return x.id===arg})[0],n=document.createElement("div");
-  if(!a){accueil(n);return n}
+  if(!a)return accueil();
   a.f(n,a);vues={arg:arg,node:n};return n;
 }
 window.ThalamusPed={monter:monter,ateliers:ATELIERS.map(function(a){return {id:a.id,t:a.t}})};
