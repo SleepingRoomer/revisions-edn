@@ -28,6 +28,12 @@ Options :
 
 Les sigles de deux lettres sont ambigus d'une spécialité à l'autre (PA, TC, SA…) : toujours les limiter avec `sp` ou `it`.
 
+## Le dictionnaire à côté (22/12/2026, nouvelle interface)
+
+Bouton « Dictionnaire » sur une fiche, dans Mes erreurs et à la correction d'une question ; un mot souligné ouvre le même panneau. Pendant une épreuve, il n'apparaît pas tant que la question n'est pas corrigée. Dans l'ancienne interface, la petite fenêtre reste.
+
+Les entrées de Semiological ne sont pas dans ce dépôt public : elles viennent de `semio_dictionnaire` (`docs/migrations/20261222_semio_dictionnaire.sql`), avec le même droit que ses fiches. Sans cette fonction, le panneau marche avec le seul glossaire du site.
+
 ## État au 29/11/2026
 
 206 entrées : sigles et termes de psychiatrie et d'addictologie, et sigles médicaux courants. Rédigées par Claude, **pas encore relues**. La fenêtre l'indique. Les définitions ne citent ni les collèges ni LiSA.

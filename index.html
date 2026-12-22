@@ -1992,6 +1992,26 @@ body.u2:not(.in-exam) .wrap{max-width:1224px;padding-inline:32px}
 .u2a-portes{gap:10px}.u2a-portes>*{min-height:150px;padding:15px}.u2a-portes.trois>:last-child{grid-column:1/-1;min-height:0}.u2a-cours,.u2a-mods{grid-template-columns:minmax(0,1fr)}.u2a-rang{margin-inline:-16px;padding-inline:16px;scroll-padding-left:16px;gap:12px}.u2a-rang .u2a-couv{flex-basis:168px}.u2a-mod .u2a-im{height:190px}.u2a-mod .tx{padding:18px 20px 20px}}
 @media(max-width:380px){.u2 .bnav.cinq a{font-size:11px;letter-spacing:-.02em}}
 @media(prefers-reduced-motion:reduce){.u2a-portes>*,.u2a-im{transition:none}}
+/* ---------- Dictionnaire à côté (22/12/2026, nouvelle interface) : panneau à droite, feuille du bas sous 1 100 px. ---------- */
+.dic-b{position:fixed;right:24px;bottom:24px;z-index:29;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border:0;border-radius:99px;background:var(--salmon);color:#16213a;font:700 15px var(--font);cursor:pointer;box-shadow:0 4px 18px #16213a40}
+.dic{position:fixed;z-index:44;top:0;right:0;bottom:0;width:400px;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border-left:1px solid var(--line);box-shadow:0 0 30px #16213a1f;font:15.5px/1.55 var(--font)}
+.dic[hidden],.dic-b[hidden]{display:none}
+.dic-h{display:flex;align-items:center;padding:14px 14px 0 20px}.dic-h h2{flex:1;margin:0;font-size:20px}
+.dic-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--u-soft);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.dic-f{display:flex;align-items:center;gap:10px;margin:10px 20px 12px;padding:0 16px;border-radius:14px;background:var(--u-soft);color:var(--ink-2)}.dic-f input{flex:1;min-width:0;height:48px;border:0;background:none;color:var(--ink);font:16px var(--font);outline:none}.dic-f:focus-within{outline:2px solid var(--accent)}
+.dic-c{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px calc(24px + env(safe-area-inset-bottom))}
+.dic-c h3{margin:18px 0 0;font-size:14.5px;color:var(--ink-2)}.dic-c h3:first-child{margin-top:4px}.dic-c p{margin:8px 0 0}
+.dic-l{list-style:none;margin:0;padding:0}.dic-l button{display:block;width:100%;min-height:44px;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.dic-l button:hover b{text-decoration:underline}
+.dic-l small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--ink-2)}
+.dic-r{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 15px var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.dic-c .dic-t{margin:0;font-size:23px;line-height:1.2;color:var(--ink);outline:none}.dic-c .dic-lg{margin-top:4px;font-weight:600;color:var(--ink-2)}
+.dic-p{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.dic-p>*{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:22px;background:var(--u-soft);color:var(--ink);font-weight:600;font-size:14.5px;line-height:1.3;text-decoration:none}.dic-p a:hover{background:var(--u-sky)}
+.dic :focus-visible,.dic-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.dic input:focus-visible,.dic-t:focus-visible{outline:none}
+@media(min-width:1101px){body.dic-on{padding-right:400px}}
+@media(min-width:1101px) and (max-width:1560px){body.dic-on .xnav,body.dic-on .xcollapse,body.dic-on .xhead .xuser,body.dic-on .xhead .pill,body.dic-on .fr-toc{display:none!important}body.dic-on .fr-grid,body.dic-on.fiche-full .fr-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.dic{left:0;width:auto;top:auto;height:56vh;height:56dvh;border-left:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 40px #16213a59}body.dic-on{padding-bottom:56vh}}
+@media(max-width:760px){.dic-b{right:16px;bottom:calc(78px + env(safe-area-inset-bottom));width:52px;padding:0;justify-content:center}.dic-b span{display:none}}
+@media print{.dic,.dic-b{display:none!important}body.dic-on{padding:0}}
 </style>
 </head>
 <body>
@@ -2327,7 +2347,7 @@ function flLoad(id){if(FL.files[id])return Promise.resolve(FL.files[id]);if(!flE
 var GL={state:"",list:[],by:{},pop:null};
 function glInit(){if(GL.state)return;GL.state="loading";fetch("glossaire/glossaire.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){GL.list=(d&&d.entrees)||[];GL.state="on";var r=route();if(r.tab==="fiche"||r.tab==="fiches"||r.tab==="fiche-essai")rerender();else if(r.tab==="epreuve"&&S.exam||r.tab==="carnet"||r.tab==="essai")render()},function(){GL.state="off"})}
 function glFor(item){item=String(item||"");if(GL.by[item])return GL.by[item];var sp=tSpec(item),A={},T={};
-  GL.list.forEach(function(e,i){var ok=e.it||e.sp?(e.it||[]).indexOf(item)>=0||(e.sp||[]).indexOf(sp)>=0:true;if(!ok||(e.ex&&e.ex.indexOf(item)>=0))return;var M=e.k==="sigle"?A:T;
+  var app=(/^sem:(\w+)$/.exec(item)||[])[1]||"";(app?GL.list.map(function(e,i){return [e,i]}).sort(function(a,b){return (b[0].sm===app)-(a[0].sm===app)||a[1]-b[1]}):GL.list.map(function(e,i){return [e,i]})).forEach(function(p){var e=p[0],i=p[1];if(e.sm&&e.sm!==app)return;var ok=e.it||e.sp?(e.it||[]).indexOf(item)>=0||(e.sp||[]).indexOf(sp)>=0||(e.sp||[]).some(function(x){return (DIC_SP[app]||[]).indexOf(x)>=0}):true;if(!ok||(e.ex&&e.ex.indexOf(item)>=0))return;var M=e.k==="sigle"?A:T;
     [e.t].concat(e.v||[]).forEach(function(f){var key=e.k==="sigle"?f:f.toLowerCase();if(!(key in M))M[key]=i})});
   function rx(M,fl){var ks=Object.keys(M).sort(function(a,b){return b.length-a.length});if(!ks.length)return null;
     return new RegExp("(?<![\\p{L}\\p{N}_-])(?:"+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")(?![\\p{L}\\p{N}_-])",fl)}
@@ -2345,7 +2365,7 @@ function glMark(root,item){if(GL.state!=="on"||!root||!item)return root;var g=gl
         if(frag){if(last<txt.length)frag.append(txt.slice(last));node.parentNode.replaceChild(frag,node)}})})});
   return root}
 function glClose(){if(GL.pop){GL.pop.remove();GL.pop=null}}
-function glOpen(el){glClose();var e=GL.list[+el.getAttribute("data-g")];if(!e)return;var item=el.getAttribute("data-item");var inExam=document.body.classList.contains("in-exam");
+function glOpen(el){if(dicOk()){dicMot(el);return}glClose();var e=GL.list[+el.getAttribute("data-g")];if(!e)return;var item=el.getAttribute("data-item");var inExam=document.body.classList.contains("in-exam");
   var vu=(e.vu||[]).filter(function(x){return x!==item});
   var pop=h("div",{class:"gl-pop",role:"dialog","aria-label":"Définition : "+e.t},
     h("div",{class:"gl-h"},h("div",{class:"grow"},h("b",{class:"gl-term"},e.t),e.l?h("div",{class:"gl-long"},e.l):null),h("button",{class:"gl-x","aria-label":"Fermer",onclick:glClose},"×")),
@@ -2363,6 +2383,65 @@ document.addEventListener("click",function(ev){var g=ev.target.closest&&ev.targe
 document.addEventListener("keydown",function(ev){if(GL.pop&&ev.key==="Escape"){ev.stopImmediatePropagation();glClose();return}
   var g=ev.target.closest&&ev.target.closest(".gl");if(g&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();ev.stopImmediatePropagation();glOpen(g);if(GL.pop)GL.pop.__src=g}},true);
 window.addEventListener("hashchange",glClose);
+/* ---------- Dictionnaire à côté (22/12/2026) : le glossaire du site, toujours ouvert à côté de ce qu'on lit. ----------
+   Réservé à la nouvelle interface (u2On). Bouton permanent sur une fiche, le carnet et la correction d'une question ; un mot souligné
+   ouvre le panneau au lieu de la petite fenêtre (glOpen). Pendant une épreuve, tant que la question affichée n'est pas corrigée,
+   ni bouton ni panneau : DIC.corr est posé par questionPanel, remis à zéro à chaque render().
+   Entrées de Semiological : absentes de ce dépôt public, lues par semio_dictionnaire (docs/migrations/20261222_semio_dictionnaire.sql)
+   avec le même droit que les fiches, puis ajoutées à la fin de GL.list avec sm = appareil. glFor ne les souligne que dans les fiches
+   de leur appareil : « régurgitation » n'a pas le même sens en cardiologie et en digestif. ---------- */
+var DIC_SP={cv:["Cardiologie","Médecine vasculaire"],pn:["Pneumologie"],ne:["Neurologie"],he:["Hématologie"],oa:["Rhumatologie"],di:["Hépato-gastro-entérologie"],en:["Endocrinologie"],ur:["Néphrologie","Urologie"]};
+var DIC={el:null,btn:null,corr:false,q:"",vue:null,vus:[],sm:"",ti:{}};
+function dicOk(){if(!u2On()||!sbSes()||GL.state!=="on")return false;var r=route();
+  if(document.body.classList.contains("in-exam"))return DIC.corr&&!S.confirm;
+  return r.tab==="fiche"||r.tab==="carnet"||(r.tab==="fiches"&&/^\d+$/.test(r.arg))||(/^(semio|pediatrie|retenir)$/.test(r.tab)&&!!r.arg)}
+function dicSemio(){if(DIC.sm||!SB.semio||!u2On()||GL.state!=="on")return;DIC.sm="run";
+  sbApi("/rest/v1/rpc/semio_dictionnaire",{method:"POST",body:{}}).then(function(r){if(DIC.sm!=="run")return;DIC.sm="ok";DIC.ti=(r&&r.fiches)||{};
+    ((r&&r.entrees)||[]).forEach(function(e){GL.list.push({t:e.t,k:/^[^a-zà-ÿ]*[A-Z][^a-zà-ÿ]*$/.test(e.t)?"sigle":"terme",l:"",d:e.d,v:e.v||[],sm:e.a,r:e.r,m:e.m,o:e.o,f:e.f||[]})});
+    GL.by={};if(route().tab==="semio")sbPaint();else dicPeint()},function(){DIC.sm="err"})}
+function dicOublie(){GL.list=GL.list.filter(function(e){return !e.sm});GL.by={};DIC.sm="";DIC.vus=[];DIC.vue=null;DIC.q="";dicFerme()}
+function dicN(s){return fold(s).replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[’'`\-–.,;:()\/]/g," ").replace(/\s+/g," ").trim()}
+/* Même mot : même orthographe, à la casse près pour les termes, exacte pour les sigles. */
+function dicMeme(i){var e=GL.list[i],k=e.k==="sigle"?e.t:dicN(e.t),o=[];GL.list.forEach(function(x,j){if(x.k===e.k&&(x.k==="sigle"?x.t:dicN(x.t))===k)o.push(j)});return o}
+/* Rang : le mot exact, puis ce qui commence pareil, un mot du terme, le milieu du terme, enfin la définition. Un seul rang par mot. */
+function dicCherche(q){var n=dicN(q),R=[],vu={};if(n.length<2)return R;var ms=n.split(" ");
+  GL.list.forEach(function(e,i){if(!e._t){e._t=dicN(e.t);e._v=[e.l].concat(e.v||[]).map(dicN).join(" | ");e._d=dicN(e.d)}
+    var tout=" "+e._t+" | "+e._v,p=e._t===n?0:e._t.indexOf(n)===0?1:ms.every(function(m){return tout.indexOf(" "+m)>=0})?2:n.length>2&&ms.every(function(m){return tout.indexOf(m)>=0})?3:n.length>3&&ms.every(function(m){return (" "+e._d).indexOf(" "+m)>=0})?4:9;
+    if(p<9)R.push([p,e._t.length,i])});
+  return R.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]}).map(function(x){return x[2]}).filter(function(i){var e=GL.list[i],k=e.k+(e.k==="sigle"?e.t:e._t);if(vu[k])return false;vu[k]=1;return true})}
+function dicPage(){var o=[],vu={};document.querySelectorAll("#app .gl").forEach(function(x){var i=+x.getAttribute("data-g");if(!vu[i]&&GL.list[i]){vu[i]=1;o.push([i,x.getAttribute("data-item")])}});
+  return o.sort(function(a,b){return GL.list[a[0]].t.localeCompare(GL.list[b[0]].t,"fr")})}
+/* vue = {i, item, seul} : seul = ce sens précis ; sinon un mot à plusieurs sens montre d'abord la liste, sauf si l'item ou l'appareil tranche. */
+function dicVoir(i,item,seul){DIC.vue={i:i,item:item||"",seul:!!seul};DIC.vus=[i].concat(DIC.vus.filter(function(x){return x!==i})).slice(0,5);dicPeint();DIC.el.querySelector(".dic-c").scrollTop=0;var t=DIC.el.querySelector(".dic-t");if(t)t.focus({preventScroll:true})}
+function dicOuvre(){if(!DIC.el)dicMonte();glClose();dicSemio();DIC.el.hidden=false;DIC.btn.hidden=true;document.body.classList.add("dic-on")}
+function dicMot(el){dicOuvre();if(window.innerWidth<=1100){var y=el.getBoundingClientRect().bottom+24-window.innerHeight*.44;if(y>0)window.scrollBy(0,y)}dicVoir(+el.getAttribute("data-g"),el.getAttribute("data-item"))}
+function dicFerme(focus){if(!DIC.el||DIC.el.hidden)return;DIC.el.hidden=true;document.body.classList.remove("dic-on");DIC.btn.hidden=!dicOk();if(focus&&!DIC.btn.hidden)DIC.btn.focus({preventScroll:true})}
+function dicMonte(){var inp=h("input",{type:"search",autocomplete:"off","aria-label":"Chercher dans le dictionnaire",placeholder:"Une notion, un sigle",oninput:function(){DIC.q=inp.value;DIC.vue=null;dicPeint();DIC.el.querySelector(".dic-c").scrollTop=0}});
+  DIC.el=h("aside",{class:"dic",id:"dic","aria-label":"Dictionnaire de Thalamus"},h("div",{class:"dic-h"},h("h2",{},"Dictionnaire"),h("button",{class:"dic-x",type:"button","aria-label":"Fermer le dictionnaire",onclick:function(){dicFerme(true)}},"×")),
+    h("label",{class:"dic-f"},u2Svg(U2_IC.loupe,20),inp),h("div",{class:"dic-c"}));DIC.el.hidden=true;
+  DIC.btn=h("button",{class:"dic-b",type:"button","aria-label":"Ouvrir le dictionnaire","aria-controls":"dic",onclick:function(){DIC.vue=null;dicOuvre();dicPeint();if(window.innerWidth>1100)inp.focus({preventScroll:true})}},u2Svg('<path d="M5 4.500h10.500a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10.500M9 8.500h5.500"/>',22),h("span",{},"Dictionnaire"));
+  document.body.append(DIC.btn,DIC.el)}
+function dicLigne(i,item,seul,long){var e=GL.list[i],n=seul?1:dicMeme(i).length;
+  return h("li",{},h("button",{type:"button",onclick:function(){dicVoir(i,item,seul)}},h("b",{},long?e.l||(e.sm?e.t+" ("+(SM_APP[e.sm]||e.sm)+")":e.t):e.t),h("small",{},n>1&&!item?n+(e.k==="sigle"?" sens possibles":" définitions"):long?e.d:e.l||e.d)))}
+function dicListe(t,L){return [h("h3",{},t),h("ul",{class:"dic-l"},L)]}
+function dicPeint(){if(!DIC.el||DIC.el.hidden)return;var c=DIC.el.querySelector(".dic-c"),v=DIC.vue,X=[];var exam=document.body.classList.contains("in-exam");
+  if(v&&GL.list[v.i]){var e=GL.list[v.i],M=dicMeme(v.i),sur=v.seul||M.length<2||(v.item&&(e.it||e.sp||e.sm));
+    X.push(h("button",{class:"dic-r",type:"button",onclick:function(){DIC.vue=null;dicPeint();DIC.el.querySelector("input").focus({preventScroll:true})}},"‹ Retour à la liste"),h("h3",{class:"dic-t",tabindex:"-1"},e.t));
+    if(!sur)X.push(h("p",{class:"dic-lg"},M.length+(e.k==="sigle"?" sens possibles":" définitions")),h("ul",{class:"dic-l"},M.map(function(i){return dicLigne(i,v.item,true,true)})));
+    else{if(e.l)X.push(h("p",{class:"dic-lg"},e.l));X.push(h("p",{},e.d));
+      [["À retenir",e.x],["Comment le chercher",e.r],["Mécanisme",e.m],["Orientation",e.o]].forEach(function(p){if(p[1])X.push(h("h3",{},p[0]),h("p",{style:"margin-top:2px"},p[1]))});
+      var it=(e.vu||[]).filter(function(x){return x!==v.item}).slice(0,10),fi=(e.f||[]).filter(function(x){return DIC.ti[x]});
+      if(it.length||fi.length)X.push(h("h3",{},"À lire"),h("div",{class:"dic-p"},fi.map(function(x){return exam?h("span",{},DIC.ti[x]):h("a",{href:"#semio/"+x},DIC.ti[x])}),it.map(function(x){var ti=PROG&&PROG[x]?tTitre(x):null;return exam?h("span",{title:ti},"Item "+x):h("a",{href:"#fiche/"+x,title:ti},"Item "+x)})));
+      if(M.length>1)X=X.concat(dicListe(e.k==="sigle"?"Autres sens":"Autres définitions",M.filter(function(i){return i!==v.i}).map(function(i){return dicLigne(i,v.item,true,true)})))}}
+  else if(dicN(DIC.q).length>1){var R=dicCherche(DIC.q);X.push(h("p",{class:"small muted",role:"status"},R.length?plural(R.length,"résultat")+(R.length>60?", les 60 plus proches":""):"Aucun résultat. Essaie un autre mot ou le sigle."),h("ul",{class:"dic-l"},R.slice(0,60).map(function(i){return dicLigne(i,"")})))}
+  else{var P=dicPage();if(DIC.vus.length)X=X.concat(dicListe("Vus à l'instant",DIC.vus.map(function(i){return dicLigne(i,"")})));if(P.length)X=X.concat(dicListe("Dans cette page",P.map(function(p){return dicLigne(p[0],p[1])})));
+    if(!X.length)X.push(h("p",{class:"small muted"},String(GL.list.length).replace(/\B(?=(\d{3})+$)/g," ")+" définitions. Tape une notion ou un sigle."))}
+  c.replaceChildren.apply(c,X)}
+/* Appelé à la fin de chaque render() : montre ou retire le bouton, ferme le panneau quand la page ne le permet plus. */
+function dicSync(){var ok=dicOk();if(!ok){if(DIC.el){dicFerme();DIC.btn.hidden=true}return}if(!DIC.el)dicMonte();if(DIC.el.hidden)DIC.btn.hidden=false;else if(!DIC.vue&&!DIC.q)dicPeint()}
+window.addEventListener("hashchange",function(){if(window.innerWidth<=1100)dicFerme()});
+document.addEventListener("keydown",function(ev){if(!DIC.el||DIC.el.hidden)return;var dedans=DIC.el.contains(ev.target);
+  if(ev.key==="Escape"&&!LB.on&&(dedans||ev.target===document.body)){ev.preventDefault();ev.stopImmediatePropagation();dicFerme(true)}else if(dedans)ev.stopImmediatePropagation()},true);
 function bqFiches(){var m={};Object.keys(S.items).forEach(function(id){var it=S.items[id];(it.items_lisa||[]).concat(/^\d+$/.test(id)?[id]:[]).forEach(function(n){if(/^\d+$/.test(String(n)))m[String(+n)]=1})});return Object.keys(m)}
 function bqItems(){if(!BQ.index)return [];var p=prefs().seance.items||bqFiches();return p.map(String).filter(function(it,i,a){return BQ.index.items[it]&&a.indexOf(it)===i}).sort(function(a,b){return a-b})}
 var BQ_MODES=[["jour","Révision du jour","Les objectifs ratés, ceux dont l'échéance est arrivée, puis les nouveaux."],["lacunes","Mes lacunes","Seulement les objectifs ratés ou fragiles, les plus faibles d'abord, sans attendre leur échéance."],["intensif","Dernière ligne droite","Avant un examen : tout le programme des items choisis, les points faibles d'abord, puis le reste."],["apprentissage","Apprentissage","Pour découvrir un item : chaque séance va du plus simple au plus poussé (rang A et questions simples d'abord, puis rang B, puis dossiers), et propose des questions nouvelles tant qu'il en reste. La difficulté est estimée d'après le rang et le format."]];
@@ -2612,7 +2691,7 @@ function nameLines(){var n=(S.name||"").trim();if(!n)return h("div",{},"Candidat
 
 function render(){var r=route();if(r.tab==="guide"){location.replace("#today");return}var exam=r.tab==="epreuve"||r.tab==="correction"||r.tab==="essai"||r.tab==="essai-synapse";document.body.classList.toggle("in-exam",exam);applyPrefs();document.body.classList.toggle("fiche-full",r.tab==="fiche"&&S.ficheFull);if(r.tab!=="fiche"){FA.ctx=null;S.ficheEd=null;S.j0Undo=null}if(FA.tb||FA.pop)faClose();
   if(!exam&&S.exam&&(!S.exam.finished||S.exam.savedAll())){if(!S.exam.finished)persistExam(S.exam);S.exam=null}
-  if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();glInit();var app=document.getElementById("app");var view;
+  DIC.corr=!!(S.exam&&S.exam.finished);if(!PROG&&!PROGP)loadProg().then(rerender,function(){});renderShell();if(S.dbState==="on")bqInit();flInit();glInit();var app=document.getElementById("app");var view;
   if(r.tab==="essai")view=essaiRoute(r.arg);
   else if(r.tab==="essai-synapse")view=synEssaiRoute();
   else if(r.tab==="fiche-essai")view=essaiFicheView();
@@ -2654,7 +2733,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
   avPopup(exam);
   if(S.sig)view=h("div",{},view,sigModal());
   if(S.avis)view=h("div",{},view,avModal());
-  app.replaceChildren(view);renderFoot()}
+  app.replaceChildren(view);renderFoot();dicSync()}
 /* ---------- Mentions légales et confidentialité (#infos), brouillon du 4 décembre 2026 ----------
    Éditeur non professionnel (LCEN, art. 1er-1 II) tant que l'association Sleeping Room n'est pas déclarée : à mettre à jour avec son RNA et son siège. */
 function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=function(){return h.apply(null,["p",{}].concat([].slice.call(arguments)))},
@@ -3306,7 +3385,7 @@ function qrocCorr(ex,sid,Q,a,sc){var Qr=Q.qroc||{};var box=h("div",{class:"xqcor
 function questionPanel(ex){var sid=ex.sids[ex.b];var s=gs(sid);var it=S.items[s.item]||{};var Q=s.questions[ex.i];var a=getAns(ex,sid,Q.n);var t=qtype(Q);
   var ak=ex.appr?apprStep(ex,Q):-1,ord=ak>=0?apprOrdre(ex):"cours-qcm";if(ex.ca&&ex.ca!==Q._qid)ex.ca=null;
   if(ak>=0&&!ex.review&&!ex.finished&&ex.appr.variante!=="fiche"&&(ord==="cours-qcm"?!(ex.lu&&ex.lu[ak]):ord==="qcm-cours"&&ex.ca===Q._qid))return apprCours(ex,ak);
-  var showCorr=ex.review||(ex.mode==="entrainement"&&a.done);var bl=blocOf(s,Q);
+  var showCorr=ex.review||(ex.mode==="entrainement"&&a.done);DIC.corr=!!showCorr;var bl=blocOf(s,Q);
   var frozen=!showCorr&&a.done&&(!!a.vu||!!bl&&(bl.type==="DP"||bl.type==="KFP")&&ex.mode==="epreuve");
   var locked=showCorr||frozen;var box=h("div",{});var vb=null;var imgItem=s.item==="carnet"?(S.carnet[Q._cid]||{}).item:s.seance?Q._item:s.item;
   if(ak>=0&&synOn(ex))box.append(synPhase(ex,ak,Q,showCorr));else
@@ -4653,7 +4732,7 @@ function sbSes(){return SB.ses&&SB.ses.at&&SB.ses.rt?SB.ses:null}
 function sbJwt(t){try{return JSON.parse(b64dec(String(t).split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))}catch(e){return {}}}
 function sbSetSes(j){var c=sbJwt(j.access_token),u=j.user||{};
   SB.ses={at:j.access_token,rt:j.refresh_token,exp:+j.expires_at||+c.exp||Math.floor(Date.now()/1000)+(+j.expires_in||3600),uid:u.id||c.sub||"",email:u.email||c.email||""};LS.set("edn-sb",SB.ses)}
-function sbDrop(msg){SB.ses=null;SB.avis={};if(typeof AV!=="undefined")AV.asked={};S.avis=null;SB.profil=null;SB.profilState="";SB.relecteur=false;SB.admin=false;SB.tableau=false;SB.semio=false;if(typeof SM!=="undefined"){SM.state="";SM.list=null;SM.files={}}window.__cp=null;document.documentElement.removeAttribute("data-habit");if(typeof TB!=="undefined"){TB.state="";TB.d=null}if(typeof CL!=="undefined"){CL.state="";CL.d=null}if(typeof RL!=="undefined")RL.state="";RV.state="";if(typeof RT!=="undefined"){RT.state="";RT.com={}}RV.rows=[];RV.form={};SB.sig={};SB.conf={};SB.seen=null;SB.mine=null;SB.mineState="";SB.pf=null;SB.sync.state="";if(typeof CT!=="undefined"){CT.state="";CT.rows=[];CT.pub=null}if(typeof CA!=="undefined")CA.state="";if(typeof RP!=="undefined"){RP.state="";RP.rows=[];RP.adm=null;RP.form={}}LS.del("edn-rep-vu");LS.del("edn-module");LS.del("edn-sb");LS.del("edn-sb-profil");if(msg)toast(msg)}
+function sbDrop(msg){SB.ses=null;SB.avis={};if(typeof AV!=="undefined")AV.asked={};S.avis=null;SB.profil=null;SB.profilState="";SB.relecteur=false;SB.admin=false;SB.tableau=false;SB.semio=false;if(typeof DIC!=="undefined")dicOublie();if(typeof SM!=="undefined"){SM.state="";SM.list=null;SM.files={}}window.__cp=null;document.documentElement.removeAttribute("data-habit");if(typeof TB!=="undefined"){TB.state="";TB.d=null}if(typeof CL!=="undefined"){CL.state="";CL.d=null}if(typeof RL!=="undefined")RL.state="";RV.state="";if(typeof RT!=="undefined"){RT.state="";RT.com={}}RV.rows=[];RV.form={};SB.sig={};SB.conf={};SB.seen=null;SB.mine=null;SB.mineState="";SB.pf=null;SB.sync.state="";if(typeof CT!=="undefined"){CT.state="";CT.rows=[];CT.pub=null}if(typeof CA!=="undefined")CA.state="";if(typeof RP!=="undefined"){RP.state="";RP.rows=[];RP.adm=null;RP.form={}}LS.del("edn-rep-vu");LS.del("edn-module");LS.del("edn-sb");LS.del("edn-sb-profil");if(msg)toast(msg)}
 function sbRefresh(){if(SB.refresh)return SB.refresh;var rt=SB.ses.rt;
   SB.refresh=sbRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:rt}}).then(function(j){SB.refresh=null;sbSetSes(j);return SB.ses.at},function(e){SB.refresh=null;
     if(e.status>=400&&e.status<500&&e.status!==429){var o=LS.get("edn-sb");if(o&&o.rt&&o.rt!==rt){SB.ses=o;return o.at}sbDrop("Ta session a expiré : reconnecte-toi depuis « Mon compte ».");sbPaint()}throw e});
@@ -5096,6 +5175,7 @@ function semioView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profi
   secs.forEach(function(s,si){var blocs=s.blocs||[];markBlocs(blocs);var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:""),id:"fs-"+(s.id||si)},h("header",{},h("h2",{},s.titre||"Introduction")));
     blocs.forEach(function(b,bi){add(sec,b.type==="img"?fig(ics[b.ref]):ficheBloc(b,{id:arg},used,(s.id||si)+"/"+bi,null))});body.append(sec)});
   var rest=(f.iconographies||[]).map(fig).filter(Boolean);if(rest.length)body.append(h("section",{class:"fsec",id:"fs-icono"},h("header",{},h("h2",{},"Autres illustrations")),rest));
+  dicSemio();if(u2On())glMark(body,"sem:"+((/^sem-([a-z]{2})-/.exec(arg)||[])[1]||""));
   if(ent){var mm=SM.list.filter(function(x){return x.appareil===ent.appareil}),i=mm.indexOf(ent);
     body.append(h("div",{class:"row wrapok",style:"gap:10px"},i>0?h("a",{class:"btn sm",href:"#semio/"+encodeURIComponent(mm[i-1].id)},"‹ "+mm[i-1].titre):null,h("span",{class:"grow"}),i<mm.length-1?h("a",{class:"btn sm navy",href:"#semio/"+encodeURIComponent(mm[i+1].id)},mm[i+1].titre+" ›"):null))}
   root.append(h("div",{class:"fr-grid"+(S.ficheToc?" notoc":"")},S.ficheToc?null:toc,body));return root}
@@ -5395,7 +5475,7 @@ function rvView(){var root=h("div",{class:"sbv"},h("h1",{class:"bartitle"},"Rele
   root.append(h("p",{class:"lead"},RV.tab==="stats"?"Les questions de la banque dont les réponses des étudiants paraissent anormales, à partir de "+ST_MIN+" réponses. Les compteurs sont anonymes : une réponse par étudiant, question et jour.":RV.tab==="relecteurs"?"Les comptes qui peuvent traiter les signalements. Les administrateurs ne se nomment que dans Supabase.":RV.tab==="codes"?"Les codes qui ouvrent l'inscription en avant-première. Envoie le lien d'invitation : le code se remplit tout seul.":RV.tab==="avis"?"Les avis des étudiants sur les fiches, les questions et le site, et le sondage de la bêta.":RV.tab==="contributions"?"Les contributions des étudiants : les avis qui ont fait corriger Thalamus et les idées livrées.":"Les signalements des étudiants, regroupés par question. « Corrigée dans la banque » se choisit une fois la correction publiée ; tant qu'un signalement reste à examiner, la question est affichée comme signalée."),
     h("div",{class:"row wrapok",style:"gap:10px"},h("div",{class:"seg",role:"radiogroup","aria-label":"Signalements affichés"},onglets.map(function(t){return h("button",{type:"button",role:"radio","aria-checked":String(RV.tab===t[0]),onclick:function(){rvTab(t[0])}},t[1])})),
       h("button",{class:"btn sm ghost",disabled:RV.tab==="avis"?RT.state==="loading":RV.tab==="contributions"?CA.state==="loading":RV.tab==="codes"?CK.state==="loading":RV.tab==="relecteurs"?RL.state==="loading":RV.tab==="stats"?ST.state==="loading":RV.state==="loading",onclick:function(){if(RV.tab==="avis")rtLoad(true);else if(RV.tab==="contributions")caLoad(true);else if(RV.tab==="codes")ckLoad(true);else if(RV.tab==="relecteurs")rlLoad(true);else if(RV.tab==="stats")stLoad(true);else rvLoad(true);render()}},"Actualiser")));
-  if(RV.tab==="avis")return root.append(SB.admin?mdlImport():"",rtView()),root;
+  if(RV.tab==="avis")return root.append(SB.admin?[mdlImport(),dicImport()]:"",rtView()),root;
   if(RV.tab==="contributions")return root.append(caView()),root;
   if(RV.tab==="codes")return root.append(ckView()),root;
   if(RV.tab==="relecteurs")return root.append(rlView()),root;
@@ -8024,6 +8104,9 @@ function mdlFiche(id){mdlScript();mdlCharge(id);var d=MDL.d[id];
   if(MDL.js==="err"||d&&d.err)return h("div",{class:"card pad",style:"margin-top:16px"},"La fiche illustrée n'a pas pu être chargée. ",h("button",{class:"btn sm",onclick:function(){delete MDL.d[id];if(MDL.js==="err")MDL.js="";render()}},"Réessayer"));
   if(!d||MDL.js!=="ok")return loadingCard();if(!d.el)d.el=window.ThalamusModele.monter(d.html);window.ThalamusModele.theme(d.el,isDark());return d.el}
 /* Import par un administrateur (Relecture) : un fichier {fiches:[{item,titre,html}]} préparé hors du dépôt. */
+function dicImport(){var st=h("span",{class:"small muted"},"Remplace toutes les entrées de Semiological. Lues avec le même droit que ses fiches.");
+  return h("section",{class:"card pad",style:"margin-top:16px"},h("b",{},"Dictionnaire de Semiological"),h("div",{class:"row wrapok",style:"gap:12px;margin-top:8px"},h("input",{type:"file",id:"dic-import",accept:"application/json","aria-label":"Fichier du dictionnaire de Semiological",onchange:function(e){var f=e.target.files[0];if(!f)return;st.textContent="Import en cours…";
+    f.text().then(function(t){return sbApi("/rest/v1/rpc/semio_dictionnaire_importer",{method:"POST",body:{p:JSON.parse(t)}})}).then(function(n){st.textContent=plural(n,"entrée")+" en place."},function(x){st.textContent="L'import a échoué ("+sbMsg(x)+")."})}}),st))}
 function mdlImport(){var st=h("span",{class:"small muted"},"Un fichier préparé hors du site, lu seulement par les comptes en accès anticipé.");
   return h("section",{class:"card pad",style:"margin-top:16px"},h("b",{},"Fiches illustrées"),h("div",{class:"row wrapok",style:"gap:12px;margin-top:8px"},h("input",{type:"file",id:"mdl-import",accept:"application/json","aria-label":"Fichier des fiches illustrées",onchange:function(e){var f=e.target.files[0];if(!f)return;st.textContent="Import en cours…";
     f.text().then(function(t){return sbApi("/rest/v1/rpc/fiches_illustrees_importer",{method:"POST",body:{p:JSON.parse(t)}})}).then(function(n){st.textContent=plural(n,"fiche")+" importée"+(n>1?"s":"")+".";MDL.st="";MDL.d={};mdlListe()},function(x){st.textContent="L'import a échoué ("+sbMsg(x)+")."})}}),st))}
