@@ -4944,8 +4944,8 @@ function sbPull(){var s=sbSt();if(!s.init){Object.keys(LDB.cache).forEach(functi
   if(!s.v2){Object.keys(LDB.cache).forEach(function(p){if(SB_V2.indexOf(p.split("/")[0])>=0&&sbSynced(p)&&s.dirty[p]===undefined&&!s.srv[p])s.dirty[p]="0"});s.v2=true;sbPut(s)}
   var got=[];function page(after){return sbApi("/rest/v1/documents?select=collection,doc_id,data,supprime,updated_at&order=updated_at.asc&limit=500"+(after?"&updated_at=gt."+encodeURIComponent(after):"")).then(function(r){r=r||[];got=got.concat(r);if(r.length===500)return page(r[499].updated_at)})}
   var d0;
-  return page(s.last).then(function(){d0=sbSt().dirty;return ldbRelire(got.map(function(r){return r.collection+"/"+r.doc_id}))}).then(function(){var z=sbSt(),chain=Promise.resolve();
-    got.forEach(function(r){var p=r.collection+"/"+r.doc_id;z.last=r.updated_at;if(!sbSynced(p))return;z.srv[p]=1;var loc=LDB.cache[p],st=z.dirty[p],newer=st!==undefined&&st!=="0"&&Date.parse(st)>Date.parse(r.updated_at);
+  return page(s.last).then(function(){d0=sbSt().dirty;return ldbRelire(got.map(function(r){return r.collection+"/"+r.doc_id}))}).then(function(){var z=sbSt(),chain=Promise.resolve(),lu="";
+    got.forEach(function(r){var p=r.collection+"/"+r.doc_id;lu=r.updated_at;if(!sbSynced(p))return;z.srv[p]=1;var loc=LDB.cache[p],st=z.dirty[p],newer=st!==undefined&&st!=="0"&&Date.parse(st)>Date.parse(r.updated_at);
       if(r.supprime){if(newer&&loc!==undefined)return;delete z.dirty[p];delete z.hold[p];if(loc!==undefined)chain=chain.then(function(){return sbLocalSet(p,undefined)});return}
       if((r.collection==="memoire"||r.collection==="parcours"||r.collection==="cartes"||r.collection==="badges")&&loc!==undefined&&st!==undefined){var m=r.collection==="memoire"?sbMemMerge(loc,r.data):r.collection==="cartes"?fcMerge(loc,r.data):r.collection==="badges"?bdgMerge(loc,r.data):sbParcMerge(loc,r.data);if(sbSame(m,r.data)){if(z.dirty[p]===d0[p])delete z.dirty[p]}else z.dirty[p]=new Date().toISOString();if(!sbSame(m,loc))chain=chain.then(function(){return sbLocalSet(p,m)});return}
       if(newer)return;delete z.dirty[p];
@@ -4953,7 +4953,8 @@ function sbPull(){var s=sbSt();if(!s.init){Object.keys(LDB.cache).forEach(functi
       if(r.collection==="carnet"){z.hold[p]=r.data;return}
       chain=chain.then(function(){return sbLocalSet(p,sbDec(p,r.data))})});
     Object.keys(z.sup).forEach(function(p){if(z.dirty[p]===undefined)delete z.sup[p]});
-    sbPut(z);return chain}).then(sbHydrate)}
+    /* La date de lecture n'avance qu'une fois tout enregistré ici : si la page est fermée avant la fin, la copie reprend à la prochaine ouverture (23/12/2026). */
+    sbPut(z);return chain.then(function(){if(!lu)return;var y=sbSt();y.last=lu;sbPut(y)})}).then(sbHydrate)}
 /* Le document envoyé est relu sur l'appareil, pas dans la copie de cet onglet, qui peut être en retard sur un autre. */
 function sbPushOne(p){var stamp=sbSt().dirty[p];if(stamp===undefined)return Promise.resolve();
   return idbTx("readonly",function(st){return st.get(p)}).then(function(r){return sbPushDoc(p,stamp,r.result)})}
