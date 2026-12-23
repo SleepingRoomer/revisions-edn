@@ -2783,7 +2783,7 @@ function render(){var r=route();if(r.tab==="guide"){location.replace("#today");r
 function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=function(){return h.apply(null,["p",{}].concat([].slice.call(arguments)))},
   UL=function(a){return h("ul",{},a.map(function(x){return h("li",{},x)}))},M=function(){return h("a",{href:"mailto:contact@sleepingroom.org"},"contact@sleepingroom.org")};
   var root=h("div",{class:"infos"},h("h1",{class:"bartitle"},"Mentions légales et confidentialité"),
-    h("p",{class:"maj"},"Dernière mise à jour : 13 décembre 2026."),
+    h("p",{class:"maj"},"Dernière mise à jour : 23 décembre 2026."),
     h("p",{class:"lead"},"En bref : Thalamus est gratuit, sans publicité et sans outil de mesure d'audience extérieur. Sans compte, tes révisions restent dans ton navigateur. Avec un compte, nous gardons le strict nécessaire pour te connecter et synchroniser ta progression. Nous ne vendons ni ne partageons tes données."),
 
     H2("editeur","Éditeur du site"),
@@ -2809,8 +2809,8 @@ function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=
     UL([
       [h("b",{},"Ton adresse e-mail"),", pour te connecter par un code. Elle n'est jamais visible des autres étudiants."],
       [h("b",{},"Le code d'accès utilisé"),", si tu t'es inscrit avec un code pendant la bêta sur invitation."],
-      [h("b",{},"Ton profil"),", c'est-à-dire ton pseudo (obligatoire), ta faculté et ton année des EDN (facultatives). Ils sont visibles des autres étudiants connectés. Tu n'apparais dans les classements que si tu l'as accepté."],
-      [h("b",{},"Ta progression"),", c'est-à-dire tes résultats dans la banque de questions, ta mémoire des séances, tes réglages et ton carnet, pour les retrouver sur tes autres appareils. Tes fiches et tes séries personnelles restent dans ton navigateur."],
+      [h("b",{},"Ton profil"),", c'est-à-dire ton pseudo (obligatoire), ta faculté et ton année des EDN (facultatives). Seuls toi et l'équipe de Thalamus y avez accès. Les autres étudiants ne voient ton pseudo que si tu as accepté d'apparaître dans les classements ou sur la page des contributeurs."],
+      [h("b",{},"Ta progression"),", c'est-à-dire tes résultats, ta mémoire des séances, tes parcours, tes relectures, ton planning, tes badges, tes réglages, ton carnet, tes flashcards personnelles, ainsi que tes surlignages et tes commentaires sur les fiches, pour les retrouver sur tes autres appareils. Tes fiches personnelles, tes séries personnelles et les paquets de cartes importés restent dans ton navigateur."],
       [h("b",{},"Tes signalements, confirmations et avis"),", pour corriger la banque et améliorer le site. Les relecteurs les voient, avec ton pseudo."],
       [h("b",{},"Des compteurs anonymes par question"),". Quand tu termines une séance de la banque, tes réponses s'ajoutent à des compteurs par question (nombre de réponses, de réussites, propositions cochées), sans lien avec ton compte : ils servent à repérer les questions mal posées ou mal corrigées. Pour qu'une même question ne compte qu'une fois par jour et par étudiant, la base garde jusqu'au lendemain une empreinte à sens unique, calculée à partir de ton compte, de la question et du jour, puis l'efface."],
       [h("b",{},"Tes contributions validées"),", c'est-à-dire les signalements, avis et idées qui ont fait changer Thalamus, avec notre réponse. Tu les vois dans Suivi. Ton pseudo et ton nombre de contributions n'apparaissent sur la page publique des contributeurs que si tu l'as accepté."],
@@ -2825,7 +2825,8 @@ function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=
     UL([
       [h("b",{},"GitHub"),", qui héberge les pages du site. GitHub, Inc. est une société des États-Unis, qui adhère au Data Privacy Framework. GitHub enregistre l'adresse IP des visiteurs pour la sécurité."],
       [h("b",{},"Supabase"),", pour les comptes et la base de données. Les données sont hébergées dans l'Union européenne, à Francfort (Allemagne, Amazon Web Services). Supabase est une société établie hors de l'Union européenne : les transferts éventuels, par exemple pour son support technique, sont encadrés par les clauses contractuelles types de la Commission européenne."],
-      [h("b",{},"OVHcloud"),", société française, pour le nom de domaine et l'envoi des e-mails de connexion."],
+      [h("b",{},"Amazon Web Services"),", pour l'envoi des e-mails de connexion (service Amazon SES), depuis Stockholm, en Suède. Ce prestataire reçoit ton adresse e-mail et le contenu de ces messages. Amazon est un groupe établi aux États-Unis : les transferts éventuels hors de l'Union européenne sont encadrés par les clauses contractuelles types de la Commission européenne."],
+      [h("b",{},"OVHcloud"),", société française, pour le nom de domaine et la boîte contact@sleepingroom.org."],
       [h("b",{},"Brevo"),", société française, pour la Lettre et la liste d'attente."]]),
     h("h3",{},"Durées de conservation"),
     UL([
@@ -2855,7 +2856,7 @@ function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();if(!s
   if(s){if(!SB.profil&&SB.profilState!=="ok"){ap(card,SB.profilState==="err"?h("div",{},h("p",{class:"auth-note"},"Ton compte n'a pas pu être chargé. Vérifie ta connexion internet."),h("button",{class:"auth-go",onclick:function(){SB.profilState="";sbStart(true);render()}},"Réessayer")):h("p",{class:"auth-note"},"Connexion…"))}
     else{if(!SB.pf)SB.pf={pseudo:"",faculte:"",annee_edn:"",classements:false,busy:false,err:""};var P=SB.pf;
       var pi=h("input",{type:"text",maxlength:"20",autocomplete:"nickname",spellcheck:"false",placeholder:"Ton pseudo","aria-label":"Pseudo",oninput:function(e){P.pseudo=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbSaveProfil()}});pi.value=P.pseudo||"";
-      ap(card,h("h2",{},"Choisis ton pseudo"),h("p",{class:"auth-note"},"C'est le nom que verront les autres étudiants. Ton adresse mail reste privée."),pi,
+      ap(card,h("h2",{},"Choisis ton pseudo"),h("p",{class:"auth-note"},"Les autres étudiants ne le voient que si tu acceptes d'apparaître dans les classements ou parmi les contributeurs. Ton adresse mail reste privée."),pi,
         P.err?h("div",{class:"err",role:"alert"},P.err):null,
         h("button",{class:"auth-go",disabled:P.busy,onclick:sbSaveProfil},P.busy?"Enregistrement…":"C'est parti"),
         h("p",{class:"auth-note"},"Connecté avec "+(s.email||"ton adresse")+". ",h("button",{class:"linkb",onclick:sbLogout},"Changer de compte")))}}
@@ -4885,7 +4886,7 @@ function sbSaveProfil(){var f=SB.pf,neuf=!SB.profil;if(!f||f.busy)return;var ps=
 function sbProfilForm(){var f=SB.pf,neuf=!SB.profil;sbFac();var y=new Date().getFullYear();var yrs=[];for(var i=0;i<8;i++)yrs.push(y+i);if(f.annee_edn&&yrs.indexOf(+f.annee_edn)<0)yrs.unshift(+f.annee_edn);
   var pi=h("input",{type:"text",maxlength:"20",autocomplete:"nickname",spellcheck:"false",placeholder:"Ton pseudo","aria-label":"Pseudo",oninput:function(e){f.pseudo=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbSaveProfil()}});pi.value=f.pseudo||"";
   return h("div",{class:"card pad setup"},h("h2",{style:"margin-top:0"},neuf?"Choisis ton pseudo":"Modifier mon profil"),
-    h("p",{class:"small muted",style:"margin:0"},"C'est le nom que verront les autres étudiants. Ni ton nom ni ton adresse mail ne sont affichés."),
+    h("p",{class:"small muted",style:"margin:0"},"Les autres étudiants ne le voient que si tu acceptes d'apparaître dans les classements ou parmi les contributeurs. Ni ton nom ni ton adresse mail ne sont affichés."),
     h("label",{},"Pseudo"),pi,h("div",{class:"small muted",style:"margin-top:4px"},"3 à 20 caractères. Il ne pourra changer qu'une fois tous les 30 jours."),
     h("div",{class:"r2"},h("div",{},h("label",{},"Faculté (facultatif)"),h("select",{class:"cin",style:"width:100%","aria-label":"Faculté",onchange:function(e){f.faculte=e.target.value}},h("option",{value:""},"Ne pas indiquer"),(SB.fac||[]).map(function(x){return h("option",{value:x.id,selected:f.faculte===x.id||null},x.nom)}))),
       h("div",{},h("label",{},"Année de tes EDN (facultatif)"),h("select",{class:"cin",style:"width:100%","aria-label":"Année des EDN",onchange:function(e){f.annee_edn=e.target.value}},h("option",{value:""},"Ne pas indiquer"),yrs.map(function(n){return h("option",{value:n,selected:+f.annee_edn===n||null},String(n))})))),
@@ -5159,8 +5160,8 @@ function avPopup(exam){if(!AV_POPUP_ACTIF||S.avis||S.sig||!sbSes()||S.dbState!==
 /* --- Écran « Mon compte » --- */
 function sbLoadMine(){if(SB.mineState||!sbSes())return;SB.mineState="loading";
   sbApi("/rest/v1/signalements?select=id,question_id,version,motif,commentaire,statut,reponse,created_at&user_id=eq."+SB.ses.uid+"&order=created_at.desc&limit=100").then(function(r){SB.mine=r||[];SB.mineState="ok";sbPaint()},function(){SB.mineState="err";sbPaint()})}
-function sbKept(){return h("ul",{class:"glist",style:"margin:10px 0 0"},h("li",{},h("b",{},"Gardé dans ton compte : "),"ta progression dans la banque de questions (séances sur mesure), tes réglages, les questions de la banque rangées dans ton carnet d'erreurs, et tes flashcards personnelles (« Mes cartes »)."),
-  h("li",{},h("b",{},"Reste sur cet appareil : "),"tes fiches, tes séries personnelles et leurs résultats, tes annotations. Pour ceux-là, continue à faire une sauvegarde dans un fichier."))}
+function sbKept(){return h("ul",{class:"glist",style:"margin:10px 0 0"},h("li",{},h("b",{},"Gardé dans ton compte : "),"ta progression et tes résultats, tes parcours, tes relectures, ton planning, tes réglages, tes annotations sur les fiches, les questions de la banque rangées dans ton carnet d'erreurs, et tes flashcards personnelles (« Mes cartes »)."),
+  h("li",{},h("b",{},"Reste sur cet appareil : "),"tes fiches personnelles, tes séries personnelles et les paquets de cartes importés. Pour ceux-là, continue à faire une sauvegarde dans un fichier."))}
 function sbLoginCard(){var f=SB.form;
   if(f.sent){var ci=h("input",{type:"text",inputmode:"numeric",autocomplete:"one-time-code",maxlength:"10",placeholder:"Code à "+OTP_LEN+" chiffres","aria-label":"Code reçu par mail",oninput:function(e){f.code=e.target.value},onkeydown:function(e){if(e.key==="Enter")sbVerify()}});ci.value=f.code||"";
     return h("div",{class:"card pad setup"},h("h2",{style:"margin-top:0"},"Regarde tes mails"),
@@ -7961,7 +7962,7 @@ function mesDonnees(){var m=dataMode();
     row("Passer sur mon compte","Copie tout sur cet appareil et ta progression dans ton compte. Le dépôt GitHub reste tel quel.",ghToLocal,!GH.loaded),
     row("Sauvegarder dans un fichier","Un fichier avec toutes tes données, à garder ou à reprendre sur un autre appareil.",exportData));
   else if(m==="local")sec.append(
-    h("div",{class:"t-row",style:"cursor:default"},h("span",{class:"t-row-t"},"Ce qui est dans ton compte",h("small",{},"Ta mémoire des questions, tes parcours J1, J7, J30, tes réglages et tes flashcards. Tes séries, résultats, fiches personnelles et annotations restent sur cet appareil."))),
+    h("div",{class:"t-row",style:"cursor:default"},h("span",{class:"t-row-t"},"Ce qui est dans ton compte",h("small",{},"Ta mémoire des questions, tes résultats, tes parcours J1, J7, J30, tes annotations, tes réglages et tes flashcards. Tes fiches et séries personnelles restent sur cet appareil."))),
     row("Sauvegarder dans un fichier","Toutes tes données de cet appareil. "+capital(backupText())+".",exportData),
     row("Restaurer une sauvegarde","Remplace les données de cet appareil par celles d'un fichier de sauvegarde.",importData));
   return sec}
