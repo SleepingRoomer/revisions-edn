@@ -1288,6 +1288,7 @@ a.t-row:hover,button.t-row:hover{background:var(--surface-2)}
   .syn-suite-body .xcours .fsec{padding:16px 16px 8px}}
 @media(max-width:640px){.xcours .fsec{padding:14px 14px 8px;border:0;border-radius:0;margin:0 -16px}}.xappr-rev{margin:14px 0 4px}.xappr-rev .fsec{margin-top:10px}
 .t-appr p{margin:6px 0 0}
+.t-todo.syn-choix{display:block;padding:12px 18px}.syn-choix-l{gap:4px 18px}.syn-choix .syn-more{margin-top:6px}
 .syn-logo{display:inline-flex}.syn-logo svg{display:block}
 .syn-logo .sl-pre{fill:var(--picto-ink)}.syn-logo .sl-ax{stroke:var(--picto-ink);stroke-width:4;stroke-linecap:round}.syn-logo .sl-post{fill:none;stroke:var(--picto-ink);stroke-width:4.5;stroke-linecap:round}.syn-logo .sl-ax2{stroke:var(--picto-ink);stroke-width:4;stroke-linecap:round}.syn-logo .sl-dot{fill:var(--salmon)}
 .syn-logo.light .sl-pre{fill:#fff}.syn-logo.light .sl-ax,.syn-logo.light .sl-ax2,.syn-logo.light .sl-post{stroke:#fff}
@@ -6858,12 +6859,22 @@ function apprCours(ex,k){DIC.corr=!ex.paused;var A=ex.appr,e=A.etapes[k],n=A.eta
   return box}
 function apprRevoir(ex,k,ouvert){var d=h("details",{class:"cdet xappr-rev",open:ouvert?"":null},h("summary",{},ouvert?"Le bloc de cours":"Revoir le bloc de cours"),apprSecBody(ex,k,"correction"));
   return ouvert?h("div",{class:"syn-revoici"},h("p",{},h("b",{},"Tu t'es trompé sur ce bloc.")," Le revoici."),d):d}
+function synNb(P){return P?P.etapes.reduce(function(n,e){return n+e.qids.length},0):0}
+/* Nombre de QCM d'une séance Synapse complète de l'item, en petit à côté des boutons de la fiche. */
+function synTotal(id){if(!tBank(id)||!apprReady(id))return null;var f=apprFiche(id).f,n=synNb(apprPlan(id,f,false));
+  return n?h("span",{class:"small muted syn-nb"},n+" QCM avec Synapse"):null}
 function apprPicker(id){if(S.apprPick!==id||!tBank(id))return null;var ok=apprReady(id);var pa=null,pt=null;
   if(ok){var f=apprFiche(id).f;pa=apprPlan(id,f,true);pt=apprPlan(id,f,false)}
   function opt(P,onlyA,lab){return h("button",{class:onlyA?"t-link":"t-btn",disabled:!ok||BQ.busy||!P||!P.etapes.length,onclick:function(){apprLaunch(id,onlyA)}},lab)}
-  return h("div",{class:"t-todo t-appr"},h("div",{class:"grow"},h("b",{},"Synapse : un bloc de cours, puis ses questions"),h("p",{},"La fiche est découpée par objectif de connaissance. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),h("p",{class:"small muted"},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")),
-      !ok?h("p",{class:"small muted"},"Préparation…"):pt&&pt.sans?h("p",{class:"small muted"},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null),
-    h("div",{class:"row wrapok",style:"gap:10px"},opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seul"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")))}
+  /* 23/12 : petit bloc, toute l'explication est repliée dans « Comment ça marche ? ». */
+  return h("div",{class:"t-todo t-appr syn-choix"},
+    h("div",{class:"row wrapok syn-choix-l"},h("b",{},"Synapse"),opt(pt,false,"Rangs A et B"),opt(pa,true,"Rang A seul"),h("button",{class:"t-link",onclick:function(){S.apprPick=null;render()}},"Annuler")),
+    !ok?h("p",{class:"small muted"},"Préparation…"):null,
+    h("details",{class:"syn-more"},h("summary",{},"Comment ça marche ?"),
+      h("p",{},"La fiche est découpée par objectif de connaissance. Pour chacun, tu lis le bloc qui le traite, puis tu réponds sans le cours sous les yeux, avec la correction tout de suite. Les objectifs ratés reviennent dans tes séances suivantes."),
+      h("p",{},"Tu préfères lire toute la fiche d'abord ? Lis-la : les mêmes questions t'attendent en bas de la fiche."),
+      pt&&pt.sans?h("p",{},plural(pt.sans,"bloc")+" sans question pour l'instant : à lire dans la fiche."):null,
+      synExplain(true),h("a",{class:"syn-link",href:"#synapse"},"Toute la méthode ›")))}
 function apprEnCours(id){var sv=seanceEnCours();return sv&&sv.appr&&String(sv.appr.item)===String(id)?sv:null}
 function apprOpen(id){S.apprPick=String(id);go("#fiche/"+encodeURIComponent(id))}
 function tItemLaunch(id){var R=prefs().seance.rang,ty=[R!=="tous"?bqLabel(BQ_RANGS,R):null,bqTypesLabel()||null].filter(Boolean).join(" · ");tLaunch({items:[id],taille:prefs().seance.taille,mode:"intensif",types:true,rang:true,titre:"Item "+id+" · entraînement"+(ty?" · "+ty:"")})}
@@ -7413,7 +7424,7 @@ function ficheHeadT(id){var pl=tPlan(id),e=tEtat(id,pl),bank=tBank(id);var box=h
     h("h1",{},tTitre(id)),
     h("div",{class:"acts"},apprEnCours(id)?h("a",{class:"t-btn",href:"#epreuve/__seance"},"Reprendre Synapse"+(function(e){return e.bloc?" · bloc "+e.bloc[0]+" sur "+e.bloc[1]:""})(seanceEtat(apprEnCours(id)))):null,
       bank&&!apprEnCours(id)?h("button",{class:"t-btn","aria-expanded":String(S.apprPick===id),disabled:BQ.busy,onclick:function(){S.apprPick=S.apprPick===id?null:id;render()}},u2On()?"Apprendre avec Synapse":"Synapse : bloc puis QCM"):null,
-      bank?h("button",{class:"t-btn ghost",disabled:BQ.busy,onclick:function(){tItemLaunch(id)}},"S'entraîner sur cet item"):h("span",{class:"t-pill off"},"Questions à venir"),
+      bank?h("button",{class:"t-btn ghost",disabled:BQ.busy,onclick:function(){tItemLaunch(id)}},"S'entraîner sur cet item"):h("span",{class:"t-pill off"},"Questions à venir"),synTotal(id),
       pl&&!pl.p.ancien&&!pl.E.length?h("button",{class:"t-link",onclick:function(){tUndoStart(id)}},"Retirer de mes révisions"):null,
       S.db&&razHas(id)?h("button",{class:"t-link",onclick:function(){S.raz={id:String(id)};render();setTimeout(function(){var c=document.querySelector("[data-raz-annuler]");if(c)c.focus()},30)}},"Remettre à zéro ma progression"):null)));
   if(S.raz&&S.raz.id===String(id))box.append(razModal(id));
