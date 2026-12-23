@@ -2843,7 +2843,7 @@ function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=
   return root}
 function offView(){afterLogin();return loadingCard()}
 /* ---------- Accueil sans compte : créer un compte ou se connecter (25/11) ---------- */
-function afterLogin(){SB.form.err="";if(S.dbState==="on"||S.dbState==="loading"){sbStart(true);render();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
+function afterLogin(){SB.form.err="";if(sbEntree())return;if(S.dbState==="on"||S.dbState==="loading"){sbStart(true);render();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
 function ap(el){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)el.append(arguments[i]);return el}
 function authView(){var f=SB.form;if(!f.mode)f.mode="signup";var s=sbSes();if(!s)ouvLoad();var card=h("div",{class:"auth-card"});
   if(s){if(!SB.profil&&SB.profilState!=="ok"){ap(card,SB.profilState==="err"?h("div",{},h("p",{class:"auth-note"},"Ton compte n'a pas pu être chargé. Vérifie ta connexion internet."),h("button",{class:"auth-go",onclick:function(){SB.profilState="";sbStart(true);render()}},"Réessayer")):h("p",{class:"auth-note"},"Connexion…"))}
@@ -4696,13 +4696,16 @@ function deleteFiche(it){if(!confirm("Supprimer la fiche de l'item "+it.num+" et
 
 /* ---------- Stockage sur l'appareil (IndexedDB) ----------
    Même interface que le stockage GitHub : un document JSON par chemin « collection/id ».
-   Tout est chargé en mémoire au démarrage, chaque écriture est enregistrée aussitôt dans le navigateur. */
-var LDB={cache:{},subsC:[],subsD:[],idb:null,on:false,mem:false};
+   Tout est chargé en mémoire au démarrage, chaque écriture est enregistrée aussitôt dans le navigateur.
+   Plusieurs onglets (23/12/2026) : chacun a sa copie en mémoire. Une écriture est annoncée aux autres onglets, qui relisent le document ;
+   si le document a changé sur l'appareil depuis notre dernière lecture (base), les deux versions sont fusionnées au lieu d'être écrasées.
+   base : version enregistrée dont part la copie en mémoire. att : écritures en cours. nom et uid : base ouverte et compte à qui elle appartient (sbCompte). */
+var LDB={cache:{},base:{},att:{},subsC:[],subsD:[],idb:null,on:false,mem:false,nom:"revisions-edn",uid:"",bc:null,recu:null,t:null};
 function snapC(cache,c){var pre=c+"/";var docs=Object.keys(cache).filter(function(k){return k.indexOf(pre)===0&&k.slice(pre.length).indexOf("/")<0}).sort().map(function(k){var d=cache[k];
   return {id:k.slice(pre.length),exists:true,data:function(){return JSON.parse(JSON.stringify(d))},metadata:{}}});
   return {docs:docs,size:docs.length,empty:!docs.length,docChanges:function(){return []},metadata:{}}}
 function snapD(cache,p){var d=cache[p];return {id:p.split("/").pop(),exists:d!==undefined,data:function(){return d===undefined?undefined:JSON.parse(JSON.stringify(d))},metadata:{}}}
-function idbOpen(){return new Promise(function(res,rej){try{var r=indexedDB.open("revisions-edn",1);r.onupgradeneeded=function(){r.result.createObjectStore("docs")};
+function idbOpen(){return new Promise(function(res,rej){try{var r=indexedDB.open(LDB.nom,1);r.onupgradeneeded=function(){r.result.createObjectStore("docs")};
   r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.onblocked=function(){rej(new Error("base bloquée"))}}catch(e){rej(e)}})}
 function idbTx(mode,fn){return new Promise(function(res,rej){if(!LDB.idb){res(null);return}var tx;try{tx=LDB.idb.transaction("docs",mode)}catch(e){rej(e);return}
   var out=fn(tx.objectStore("docs"));tx.oncomplete=function(){res(out)};tx.onerror=function(){rej(tx.error)};tx.onabort=function(){rej(tx.error||new Error("écriture annulée"))}})}
@@ -4717,13 +4720,32 @@ function persNotice(){if(PERS.etat!=="demander"||LS.get("edn-persist-vu")||!star
   function fin(){LS.set("edn-persist-vu",true);PERS.etat="vu";render()}
   return h("div",{class:"t-notice"},h("div",{class:"grow"},h("b",{},"Garder tes données dans ce navigateur ? "),"Ta séance en cours et tes paquets Anki importés ne sont gardés que sur cet appareil, et Firefox peut les effacer s'il manque de place. Si tu acceptes, il te demandera de confirmer. Cela n'ouvre aucun accès à tes fichiers."),
     h("button",{class:"t-btn sm",type:"button",onclick:function(){navigator.storage.persist().then(fin,fin)}},"Les garder"),h("button",{class:"t-link",type:"button",onclick:fin},"Non merci"))}
-function ldbLoad(){if(LDB.idb)return Promise.resolve();return idbOpen().then(function(db){LDB.idb=db;
-    return idbTx("readonly",function(st){return {k:st.getAllKeys(),v:st.getAll()}}).then(function(r){var c={};(r.k.result||[]).forEach(function(k,i){c[k]=r.v.result[i]});LDB.cache=c})},
+function ldbLoad(){if(LDB.idb)return Promise.resolve();var ap=LS.get("edn-appareil")||{};LDB.uid=ap.uid||"";LDB.nom="revisions-edn"+(ap.uid&&ap.uid!==ap.base?"-"+ap.uid:"");return idbOpen().then(function(db){LDB.idb=db;ldbEcoute();
+    return idbTx("readonly",function(st){return {k:st.getAllKeys(),v:st.getAll()}}).then(function(r){var c={};(r.k.result||[]).forEach(function(k,i){c[k]=r.v.result[i]});LDB.cache=c;LDB.base=Object.assign({},c)})},
   function(){LDB.mem=true;LDB.cache={}}).then(persInit)}
 function ldbNotify(){LDB.subsC.forEach(function(s){try{s.next(snapC(LDB.cache,s.c))}catch(e){console.error(e)}});LDB.subsD.forEach(function(s){try{s.next(snapD(LDB.cache,s.p))}catch(e){console.error(e)}})}
-function ldbWrite(p){var d=LDB.cache[p];sbTouch(p);
-  return idbTx("readwrite",function(st){if(d===undefined)st.delete(p);else st.put(JSON.parse(JSON.stringify(d)),p);return null}).then(function(){LS.set("edn-local-maj",new Date().toISOString())},
-    function(e){throw new Error("enregistrement impossible sur cet appareil ("+((e&&e.name==="QuotaExceededError")?"stockage plein":((e&&e.message)||"erreur"))+")")})}
+/* Écritures des autres onglets : le document annoncé est relu sur l'appareil. Sans BroadcastChannel (vieux Safari), tout est relu. */
+function ldbEcoute(){function recu(p){LDB.recu=LDB.recu||{};LDB.recu[p]=1;if(!LDB.t)LDB.t=setTimeout(function(){var ps=Object.keys(LDB.recu);LDB.recu=null;LDB.t=null;ldbRelire(ps.indexOf("*")>=0?null:ps).catch(function(){})},30)}
+  if(window.BroadcastChannel){LDB.bc=new BroadcastChannel(LDB.nom);LDB.bc.onmessage=function(e){recu(String(e.data))}}
+  else window.addEventListener("storage",function(e){if(e.key==="edn-local-maj")recu("*")})}
+function ldbAnnonce(p){if(LDB.bc)try{LDB.bc.postMessage(p)}catch(e){}}
+/* Remet la copie en mémoire à jour depuis l'appareil (ps absent : tout). Un document en cours d'écriture ici est laissé : son écriture fusionnera. */
+function ldbRelire(ps){if(!LDB.idb)return Promise.resolve();
+  return idbTx("readonly",function(st){return ps?ps.map(function(p){return st.get(p)}):{k:st.getAllKeys(),v:st.getAll()}}).then(function(r){var n={},change=false;
+    if(ps)ps.forEach(function(p,i){n[p]=r[i].result});else{Object.keys(LDB.cache).forEach(function(p){n[p]=undefined});r.k.result.forEach(function(p,i){n[p]=r.v.result[i]})}
+    Object.keys(n).forEach(function(p){if(LDB.att[p])return;var v=n[p];if(v===undefined)delete LDB.base[p];else LDB.base[p]=v;
+      if(sbSame(v,LDB.cache[p]))return;change=true;if(v===undefined)delete LDB.cache[p];else LDB.cache[p]=v});
+    if(change)ldbNotify()})}
+/* Même document écrit par deux onglets : b = version de départ, m = la nôtre, t = celle de l'autre onglet. */
+function ldbFuse(p,b,m,t){var c=p.split("/")[0];if(c==="memoire")return sbMemMerge(m,t);if(c==="parcours")return sbParcMerge(m,t);if(c==="badges")return bdgMerge(m,t);if(c==="cartes")return fcMerge(m,t);
+  var o=Object.assign({},m);b=b||{};uniq(Object.keys(t).concat(Object.keys(b))).forEach(function(k){if(!sbSame(m[k],b[k]))return;if(t[k]===undefined)delete o[k];else o[k]=t[k]});return o}
+function ldbWrite(p){var d=LDB.cache[p],b=LDB.base[p],f=d;sbTouch(p);if(d===undefined)delete LDB.base[p];else LDB.base[p]=d;LDB.att[p]=(LDB.att[p]||0)+1;
+  function fin(){if(!--LDB.att[p])delete LDB.att[p]}
+  return idbTx("readwrite",function(st){if(d===undefined){st.delete(p);return null}
+    var q=st.get(p);q.onsuccess=function(){var t=q.result;if(t!==undefined&&!sbSame(t,b)&&!sbSame(t,d))try{f=ldbFuse(p,b,d,t)}catch(e){console.error(e);f=d}st.put(JSON.parse(JSON.stringify(f)),p)};return null}).then(function(){fin();
+      if(f!==d&&LDB.cache[p]===d){LDB.cache[p]=LDB.base[p]=JSON.parse(JSON.stringify(f));ldbNotify()}
+      LS.set("edn-local-maj",new Date().toISOString());ldbAnnonce(p)},
+    function(e){fin();throw new Error("enregistrement impossible sur cet appareil ("+((e&&e.name==="QuotaExceededError")?"stockage plein":((e&&e.message)||"erreur"))+")")})}
 function ldbDoc(p){return {id:p.split("/").pop(),path:p,
   onSnapshot:function(next){var s={p:p,next:next};LDB.subsD.push(s);setTimeout(function(){next(snapD(LDB.cache,p))},0);return function(){LDB.subsD=LDB.subsD.filter(function(x){return x!==s})}},
   get:function(){return Promise.resolve(snapD(LDB.cache,p))},
@@ -4749,7 +4771,7 @@ function importData(){var inp=document.createElement("input");inp.type="file";in
   inp.click()}
 function restoreLocal(d,apres){ldbLoad().then(function(){if(LDB.mem)throw new Error("ce navigateur n'autorise pas l'enregistrement");
     return idbTx("readwrite",function(st){st.clear();Object.keys(d.docs).forEach(function(k){st.put(d.docs[k],k)});return null})}).then(function(){
-    var cfg=LS.get("edn-local")||{};if(d.nom&&!cfg.name)cfg.name=d.nom;cfg.debut=cfg.debut||new Date().toISOString();LS.set("edn-local",cfg);LS.set("edn-last-backup",d.exporte||new Date().toISOString());LS.del("edn-sb-sync");LDB.cache=d.docs;sbMarkAll();if(apres)apres();
+    var cfg=LS.get("edn-local")||{};if(d.nom&&!cfg.name)cfg.name=d.nom;cfg.debut=cfg.debut||new Date().toISOString();LS.set("edn-local",cfg);LS.set("edn-last-backup",d.exporte||new Date().toISOString());LS.del("edn-sb-sync");LDB.cache=d.docs;sbMarkAll();ldbAnnonce("*");if(apres)apres();
     location.hash="#today";location.reload()},function(e){alert("La restauration a échoué ("+((e&&e.message)||"erreur")+").")})}
 /* Quitter GitHub (06/12/2026) : les données du dépôt sont recopiées sur cet appareil, puis la clé est oubliée.
    La mémoire, les parcours, les réglages et les flashcards partent ensuite dans le compte ; le dépôt GitHub n'est pas modifié. */
@@ -4758,7 +4780,7 @@ function ghToLocal(){if(dataMode()!=="github"||!GH.loaded)return;var n=Object.ke
   restoreLocal({app:"revisions-edn",version:1,exporte:new Date().toISOString(),nom:S.name||"",docs:JSON.parse(JSON.stringify(GH.cache))},function(){LS.del("edn-gh")})}
 function leaveLocal(){if(!confirm("Revenir à l'écran d'accueil ? Tes données restent enregistrées dans ce navigateur : tu les retrouveras avec « Commencer »."))return;LS.del("edn-local");location.hash="#today";location.reload()}
 function wipeLocal(){if(!confirm("Effacer toutes tes données de cet appareil (fiches, séries, résultats, carnet) ? Fais d'abord une sauvegarde si tu veux les garder. Si tu as un compte, tu en seras déconnecté ici ; ce qu'il garde n'est pas effacé."))return;
-  if(!confirm("Dernière confirmation : tout effacer ?"))return;idbTx("readwrite",function(st){st.clear();return null}).then(function(){LS.del("edn-local");LS.del("edn-last-backup");LS.del("edn-sb");LS.del("edn-sb-profil");LS.del("edn-sb-sync");LS.del("edn-sb-otp");LS.keys("edn-exam:").forEach(LS.del);LS.keys("edn-prep:").forEach(LS.del);location.hash="#today";location.reload()})}
+  if(!confirm("Dernière confirmation : tout effacer ?"))return;idbTx("readwrite",function(st){st.clear();return null}).then(function(){ldbAnnonce("*");LS.del("edn-local");LS.del("edn-last-backup");LS.del("edn-sb");LS.del("edn-sb-profil");LS.del("edn-sb-sync");LS.del("edn-sb-otp");LS.keys("edn-exam:").forEach(LS.del);LS.keys("edn-prep:").forEach(LS.del);location.hash="#today";location.reload()})}
 function backupAge(){var b=LS.get("edn-last-backup");return b?Math.floor((Date.now()-new Date(b).getTime())/864e5):null}
 function needBackup(){if(dataMode()!=="local"||!Object.keys(S.items).length)return false;var b=LS.get("edn-last-backup"),m=LS.get("edn-local-maj");if(!m)return false;if(!b)return true;return m>b&&backupAge()>=7}
 function backupText(){var a=backupAge();return a==null?"jamais sauvegardé":a===0?"sauvegardé aujourd'hui":"sauvegardé il y a "+plural(a,"jour")}
@@ -4811,7 +4833,7 @@ function sbBoot(){var hs=location.hash||"";
     if(q.get("access_token")&&q.get("refresh_token")){sbSetSes({access_token:q.get("access_token"),refresh_token:q.get("refresh_token"),expires_in:q.get("expires_in"),expires_at:q.get("expires_at")});SB.profil=null;LS.del("edn-sb-profil");
       if(!ghCfg()&&!LS.get("edn-local"))LS.set("edn-local",{debut:new Date().toISOString()})}
     else toast(/expired|invalid/i.test((q.get("error_code")||"")+" "+(q.get("error_description")||""))?"Ce lien de connexion a expiré ou a déjà servi : demande-en un nouveau depuis « Mon compte ».":"La connexion a échoué ("+(q.get("error_description")||q.get("error")||"erreur")+").")}
-  window.addEventListener("storage",function(e){if(e.key!=="edn-sb")return;var o=LS.get("edn-sb");if(!o){if(SB.ses){sbDrop();sbPaint()}return}var was=SB.ses&&SB.ses.uid;SB.ses=o;if(was!==o.uid){SB.profil=LS.get("edn-sb-profil");SB.profilState="";sbStart(true)}})}
+  window.addEventListener("storage",function(e){if(e.key!=="edn-sb")return;var o=LS.get("edn-sb");if(!o){if(SB.ses){sbDrop();sbPaint()}return}var was=SB.ses&&SB.ses.uid;if(was!==o.uid&&LDB.uid!==o.uid){SB.ses=null;setTimeout(function(){location.reload()},300);return}SB.ses=o;if(was!==o.uid){SB.profil=LS.get("edn-sb-profil");SB.profilState="";sbStart(true)}})}
 /* Lancé quand les données de l'appareil sont prêtes. */
 function sbStart(again){if(SB.started&&!again)return;SB.started=true;
   if(!again)document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&sbSyncOn()&&(!SB.sync.at||Date.now()-SB.sync.at.getTime()>60000))sbSync()});
@@ -4827,7 +4849,14 @@ function sbVerify(){var f=SB.form,code=(f.code||"").replace(/\D/g,"");if(code.le
   f.busy=true;f.err="";render();
   sbRaw("/auth/v1/verify",{method:"POST",body:{type:"email",email:f.sent,token:code}}).then(function(j){sbSetSes(j);SB.form={email:"",code:"",sent:"",busy:false,err:"",at:0,mode:SB.form.mode};sbOtpSave(SB.form);SB.profil=null;LS.del("edn-sb-profil");SB.profilState="";afterLogin()},
     function(e){f.busy=false;f.err=e.status===0?"Pas de connexion internet.":"Code refusé : il a expiré ou comporte une erreur.";render()})}
-function sbLogout(){if(!confirm("Te déconnecter de Thalamus sur cet appareil ?"))return;var s=sbSes();var done=function(){sbDrop();try{history.replaceState(null,"",location.pathname)}catch(e){}location.reload()};if(s)sbRaw("/auth/v1/logout?scope=local",{method:"POST"},s.at).then(done,done);else done()}
+/* Avant de quitter : ce qui attend est envoyé (8 s au plus). S'il en reste, l'étudiant est prévenu ; rien n'est effacé, l'envoi reprendra à sa prochaine connexion ici. */
+function sbReste(){return sbSyncOn()?Object.keys(sbSt().dirty).length:0}
+function sbVide(){var fin=Date.now()+8000;function tour(){if(!sbReste()||Date.now()>fin||navigator.onLine===false)return Promise.resolve();
+    return sbSync().then(function(){return SB.sync.state==="err"?null:new Promise(function(r){setTimeout(r,200)}).then(tour)})}
+  return Promise.race([tour(),new Promise(function(r){setTimeout(r,8000)})])}
+function sbLogout(){if(!confirm("Te déconnecter de Thalamus sur cet appareil ?"))return;
+  sbVide().then(function(){var n=sbReste();if(n&&!confirm("Une partie de ta progression n'a pas encore été copiée dans ton compte ("+plural(n,"élément")+"). Elle reste sur cet appareil et partira quand tu te reconnecteras ici. Te déconnecter quand même ?"))return;sbQuitte()})}
+function sbQuitte(){var s=sbSes();var done=function(){sbDrop();try{history.replaceState(null,"",location.pathname)}catch(e){}location.reload()};if(s)sbRaw("/auth/v1/logout?scope=local",{method:"POST"},s.at).then(done,done);else done()}
 
 /* --- Profil : pseudo obligatoire, faculté et année facultatives --- */
 function sbLoadProfil(){var s=sbSes();if(!s)return Promise.resolve();if(!SB.profil)SB.profilState="loading";
@@ -4853,16 +4882,38 @@ function sbProfilForm(){var f=SB.pf,neuf=!SB.profil;sbFac();var y=new Date().get
     f.err?h("div",{class:"err",role:"alert"},f.err):null,
     h("div",{class:"row wrapok",style:"justify-content:flex-end;margin-top:14px"},neuf?h("button",{class:"btn ghost",onclick:sbLogout},"Me déconnecter"):h("button",{class:"btn",onclick:function(){SB.pf=null;render()}},"Annuler"),h("button",{class:"btn navy",disabled:f.busy,onclick:sbSaveProfil},f.busy?"Enregistrement…":neuf?"Créer mon profil":"Enregistrer")))}
 
+/* --- Plusieurs comptes sur le même appareil (23/12/2026) ---
+   Chaque compte a sa base et ses réglages : la progression de l'un ne part jamais dans le compte de l'autre, et rien n'est effacé.
+   « edn-appareil » : {uid: compte à qui sont les données ouvertes, base: premier compte de l'appareil, qui garde la base « revisions-edn »}. Les autres ont « revisions-edn-<uid> ».
+   Au changement de compte, les clés « edn-… » du précédent sont mises de côté sous « edn-garde:<uid>:… » et reviennent à sa prochaine connexion.
+   Données créées sans compte : elles n'ont pas de propriétaire, le premier compte connecté les reprend.
+   Répond true si la page doit être rechargée pour ouvrir les données du bon compte. */
+function sbCompte(){var me=sbSes()?SB.ses.uid:"";if(!me)return false;var a=LS.get("edn-appareil"),s=LS.get("edn-sb-sync");
+  if(!a||!a.uid){var u=(s&&s.uid)||me;a={uid:u,base:u}}
+  function deplace(k,k2){localStorage.setItem(k2,localStorage.getItem(k));localStorage.removeItem(k)}
+  var change=a.uid!==me,pre="edn-garde:"+me+":";
+  if(change)LS.keys("edn-").forEach(function(k){if(k.indexOf("edn-garde:")!==0&&["edn-appareil","edn-sb","edn-sb-profil","edn-sb-otp"].indexOf(k)<0)deplace(k,"edn-garde:"+a.uid+":"+k)});
+  var g=LS.keys(pre);if(change&&!g.length)a.neuf=true;a.uid=me;localStorage.setItem("edn-appareil",JSON.stringify(a));
+  g.forEach(function(k){var k2=k.slice(pre.length);if(localStorage.getItem(k2)===null)deplace(k,k2)});
+  if(!LDB.uid&&!change)LDB.uid=me;
+  return change||LDB.uid!==me}
+/* À appeler avant d'ouvrir les données d'un compte. true : ne pas continuer. */
+function sbEntree(){try{if(!sbCompte())return false}catch(e){sbDrop();S.dbState="off";render();toast("Ce navigateur n'a plus assez de place pour ouvrir ce compte. Les données déjà enregistrées ici n'ont pas été touchées.");render();return true}
+  location.reload();return true}
+function sbAccueilCompte(){var a=LS.get("edn-appareil");if(!a||!a.neuf)return;delete a.neuf;LS.set("edn-appareil",a);toast("Un autre compte a déjà servi sur cet appareil. Sa progression est gardée à part : elle n'est pas mélangée à la tienne.")}
+
 /* --- Copie de la progression dans le compte ---
    État dans le navigateur (« edn-sb-sync ») : dernière date lue sur le serveur, documents modifiés ici et pas encore envoyés, documents connus du serveur.
+   Cette liste est commune aux onglets. sup : documents supprimés par l'étudiant ; un document absent sans cette marque n'est jamais pris pour une suppression.
    Mémoire des séances : fusion objectif par objectif. Autres documents : le plus récent l'emporte. */
-function sbSyncOn(){return !!sbSes()&&!!SB.profil&&dataMode()==="local"&&!LDB.mem}
-function sbSt(){var s=LS.get("edn-sb-sync"),uid=SB.ses?SB.ses.uid:"";if(!s||s.uid!==uid)s={uid:uid,last:"",init:false};s.dirty=s.dirty||{};s.srv=s.srv||{};s.hold=s.hold||{};return s}
-function sbPut(s){LS.set("edn-sb-sync",s)}
+function sbSyncOn(){return !!sbSes()&&!!SB.profil&&dataMode()==="local"&&!LDB.mem&&LDB.uid===SB.ses.uid}
+function sbSt(){var s=LS.get("edn-sb-sync"),uid=LDB.uid;if(!s||s.uid!==uid)s={uid:uid,last:"",init:false};s.dirty=s.dirty||{};s.srv=s.srv||{};s.hold=s.hold||{};s.sup=s.sup||{};return s}
+/* Un onglet resté sur l'ancien compte n'écrit pas dans l'état du nouveau. */
+function sbPut(s){var a=LS.get("edn-appareil");if(a&&a.uid===LDB.uid)LS.set("edn-sb-sync",s)}
 function sbSynced(p){var c=p.split("/")[0];if(SB_SYNC.indexOf(c)<0)return false;if(c==="cartes"||c==="paquets")return /^(cartes\/perso__\d+|paquets\/perso)$/.test(p);if(c==="planning")return p==="planning/perso";if(SB_V2.indexOf(c)>=0)return /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(p.slice(c.length+1));return c!=="carnet"||/^carnet\/banque__q[A-Za-z0-9._-]+$/.test(p)}
-/* Appelé à chaque écriture sur l'appareil. */
-function sbTouch(p){if(SB.applying||!sbSes()||!sbSynced(p))return;var s=sbSt();s.dirty[p]=new Date().toISOString();sbPut(s);sbSoon()}
-function sbMarkAll(){if(!sbSes())return;var s=sbSt(),now=new Date().toISOString();Object.keys(LDB.cache).forEach(function(p){if(sbSynced(p))s.dirty[p]=now});sbPut(s)}
+/* Appelé à chaque écriture sur l'appareil, même si la session vient d'expirer : l'envoi se fera à la reconnexion. */
+function sbTouch(p){if(SB.applying||!LDB.uid||!sbSynced(p))return;var s=sbSt();s.dirty[p]=new Date().toISOString();if(LDB.cache[p]===undefined)s.sup[p]=1;else delete s.sup[p];sbPut(s);if(sbSes())sbSoon()}
+function sbMarkAll(){if(!LDB.uid)return;var s=sbSt(),now=new Date().toISOString();Object.keys(LDB.cache).forEach(function(p){if(sbSynced(p))s.dirty[p]=now});sbPut(s)}
 function sbSoon(){if(SB.sync.timer)clearTimeout(SB.sync.timer);SB.sync.timer=setTimeout(function(){SB.sync.timer=null;sbSync()},4000)}
 function sbLocalSet(p,d){SB.applying=true;try{if(d===undefined)delete LDB.cache[p];else LDB.cache[p]=JSON.parse(JSON.stringify(d));ldbNotify();return ldbWrite(p)}finally{SB.applying=false}}
 function sbSame(a,b){if(a===b)return true;if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;if(Array.isArray(a)!==Array.isArray(b))return false;
@@ -4901,27 +4952,36 @@ function sbPull(){var s=sbSt();if(!s.init){Object.keys(LDB.cache).forEach(functi
   if(!s.parc){Object.keys(LDB.cache).forEach(function(p){if(p.indexOf("parcours/")===0&&s.dirty[p]===undefined&&!s.srv[p])s.dirty[p]="0"});s.parc=true;sbPut(s)}
   if(!s.v2){Object.keys(LDB.cache).forEach(function(p){if(SB_V2.indexOf(p.split("/")[0])>=0&&sbSynced(p)&&s.dirty[p]===undefined&&!s.srv[p])s.dirty[p]="0"});s.v2=true;sbPut(s)}
   var got=[];function page(after){return sbApi("/rest/v1/documents?select=collection,doc_id,data,supprime,updated_at&order=updated_at.asc&limit=500"+(after?"&updated_at=gt."+encodeURIComponent(after):"")).then(function(r){r=r||[];got=got.concat(r);if(r.length===500)return page(r[499].updated_at)})}
-  return page(s.last).then(function(){var z=sbSt(),chain=Promise.resolve();
+  var d0;
+  return page(s.last).then(function(){d0=sbSt().dirty;return ldbRelire(got.map(function(r){return r.collection+"/"+r.doc_id}))}).then(function(){var z=sbSt(),chain=Promise.resolve();
     got.forEach(function(r){var p=r.collection+"/"+r.doc_id;z.last=r.updated_at;if(!sbSynced(p))return;z.srv[p]=1;var loc=LDB.cache[p],st=z.dirty[p],newer=st!==undefined&&st!=="0"&&Date.parse(st)>Date.parse(r.updated_at);
       if(r.supprime){if(newer&&loc!==undefined)return;delete z.dirty[p];delete z.hold[p];if(loc!==undefined)chain=chain.then(function(){return sbLocalSet(p,undefined)});return}
-      if((r.collection==="memoire"||r.collection==="parcours"||r.collection==="cartes"||r.collection==="badges")&&loc!==undefined&&st!==undefined){var m=r.collection==="memoire"?sbMemMerge(loc,r.data):r.collection==="cartes"?fcMerge(loc,r.data):r.collection==="badges"?bdgMerge(loc,r.data):sbParcMerge(loc,r.data);if(sbSame(m,r.data))delete z.dirty[p];else z.dirty[p]=new Date().toISOString();if(!sbSame(m,loc))chain=chain.then(function(){return sbLocalSet(p,m)});return}
+      if((r.collection==="memoire"||r.collection==="parcours"||r.collection==="cartes"||r.collection==="badges")&&loc!==undefined&&st!==undefined){var m=r.collection==="memoire"?sbMemMerge(loc,r.data):r.collection==="cartes"?fcMerge(loc,r.data):r.collection==="badges"?bdgMerge(loc,r.data):sbParcMerge(loc,r.data);if(sbSame(m,r.data)){if(z.dirty[p]===d0[p])delete z.dirty[p]}else z.dirty[p]=new Date().toISOString();if(!sbSame(m,loc))chain=chain.then(function(){return sbLocalSet(p,m)});return}
       if(newer)return;delete z.dirty[p];
       if(loc!==undefined&&sbSame(sbOut(p,loc),r.data))return;
       if(r.collection==="carnet"){z.hold[p]=r.data;return}
       chain=chain.then(function(){return sbLocalSet(p,sbDec(p,r.data))})});
+    Object.keys(z.sup).forEach(function(p){if(z.dirty[p]===undefined)delete z.sup[p]});
     sbPut(z);return chain}).then(sbHydrate)}
-function sbPushOne(p){var s=sbSt(),stamp=s.dirty[p];if(stamp===undefined)return Promise.resolve();var i=p.indexOf("/"),c=p.slice(0,i),id=p.slice(i+1),d=LDB.cache[p];
-  function done(known){var z=sbSt();if(z.dirty[p]===stamp)delete z.dirty[p];if(known)z.srv[p]=1;sbPut(z)}
+/* Le document envoyé est relu sur l'appareil, pas dans la copie de cet onglet, qui peut être en retard sur un autre. */
+function sbPushOne(p){var stamp=sbSt().dirty[p];if(stamp===undefined)return Promise.resolve();
+  return idbTx("readonly",function(st){return st.get(p)}).then(function(r){return sbPushDoc(p,stamp,r.result)})}
+function sbPushDoc(p,stamp,d){var s=sbSt(),i=p.indexOf("/"),c=p.slice(0,i),id=p.slice(i+1);
+  function done(known){var z=sbSt();if(z.dirty[p]===stamp){delete z.dirty[p];delete z.sup[p]}if(known)z.srv[p]=1;sbPut(z)}
   var q="/rest/v1/documents?select=doc_id,updated_at&collection=eq."+c+"&doc_id=eq."+encodeURIComponent(id);
   function patch(body){return sbApi(q,{method:"PATCH",body:body,prefer:"return=representation"})}
+  /* Absent sans marque de suppression : écriture en cours dans un autre onglet (on attend), ou écriture qui a échoué (rien à envoyer). */
+  if(d===undefined&&!s.sup[p]){if(stamp==="0"||!(Date.now()-Date.parse(stamp)<60000))done(false);return Promise.resolve()}
   if(d===undefined){if(!s.srv[p]){done(false);return Promise.resolve()}return patch({data:{},supprime:true}).then(function(){done(true)})}
   var out=sbOut(p,d);function post(){return sbApi("/rest/v1/documents?select=doc_id,updated_at",{method:"POST",body:{collection:c,doc_id:id,data:out,supprime:false},prefer:"return=representation"})}
   return (s.srv[p]?patch({data:out,supprime:false}).then(function(r){return r&&r.length?r:post()}):post().catch(function(e){if(e.code==="23505"||e.status===409)return patch({data:out,supprime:false});throw e})).then(function(){done(true)})}
 function sbPush(){var ps=Object.keys(sbSt().dirty),chain=Promise.resolve(),first=null;
   ps.forEach(function(p){chain=chain.then(function(){return sbPushOne(p)}).catch(function(e){if(e.status===0||e.status===401)throw e;first=first||e})});
   return chain.then(function(){if(first)throw first;var z=sbSt();z.init=true;sbPut(z)})}
-function sbSync(){if(!sbSyncOn())return Promise.resolve();if(SB.sync.run)return SB.sync.run;SB.sync.state="run";renderFoot();
-  SB.sync.run=sbPull().then(sbPush).then(function(){SB.sync.state="ok";SB.sync.err="";SB.sync.at=new Date()},function(e){SB.sync.state="err";SB.sync.err=/Espace de synchronisation plein|Trop de documents|trop volumineux/.test((e&&e.message)||"")?"espace du compte plein":sbMsg(e)}).then(function(){SB.sync.run=null;sbPaint();
+function sbSync(){if(!sbSyncOn())return Promise.resolve();if(SB.sync.run)return SB.sync.run;SB.sync.state="run";renderFoot();var occupe=false;
+  function tour(){return sbPull().then(sbPush)}
+  /* Un seul onglet copie à la fois : sinon un envoi parti plus tôt peut arriver après un plus récent et le remplacer. */
+  SB.sync.run=(navigator.locks?navigator.locks.request("edn-synchro",{ifAvailable:true},function(v){if(v)return tour();occupe=true}):tour()).then(function(){if(occupe){SB.sync.state="";sbSoon();return}SB.sync.state="ok";SB.sync.err="";SB.sync.at=new Date()},function(e){SB.sync.state="err";SB.sync.err=/Espace de synchronisation plein|Trop de documents|trop volumineux/.test((e&&e.message)||"")?"espace du compte plein":sbMsg(e)}).then(function(){SB.sync.run=null;sbPaint();
     if(SB.sync.state==="ok"&&sbSes()&&Object.keys(sbSt().dirty).length)sbSoon()});
   return SB.sync.run}
 function sbSyncText(){if(!sbSes())return "";if(!SB.profil)return "Compte : profil à compléter";if(dataMode()!=="local")return "Compte : "+SB.profil.pseudo;var y=SB.sync;
@@ -6189,7 +6249,7 @@ function startLocal(name){var cfg=LS.get("edn-local")||{};if(name!=null){if(name
     if(name!=null&&!Object.keys(LDB.cache).length){LDB.cache["reglages/prefs"]={profil:"tout",outils:profilOutils("tout")};
       /* Valeurs par défaut d'un appareil neuf : pas datées, sinon elles remplaceraient les réglages déjà enregistrés dans le compte. */
       SB.applying=true;try{ldbWrite("reglages/prefs").catch(function(){})}finally{SB.applying=false}}
-    wire(LOCALDB);render();window.scrollTo(0,0);sbStart()})}
+    wire(LOCALDB);render();window.scrollTo(0,0);sbStart();sbAccueilCompte()})}
 
 /* ================= Thalamus : parcours par item et nouvelles pages ================= */
 /* Parcours d'un item : parcours/<item> = {item, j0:"AAAA-MM-JJ", etapes:[{e:"J1", date, pts, max, ptsA, maxA, rid, relu}], maj}.
@@ -8448,7 +8508,7 @@ function presTick(){var now=Date.now();
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){PRES.geste=Date.now();presTick()}});
 window.addEventListener("hashchange",presTick);
 setInterval(presTick,60000);
-function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();if(SB.form.sent)sbOtpFocus();return}var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
+function boot(){sbBoot();if(!sbSes()){S.dbState="off";render();if(SB.form.sent)sbOtpFocus();return}if(sbEntree())return;var cfg=ghCfg();if(cfg){startData(cfg);return}startLocal(LS.get("edn-local")?null:"")}
 ldjMount();
 /* ---------- Hors ligne (17/12) : sw.js garde la page, les listes et les fiches/questions déjà ouvertes (réseau d'abord, voir sw.js).
    ?sans-hors-ligne désinscrit le service worker de l'appareil et efface ses copies (dépannage). ---------- */
