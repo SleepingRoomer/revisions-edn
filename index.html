@@ -1843,6 +1843,8 @@ body.fiche-full .fr-toc{top:18px;max-height:calc(100vh - 36px)}
 .fc-pickb{position:relative;border-radius:10px;outline:1.5px dashed transparent;outline-offset:4px;cursor:pointer;transition:outline-color .12s,background .12s}
 .fc-pickb:hover,.fc-pickb:focus-visible{outline-color:var(--accent);background:var(--salmon-soft)}
 .fc-pickl{position:absolute;top:-10px;right:0;font-size:12px;font-weight:700;color:var(--surface);background:var(--accent);border-radius:999px;padding:2px 9px;opacity:0;transition:opacity .12s;pointer-events:none}
+.fc-pickh .fsec-act{display:none}@media (hover:none){.fsec>.fc-pickh{margin-top:14px}.fc-pickh .fc-pickl{top:-22px}}@media (max-width:640px){.fc-hint{flex-wrap:wrap}.fc-hint>.grow{flex:1 1 100%}}
+.fsec:has(>.fc-pickh:hover)>.fc-pickb,.fsec:has(>.fc-pickh:focus-visible)>.fc-pickb{background:var(--salmon-soft)}
 .fc-pickb:hover .fc-pickl,.fc-pickb:focus-visible .fc-pickl{opacity:1}
 @media (hover:none){.fc-pickb{outline-color:var(--line-strong)}.fc-pickl{opacity:1}}
 .fcq{position:relative}.fcq-b{position:absolute;top:2px;right:-34px;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:7px;background:none;color:var(--ink-3);cursor:pointer;opacity:0;transition:opacity .15s,color .15s,background .15s}
@@ -4134,13 +4136,15 @@ function ficheView(id){var go=/^(.+)@([\w-]+)$/.exec(id||"");if(go){id=go[1];S.f
   if(can&&!fcOn&&!E&&(S.hlAide||(!nHl&&!nNote&&!LS.get("edn-hl-vu")))){body.append(h("div",{class:"fc-hint hl-hint",role:"note"},
     h("div",{class:"grow"},h("b",{},"Surligne ta fiche. "),"Sélectionne un passage"+(window.matchMedia("(hover:none)").matches?" (appui long)":"")+" : une barre apparaît pour le surligner en 6 couleurs ou y ajouter un commentaire. Touche un surlignage pour le modifier ou l'effacer. Tout reste dans ton compte."),
     h("button",{class:"btn sm",type:"button",onclick:function(){LS.set("edn-hl-vu",true);S.hlAide=false;render()}},"Compris")))}
-  if(fcOn){var fcN=fcAll().filter(function(x){return x.c.src&&x.c.src.f===String(id)}).length;body.append(h("div",{class:"fc-hint"},h("div",{class:"grow"},h("b",{},"Touche un bloc pour en faire une carte. "),"Un titre emporte toute sa sous-partie. Tu peux aussi sélectionner un passage, puis « Flashcard » : il devient le trou d'une carte à trous."),
+  if(fcOn){var fcN=fcAll().filter(function(x){return x.c.src&&x.c.src.f===String(id)}).length;body.append(h("div",{class:"fc-hint"},h("div",{class:"grow"},h("b",{},"Touche un bloc pour en faire une carte. "),"Le titre d'une section emporte tout le bloc, un sous-titre emporte sa sous-partie. Tu peux aussi sélectionner un passage, puis « Flashcard » : il devient le trou d'une carte à trous."),
     fcN?h("button",{class:"btn sm navy",onclick:function(){fcRevStart("f:"+id)}},fcN>1?"Réviser les "+fcN+" cartes de cette fiche":"Réviser la carte de cette fiche"):null))}
   shown.forEach(function(s){if(E&&E.sec===s.id){body.append(secEditor(id,it,s,E));return}
     var x=secStatus(s);var open=0;(s.objectifs||[]).forEach(function(c){if(groups[c])open+=groups[c].open});
     var ics=iconosOf(it).filter(function(ic){return ic.objectif&&(s.objectifs||[]).indexOf(ic.objectif)>=0});
     var sec=h("section",{class:"fsec"+(s.type?" k-"+s.type:""),id:"fs-"+s.id},
-      h("header",{},h("h2",{},s.titre||"Introduction"),s.rang?rangTag(s.rang):null,x&&x.k!=="none"?h("span",{class:"tag "+x.c},x.t):null,
+      h("header",fcOn&&(s.blocs||[]).length?{class:"fc-pickb fc-pickh",role:"button",tabindex:"0","aria-label":"Faire une flashcard du bloc entier : "+(s.titre||"Introduction"),
+        onclick:function(ev){if(ev.target.closest("a,button")||!window.getSelection().isCollapsed)return;fcFromSec(id,s,onlyA)},onkeydown:function(ev){if(ev.target===ev.currentTarget&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();fcFromSec(id,s,onlyA)}}}:{},
+        fcOn&&(s.blocs||[]).length?h("span",{class:"fc-pickl","aria-hidden":"true"},"+ Flashcard du bloc entier"):null,h("h2",{},s.titre||"Introduction"),s.rang?rangTag(s.rang):null,x&&x.k!=="none"?h("span",{class:"tag "+x.c},x.t):null,
         open?h("a",{class:"tag bad",href:"#fiches/"+encodeURIComponent(id),title:"Voir tes erreurs sur cette notion"},plural(open,"erreur")+" aux QCM"):null,
         can&&!E?h("span",{class:"fsec-act"},h("button",{class:"linkb",onclick:function(ev){annPop({id:annNewId(),p:s.id,note:"",date:new Date().toISOString()},ev.currentTarget,true)}},"Ajouter une note"),
           h("button",{class:"linkb",onclick:function(){startEdit(id,s)}},"Modifier")):null));
@@ -5979,6 +5983,10 @@ function fcFromBloc(ficheId,s,bi){var bl=s.blocs||[],b=bl[bi];if(!b)return;var t
   else{for(var j=bi-1;j>=0;j--)if(bl[j].type==="h3"){rec=pl(bl[j].t);break}if(!rec)rec=s.titre||""}
   take=take.filter(function(x){return x.type!=="img"||iconosOf(S.items[ficheId]||{},ficheId).length});
   fcEditor({t:"b",r:rec,bl:take,src:{f:String(ficheId),p:s.id+"/"+bi,o:(s.objectifs||[])[0]||null},note:"Le recto est proposé d'après le titre de la partie : change-le en vraie question si tu préfères."})}
+/* Depuis le titre d'une section (23/12) : tout le bloc sur une seule carte. En « Rang A seulement », les parties de rang B masquées à l'écran n'y vont pas. */
+function fcFromSec(ficheId,s,onlyA){var bl=s.blocs||[],mixed=onlyA&&bl.some(function(b){return b.type==="h3"&&b.rang}),skip=false,ico=iconosOf(S.items[ficheId]||{},ficheId).length;
+  var take=bl.filter(function(b){if(mixed&&b.type==="h3")skip=b.rang==="B";return !skip&&(b.type!=="img"||ico)&&!(b.type==="p"&&!String(b.t||"").trim())});if(!take.length)return;
+  fcEditor({t:"b",r:s.titre||"Introduction",bl:take,src:{f:String(ficheId),p:s.id+"/"+bl.indexOf(take[0]),o:(s.objectifs||[])[0]||null},note:"Tout le bloc est au verso. Le recto est proposé d'après son titre : change-le en vraie question si tu préfères."})}
 /* Depuis un passage sélectionné : la phrase qui le contient devient une carte à trous. */
 function fcFromSel(ficheId,info){var el=null;[].forEach.call(document.querySelectorAll(".fr-body [data-p]"),function(x){if(x.getAttribute("data-p")===info.p)el=x});
   var txt=el?el.textContent:info.q,s=info.s,e=info.e;if(!el){s=0;e=txt.length}
