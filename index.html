@@ -2701,7 +2701,7 @@ function relecBox(sid,label){var s=S.series[sid];var done=relue(sid);var late=!d
 function toast(msg){S.toast=msg;setTimeout(function(){if(S.toast===msg){S.toast="";render()}},6000)}
 
 /* ---------- routing ---------- */
-function route(){var hs=(location.hash||"#today").slice(1).split("/");return {tab:hs[0]||"today",arg:decodeURIComponent(hs.slice(1).join("/"))}}
+function route(){var hs=(location.hash||"#today").slice(1).split("/");return {tab:hs[0]||"today",arg:safeDec(hs.slice(1).join("/"))}}
 function go(hash){if(location.hash===hash)render();else location.hash=hash}
 window.addEventListener("hashchange",function(){S.confirm=false;S.raz=null;S.sig=null;S.sheet=false;S.navOpen=false;S.ficheFocus=null;render();window.scrollTo(0,0)});
 
@@ -5155,7 +5155,7 @@ function pedScript(){if(PED.js)return;PED.js="run";var sc=document.createElement
 function pedView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profil)return loadingCard();pedDroit();
   if(!arg&&PED.droit===true&&PED.js==="ok")return root.append(window.ThalamusPed.monter("",function(){if(route().tab==="pediatrie")render()})),root;
   var at=arg&&window.ThalamusPed?window.ThalamusPed.ateliers.filter(function(a){return a.id===arg})[0]:null;
-  root.append(smHead("Accès anticipé",at?at.t:"Pedialogical",at?"":"Ce que fait un enfant, âge par âge : croissance, développement, vaccins. Puis six ateliers pour t'entraîner.",at?["#pediatrie","Pedialogical"]:null));
+  root.append(smHead(ouvert()?"Pédiatrie":"Accès anticipé",at?at.t:"Pedialogical",at?"":"Ce que fait un enfant, âge par âge : croissance, développement, vaccins. Puis six ateliers pour t'entraîner.",at?["#pediatrie","Pedialogical"]:null));
   if(PED.droit===null||PED.droit==="run")return root.append(loadingCard()),root;
   if(PED.droit!==true)return root.append(h("div",{class:"card pad"},"Pedialogical ouvre le 1er janvier 2027. D'ici là, cet espace est réservé aux bêta-testeurs de Thalamus.")),root;
   pedScript();
@@ -5196,7 +5196,8 @@ var SM={state:"",list:null,err:"",files:{},wait:{}};
 var SM_APP={cv:"Cardiovasculaire",pn:"Pneumologie",di:"Digestif",ne:"Neurologie",en:"Endocrinologie",he:"Hématologie et ganglions",oa:"Ostéo-articulaire",ur:"Rein et urologie"};
 var SM_ORD=["cv","pn","di","ne","en","he","oa","ur"];
 function smErr(e){return /reserve_semio/.test(e&&e.message||"")?"reserve":sbMsg(e)}
-function smLoad(force){if(!force&&(SM.state==="run"||SM.state==="ok"))return;SM.state="run";
+/* Un échec (« err ») ne relance rien de lui-même : render() rappelle smLoad(), d'où une boucle d'appels sans fin. « Réessayer » passe force. */
+function smLoad(force){if(!force&&SM.state)return;SM.state="run";
   sbApi("/rest/v1/rpc/semio_sommaire",{method:"POST",body:{}}).then(function(r){SM.list=Array.isArray(r)?r:[];SM.state="ok";if(route().tab==="semio")render()},
     function(e){SM.state="err";SM.err=smErr(e);if(route().tab==="semio")render()})}
 function smFiche(id){if(SM.files[id]||SM.wait[id])return;SM.wait[id]=1;
@@ -5401,7 +5402,7 @@ function rvTab(t){if(RV.tab===t)return;RV.tab=t;RV.rows=[];if(t==="avis")rtLoad(
 /* ---------- Relecteurs (05/12), onglet réservé aux administrateurs : fonctions admin_relecteurs, admin_nommer_relecteur,
    admin_retirer_relecteur de la base, qui vérifient le rôle (docs/migrations/20261205_administrateurs.sql). ---------- */
 var RL={state:"",rows:[],err:"",email:"",busy:false,ferr:"",ok:""};
-function rlLoad(force){if(RL.state==="loading"||(RL.state==="ok"&&!force))return;RL.state="loading";
+function rlLoad(force){if(RL.state==="loading"||(RL.state&&!force))return;RL.state="loading";
   sbApi("/rest/v1/rpc/admin_relecteurs",{method:"POST",body:{}}).then(function(r){RL.rows=r||[];RL.state="ok";sbPaint()},function(e){RL.state="err";RL.err=sbMsg(e);sbPaint()})}
 function rlAdd(){var em=String(RL.email||"").trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){RL.ferr="Indique l'adresse mail d'un compte Thalamus.";RL.ok="";render();return}
   RL.busy=true;RL.ferr="";RL.ok="";render();
@@ -6176,7 +6177,9 @@ function startData(cfg){GH.cfg=cfg;S.dbState="loading";render();
 function startLocal(name){var cfg=LS.get("edn-local")||{};if(name!=null){if(name)cfg.name=name;cfg.debut=cfg.debut||new Date().toISOString();LS.set("edn-local",cfg)}
   S.dbState="loading";render();
   ldbLoad().then(function(){LDB.on=true;S.db=LOCALDB;S.name=cfg.name||"";S.dbState="on";
-    if(name!=null&&!Object.keys(LDB.cache).length){LDB.cache["reglages/prefs"]={profil:"tout",outils:profilOutils("tout")};ldbWrite("reglages/prefs").catch(function(){})}
+    if(name!=null&&!Object.keys(LDB.cache).length){LDB.cache["reglages/prefs"]={profil:"tout",outils:profilOutils("tout")};
+      /* Valeurs par défaut d'un appareil neuf : pas datées, sinon elles remplaceraient les réglages déjà enregistrés dans le compte. */
+      SB.applying=true;try{ldbWrite("reglages/prefs").catch(function(){})}finally{SB.applying=false}}
     wire(LOCALDB);render();window.scrollTo(0,0);sbStart()})}
 
 /* ================= Thalamus : parcours par item et nouvelles pages ================= */
