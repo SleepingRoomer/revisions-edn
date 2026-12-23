@@ -5030,7 +5030,7 @@ function avSend(){var g=S.avis;if(!g||g.busy)return;
 function avModal(){var g=S.avis,body,foot,title;
   if(g.need){title="Un compte est nécessaire";body=h("div",{class:"mb"},"Pour donner ton avis, connecte-toi : c'est gratuit et sans mot de passe.");
     foot=[h("button",{class:"btn",onclick:avClose},"Plus tard"),h("button",{class:"btn salmon",onclick:function(){S.avis=null;go("#compte")}},"Me connecter")]}
-  else if(g.done){title="Merci !";body=h("div",{class:"mb"},g.cible==="site"?"Ton message est bien arrivé. Il nous aide à améliorer Thalamus pendant la bêta.":"Ton avis est enregistré. Il nous aide à repérer ce qu'il faut améliorer en priorité.");foot=[h("button",{class:"btn navy",onclick:avClose},"Fermer")]}
+  else if(g.done){title="Merci !";body=h("div",{class:"mb"},g.cible==="site"?"Ton message est bien arrivé. Il nous aide à améliorer Thalamus"+(ouvert()?".":" pendant la bêta."):"Ton avis est enregistré. Il nous aide à repérer ce qu'il faut améliorer en priorité.");foot=[h("button",{class:"btn navy",onclick:avClose},"Fermer")]}
   else{var C=g.cible;title=C==="fiche"?"Ton avis sur la fiche":C==="question"?"Ton avis sur la question":C==="sondage"?"Ton avis sur Thalamus":"Donner mon avis";
     var ta=h("textarea",{class:"cin",rows:"4",maxlength:"2000",style:"width:100%;margin-top:12px;resize:vertical","aria-label":"Commentaire",
       placeholder:C==="site"?"Décris le bug (sur quelle page, ce que tu faisais) ou ton idée.":C==="sondage"?"Facultatif : qu'est-ce qui te ferait mettre une meilleure note ?":g.note<0?"Facultatif : précise ce qui ne va pas, sans recopier de passage.":"Facultatif : ce qui t'a plu, ce qui manque.",oninput:function(e){g.txt=e.target.value}});ta.value=g.txt||"";
