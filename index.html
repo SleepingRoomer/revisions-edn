@@ -5205,7 +5205,7 @@ function smFiche(id){if(SM.files[id]||SM.wait[id])return;SM.wait[id]=1;
 function smRefus(err,retry){return h("div",{class:"card pad"},err==="reserve"?"Semiological ouvre le 1er janvier 2027. D'ici là, cet espace est réservé aux bêta-testeurs de Thalamus.":["Le contenu n'a pas pu être chargé ("+err+"). ",h("button",{class:"btn sm",onclick:retry},"Réessayer")])}
 function smHead(eyebrow,titre,sous,back){return h("div",{class:"t-fhead"},back?h("a",{class:"t-back",href:back[0]},"‹ "+back[1]):null,h("span",{class:"t-eyebrow"},eyebrow),h("h1",{},titre),sous?h("div",{class:"small muted"},sous):null)}
 function semioView(arg){var root=h("div",{class:"fread"});if(!sbSes()||!SB.profil)return loadingCard();smLoad();if(SM_APP[arg])arg="";
-  if(!arg){root.append(smHead("Accès anticipé","Semiological","La sémiologie du 1er cycle, appareil par appareil. Réservé aux bêta-testeurs jusqu'à l'ouverture du 1er janvier 2027 : merci de ne pas le diffuser."));
+  if(!arg){root.append(smHead(ouvert()?"Sémiologie":"Accès anticipé","Semiological",ouvert()?"La sémiologie du 1er cycle, appareil par appareil.":"La sémiologie du 1er cycle, appareil par appareil. Réservé aux bêta-testeurs jusqu'à l'ouverture du 1er janvier 2027 : merci de ne pas le diffuser."));
     if(SM.state==="err")return root.append(smRefus(SM.err,function(){smLoad(true);render()})),root;
     if(SM.state!=="ok")return root.append(loadingCard()),root;
     var g={};SM.list.forEach(function(x){(g[x.appareil]=g[x.appareil]||[]).push(x)});
