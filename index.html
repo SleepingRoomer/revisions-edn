@@ -3254,7 +3254,7 @@ function saveRecords(ex){if(!S.db){ex.saved=ex.saved.map(function(){return "err"
   chain.then(function(){render()})}
 
 function examRoute(arg){if(waiting())return loadingCard();if(arg==="__seance")return bqExamRoute();
-  if(arg==="__carnet"){if(!S.got.carnet)return loadingCard();if(!S.exam||!S.exam.carnet){var cs=buildCarnetSerie();if(!cs.questions.length)return h("div",{},h("div",{class:"bartitle"},"Rien à reprendre"),h("p",{class:"lead"},"Aucune question à revoir pour l'instant."),h("a",{class:"btn navy",href:"#carnet",style:"margin-top:12px"},"Retour à Mes erreurs"));
+  if(arg==="__carnet"){if(!S.got.carnet)return loadingCard();if(!S.exam||!S.exam.carnet){var cs=buildCarnetSerie();if(!cs.questions.length)return h("div",{},h("div",{class:"bartitle"},"Rien à reprendre"),h("p",{class:"lead"},"Aucune question à revoir pour l'instant. Celles ratées aujourd'hui reviennent demain."),h("a",{class:"btn navy",href:"#carnet",style:"margin-top:12px"},"Retour à Mes erreurs"));
     S.carnetSerie=cs;S.exam=decorate({sids:["__carnet"],mode:S.mode,b:0,i:0,answers:{},elapsed:0,paused:false,finished:false,started:new Date().toISOString(),hideTime:S.mode==="entrainement",carnet:true,melange:true})}return examView(S.exam)}var sids=(arg||"").split(",").filter(function(x){return hasQ(gs(x))});
   if(!sids.length)return h("div",{},h("div",{class:"bartitle"},"Épreuve introuvable"),h("p",{class:"lead"},"Ces séries ne sont pas disponibles."),h("a",{class:"btn navy",href:"#today",style:"margin-top:12px"},"Retour"));
   if(!S.exam||S.exam.sids.join(",")!==sids.join(",")||S.exam.past)S.exam=newExam(sids);
@@ -4329,6 +4329,11 @@ function ctype(e){return e&&e.type?e.type:"question"}
 function carnetOfType(t){return Object.keys(S.carnet).map(function(id){return Object.assign({id:id},S.carnet[id])}).filter(function(e){if(ctype(e)!==t)return false;
   if(t==="question")return !!(e.question&&(Array.isArray(e.question.propositions)||e.question.qroc||e.question.tcs));if(t==="proposition")return e.prop&&typeof e.prop.t==="string";return !!(e.num||e.item)})}
 function carnetEntries(){return carnetOfType("question")}
+/* Question du carnet ratée aujourd'hui (en séance, ou à sa dernière révision) : à refaire à partir de demain. */
+function carnetDuJour(e){var j=bqDay(),q=e.question||{},m=q._qid?bqSeen(S.mem,q._qid):e.id.indexOf("banque__q")===0?bqSeen(S.mem,e.id.slice(9)):null;
+  function loc(x){var d=new Date(x);return isNaN(d)?0:bqDay(d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()))}
+  if(e.derniere_revue&&loc(e.derniere_revue)>=j)return e.dernier_pts<1;
+  return m?m[0]>=j&&m[1]<100:loc(e.ajoute)>=j&&!(e.pts>=1)}
 function carnetCounts(){var r={};["question","proposition","item"].forEach(function(t){r[t]=carnetOfType(t).filter(function(e){return e.statut!=="maitrisee"}).length});return r}
 function plural(n,w){return n+" "+w+(n>1?"s":"")}
 function carnetCountText(c){var p=[];if(c.question)p.push(plural(c.question,"question"));if(c.proposition)p.push(plural(c.proposition,"proposition"));if(c.item)p.push(plural(c.item,"item"));return p.join(" · ")}
@@ -4404,7 +4409,7 @@ function itemCard(e){var it=e.item?S.items[e.item]:null;var last=e.revues&&e.rev
       last?h("span",{class:"tag ok"},"Revu le "+fdShort(last.date)):h("span",{class:"tag hl"},"Pas encore revu")),
     h("div",{class:"small muted",style:"margin-top:2px"},"Ajouté le "+fdShort(e.ajoute)+(e.revues&&e.revues.length?" · "+plural(e.revues.length,"révision"):"")),
     links,also,h("div",{style:"margin-top:12px"},noteControls(e.id,e,revu)))}
-function buildCarnetSerie(){var es=carnetEntries().filter(function(e){return e.statut!=="maitrisee"}).sort(function(a,b){return (a.ajoute||"")<(b.ajoute||"")?-1:1});
+function buildCarnetSerie(){var es=carnetEntries().filter(function(e){return e.statut!=="maitrisee"&&!carnetDuJour(e)}).sort(function(a,b){return (a.ajoute||"")<(b.ajoute||"")?-1:1});
   return {item:"carnet",serie:"Carnet",virtual:true,questions:es.map(function(e,i){return Object.assign(JSON.parse(JSON.stringify(e.question)),{n:i+1,_cid:e.id,_origin:originLabel(e),_gli:e.item!=null?String(e.item):""})})}}
 function saveCarnetReviews(ex){if(!S.db)return;var now=new Date().toISOString();var chain=Promise.resolve();ex.csaved="saving";
   ex.cres.forEach(function(r){var id=r.q._cid;chain=chain.then(function(){var e=S.carnet[id];if(!e)return;var rv=(e.revues||[]).concat([{date:now,pts:r.sc.pts}]);
@@ -4418,21 +4423,25 @@ function carnetResultsPanel(ex){var box=h("div",{});box.append(h("div",{class:"x
       h("div",{class:"prog-actions"},e?statutTag(e):null,e?h("button",{class:"btn sm",disabled:S.carnetBusy[r.q._cid],onclick:function(){setStatut(r.q._cid,e.statut==="maitrisee"?"a_revoir":"maitrisee")}},e.statut==="maitrisee"?"Remettre à revoir":"Marquer maîtrisée"):null))})));
   box.append(h("div",{class:"xactions"},h("a",{class:"btn navy left",href:"#carnet"},"Retour à Mes erreurs"),h("button",{class:"xvalid",onclick:function(){ex.review=true;moveTo(ex,0,0)}},"Voir la correction")));
   return box}
-function carnetView(){var nl=lacunes();var root=h("div",{},ownerNote(),h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement"),h("h1",{class:"t-h1",style:"margin:8px 0 0"},"Mes erreurs"),
-  h("p",{class:"t-lead"},"Les objectifs que tu as ratés reviennent ici, et ton carnet garde les questions que tu as choisi de retravailler."),
-  h("section",{class:"t-hero",style:"margin:24px 0 8px"},h("div",{class:"grow"},h("div",{class:"t-eyebrow"},"Objectifs ratés ou fragiles"),h("div",{class:"tbig"},String(nl)),h("p",{},nl?"Une séance qui ne reprend que ceux-là, les plus faibles d'abord.":"Rien de raté ni de fragile pour l'instant.")),
-    h("button",{class:"t-btn light",disabled:!nl||BQ.busy,onclick:tErrLaunch},"Les reprendre")),
+function carnetView(){var nl=lacunes(),eq=errQ();var root=h("div",{},ownerNote(),h("a",{class:"t-back",href:"#entrainement"},"‹ Entraînement"),h("h1",{class:"t-h1",style:"margin:8px 0 0"},"Mes erreurs"),
+  h("p",{class:"t-lead"},"Toutes les questions que tu as ratées reviennent ici, et ton carnet garde celles que tu as choisi de retravailler."),
+  h("section",{class:"t-hero",style:"margin:24px 0 8px"},h("div",{class:"grow"},h("div",{class:"t-eyebrow"},"Questions ratées"),h("div",{class:"tbig"},String(eq.ids.length)),
+      h("p",{},eq.ids.length?"Toutes en une seule séance, sans tenir compte de tes réglages d'entraînement. Une question sort de la liste quand tu as tous les points.":eq.auj?"Rien à refaire aujourd'hui.":"Aucune question ratée pour l'instant."),
+      eq.auj?h("p",{},plural(eq.auj,"question")+" ratée"+(eq.auj>1?"s":"")+" aujourd'hui, à refaire à partir de demain."):null),
+    h("button",{class:"t-btn light",disabled:!eq.ids.length||BQ.busy,onclick:errQLaunch},BQ.busy?"Préparation…":eq.ids.length>1?"Tout refaire":"Refaire")),
+  nl?h("div",{class:"card pad row wrapok",style:"margin:12px 0 8px"},h("div",{class:"grow"},h("b",{},plural(nl,"objectif")+" raté"+(nl>1?"s":"")+" ou fragile"+(nl>1?"s":"")),h("div",{class:"small muted"},"Une question par objectif, si possible une que tu n'as jamais vue.")),
+    h("button",{class:"btn",disabled:BQ.busy,onclick:tErrLaunch},"Les travailler")):null,
   h("h2",{},"Mon carnet"),h("p",{class:"small muted",style:"margin:-4px 0 12px"},"Des questions entières, des propositions isolées ou des items entiers, avec tes notes. Révise-les, puis marque-les maîtrisés."));
   if(waiting()||!S.got.carnet)return root.appendChild(loadingCard()),root;
   var T=S.carnetType;if(["question","proposition","item"].indexOf(T)<0)T="question";
   var TY=[["question","Questions"],["proposition","Propositions"],["item","Items"]];var cc=carnetCounts();
-  var all=carnetOfType(T);var nRev=all.filter(function(e){return e.statut!=="maitrisee"}).length,nOk=all.length-nRev;
+  var all=carnetOfType(T);var nRev=all.filter(function(e){return e.statut!=="maitrisee"}).length,nOk=all.length-nRev;var nAuj=T==="question"?all.filter(function(e){return e.statut!=="maitrisee"&&carnetDuJour(e)}).length:0;
   root.append(h("div",{class:"chips ctypes",style:"margin-top:14px",role:"group","aria-label":"Type d'élément"},TY.map(function(t){
     return h("button",{class:"chip","aria-pressed":String(T===t[0]),onclick:function(){S.carnetType=t[0];LS.set("edn-ctype",t[0]);render()}},t[1],h("span",{class:"n"},String(cc[t[0]])))})));
   var W={question:["question","questions"],proposition:["proposition","propositions"],item:["item","items"]}[T];var fem=T!=="item";
   var sum=h("div",{class:"card pad",style:"margin-top:12px"},h("div",{class:"row wrapok"},h("div",{class:"grow"},h("b",{style:"font-size:16px"},nRev+" "+(nRev>1?W[1]:W[0])+" à revoir"),
-      h("div",{class:"small muted"},nOk+" maîtrisé"+(fem?"e":"")+(nOk>1?"s":"")+" · "+all.length+" au total")),
-    T==="question"?h("button",{class:"btn salmon",disabled:!nRev,onclick:function(){S.exam=null;go("#epreuve/__carnet")}},"Réviser les questions"):null),
+      h("div",{class:"small muted"},nOk+" maîtrisé"+(fem?"e":"")+(nOk>1?"s":"")+" · "+all.length+" au total"),nAuj?h("div",{class:"small muted"},plural(nAuj,"question")+" ratée"+(nAuj>1?"s":"")+" aujourd'hui, à refaire à partir de demain."):null),
+    T==="question"?h("button",{class:"btn salmon",disabled:nRev<=nAuj,onclick:function(){S.exam=null;go("#epreuve/__carnet")}},"Réviser les questions"):null),
     T==="question"&&nRev?modePicker():null,
     T==="proposition"&&all.length?h("div",{class:"small muted",style:"margin-top:6px"},"Chaque proposition se révise seule : réponds « Vraie » ou « Fausse », la correction s'affiche et la révision est enregistrée."):null);
   root.append(sum);
@@ -6453,7 +6462,7 @@ function seanceEnCours(){var p=LS.get("edn-seance");return p&&Array.isArray(p.qi
 function tPrep(o){var items=o.items.filter(function(it){return BQ.index.items[it]}),jour=bqDay(),t=o.taille||prefs().seance.taille,opt={rang:"tous",mode:o.mode||"jour",keep:null,dossiers:o.dossiers||"auto",complete:o.complete!==false,ordre:"",filtre:false};
   if(o.reglages)opt=bqOpt();else if(o.types){var f=bqFiltre(!!o.rang);opt.remplir=!!o.rang;opt.keep=f.keep;opt.dossiers=f.dossiers;opt.mixte=f.mixte;opt.filtre=f.filtre;opt.epuiser=!!o.epuiser}
   if(o.cible){opt.keep=function(q){var t=qtype(q);if(t==="QRPL")t="QRP";return (!o.cible.type||t===o.cible.type)&&(!o.cible.rang||!!(q.objectif&&q.objectif.rang===o.cible.rang))};opt.rang=o.cible.rang||"tous";opt.dossiers="aucun";opt.filtre=true;opt.remplir=true}
-  if(o.equilibre&&items.length>1)opt.equilibre=true;var cands=bqCands(BQ.index,S.mem,items,jour,opt);if(opt.equilibre)cands=bqAlterne(cands,function(c){return c.item});var load=items.length<=6?items:bqPlan(cands,items,opt.filtre?Math.max(t*4,40):t,jour);
+  if(o.equilibre&&items.length>1)opt.equilibre=true;var cands=bqCands(BQ.index,S.mem,items,jour,opt);if(o.codes)cands=cands.filter(function(c){return o.codes.indexOf(c.code)>=0});if(opt.equilibre)cands=bqAlterne(cands,function(c){return c.item});var load=items.length<=6?items:bqPlan(cands,items,opt.filtre?Math.max(t*4,40):t,jour);
   return {items:items,jour:jour,t:t,opt:opt,cands:cands,load:load}}
 function tLaunch(o){if(BQ.busy)return;if(BQ.state!=="on"){toast("La banque de questions n'est pas encore chargée. Réessaie dans un instant.");render();return}
   if(seanceEnCours()&&!confirm("Une séance est déjà en cours. La remplacer par celle-ci ? Les réponses déjà données ne seront pas enregistrées."))return;
@@ -6825,8 +6834,27 @@ function mockPanel(){if(!S.mockOpen||BQ.state!=="on")return null;var c=mockChoix
     c.nst?h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Items"),h("div",{class:"chips",role:"group","aria-label":"Items de l'épreuve blanche"},
       chip("Tous les items",!c.deb,function(){mockSet({deb:false})}),chip("Seulement ceux que j'ai commencés",c.deb,function(){mockSet({deb:true})}))):null,
     h("div",{class:"row wrapok",style:"gap:12px;margin-top:14px"},h("button",{class:"btn navy",type:"button",disabled:BQ.busy||!c.ids.length,onclick:mockGo},"Lancer l'épreuve"),h("span",{class:"small muted"},msg)))}
-function tErrLaunch(){tLaunch({items:Object.keys(S.mem).filter(function(it){return BQ.index&&BQ.index.items[it]}),mode:"lacunes",complete:false,titre:"Mes erreurs",vide:"Aucune erreur à reprendre : rien de raté ni de fragile."})}
-function lacunes(){if(BQ.state!=="on")return 0;return bqCands(BQ.index,S.mem,Object.keys(S.mem).filter(function(it){return BQ.index.items[it]}),bqDay(),{mode:"lacunes"}).length}
+/* Mes erreurs (demande du 23/12/2026) : toutes les questions dont la dernière réponse n'a pas eu tous les points, en une seule séance, sans tenir compte
+   des réglages de l'entraînement (nombre, rang, format). Une erreur faite aujourd'hui n'est proposée qu'à partir de demain. */
+function errQ(){var o={ids:[],auj:0},j=bqDay();if(BQ.state!=="on")return o;var L=[];
+  Object.keys(S.mem).forEach(function(it){if(!BQ.index.items[it])return;var q=(S.mem[it]&&S.mem[it].q)||{};Object.keys(q).forEach(function(k){if(!(q[k][1]<100))return;if(q[k][0]>=j)o.auj++;else L.push({id:it+"-"+k,j:q[k][0]})})});
+  o.ids=L.sort(function(a,b){return (a.j-b.j)||(a.id<b.id?-1:1)}).map(function(x){return x.id});return o}
+function errQLaunch(){var ids=errQ().ids;if(!ids.length||BQ.busy)return;
+  if(seanceEnCours()&&!confirm("Une séance est déjà en cours. La remplacer par celle-ci ? Les réponses déjà données ne seront pas enregistrées."))return;
+  BQ.busy=true;render();
+  bqLoad(uniq(ids.map(bqFileOf))).then(function(){BQ.busy=false;var seules=[],doss={},ord=[];
+    ids.forEach(function(id){var q=bqFind(id);if(!q||q.retiree)return;if(!q.dossier){seules.push(id);return}if(!doss[q.dossier]){doss[q.dossier]=[];ord.push(q.dossier)}doss[q.dossier].push(id)});
+    /* Les questions d'un même dossier restent ensemble, dans l'ordre du dossier. */
+    ord.forEach(function(d){var f=BQ.files[bqFileOf(doss[d][0])]||{},x=(f.dossiers||[]).filter(function(y){return y.id===d})[0],o=(x&&x.questions)||[];
+      seules=seules.concat(doss[d].sort(function(a,b){return o.indexOf(a)-o.indexOf(b)}))});
+    if(!seules.length){toast("Ces questions ne sont plus dans la banque.");render();return}
+    LS.del(examKey(["__seance"]));LS.set("edn-seance",{jour:bqDay(),qids:seules,parcours:null,mode:null,titre:"Mes erreurs"});S.exam=null;S.seanceSerie=null;go("#epreuve/__seance")},
+  function(e){BQ.busy=false;toast(hlMsg("cette série de questions")||"La banque de questions n'a pas pu être chargée ("+((e&&e.message)||"erreur")+"). Vérifie ta connexion.");render()})}
+/* Objectif raté ou fragile à cause d'une réponse d'aujourd'hui : bqApply fixe l'échéance à partir du jour de la réponse, on retrouve donc ce jour. */
+function lacuneDuJour(c,j,r){var st=bqState(S.mem,c.code);if(!st)return false;return st[1]-(st[2]<50?1:Math.max(1,Math.round(bqInterval(r,st[0])/2)))>=j}
+function lacuneCands(){if(BQ.state!=="on")return [];var j=bqDay(),r=prefs().rythme;return bqCands(BQ.index,S.mem,Object.keys(S.mem).filter(function(it){return BQ.index.items[it]}),j,{mode:"lacunes"}).filter(function(c){return !lacuneDuJour(c,j,r)})}
+function tErrLaunch(){var c=lacuneCands();if(!c.length)return;tLaunch({items:uniq(c.map(function(x){return x.item})),codes:c.map(function(x){return x.code}),taille:c.length,dossiers:"aucun",mode:"lacunes",complete:false,titre:"Objectifs à reprendre",vide:"Aucun objectif à reprendre pour l'instant."})}
+function lacunes(){return lacuneCands().length}
 function tGo(id){var pl=tPlan(id);function classique(){if(pl&&pl.next&&pl.next.relire&&!relToday(id))go("#fiche/"+encodeURIComponent(id));else if(tBank(id))tStepSerie(id);else go("#fiche/"+encodeURIComponent(id))}
   /* Accès anticipé (Synapse 2.0) : pas de relecture de la fiche entière, la séance Synapse de l'étape la remplace. Sans découpage par objectif : comme avant. */
   if(pl&&pl.next&&syn2On()&&tBank(id))apprLaunch(id,exRangA(id),"bloc",syn2Pc(id,pl,classique));else classique()}
@@ -7359,13 +7387,13 @@ function entrainementView(arg){if(arg==="item")return multiPickView();if(arg==="
         h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Rang"),bqChips("Rang",BQ_RANGS,z0.rang,"rang")),
              h("div",{class:"bq-pick-r"},h("span",{class:"bq-pick-l"},"Temps par question"),h("div",{class:"chips",role:"group","aria-label":"Temps par question"},[60,90,120].map(function(v){return h("button",{class:"chip",type:"button","aria-pressed":String(secPerQ()===v),title:"Sert à la durée prévue des épreuves et aux durées estimées",onclick:function(){setPrefs({secq:v})}},fmtSecq(v))})))),
       bqTypePicker(),h("p",{class:"small muted"},bqTypesAide(true)))));
-  var nl=lacunes(),cc=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0};var nc=cc.question+cc.proposition+cc.item;
+  var nl=errQ().ids.length,cc=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0};var nc=cc.question+cc.proposition+cc.item;
   function opt(k,t,s,on){return h(on.href?"a":"button",{class:"t-row",href:on.href||null,type:on.href?null:"button",disabled:on.dis||null,onclick:on.fn||null},h("span",{class:"t-picto"},tIcon(k,24)),h("span",{class:"t-row-t"},t,h("small",{},s)),chev())}
   root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Ou choisis toi-même")),
     opt("fiche","Synapse",syn2On()?"Ton parcours : étapes du jour, items par étape, blocs à revoir":"Un bloc de cours, puis ses questions : la façon d'apprendre de Thalamus",{href:"#entrainement/apprendre"}),
     opt("fiche","Sur des items","Un ou plusieurs items, ou toute une spécialité : la plateforme pose leurs questions",{href:"#entrainement/item"}),
     tool("flashcards")?opt("cartes","Flashcards",FC.got?(function(){var n=fcDueToday(),t=fcAll().length;return t?(n?plural(n,"carte")+" à réviser aujourd'hui":"Rien à réviser aujourd'hui")+" · "+plural(t,"carte"):"Tes cartes en répétition espacée, et tes paquets Anki"})():"Tes cartes en répétition espacée, et tes paquets Anki",{href:"#cartes"}):null,
-    opt("croix","Mes erreurs",nl||nc?[nl?plural(nl,"objectif")+" à reprendre":null,nc?plural(nc,"élément")+" dans ton carnet":null].filter(Boolean).join(" · "):"Rien à reprendre pour l'instant",{href:"#carnet"}),
+    opt("croix","Mes erreurs",nl||nc?[nl?plural(nl,"question")+" ratée"+(nl>1?"s":""):null,nc?plural(nc,"élément")+" dans ton carnet":null].filter(Boolean).join(" · "):"Rien à reprendre pour l'instant",{href:"#carnet"}),
     opt("carnet","Épreuve blanche","Dans les conditions des EDN, chronométrée : 60 questions, sur les matières de ton choix",{fn:tMockLaunch,dis:BQ.busy||BQ.state!=="on"}),mockPanel()));
   var rs=recentSeances(6);if(rs.length)root.append(h("section",{class:"t-card"},h("div",{class:"t-sec-h"},h("span",{class:"t-eyebrow"},"Dernières séances")),rs.map(function(r){
     return h("a",{class:"t-row",href:"#correction/"+encodeURIComponent(r.id)},h("span",{class:"t-row-t"},seanceName(r),h("small",{},relDay(r.date)+" · "+plural(r.max,"question"))),h("span",{class:"t-score"},sur20(r.points,r.max)),chev())})));
@@ -7516,12 +7544,12 @@ function suiviTView(arg){if(arg==="detail")return suiviView();if(arg==="analyse"
   add(root,collegesSuivi(st));
   var days=[],m={};S.results.forEach(function(r){var k=dkey(new Date(r.date));m[k]=(m[k]||0)+(r.reponses||[]).length});for(var i=6;i>=0;i--){var k=addDays(t,-i);days.push({k:k,n:m[k]||0})}
   var mx=Math.max.apply(null,days.map(function(d){return d.n}))||1,tot=days.reduce(function(s,d){return s+d.n},0);var act=activityDays(),last10=0;for(var j=0;j<10;j++)if(act[addDays(t,-j)])last10++;
-  var nl=lacunes(),cc=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0};
+  var nl=errQ().ids.length,cc=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0};
   root.append(h("div",{class:"t-flex"},h("section",{class:"t-card pad t-stack",style:"flex:1 1 300px;gap:16px"},h("div",{class:"row",style:"justify-content:space-between;align-items:baseline"},h("span",{class:"t-eyebrow"},"Tes 7 derniers jours"),h("span",{class:"small muted"},plural(tot,"question"))),
       h("div",{class:"t-bars",role:"img","aria-label":"Questions par jour sur 7 jours : "+days.map(function(d){return d.n}).join(", ")},days.map(function(d,i){return h("div",{},h("div",{class:"bw"},h("div",{class:"bv"+(d.n?"":" z"),style:"height:"+(d.n?Math.max(8,Math.round(d.n/mx*96)):4)+"px"})),h("span",{class:i===6?"today":""},fdate(d.k,{weekday:"narrow"}).toUpperCase()))})),
       h("div",{class:"small muted"},plural(last10,"jour")+" travaillé"+(last10>1?"s":"")+" sur les 10 derniers.")),
-    h("section",{class:"t-card pad t-stack",style:"flex:1 1 300px;gap:12px"},h("span",{class:"t-eyebrow"},"Tes erreurs"),h("div",{style:"font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1"},String(nl+cc.question)),
-      h("div",{class:"muted"},nl||cc.question?[nl?plural(nl,"objectif")+" raté"+(nl>1?"s":"")+" ou fragile"+(nl>1?"s":""):null,cc.question?plural(cc.question,"question")+" dans ton carnet":null].filter(Boolean).join(", ")+".":"Rien à reprendre pour l'instant."),
+    h("section",{class:"t-card pad t-stack",style:"flex:1 1 300px;gap:12px"},h("span",{class:"t-eyebrow"},"Tes erreurs"),h("div",{style:"font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1"},String(nl)),
+      h("div",{class:"muted"},nl||cc.question?[nl?plural(nl,"question")+" ratée"+(nl>1?"s":"")+" à refaire":null,cc.question?plural(cc.question,"question")+" dans ton carnet":null].filter(Boolean).join(", ")+".":"Rien à reprendre pour l'instant."),
       h("div",{},h("a",{class:"t-btn sm",href:"#carnet"},"Les reprendre")))));
   root.append(h("p",{class:"small"},h("a",{href:"#suivi/detail"},"Détail par objectif et historique des séances")));
   return root}
@@ -7987,7 +8015,7 @@ var U2_NOUV=[["309"],["194","plein","50% 0"],["32","plein"],["315"],["128"]];
 function u2Porte(f,ic,t,s,o){return h(o.href?"a":"button",{href:o.href||null,type:o.fn?"button":null,disabled:o.fn&&(BQ.busy||BQ.state!=="on")||null,style:u2Teinte(f),onclick:o.fn||null},u2Svg(ic,28),h("b",{},t),h("small",{},s))}
 function u2Reprise(href,g,e,t,s){return h("a",{class:"u2a-cc",href:href},g,h("span",{},h("small",{class:"h"},e),h("b",{class:"u2a-k2"},t),s?h("small",{},s):null),chev())}
 /* Ce qu'il y a à reprendre : objectifs fragiles et éléments du carnet. Vide s'il n'y a rien. */
-function u2Err(){var nl=lacunes(),c=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0},nc=c.question+c.proposition+c.item;return [nl?plural(nl,"objectif")+" à consolider":null,nc?plural(nc,"élément")+" au carnet":null].filter(Boolean).join(", ")}
+function u2Err(){var nl=errQ().ids.length,c=S.got.carnet?carnetCounts():{question:0,proposition:0,item:0},nc=c.question+c.proposition+c.item;return [nl?plural(nl,"question")+" ratée"+(nl>1?"s":"")+" à refaire":null,nc?plural(nc,"élément")+" au carnet":null].filter(Boolean).join(", ")}
 function u2Jours(st){var J=[0,0,0,0,0,0,0],t=today();st.forEach(function(id){var pl=tPlan(id);if(!pl||!pl.next)return;var d=Math.max(0,daysUntil(pl.next.due));if(d<7)J[d]++});var mx=Math.max.apply(null,J.concat([1]));
   return h("section",{},h("h2",{},"Tes prochains jours"),h("p",{class:"s"},"Nombre de révisions déjà prévues."),h("ul",{class:"u2-wk"},J.map(function(k,i){return h("li",{class:i?"":"on"},h("i",{},k?h("span",{style:"height:"+Math.round(26+64*k/mx)+"px"},String(k)):null),i?capital(fdate(addDays(t,i),{weekday:"short"})):"Auj.")})))}
 function u2Accueil(){var root=h("div",{class:"u2v"});if(waiting()||!PROG||FL.state==="loading")return root.append(h("h1",{class:"t-h1"},"Bonjour"),loadingCard()),root;
