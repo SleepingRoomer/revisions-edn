@@ -1861,7 +1861,7 @@
   },
   {
    "id": "330-0031",
-   "v": 1,
+   "v": 2,
    "type": "QRU",
    "dossier": null,
    "enonce": "Vous recevez en consultation de médecine générale une femme de 31 ans, enceinte de 4 mois, pour une lombalgie aiguë. Elle demande un anti-inflammatoire. Lequel est contre-indiqué à ce terme de la grossesse ? (une seule réponse exacte)",
@@ -1885,21 +1885,21 @@
      "t": "acide tiaprofénique",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. C'est un AINS classique, contre-indiqué à partir du 6e mois de grossesse."
+     "exp": "Faux. C'est un AINS classique, contre-indiqué à partir du 6e mois de grossesse, pas à 4 mois."
     },
     {
      "l": "D",
      "t": "diclofénac",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Il est contre-indiqué en cas d'atteinte cardiovasculaire ; pour la grossesse, la règle des AINS (à partir du 6e mois) s'applique."
+     "exp": "Faux. Il est contre-indiqué en cas d'atteinte cardiovasculaire ; pour la grossesse, la règle des AINS classiques (à partir du 6e mois) s'applique."
     },
     {
      "l": "E",
      "t": "aspirine à dose anti-inflammatoire",
      "statut": "faux",
      "ok": false,
-     "exp": "Faux. Comme les autres AINS, elle est contre-indiquée à partir du 6e mois, pas avant."
+     "exp": "Faux. Comme les AINS classiques, elle est contre-indiquée à partir du 6e mois, pas à 4 mois."
     }
    ],
    "n_attendu": 0,
@@ -1909,13 +1909,13 @@
     "libelle": "Anti-inflammatoires non stéroïdiens et les corticoïdes par voie générale ou locale : connaître les mécanismes d'action, indications, effets secondaires interactions médicamenteuses, modalités de surveillance et principales causes d'échec"
    },
    "hors_objectifs": null,
-   "contexte": "Les AINS sont contre-indiqués à partir du 6e mois de grossesse (tocolyse, fermeture prématurée du canal artériel, insuffisance rénale fœtale). Les coxibs sont contre-indiqués pendant toute la grossesse.",
-   "raisonnement": "Le piège est le terme : à 4 mois, les AINS classiques ne sont pas encore contre-indiqués, mais les coxibs le sont déjà, quel que soit le terme.",
+   "contexte": "Les AINS sont contre-indiqués à partir du 6e mois de grossesse (tocolyse, fermeture prématurée du canal artériel, insuffisance rénale fœtale). Les coxibs sont contre-indiqués pendant toute la grossesse. Avant le 6e mois, la prudence reste de règle avec les AINS classiques : ils sont contre-indiqués au 1er trimestre selon les collèges de Thérapeutique (sauf aspirine à faible dose) et de la Douleur ; le collège de Rhumatologie admet une prise ponctuelle avant 24 SA, la prise chronique étant à éviter.",
+   "raisonnement": "Le piège est le terme : à 4 mois, le 1er trimestre est passé et le 6e mois n'est pas atteint. Les AINS classiques ne sont donc pas formellement contre-indiqués, mais seule une prise ponctuelle est envisageable. Les coxibs, eux, sont contre-indiqués quel que soit le terme.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [
     "dose_seuil"
    ],
@@ -1925,7 +1925,15 @@
     "serie": "330-apprentissage",
     "n": 3,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-24",
+     "motif": "accord avec les sources",
+     "note": "Clé conservée (célécoxib) ; l'explication E, le contexte et le raisonnement ne laissent plus croire que les AINS classiques sont sans problème avant le 6e mois (collèges de Thérapeutique, de la Douleur et de Rhumatologie)."
+    }
+   ]
   },
   {
    "id": "330-0032",
@@ -2854,10 +2862,10 @@
   },
   {
    "id": "330-0047",
-   "v": 1,
+   "v": 2,
    "type": "QROC",
    "dossier": null,
-   "enonce": "Pour surveiller l'effet d'un traitement par héparine non fractionnée, quel dosage est préféré au temps de céphaline activée ? (réponse attendue en un à cinq mots, sans abréviation)",
+   "enonce": "Pour surveiller l'effet d'un traitement par héparine non fractionnée, quel dosage utiliser lorsqu'une anomalie du temps de céphaline activée empêche de se fier à ce test ? (réponse attendue en un à cinq mots, sans abréviation)",
    "propositions": [],
    "n_attendu": 0,
    "qroc": {
@@ -2877,13 +2885,13 @@
     "libelle": "Héparines : connaître les mécanismes d'action, indications, effets secondaires interactions médicamenteuses, modalités de surveillance et principales causes d'échec"
    },
    "hors_objectifs": null,
-   "contexte": "L'effet de l'héparine non fractionnée se surveille par l'activité anti-Xa (cible 0,3 à 0,7 UI/mL), préférée au TCA. Le dosage est réalisé au moins 4 h après toute modification de dose, puis quotidiennement. Pour les HBPM, la surveillance n'est pas systématique (poids extrêmes, insuffisance rénale, saignement) ; elle est nulle pour le fondaparinux.",
-   "raisonnement": "Il faut penser à la mesure de l'activité anti-Xa et non au TCA. Le piège est de répondre TCA, qui est l'ancienne référence.",
+   "contexte": "L'effet de l'héparine non fractionnée se surveille par le TCA ou par l'activité anti-Xa. LiSA retient le TCA et réserve l'anti-Xa aux anomalies du TCA ; le collège d'Hématologie préfère l'anti-Xa ; le collège de Cardiologie admet les deux. La cible d'anti-Xa est de 0,3 à 0,7 UI/mL (collège d'Hématologie) ou de 0,5 à 0,8 UI/mL (collège de Cardiologie, item 330). Le dosage est réalisé au moins 4 h après toute modification de dose, puis quotidiennement. Pour les HBPM, la surveillance n'est pas systématique (poids extrêmes, insuffisance rénale, saignement) ; elle est nulle pour le fondaparinux.",
+   "raisonnement": "L'héparine non fractionnée agit via l'antithrombine sur les facteurs IIa et Xa : quand le TCA n'est pas utilisable, on mesure l'activité anti-Xa. Le piège est de répondre TCA, qui surveille aussi l'héparine non fractionnée mais que l'énoncé écarte ici.",
    "remarque": "",
    "src": [
     "S1"
    ],
-   "confiance": "non_relue",
+   "confiance": "corrigee",
    "prio": [],
    "usage": "apprentissage",
    "cree": "2026-12-02",
@@ -2891,7 +2899,15 @@
     "serie": "330-apprentissage",
     "n": 19,
     "redacteur": "claude-sonnet-5-5"
-   }
+   },
+   "historique": [
+    {
+     "v": 2,
+     "date": "2026-12-24",
+     "motif": "accord avec les sources",
+     "note": "L'énoncé porte désormais sur l'anomalie du TCA, situation où l'anti-Xa convient selon LiSA comme selon les collèges d'Hématologie et de Cardiologie ; les deux cibles sont citées et « ancienne référence » est retiré."
+    }
+   ]
   },
   {
    "id": "330-0048",
