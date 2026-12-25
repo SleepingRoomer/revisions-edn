@@ -2833,7 +2833,7 @@ function infosView(){var H2=function(id,t){return h("h2",{id:"infos-"+id},t)},P=
       "Signalements et confirmations : tant que la question existe. Ils sont détachés de ton compte quand tu le supprimes.",
       "Commentaires des avis : 2 ans. Les réponses au sondage de satisfaction sont anonymisées à la fin de la bêta.",
       "Utilisation des codes d'accès : jusqu'à un an après la fin de la bêta.",
-      "Compteurs par question : tant que la question existe (ils ne contiennent aucune donnée personnelle). Empreintes servant à ne compter qu'une réponse par jour : effacées le lendemain.",
+      "Compteurs par question : tant que la question existe (ils ne contiennent aucune donnée personnelle). Empreintes servant à ne compter qu'une réponse par jour et à limiter le nombre d'envois : effacées à partir du lendemain.",
       "Signaux de présence : 30 jours.",
       "Lettre : jusqu'à ton désabonnement. Une adresse qui n'a ouvert aucune Lettre pendant 3 ans est supprimée.",
       "E-mails envoyés à contact@ : 3 ans après le dernier échange."]),
@@ -5143,7 +5143,7 @@ function avRow(cible,ref,version){if(!sbSes()||!ref)return null;ref=String(ref);
     n!=null&&!a.busy?h("button",{class:"t-link av-c",onclick:function(){avOpen(cible,ref,version)}},a.commentaire?"Modifier mon commentaire":"Merci ! Ajouter un commentaire"):null)}
 function avFiche(id){if(!sbSes())return null;avLoad("fiche",[id]);return h("section",{class:"av-box"},avRow("fiche",id))}
 /* Sondage de la bêta : une fois, après trois séances ; « Plus tard » le repousse d'une semaine. */
-function avSondage(){if(AV_POPUP_ACTIF||!sbSes())return null;var k=avKey("sondage",AV_SONDAGE);avLoad("sondage",[AV_SONDAGE]);if(AV.asked[k]!==2||SB.avis[k])return null;
+function avSondage(){if(ouvert()||AV_POPUP_ACTIF||!sbSes())return null;var k=avKey("sondage",AV_SONDAGE);avLoad("sondage",[AV_SONDAGE]);if(AV.asked[k]!==2||SB.avis[k])return null;
   if(recentSeances(3).length<3)return null;var later=LS.get("edn-sondage-plus-tard");if(later&&daysUntil(later)>-7)return null;
   return h("section",{class:"t-card av-sond"},h("div",{class:"t-eyebrow"},"Bêta · 10 secondes"),h("b",{},"Recommanderais-tu Thalamus à un ami qui prépare les EDN ?"),
     avScale(null,function(n){SB.avis[k]={note:n,busy:true};avSave({cible:"sondage",ref:AV_SONDAGE,note:n,motifs:[],commentaire:""}).then(function(){S.avis={cible:"sondage",ref:AV_SONDAGE,note:n,motifs:[],txt:"",busy:false,err:""};render()},function(e){delete SB.avis[k];toast(avErr(e));render()});render()}),
@@ -5151,10 +5151,10 @@ function avSondage(){if(AV_POPUP_ACTIF||!sbSes())return null;var k=avKey("sondag
 
 /* Fenêtre d'avis de la bêta (05/12) : tous les AV_POPUP_N QCM répondus (cumul des séries et séances), le même sondage 0-10 + commentaire,
    enregistré dans « avis » (cible sondage, ref beta-q100, beta-q200… ; tous les 50 jusqu'au 17/12 : la question de l'application n'est pas reposée à qui y a répondu à beta-q50). « Plus tard » ou un clic à côté : elle revient au palier suivant.
-   Après la bêta : passer AV_POPUP_ACTIF à false. Tant qu'elle est active, la carte « beta-1 » de l'accueil ne s'affiche plus. */
+   La bêta finit à l'ouverture : à partir de cette heure, ouvert() arrête cette fenêtre et la carte de l'accueil (24/12). Tant qu'elle est active, la carte « beta-1 » de l'accueil ne s'affiche plus. */
 var AV_POPUP_ACTIF=true,AV_POPUP_N=100;
 function avNbRep(){var n=0;S.results.forEach(function(r){n+=(r.reponses||[]).length});return n}
-function avPopup(exam){if(!AV_POPUP_ACTIF||S.avis||S.sig||!sbSes()||S.dbState!=="on"||!S.got.results)return;if(exam&&!(S.exam&&S.exam.finished))return;
+function avPopup(exam){if(ouvert()||!AV_POPUP_ACTIF||S.avis||S.sig||!sbSes()||S.dbState!=="on"||!S.got.results)return;if(exam&&!(S.exam&&S.exam.finished))return;
   var p=Math.floor(avNbRep()/AV_POPUP_N)*AV_POPUP_N;if(p<AV_POPUP_N)return;
   var lk="edn-avis-palier:"+SB.ses.uid;if(p<=(+LS.get(lk)||0))return;
   var ref="beta-q"+p,k=avKey("sondage",ref);avLoad("sondage",["beta-q50",ref]);if(AV.asked[k]!==2||AV.asked[avKey("sondage","beta-q50")]!==2)return;
